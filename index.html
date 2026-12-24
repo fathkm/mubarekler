@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mübarekler: Türbeler Haritası</title>
+<meta name="description" content="Türkiye'deki sahabe, evliya ve padişah türbelerini haritada gezin, üç boyutlu ziyaret edin, ziyaret rotanızı çıkarın.">
+<meta name="theme-color" content="#071826">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071826'/%3E%3Cpath d='M16 5v4M10 12h12l-2 3c3 2 4 5 2 8l-3 3h-6l-3-3c-2-3-1-6 2-8z' fill='%23ffd58a' stroke='%23ffd58a' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preload" as="fetch" href="veri/ozet.json" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="harita" aria-label="Türbeler haritası"></div>
+
+<header id="ust">
+  <h1><a href="#">Mübarekler</a></h1>
+  <p id="altbaslik">Anadolu’yu aydınlatan kandiller</p>
+</header>
+
+<section id="bul" aria-label="Türbe ara">
+  <div id="araKutu">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
+    <label for="ara" class="gizli">Türbe ara</label>
+    <input id="ara" type="search" placeholder="İsim, şehir ya da yüzyıl" autocomplete="off" enterkeyhint="search">
+    <button id="listeAc" type="button" aria-expanded="true" aria-controls="liste"><span>Listeyi gizle</span></button>
+  </div>
+  <div id="liste">
+    <div id="secim">
+      <label><span>İl</span><select id="il"></select></label>
+      <label><span>Yüzyıl</span><select id="yy"></select></label>
+    </div>
+    <div id="suzgec" role="group" aria-label="Türe göre süz"></div>
+    <p id="sayi" role="status"></p>
+    <ul id="sonuclar"></ul>
+  </div>
+</section>
+
+<div id="araclar">
+  <button id="turkiye" type="button">Bütün Türkiye</button>
+  <button id="konumum" type="button">Bana en yakın</button>
+</div>
+
+<figure id="soz" aria-live="off"><blockquote></blockquote><figcaption></figcaption></figure>
+
+<section id="cag" aria-label="Yüzyıllara göre türbeler">
+  <button id="cagOynat" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><span class="gizli">Yüzyılları sırayla oynat</span></button>
+  <div id="cagSutun" role="group" aria-label="Yüzyıl seç"></div>
+  <button id="cagSil" type="button" hidden>Bütün yüzyıllar</button>
+</section>
+
+<section id="rota" aria-label="Ziyaret rotam" hidden></section>
+
+<dialog id="kart" aria-labelledby="kartAd"></dialog>
+
+<section id="sahne" aria-label="Türbenin üç boyutlu görünümü" hidden>
+  <div id="tuval"></div>
+  <div id="sahneUst"><button id="sahneGeri" type="button">Haritaya dön</button><p id="sahneAd"></p><button id="sahneBilgi" type="button">Hayatı ve bilgiler</button></div>
+  <div id="kumanda">
+    <div id="zaman" role="group" aria-label="Günün vakti"></div>
+    <button id="don" type="button" aria-pressed="false">Etrafında dön</button>
+    <button id="yuru" type="button">Sokakta yürü</button>
+    <button id="ziyaret" type="button" hidden>Türbeyi ziyaret et</button>
+  </div>
+  <div id="durak" hidden aria-live="polite">
+    <p id="durakNo"></p><h2 id="durakAd"></h2><p id="durakYazi"></p>
+    <div><button type="button" id="zGeri">Geri</button><button type="button" id="zDur">Duraklat</button><button type="button" id="zIleri">İleri</button><button type="button" id="zBitir">Ziyareti bitir</button></div>
+  </div>
+  <p id="yardim">Yürümek için W A S D veya ok tuşları, bakmak için sürükleyin. Shift ile hızlanın.</p>
+  <div id="yon" role="group" aria-label="Yürüme düğmeleri"><button type="button" data-yon="i" aria-label="İleri">▲</button><button type="button" data-yon="l" aria-label="Sola">◀</button><button type="button" data-yon="g" aria-label="Geri">▼</button><button type="button" data-yon="r" aria-label="Sağa">▶</button></div>
+  <p id="kunye">© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıcıları</a>, OpenFreeMap, Microsoft bina haritası, AWS Terrain Tiles</p>
+</section>
+<div id="perde" role="status" hidden><img alt=""><div><p id="perdeAd"></p><blockquote></blockquote><cite></cite><p id="hazirlik"></p><i></i></div></div>
+<p id="uyari" role="alert" hidden></p>
+<noscript><p id="uyari">Bu site için tarayıcınızda JavaScript açık olmalı.</p></noscript>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+<script src="uygulama.js" defer></script>
+</body>
+</html>

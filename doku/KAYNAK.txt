@@ -1,0 +1,6 @@
+Bu klasördeki dokular CC0 (kamu malı) lisanslıdır; atıf zorunlu değildir, ticari kullanım serbesttir.
+Poly Haven (polyhaven.com/license): grey_plaster_03, grey_plaster_02, sandstone_blocks_08, yellow_stone_wall, clay_roof_tiles_02, old_planks_02, marble_01, velour_velvet, dirty_carpet, bark_platanus, asphalt_04, cobblestone_floor_08, granite_tile, leafy_grass, forest_leaves_03, asphalt_02
+ambientCG (docs.ambientcg.com/license): LeafSet029, LeafSet024, PineNeedles001, Foliage001
+
+insan/ klasörü: Microsoft Rocketbox Avatar Library (github.com/microsoft/Microsoft-Rocketbox), MIT lisansı, Copyright (c) 2020 Microsoft.
+  Dokular küçültüldü, duruşlar araclar/insan.html ile hazırlandı. Lisans metni: insan/LICENSE.txt
