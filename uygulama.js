@@ -53,11 +53,13 @@
   let harita = null;
   // Haritadaki noktalar: uydu zemininde seçilsin diye parlak dolgu, koyu kenar
   const PALET = {
-    gece: { zemin: "veri/zemin.webp", arka: ["#081a2c", "#17354c"], kabristan: "#245a55", su: "#081a2c", suO: 0.86, il: "#7fd6cf", cizgi: "#a9d6dc", yolK: "#4a6d86", yolB: "#7294a8", bina: "#3b5f7a", yolAd: "#a7c2cf", yolAdH: "#122c42", yer: "#c3d8e2", yerH: "#0b2034", ilAd: "#e4eff3", ilAdH: "#0b2034", ilSay: "#ffd58a", rota: "#ff8a68", renk: RENKLER.gece, nokta: "#fff3d6", kenar: "#0b2034", kenarK: [0, 0, 1.6], hale: [0.16, 0.24, 0.3], bulanik: 0.35, ad: "#fff6e3", adH: "#0a1c30", cubuk: "#081a2c", isik: [0.02, 0.44], doy: -0.5, renkD: 0, golge: "#020a12", parlak: "#9cc4e0" },
-    gunduz: { zemin: "veri/zemin-acik.webp", arka: ["#74b4c6", "#eceadf"], kabristan: "#7da873", su: "#74b4c6", suO: 0.9, il: "#ffffff", cizgi: "#ffffff", yolK: "#ffffff", yolB: "#ffd88a", bina: "#e6ddcb", yolAd: "#33464f", yolAdH: "#ffffff", yer: "#ffffff", yerH: "#1d3640", ilAd: "#ffffff", ilAdH: "#1b2f38", ilSay: "#ffe08a", rota: "#e0331a", renk: { sahabe: "#2ff0c4", evliya: "#ffcb2e", padisah: "#ff5236", hanedan: "#ff86d2", devlet: "#78b7ff", makam: "#c2f25c" }, nokta: null, kenar: "#14242e", kenarK: [0.9, 1.3, 2], hale: [0.14, 0.2, 0.26], bulanik: 0, ad: "#ffffff", adH: "#14242e", cubuk: "#74b4c6", isik: [0.13, 1], doy: 0.16, renkD: 0, golge: "#2b2a22", parlak: "#fff6df" }
+    gece: { zemin: "veri/zemin.webp", arka: ["#081a2c", "#17354c"], kabristan: "#245a55", su: "#081a2c", suO: 0.86, il: "#7fd6cf", cizgi: "#a9d6dc", yolK: "#4a6d86", yolB: "#7294a8", bina: "#3b5f7a", yolAd: "#a7c2cf", yolAdH: "#122c42", yer: "#c3d8e2", yerH: "#0b2034", ilAd: "#e4eff3", ilAdH: "#0b2034", ilSay: "#ffd58a", rota: "#ff8a68", renk: RENKLER.gece, nokta: "#ffe9b8", kenar: "#0b2034", kenarO: 0.5, ad: "#fff6e3", adH: "#0a1c30", cubuk: "#081a2c", isik: [0.02, 0.44], doy: -0.5, renkD: 0, golge: "#020a12", parlak: "#9cc4e0" },
+    gunduz: { zemin: "veri/zemin-acik.webp", arka: ["#74b4c6", "#eceadf"], kabristan: "#7da873", su: "#74b4c6", suO: 0.9, il: "#ffffff", cizgi: "#ffffff", yolK: "#ffffff", yolB: "#ffd88a", bina: "#e6ddcb", yolAd: "#33464f", yolAdH: "#ffffff", yer: "#ffffff", yerH: "#1d3640", ilAd: "#ffffff", ilAdH: "#1b2f38", ilSay: "#ffe08a", rota: "#e0331a", renk: { sahabe: "#078a75", evliya: "#c97400", padisah: "#c92f18", hanedan: "#a83f86", devlet: "#2459ad", makam: "#4f7a12" }, nokta: "#0c4a5c", kenar: "#ffffff", kenarO: 0.95, ad: "#ffffff", adH: "#14242e", cubuk: "#74b4c6", isik: [0.13, 1], doy: 0.16, renkD: 0, golge: "#2b2a22", parlak: "#fff6df" }
   };
   const nokta = (L) => ({ type: "FeatureCollection", features: L.map((t) => ({ type: "Feature", properties: { id: t.id, ad: t.ad, tur: t.tur, s: 3 - t.bilgi, y: t.yaklasik || 0 }, geometry: { type: "Point", coordinates: t.konum } })) });
-  const stil = () => { const P = PALET[tema], renkIfade = ["match", ["get", "tur"], ...Object.entries(P.renk).flat(), P.renk.evliya], buyu = (a, b, c, d) => ["interpolate", ["linear"], ["zoom"], 4, a, 7, b, 11, c, 16, d]; return {
+  const noktaBoy = () => { const k = liste.length < 60 ? 1.9 : liste.length < 500 ? 1.4 : 1, b = (...a) => ["match", ["get", "s"], 0, a[0] * k, 1, a[1] * k, a[2] * k]; return ["interpolate", ["linear"], ["zoom"], 4, b(1.4, 1.2, 1), 6, b(2.9, 2.5, 2.2), 8.5, ["match", ["get", "s"], 0, 4.8 * Math.min(k, 1.3), 1, 4.4 * Math.min(k, 1.3), 4 * Math.min(k, 1.3)], 12, 6.5, 16, 8.5]; }; // az kabir kaldıysa noktalar büyür
+  const noktaRenk = (P, r) => tur ? r : ["interpolate", ["linear"], ["zoom"], 7.4, P.nokta, 8.6, r];
+  const stil = () => { const P = PALET[tema], renkIfade = ["match", ["get", "tur"], ...Object.entries(P.renk).flat(), P.renk.evliya]; return {
       version: 8, glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
       sources: {
         omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
@@ -88,8 +90,8 @@
         omt("yer-ad", "symbol", "place", { minzoom: 8.2, filter: sinif("city", "town", "suburb", "village", "quarter", "neighbourhood"), layout: { "text-field": adAl, "text-font": ["Noto Sans Regular"], "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-size": ["match", ["get", "class"], "city", 17, "town", 14, 12.5], "text-max-width": 8 }, paint: { "text-color": P.yer, "text-halo-color": P.yerH, "text-halo-width": 1.4 } }),
         { id: "ilad", type: "symbol", source: "ilad", minzoom: 5.6, maxzoom: 8.4, layout: { "text-field": ["format", ["get", "ad"], {}, "\n", {}, ["to-string", ["get", "n"]], { "font-scale": 0.86, "text-color": P.ilSay }], "text-font": ["Noto Sans Regular"], "text-size": ["interpolate", ["linear"], ["zoom"], 5.6, 11.5, 8, 17], "text-padding": 4, "symbol-sort-key": ["-", 0, ["get", "n"]] }, paint: { "text-color": P.ilAd, "text-halo-color": P.ilAdH, "text-halo-width": 1.5 } },
         { id: "rota", type: "line", source: "rota", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": P.rota, "line-width": 3, "line-dasharray": [0.2, 2] } },
-        { id: "hale", type: "circle", source: "turbeler", paint: { "circle-radius": buyu(7, 13, 24, 40), "circle-color": renkIfade, "circle-opacity": ["interpolate", ["linear"], ["zoom"], 4, P.hale[0], 8, P.hale[1], 14, P.hale[2]], "circle-blur": 1 } },
-        { id: "nokta", type: "circle", source: "turbeler", paint: { "circle-radius": buyu(1.5, 2.6, 5.5, 8), "circle-color": ["interpolate", ["linear"], ["zoom"], 5, P.nokta || renkIfade, 9, renkIfade], "circle-blur": ["interpolate", ["linear"], ["zoom"], 5, P.bulanik, 10, 0.05], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 9, 1, 11, ["case", ["==", ["get", "y"], 1], 0.15, 1]], "circle-stroke-color": ["case", ["==", ["get", "y"], 1], renkIfade, P.kenar], "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, P.kenarK[0], 9, P.kenarK[1], 11, P.kenarK[2]] } },
+        // Uzaktan tek renk, küçük ve keskin; yaklaşınca ya da tür seçilince kendi rengini alır. Bilgisi zengin kabirler biraz büyüktür.
+        { id: "nokta", type: "circle", source: "turbeler", layout: { "circle-sort-key": ["-", 0, ["get", "s"]] }, paint: { "circle-radius": noktaBoy(), "circle-color": noktaRenk(P, renkIfade), "circle-opacity": ["interpolate", ["linear"], ["zoom"], 9, 1, 11, ["case", ["==", ["get", "y"], 1], 0.15, 1]], "circle-stroke-color": ["interpolate", ["linear"], ["zoom"], 9, P.kenar, 11, ["case", ["==", ["get", "y"], 1], renkIfade, P.kenar]], "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 5, P.kenarO, 9, 1], "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 4, 0.5, 6, 1, 11, 2] } },
         { id: "nokta-ad", type: "symbol", source: "turbeler", minzoom: 8.4, layout: { "text-field": ["get", "ad"], "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 8.4, 12, 14, 15], "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.8, "text-justify": "auto", "text-max-width": 9, "symbol-sort-key": ["get", "s"] }, paint: { "text-color": P.ad, "text-halo-color": P.adH, "text-halo-width": 1.6 } }
       ]
     }; };
@@ -106,6 +108,7 @@
     harita.once("style.load", () => {
       hazir = true; rotaCiz(); if (il) ileGit(il); if (secili) isaretle(secili);
     });
+    harita.on("zoom", () => $("#ust").classList.toggle("yakinda", harita.getZoom() > 7.3));
     // Üzerine gelince küçük tanıtım
     const ipucu = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14, className: "ipucu", maxWidth: "260px" }); let ustIl = null, sonIpucu = "";
     const yakala = (p, r) => harita.queryRenderedFeatures([[p.x - r, p.y - r], [p.x + r, p.y + r]], { layers: ["nokta"] }).map((f) => [f, harita.project(f.geometry.coordinates).dist(p)]).sort((a, b) => a[1] - b[1])[0]?.[0];
@@ -147,7 +150,7 @@
   function listele() {
     const q = sade(ara.value.trim()); liste = suzulen().sort((a, b) => (q ? sade(b.ad).startsWith(q) - sade(a.ad).startsWith(q) : 0) || b.bilgi - a.bilgi || a.no - b.no); cizilen = 0; sonuclar.innerHTML = ""; sonuclar.scrollTop = 0; satirlar();
     $("#sayi").textContent = liste.length ? `${liste.length.toLocaleString("tr")} kabir` : "Bu aramayla eşleşen türbe yok. Yazımı kısaltmayı ya da süzgeçleri kaldırmayı deneyin.";
-    if (hazir) harita.getSource("turbeler").setData(nokta(liste)); suzgecCiz();
+    if (hazir) { const P = PALET[tema]; harita.getSource("turbeler").setData(nokta(liste)); harita.setPaintProperty("nokta", "circle-radius", noktaBoy()); harita.setPaintProperty("nokta", "circle-color", noktaRenk(P, ["match", ["get", "tur"], ...Object.entries(P.renk).flat(), P.renk.evliya])); } suzgecCiz();
     $("#il").value = il; $("#yy").value = yy || "";
   }
   sonuclar.addEventListener("scroll", () => { if (cizilen < liste.length && sonuclar.scrollTop + sonuclar.clientHeight > sonuclar.scrollHeight - 600) satirlar(); }, { passive: true });
@@ -195,8 +198,21 @@
   temaYaz();
 
   /* ---------- Sözler ---------- */
+  // Başlığın altında dönen âyet ve hadisler. Âyet mealleri Diyanet, Yûnus 62 kullanıcının seçtiği meal.
+  const NEFES = [
+    ["Bilesiniz ki, Allah’ın dostlarına hiçbir korku yoktur. Onlar üzülmeyeceklerdir de.", "Yûnus sûresi, 62. âyet"],
+    ["Kişi sevdiği ile beraberdir.", "Hadîs-i şerîf · Buhârî, Edeb 96; Müslim, Birr 165"],
+    ["Onlar Allah’a inanmış ve O’na karşı gelmekten sakınmışlardır.", "Yûnus sûresi, 63. âyet"],
+    ["Sizin en hayırlılarınız, görüldükleri zaman Allah’ı hatırlatan kimselerdir.", "Hadîs-i şerîf · İbn Mâce, Zühd 4"],
+    ["Ey inananlar! Allah’tan sakının ve doğrularla beraber olun.", "Tevbe sûresi, 119. âyet"],
+    ["İnanıp yararlı iş işleyenleri Rahman sevgili kılacaktır.", "Meryem sûresi, 96. âyet"],
+    ["Kulum bana nâfile ibadetlerle durmadan yaklaşır, nihayet ben onu severim.", "Hadîs-i kudsî · Buhârî, Rikāk 38"],
+    ["Rahman’ın kulları yeryüzünde mütevazı yürürler.", "Furkân sûresi, 63. âyetten"],
+    ["Dikkat edin, kalbler ancak Allah’ı anmakla huzura kavuşur.", "Ra‘d sûresi, 28. âyetten"]
+  ];
+  { const n = $("#nefes"); let k = 0; const yaz = () => { [n.querySelector("blockquote").textContent, n.querySelector("figcaption").textContent] = NEFES[k++ % NEFES.length]; n.classList.add("gorun"); }; yaz(); setInterval(() => { if (document.hidden || sahneAcik || $("#kart").open) return; n.classList.remove("gorun"); setTimeout(yaz, 1100); }, 16000); }
   let SOZ = [], sozNo = 0; const sozYaz = (kap, s) => { kap.querySelector("blockquote").textContent = s.soz; kap.querySelector("figcaption, cite").textContent = (s.eser ? `${s.kim}, ${s.eser}` : s.kim) + (s.anlam ? " (anlamı)" : ""); };
-  fetch("veri/sozler.json").then((r) => (r.ok ? r.json() : [])).then((L) => { SOZ = L.map((s) => [Math.random(), s]).sort((a, b) => a[0] - b[0]).map((a) => a[1]); if (!SOZ.length) return; const k = $("#soz"); harita.on("zoom", () => k.classList.toggle("yakinda", harita.getZoom() > 8.5)); const degis = () => { if (document.hidden || $("#kart").open || sahneAcik) return; k.classList.remove("gorun"); setTimeout(() => { sozYaz(k, SOZ[sozNo++ % SOZ.length]); k.classList.add("gorun"); }, 700); }; degis(); setInterval(degis, 13000); }).catch(() => {});
+  fetch("veri/sozler.json").then((r) => (r.ok ? r.json() : [])).then((L) => { SOZ = L.map((s) => [Math.random(), s]).sort((a, b) => a[0] - b[0]).map((a) => a[1]); if (!SOZ.length) return; const k = $("#soz"); harita.on("zoom", () => k.classList.toggle("yakinda", harita.getZoom() > 8.5)); const degis = () => { if (document.hidden || $("#kart").open || sahneAcik) return; k.classList.remove("gorun"); setTimeout(() => { sozYaz(k, SOZ[sozNo++ % SOZ.length]); k.classList.add("gorun"); }, 1300); }; const don = () => { degis(); const s = SOZ[sozNo % SOZ.length].soz.length; setTimeout(don, 18000 + Math.min(100, s) * 100); }; don(); }).catch(() => {});
 
   /* ---------- Bilgi kartı ---------- */
   const kart = $("#kart"), paragraf = (d) => d.map((p) => `<p>${kacir(p)}</p>`).join(""), bolum = (b, ic) => (ic ? `<h3>${b}</h3>${ic}` : "");
