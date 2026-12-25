@@ -5,13 +5,26 @@
   const sakin = matchMedia("(prefers-reduced-motion: reduce)"), dar = matchMedia("(max-width: 760px)");
   const uyar = (m, sure) => { const u = $("#uyari"); u.textContent = m; u.hidden = false; clearTimeout(uyar.z); if (sure) uyar.z = setTimeout(() => (u.hidden = true), sure); };
   const TURAD = { sahabe: "Sahabe", evliya: "Evliya ve âlim", padisah: "Padişah", hanedan: "Hanedan", devlet: "Devlet adamı", makam: "Makam" };
-  const RENK = { sahabe: "#8ff0d8", evliya: "#ffd58a", padisah: "#ff9d7e", hanedan: "#ffb9a3", devlet: "#b9d4f5", makam: "#cfeec2" };
+  const RENKLER = {
+    gece: { sahabe: "#8ff0d8", evliya: "#ffd58a", padisah: "#ff9076", hanedan: "#f5abd8", devlet: "#b0cffa", makam: "#cfeeb0" },
+    gunduz: { sahabe: "#0a7d6b", evliya: "#b86a00", padisah: "#c2331d", hanedan: "#a83f86", devlet: "#2b5fae", makam: "#557a1c" }
+  };
+  let tema = document.documentElement.dataset.tema; const RENK = { ...RENKLER[tema] };
+  // Süzgeç simgeleri: sahabe yıldız, evliya kandil, padişah kavuk, hanedan lale, devlet mühür, makam kemerli kapı
+  const SIMGE = {
+    sahabe: '<path d="m12 3 2.5 5.6 6 .7-4.5 4.1 1.3 6L12 16.3l-5.3 3.1 1.3-6L3.500 9.300l6-.7z"/>',
+    evliya: '<path d="M12 2.500v4M8 7h8l-1.500 2.400c2.700 1.500 3.500 4.500 1.700 6.700L13.700 18.500h-3.400l-2.500-2.400C6 13.900 6.800 10.900 9.500 9.400zM9.500 21h5"/>',
+    padisah: '<path d="M5 14.500C3.500 9.500 7 5 12 5s8.500 4.500 7 9.500M5 14.500c4 2.300 10 2.300 14 0M5 14.500v3.200c4 2.400 10 2.400 14 0v-3.200M12 5V2.500M8 14.500C8 10 10 7 12 5c2 2 4 5 4 9.500"/>',
+    hanedan: '<path d="M12 14c-3.800 0-5.500-2.500-5.500-5.500V4L9.500 6.500 12 2.500l2.500 4L17.500 4v4.500c0 3-1.700 5.500-5.500 5.500zM12 14v7.500M12 20c-2.500 0-4.500-1.200-5.500-3.500M12 20c2.500 0 4.500-1.200 5.500-3.500"/>',
+    devlet: '<path d="M7 3.500h10.500v14M7 3.500A2.500 2.500 0 0 0 4.500 6v1.500H7M7 3.500V18a2.500 2.500 0 0 0 2.500 2.500h8A2.500 2.500 0 0 0 20 18v-.5h-8V18a2.500 2.500 0 0 1-2.500 2.500M10 8h4.500M10 12h4.500"/>',
+    makam: '<path d="M4 21h16M6 21V10.500C6 6.500 9 5 12 2.500c3 2.500 6 4 6 8V21M9.500 21v-7.500c0-1.800 1.300-2.500 2.500-3.500 1.200 1 2.500 1.700 2.500 3.500V21"/>'
+  };
 
   /* ---------- Veri ---------- */
   let V;
   try { V = await (await fetch("veri/ozet.json")).json(); } catch { return uyar("Türbe listesi yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin."); }
-  const ILLER = V.iller, T = V.t.map(([id, ad, tamAd, semt, il, tur, yy, vefat, lon, lat, bilgi, resim, yol, yaklasik], no) => {
-    const i = ILLER[il][0]; return { no, id, ad, tamAd, semt, il: i, ilSlug: ILLER[il][1], tur: V.tur[tur], yy, vefat, konum: [lon, lat], bilgi, resim, yol, yaklasik, ara: sade([ad, tamAd, semt, i, yol, yy ? `${yy}. yüzyıl ${yy}. asır` : "", vefat, TURAD[V.tur[tur]]].join(" ")) };
+  const ILLER = V.iller, T = V.t.map(([id, ad, tamAd, semt, il, tur, yy, vefat, lon, lat, bilgi, resim, yol, yaklasik, foto], no) => {
+    const i = ILLER[il][0]; return { no, id, ad, tamAd, semt, il: i, ilSlug: ILLER[il][1], tur: V.tur[tur], yy, vefat, konum: [lon, lat], bilgi, resim: foto ? 1 : resim, foto, yol, yaklasik, ara: sade([ad, tamAd, semt, i, yol, yy ? `${yy}. yüzyıl ${yy}. asır` : "", vefat, TURAD[V.tur[tur]]].join(" ")) };
   });
   const BUL = new Map(T.map((t) => [t.id, t])), ilBellek = new Map();
   const ayrinti = async (t) => { if (!ilBellek.has(t.ilSlug)) ilBellek.set(t.ilSlug, fetch(`veri/il/${t.ilSlug}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { ilBellek.delete(t.ilSlug); throw e; })); const D = await ilBellek.get(t.ilSlug), d = D[t.id]; tamamla(d); return [d, D]; };
@@ -22,10 +35,11 @@
   }
   const uzak = (a, b) => Math.hypot((a[0] - b[0]) * 111.32 * Math.cos((a[1] * Math.PI) / 180), (a[1] - b[1]) * 110.95);
   const mesafe = (k) => (k < 1 ? `${Math.max(10, Math.round(k * 100) * 10)} m` : `${k < 10 ? k.toFixed(1).replace(".", ",") : Math.round(k)} km`);
-  const resim = (t, b) => (t.resim ? `veri/resim/${b ? "k/" : ""}${t.resim === 1 ? t.id : t.resim}.webp` : "");
-  const kandil = (t) => `<svg class="kandil" aria-hidden="true" viewBox="0 0 32 32" style="color:${RENK[t.tur]}"><path d="M16 3v6M10.5 9.5h11l-2 3.2c3.6 2 4.8 6 2.4 9L18.5 25h-5l-3.4-3.3c-2.4-3-1.2-7 2.4-9zM13 28h6"/></svg>`;
+  const resim = (t, b) => t.foto ? (b ? `veri/foto/k/${t.id}.webp` : `veri/foto/${t.id}-1.webp`) : (t.resim ? `veri/resim/${b ? "k/" : ""}${t.resim === 1 ? t.id : t.resim}.webp` : "");
+  const kandil = (t) => `<svg class="kandil" aria-hidden="true" viewBox="0 0 32 32" style="color:var(--${t.tur})"><path d="M16 3v6M10.5 9.5h11l-2 3.2c3.6 2 4.8 6 2.4 9L18.5 25h-5l-3.4-3.3c-2.4-3-1.2-7 2.4-9zM13 28h6"/></svg>`;
 
   /* ---------- Harita ---------- */
+  let liste = T, cizilen = 0;
   let secili = null, tur = "", il = "", yy = 0, hazir = false, sahneAcik = false;
   let I = { zemin: [23.9, 34.3, 47.1, 43.6], iller: { type: "FeatureCollection", features: [] } };
   const ilSoz = fetch("veri/iller.json").then((r) => r.json()).then((v) => (I = v)).catch(() => {});
@@ -33,54 +47,58 @@
   const [x0, y0, x1, y1] = I.zemin, say = new Map(); for (const t of T) say.set(t.il, (say.get(t.il) || 0) + 1);
   const omt = (id, type, layer, ek) => ({ id, type, source: "omt", "source-layer": layer, ...ek }), sinif = (...s) => ["in", ["get", "class"], ["literal", s]];
   const adAl = ["coalesce", ["get", "name:tr"], ["get", "name"]], gir = (z, a, b) => ["interpolate", ["linear"], ["zoom"], z, 0, z + 1.2, a, ...(b ? b : [])];
-  const TURKIYE = [[25.6, 35.7], [44.9, 42.2]], renkIfade = ["match", ["get", "tur"], ...Object.entries(RENK).flat(), "#ffd58a"];
+  const TURKIYE = [[25.6, 35.7], [44.9, 42.2]];
   if (!window.maplibregl) uyar("Harita yüklenemedi. Listeden gezmeye devam edebilirsiniz.");
-  const kose = () => (dar.matches ? { left: 0, right: 0, top: 70, bottom: 120 } : { left: document.body.classList.contains("listeKapali") ? 0 : 390, right: 0, top: 40, bottom: 110 });
+  const kose = () => (dar.matches ? { left: 0, right: 0, top: 70, bottom: 40 } : { left: document.body.classList.contains("listeKapali") ? 0 : 390, right: 0, top: 40, bottom: 30 });
   let harita = null;
-  try { harita = window.maplibregl && new maplibregl.Map({
-    container: "harita", bounds: TURKIYE, fitBoundsOptions: { padding: dar.matches ? 6 : { left: 400, right: 20, top: 40, bottom: 120 } }, minZoom: 2.6, maxZoom: 19, maxPitch: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, fadeDuration: 120, antialias: false,
-    pixelRatio: Math.min(devicePixelRatio || 1, 2), maxBounds: dar.matches ? [[x0 - 12, y0 - 17], [x1 + 12, y1 + 15]] : [[x0 - 16, y0 - 6], [x1 + 4, y1 + 5]], attributionControl: { compact: true },
-    locale: { "NavigationControl.ZoomIn": "Yaklaştır", "NavigationControl.ZoomOut": "Uzaklaştır", "AttributionControl.ToggleAttribution": "Harita kaynakları" },
-    style: {
+  const PALET = {
+    gece: { zemin: "veri/zemin.webp", arka: ["#0a1c30", "#17354c"], yesil: "#1a4048", kabristan: "#245a55", su: "#0a1c30", il: "#7fd6cf", cizgi: "#a9d6dc", yolK: "#34566d", yolB: "#476b82", bina: "#274961", binaC: "#3a5f78", yolAd: "#a7c2cf", yolAdH: "#122c42", yer: "#9fbccb", yerH: "#0d2438", ilAd: "#d6e6ec", ilAdH: "#0b2034", ilSay: "#ffd58a", rota: "#ff8a68", nokta: "#fff3d6", kenar: "#0b2034", kenarK: [0, 0, 1.6], hale: [0.16, 0.24, 0.3], bulanik: 0.35, ad: "#fff6e3", adH: "#0a1c30", cubuk: "#071826" },
+    gunduz: { zemin: "veri/zemin-acik.webp", arka: ["#a8d5dc", "#f0f1e6"], yesil: "#cfe0be", kabristan: "#b4d2ab", su: "#a8d5dc", il: "#0b6f78", cizgi: "#5d8488", yolK: "#ffffff", yolB: "#ffe0a3", bina: "#ddd6c4", binaC: "#c3b99f", yolAd: "#5b6b70", yolAdH: "#ffffff", yer: "#3f5a66", yerH: "#f7f8f0", ilAd: "#1d3c4a", ilAdH: "#f7f8f0", ilSay: "#a23c16", rota: "#c2331d", nokta: null, kenar: "#ffffff", kenarK: [0.5, 1.1, 2], hale: [0.1, 0.16, 0.2], bulanik: 0, ad: "#12293c", adH: "#fbfdfa", cubuk: "#a8d5dc" }
+  };
+  const nokta = (L) => ({ type: "FeatureCollection", features: L.map((t) => ({ type: "Feature", properties: { id: t.id, ad: t.ad, tur: t.tur, s: 3 - t.bilgi, y: t.yaklasik || 0 }, geometry: { type: "Point", coordinates: t.konum } })) });
+  const stil = () => { const P = PALET[tema], renkIfade = ["match", ["get", "tur"], ...Object.entries(RENK).flat(), RENK.evliya], buyu = (a, b, c, d) => ["interpolate", ["linear"], ["zoom"], 4, a, 7, b, 11, c, 16, d]; return {
       version: 8, glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
       sources: {
         omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
-        zemin: { type: "image", url: "veri/zemin.webp", coordinates: [[x0, y1], [x1, y1], [x1, y0], [x0, y0]] },
+        zemin: { type: "image", url: P.zemin, coordinates: [[x0, y1], [x1, y1], [x1, y0], [x0, y0]] },
+        turbeler: { type: "geojson", data: nokta(liste), tolerance: 0 },
+        rota: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
         iller: { type: "geojson", data: I.iller, tolerance: 0.6 },
         cizgi: { type: "geojson", data: I.cizgi || I.iller, tolerance: 0.3 },
         ilad: { type: "geojson", data: { type: "FeatureCollection", features: I.iller.features.map((f) => ({ type: "Feature", properties: { ad: f.properties.ad, n: say.get(f.properties.ad) || 0 }, geometry: { type: "Point", coordinates: [f.properties.x, f.properties.y] } })) } }
       },
       layers: [
-        { id: "arka", type: "background", paint: { "background-color": ["interpolate", ["linear"], ["zoom"], 8, "#0a1c30", 10, "#17354c"] } },
+        { id: "arka", type: "background", paint: { "background-color": ["interpolate", ["linear"], ["zoom"], 8, P.arka[0], 10, P.arka[1]] } },
         { id: "zemin", type: "raster", source: "zemin", maxzoom: 11.5, paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 9, 1, 11.2, 0], "raster-fade-duration": 0 } },
-        omt("yesil", "fill", "landcover", { minzoom: 9.5, filter: sinif("wood", "grass"), paint: { "fill-color": "#1a4048", "fill-opacity": gir(9.5, 0.75) } }),
-        omt("kabristan", "fill", "landuse", { minzoom: 11, filter: sinif("cemetery"), paint: { "fill-color": "#245a55", "fill-opacity": 0.8 } }),
-        omt("su", "fill", "water", { minzoom: 8, paint: { "fill-color": "#0a1c30", "fill-opacity": gir(8.4, 1) } }),
-        { id: "ilyuz", type: "fill", source: "iller", maxzoom: 9, paint: { "fill-color": "#7fd6cf", "fill-opacity": ["case", ["boolean", ["feature-state", "ustunde"], false], 0.16, 0] } },
-        { id: "ilcizgi", type: "line", source: "cizgi", paint: { "line-color": "#a9d6dc", "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.2, 9, 0.34, 13, 0.12], "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.6, 10, 1.4] } },
-        omt("yol-kucuk", "line", "transportation", { minzoom: 12.5, filter: sinif("tertiary", "minor", "service", "pedestrian", "path"), layout: { "line-cap": "round" }, paint: { "line-color": "#34566d", "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 12.5, 0.5, 18, 11] } }),
-        omt("yol-buyuk", "line", "transportation", { minzoom: 8, filter: sinif("motorway", "trunk", "primary", "secondary"), layout: { "line-cap": "round" }, paint: { "line-color": "#476b82", "line-opacity": gir(8, 1), "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 8, 0.5, 13, 2.4, 18, 16] } }),
-        omt("bina", "fill", "building", { minzoom: 14.5, paint: { "fill-color": "#274961", "fill-outline-color": "#3a5f78", "fill-opacity": gir(14.5, 1) } }),
-        omt("yol-ad", "symbol", "transportation_name", { minzoom: 15, layout: { "symbol-placement": "line", "text-field": adAl, "text-font": ["Noto Sans Regular"], "text-size": 13 }, paint: { "text-color": "#a7c2cf", "text-halo-color": "#122c42", "text-halo-width": 1.4 } }),
-        omt("yer-ad", "symbol", "place", { minzoom: 8.2, filter: sinif("city", "town", "suburb", "village", "quarter", "neighbourhood"), layout: { "text-field": adAl, "text-font": ["Noto Sans Regular"], "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-size": ["match", ["get", "class"], "city", 17, "town", 14, 12.5], "text-max-width": 8 }, paint: { "text-color": "#9fbccb", "text-halo-color": "#0d2438", "text-halo-width": 1.4 } }),
-        { id: "ilad", type: "symbol", source: "ilad", minzoom: 5.6, maxzoom: 8.4, layout: { "text-field": ["format", ["get", "ad"], {}, "\n", {}, ["to-string", ["get", "n"]], { "font-scale": 0.86, "text-color": "#ffd58a" }], "text-font": ["Noto Sans Regular"], "text-size": ["interpolate", ["linear"], ["zoom"], 5.6, 11.5, 8, 17], "text-padding": 4, "symbol-sort-key": ["-", 0, ["get", "n"]] }, paint: { "text-color": "#d6e6ec", "text-halo-color": "#0b2034", "text-halo-width": 1.5 } }
+        omt("yesil", "fill", "landcover", { minzoom: 9.5, filter: sinif("wood", "grass"), paint: { "fill-color": P.yesil, "fill-opacity": gir(9.5, 0.75) } }),
+        omt("kabristan", "fill", "landuse", { minzoom: 11, filter: sinif("cemetery"), paint: { "fill-color": P.kabristan, "fill-opacity": 0.8 } }),
+        omt("su", "fill", "water", { minzoom: 8, paint: { "fill-color": P.su, "fill-opacity": gir(8.4, 1) } }),
+        { id: "ilyuz", type: "fill", source: "iller", maxzoom: 9, paint: { "fill-color": P.il, "fill-opacity": ["case", ["boolean", ["feature-state", "ustunde"], false], 0.16, 0] } },
+        { id: "ilcizgi", type: "line", source: "cizgi", paint: { "line-color": P.cizgi, "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.2, 9, 0.34, 13, 0.12], "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.6, 10, 1.4] } },
+        omt("yol-kucuk", "line", "transportation", { minzoom: 12.5, filter: sinif("tertiary", "minor", "service", "pedestrian", "path"), layout: { "line-cap": "round" }, paint: { "line-color": P.yolK, "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 12.5, 0.5, 18, 11] } }),
+        omt("yol-buyuk", "line", "transportation", { minzoom: 8, filter: sinif("motorway", "trunk", "primary", "secondary"), layout: { "line-cap": "round" }, paint: { "line-color": P.yolB, "line-opacity": gir(8, 1), "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 8, 0.5, 13, 2.4, 18, 16] } }),
+        omt("bina", "fill", "building", { minzoom: 14.5, paint: { "fill-color": P.bina, "fill-outline-color": P.binaC, "fill-opacity": gir(14.5, 1) } }),
+        omt("yol-ad", "symbol", "transportation_name", { minzoom: 15, layout: { "symbol-placement": "line", "text-field": adAl, "text-font": ["Noto Sans Regular"], "text-size": 13 }, paint: { "text-color": P.yolAd, "text-halo-color": P.yolAdH, "text-halo-width": 1.4 } }),
+        omt("yer-ad", "symbol", "place", { minzoom: 8.2, filter: sinif("city", "town", "suburb", "village", "quarter", "neighbourhood"), layout: { "text-field": adAl, "text-font": ["Noto Sans Regular"], "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-size": ["match", ["get", "class"], "city", 17, "town", 14, 12.5], "text-max-width": 8 }, paint: { "text-color": P.yer, "text-halo-color": P.yerH, "text-halo-width": 1.4 } }),
+        { id: "ilad", type: "symbol", source: "ilad", minzoom: 5.6, maxzoom: 8.4, layout: { "text-field": ["format", ["get", "ad"], {}, "\n", {}, ["to-string", ["get", "n"]], { "font-scale": 0.86, "text-color": P.ilSay }], "text-font": ["Noto Sans Regular"], "text-size": ["interpolate", ["linear"], ["zoom"], 5.6, 11.5, 8, 17], "text-padding": 4, "symbol-sort-key": ["-", 0, ["get", "n"]] }, paint: { "text-color": P.ilAd, "text-halo-color": P.ilAdH, "text-halo-width": 1.5 } },
+        { id: "rota", type: "line", source: "rota", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": P.rota, "line-width": 3, "line-dasharray": [0.2, 2] } },
+        { id: "hale", type: "circle", source: "turbeler", paint: { "circle-radius": buyu(7, 13, 24, 40), "circle-color": renkIfade, "circle-opacity": ["interpolate", ["linear"], ["zoom"], 4, P.hale[0], 8, P.hale[1], 14, P.hale[2]], "circle-blur": 1 } },
+        { id: "nokta", type: "circle", source: "turbeler", paint: { "circle-radius": buyu(1.5, 2.6, 5.5, 8), "circle-color": ["interpolate", ["linear"], ["zoom"], 5, P.nokta || renkIfade, 9, renkIfade], "circle-blur": ["interpolate", ["linear"], ["zoom"], 5, P.bulanik, 10, 0.05], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 9, 1, 11, ["case", ["==", ["get", "y"], 1], 0.15, 1]], "circle-stroke-color": ["case", ["==", ["get", "y"], 1], renkIfade, P.kenar], "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, P.kenarK[0], 9, P.kenarK[1], 11, P.kenarK[2]] } },
+        { id: "nokta-ad", type: "symbol", source: "turbeler", minzoom: 8.4, layout: { "text-field": ["get", "ad"], "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 8.4, 12, 14, 15], "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.8, "text-justify": "auto", "text-max-width": 9, "symbol-sort-key": ["get", "s"] }, paint: { "text-color": P.ad, "text-halo-color": P.adH, "text-halo-width": 1.6 } }
       ]
-    }
+    }; };
+  try { harita = window.maplibregl && new maplibregl.Map({
+    container: "harita", bounds: TURKIYE, fitBoundsOptions: { padding: dar.matches ? 6 : { left: 400, right: 20, top: 40, bottom: 40 } }, minZoom: 2.6, maxZoom: 19, maxPitch: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, fadeDuration: 120, antialias: false,
+    pixelRatio: Math.min(devicePixelRatio || 1, 2), maxBounds: dar.matches ? [[x0 - 12, y0 - 17], [x1 + 12, y1 + 15]] : [[x0 - 16, y0 - 6], [x1 + 4, y1 + 5]], attributionControl: { compact: true },
+    locale: { "NavigationControl.ZoomIn": "Yaklaştır", "NavigationControl.ZoomOut": "Uzaklaştır", "AttributionControl.ToggleAttribution": "Harita kaynakları" },
+    style: stil(),
   }); } catch (e) { console.warn(e); uyar("Bu cihaz haritayı çizemiyor. Listeden gezmeye devam edebilirsiniz."); }
   window.harita = harita;
-  const nokta = (L) => ({ type: "FeatureCollection", features: L.map((t) => ({ type: "Feature", properties: { id: t.id, ad: t.ad, tur: t.tur, s: 3 - t.bilgi, y: t.yaklasik || 0 }, geometry: { type: "Point", coordinates: t.konum } })) });
   if (harita) {
     harita.touchZoomRotate.disableRotation(); harita.keyboard.disableRotation?.();
     if (!dar.matches) harita.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     let hataSayisi = 0; harita.on("error", (e) => { console.warn(e.error); if (++hataSayisi === 8) uyar("Haritanın bazı parçaları yüklenemiyor. Bağlantınızı kontrol edin.", 8000); });
     harita.once("style.load", () => {
-      harita.addSource("turbeler", { type: "geojson", data: nokta(suzulen()), tolerance: 0 });
-      harita.addSource("rota", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-      harita.addLayer({ id: "rota", type: "line", source: "rota", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ff8a68", "line-width": 3, "line-dasharray": [0.2, 2] } });
-      const buyu = (a, b, c, d) => ["interpolate", ["linear"], ["zoom"], 4, a, 7, b, 11, c, 16, d];
-      harita.addLayer({ id: "hale", type: "circle", source: "turbeler", paint: { "circle-radius": buyu(7, 13, 24, 40), "circle-color": renkIfade, "circle-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.16, 8, 0.24, 14, 0.3], "circle-blur": 1 } });
-      harita.addLayer({ id: "nokta", type: "circle", source: "turbeler", paint: { "circle-radius": buyu(1.5, 2.6, 5.5, 8), "circle-color": ["interpolate", ["linear"], ["zoom"], 5, "#fff3d6", 9, renkIfade], "circle-blur": ["interpolate", ["linear"], ["zoom"], 5, 0.35, 10, 0.05], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 9, 1, 11, ["case", ["==", ["get", "y"], 1], 0.15, 1]], "circle-stroke-color": ["case", ["==", ["get", "y"], 1], renkIfade, "#0b2034"], "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 9, 0, 11, 1.6] } });
-      harita.addLayer({ id: "nokta-ad", type: "symbol", source: "turbeler", minzoom: 8.4, layout: { "text-field": ["get", "ad"], "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 8.4, 12, 14, 15], "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.8, "text-justify": "auto", "text-max-width": 9, "symbol-sort-key": ["get", "s"] }, paint: { "text-color": "#fff6e3", "text-halo-color": "#0a1c30", "text-halo-width": 1.6 } });
       hazir = true; rotaCiz(); if (il) ileGit(il); if (secili) isaretle(secili);
     });
     // Üzerine gelince küçük tanıtım
@@ -113,7 +131,6 @@
   /* ---------- Süzme ve liste ---------- */
   function suzulen() { const q = sade($("#ara").value.trim()).split(/\s+/).filter(Boolean); return T.filter((t) => (!tur || t.tur === tur) && (!il || t.il === il) && (!yy || t.yy === yy) && q.every((k) => t.ara.includes(k))); }
   const altYazi = (t) => [t.semt && t.semt !== t.il ? `${t.semt}, ${t.il}` : t.il, t.yy ? `${t.yy}. yüzyıl` : TURAD[t.tur]].join(" · ");
-  let liste = [], cizilen = 0;
   function satirlar() {
     const L = liste.slice(cizilen, cizilen + 40); cizilen += L.length;
     $("#sonuclar").insertAdjacentHTML("beforeend", L.map((t) => `<li><button type="button" data-id="${t.id}">${t.resim ? `<img alt="" loading="lazy" width="76" height="58" src="${resim(t, 1)}">` : `<i>${kandil(t)}</i>`}<span><strong>${kacir(t.ad)}</strong><small>${kacir(altYazi(t))}</small></span></button></li>`).join(""));
@@ -122,22 +139,28 @@
   function listele() {
     const q = sade(ara.value.trim()); liste = suzulen().sort((a, b) => (q ? sade(b.ad).startsWith(q) - sade(a.ad).startsWith(q) : 0) || b.bilgi - a.bilgi || a.no - b.no); cizilen = 0; sonuclar.innerHTML = ""; sonuclar.scrollTop = 0; satirlar();
     $("#sayi").textContent = liste.length ? `${liste.length.toLocaleString("tr")} kabir` : "Bu aramayla eşleşen türbe yok. Yazımı kısaltmayı ya da süzgeçleri kaldırmayı deneyin.";
-    if (hazir) harita.getSource("turbeler").setData(nokta(liste)); cagCiz();
-    $("#il").value = il; $("#yy").value = yy || ""; document.querySelectorAll("#suzgec button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tur === tur));
+    if (hazir) harita.getSource("turbeler").setData(nokta(liste)); suzgecCiz();
+    $("#il").value = il; $("#yy").value = yy || "";
   }
   sonuclar.addEventListener("scroll", () => { if (cizilen < liste.length && sonuclar.scrollTop + sonuclar.clientHeight > sonuclar.scrollHeight - 600) satirlar(); }, { passive: true });
   sonuclar.onclick = (e) => { const b = e.target.closest("button"); if (b) ac(b.dataset.id); };
   ara.oninput = () => { clearTimeout(bekleyen); bekleyen = setTimeout(listele, 90); listeyi(true); };
   ara.onkeydown = (e) => { if (e.key === "Enter" && liste[0]) { clearTimeout(bekleyen); listele(); ac(liste[0].id); } };
   if (dar.matches) ara.onfocus = () => listeyi(true);
-  $("#suzgec").innerHTML = [["", "Hepsi"], ...Object.entries(TURAD)].map(([k, v]) => `<button type="button" data-tur="${k}" aria-pressed="${!k}">${k ? `<i style="background:${RENK[k]}"></i>` : ""}${v}</button>`).join("");
-  $("#suzgec").onclick = (e) => { const b = e.target.closest("button"); if (b) { tur = b.dataset.tur; listele(); } };
+  $("#suzgec").innerHTML = Object.entries(TURAD).map(([k, v]) => `<button type="button" data-tur="${k}" style="--r: var(--${k})"><svg aria-hidden="true" viewBox="0 0 24 24">${SIMGE[k]}</svg><span>${v}</span><small></small></button>`).join("");
+  $("#suzgec").onclick = (e) => { const b = e.target.closest("button"); if (b) { tur = tur === b.dataset.tur ? "" : b.dataset.tur; listele(); } };
+  function suzgecCiz() { // sayılar, tür dışındaki seçimlere göre
+    const s = {}, eski = tur; tur = ""; for (const t of suzulen()) s[t.tur] = (s[t.tur] || 0) + 1; tur = eski;
+    for (const b of document.querySelectorAll("#suzgec button")) { const n = s[b.dataset.tur] || 0; b.lastElementChild.textContent = n.toLocaleString("tr"); b.disabled = !n && tur !== b.dataset.tur; b.setAttribute("aria-pressed", tur === b.dataset.tur); }
+    $("#temizle").hidden = !(tur || il || yy || ara.value.trim());
+  }
+  $("#temizle").onclick = () => { const i = il; il = ""; tur = ""; yy = 0; ara.value = ""; listele(); if (i) turkiye(); };
   $("#il").innerHTML = `<option value="">Bütün iller</option>` + ILLER.map(([a]) => `<option value="${a}">${a} (${say.get(a)})</option>`).join("");
   function ilSec(ad) { il = ad; listele(); if (ad) ileGit(ad); else turkiye(); }
   $("#il").onchange = (e) => ilSec(e.target.value);
   function listeyi(acik) { document.body.classList.toggle("listeKapali", !acik); const b = $("#listeAc"); b.setAttribute("aria-expanded", acik); b.firstElementChild.textContent = acik ? "Listeyi gizle" : "Listeyi aç"; $("#liste").inert = !acik; }
   $("#listeAc").onclick = () => listeyi(document.body.classList.contains("listeKapali"));
-  function turkiye() { harita && hazir && harita.fitBounds(TURKIYE, { padding: dar.matches ? 6 : { left: document.body.classList.contains("listeKapali") ? 20 : 400, right: 20, top: 40, bottom: 120 }, duration: sakin.matches ? 0 : 1400 }); }
+  function turkiye() { harita && hazir && harita.fitBounds(TURKIYE, { padding: dar.matches ? 6 : { left: document.body.classList.contains("listeKapali") ? 20 : 400, right: 20, top: 40, bottom: 40 }, duration: sakin.matches ? 0 : 1400 }); }
   $("#turkiye").onclick = () => { il = ""; tur = ""; yy = 0; ara.value = ""; listele(); turkiye(); if (dar.matches) listeyi(false); };
   $("#ust a").onclick = (e) => { e.preventDefault(); $("#turkiye").click(); };
   $("#konumum").onclick = () => {
@@ -146,21 +169,22 @@
       () => { b.disabled = false; b.textContent = "Bana en yakın"; uyar("Konum alınamadı. Tarayıcıda konum iznini açıp yeniden deneyin.", 6000); }, { timeout: 12000, maximumAge: 300000 });
   };
 
-  /* ---------- Yüzyıl çizgisi ---------- */
-  const YY = [...new Set(T.map((t) => t.yy).filter((y) => y >= 7))].sort((a, b) => a - b), cagY = []; for (let y = 7; y <= Math.max(...YY); y++) cagY.push(y);
-  $("#yy").innerHTML = `<option value="">Bütün yüzyıllar</option>` + cagY.map((y) => `<option value="${y}">${y}. yüzyıl (${T.filter((t) => t.yy === y).length})</option>`).join("");
-  $("#yy").onchange = (e) => cagSec(+e.target.value || 0);
-  $("#cagSutun").innerHTML = cagY.map((y) => `<button type="button" data-yy="${y}"><i></i><span>${y}</span></button>`).join("");
-  const cagB = [...document.querySelectorAll("#cagSutun button")];
-  function cagCiz() { // sütunlar, yüzyıl dışındaki süzgeçlere göre
-    const s = {}, y2 = yy; yy = 0; for (const t of suzulen()) s[t.yy] = (s[t.yy] || 0) + 1; yy = y2; const en = Math.max(1, ...cagY.map((y) => s[y] || 0));
-    cagB.forEach((b, i) => { const n = s[cagY[i]] || 0; b.firstElementChild.style.height = n ? `${Math.round((6 + 94 * Math.sqrt(n / en)) * (dar.matches ? 0.48 : 0.6))}px` : "2px"; b.setAttribute("aria-pressed", yy === cagY[i]); b.setAttribute("aria-label", `${cagY[i]}. yüzyıl, ${n} kabir`); b.title = `${cagY[i]}. yüzyıl: ${n} kabir`; }); $("#cagSil").hidden = !yy; document.body.classList.toggle("cagli", !!yy);
+  /* ---------- Yüzyıl ---------- */
+  { const n = {}; for (const t of T) n[t.yy] = (n[t.yy] || 0) + 1;
+    $("#yy").innerHTML = `<option value="">Bütün yüzyıllar</option>` + Object.keys(n).map(Number).filter((y) => y >= 7).sort((a, b) => a - b).map((y) => `<option value="${y}">${y}. yüzyıl (${n[y]})</option>`).join(""); }
+  $("#yy").onchange = (e) => { yy = +e.target.value || 0; listele(); };
+
+  /* ---------- Gece ve gündüz ---------- */
+  function temaYaz() { const g = tema === "gece"; document.documentElement.dataset.tema = tema; $("#tema span").textContent = $("#tema").title = g ? "Gündüz görünümüne geç" : "Gece görünümüne geç"; $("meta[name=theme-color]").content = PALET[tema].cubuk; }
+  $("#tema").onclick = () => {
+    tema = tema === "gece" ? "gunduz" : "gece"; Object.assign(RENK, RENKLER[tema]); try { localStorage.setItem("tema", tema); } catch {} temaYaz();
+    if (!harita || !hazir) return harita?.once("style.load", haritaBoya); haritaBoya();
+  };
+  function haritaBoya() { // haritayı yeniden yüklemeden yalnız renkleri değiştirir
+    const s = stil(); harita.getSource("zemin").updateImage({ url: s.sources.zemin.url });
+    for (const k of s.layers) { for (const [a, v] of Object.entries(k.paint || {})) harita.setPaintProperty(k.id, a, v); if (k.id === "ilad") harita.setLayoutProperty("ilad", "text-field", k.layout["text-field"]); }
   }
-  function cagSec(y) { yy = y; listele(); }
-  let oyun = 0; function cagDur() { clearInterval(oyun); oyun = 0; $("#cagOynat").setAttribute("aria-pressed", false); }
-  $("#cagSutun").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; cagDur(); cagSec(yy === +b.dataset.yy ? 0 : +b.dataset.yy); };
-  $("#cagSil").onclick = () => { cagDur(); cagSec(0); };
-  $("#cagOynat").onclick = () => { if (oyun) return cagDur(); $("#cagOynat").setAttribute("aria-pressed", true); if (!il) turkiye(); let i = yy ? cagY.indexOf(yy) : -1; const adim = () => { if (++i >= cagY.length) { cagDur(); return cagSec(0); } cagSec(cagY[i]); }; adim(); oyun = setInterval(adim, 1500); };
+  temaYaz();
 
   /* ---------- Sözler ---------- */
   let SOZ = [], sozNo = 0; const sozYaz = (kap, s) => { kap.querySelector("blockquote").textContent = s.soz; kap.querySelector("figcaption, cite").textContent = (s.eser ? `${s.kim}, ${s.eser}` : s.kim) + (s.anlam ? " (anlamı)" : ""); };
@@ -172,11 +196,19 @@
   const GUVEN = { yapi: ["Yeri doğrulandı", "Türbenin kendisi haritada çizili ya da iki ayrı kaynak aynı yeri gösteriyor."], bina: ["Yeri yapıyla eşleşti", "Kayıtlı nokta, haritadaki küçük bir yapının üzerine ya da hemen yanına düşüyor."], cami: ["Cami veya tekke haziresinde", "Kabir bu yapının içinde ya da bahçesindedir. Tam yerini görevliye sorabilirsiniz."], nokta: ["Tek kaynaktan alındı", "Yeri tek bir kayda dayanıyor; birkaç on metre oynayabilir. Gitmeden önce sokak görüntüsüne bakmanızı öneririz."], mezarlik: ["Kabristan biliniyor, kabir işaretli değil", "Rota sizi kabristana götürür. Kabrin yerini görevliye sormanız gerekir."], koy: ["Yalnız köyü ya da mahallesi biliniyor", "Rota sizi yerleşime götürür. Kabrin yerini oradakilere sormanız gerekir."] };
   const tel = /Android|iPhone|iPad/i.test(navigator.userAgent), elma = /iPhone|iPad|Mac/i.test(navigator.userAgent);
   const rotaBag = ([lon, lat]) => ({ g: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`, a: `https://maps.apple.com/?daddr=${lat},${lon}`, y: `https://yandex.com.tr/harita/?rtext=~${lat},${lon}&rtt=auto`, s: `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lon}` });
+  function fotolar(o, F) { // gerçek fotoğraflar: ileri, geri, bütününü gösterme ve künye
+    const g = kart.querySelector(".gorsel"), im = $("#buyukResim"); let i = 0;
+    g.insertAdjacentHTML("beforeend", `<p class="fotoKunye"></p><div class="fotoDug">${F.length > 1 ? `<button type="button" data-f="-1" aria-label="Önceki fotoğraf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span></span><button type="button" data-f="1" aria-label="Sonraki fotoğraf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>` : ""}<button type="button" data-f="0" aria-label="Fotoğrafın tamamını göster" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>`);
+    const goster = () => { const [kim, lis, lu, kay] = F[i]; im.src = `veri/foto/${o.id}-${i + 1}.webp`; im.alt = `${o.ad}, fotoğraf ${i + 1}`; g.querySelector(".fotoKunye").innerHTML = `Fotoğraf: <a target="_blank" rel="noopener" href="${kacir(kay)}">${kacir(kim)}</a>, ${lu ? `<a target="_blank" rel="noopener" href="${kacir(lu)}">${kacir(lis)}</a>` : kacir(lis)}`; if (F.length > 1) g.querySelector(".fotoDug span").textContent = `${i + 1} / ${F.length}`; };
+    g.querySelector(".fotoDug").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const y = +b.dataset.f; if (y) { i = (i + y + F.length) % F.length; goster(); } else b.setAttribute("aria-pressed", g.classList.toggle("tamami")); };
+    let x0 = null; im.onpointerdown = (e) => (x0 = e.clientX); im.onpointerup = (e) => { const f = e.clientX - x0; if (F.length > 1 && x0 !== null && Math.abs(f) > 40) { i = (i + (f < 0 ? 1 : -1) + F.length) % F.length; goster(); } x0 = null; }; im.draggable = false;
+    goster();
+  }
   async function kartAc(o) {
-    kart.innerHTML = `<div class="gorsel">${o.resim ? `<img alt="${kacir(o.ad)} türbesinin üç boyutlu görünümü" src="${resim(o)}">` : `<i>${kandil(o)}</i>`}<div><h2 id="kartAd">${kacir(o.ad)}</h2><p>${kacir(altYazi(o))}</p></div></div><div class="yazi"><p class="bekle">Bilgiler yükleniyor</p></div><button type="button" class="kapat" aria-label="Kartı kapat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+    kart.innerHTML = `<div class="gorsel">${o.resim ? `<img id="buyukResim" alt="${kacir(o.ad)}, ${o.foto ? "fotoğraf" : "üç boyutlu canlandırma"}" src="${resim(o)}">${o.foto ? "" : `<span class="etiket">Üç boyutlu canlandırma</span>`}` : `<i>${kandil(o)}</i>`}<div><h2 id="kartAd">${kacir(o.ad)}</h2><p>${kacir(altYazi(o))}</p></div></div><div class="yazi"><p class="bekle">Bilgiler yükleniyor</p></div><button type="button" class="kapat" aria-label="Kartı kapat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
     if (!kart.open) kart.showModal(); kart.querySelector(".kapat").onclick = kapat; let t;
     try { [t] = await ayrinti(o); } catch { if (secili === o) kart.querySelector(".yazi").innerHTML = `<p>Bilgiler yüklenemedi. Bağlantınızı kontrol edip kartı yeniden açın.</p>`; return; }
-    if (secili !== o) return; const b = rotaBag(t.konum), y = t.yatanlar, e = t.eserler, gv = GUVEN[t.gv || "yapi"], s = SOZ.find((s) => s.id === t.id) || SOZ.filter((s) => sade(t.ad + t.tamAd).includes(sade(s.kim).split(" ").pop()) && sade(s.kim).split(" ").every((k) => sade(`${t.ad} ${t.tamAd}`).includes(k)))[0];
+    if (secili !== o) return; if (t.foto) fotolar(o, t.foto); const b = rotaBag(t.konum), y = t.yatanlar, e = t.eserler, gv = GUVEN[t.gv || "yapi"], s = SOZ.find((s) => s.id === t.id) || SOZ.filter((s) => sade(t.ad + t.tamAd).includes(sade(s.kim).split(" ").pop()) && sade(s.kim).split(" ").every((k) => sade(`${t.ad} ${t.tamAd}`).includes(k)))[0];
     const yakin = T.filter((q) => q !== o).map((q) => [uzak(o.konum, q.konum), q]).sort((a, b) => a[0] - b[0]).slice(0, 6);
     const komsu = t.komsu && BUL.get(t.komsu), sahneId = o.yaklasik ? komsu?.id : t.id; if (sahneId) kart.querySelector(".gorsel").insertAdjacentHTML("beforeend", `<button type="button" id="gez" class="ana">${o.yaklasik ? "Bulunduğu yeri üç boyutlu gez" : "Türbeyi üç boyutlu gez"}</button>`);
     kart.querySelector(".yazi").innerHTML = `
