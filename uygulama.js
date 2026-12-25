@@ -221,7 +221,7 @@
     const komsu = t.komsu && BUL.get(t.komsu), sahneId = o.yaklasik ? komsu?.id : t.id; if (sahneId) kart.querySelector(".gorsel").insertAdjacentHTML("beforeend", `<button type="button" id="gez" class="ana">${o.yaklasik ? "Bulunduğu yeri üç boyutlu gez" : "Türbeyi üç boyutlu gez"}</button>`);
     kart.querySelector(".yazi").innerHTML = `
       ${t.tamAd ? `<p class="tam">${kacir(t.tamAd)}</p>` : ""}<p class="ozet">${kacir(t.ozet)}</p>
-      <dl>${t.vefat ? `<dt>Vefatı</dt><dd>${kacir(t.vefat)}</dd>` : ""}${t.yol ? `<dt>Yolu</dt><dd>${kacir(t.yol)}</dd>` : ""}<dt>Yeri</dt><dd>${kacir(t.adres || altYazi(o))}</dd>${t.durum ? `<dt>Kabir</dt><dd>${kacir(t.durum)}</dd>` : ""}</dl>
+      <dl>${t.vefat ? `<dt>Vefatı</dt><dd>${kacir(t.vefat)}</dd>` : ""}${t.yol ? `<dt>Yolu</dt><dd>${kacir(t.yol)}</dd>` : ""}<dt>Yeri</dt><dd>${kacir(t.adres ? t.adres.split(", ").filter((x, i, d) => d.indexOf(x) === i).join(", ") : altYazi(o))}</dd>${t.durum ? `<dt>Kabir</dt><dd>${kacir(t.durum)}</dd>` : ""}</dl>
       <div class="yolla"><a class="ana" target="_blank" rel="noopener" href="${elma && tel ? b.a : b.g}">Yol tarifi al</a><button type="button" id="rotaya" aria-pressed="${rota.includes(o.id)}">${rota.includes(o.id) ? "Rotamdan çıkar" : "Rotama ekle"}</button>${navigator.share ? `<button type="button" id="paylas">Paylaş</button>` : ""}</div>
       <p class="baska">Başka haritayla: <a target="_blank" rel="noopener" href="${elma && tel ? b.g : b.a}">${elma && tel ? "Google" : "Apple"}</a><a target="_blank" rel="noopener" href="${b.y}">Yandex</a><a target="_blank" rel="noopener" href="${b.s}">Sokak görüntüsü</a></p>
       ${gv ? `<p class="guven ${t.gv || "yapi"}"><strong>${gv[0]}.</strong> ${kacir(t.konumNotu || gv[1])}</p>` : ""}
