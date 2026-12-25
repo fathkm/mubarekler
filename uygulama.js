@@ -392,12 +392,13 @@
     if (++kopma > 2) { uyar("Bu cihazın ekran kartı üç boyutlu gezinti için şu an yetmiyor. Kartlardan ve haritadan gezmeye devam edebilirsiniz.", 9000); return ac(t.id); }
     hafif = true; setTimeout(() => secili === t && sokagaIn(t), 1200);
   }
-  const betik = (yol) => new Promise((tamam, hata) => { const s = document.createElement("script"); s.src = yol; s.onload = tamam; s.onerror = () => hata(new Error(yol)); document.head.append(s); });
+  const betik = (yol, kez = 0) => new Promise((tamam, hata) => { const s = document.createElement("script"); s.src = yol + (kez ? "?" + kez : ""); s.onload = tamam; s.onerror = () => { s.remove(); kez < 2 ? setTimeout(() => betik(yol, kez + 1).then(tamam, hata), 700 * (kez + 1)) : hata(new Error(yol)); }; document.head.append(s); });
+  const yineDene = async (is, kez = 0) => { try { return await is(kez); } catch (e) { if (kez > 1) throw e; await new Promise((r) => setTimeout(r, 700 * (kez + 1))); return yineDene(is, kez + 1); } }; // telefon bağlantısı bir an kopunca ziyaret düşmesin
   async function sokagaIn(o) {
     perde.hidden = false; const g = perde.querySelector("img"); g.hidden = !o.resim; if (o.resim) g.src = resim(o); $("#perdeAd").textContent = o.ad; hz.textContent = "Sokak hazırlanıyor"; perde.style.setProperty("--ilerleme", "4%"); if (SOZ.length) sozYaz(perde, SOZ[sozNo++ % SOZ.length]); let adim = 0;
     try {
       const [t, D] = await ayrinti(o); if (t.y) t.komsu ||= Object.values(D).filter((q) => q !== t && q.y && q.sahne === t.sahne).map((q) => ({ ad: q.ad, y: q.y, k: [q.kay[0] - t.kay[0], q.kay[1] - t.kay[1]] })).filter((q) => Math.hypot(...q.k) < 100);
-      const [m, veri] = await Promise.all([import("./sahne/sahne.js"), t.sahne ? import("./sahne/kaydir.js").then((k) => k.sahneVerisi(t)) : window.SAHNE?.[t.id] || betik(`veri/sahne/${t.id}.js`)]);
+      const [m, veri] = await Promise.all([yineDene((n) => import("./sahne/sahne.js" + (n ? "?" + n : ""))), t.sahne ? yineDene((n) => import("./sahne/kaydir.js" + (n ? "?" + n : "")).then((k) => k.sahneVerisi(t))) : window.SAHNE?.[t.id] || betik(`veri/sahne/${t.id}.js`)]);
       if (secili !== o) return; $("#sahne").hidden = false;
       if (!sahne) {
         sahne = window.sahne = new m.TurbeSahnesi($("#tuval"), { hafif, koptu });
