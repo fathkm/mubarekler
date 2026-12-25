@@ -139,12 +139,18 @@
     harita.fitBounds([[a, b], [c, d]], { padding: Object.fromEntries(Object.entries(kose()).map(([k, v]) => [k, v + 24])), duration: sakin.matches ? 0 : 1400 });
   }
 
+  /* ---------- Ziyaret defteri: yalnız bu cihazda durur ---------- */
+  let gezdim = {}; try { gezdim = JSON.parse(localStorage.getItem("gezdim") || "{}") || {}; } catch {}
+  const defterYaz = () => { try { localStorage.setItem("gezdim", JSON.stringify(gezdim)); } catch { uyar("Tarayıcınız kayıt tutmaya izin vermiyor. Defter bu oturumda kalır.", 6000); } };
+  const bugun = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
+  const gun = (s) => new Date(s + "T12:00").toLocaleDateString("tr", { day: "numeric", month: "long", year: "numeric" });
+
   /* ---------- Süzme ve liste ---------- */
   function suzulen() { const q = sade($("#ara").value.trim()).split(/\s+/).filter(Boolean); return T.filter((t) => (!tur || t.tur === tur) && (!il || t.il === il) && (!yy || t.yy === yy) && q.every((k) => t.ara.includes(k))); }
   const altYazi = (t) => [t.semt && t.semt !== t.il ? `${t.semt}, ${t.il}` : t.il, t.yy ? `${t.yy}. yüzyıl` : TURAD[t.tur]].join(" · ");
   function satirlar() {
     const L = liste.slice(cizilen, cizilen + 40); cizilen += L.length;
-    $("#sonuclar").insertAdjacentHTML("beforeend", L.map((t) => `<li><button type="button" data-id="${t.id}">${t.resim ? `<img alt="" loading="lazy" width="76" height="58" src="${resim(t, 1)}">` : `<i>${kandil(t)}</i>`}<span><strong>${kacir(t.ad)}</strong><small>${kacir(altYazi(t))}</small></span></button></li>`).join(""));
+    $("#sonuclar").insertAdjacentHTML("beforeend", L.map((t) => `<li><button type="button" data-id="${t.id}">${t.resim ? `<img alt="" loading="lazy" width="76" height="58" src="${resim(t, 1)}">` : `<i>${kandil(t)}</i>`}<span><strong>${kacir(t.ad)}</strong><small>${kacir(altYazi(t))}${gezdim[t.id] ? ` <b class="gezildi">Ziyaret ettim</b>` : ""}</small></span></button></li>`).join(""));
   }
   const ara = $("#ara"), sonuclar = $("#sonuclar"); let bekleyen = 0;
   function listele() {
@@ -175,9 +181,9 @@
   $("#turkiye").onclick = () => { il = ""; tur = ""; yy = 0; ara.value = ""; listele(); turkiye(); if (dar.matches) listeyi(false); };
   $("#ust a").onclick = (e) => { e.preventDefault(); $("#turkiye").click(); };
   $("#konumum").onclick = () => {
-    if (!navigator.geolocation) return uyar("Tarayıcınız konum bilgisini vermiyor.", 5000); const b = $("#konumum"); b.disabled = true; b.textContent = "Konum alınıyor";
-    navigator.geolocation.getCurrentPosition((p) => { b.disabled = false; b.textContent = "Bana en yakın"; const k = [p.coords.longitude, p.coords.latitude], y = T.map((t) => [uzak(k, t.konum), t]).sort((a, b) => a[0] - b[0]).slice(0, 40); liste = y.map((a) => a[1]); cizilen = 0; sonuclar.innerHTML = ""; satirlar(); $("#sayi").textContent = `Size en yakın ${liste.length} kabir. En yakını ${mesafe(y[0][0])}.`; listeyi(true); git(k, 11); },
-      () => { b.disabled = false; b.textContent = "Bana en yakın"; uyar("Konum alınamadı. Tarayıcıda konum iznini açıp yeniden deneyin.", 6000); }, { timeout: 12000, maximumAge: 300000 });
+    if (!navigator.geolocation) return uyar("Tarayıcınız konum bilgisini vermiyor.", 5000); const b = $("#konumum"); b.disabled = true; b.querySelector("span").textContent = "Konum alınıyor";
+    navigator.geolocation.getCurrentPosition((p) => { b.disabled = false; b.querySelector("span").textContent = "Bana en yakın"; const k = [p.coords.longitude, p.coords.latitude], y = T.map((t) => [uzak(k, t.konum), t]).sort((a, b) => a[0] - b[0]).slice(0, 40); liste = y.map((a) => a[1]); cizilen = 0; sonuclar.innerHTML = ""; satirlar(); $("#sayi").textContent = `Size en yakın ${liste.length} kabir. En yakını ${mesafe(y[0][0])}.`; listeyi(true); git(k, 11); },
+      () => { b.disabled = false; b.querySelector("span").textContent = "Bana en yakın"; uyar("Konum alınamadı. Tarayıcıda konum iznini açıp yeniden deneyin.", 6000); }, { timeout: 12000, maximumAge: 300000 });
   };
 
   /* ---------- Yüzyıl ---------- */
@@ -238,8 +244,10 @@
     kart.querySelector(".yazi").innerHTML = `
       ${t.tamAd ? `<p class="tam">${kacir(t.tamAd)}</p>` : ""}<p class="ozet">${kacir(t.ozet)}</p>
       <dl>${t.vefat ? `<dt>Vefatı</dt><dd>${kacir(t.vefat)}</dd>` : ""}${t.yol ? `<dt>Yolu</dt><dd>${kacir(t.yol)}</dd>` : ""}<dt>Yeri</dt><dd>${kacir(t.adres ? t.adres.split(", ").filter((x, i, d) => d.indexOf(x) === i).join(", ") : altYazi(o))}</dd>${t.durum ? `<dt>Kabir</dt><dd>${kacir(t.durum)}</dd>` : ""}</dl>
-      <div class="yolla"><a class="ana" target="_blank" rel="noopener" href="${elma && tel ? b.a : b.g}">Yol tarifi al</a><button type="button" id="rotaya" aria-pressed="${rota.includes(o.id)}">${rota.includes(o.id) ? "Rotamdan çıkar" : "Rotama ekle"}</button>${navigator.share ? `<button type="button" id="paylas">Paylaş</button>` : ""}</div>
+      <div class="yolla"><a class="ana" target="_blank" rel="noopener" href="${elma && tel ? b.a : b.g}">Yol tarifi al</a><button type="button" id="rotaya" aria-pressed="${rota.includes(o.id)}">${rota.includes(o.id) ? "Rotamdan çıkar" : "Rotama ekle"}</button><button type="button" id="gezdimDug" aria-pressed="${!!gezdim[o.id]}">Ziyaret ettim</button>${navigator.share ? `<button type="button" id="paylas">Paylaş</button>` : ""}</div>
       <p class="baska">Başka haritayla: <a target="_blank" rel="noopener" href="${elma && tel ? b.g : b.a}">${elma && tel ? "Google" : "Apple"}</a><a target="_blank" rel="noopener" href="${b.y}">Yandex</a><a target="_blank" rel="noopener" href="${b.s}">Sokak görüntüsü</a></p>
+      <div id="gezNot"></div>
+      ${o.foto ? "" : `<p class="fotoAra">Bu kabrin serbest izinli fotoğrafına henüz ulaşılamadı. Ziyaretçilerin çektikleri: <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${o.ad} ${/türbe|kümbet/i.test(o.ad) ? "" : "türbesi "}${o.semt && o.semt !== o.il ? o.semt.split(",")[0] + " " : ""}${o.il}`)}">Google Haritalar</a><a target="_blank" rel="noopener" href="https://yandex.com.tr/gorsel/search?text=${encodeURIComponent(`${o.ad} türbesi ${o.il}`)}">Yandex Görsel</a></p>`}
       ${gv ? `<p class="guven ${t.gv || "yapi"}"><strong>${gv[0]}.</strong> ${kacir(t.konumNotu || gv[1])}</p>` : ""}
       ${t.ziyaretNotu ? `<p class="not">${kacir(t.ziyaretNotu)}</p>` : ""}
       ${s ? `<figure><blockquote>${kacir(s.soz)}</blockquote><figcaption>${kacir(s.kim)}${s.eser ? `, ${kacir(s.eser)}` : ""}</figcaption></figure>` : ""}
@@ -251,6 +259,8 @@
       <h3>Yakınındaki kabirler</h3><ul class="yakin">${yakin.map(([m, q]) => `<li><button type="button" data-id="${q.id}">${q.resim ? `<img alt="" loading="lazy" src="${resim(q, 1)}">` : `<i>${kandil(q)}</i>`}<strong>${kacir(q.ad)}</strong><small>${mesafe(m)}</small></button></li>`).join("")}</ul>
       ${bolum("Kaynaklar", `<ul class="kaynak">${t.kaynaklar.map(([a, u]) => (/^https?:/.test(u || "") ? `<li><a target="_blank" rel="noopener" href="${kacir(u)}">${kacir(a)}</a></li>` : `<li>${kacir(a)}</li>`)).join("") || "<li>Yeri: OpenStreetMap ve Vikiveri</li>"}</ul>`)}
       ${gorunum(t) ? `<p class="kucuk">Üç boyutlu görünüm: ${kacir(gorunum(t))} Çevredeki evlerin yeri gerçek, cepheleri temsilîdir.</p>` : ""}`;
+    const notCiz = () => { const g = gezdim[o.id], k = $("#gezNot"); $("#gezdimDug").setAttribute("aria-pressed", !!g); k.innerHTML = g ? `<div class="gezNot"><label>Ziyaret günü <input type="date" value="${g.g}" max="${bugun()}"></label><label>Notum <textarea rows="2" maxlength="600" placeholder="Hatırlamak istediğiniz bir şey">${kacir(g.n || "")}</textarea></label></div>` : ""; if (g) { k.querySelector("input").onchange = (e) => { if (e.target.value) g.g = e.target.value; defterYaz(); }; k.querySelector("textarea").oninput = (e) => { g.n = e.target.value; defterYaz(); }; } };
+    notCiz(); $("#gezdimDug").onclick = () => { if (gezdim[o.id]) { if (gezdim[o.id].n && !confirm("Bu ziyaretin notu da silinecek. Defterden çıkarılsın mı?")) return; delete gezdim[o.id]; } else gezdim[o.id] = { g: bugun(), n: "" }; defterYaz(); notCiz(); listele(); };
     if ($("#gez")) $("#gez").onclick = () => (location.hash = `${o.id}/gez`);
     $("#rotaya").onclick = () => { rotaDegis(o.id); const v = rota.includes(o.id); $("#rotaya").setAttribute("aria-pressed", v); $("#rotaya").textContent = v ? "Rotamdan çıkar" : "Rotama ekle"; };
     if ($("#paylas")) $("#paylas").onclick = () => navigator.share({ title: `${o.ad} | Mübarekler`, text: t.ozet, url: location.href }).catch(() => {});
@@ -282,6 +292,22 @@
     k.firstElementChild.open = rotaCiz.acik ?? false; k.firstElementChild.ontoggle = (e) => (rotaCiz.acik = e.target.open);
     k.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.sil) rotaDegis(b.dataset.sil); else if (b.dataset.id) ac(b.dataset.id); else if (b.id === "rotaDiz") { rota = kisalt(L).map((t) => t.id); rotaCiz(); } };
   }
+  /* ---------- Hazır rotalar ve ziyaret defterim ---------- */
+  const defter = $("#defter"); let sekme = "rota", ROTALAR = null;
+  async function defterCiz() {
+    if (!ROTALAR) ROTALAR = await fetch("veri/rotalar.json").then((r) => r.json()).catch(() => []);
+    const G = Object.entries(gezdim).filter(([i]) => BUL.has(i)).sort((a, b) => (a[1].g < b[1].g ? 1 : -1)), ilS = new Set(G.map(([i]) => BUL.get(i).il)).size;
+    for (const b of defter.querySelectorAll("[data-sekme]")) b.setAttribute("aria-pressed", b.dataset.sekme === sekme);
+    $("#defterIc").innerHTML = sekme === "rota" ? `<ul class="rotalar">${ROTALAR.map((r, n) => { const L = r.d.map((i) => BUL.get(i)).filter(Boolean), K = L.find((t) => t.foto) || L[0], m = kisalt(L).reduce((a, t, i, D) => a + (i ? uzak(D[i - 1].konum, t.konum) : 0), 0), g = L.filter((t) => gezdim[t.id]).length; return `<li><img alt="" loading="lazy" src="${resim(K)}"><div><h3>${kacir(r.ad)}</h3><p>${kacir(r.yazi)}</p><p class="kucuk">${kacir(r.yer)} · ${L.length} durak · kuş uçuşu ${mesafe(m)}${g ? ` · ${g} ziyaret edildi` : ""}</p><button type="button" class="ana" data-rota="${n}">Bu rotayı kur</button></div></li>`; }).join("")}</ul>`
+      : G.length ? `<p class="toplam"><b>${G.length}</b> kabir, <b>${ilS}</b> il</p><ul class="gezdiklerim">${G.map(([i, g]) => { const t = BUL.get(i); return `<li><button type="button" data-id="${i}">${t.resim ? `<img alt="" loading="lazy" src="${resim(t, 1)}">` : `<i>${kandil(t)}</i>`}<span><strong>${kacir(t.ad)}</strong><small>${kacir(t.il)} · ${gun(g.g)}</small>${g.n ? `<em>${kacir(g.n)}</em>` : ""}</span></button></li>`; }).join("")}</ul><p class="kucuk">Defter yalnız bu cihazda durur. Tarayıcı verileri silinirse defter de silinir.</p>` : `<p class="bos">Defteriniz henüz boş. Bir türbenin kartında “Ziyaret ettim” düğmesine basınca buraya yazılır; gününü ve notunuzu da ekleyebilirsiniz.</p>`;
+  }
+  $("#defterAc").onclick = async () => { await defterCiz(); defter.showModal(); $("#defterIc").scrollTop = 0; };
+  defter.onclick = (e) => {
+    if (e.target === defter) return defter.close(); const b = e.target.closest("button"); if (!b) return;
+    if (b.classList.contains("kapat")) defter.close(); else if (b.dataset.sekme) { sekme = b.dataset.sekme; defterCiz(); } else if (b.dataset.id) { defter.close(); ac(b.dataset.id); }
+    else if (b.dataset.rota) { if (rota.length && !confirm("Şu anki rotanızın yerine bu rota kurulsun mu?")) return; const L = kisalt(ROTALAR[b.dataset.rota].d.map((i) => BUL.get(i)).filter(Boolean)); rota = L.map((t) => t.id); rotaCiz.acik = !dar.matches; rotaCiz(); defter.close(); if (dar.matches) listeyi(false);
+      if (harita && hazir) harita.fitBounds(L.reduce((k, t) => k.extend(t.konum), new maplibregl.LngLatBounds()), { padding: Object.fromEntries(Object.entries(kose()).map(([k, v]) => [k, v + (k === "right" && !dar.matches ? 380 : 60)])), maxZoom: 14, duration: sakin.matches ? 0 : 1600 }); }
+  };
   function kisalt(L) { // her başlangıçtan en yakın komşu, sonra çaprazları aç
     let en = null; const boy = (R) => R.slice(1).reduce((a, t, i) => a + uzak(R[i].konum, t.konum), 0);
     for (const b of L) { let R = [b], K = L.filter((t) => t !== b); while (K.length) { const s = R.at(-1), y = K.reduce((a, t) => (uzak(s.konum, t.konum) < uzak(s.konum, a.konum) ? t : a)); R.push(y); K = K.filter((t) => t !== y); }
