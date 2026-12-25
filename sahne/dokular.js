@@ -294,7 +294,7 @@ export function zeminDesenleri() {
   };
   yap("asfalt", 9, 512, [116, 112, 106], 1, (x, n, r) => { for (let i = 0; i < 5; i++) { x.fillStyle = `rgba(50,50,54,${0.12 + r() * 0.16})`; x.fillRect(r() * n * 0.7, r() * n * 0.7, 40 + r() * 140, 30 + r() * 90); } }, 20);
   yap("zemin", 11, 512, [172, 163, 146], 2, null, 24);
-  yap("cim", 13, 512, [104, 112, 72], 3, (x, n, r) => { for (let i = 0; i < 5200; i++) { x.strokeStyle = `hsla(${70 + r() * 32},${30 + r() * 20}%,${26 + r() * 26}%,.5)`; const X = r() * n, Y = r() * n; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + (r() - 0.5) * 5, Y - 4 - r() * 5); x.stroke(); } }, 40);
+  yap("cim", 13, 512, [92, 106, 58], 3, (x, n, r) => { for (let i = 0; i < 5200; i++) { x.strokeStyle = `hsla(${70 + r() * 32},${30 + r() * 20}%,${26 + r() * 26}%,.5)`; const X = r() * n, Y = r() * n; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + (r() - 0.5) * 5, Y - 4 - r() * 5); x.stroke(); } }, 40);
   yap("toprak", 12, 512, [112, 116, 74], 4, (x, n, r) => { for (let i = 0; i < 3200; i++) { x.fillStyle = `hsla(${44 + r() * 46},28%,${24 + r() * 30}%,.45)`; x.fillRect(r() * n, r() * n, 2 + r() * 4, 1 + r() * 3); } }, 40);
   yap("kaldirim", 3.2, 256, [168, 163, 154], 5, null, 14);
   yap("tasDoseme", 3, 256, [142, 136, 127], 6, null, 12);

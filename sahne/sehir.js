@@ -404,7 +404,7 @@ export class Sehir {
     const cok = (p) => { x.beginPath(); p.forEach(([a, b], i) => (i ? x.lineTo(a, -b) : x.moveTo(a, -b))); x.closePath(); }, hat = (p) => { x.beginPath(); p.forEach(([a, b], i) => (i ? x.lineTo(a, -b) : x.moveTo(a, -b))); };
     const kirsal = this.t.kirsal || this.t.id === "kirklar-sultan" || this.t.id === "hz-yusa"; x.fillStyle = kirsal ? S.toprak : S.kaldirim; x.fillRect(mx - yari, -my - yari, 2 * yari, 2 * yari); if (!kirsal) { x.globalAlpha = 0.55; x.fillStyle = S.zemin; x.fillRect(mx - yari, -my - yari, 2 * yari, 2 * yari); x.globalAlpha = 1; }
     for (const [p, o] of this.v.uzakYesil) { cok(ikili(p)); x.fillStyle = o ? S.toprak : S.cim; x.globalAlpha = 0.9; x.fill(); x.globalAlpha = 1; }
-    for (const [k, p] of this.alanlar) { cok(p); x.fillStyle = S[{ mezarlik: "toprak", orman: "toprak", cim: "cim", saha: "saha", otopark: "asfalt" }[k]] || "#4d9db0"; x.fill(); if (k === "cim") { x.strokeStyle = "rgba(205,198,184,.9)"; x.lineWidth = 0.3; x.stroke(); } }
+    for (const [k, p] of this.alanlar) { cok(p); x.fillStyle = S[{ mezarlik: "cim", orman: "toprak", cim: "cim", saha: "saha", otopark: "asfalt" }[k]] || "#4d9db0"; x.fill(); if (k === "cim") { x.strokeStyle = "rgba(205,198,184,.9)"; x.lineWidth = 0.3; x.stroke(); } }
     // Binaların dibindeki yumuşak gölge
     x.save(); x.shadowColor = "rgba(24,18,10,.75)"; x.shadowBlur = (2.6 * px) / (2 * yari); x.fillStyle = "#57503f"; x.beginPath(); // hepsi tek seferde: bina bina gölgelemek saniyeler alıyordu
     for (const q of [...this.binalar.map((b) => b.p), ...(this.taban ? [this.taban.p] : [])]) { let al = 0; for (let i = 0, j = q.length - 1; i < q.length; j = i++) al += q[j][0] * q[i][1] - q[i][0] * q[j][1]; (al < 0 ? [...q].reverse() : q).forEach(([a, b], i) => (i ? x.lineTo(a, -b) : x.moveTo(a, -b))); x.closePath(); } x.fill(); x.restore();
@@ -466,7 +466,15 @@ export class Sehir {
     O.forEach((p, i) => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [a, b] of p) { x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); } const n = Math.min(ak[i] / 95, (7500 * ak[i]) / T); for (let k = 0, d = 0; k < n && d < n * 8; d++) { const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0); if (Math.max(Math.abs(x), Math.abs(y)) < R || Math.hypot(x, y) > yari * 0.97 || !icinde(p, x, y) || this.suda(x, y)) continue; A.uzak.push([x, y, 0.8 + r() * 0.7]); k++; } });
     // Hareketli araçların güzergâhları
     const hat = this.yollar.filter((y) => /primary$|secondary$|tertiary$|trunk$/.test(y.tur) && !y.alan).map((y) => { let L = 0; const s = [0]; for (let i = 1; i < y.p.length; i++) s.push((L += Math.hypot(y.p[i][0] - y.p[i - 1][0], y.p[i][1] - y.p[i - 1][1]))); return { p: y.p, s, L, en: y.en }; }).filter((h) => h.L > 45);
-    return { agac: A, tas, lamba, araba, ot, hat };
+    // Otlar: türbeye yakın yerde sık, uzaklaştıkça seyrek gerçek ot sapları
+    const cr = rasgele(97), cimen = [], CN = this.cimenSay || 15000; for (let i = 0; i < CN * 5 && cimen.length < CN; i++) { const a = cr() * 6.283, q = cr() ** 0.72 * 62, x = m[0] + Math.cos(a) * q, y = m[1] + Math.sin(a) * q, k = this.yerde(x, y), v = cr(); if ((k === 3 || k === 5 || (k === 4 && v < 0.45) || (kirsal && !k && v < 0.8)) && !this.bina(x, y) && !this.suda(x, y) && q > this.yari + 1.2 && !(this.asil?.alan || []).some(([c, p]) => c !== "mezarlik" && c !== "cim" && icinde(p, x, y))) cimen.push([x, y, 0.55 + cr() * 0.75, cr()]); }
+    // Bugünkü mezarlar: mermer çerçeveli, kıbleye dik, sıra sıra. İstanbul'un eski hazirelerinde Osmanlı taşları ağır basar.
+    const yeni = []; let eski = tas; if (this.t.y && tas.length) {
+      const [bo, en] = this.t.konum.map((q) => (q * Math.PI) / 180), kb = 0.6948, kl = 0.3738, kz = Math.atan2(Math.sin(kb - bo), Math.cos(en) * Math.tan(kl) - Math.sin(en) * Math.cos(kb - bo)), K = [Math.sin(kz), Math.cos(kz)], U = [-K[1], K[0]], pay = /^(İstanbul|Edirne)$/.test(this.t.il || "") ? 0.3 : /^Bursa$/.test(this.t.il || "") ? 0.55 : 0.86, dolu = new Set();
+      eski = []; for (const q of tas) { if (cr() > pay) { eski.push(q); continue; } const a = q[0] * U[0] + q[1] * U[1], b = q[0] * K[0] + q[1] * K[1], i = Math.round(a / 2.9), j = Math.round(b / 1.75), k = i + "_" + j; if (dolu.has(k)) continue; dolu.add(k); if (Math.sin(i * 1.7 + j * 0.31) + Math.sin(j * 0.9 - i * 0.6) + cr() * 1.6 < 0.35) continue; const x = U[0] * (i * 2.9 + (cr() - 0.5) * 0.3) + K[0] * j * 1.75, y = U[1] * (i * 2.9 + (cr() - 0.5) * 0.3) + K[1] * j * 1.75; if (this.yerde(x, y) === 3 && !this.bina(x, y) && Math.hypot(x - m[0], y - m[1]) > this.yari + 3.4) yeni.push([x, y, Math.atan2(U[1], U[0]), cr()]); }
+      eski = eski.filter((q) => { const a = q[0] * U[0] + q[1] * U[1], b = q[0] * K[0] + q[1] * K[1]; return !dolu.has(Math.round(a / 2.9) + "_" + Math.round(b / 1.75)); });
+    }
+    return { agac: A, tas: eski, yeni, cimen, lamba, araba, ot: ot.filter((q) => Math.hypot(q[0] - m[0], q[1] - m[1]) > 48), hat };
   }
 
   // Türbeyi en iyi gören kamera konumu

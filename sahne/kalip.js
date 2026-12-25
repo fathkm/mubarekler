@@ -32,14 +32,15 @@ function coz(S, y, o, ad, komsular) {
 function sil1(d, b) { const A = Math.abs(alan(d.p)); if (d.tip === "cephe") return false; if (!b.ad && b.A < A * 0.7 && uz(b.m, d.m) < d.ap + (d.y.rev ? 5 : 1.5)) return true; return (icinde(d.p, ...b.m) && b.A < A * 3) || (icinde(b.p, ...d.m) && (b.A < A * (b.ad || b.tur || d.tip === "acik" ? 2 : 5) || (b.tur === "turbe" && b.A < A * 6))); }
 
 function disYap(S, d, ic) {
-  const { y, p, m, H } = d, [ad, r0] = MAL[y.mal] || MAL.kesme, r = ad === "tugla" && y.r && (y.kulah || y.tg) ? tuglaRenk(y.r) : renk(y.r || r0), g = (d.g = S.h(...m) + (y.kot ?? 0.28)), mr = renk("#e9e4d8");
+  const { y, p, m, H } = d, [ad, r0] = MAL[y.mal] || MAL.kesme, pd = y.nis ? ofset(p, NIS) : p, r = ad === "tugla" && y.r && (y.kulah || y.tg) ? tuglaRenk(y.r) : renk(y.r || r0), g = (d.g = S.h(...m) + (y.kot ?? 0.28)), mr = renk("#e9e4d8");
   if (d.tip === "acik") return acikYap(S, d); if (d.tip === "cephe") return cepheLevha(S, d); if (d.tip === "baldaken") return baldaken(S, d);
-  temel(S, ad, ofset(p, 0.14), g, r); S.b("mermer").duz(ofset(p, 0.14), null, g + 0.01, mr); S.silme(ad, p, g + 0.02, 0.5, 0.1, r);
-  d.yuz.forEach((f) => cepheYap(S, ad, f.a, f.b, g, H, ic ? f.ac.map((q) => (q.iz === "kapi" ? { ...q, iz: "yok" } : q)) : f.ac, { r, kalin: KAL, cam: !ic, uv: ad === "almasik" || ad === "lambri" ? 0.5 : 0.25 }));
+  temel(S, ad, ofset(pd, 0.14), g, r); S.b("mermer").duz(ofset(pd, 0.14), null, g + 0.01, mr); S.silme(ad, pd, g + 0.02, 0.5, 0.1, r);
+  if (y.nis) nisYap(S, d, pd, ad, r, g); const [gad, gr] = y.nis ? [(MAL[y.nis.mal] || MAL.kesme)[0], renk(y.nis.r || (MAL[y.nis.mal] || MAL.kesme)[1])] : [ad, r]; // nişli cephede asıl duvar nişin içindeki yüzdür
+  d.yuz.forEach((f) => cepheYap(S, gad, f.a, f.b, g, H, ic ? f.ac.map((q) => (q.iz === "kapi" ? { ...q, iz: "yok" } : q)) : f.ac, { r: gr, kalin: KAL, cam: !ic, uv: gad === "almasik" || ad === "lambri" ? 0.5 : 0.25 }));
   if (ic) for (const f of d.yuz) for (const q of f.ac) if (q.iz !== "kapi") S.kutu("camI", [f.a[0] + f.u[0] * q.x - f.N[0] * 0.36, f.a[1] + f.u[1] * q.x - f.N[1] * 0.36], f.u, g + q.y, q.w, 0.012, q.h - 0.04);
   if (y.kose) p.forEach((q, i) => { const c = [q[0] + (q[0] - m[0]) * 0.012, q[1] + (q[1] - m[1]) * 0.012]; S.kademe("mermer", c, [[0.26, g], [0.26, g + 0.4], [0.2, g + 0.5], [0.2, g + H - 0.6], [0.28, g + H - 0.45], [0.28, g + H - 0.2]], 14, mr); });
-  if (!y.pen?.tek && H > 6 && !y.cevre) S.silme("mermer", p, g + 3.25, 0.13, 0.07, mr);
-  if (y.sac) { S.silme("duz", p, g + H - 0.1, 0.12, y.sac, renk("#8a6446")); S.silme("kursun", p, g + H + 0.02, 0.1, y.sac + 0.05); } else for (const [a, h, c] of [[-0.5, 0.14, 0.1], [-0.2, 0.2, 0.2], [0, 0.18, 0.34], [0.18, 0.14, 0.42]]) S.silme(y.mal === "lambri" ? "duz" : "mermer", p, g + H + a, h, c, mr);
+  if (!y.pen?.tek && H > 6 && !y.cevre && !y.nis) S.silme("mermer", pd, g + 3.25, 0.13, 0.07, mr);
+  if (y.sac) { S.silme("duz", pd, g + H - 0.1, 0.12, y.sac, renk("#8a6446")); S.silme("kursun", p, g + H + 0.02, 0.1, y.sac + 0.05); } else for (const [a, h, c] of [[-0.5, 0.14, 0.1], [-0.2, 0.2, 0.2], [0, 0.18, 0.34], [0.18, 0.14, 0.42]]) S.silme(y.mal === "lambri" ? "duz" : y.sm ? ad : "mermer", pd, g + H + a, h, c, y.sm ? r : mr);
   if (d.tip === "cati") { const k = d.k, ad2 = y.cat || "kursun", dik4 = Math.abs(alan(p)) / (k.L * k.W) > 0.86; if (dik4) S.kirma({ m: k.m, u: k.u, L: k.L, W: k.W }, g + H + 0.28, { ad: ad2, tasma: 0.42, egim: y.egim || 0.46, baca: false }); else { const t = p.map((q) => q), Y = S.b(ad2), T = [...m, g + H + 0.3 + d.ap * 0.6], o = ofset(t, 0.42); o.forEach((a, i) => { const b = o[(i + 1) % o.length], L = uz(a, b) / 2.4; Y.dort([...a, g + H + 0.28], [...b, g + H + 0.28], T, T, [0, 0, L, 0, L / 2, 1.5, L / 2, 1.5]); }); } d.tepe = g + H + 2.4; }
   else if (y.kulah) kumbet(S, d, ic, ad, r);
   else if (y.kubMal) { // kurşunsuz, taş ya da tuğla örme soğan kubbe (Zeynel Bey)
@@ -55,7 +56,16 @@ function disYap(S, d, ic) {
   if (y.cevre) cevreRevak(S, d, g, y.cevre); const f = d.yuz[d.oi], kp = d.kp;
   if (y.rev && !y.cevre) S.revak([kp[0], kp[1]], f.N, g, Math.min(f.L - 0.2, y.rev * 2.8), y.revd || 2.9, y.rev, Math.min(H - 0.8, 4.6), y.revk !== 0);
   if (ic || y.rev) for (let i = 0; i < 2; i++) S.kutu("mermer", [kp[0] + f.N[0] * ((y.cevre ? 3.2 : y.rev ? (y.revd || 2.9) + 0.6 : 0.28) + i * 0.32), kp[1] + f.N[1] * ((y.cevre ? 3.2 : y.rev ? (y.revd || 2.9) + 0.6 : 0.28) + i * 0.32)], f.u, g - 1.2, 2.2 + i * 0.5, 0.5, 1.2 - i * 0.14, mr);
-  if (ad !== "lambri" || ic) S.levha(d.ad.toLocaleUpperCase("tr"), [kp[0] + f.N[0] * 0.08 + f.u[0] * 1.35 * (f.L > 4 ? 1 : 0), kp[1] + f.N[1] * 0.08 + f.u[1] * 1.35 * (f.L > 4 ? 1 : 0)], f.N, f.L > 4 ? g + 1.35 : g + 2.85, 0.95, f.L > 4 ? 0.52 : 0.36, "#f1ede2", "#2f2a22");
+  if (ad !== "lambri" || ic) S.levha(d.ad.toLocaleUpperCase("tr"), [kp[0] + f.N[0] * (y.nis ? 0.03 + (f.L > 4 ? NIS : 0) : 0.08) + f.u[0] * 1.35 * (f.L > 4 ? 1 : 0), kp[1] + f.N[1] * (y.nis ? 0.03 + (f.L > 4 ? NIS : 0) : 0.08) + f.u[1] * 1.35 * (f.L > 4 ? 1 : 0)], f.N, f.L > 4 ? g + 1.35 : g + 2.85, 0.95, f.L > 4 ? 0.52 : 0.36, "#f1ede2", "#2f2a22");
+}
+// Sağır kemerler: duvarın önüne, kemer yerleri boş bırakılmış ikinci bir yüz örülür. y.nis: { w, h, y, t, n, mal, r }  (w: yüz genişliğine oran)
+const NIS = 0.18;
+function nisYap(S, d, pd, ad, r, g) {
+  const { y, H } = d, q = y.nis; d.yuz.forEach((f, i) => { const a = pd[i], b = pd[(i + 1) % pd.length], L = uz(a, b), n = q.n || 1, kay = (L - f.L) / 2, ara = L / n, w = Math.min(ara - 0.5, ara * (q.w || 0.62)), y0 = q.y ?? 0.6, h = Math.min(q.h || H - 1.6, H - y0 - 0.4), D = []; if (f.kapali) return cepheYap(S, ad, a, b, g, H, [], { r, kalin: NIS, cam: false });
+    if (L > 1.5) for (let j = 0; j < n; j++) D.push({ x: (j + 0.5) * ara, w, y: y0, h, t: q.t || "sivri", c: null, iz: "yok" });
+    for (const k of f.ac) { const x = k.x + kay, cg = k.c ? k.cg || 0.16 : 0, sol = x - k.w / 2 - cg, sag = x + k.w / 2 + cg, alt = k.y - cg, ust = k.y + k.h + cg, N = D.find((e) => e.iz === "yok" && sag > e.x - e.w / 2 && sol < e.x + e.w / 2 && ust > e.y && alt < e.y + e.h); // pencere nişin içindeyse niş onu kapsayacak kadar büyür
+      if (N) { N.w = Math.min(ara - 0.3, Math.max(N.w, 2 * Math.max(N.x - sol, sag - N.x) + 0.1)); if (alt < N.y) { N.h += N.y - Math.max(0.002, alt); N.y = Math.max(0.002, alt); } if (ust > N.y + N.h - N.w * 0.5) N.h = Math.min(H - N.y - 0.3, ust - N.y + N.w * 0.5); } else D.push({ x, w: k.w + 2 * cg, y: Math.max(0.002, alt), h: ust - Math.max(0.002, alt), t: k.t, c: null, iz: "bos" }); }
+    cepheYap(S, ad, a, b, g, H, D, { r, kalin: NIS, cam: false, uv: ad === "almasik" || ad === "tugla" ? 0.5 : 0.25 }); });
 }
 // Anadolu kümbeti: içeride kubbe, dışarıda sivri külah. Çokgen gövdede külah gövdeye oturur, kare gövdede araya sekizgen kasnak girer.
 function kumbet(S, d, ic, ad, r) {
