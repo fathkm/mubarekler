@@ -144,3 +144,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 @media (max-width: 760px) { #araclar #konumum { width: 40px; padding: 0; } #konumum svg { display: block; width: 22px; margin: auto; } #konumum span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 #ust::after { content: ""; position: absolute; z-index: -1; inset: -12px -16px -8px -18px; border: 1px solid var(--hat); border-radius: 22px; background: var(--cam); box-shadow: var(--golge); opacity: 0; transition: opacity .4s; } #ust.yakinda::after { opacity: 1; }
 @media (max-width: 760px) { #ust::after { inset: calc(-14px - env(safe-area-inset-top)) -20px -34px -20px; border-radius: 0 0 26px 26px; border-width: 0 0 1px; } }
+/* Sözler: haritanın her yerinde okunsun diye düz zeminli levha */
+#soz { left: 388px; right: 0; display: flex; justify-content: center; text-shadow: none; bottom: 40px; } .listeKapali #soz { left: 0; }
+#soz > div { max-width: min(760px, calc(100% - 48px)); padding: 17px 34px 15px; border: 1px solid var(--hat); border-radius: 22px; background: var(--levha); box-shadow: var(--golge); }
+#soz blockquote { font-size: 27px; line-height: 1.22; } #soz figcaption { margin-top: 8px; }
+:root { --levha: #fbfdfc; } :root[data-tema=gece] { --levha: #0b2438; }
+@media (max-width: 1100px) { #soz blockquote { font-size: 23px; } #soz > div { padding: 14px 24px 12px; } }
+@media (max-width: 760px) { #soz, .listeKapali #soz { left: 0; right: 0; } #soz > div { max-width: calc(100% - 28px); padding: 12px 18px 11px; border-radius: 18px; } #soz blockquote { font-size: 20px; } }
