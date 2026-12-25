@@ -39,7 +39,7 @@
   let harita = null;
   try { harita = window.maplibregl && new maplibregl.Map({
     container: "harita", bounds: TURKIYE, fitBoundsOptions: { padding: dar.matches ? 6 : { left: 400, right: 20, top: 40, bottom: 120 } }, minZoom: 2.6, maxZoom: 19, maxPitch: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, fadeDuration: 120, antialias: false,
-    pixelRatio: Math.min(devicePixelRatio || 1, 2), maxBounds: [[x0 - 16, y0 - 6], [x1 + 4, y1 + 5]], attributionControl: { compact: true },
+    pixelRatio: Math.min(devicePixelRatio || 1, 2), maxBounds: dar.matches ? [[x0 - 12, y0 - 17], [x1 + 12, y1 + 15]] : [[x0 - 16, y0 - 6], [x1 + 4, y1 + 5]], attributionControl: { compact: true },
     locale: { "NavigationControl.ZoomIn": "Yaklaştır", "NavigationControl.ZoomOut": "Uzaklaştır", "AttributionControl.ToggleAttribution": "Harita kaynakları" },
     style: {
       version: 8, glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
@@ -160,7 +160,7 @@
   let oyun = 0; function cagDur() { clearInterval(oyun); oyun = 0; $("#cagOynat").setAttribute("aria-pressed", false); }
   $("#cagSutun").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; cagDur(); cagSec(yy === +b.dataset.yy ? 0 : +b.dataset.yy); };
   $("#cagSil").onclick = () => { cagDur(); cagSec(0); };
-  $("#cagOynat").onclick = () => { if (oyun) return cagDur(); $("#cagOynat").setAttribute("aria-pressed", true); let i = yy ? cagY.indexOf(yy) : -1; const adim = () => { if (++i >= cagY.length) { cagDur(); return cagSec(0); } cagSec(cagY[i]); }; adim(); oyun = setInterval(adim, 1500); };
+  $("#cagOynat").onclick = () => { if (oyun) return cagDur(); $("#cagOynat").setAttribute("aria-pressed", true); if (!il) turkiye(); let i = yy ? cagY.indexOf(yy) : -1; const adim = () => { if (++i >= cagY.length) { cagDur(); return cagSec(0); } cagSec(cagY[i]); }; adim(); oyun = setInterval(adim, 1500); };
 
   /* ---------- Sözler ---------- */
   let SOZ = [], sozNo = 0; const sozYaz = (kap, s) => { kap.querySelector("blockquote").textContent = s.soz; kap.querySelector("figcaption, cite").textContent = (s.eser ? `${s.kim}, ${s.eser}` : s.kim) + (s.anlam ? " (anlamı)" : ""); };
