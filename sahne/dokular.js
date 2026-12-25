@@ -1,13 +1,23 @@
 // Kaplamaların ana çizimi burada; yüzey gerçekliği foto.js içindeki fotoğraf dokularından gelir.
 import * as THREE from "three";
-import { isle } from "./foto.js";
+import { isle, unutulacak } from "./foto.js";
 
 export const rasgele = (t) => () => { t |= 0; t = (t + 0x6d2b79f5) | 0; let x = Math.imul(t ^ (t >>> 15), 1 | t); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
 const tuval = (w, h = w) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d", { willReadFrequently: true })]; };
 export { tuval };
 
-export function doku(c, { renk = true, tekrar = true, aniso = 8 } = {}) {
-  const t = new THREE.CanvasTexture(c);
+/* Telefonda bellek: kaplamalar yarı ölçüye iner, ekran kartına gidince çizim tuvali boşaltılır.
+   tam: ölçüsü korunur; canli: sonradan yeniden çizilir, dokunulmaz */
+const sirada = [];
+export function daralt(sinir = 512) {
+  for (const [t, tam] of sirada.splice(0)) {
+    let c = t.image; if (!c?.getContext) continue; const b = Math.max(c.width, c.height);
+    if (!tam && b > sinir) { const k = sinir / b, y = document.createElement("canvas"); y.width = Math.max(4, Math.round(c.width * k)); y.height = Math.max(4, Math.round(c.height * k)); const x = y.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, y.width, y.height); t.image = c = y; } else if (!tam) continue;
+    t.onUpdate = () => { t.onUpdate = null; c.width = c.height = 1; };
+  }
+}
+export function doku(c, { renk = true, tekrar = true, aniso = 8, tam = false, canli = false } = {}) {
+  const t = new THREE.CanvasTexture(c); if (!canli) sirada.push([t, tam]);
   if (renk) t.colorSpace = THREE.SRGBColorSpace;
   if (tekrar) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.anisotropy = aniso;
@@ -238,7 +248,7 @@ Object.assign(CEPHE, {
     x.fillStyle = "rgba(60,70,80,.28)"; for (let i = 0; i < 18; i++) { x.fillRect(i * s, 0, 2, n); x.fillRect(0, i * s, n, 2); } for (let i = 0; i < 300; i++) { x.fillStyle = `rgba(90,80,60,${r() * 0.07})`; x.fillRect(r() * n, r() * n, 20 + r() * 90, 20 + r() * 90); } return new THREE.MeshStandardMaterial({ map: doku(c, { aniso: 16 }), roughness: 0.2, metalness: 0, vertexColors: true });
   }
 });
-const hazir = {};
+const hazir = {}; unutulacak(() => { for (const k in hazir) delete hazir[k]; sirada.length = 0; });
 // Her kaplamaya hangi fotoğraf, hangi ölçüyle işlenecek
 const K12 = [12, 12.2], FOTO = {
   apartman: ["siva", { uv: K12, guc: 0.9, kabart: 0.7, doy: 0.4 }], kamu: ["siva", { uv: K12, guc: 0.9, kabart: 0.7, doy: 0.5 }], modern: ["puruzlu", { uv: K12, guc: 0.55, kabart: 0.4, doy: 0.2 }], dukkan: ["puruzlu", { uv: [12, 3.2], guc: 0.6, kabart: 0.4, doy: 0.3 }], ahsap: ["ahsap", { uv: K12, guc: 0.45, kabart: 0.35, doy: 0.2, cevir: true }], tas: ["puruzlu", { uv: K12, guc: 0.9, kabart: 0.9, doy: 0.5 }],

@@ -256,7 +256,7 @@
   const kart = $("#kart"), paragraf = (d) => d.map((p) => `<p>${kacir(p)}</p>`).join(""), bolum = (b, ic) => (ic ? `<h3>${b}</h3>${ic}` : "");
   const gorunum = (t) => t.gorunum || (t.y && { foto: "Türbenin sınırı haritadan, biçimi fotoğraflardan alındı. Süslemeler benzetmedir, birebir kopya değildir." + (t.y.ickay ? "" : " İçinin fotoğrafına bakılmadı; iç düzeni döneminin üslubunda bir canlandırmadır."), harita: "Türbenin yeri ve sınırı gerçektir. Fotoğrafına henüz ulaşılamadığı için yüksekliği, cephesi ve içi döneminin üslubunda bir canlandırmadır.", yok: "Yapının bugünkü görünüşü doğrulanmadı. Gördüğünüz biçim temsilîdir." }[t.y.kay]);
   const GUVEN = { yapi: ["Yeri doğrulandı", "Türbenin kendisi haritada çizili ya da iki ayrı kaynak aynı yeri gösteriyor."], bina: ["Yeri yapıyla eşleşti", "Kayıtlı nokta, haritadaki küçük bir yapının üzerine ya da hemen yanına düşüyor."], cami: ["Cami veya tekke haziresinde", "Kabir bu yapının içinde ya da bahçesindedir. Tam yerini görevliye sorabilirsiniz."], nokta: ["Tek kaynaktan alındı", "Yeri tek bir kayda dayanıyor; birkaç on metre oynayabilir. Gitmeden önce sokak görüntüsüne bakmanızı öneririz."], mezarlik: ["Kabristan biliniyor, kabir işaretli değil", "Rota sizi kabristana götürür. Kabrin yerini görevliye sormanız gerekir."], koy: ["Yalnız köyü ya da mahallesi biliniyor", "Rota sizi yerleşime götürür. Kabrin yerini oradakilere sormanız gerekir."] };
-  const tel = /Android|iPhone|iPad/i.test(navigator.userAgent), elma = /iPhone|iPad|Mac/i.test(navigator.userAgent);
+  const tel = /Android|iPhone|iPad/i.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1), elma = /iPhone|iPad|Mac/i.test(navigator.userAgent);
   const rotaBag = ([lon, lat]) => ({ g: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`, a: `https://maps.apple.com/?daddr=${lat},${lon}`, y: `https://yandex.com.tr/harita/?rtext=~${lat},${lon}&rtt=auto`, s: `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lon}` });
   function fotolar(o, F) { // gerçek fotoğraflar: ileri, geri, bütününü gösterme ve künye
     const g = kart.querySelector(".gorsel"), im = $("#buyukResim"); let i = 0;
@@ -386,22 +386,29 @@
   }
 
   /* ---------- 3D sokak sahnesi ---------- */
-  let sahne = null, hafif = /[?&]hafif/.test(location.search) || (tel && (navigator.deviceMemory || 4) <= 4), kopma = 0; const perde = $("#perde"), hz = $("#hazirlik");
+  let sahne = null, hafif = /[?&]hafif/.test(location.search), kopma = 0; const perde = $("#perde"), hz = $("#hazirlik");
+  // Telefonda sayfa bellek yüzünden kapanırsa iz kalır; sonraki açılışta en hafif düzene geçilir
+  const iz = { al: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, koy: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* gizli pencere */ } } };
+  let cep = tel ? +(iz.al("mb-cep") || 1) : 0, cokme = null;
+  if (iz.al("mb-gezide")) { cokme = iz.al("mb-gezide"); iz.koy("mb-gezide"); if (tel) { if (cep < 2) iz.koy("mb-cep", cep = 2); else cep = 3; } }
+  addEventListener("pagehide", () => iz.koy("mb-gezide")); document.addEventListener("visibilitychange", () => iz.koy("mb-gezide", document.visibilityState === "visible" && secili && (sahneAcik || !perde.hidden) ? secili.id : null));
   function koptu() { // ekran kartı belleği yetmedi: daha hafif ayarla baştan kur, olmazsa karta dön
-    const t = secili; console.info("3B görüntü kesildi, hafif ayarla yeniden kuruluyor"); sahne?.yokEt(); sahne = window.sahne = null; sahnedenCik(); if (!t) return;
-    if (++kopma > 2) { uyar("Bu cihazın ekran kartı üç boyutlu gezinti için şu an yetmiyor. Kartlardan ve haritadan gezmeye devam edebilirsiniz.", 9000); return ac(t.id); }
-    hafif = true; setTimeout(() => secili === t && sokagaIn(t), 1200);
+    const t = secili; console.info("3B görüntü kesildi, hafif ayarla yeniden kuruluyor"); iz.koy("mb-gezide");
+    sahne?.yokEt(); sahne = window.sahne = null; sahnedenCik(); if (!t) return;
+    if (++kopma > 2 || cep > 1) { uyar("Bu cihazın ekran kartı üç boyutlu gezinti için şu an yetmiyor. Kartlardan ve haritadan gezmeye devam edebilirsiniz.", 9000); return ac(t.id); }
+    hafif = true; if (tel) iz.koy("mb-cep", cep = 2); setTimeout(() => secili === t && sokagaIn(t), 1200);
   }
   const betik = (yol, kez = 0) => new Promise((tamam, hata) => { const s = document.createElement("script"); s.src = yol + (kez ? "?" + kez : ""); s.onload = tamam; s.onerror = () => { s.remove(); kez < 2 ? setTimeout(() => betik(yol, kez + 1).then(tamam, hata), 700 * (kez + 1)) : hata(new Error(yol)); }; document.head.append(s); });
   const yineDene = async (is, kez = 0) => { try { return await is(kez); } catch (e) { if (kez > 1) throw e; await new Promise((r) => setTimeout(r, 700 * (kez + 1))); return yineDene(is, kez + 1); } }; // telefon bağlantısı bir an kopunca ziyaret düşmesin
   async function sokagaIn(o) {
+    if (cep > 2 && cokme === o.id) { cokme = null; cep = 2; uyar("Üç boyutlu gezinti bu telefonu zorladı ve sayfa kapandı. Bilgi kartından devam edebilirsiniz.", 9000); return ac(o.id); } iz.koy("mb-gezide", o.id);
     perde.hidden = false; const g = perde.querySelector("img"); g.hidden = !o.resim; if (o.resim) g.src = resim(o); $("#perdeAd").textContent = o.ad; hz.textContent = "Sokak hazırlanıyor"; perde.style.setProperty("--ilerleme", "4%"); if (SOZ.length) sozYaz(perde, SOZ[sozNo++ % SOZ.length]); let adim = 0;
     try {
       const [t, D] = await ayrinti(o); if (t.y) t.komsu ||= Object.values(D).filter((q) => q !== t && q.y && q.sahne === t.sahne).map((q) => ({ ad: q.ad, y: q.y, k: [q.kay[0] - t.kay[0], q.kay[1] - t.kay[1]] })).filter((q) => Math.hypot(...q.k) < 100);
       const [m, veri] = await Promise.all([yineDene((n) => import("./sahne/sahne.js" + (n ? "?" + n : ""))), t.sahne ? yineDene((n) => import("./sahne/kaydir.js" + (n ? "?" + n : "")).then((k) => k.sahneVerisi(t))) : window.SAHNE?.[t.id] || betik(`veri/sahne/${t.id}.js`)]);
       if (secili !== o) return; $("#sahne").hidden = false;
       if (!sahne) {
-        sahne = window.sahne = new m.TurbeSahnesi($("#tuval"), { hafif, koptu });
+        sahne = window.sahne = new m.TurbeSahnesi($("#tuval"), { hafif, cep: Math.min(cep, 2), koptu });
         sahne.donHaber = (v) => $("#don").setAttribute("aria-pressed", v);
         sahne.kipHaber = (k) => { $("#yuru").textContent = k === "yuru" ? "Yukarıdan bak" : "Sokakta yürü"; $("#sahne").classList.toggle("yuruyor", k === "yuru"); };
         $("#zaman").innerHTML = Object.entries(m.ZAMAN).map(([k, z]) => `<button type="button" data-zaman="${k}" aria-pressed="${k === sahne.an}">${z.ad}</button>`).join("");
@@ -419,9 +426,9 @@
       $("#sahne").classList.remove("yuruyor"); $("#yuru").textContent = "Sokakta yürü"; $("#sahneAd").textContent = o.ad;
       if (!(await sahne.ac(t, t.sahne ? veri : window.SAHNE[t.id], (m) => { hz.textContent = m + " hazırlanıyor"; perde.style.setProperty("--ilerleme", `${Math.min(96, 8 + ++adim * 11)}%`); })) || secili !== o || !location.hash.endsWith("/gez")) return;
       sahneAcik = true; document.body.classList.add("sahnede"); $("#sahne").classList.add("acik"); perde.hidden = true; harita?.stop();
-    } catch (e) { console.error(e); if (secili !== o) return; uyar("Üç boyutlu görünüm açılamadı. Bilgi kartından devam edebilirsiniz.", 7000); ac(o.id); }
+    } catch (e) { console.error(e); if (secili !== o) return; uyar(/WebGL/.test(e?.message) ? "Tarayıcı üç boyutlu görüntüyü geçici olarak durdurdu. Sayfayı yenileyip yeniden deneyin." : "Üç boyutlu görünüm açılamadı. Bağlantınızı kontrol edip yeniden deneyin.", 9000); ac(o.id); }
   }
-  function sahnedenCik() { sahneAcik = false; perde.hidden = true; document.body.classList.remove("sahnede"); $("#sahne").classList.remove("acik"); $("#sahne").hidden = true; sahne?.kapat(); }
+  function sahnedenCik() { iz.koy("mb-gezide"); sahneAcik = false; perde.hidden = true; document.body.classList.remove("sahnede"); $("#sahne").classList.remove("acik"); $("#sahne").hidden = true; sahne?.kapat(); }
   $("#sahneGeri").onclick = kapat; $("#sahneBilgi").onclick = () => secili && ac(secili.id);
 
   if (dar.matches) listeyi(false); listele(); rotaCiz(); adres();

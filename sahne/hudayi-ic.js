@@ -2,7 +2,7 @@
 // p: girişten içeri (güneydoğu), q: cami duvarından bahçeye (kuzeydoğu). Harim 8,80 x 7,40 m.
 import * as THREE from "three";
 import { doku, gurultu, rasgele, tuval } from "./dokular.js";
-import { isle } from "./foto.js";
+import { isle, unutulacak } from "./foto.js";
 import { cepheYap, renk, B } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
 
@@ -62,7 +62,7 @@ const CIZ = {
   }
 };
 
-let onbellek = null;
+let onbellek = null; unutulacak(() => (onbellek = null));
 export function icMalzeme() {
   if (onbellek) return onbellek; const S = THREE.DoubleSide, t = (ad, ...a) => doku(CIZ[ad](...a)), D = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, side: S, roughness: 0.85, ...o }), kd = t("kadife");
   const cam = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, side: S, transparent: true, depthWrite: false, roughness: 0.06, metalness: 0, ...o });

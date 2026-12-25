@@ -2,20 +2,22 @@
 import * as THREE from "three";
 
 const KOK = new URL("../doku/", import.meta.url).href;
-let bilgi = null, soz = null;
+let bilgi = null, soz = null, olcu = 1024;
+export const fotoOlcu = (n) => (olcu = n); // telefonda 512
 const depo = {}, D = {};
 
 const resim = (ad, kez = 0) => new Promise((tamam, hata) => { const i = new Image(); i.onload = () => tamam(i); i.onerror = () => (kez < 3 ? setTimeout(() => resim(ad, kez + 1).then(tamam, hata), 400 * 2 ** kez) : hata(new Error("doku yok: " + ad))); i.src = KOK + ad + ".webp" + (kez ? "?" + kez : ""); });
 async function yap(ad, renk, ek = {}) {
-  const t = new THREE.Texture(await resim(ad)); if (renk) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = ek.kart ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = ek.kart ? 4 : 8; t.needsUpdate = true; return t;
+  let r = await resim(ad); if (olcu < 1024 && Math.max(r.width, r.height) > olcu) { const k = olcu / Math.max(r.width, r.height), c = document.createElement("canvas"); c.width = Math.round(r.width * k); c.height = Math.round(r.height * k); const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(r, 0, 0, c.width, c.height); r = c; }
+  const t = new THREE.Texture(r); if (renk) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = ek.kart ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = ek.kart ? 4 : 8; t.needsUpdate = true; return t;
 }
 const YUZEY = ["siva", "puruzlu", "tas", "moloz", "kiremit", "ahsap", "mermer", "kadife", "hali", "kabuk"], KART = ["y_cinar", "y_ihlamur", "y_cam", "y_servi", "y_ot"], ZEMIN = 6;
 
 // Zemin katmanları tek dizide: doku birimi sayısı sınırlı
 function dizi(L, renk) {
-  const n = 1024, v = new Uint8Array(n * n * 4 * L.length), c = document.createElement("canvas"); c.width = c.height = n; const x = c.getContext("2d", { willReadFrequently: true });
+  const n = olcu, v = new Uint8Array(n * n * 4 * L.length), c = document.createElement("canvas"); c.width = c.height = n; const x = c.getContext("2d", { willReadFrequently: true });
   L.forEach((r, i) => { x.drawImage(r, 0, 0, n, n); v.set(x.getImageData(0, 0, n, n).data, i * n * n * 4); });
-  const t = new THREE.DataArrayTexture(v, n, n, L.length); t.format = THREE.RGBAFormat; if (renk) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t;
+  const t = new THREE.DataArrayTexture(v, n, n, L.length); t.format = THREE.RGBAFormat; if (renk) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; t.onUpdate = () => { t.onUpdate = null; t.image.data = null; }; return t;
 }
 export const fotoYukle = () => (soz ||= (async () => {
   bilgi = await (await fetch(KOK + "bilgi.json")).json(); const z = Array.from({ length: ZEMIN }, (_, i) => i), is = [];
@@ -24,6 +26,9 @@ export const fotoYukle = () => (soz ||= (async () => {
   is.push(Promise.all(z.map((i) => resim(`z${i}_r`))).then((L) => (depo.zr = dizi(L, true))), Promise.all(z.map((i) => resim(`z${i}_n`))).then((L) => (depo.zn = dizi(L, false))));
   await Promise.all(is);
 })().catch((e) => { soz = null; throw e; }));
+// Görüntü kopunca eski ekran kartı belleğine bağlı ne varsa unutulur; yeni sahne baştan hazırlar
+const unut = [() => { soz = null; for (const o of [depo, D]) for (const k in o) delete o[k]; }];
+export const unutulacak = (f) => unut.push(f), hepsiniUnut = () => unut.forEach((f) => f());
 export const foto = (ad) => depo[ad];
 export const zeminBilgi = () => Array.from({ length: ZEMIN }, (_, i) => bilgi["z" + i]);
 

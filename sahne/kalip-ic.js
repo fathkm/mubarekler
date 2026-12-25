@@ -1,6 +1,7 @@
 // TÜRBE KALIBI, İÇ MEKÂN: duvar kaplaması, kubbe geçişi, sandukalar, kandilli avize, ışık
 import * as THREE from "three";
 import { doku, rasgele, tuval } from "./dokular.js";
+import { unutulacak } from "./foto.js";
 import { cepheYap, renk, B, uz, ofset, icinde } from "./yapi.js";
 import { icMalzeme, rumi, semse, yaslandir } from "./hudayi-ic.js";
 import { cubuk } from "./hudayi.js";
@@ -32,7 +33,7 @@ function pusideCiz(zemin, sirma, kir) {
   for (const [v, h] of [[0.012, 9], [0.03, 4], [0.152, 4], [0.17, 9]]) x.fillRect(0, Y(v), n, h); for (let i = 0; i < 8; i++) { const X = i * 128 + 64; x.save(); x.translate(X, Y(0.045)); x.fillRect(-2, -34, 4, 34); for (const e of [-1, 1]) { x.beginPath(); x.moveTo(0, -8); x.quadraticCurveTo(e * 34, -22, e * 30, -52); x.quadraticCurveTo(e * 14, -30, 0, -8); x.fill(); } x.beginPath(); x.moveTo(0, -34); x.bezierCurveTo(-26, -40, -20, -76, -20, -92); x.lineTo(-8, -72); x.lineTo(0, -98); x.lineTo(8, -72); x.lineTo(20, -92); x.bezierCurveTo(20, -76, 26, -40, 0, -34); x.fill(); x.restore(); x.lineWidth = 4; x.beginPath(); x.moveTo(X, Y(0.045)); x.bezierCurveTo(X + 30, Y(0.13), X + 98, Y(0.13), X + 128, Y(0.045)); x.stroke(); } for (let i = 0; i < 64; i++) x.fillRect(i * 16 + 5, Y(0.012), 5, 12);
   for (let i = 0; i < 4; i++) for (const [v, k] of [[0.27, 0], [0.4, 1], [0.6, 1], [0.73, 0]]) { const X = (i + (k ? 0.5 : 0)) * 256 + 64, y = Y(v); x.save(); x.translate(X, y); if (v > 0.5) x.rotate(Math.PI); for (let q = 0; q < 6; q++) { x.save(); x.rotate((q / 6) * 6.2832); x.beginPath(); x.ellipse(0, -17, 6, 15, 0, 0, 7); x.fill(); x.restore(); } x.beginPath(); x.moveTo(0, 34); x.lineTo(5, 48); x.lineTo(0, 62); x.lineTo(-5, 48); x.fill(); x.restore(); } return c;
 }
-let onb = null;
+let onb = null; unutulacak(() => (onb = null));
 export function kIcMalzeme() {
   const M = icMalzeme(); if (onb) return onb; const D = (o) => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.85, ...o }); m.onBeforeCompile = (h) => { h.fragmentShader = h.fragmentShader.replace("#include <lights_fragment_begin>", THREE.ShaderChunk.lights_fragment_begin.replace("#if ( NUM_HEMI_LIGHTS > 0 )", "#if 0")); }; return m; }, t = (a) => doku(CIZ[a]());
   Object.assign(M, { icCini: D({ map: t("icCini"), roughness: 0.22 }), icCini2: D({ map: t("icCini2"), roughness: 0.22 }), icBordur: D({ map: t("icBordur"), roughness: 0.25 }), icSiva: D({ map: t("icSiva"), roughness: 0.95 }), icKalem: D({ map: t("icKalem"), roughness: 0.92 }), icPano: D({ map: t("icPano"), roughness: 0.8 }), icPusY: D({ map: doku(pusideCiz("#17513a", "#d2b768", "#2f7a57")), roughness: 0.92 }), icPusS: D({ map: doku(pusideCiz("#1a1d27", "#c9b26a", "#39415a")), roughness: 0.92 }), icPusB: D({ map: doku(pusideCiz("#5f1a22", "#d2b768", "#8c3a40")), roughness: 0.92 }), icSarik: D({ color: "#f2efe6", roughness: 0.95 }), icRevzen: D({ color: "#fff4dc", emissive: "#ffe9c0", emissiveIntensity: 0.9 }) }); return (onb = M);
