@@ -73,6 +73,7 @@ const cokgen = (m, r, n, faz = 0) => Array.from({ length: n }, (_, i) => { const
 const YOL = { motorway: 11, trunk: 10, primary: 9, secondary: 8, tertiary: 7, primary_link: 6, secondary_link: 5.5, tertiary_link: 5, trunk_link: 6, residential: 5.6, unclassified: 5.4, living_street: 4.6, service: 3.6, busway: 6, pedestrian: 5, footway: 2.1, steps: 2.4, path: 1.4, track: 2.8, cycleway: 1.8 };
 const ARABA_YOLU = /motorway|trunk|primary|secondary|tertiary|residential|unclassified|living|service|busway/;
 
+let DESEN; // zemin desenleri türbeden türbeye değişmez
 export class Sehir {
   constructor(v, t) {
     this.v = v; this.t = t; this.y = {}; let s = 7; for (const c of t.id) s = (s * 31 + c.charCodeAt(0)) | 0; this.r = rasgele(s);
@@ -396,7 +397,7 @@ export class Sehir {
 
   /* ---- Zemin resmi ---- */
   zemin(px, yari, mx = 0, my = 0, sinif = false) { // sinif: renk yerine zeminin cinsi (fotoğraf katmanı) çizilir
-    const [c, x] = tuval(px), D = (this.desen ||= zeminDesenleri()), P = (ad) => { const [k, m] = D[ad], p = x.createPattern(k, "repeat"); p.setTransform(new DOMMatrix().scale(m / k.width)); return p; }, S = {}; for (const k in D) S[k] = P(k);
+    const [c, x] = tuval(px), D = (DESEN ||= zeminDesenleri()), P = (ad) => { const [k, m] = D[ad], p = x.createPattern(k, "repeat"); p.setTransform(new DOMMatrix().scale(m / k.width)); return p; }, S = {}; for (const k in D) S[k] = P(k);
     if (sinif) { const T = { asfalt: "#00ffff", zemin: "#000000", cim: "#0000ff", toprak: "#ffff00", kaldirim: "#00ff00", tasDoseme: "#ff0000", yaprakYer: "#ffff00" }, var1 = new Set(); for (const k in S) var1.add((S[k] = T[k] || "#000000")); // yalnız cins renkleri geçer, çizgi ve gölge süsleri düşer
       for (const oz of ["fillStyle", "strokeStyle", "shadowColor"]) { const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, oz); Object.defineProperty(x, oz, { set(v) { d.set.call(this, oz !== "shadowColor" && var1.has(v) ? v : "rgba(0,0,0,0)"); }, get() { return d.get.call(this); } }); } }
     x.setTransform(px / (2 * yari), 0, 0, px / (2 * yari), px / 2 - (mx * px) / (2 * yari), px / 2 + (my * px) / (2 * yari)); // y ekseni aşağı = güney
@@ -405,7 +406,8 @@ export class Sehir {
     for (const [p, o] of this.v.uzakYesil) { cok(ikili(p)); x.fillStyle = o ? S.toprak : S.cim; x.globalAlpha = 0.9; x.fill(); x.globalAlpha = 1; }
     for (const [k, p] of this.alanlar) { cok(p); x.fillStyle = S[{ mezarlik: "toprak", orman: "toprak", cim: "cim", saha: "saha", otopark: "asfalt" }[k]] || "#4d9db0"; x.fill(); if (k === "cim") { x.strokeStyle = "rgba(205,198,184,.9)"; x.lineWidth = 0.3; x.stroke(); } }
     // Binaların dibindeki yumuşak gölge
-    x.save(); x.shadowColor = "rgba(24,18,10,.75)"; x.shadowBlur = (2.6 * px) / (2 * yari); x.fillStyle = "#57503f"; for (const b of this.binalar) { cok(b.p); x.fill(); } if (this.taban) { cok(this.taban.p); x.fill(); } x.restore();
+    x.save(); x.shadowColor = "rgba(24,18,10,.75)"; x.shadowBlur = (2.6 * px) / (2 * yari); x.fillStyle = "#57503f"; x.beginPath(); // hepsi tek seferde: bina bina gölgelemek saniyeler alıyordu
+    for (const q of [...this.binalar.map((b) => b.p), ...(this.taban ? [this.taban.p] : [])]) { let al = 0; for (let i = 0, j = q.length - 1; i < q.length; j = i++) al += q[j][0] * q[i][1] - q[i][0] * q[j][1]; (al < 0 ? [...q].reverse() : q).forEach(([a, b], i) => (i ? x.lineTo(a, -b) : x.moveTo(a, -b))); x.closePath(); } x.fill(); x.restore();
     x.lineCap = x.lineJoin = "round"; const ar = this.yollar.filter((y) => ARABA_YOLU.test(y.tur) && !y.alan), ya = this.yollar.filter((y) => !ARABA_YOLU.test(y.tur) || y.alan);
     for (const y of ar) if (y.tur !== "service") { hat(y.p); x.strokeStyle = "rgba(60,54,46,.55)"; x.lineWidth = y.en + 3.7; x.stroke(); x.strokeStyle = S.kaldirim; x.lineWidth = y.en + 3.4; x.stroke(); }
     for (const y of ya) { const s = y.tur === "path" || y.tur === "track" ? S.zemin : y.tas || y.tur === "pedestrian" || y.tur === "steps" ? S.tasDoseme : S.kaldirim; if (y.alan) { cok(y.p); x.fillStyle = s; x.fill(); } else { hat(y.p); x.strokeStyle = "rgba(60,54,46,.35)"; x.lineWidth = y.en + 0.3; x.stroke(); x.strokeStyle = s; x.lineWidth = y.en; x.stroke(); } }

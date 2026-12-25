@@ -252,7 +252,7 @@ export const hazirCepheler = () => Object.entries(hazir);
 export function zeminDesenleri() {
   const D = {}, yap = (ad, m, n, taban, tohum, ek, kontrast = 26) => {
     const [c, x] = tuval(n), g = gurultu(n, tohum, [[4, 0.5], [16, 0.6], [64, 0.7], [128, 0.6]]), o = x.createImageData(n, n);
-    for (let i = 0; i < n * n; i++) { const v = (g[i] - 0.5) * 2 * kontrast; o.data.set([taban[0] + v, taban[1] + v, taban[2] + v * 0.85, 255], i * 4); }
+    for (let i = 0; i < n * n; i++) { const v = (g[i] - 0.5) * 2 * kontrast; const k = i * 4; o.data[k] = taban[0] + v; o.data[k + 1] = taban[1] + v; o.data[k + 2] = taban[2] + v * 0.85; o.data[k + 3] = 255; }
     x.putImageData(o, 0, 0); ek?.(x, n, rasgele(tohum + 1)); D[ad] = [c, m];
   };
   yap("asfalt", 9, 512, [116, 112, 106], 1, (x, n, r) => { for (let i = 0; i < 5; i++) { x.fillStyle = `rgba(50,50,54,${0.12 + r() * 0.16})`; x.fillRect(r() * n * 0.7, r() * n * 0.7, 40 + r() * 140, 30 + r() * 90); } }, 20);
@@ -273,11 +273,11 @@ export function zeminDesenleri() {
 /* Su yüzeyi için dikişsiz dalga normalleri */
 export function dalga() {
   const n = 256, g = gurultu(n, 55, [[6, 1], [12, 0.7], [24, 0.45], [48, 0.2]]), [c, x] = tuval(n), o = x.createImageData(n, n);
-  for (let i = 0; i < n * n; i++) { const v = (1 - Math.abs(g[i] * 2 - 1)) * 255; o.data.set([v, v, v, 255], i * 4); }
+  for (let i = 0; i < n * n; i++) { const v = (1 - Math.abs(g[i] * 2 - 1)) * 255; const k = i * 4; o.data[k] = o.data[k + 1] = o.data[k + 2] = v; o.data[k + 3] = 255; }
   x.putImageData(o, 0, 0); return doku(normal(c, 5), { renk: false });
 }
 export function ayrinti() {
   const n = 512, g = gurultu(n, 91, [[8, 0.5], [32, 0.7], [128, 1], [256, 0.9]]), [c, x] = tuval(n), o = x.createImageData(n, n);
-  for (let i = 0; i < n * n; i++) { const v = 128 + (g[i] - 0.5) * 330; o.data.set([v, v, v, 255], i * 4); }
+  for (let i = 0; i < n * n; i++) { const v = 128 + (g[i] - 0.5) * 330; const k = i * 4; o.data[k] = o.data[k + 1] = o.data[k + 2] = v; o.data[k + 3] = 255; }
   x.putImageData(o, 0, 0); return doku(c, { renk: false });
 }
