@@ -24,7 +24,7 @@ export class SahneGecisi extends Pass {
     this.q2 = M(`uniform sampler2D tA; uniform vec2 uY; varying vec2 vUv; void main(){ vec2 c=texture2D(tA,vUv).rg; float s=c.r*1.2,w=1.2; for(int i=-3;i<=3;i++){ if(i==0) continue; vec2 q=texture2D(tA,vUv+uY*float(i)).rg; float k=exp(-abs(q.g-c.g)*(900./(1.+c.g*40.)))*(1.-abs(float(i))*.18); s+=q.r*k; w+=k; } gl_FragColor=vec4(s/w,c.g,0.,1.); }`, this.ub);
     this.uc = { tR: { value: this.h.texture }, tA: { value: null }, uAo: { value: 1 }, uSis: { value: 0 } };
     // Gölge tam siyaha değil sıcak bir koyuya gider; uzakta sise karışır
-    this.q3 = M("uniform sampler2D tR,tA; uniform float uAo,uSis; varying vec2 vUv; void main(){ vec4 c=texture2D(tR,vUv); vec2 a=texture2D(tA,vUv).rg; float g=mix(1.,a.r,uAo*(1.-smoothstep(.45,1.,a.g))); c.rgb*=mix(vec3(g*g*.15+g*.85),vec3(g),vec3(.0,.5,1.)); float l=dot(c.rgb,vec3(.2126,.7152,.0722)); c.rgb=max(mix(vec3(l),c.rgb,1.16),0.); c.rgb*=pow(max(l,1e-4)/.22,.16)*1.12; gl_FragColor=c; }", this.uc);
+    this.q3 = M("uniform sampler2D tR,tA; uniform float uAo,uSis; varying vec2 vUv; void main(){ vec4 c=texture2D(tR,vUv); vec2 a=texture2D(tA,vUv).rg; float g=mix(1.,a.r,uAo*(1.-smoothstep(.45,1.,a.g))); c.rgb*=mix(vec3(g*g*.15+g*.85),vec3(g),vec3(.0,.5,1.)); float l=dot(c.rgb,vec3(.2126,.7152,.0722)); c.rgb=max(mix(vec3(l),c.rgb,1.1),0.); c.rgb*=pow(max(l,1e-4)/.22,.16)*1.12; gl_FragColor=c; }", this.uc);
   }
   setSize(w, h) { this.h.setSize(w, h); const a = Math.max(2, w >> 1), b = Math.max(2, h >> 1); this.a.setSize(a, b); this.b.setSize(a, b); this.u.uPx.value.set(1 / w, 1 / h).multiplyScalar(2); }
   render(g, yaz) {

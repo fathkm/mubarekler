@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mübarekler: Türbeler Haritası</title>
 <meta name="description" content="Türkiye'deki sahabe, evliya ve padişah türbelerini haritada gezin, üç boyutlu ziyaret edin, ziyaret rotanızı çıkarın.">
-<meta name="theme-color" content="#a8d5dc">
+<meta name="theme-color" content="#74b4c6">
 <script>try { document.documentElement.dataset.tema = localStorage.getItem("tema") === "gece" ? "gece" : "gunduz" } catch { document.documentElement.dataset.tema = "gunduz" }
-document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: `veri/zemin${document.documentElement.dataset.tema === "gece" ? "" : "-acik"}.webp`, fetchPriority: "high" }));</script>
+document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "fetch", crossOrigin: "", href: `veri/zemin${document.documentElement.dataset.tema === "gece" ? "" : "-acik"}.webp` }));</script>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071826'/%3E%3Cpath d='M16 5v4M10 12h12l-2 3c3 2 4 5 2 8l-3 3h-6l-3-3c-2-3-1-6 2-8z' fill='%23ffd58a' stroke='%23ffd58a' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +48,7 @@ document.head.append(Object.assign(document.createElement("link"), { rel: "prelo
 
 <div id="araclar">
   <button id="turkiye" type="button">Bütün Türkiye</button>
+  <button id="egik" type="button" aria-pressed="false">Eğik bak</button>
   <button id="konumum" type="button">Bana en yakın</button>
   <button id="tema" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><g class="gunes"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></g><path class="ay" d="M20 14.6A8.4 8.4 0 0 1 9.4 4 8.4 8.4 0 1 0 20 14.6z"/></svg><span class="gizli"></span></button>
 </div>
@@ -73,7 +74,7 @@ document.head.append(Object.assign(document.createElement("link"), { rel: "prelo
   </div>
   <p id="yardim">Yürümek için W A S D veya ok tuşları, bakmak için sürükleyin. Shift ile hızlanın.</p>
   <div id="yon" role="group" aria-label="Yürüme düğmeleri"><button type="button" data-yon="i" aria-label="İleri">▲</button><button type="button" data-yon="l" aria-label="Sola">◀</button><button type="button" data-yon="g" aria-label="Geri">▼</button><button type="button" data-yon="r" aria-label="Sağa">▶</button></div>
-  <p id="kunye">© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıcıları</a>, OpenFreeMap, Microsoft bina haritası, AWS Terrain Tiles</p>
+  <p id="kunye">© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıcıları</a>, OpenFreeMap, Microsoft bina haritası, AWS Terrain Tiles, <a target="_blank" rel="noopener" href="https://s2maps.eu">Sentinel-2 cloudless – EOX</a>, gök: Poly Haven</p>
 </section>
 <div id="perde" role="status" hidden><img alt=""><div><p id="perdeAd"></p><blockquote></blockquote><cite></cite><p id="hazirlik"></p><i></i></div></div>
 <p id="uyari" role="alert" hidden></p>

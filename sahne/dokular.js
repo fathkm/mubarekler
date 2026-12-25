@@ -64,6 +64,7 @@ class Levha {
     for (let i = 0; i < (this.w * this.h) / 9000; i++) { const X = this.r() * this.w, Y = this.r() * this.h, H = 20 + this.r() * 90, q = this.x.createLinearGradient(0, Y, 0, Y + H); q.addColorStop(0, `rgba(50,42,32,${guc * 0.5})`); q.addColorStop(1, "rgba(50,42,32,0)"); this.x.fillStyle = q; this.x.fillRect(X, Y, 1 + this.r() * 3, H); }
   }
   bitir(guc = 3, ek = {}) {
+    { const { width: w, height: h } = this.pc, a = this.p.getImageData(0, 0, w, h), y = this.yc.getContext("2d").getImageData(0, 0, w, h).data; for (let i = 0; i < y.length; i += 4) a.data[i] = y[i]; this.p.putImageData(a, 0, 0); } // kırmızı kanal: yükseklik (pencere derinliği)
     const p = doku(this.pc, { renk: false });
     return new THREE.MeshStandardMaterial({ map: doku(this.c), normalMap: doku(normal(this.yc, guc), { renk: false }), roughnessMap: p, metalnessMap: p, metalness: 1, roughness: 1, emissiveMap: doku(this.ec), emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true, ...ek });
   }
@@ -244,7 +245,33 @@ const K12 = [12, 12.2], FOTO = {
   cami: ["tas", { uv: [12, 10.4], guc: 1, kabart: 1.1, doy: 0.55 }], kesme: ["tas", { uv: [4, 4], guc: 1, kabart: 1.1, doy: 0.55 }], siva: ["siva", { uv: [4, 4], guc: 0.75, kabart: 0.4, doy: 0.4 }], mermer: ["puruzlu", { uv: [4, 4], guc: 0.5, kabart: 0.3, doy: 0.25, dik: false }],
   kiremit: ["kiremit", { uv: [2.4, 2.4], guc: 1, kabart: 1.5, doy: 0.75, dik: false }], moloz: ["moloz", { uv: [3, 3], guc: 1, kabart: 1.6, doy: 0.9 }], tugla: ["puruzlu", { uv: [2, 2], guc: 0.8, kabart: 0.7, doy: 0.4 }], almasik: ["moloz", { uv: [2, 2], guc: 0.95, kabart: 1.3, doy: 0.7 }], lambri: ["ahsap", { uv: [2, 2], guc: 0.4, kabart: 0.35, doy: 0.2, cevir: true, dik: false }], ahsapTavan: ["ahsap", { uv: [2, 2], guc: 0.8, kabart: 0.6, doy: 0.6, dik: false }]
 };
-export const cephe = (ad) => { if (!hazir[ad]) { hazir[ad] = CEPHE[ad](); if (FOTO[ad]) isle(hazir[ad], ...FOTO[ad]); } return hazir[ad]; };
+// Pencereler ve sövelere gerçek derinlik: bakış ışını yükseklik haritasında yürür, güneşin gölgesi de oyuğa düşer
+const DERIN = { apartman: [12, 12.4, 0.24], ahsap: [12, 12.4, 0.13], tas: [12, 12.4, 0.3], modern: [12, 12.4, 0.2], kamu: [12, 12.4, 0.26], cami: [12, 12.4, 0.36], dukkan: [12, 3.1, 0.22] }; let derinlikVar = false;
+export const derinligiAc = (v) => (derinlikVar = v);
+function oy(m, [bx, by, dr]) {
+  const eski = m.onBeforeCompile, key = m.customProgramCacheKey;
+  m.onBeforeCompile = (h, g) => {
+    eski?.call(m, h, g); let f = h.fragmentShader; h.uniforms.uOy = { value: new THREE.Vector3(1 / bx, 1 / by, dr) };
+    f = f.replace("#include <uv_pars_fragment>", "#include <uv_pars_fragment>\nvec2 hamUv(){ return vMapUv; } uniform vec3 uOy; vec2 gUv,gX,gY; float gGol,gDer;\n#define vMapUv gUv\n#define vNormalMapUv gUv\n#define vRoughnessMapUv gUv\n#define vMetalnessMapUv gUv\n#define vEmissiveMapUv gUv");
+    f = f.replace("#include <clipping_planes_fragment>", `#include <clipping_planes_fragment>
+      gUv=hamUv(); gX=dFdx(gUv); gY=dFdy(gUv); gGol=1.; gDer=0.;
+      { float uz=length(vViewPosition), D=uOy.z*(1.-smoothstep(70.,150.,uz)); if(D>.004){
+        vec3 p=-vViewPosition, N=normalize(vNormal), a=dFdx(p), b=dFdy(p), bp=cross(b,N), ap=cross(N,a), T=normalize(bp*gX.x+ap*gY.x), B=normalize(bp*gX.y+ap*gY.y), V=p/uz;
+        float vn=max(-dot(V,N),.16); vec2 ad=vec2(dot(V,T),dot(V,B))/vn*D*uOy.xy, u0=gUv; const float n=14.; float t=0.,y=0.,ot=0.,oy_=0.;
+        for(float i=0.;i<n;i++){ y=clamp((.5-textureGrad(roughnessMap,u0+ad*t,gX,gY).r)*3.7,0.,1.); if(y<=t) break; ot=t; oy_=y; t+=1./n; }
+        float k=t>0.?clamp((oy_-ot)/max((oy_-ot)+(t-y),1e-4),0.,1.):0.; t=mix(ot,t,k); gUv=u0+ad*t; gDer=t;
+        #if NUM_DIR_LIGHTS > 0
+        vec3 L=directionalLights[0].direction; float ln=dot(L,N); if(t>.06&&ln>.02){ vec2 g=vec2(dot(L,T),dot(L,B))/max(ln,.12)*D*uOy.xy; float e=0.; for(float i=1.;i<=7.;i++){ float s=t*(1.-i/7.5); e=max(e,s-clamp((.5-textureGrad(roughnessMap,gUv+g*(t-s),gX,gY).r)*3.7,0.,1.)); } gGol=1.-smoothstep(.02,.16,e); }
+        #endif
+      } }`);
+    f = f.replace("#include <map_fragment>", THREE.ShaderChunk.map_fragment + "\ndiffuseColor.rgb*=1.-gDer*.22;").replace("#include <roughnessmap_fragment>", THREE.ShaderChunk.roughnessmap_fragment).replace("#include <metalnessmap_fragment>", THREE.ShaderChunk.metalnessmap_fragment).replace("#include <emissivemap_fragment>", THREE.ShaderChunk.emissivemap_fragment).replace("#include <normal_fragment_maps>", THREE.ShaderChunk.normal_fragment_maps);
+    f = f.replace(/texture2D\(\s*(map|normalMap|roughnessMap|metalnessMap|emissiveMap)\s*,\s*(\w+)\s*\)/g, "textureGrad($1,$2,gX,gY)");
+    f = f.replace("#include <lights_fragment_begin>", THREE.ShaderChunk.lights_fragment_begin.replace("getDirectionalLightInfo( directionalLight, directLight );", "getDirectionalLightInfo( directionalLight, directLight ); directLight.color*=gGol;"));
+    h.fragmentShader = f;
+  };
+  m.customProgramCacheKey = () => (key ? key.call(m) : "") + "oy"; return m;
+}
+export const cephe = (ad) => { if (!hazir[ad]) { hazir[ad] = CEPHE[ad](); if (FOTO[ad]) isle(hazir[ad], ...FOTO[ad]); if (derinlikVar && DERIN[ad]) oy(hazir[ad], DERIN[ad]); } return hazir[ad]; };
 export const cepheVar = (ad) => ad in CEPHE;
 export const hazirCepheler = () => Object.entries(hazir);
 

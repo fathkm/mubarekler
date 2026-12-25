@@ -51,16 +51,20 @@
   if (!window.maplibregl) uyar("Harita yüklenemedi. Listeden gezmeye devam edebilirsiniz.");
   const kose = () => (dar.matches ? { left: 0, right: 0, top: 70, bottom: 40 } : { left: document.body.classList.contains("listeKapali") ? 0 : 390, right: 0, top: 40, bottom: 30 });
   let harita = null;
+  // Haritadaki noktalar: uydu zemininde seçilsin diye parlak dolgu, koyu kenar
   const PALET = {
-    gece: { zemin: "veri/zemin.webp", arka: ["#0a1c30", "#17354c"], yesil: "#1a4048", kabristan: "#245a55", su: "#0a1c30", il: "#7fd6cf", cizgi: "#a9d6dc", yolK: "#34566d", yolB: "#476b82", bina: "#274961", binaC: "#3a5f78", yolAd: "#a7c2cf", yolAdH: "#122c42", yer: "#9fbccb", yerH: "#0d2438", ilAd: "#d6e6ec", ilAdH: "#0b2034", ilSay: "#ffd58a", rota: "#ff8a68", nokta: "#fff3d6", kenar: "#0b2034", kenarK: [0, 0, 1.6], hale: [0.16, 0.24, 0.3], bulanik: 0.35, ad: "#fff6e3", adH: "#0a1c30", cubuk: "#071826" },
-    gunduz: { zemin: "veri/zemin-acik.webp", arka: ["#a8d5dc", "#f0f1e6"], yesil: "#cfe0be", kabristan: "#b4d2ab", su: "#a8d5dc", il: "#0b6f78", cizgi: "#5d8488", yolK: "#ffffff", yolB: "#ffe0a3", bina: "#ddd6c4", binaC: "#c3b99f", yolAd: "#5b6b70", yolAdH: "#ffffff", yer: "#3f5a66", yerH: "#f7f8f0", ilAd: "#1d3c4a", ilAdH: "#f7f8f0", ilSay: "#a23c16", rota: "#c2331d", nokta: null, kenar: "#ffffff", kenarK: [0.5, 1.1, 2], hale: [0.1, 0.16, 0.2], bulanik: 0, ad: "#12293c", adH: "#fbfdfa", cubuk: "#a8d5dc" }
+    gece: { zemin: "veri/zemin.webp", arka: ["#081a2c", "#17354c"], kabristan: "#245a55", su: "#081a2c", suO: 0.86, il: "#7fd6cf", cizgi: "#a9d6dc", yolK: "#4a6d86", yolB: "#7294a8", bina: "#3b5f7a", yolAd: "#a7c2cf", yolAdH: "#122c42", yer: "#c3d8e2", yerH: "#0b2034", ilAd: "#e4eff3", ilAdH: "#0b2034", ilSay: "#ffd58a", rota: "#ff8a68", renk: RENKLER.gece, nokta: "#fff3d6", kenar: "#0b2034", kenarK: [0, 0, 1.6], hale: [0.16, 0.24, 0.3], bulanik: 0.35, ad: "#fff6e3", adH: "#0a1c30", cubuk: "#081a2c", isik: [0.02, 0.44], doy: -0.5, renkD: 0, golge: "#020a12", parlak: "#9cc4e0" },
+    gunduz: { zemin: "veri/zemin-acik.webp", arka: ["#74b4c6", "#eceadf"], kabristan: "#7da873", su: "#74b4c6", suO: 0.9, il: "#ffffff", cizgi: "#ffffff", yolK: "#ffffff", yolB: "#ffd88a", bina: "#e6ddcb", yolAd: "#33464f", yolAdH: "#ffffff", yer: "#ffffff", yerH: "#1d3640", ilAd: "#ffffff", ilAdH: "#1b2f38", ilSay: "#ffe08a", rota: "#e0331a", renk: { sahabe: "#2ff0c4", evliya: "#ffcb2e", padisah: "#ff5236", hanedan: "#ff86d2", devlet: "#78b7ff", makam: "#c2f25c" }, nokta: null, kenar: "#14242e", kenarK: [0.9, 1.3, 2], hale: [0.14, 0.2, 0.26], bulanik: 0, ad: "#ffffff", adH: "#14242e", cubuk: "#74b4c6", isik: [0.13, 1], doy: 0.16, renkD: 0, golge: "#2b2a22", parlak: "#fff6df" }
   };
   const nokta = (L) => ({ type: "FeatureCollection", features: L.map((t) => ({ type: "Feature", properties: { id: t.id, ad: t.ad, tur: t.tur, s: 3 - t.bilgi, y: t.yaklasik || 0 }, geometry: { type: "Point", coordinates: t.konum } })) });
-  const stil = () => { const P = PALET[tema], renkIfade = ["match", ["get", "tur"], ...Object.entries(RENK).flat(), RENK.evliya], buyu = (a, b, c, d) => ["interpolate", ["linear"], ["zoom"], 4, a, 7, b, 11, c, 16, d]; return {
+  const stil = () => { const P = PALET[tema], renkIfade = ["match", ["get", "tur"], ...Object.entries(P.renk).flat(), P.renk.evliya], buyu = (a, b, c, d) => ["interpolate", ["linear"], ["zoom"], 4, a, 7, b, 11, c, 16, d]; return {
       version: 8, glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
       sources: {
         omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
         zemin: { type: "image", url: P.zemin, coordinates: [[x0, y1], [x1, y1], [x1, y0], [x0, y0]] },
+        uydu: { type: "raster", tiles: ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg"], tileSize: 256, minzoom: 7, maxzoom: 14, attribution: '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless 2016</a> EOX (Copernicus)' },
+        yukselti: { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], tileSize: 256, encoding: "terrarium", minzoom: 5, maxzoom: 13, attribution: "AWS Terrain Tiles" },
+        arazi: { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], tileSize: 256, encoding: "terrarium", minzoom: 5, maxzoom: 12 },
         turbeler: { type: "geojson", data: nokta(liste), tolerance: 0 },
         rota: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
         iller: { type: "geojson", data: I.iller, tolerance: 0.6 },
@@ -69,15 +73,17 @@
       },
       layers: [
         { id: "arka", type: "background", paint: { "background-color": ["interpolate", ["linear"], ["zoom"], 8, P.arka[0], 10, P.arka[1]] } },
-        { id: "zemin", type: "raster", source: "zemin", maxzoom: 11.5, paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 9, 1, 11.2, 0], "raster-fade-duration": 0 } },
-        omt("yesil", "fill", "landcover", { minzoom: 9.5, filter: sinif("wood", "grass"), paint: { "fill-color": P.yesil, "fill-opacity": gir(9.5, 0.75) } }),
-        omt("kabristan", "fill", "landuse", { minzoom: 11, filter: sinif("cemetery"), paint: { "fill-color": P.kabristan, "fill-opacity": 0.8 } }),
-        omt("su", "fill", "water", { minzoom: 8, paint: { "fill-color": P.su, "fill-opacity": gir(8.4, 1) } }),
+        { id: "zemin", type: "raster", source: "zemin", paint: { "raster-opacity": 1, "raster-fade-duration": 0 } },
+        { id: "uydu", type: "raster", source: "uydu", minzoom: 7.6, paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 7.6, 0, 8.6, 1], "raster-brightness-min": P.isik[0], "raster-brightness-max": P.isik[1], "raster-saturation": P.doy, "raster-contrast": P.renkD, "raster-fade-duration": 200 } },
+        { id: "kabartma", type: "hillshade", source: "yukselti", minzoom: 7.6, maxzoom: 15.5, paint: { "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 7.6, 0, 9, 0.34, 15, 0.16], "hillshade-shadow-color": P.golge, "hillshade-highlight-color": P.parlak, "hillshade-accent-color": P.golge } },
+        { id: "sokakzemin", type: "background", minzoom: 14.2, paint: { "background-color": P.arka[1], "background-opacity": ["interpolate", ["linear"], ["zoom"], 14.2, 0, 16, 0.62] } },
+        omt("kabristan", "fill", "landuse", { minzoom: 11, filter: sinif("cemetery"), paint: { "fill-color": P.kabristan, "fill-opacity": gir(11, 0.5) } }),
+        omt("su", "fill", "water", { minzoom: 8, paint: { "fill-color": P.su, "fill-opacity": gir(8, P.suO) } }),
         { id: "ilyuz", type: "fill", source: "iller", maxzoom: 9, paint: { "fill-color": P.il, "fill-opacity": ["case", ["boolean", ["feature-state", "ustunde"], false], 0.16, 0] } },
         { id: "ilcizgi", type: "line", source: "cizgi", paint: { "line-color": P.cizgi, "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.2, 9, 0.34, 13, 0.12], "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.6, 10, 1.4] } },
-        omt("yol-kucuk", "line", "transportation", { minzoom: 12.5, filter: sinif("tertiary", "minor", "service", "pedestrian", "path"), layout: { "line-cap": "round" }, paint: { "line-color": P.yolK, "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 12.5, 0.5, 18, 11] } }),
-        omt("yol-buyuk", "line", "transportation", { minzoom: 8, filter: sinif("motorway", "trunk", "primary", "secondary"), layout: { "line-cap": "round" }, paint: { "line-color": P.yolB, "line-opacity": gir(8, 1), "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 8, 0.5, 13, 2.4, 18, 16] } }),
-        omt("bina", "fill", "building", { minzoom: 14.5, paint: { "fill-color": P.bina, "fill-outline-color": P.binaC, "fill-opacity": gir(14.5, 1) } }),
+        omt("yol-kucuk", "line", "transportation", { minzoom: 12.5, filter: sinif("tertiary", "minor", "service", "pedestrian", "path"), layout: { "line-cap": "round" }, paint: { "line-color": P.yolK, "line-opacity": gir(12.5, 0.55, [16, 0.95]), "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 12.5, 0.5, 18, 11] } }),
+        omt("yol-buyuk", "line", "transportation", { minzoom: 8, filter: sinif("motorway", "trunk", "primary", "secondary"), layout: { "line-cap": "round" }, paint: { "line-color": P.yolB, "line-opacity": gir(8, 0.6, [15, 1]), "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 8, 0.5, 13, 2.4, 18, 16] } }),
+        omt("bina", "fill-extrusion", "building", { minzoom: 14.5, paint: { "fill-extrusion-color": P.bina, "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 14.6, 0, 15.6, ["coalesce", ["get", "render_height"], 6]], "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0], "fill-extrusion-opacity": gir(14.5, 0.9), "fill-extrusion-vertical-gradient": true } }),
         omt("yol-ad", "symbol", "transportation_name", { minzoom: 15, layout: { "symbol-placement": "line", "text-field": adAl, "text-font": ["Noto Sans Regular"], "text-size": 13 }, paint: { "text-color": P.yolAd, "text-halo-color": P.yolAdH, "text-halo-width": 1.4 } }),
         omt("yer-ad", "symbol", "place", { minzoom: 8.2, filter: sinif("city", "town", "suburb", "village", "quarter", "neighbourhood"), layout: { "text-field": adAl, "text-font": ["Noto Sans Regular"], "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-size": ["match", ["get", "class"], "city", 17, "town", 14, 12.5], "text-max-width": 8 }, paint: { "text-color": P.yer, "text-halo-color": P.yerH, "text-halo-width": 1.4 } }),
         { id: "ilad", type: "symbol", source: "ilad", minzoom: 5.6, maxzoom: 8.4, layout: { "text-field": ["format", ["get", "ad"], {}, "\n", {}, ["to-string", ["get", "n"]], { "font-scale": 0.86, "text-color": P.ilSay }], "text-font": ["Noto Sans Regular"], "text-size": ["interpolate", ["linear"], ["zoom"], 5.6, 11.5, 8, 17], "text-padding": 4, "symbol-sort-key": ["-", 0, ["get", "n"]] }, paint: { "text-color": P.ilAd, "text-halo-color": P.ilAdH, "text-halo-width": 1.5 } },
@@ -88,15 +94,14 @@
       ]
     }; };
   try { harita = window.maplibregl && new maplibregl.Map({
-    container: "harita", bounds: TURKIYE, fitBoundsOptions: { padding: dar.matches ? 6 : { left: 400, right: 20, top: 40, bottom: 40 } }, minZoom: 2.6, maxZoom: 19, maxPitch: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, fadeDuration: 120, antialias: false,
+    container: "harita", bounds: TURKIYE, fitBoundsOptions: { padding: dar.matches ? 6 : { left: 400, right: 20, top: 40, bottom: 40 } }, minZoom: 2.6, maxZoom: 19, maxPitch: 68, renderWorldCopies: false, fadeDuration: 120, antialias: false,
     pixelRatio: Math.min(devicePixelRatio || 1, 2), maxBounds: dar.matches ? [[x0 - 12, y0 - 17], [x1 + 12, y1 + 15]] : [[x0 - 16, y0 - 6], [x1 + 4, y1 + 5]], attributionControl: { compact: true },
-    locale: { "NavigationControl.ZoomIn": "Yaklaştır", "NavigationControl.ZoomOut": "Uzaklaştır", "AttributionControl.ToggleAttribution": "Harita kaynakları" },
+    locale: { "NavigationControl.ZoomIn": "Yaklaştır", "NavigationControl.ZoomOut": "Uzaklaştır", "NavigationControl.ResetBearing": "Kuzeye çevir", "AttributionControl.ToggleAttribution": "Harita kaynakları" },
     style: stil(),
   }); } catch (e) { console.warn(e); uyar("Bu cihaz haritayı çizemiyor. Listeden gezmeye devam edebilirsiniz."); }
   window.harita = harita;
   if (harita) {
-    harita.touchZoomRotate.disableRotation(); harita.keyboard.disableRotation?.();
-    if (!dar.matches) harita.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+        if (!dar.matches) harita.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), "top-right");
     let hataSayisi = 0; harita.on("error", (e) => { console.warn(e.error); if (++hataSayisi === 8) uyar("Haritanın bazı parçaları yüklenemiyor. Bağlantınızı kontrol edin.", 8000); });
     harita.once("style.load", () => {
       hazir = true; rotaCiz(); if (il) ileGit(il); if (secili) isaretle(secili);
@@ -119,9 +124,12 @@
       if (f) ac(f.properties.id);
     });
   }
+  // Eğik bakış: gerçek yükseltiyle üç boyutlu arazi
+  function egik(a) { if (!harita || !hazir) return; harita.easeTo({ pitch: a ? 58 : 0, bearing: a ? harita.getBearing() : 0, zoom: a ? Math.max(harita.getZoom(), 7.4) : harita.getZoom(), duration: sakin.matches ? 0 : 1300 }); }
+  if (harita) { let arazi = false; const bak = () => { const a = harita.getPitch() > 4; $("#egik").setAttribute("aria-pressed", a); $("#egik").textContent = a ? "Düz bak" : "Eğik bak"; if (a !== arazi && hazir) { arazi = a; harita.setTerrain(a ? { source: "arazi", exaggeration: 1.35 } : null); } }; harita.on("pitch", bak); $("#egik").onclick = () => egik(harita.getPitch() < 5); }
   const isaret = harita && new maplibregl.Marker({ element: Object.assign(document.createElement("div"), { className: "isaret" }) });
   function isaretle(t) { if (!harita) return; if (t) isaret.setLngLat(t.konum).addTo(harita); else isaret.remove(); }
-  const git = (k, z) => harita && hazir && harita.flyTo({ center: k, zoom: z, padding: kose(), duration: sakin.matches ? 0 : 1600, essential: false });
+  const git = (k, z) => harita && hazir && harita.flyTo({ center: k, zoom: z, padding: kose(), pitch: harita.getPitch(), duration: sakin.matches ? 0 : 1600, essential: false });
   function ileGit(ad) {
     if (!harita || !hazir) return; const f = I.iller.features.find((f) => f.properties.ad === ad); if (!f) return;
     let a = 99, b = 99, c = -99, d = -99; for (const p of f.geometry.coordinates) for (const [x, y] of p[0]) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); }
@@ -160,7 +168,7 @@
   $("#il").onchange = (e) => ilSec(e.target.value);
   function listeyi(acik) { document.body.classList.toggle("listeKapali", !acik); const b = $("#listeAc"); b.setAttribute("aria-expanded", acik); b.firstElementChild.textContent = acik ? "Listeyi gizle" : "Listeyi aç"; $("#liste").inert = !acik; }
   $("#listeAc").onclick = () => listeyi(document.body.classList.contains("listeKapali"));
-  function turkiye() { harita && hazir && harita.fitBounds(TURKIYE, { padding: dar.matches ? 6 : { left: document.body.classList.contains("listeKapali") ? 20 : 400, right: 20, top: 40, bottom: 40 }, duration: sakin.matches ? 0 : 1400 }); }
+  function turkiye() { harita && hazir && harita.fitBounds(TURKIYE, { pitch: 0, bearing: 0, padding: dar.matches ? 6 : { left: document.body.classList.contains("listeKapali") ? 20 : 400, right: 20, top: 40, bottom: 40 }, duration: sakin.matches ? 0 : 1400 }); }
   $("#turkiye").onclick = () => { il = ""; tur = ""; yy = 0; ara.value = ""; listele(); turkiye(); if (dar.matches) listeyi(false); };
   $("#ust a").onclick = (e) => { e.preventDefault(); $("#turkiye").click(); };
   $("#konumum").onclick = () => {
