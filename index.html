@@ -10,12 +10,14 @@
 document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "fetch", crossOrigin: "", href: `veri/zemin${document.documentElement.dataset.tema === "gece" ? "" : "-acik"}.webp` }));</script>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071826'/%3E%3Cpath d='M16 5v4M10 12h12l-2 3c3 2 4 5 2 8l-3 3h-6l-3-3c-2-3-1-6 2-8z' fill='%23ffd58a' stroke='%23ffd58a' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="uygulama.webmanifest">
+<link rel="apple-touch-icon" href="simge-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preload" as="fetch" href="veri/ozet.json" crossorigin>
 <link rel="preload" as="fetch" href="veri/iller.json" crossorigin>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Marcellus&family=Amiri&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="stil.css">
 <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/" } }</script>
@@ -61,7 +63,7 @@ document.head.append(Object.assign(document.createElement("link"), { rel: "prelo
 
 <dialog id="kart" aria-labelledby="kartAd"></dialog>
 
-<dialog id="defter" aria-label="Rotalar ve ziyaret defterim"><div class="defterUst"><button type="button" data-sekme="rota">Hazır rotalar</button><button type="button" data-sekme="defter">Ziyaret defterim</button></div><div id="defterIc"></div><button type="button" class="kapat" aria-label="Kapat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<dialog id="defter" aria-label="Rotalar ve ziyaret defterim"><div class="defterUst"><button type="button" data-sekme="rota">Hazır rotalar</button><button type="button" data-sekme="defter">Defterim</button><button type="button" data-sekme="adab">Ziyaret âdâbı</button></div><div id="defterIc"></div><button type="button" class="kapat" aria-label="Kapat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
 
 <section id="sahne" aria-label="Türbenin üç boyutlu görünümü" hidden>
   <div id="tuval"></div>
