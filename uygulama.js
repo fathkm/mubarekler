@@ -404,7 +404,7 @@
     if (cep > 2 && cokme === o.id) { cokme = null; cep = 2; uyar("Üç boyutlu gezinti bu telefonu zorladı ve sayfa kapandı. Bilgi kartından devam edebilirsiniz.", 9000); return ac(o.id); } iz.koy("mb-gezide", o.id);
     perde.hidden = false; const g = perde.querySelector("img"); g.hidden = !o.resim; if (o.resim) g.src = resim(o); $("#perdeAd").textContent = o.ad; hz.textContent = "Sokak hazırlanıyor"; perde.style.setProperty("--ilerleme", "4%"); if (SOZ.length) sozYaz(perde, SOZ[sozNo++ % SOZ.length]); let adim = 0;
     try {
-      const [t, D] = await ayrinti(o); if (t.y) t.komsu ||= Object.values(D).filter((q) => q !== t && q.y && q.sahne === t.sahne).map((q) => ({ ad: q.ad, y: q.y, k: [q.kay[0] - t.kay[0], q.kay[1] - t.kay[1]] })).filter((q) => Math.hypot(...q.k) < 100);
+      const [t, D] = await ayrinti(o); if (t.y) t.komsu ||= Object.values(D).filter((q) => q !== t && q.y && q.sahne === t.sahne).map((q) => ({ ad: q.ad, y: q.y, k: [q.kay[0] - t.kay[0], q.kay[1] - t.kay[1]] })).filter((q) => { const u = Math.hypot(...q.k); return u > 2 && u < 100; });
       const [m, veri] = await Promise.all([yineDene((n) => import("./sahne/sahne.js" + (n ? "?" + n : ""))), t.sahne ? yineDene((n) => import("./sahne/kaydir.js" + (n ? "?" + n : "")).then((k) => k.sahneVerisi(t))) : window.SAHNE?.[t.id] || betik(`veri/sahne/${t.id}.js`)]);
       if (secili !== o) return; $("#sahne").hidden = false;
       if (!sahne) {

@@ -45,6 +45,16 @@ void main(){
 
 // Yürüyen kişi bahçe duvarlarından geçemesin
 function duvarda(s, x, z) { for (const p of s.duvarHat || []) for (let i = 1; i < p.length; i++) { const [a, b] = [p[i - 1], p[i]], ex = b[0] - a[0], ey = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[1]) * ey) / (ex * ex + ey * ey || 1))); if (Math.hypot(a[0] + ex * t - x, a[1] + ey * t - z) < 0.42) return true; } return false; }
+// Kendi durakları yazılmamış türbede rehberli ziyaret: uzaktan bakış, yaklaşma, kabrin önü ve çevre
+function genelZiyaret(s, b) {
+  const t = s.t, m = s.merkez, u = b.u, [x0, y0, x1, y1] = t.id === "yahya-efendi" ? [m[0] + u[0] * 30, m[1] + u[1] * 30, m[0] + (u[0] * 0.7 - u[1] * 0.72) * 12, m[1] + (u[0] * 0.72 + u[1] * 0.7) * 12] : s.asil.yuru, L = Math.hypot(x1 - x0, y1 - y0) || 1, g = t.id === "eyup-sultan" || t.id === "yahya-efendi" ? 0 : Math.max(0, Math.min(0.2, (L - 4) / L)), kis = (a, n = 300) => { a = String(a || ""); if (a.length <= n) return a; const k = a.slice(0, n), i = k.lastIndexOf(". "); return i > 80 ? k.slice(0, i + 1) : k.replace(/\s\S*$/, "…"); };
+  const hava = (a, d, e) => { const c = Math.cos(a), q = Math.sin(a); return [m[0] + (u[0] * c - u[1] * q) * d, m[1] + (u[0] * q + u[1] * c) * d, s.kh + Math.tan(e) * d]; }, yer = (k) => { const x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k; return [x, y, Math.max(s.h(x, y), s.asil.icKat ?? -1e9) + 1.7]; }, hedef = [x1, y1, Math.max(yer(g)[2] + 0.2, s.kh + 1.9)], tepe = [...m, s.kh + (s.tepe - s.kh) * 0.35];
+  return [
+    { yol: [hava(0.25, b.d, b.e), hava(0, b.d * 0.8, b.e)], bak: tepe, ad: t.ad, yazi: kis(t.ozet) },
+    { yol: [yer(0)], bak: [hedef[0], hedef[1], hedef[2] + 0.6], ad: "Türbenin önünde", yazi: kis(t.turbe?.[0] || t.adres) },
+    { yol: [yer(g)], bak: hedef, ad: "Huzurda", yazi: kis(t.hayat?.[0] || t.ozet) },
+    { yol: [yer(0), hava(0.06, b.d, b.e)], bak: tepe, ad: "Türbenin çevresi", yazi: kis(t.turbe?.[1] || t.hayat?.[1] || t.adres) }];
+}
 export class TurbeSahnesi {
   constructor(kap, { hafif = false, cep = 0, koptu } = {}) { // cep: 1 telefon, 2 telefonda bir kez çöktüyse en hafif düzen
     this.cep = cep; hafif ||= !!cep; if (cep) fotoOlcu(cep > 1 ? 256 : 512); derinligiAc(!hafif); this.kap = kap; this.hafif = hafif; // hafif: ekran kartı belleği yetmeyen cihazlar için küçük doku ve gölge
@@ -112,7 +122,7 @@ export class TurbeSahnesi {
       const gonder = async () => { for (const n of grup) { n.visible = true; n._k = n.frustumCulled; n.frustumCulled = false; } this.g.setRenderTarget(kucuk); this.g.render(this.s, this.k); this.g.setRenderTarget(null); gl.flush(); for (const n of grup) { n.visible = false; n.frustumCulled = n._k; } grup = []; yuk = 0; return ara("Işık"); };
       let tamam = true; for (const n of ag) { grup.push(n); yuk += (n.geometry.attributes.position?.count || 0) + 2e4; if (yuk > 2.5e5 && !(tamam = await gonder())) break; } if (tamam && grup.length) tamam = await gonder(); for (const n of ag) n.visible = true; kucuk.dispose(); if (!tamam) return false; }
     this.kurulu = true; this.gh = new THREE.Vector3(s.merkez[0], s.kh, -s.merkez[1]); this.zaman(!this.vakitSecildi && s.asil?.vakit || this.an);
-    this.bakis = b; this.ziyaretVar = !!s.asil?.ziyaret; this.ziyaretHaber?.(null); this.canlandir(this.u.uT.value, 0); this.giris(b); this.basla(); if (this.cep < 2) this.insanKur(s, K, no); return true;
+    this.bakis = b; if (s.asil && !s.asil.ziyaret) s.asil.ziyaret = () => genelZiyaret(s, b); this.ziyaretVar = !!s.asil?.ziyaret; this.ziyaretHaber?.(null); this.canlandir(this.u.uT.value, 0); this.giris(b); this.basla(); if (this.cep < 2) this.insanKur(s, K, no); return true;
   }
   /** Ziyaretçiler sahne açıldıktan sonra gelir; yüklenemezse türbe insansız gezilir */
   async insanKur(s, K, no) {
