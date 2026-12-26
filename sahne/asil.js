@@ -3,6 +3,8 @@
 // Yerel düzlem: x doğu, y kuzey, metre. S: Sehir nesnesi.
 import { renk, B, uz, alan, ccw, orta, dizi, kutuP, temel, feneri, kusak, cepheYap, govde, direkHat, bahce, lahit, metalCati } from "./yapi.js";
 import { hudayi } from "./hudayi.js";
+import { haciBayram } from "./haci-bayram.js";
+import { mevlana, mevKomsu, MEV_ODAK } from "./mevlana.js";
 import { kalip } from "./kalip.js";
 
 /* ================= 1. EYÜP SULTAN ================= */
@@ -229,5 +231,5 @@ function ziyad(S) {
   };
 }
 
-const HEPSI = { "eyup-sultan": eyup, "aziz-mahmud-hudayi": hudayi, "devati-mustafa-efendi": devati, "abdulfettah-akri": akri, "yahya-efendi": yahya, "hz-yusa": yusa, "kirklar-sultan": kirklar, "muhammed-ziyad": ziyad };
-export const asilAl = (S, t) => HEPSI[t.id]?.(S) || (t.y ? kalip(S, t) : undefined);
+const HEPSI = { "eyup-sultan": eyup, "aziz-mahmud-hudayi": hudayi, "haci-bayram-i-veli": haciBayram, "mevlana-celaleddin-i-rumi": mevlana, ...Object.fromEntries(Object.entries(MEV_ODAK).map(([k, o]) => [k, (S) => mevlana(S, o)])), "devati-mustafa-efendi": devati, "abdulfettah-akri": akri, "yahya-efendi": yahya, "hz-yusa": yusa, "kirklar-sultan": kirklar, "muhammed-ziyad": ziyad };
+export const asilAl = (S, t) => HEPSI[t.id]?.(S) || (t.y ? (t.id === "eflaki-dede" || t.id === "adi-bilinmeyen-turbe-konya" ? mevKomsu(S, kalip(S, t)) : kalip(S, t)) : undefined);

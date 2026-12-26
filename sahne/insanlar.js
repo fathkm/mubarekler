@@ -21,6 +21,7 @@ function modelAl(ad) {
       const t = await dok.loadAsync(`${d}_${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
       for (const ic of [0, 1]) {
         const m = (mat[n + ic] = new THREE.MeshStandardMaterial({ map: t, roughness: n === "head" ? 0.68 : 0.9, ...(n === "opacity" ? { alphaTest: 0.42, side: THREE.DoubleSide } : {}) }));
+        if (n === "opacity" && /Male_Adult_03/.test(d)) m.visible = false; // seyrek saç kartları kopuk leke gibi duruyordu
         if (ic) { m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float ayak; varying float vAyak;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvAyak = ayak;"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vAyak;").replace("#include <map_fragment>", "#include <map_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.035, 0.036, 0.042), smoothstep(0.55, 0.75, vAyak));"); }; m.customProgramCacheKey = () => "corap"; }
       }
     }));

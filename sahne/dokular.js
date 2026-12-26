@@ -81,26 +81,33 @@ class Levha {
 }
 
 const SICAK = ["#ffc678", "#ffd79a", "#ffb35c", "#ffe2b0", "#f7e8cf"];
-function cam(L, x, y, w, h, { cerceve = "#f2efe8", kayit = 2, yatay = 0, isikPay = 0.42, kalin = 5 } = {}) {
+// Pencere: camda gök yansıması, arkasında tül, stor ya da koyu perde; bazılarında yarı inik panjur
+function cam(L, x, y, w, h, { cerceve = "#f2efe8", kayit = 2, yatay = 0, isikPay = 0.42, kalin = 5, panjur = 0 } = {}) {
   const r = L.r;
-  L.k(x - 4, y - 4, w + 8, h + 8, "#4b443b", 70, 0.9);
+  L.k(x - 4, y - 4, w + 8, h + 8, "#6d6559", 70, 0.9);
   L.k(x, y, w, h, cerceve, 100, 0.6);
-  const W = (w - kalin * (kayit + 1)) / kayit, bol = yatay ? [yatay, 1 - yatay] : [1], H = h - kalin * (bol.length + 1), perde = r();
-  const acik = r() < isikPay, ton = SICAK[(r() * SICAK.length) | 0], guc = 0.45 + r() * 0.55;
+  const W = (w - kalin * (kayit + 1)) / kayit, bol = yatay ? [yatay, 1 - yatay] : [1], H = h - kalin * (bol.length + 1), perde = r(), koyu = r();
+  const acik = r() < isikPay, ton = SICAK[(r() * SICAK.length) | 0], guc = 0.45 + r() * 0.55, stor = 0.3 + r() * 0.45, kumas = ["#efe9dc", "#e6dccb", "#d9cdb8", "#b98f74", "#8f9aa0", "#c9b48c"][(r() * 6) | 0];
   let Y = y + kalin;
   for (const b of bol) {
     for (let i = 0; i < kayit; i++) {
-      const X = x + kalin + i * (W + kalin), g = L.x.createLinearGradient(X, Y, X + W * 0.5, Y + H * b);
-      g.addColorStop(0, "#5d7385"); g.addColorStop(0.45, "#2e3d49"); g.addColorStop(1, "#1d262d");
-      L.k(X, Y, W, H * b, g, 60, 0.12, 0.35);
-      if (perde > 0.35) { L.x.fillStyle = `rgba(232,224,208,${0.25 + perde * 0.4})`; perde > 0.7 ? L.x.fillRect(X, Y, W, H * b * (perde - 0.45)) : L.x.fillRect(i ? X + W * 0.55 : X, Y, W * 0.45, H * b); }
-      if (acik) { const q = L.e.createLinearGradient(0, Y, 0, Y + H * b); q.addColorStop(0, ton); q.addColorStop(1, "#8a4f1e"); L.e.globalAlpha = guc; L.e.fillStyle = q; L.e.fillRect(X, Y, W, H * b); L.e.globalAlpha = 1; }
+      const X = x + kalin + i * (W + kalin), hh = H * b, g = L.x.createLinearGradient(X, Y, X + W * 0.6, Y + hh);
+      g.addColorStop(0, koyu < 0.5 ? "#93a9b7" : "#6f8594"); g.addColorStop(0.35, "#41525e"); g.addColorStop(1, "#1c252b");
+      L.k(X, Y, W, hh, g, 60, 0.12, 0.35); const c = L.x, y0 = y + kalin, yy = y0 + (h - 2 * kalin) * stor;
+      if (perde > 0.22 && perde < 0.68) { c.fillStyle = "rgba(238,234,224,.62)"; const t = i ? 0.12 : 0, e = perde > 0.5 ? 0.6 : 1; c.fillRect(X + (i ? W * (1 - e) : 0), Y, W * e, hh); for (let q = 0; q < W * e; q += 4 + r() * 4) { c.fillStyle = `rgba(90,88,84,${0.08 + r() * 0.16})`; c.fillRect(X + (i ? W * (1 - e) : 0) + q, Y, 1.5 + r() * 1.5, hh); } c.fillStyle = `rgba(20,26,30,${0.12 + t})`; c.fillRect(X, Y, W, hh); }
+      else if (perde >= 0.68 && perde < 0.84) { const alt = Math.min(Y + hh, yy); if (alt > Y) { c.fillStyle = kumas; c.globalAlpha = 0.86; c.fillRect(X, Y, W, alt - Y); c.globalAlpha = 1; c.fillStyle = "rgba(40,34,28,.35)"; c.fillRect(X, alt - 2, W, 2); } }
+      else if (perde >= 0.84) { c.fillStyle = kumas; c.globalAlpha = 0.8; const e = W * 0.42; c.fillRect(i ? X + W - e : X, Y, e, hh); c.globalAlpha = 1; for (let q = 0; q < e; q += 5) { c.fillStyle = "rgba(30,24,18,.22)"; c.fillRect((i ? X + W - e : X) + q, Y, 2, hh); } }
+      c.fillStyle = "rgba(210,226,236,.13)"; c.beginPath(); c.moveTo(X + W * 0.15, Y); c.lineTo(X + W * 0.6, Y); c.lineTo(X + W * 0.25, Y + hh); c.lineTo(X, Y + hh); c.lineTo(X, Y + hh * 0.3); c.fill(); // çapraz yansıma
+      if (acik) { const q = L.e.createLinearGradient(0, Y, 0, Y + hh); q.addColorStop(0, ton); q.addColorStop(1, "#8a4f1e"); L.e.globalAlpha = guc; L.e.fillStyle = q; L.e.fillRect(X, Y, W, hh); L.e.globalAlpha = 1; }
     }
     Y += H * b + kalin;
   }
+  if (r() < panjur) { const pH = h * [0.28, 0.45, 0.7, 1][(r() * 4) | 0], t = 205 + r() * 30; L.k(x + 2, y + 2, w - 4, pH - 4, `rgb(${t},${t - 4},${t - 14})`, 112, 0.7); for (let q = 8; q < pH - 4; q += 7) { L.x.fillStyle = "rgba(60,54,44,.32)"; L.x.fillRect(x + 2, y + q, w - 4, 1.6); } L.e.fillStyle = "#000"; L.e.fillRect(x + 2, y + 2, w - 4, pH - 4); }
   const g = L.x.createLinearGradient(0, y, 0, y + h * 0.3); g.addColorStop(0, "rgba(0,0,0,.5)"); g.addColorStop(1, "rgba(0,0,0,0)"); L.x.fillStyle = g; L.x.fillRect(x, y, w, h * 0.3);
 }
-const denizlik = (L, x, y, w, renk = "#d8d2c6") => { L.k(x, y, w, 9, renk, 215, 0.8); L.x.fillStyle = "rgba(30,25,18,.32)"; L.x.fillRect(x, y + 9, w, 7); };
+// Mermer denizlik ve iki ucundan akan yağmur izi
+const akma = (L, x, y, w, H, a) => { const g = L.x.createLinearGradient(0, y, 0, y + H); g.addColorStop(0, `rgba(62,54,42,${a})`); g.addColorStop(1, "rgba(62,54,42,0)"); L.x.fillStyle = g; L.x.fillRect(x, y, w, H); };
+const denizlik = (L, x, y, w, renk = "#d8d2c6") => { L.k(x, y, w, 9, renk, 215, 0.8); L.x.fillStyle = "rgba(30,25,18,.32)"; L.x.fillRect(x, y + 9, w, 7); for (const X of [x + 1, x + w - 8]) { akma(L, X, y + 9, 7, 26 + L.r() * 46, 0.2 + L.r() * 0.24); akma(L, X + 2, y + 9, 2.5, 40 + L.r() * 60, 0.24); } };
 
 function kesmeTas(L, sira, renkler, bas = 0, son = L.h) {
   const H = (son - bas) / sira;
@@ -110,18 +117,16 @@ const sivri = (c, x, y, w, h) => { const s = y + w * 0.62; c.moveTo(x, y + h); c
 
 /* Her cephe dokusu 4 pencere aralığı x 4 kat (12 m x 12,4 m) */
 const CEPHE = {
+  // Aralıklar kattan kata aynı düzende: geniş oda, balkon, mutfak, oda
   apartman() {
-    const L = new Levha(1024, 1024, "#ece6da", 11); L.eskit(0.1);
+    const L = new Levha(1024, 1024, "#ece6da", 11); L.eskit(0.045);
     for (let k = 0; k < 4; k++) {
-      L.k(0, k * 256 + 246, 1024, 10, "#d9d1c2", 175, 0.9);
-      for (let a = 0; a < 4; a++) {
-        const x = a * 256, y = k * 256;
-        if (a === 1) { // balkon
-          cam(L, x + 48, y + 36, 160, 196, { kayit: 2, yatay: 0.72 });
-          L.k(x + 14, y + 232, 228, 14, "#c9c1b2", 235, 0.9); L.x.fillStyle = "rgba(25,20,15,.4)"; L.x.fillRect(x + 14, y + 0, 228, 26);
-          L.k(x + 14, y + 150, 228, 6, "#3b3d3f", 240, 0.5, 0.6); for (let i = 0; i < 19; i++) L.k(x + 16 + i * 12.4, y + 156, 3.5, 78, "#3b3d3f", 235, 0.5, 0.6);
-        } else { cam(L, x + 66, y + 58, 124, 136, { kayit: 2, yatay: 0.28 }); denizlik(L, x + 54, y + 196, 148); if (L.r() < 0.22) { L.k(x + 206, y + 150, 42, 30, "#e4e4e0", 230, 0.6); L.x.fillStyle = "#8b8f90"; L.x.beginPath(); L.x.arc(x + 220, y + 165, 10, 0, 7); L.x.fill(); } }
-      }
+      const y = k * 256; L.k(0, y + 249, 1024, 7, "#e0d8c9", 170, 0.9); L.x.fillStyle = "rgba(60,50,38,.2)"; L.x.fillRect(0, y, 1024, 3);
+      cam(L, 44, y + 60, 168, 132, { kayit: 3, yatay: 0.28, panjur: 0.3 }); denizlik(L, 34, y + 194, 188);
+      { const x = 256; L.x.fillStyle = "rgba(34,28,22,.34)"; L.x.fillRect(x + 12, y, 232, 236); const g = L.x.createLinearGradient(0, y, 0, y + 90); g.addColorStop(0, "rgba(20,16,12,.55)"); g.addColorStop(1, "rgba(20,16,12,0)"); cam(L, x + 58, y + 34, 140, 200, { kayit: 2, yatay: 0.72, panjur: 0.12 }); L.x.fillStyle = g; L.x.fillRect(x + 12, y, 232, 90);
+        L.k(x + 10, y + 158, 236, 90, "#ded6c7", 225, 0.9); L.k(x + 8, y + 152, 240, 8, "#cfc7b8", 240, 0.8); L.k(x + 10, y + 244, 236, 10, "#c4bcad", 235, 0.9); akma(L, x + 14, y + 160, 9, 80, 0.28); akma(L, x + 236, y + 160, 8, 84, 0.3); akma(L, x + 90 + L.r() * 60, y + 160, 16, 60, 0.14); }
+      { const x = 512; cam(L, x + 86, y + 66, 84, 104, { kayit: 2, panjur: 0.1 }); denizlik(L, x + 76, y + 172, 104); if (L.r() < 0.5) { L.k(x + 192, y + 74, 20, 20, "#c9c5bb", 210, 0.6); L.x.fillStyle = "#77736a"; L.x.fillRect(x + 196, y + 79, 12, 10); akma(L, x + 194, y + 94, 16, 70, 0.34); } }
+      { const x = 768; cam(L, x + 60, y + 58, 128, 136, { kayit: 2, yatay: 0.28, panjur: 0.3 }); denizlik(L, x + 50, y + 196, 148); L.k(x + 238, y, 9, 256, "#dcd7cc", 235, 0.6); L.x.fillStyle = "rgba(50,42,32,.3)"; L.x.fillRect(x + 247, y, 4, 256); L.k(x + 235, y + 120, 15, 5, "#b9b4a9", 240, 0.6); }
     }
     return L.bitir(3.2);
   },
@@ -253,7 +258,7 @@ Object.assign(CEPHE, {
 const hazir = {}; unutulacak(() => { for (const k in hazir) delete hazir[k]; sirada.length = 0; });
 // Her kaplamaya hangi fotoğraf, hangi ölçüyle işlenecek
 const K12 = [12, 12.2], FOTO = {
-  apartman: ["siva", { uv: K12, guc: 0.9, kabart: 0.7, doy: 0.4 }], kamu: ["siva", { uv: K12, guc: 0.9, kabart: 0.7, doy: 0.5 }], modern: ["puruzlu", { uv: K12, guc: 0.55, kabart: 0.4, doy: 0.2 }], dukkan: ["puruzlu", { uv: [12, 3.2], guc: 0.6, kabart: 0.4, doy: 0.3 }], ahsap: ["ahsap", { uv: K12, guc: 0.45, kabart: 0.35, doy: 0.2, cevir: true }], tas: ["puruzlu", { uv: K12, guc: 0.9, kabart: 0.9, doy: 0.5 }],
+  apartman: ["siva", { uv: K12, guc: 0.6, kabart: 0.7, doy: 0.4 }], kamu: ["siva", { uv: K12, guc: 0.9, kabart: 0.7, doy: 0.5 }], modern: ["puruzlu", { uv: K12, guc: 0.55, kabart: 0.4, doy: 0.2 }], dukkan: ["puruzlu", { uv: [12, 3.2], guc: 0.6, kabart: 0.4, doy: 0.3 }], ahsap: ["ahsap", { uv: K12, guc: 0.45, kabart: 0.35, doy: 0.2, cevir: true }], tas: ["puruzlu", { uv: K12, guc: 0.9, kabart: 0.9, doy: 0.5 }],
   cami: ["tas", { uv: [12, 10.4], guc: 1, kabart: 1.1, doy: 0.55 }], kesme: ["tas", { uv: [4, 4], guc: 1, kabart: 1.1, doy: 0.35 }], siva: ["siva", { uv: [4, 4], guc: 0.75, kabart: 0.4, doy: 0.4 }], mermer: ["puruzlu", { uv: [4, 4], guc: 0.5, kabart: 0.3, doy: 0.25, dik: false }],
   kiremit: ["kiremit", { uv: [2.4, 2.4], guc: 1, kabart: 1.5, doy: 0.75, dik: false }], moloz: ["moloz", { uv: [3, 3], guc: 1, kabart: 1.6, doy: 0.9 }], tugla: ["puruzlu", { uv: [2, 2], guc: 0.8, kabart: 0.7, doy: 0.4 }], serit: ["puruzlu", { uv: [2, 2], guc: 0.8, kabart: 0.6, doy: 0.4 }], almasik: ["moloz", { uv: [2, 2], guc: 0.95, kabart: 1.3, doy: 0.7 }], lambri: ["ahsap", { uv: [2, 2], guc: 0.4, kabart: 0.35, doy: 0.2, cevir: true, dik: false }], ahsapTavan: ["ahsap", { uv: [2, 2], guc: 0.8, kabart: 0.6, doy: 0.6, dik: false }]
 };
