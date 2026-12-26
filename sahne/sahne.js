@@ -247,7 +247,7 @@ export class TurbeSahnesi {
     const p = arac(d.araba, true); // park halindekilerin farı kapalı
     if (p[3]) p[3].material = T.sonukFar; if (p[4]) p[4].material = T.sonukArka;
     this.trafik = []; if (d.hat.length) { const n = Math.min(26, d.hat.length * 2); for (let i = 0; i < n; i++) this.trafik.push({ h: d.hat[i % d.hat.length], s: r() * 400, v: 6 + r() * 5 }); this.trafikM = arac(this.trafik.map(() => [0, 0, 0]), false); for (const m of this.trafikM) m.frustumCulled = false; }
-    this.lambaCiz([...d.lamba, ...s.lambaNok.map(([x, y]) => [x, y, 16]), [...s.merkez, s.yari + 13, "255,190,120"]]);
+    this.lambaCiz([...d.lamba, ...s.lambaNok.map(([x, y]) => [x, y, s.lambaNok.length > 8 ? 9 : 16]), [...s.merkez, s.yari + 13, "255,190,120"]]);
     // Türbe ve minare ışıkları
     const nokta = (x, y, h, g, m) => { if (s.asil?.icCanli && this.lambalar.length >= 3) return; const l = new THREE.PointLight("#ffb15c", 0, m, 1.7); l.position.set(x, h, -y); l.userData.g = g; K.add(l); this.lambalar.push(l); };
     const m = s.merkez, f = s.on, u = [-f[1], f[0]]; for (const [x, y, h] of s.lambaNok.slice(0, 2)) nokta(x, y, h, 15, 18); for (const e of [-1, 1]) nokta(m[0] + f[0] * (s.yari + 5) + u[0] * e * 8, m[1] + f[1] * (s.yari + 5) + u[1] * e * 8, s.kh + 3.4, 62, 40);

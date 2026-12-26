@@ -247,3 +247,4 @@ export function slCanli(o, S, K, sahne, yer) { // yer: [{X, y0, r, h, ad}] ilk t
     ortam() { const G = sahne.g, rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(sahne.hafif ? 128 : 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.15, 60, rt)), q = T[0]; koy(0); dolgu.intensity = 12; spot.intensity = 19; const p0 = q.X(1.9, 0); kam.position.set(p0[0], q.y0 + 2.4, -p0[1]); sahne.s.add(kam); const L = Object.entries(M).filter(([a]) => a.startsWith("ic")).map((e) => e[1]); for (let i = 0; i < 2; i++) { kam.update(G, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const m of L) { m.envMap = p.texture; m.envMapIntensity = i ? 1 : 0.9; m.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
   };
 }
+export { hatayi, yaprak, lale, kenarSu, derz as ciniDerz, dal as ciniDal }; // eyup için

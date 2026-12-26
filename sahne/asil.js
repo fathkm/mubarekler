@@ -3,6 +3,7 @@
 // Yerel düzlem: x doğu, y kuzey, metre. S: Sehir nesnesi.
 import { renk, B, uz, alan, ccw, orta, dizi, kutuP, temel, feneri, kusak, cepheYap, govde, direkHat, bahce, lahit, metalCati } from "./yapi.js";
 import { hudayi } from "./hudayi.js";
+import { eyup } from "./eyup.js";
 import { haciBayram } from "./haci-bayram.js";
 import { mevlana, mevKomsu, MEV_ODAK } from "./mevlana.js";
 import { sems, semsKomsu } from "./sems.js";
@@ -10,69 +11,12 @@ import { aksemseddin } from "./aksemseddin.js";
 import { fatih } from "./fatih.js";
 import { yavuz } from "./yavuz.js";
 import { haciBektas, HBV_ODAK } from "./haci-bektas.js";
+import { somuncuBaba } from "./somuncu-baba.js";
 import { yesilTurbe } from "./yesil-turbe.js";
 import { bursaTophane } from "./bursa-tophane.js";
+import { emirSultan } from "./emir-sultan.js";
 import { suleymaniye, SULEY_ODAK } from "./suleymaniye.js";
 import { kalip } from "./kalip.js";
-
-/* ================= 1. EYÜP SULTAN ================= */
-function eyup(S) {
-  const O = [13.8, -16.65], f = [-0.559, 0.829], s = [0.829, 0.559], P = (a, b) => [O[0] + s[0] * a + f[0] * b, O[1] + s[1] * a + f[1] * b], dk = (a, b, c, d) => ccw([P(a, c), P(b, c), P(b, d), P(a, d)]);
-  const C = P(-0.4, 22.6);
-  return {
-    merkez: C, yari: 7, on: [-f[0], -f[1]], duz: [60, 90], sil: (b) => b.ad === "Eyüp Sultan Camii" || b.parca || (b.A < 32 && b.h > 10 && b.d < 50) || (b.tur === "roof"),
-    dolu: [dk(-21, 21, -30.5, 0), dk(-21, -20, 0, 6.3), dk(-21, -20, 9.7, 16), dk(20, 21, 0, 6.3), dk(20, 21, 9.7, 16), dk(-21, 21, 15.8, 16.6), dk(-9.6, 9, 16.6, 24), dk(-5.1, 5.1, 7.5, 14.6)],
-    vakit: "aksam", alan: [["mezarlik", ccw([P(-21, 16.6), P(-26, 24), P(-22, 46), P(2, 52), P(20, 40), P(22, 16.6)])], ["mermerZ", dk(-21, 21, 0, 16)], ["mermerZ", ccw([P(-21, 16), P(-21, -31), P(-58, -31), P(-64, 0), P(-48, 20)])]],
-    bakis: { u: [-0.36, 0.93], e: 0.42, d: 44 }, yuru: [...P(-9.6, 9), ...P(1.4, 15.4)], tepe: 13,
-    agac: [["cinar", ...P(-1.6, 11), 1.75], ["cinar", ...P(3.4, 11.4), 1.15], ["cinar", ...P(-31, -8), 1.5], ["cinar", ...P(-40, 4), 1.4], ["cinar", ...P(-33, 11), 1.3], ["servi", ...P(9, 27), 1], ["servi", ...P(-10, 28), 1.1], ["servi", ...P(14, 22), 0.9]],
-    yap() {
-      const g = S.h(...P(0, 8)), T = "kesme";
-      // Türbe: kesme taş sekizgen, altta dikdörtgen, üstte sivri kemerli pencereler
-      const q8 = (r) => Array.from({ length: 8 }, (_, i) => { const a = Math.atan2(f[1], f[0]) + Math.PI / 8 + (i * Math.PI) / 4; return [C[0] + r * Math.cos(a), C[1] + r * Math.sin(a)]; }), t8 = q8(6.1);
-      temel(S, T, t8, g); govde(S, T, t8, g, 8.2, (i, L) => [{ x: L / 2, w: 1.35, y: 1.1, h: 2.1, t: "duz", c: "#ece6d9", cm: "mermer", iz: "lokma", ir: "#6b5a34" }, { x: L / 2, w: 1.25, y: 4.6, h: 2.2, t: "sivri", c: "#ece6d9", cm: "mermer", cg: 0.13, iz: "lokma", ir: "#d9d4c6", ara: 0.17 }]);
-      for (const [y, h, c] of [[3.75, 0.14, 0.09], [7.7, 0.18, 0.14], [8.05, 0.2, 0.34], [8.25, 0.16, 0.5]]) S.silme(T, t8, g + y, h, c); S.b("kursun").duz(q8(6.75), null, g + 8.4); S.kasnak(C, g + 8.4, 5.7, 1.5, 16); S.kubbe(C, g + 10.05, 5.4, 4.7, 56); S.alem(C, g + 14.7, 1.15);
-      // Avluya bakan çinili duvar
-      const a = P(-9.6, 16), b = P(9, 16), W = 7.2; temel(S, T, dk(-9.6, 9, 15.8, 16.6), g);
-      cepheYap(S, "ciniDuvar", a, b, g, W, [
-        { x: 3.1, w: 1.25, y: 0.12, h: 2.5, t: "duz", c: "#ece6d9", cm: "mermer", iz: "kapi", kr: "#6a3b20", kr2: "#7f4a2a" }, { x: 9.3, w: 1.75, y: 0.85, h: 2.05, t: "duz", c: "#d9a93f", cm: "altin", cg: 0.1, iz: "lokma", ir: "#7a6a3c", ara: 0.15 }, { x: 13.1, w: 0.85, y: 0.12, h: 2.05, t: "yuvarlak", c: "#ece6d9", cm: "mermer", iz: "kapi", kr: "#6a3b20" },
-        ...[1.9, 5.2, 9.3, 13.4, 16.8].map((x) => ({ x, w: 0.95, y: 5.05, h: 1.6, t: "sivri", c: "#e5d9ba", cm: "mermer", cg: 0.12, iz: "lokma", ir: "#efe6cf", ara: 0.16 }))], { uv: 1 / 6, kalin: 0.5 });
-      S.kutu("mermer", P(-0.3, 15.9), s, g, 18.6, 0.3, 0.62); kusak(S, P(-6.1, 15.9), P(5.2, 15.9), g + 3.55, 0.6); S.silme(T, dk(-9.6, 9, 16, 16.6), g + W, 0.25, 0.3); S.b("kursun").duz(dk(-9.9, 9.3, 15.7, 18.4), null, g + W + 0.25);
-      // Hacet penceresi önündeki dört sütunlu geniş saçak
-      const sy = 4.45; for (const e of [-4.6, -1.7, 1.1, 4]) { const c = P(e, 13.1); S.kademe("mermer", c, [[0.27, g], [0.27, g + 0.2], [0.18, g + 0.32], [0.16, g + 3.75], [0.3, g + 4.05], [0.3, g + 4.2]], 16, B); }
-      S.kutu("duz", P(-0.3, 13.1), s, g + 4.2, 9.6, 0.26, 0.26, renk("#6e4a2c")); { const k = dk(-5.7, 5.1, 12.1, 16), [A, Bb, Cc, D] = [P(-5.7, 12.1), P(5.1, 12.1), P(5.1, 15.95), P(-5.7, 15.95)]; S.b("kursun").dort([...A, g + sy], [...Bb, g + sy], [...Cc, g + sy + 0.75], [...D, g + sy + 0.75], [0, 0, 2.7, 0, 2.7, 1, 0, 1]); S.b("ahsapTavan").dort([...D, g + sy + 0.6], [...Cc, g + sy + 0.6], [...Bb, g + sy - 0.05], [...A, g + sy - 0.05], [0, 0, 5, 0, 5, 2, 0, 2]); S.silme("duz", k, g + sy - 0.16, 0.18, 0.04, renk("#b98a3e")); }
-      // I. Ahmed sebili: öne taşan üç pencereli mermer köşk
-      { const x0 = 5.6, x1 = 8.9, on = 14.3, c = [P(x0, 16), P(x0 + 0.65, on), P(x1 - 0.65, on), P(x1, 16)]; for (let i = 0; i < 3; i++) { const L = uz(c[i], c[i + 1]); cepheYap(S, "mermer", c[i], c[i + 1], g, 3.9, [{ x: L / 2, w: Math.min(1.15, L * 0.62), y: 0.95, h: 2.2, t: "sivri", c: "#e2b64e", cm: "altin", cg: 0.07, iz: "lokma", ir: "#c89a35", ara: 0.14 }], { kalin: 0.25 }); } const k = ccw(c); S.silme("altin", k, g + 3.35, 0.12, 0.07); S.silme("mermer", k, g + 3.8, 0.2, 0.18); S.silme("kursun", k, g + 4, 0.14, 0.6); S.b("kursun").duz(k, null, g + 4.14); }
-      // Avlu ortasında parmaklıklı sofa ve köşelerinde hacet çeşmeleri
-      const sf = dk(-5.1, 5.1, 7.5, 14.6 - 0.02), so = P(0, 11.05); S.kutu("mermer", P(0, 10.6), s, g - 0.4, 10.2, 5.9, 1.05); S.b("cimen").duz(dk(-4.7, 4.7, 8, 13.2), null, g + 0.67); direkHat(S, [P(-4.8, 7.9), P(4.8, 7.9), P(4.8, 13.3), P(-4.8, 13.3), P(-4.8, 7.9)], g + 0.65, 1.35, "#1d2b26");
-      for (const [e, h] of [[-5.1, 7.6], [5.1, 7.6], [-5.1, 13.6], [5.1, 13.6]]) { const c = P(e, h); S.kutu("mermer", c, s, g, 0.8, 0.8, 1.75); S.kutu("mermer", c, s, g + 1.75, 1, 1, 0.14); S.torna("mermer", c, [[0.36, g + 1.89], [0.3, g + 2.1], [0.4, g + 2.25], [0.01, g + 2.7]], 16); }
-      // Yan revaklar, kapılar ve dış duvarlar
-      for (const e of [-1, 1]) {
-        const A1 = e > 0 ? P(20.9, 16) : P(-20.9, 0), B1 = e > 0 ? P(20.9, 0) : P(-20.9, 16), dir = [-s[0] * e, -s[1] * e]; temel(S, T, dk(e > 0 ? 20.3 : -20.9, e > 0 ? 20.9 : -20.3, 0, 16), g);
-        const pen = [2, 4.7, 11.3, 14].flatMap((x) => [{ x, w: 1.05, y: 1.1, h: 1.7, t: "duz", c: "#e9e2d4", cm: "mermer", iz: "lokma" }, { x, w: 0.8, y: 4.6, h: 1.3, t: "sivri", c: "#e9e2d4", cm: "mermer", iz: "lokma", ir: "#ddd6c6", ara: 0.16 }]);
-        cepheYap(S, T, A1, B1, g, 7.2, [{ x: 8, w: 2.3, y: 0.05, h: 3.5, t: "yuvarlak", c: "#efe9dd", cm: "mermer", cg: 0.42, cik: 0.2, iz: "yok" }, ...pen], { kalin: 0.5, cam: false });
-        cepheYap(S, T, B1.map((v, i) => v - s[i] * e * 0.5), A1.map((v, i) => v - s[i] * e * 0.5), g, 7.2, pen.concat([{ x: 8, w: 2.3, y: 0.05, h: 3.5, t: "yuvarlak", c: "#efe9dd", cm: "mermer", cg: 0.35, iz: "yok" }]), { kalin: 0.02, cam: false });
-        S.revak(P(e * 20.4, 10.6), dir, g, 10.4, 5.3, 3, 7); S.silme(T, dk(e > 0 ? 20.4 : -20.9, e > 0 ? 20.9 : -20.4, 0, 16), g + 7.1, 0.3, 0.3);
-        S.kutu(T, P(e * 15.2, 16.25), s, g - 1, 11.6, 0.6, 7.2); S.kutu("mermer", P(e * 15.2, 16.25), s, g + 6.2, 11.8, 0.9, 0.18);
-      }
-      // Son cemaat yeri: beş kubbeli, ortası taçkapılı
-      S.revak(P(0, 0.1), f, g, 25.2, 5.2, 5, 8.6);
-      // Harim ve yan galeriler
-      const hr = dk(-12.85, 12.85, -29.5, 0), H = 13.5; temel(S, T, hr, g); S.duvar("cami", hr, g, g + H, { kat: 2, katYuk: 7, genis: 3.6, kv: 1, duzAd: T, koyu: 0.85 }); S.silme(T, hr, g + H - 0.1, 0.35, 0.45); S.b("kursun").duz(dk(-13.3, 13.3, -29.9, 0.4), null, g + H + 0.25);
-      { const A = P(-1.7, 0.02), Bk = P(1.7, 0.02); S.b("mermer"); cepheYap(S, "mermer", Bk, A, g, 7, [{ x: 1.7, w: 1.75, y: 0.1, h: 3.3, t: "basik", c: "#d8b050", cm: "altin", cg: 0.08, iz: "kapi", kr: "#1f6d6a", kr2: "#2c8783" }], { kalin: 0.3, cam: false }); kusak(S, P(1.3, 0.45), P(-1.3, 0.45), g + 4.2, 0.65); }
-      for (const e of [-1, 1]) { const k = dk(e > 0 ? 12.9 : -20.9, e > 0 ? 20.9 : -12.9, -27.5, 0); temel(S, T, k, g); S.duvar("cami", k, g, g + 8.4, { kat: 2, katYuk: 7, genis: 3.8, kv: 1, duzAd: T, koyu: 0.8 }); S.silme(T, k, g + 8.3, 0.3, 0.35); S.b("kursun").duz(k, null, g + 8.62); for (let i = 0; i < 5; i++) { const c = P(e * 16.9, -2.9 - i * 5.4); S.torna(T, c, [[2.2, g + 8.55], [2.2, g + 9]], 24, B, 4); S.kubbe(c, g + 8.98, 2.1, 1.5, 28); S.alem(c, g + 10.4, 0.4); } }
-      // Kubbe: 16 m çap, sekiz eksedra, dört köşe kubbesi
-      const m = P(0, -14.6), y = g + H + 0.2, q = 8, A0 = Math.atan2(f[1], f[0]); S.torna(T, m, [[q * 1.16, y], [q * 1.16, y + 3.4]], 8, B, 8);
-      for (let i = 0; i < 8; i++) { const w = A0 + (i * Math.PI) / 4, c = [m[0] + Math.cos(w) * q * 0.98, m[1] + Math.sin(w) * q * 0.98]; S.kubbe(c, y, q * 0.4, q * 0.4, 28); const w2 = w + Math.PI / 8, k = [m[0] + Math.cos(w2) * q * 1.2, m[1] + Math.sin(w2) * q * 1.2]; S.kademe(T, k, [[0.85, y], [0.85, y + 5.4], [1, y + 5.55]], 8, B); S.kubbe(k, y + 5.5, 0.95, 1.15, 14); }
-      for (const e of [-1, 1]) for (const h of [-1, 1]) { const c = P(e * 10.1, -14.6 + h * 11.6); S.kasnak(c, y, 2.5, 1.2, 8); S.kubbe(c, y + 1.3, 2.4, 2, 24); S.alem(c, y + 3.2, 0.6); }
-      S.kasnak(m, y + 3.4, q * 1.05, 2.9, 24); S.kubbe(m, y + 6.45, q, q * 0.84, 64); S.alem(m, y + 6.4 + q * 0.84, 1.9);
-      S.camiAci = Math.atan2(s[1], s[0]); S.minare([34.4, -21.1], g, 58, 2); S.minare([10, -37.1], g, 58, 2);
-      // Meydandaki şadırvan: geniş saçaklı, kurşun kubbeli
-      { const c = [-12.4, -37.3], h = S.h(...c), oc = (r) => Array.from({ length: 8 }, (_, i) => [c[0] + r * Math.cos((i * Math.PI) / 4), c[1] + r * Math.sin((i * Math.PI) / 4)]); S.b("mermer").duz(oc(3.7), null, h + 0.16); S.silme("mermer", oc(3.6), h - 0.4, 0.56, 0.1); S.kademe("mermer", c, [[1.35, h], [1.35, h + 0.3], [1.15, h + 0.35], [1.15, h + 2.1], [1.3, h + 2.25], [1.3, h + 2.4]], 8, B); for (const q2 of oc(3)) S.kademe("mermer", q2, [[0.25, h + 0.1], [0.25, h + 0.35], [0.17, h + 0.45], [0.16, h + 3], [0.27, h + 3.25]], 14, B); S.silme("duz", oc(3.05), h + 3.25, 0.28, 0.1, renk("#5d3a22")); S.torna("kursun", c, [[4.6, h + 3.42], [2.3, h + 4.05]], 8, B, 6); S.torna("ahsapTavan", c, [[2.2, h + 3.75], [4.58, h + 3.38]], 8, B, 8); S.silme("altin", oc(4.5), h + 3.28, 0.14, 0.06); S.kubbe(c, h + 4, 2.3, 1.7, 40); S.alem(c, h + 5.65, 0.8); }
-      for (const [x, y2] of [P(-26, 4), P(-30, -18), P(-44, -6)]) feneri(S, [x, y2]);
-      S.lambaNok.push([...P(-0.3, 13.6), g + 3.6], [...P(7.2, 13.4), g + 3]);
-    }
-  };
-}
 
 /* ================= 3. DEVÂTÎ MUSTAFA EFENDİ ================= */
 function devati(S) {
@@ -239,6 +183,6 @@ function ziyad(S) {
   };
 }
 
-const HEPSI = { "haci-bektas-i-veli": haciBektas, ...Object.fromEntries(Object.entries(HBV_ODAK).map(([k, o]) => [k, (S) => haciBektas(S, o)])),
-  "kanuni-sultan-suleyman": suleymaniye, ...Object.fromEntries(Object.entries(SULEY_ODAK).map(([k, o]) => [k, (S) => suleymaniye(S, o)])), "yesil-turbe": yesilTurbe, "osman-gazi": bursaTophane, "orhan-gazi": bursaTophane, "eyup-sultan": eyup, "aziz-mahmud-hudayi": hudayi, "haci-bayram-i-veli": haciBayram, "mevlana-celaleddin-i-rumi": mevlana, "sems-i-tebrizi": sems, "aksemseddin": aksemseddin, "fatih-sultan-mehmed": fatih, "yavuz-sultan-selim": yavuz, ...Object.fromEntries(Object.entries(MEV_ODAK).map(([k, o]) => [k, (S) => mevlana(S, o)])), "devati-mustafa-efendi": devati, "abdulfettah-akri": akri, "yahya-efendi": yahya, "hz-yusa": yusa, "kirklar-sultan": kirklar, "muhammed-ziyad": ziyad };
+const HEPSI = { "somuncu-baba-darende": somuncuBaba, "haci-bektas-i-veli": haciBektas, ...Object.fromEntries(Object.entries(HBV_ODAK).map(([k, o]) => [k, (S) => haciBektas(S, o)])),
+  "kanuni-sultan-suleyman": suleymaniye, ...Object.fromEntries(Object.entries(SULEY_ODAK).map(([k, o]) => [k, (S) => suleymaniye(S, o)])), "yesil-turbe": yesilTurbe, "osman-gazi": bursaTophane, "orhan-gazi": bursaTophane, "emir-sultan": emirSultan, "eyup-sultan": eyup, "aziz-mahmud-hudayi": hudayi, "haci-bayram-i-veli": haciBayram, "mevlana-celaleddin-i-rumi": mevlana, "sems-i-tebrizi": sems, "aksemseddin": aksemseddin, "fatih-sultan-mehmed": fatih, "yavuz-sultan-selim": yavuz, ...Object.fromEntries(Object.entries(MEV_ODAK).map(([k, o]) => [k, (S) => mevlana(S, o)])), "devati-mustafa-efendi": devati, "abdulfettah-akri": akri, "yahya-efendi": yahya, "hz-yusa": yusa, "kirklar-sultan": kirklar, "muhammed-ziyad": ziyad };
 export const asilAl = (S, t) => HEPSI[t.id]?.(S) || (t.y ? (t.id === "eflaki-dede" || t.id === "adi-bilinmeyen-turbe-konya" ? mevKomsu(S, kalip(S, t)) : t.id === "ishak-pasa-meram" ? semsKomsu(S, kalip(S, t)) : kalip(S, t)) : undefined);
