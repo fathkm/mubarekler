@@ -130,6 +130,18 @@ const CEPHE = {
     }
     return L.bitir(3.2);
   },
+  // Batı Karadeniz ve İç Anadolu konağı: beyaz sıva, koyu ahşap kuşak, dikme ve pencereler (Göynük, Safranbolu, Mudurnu, Beypazarı)
+  konak() {
+    const L = new Levha(1024, 1024, "#fbf8f1", 57), k1 = "#4a2e20", k2 = "#5a3a29"; L.eskit(0.05);
+    for (let k = 0; k < 4; k++) {
+      const y = k * 256; L.k(0, y + 240, 1024, 12, k1, 225, 0.7); L.x.fillStyle = "rgba(30,20,12,.28)"; L.x.fillRect(0, y + 252, 1024, 4); L.x.fillRect(0, y, 1024, 5);
+      for (let a = 0; a < 4; a++) {
+        const x = a * 256; if (a % 2 === 0) L.k(x - 5, y, 10, 240, k1, 212, 0.7); if (!a) L.k(1019, y, 5, 240, k1, 212, 0.7);
+        for (const X of a % 2 ? [x + 92] : [x + 40, x + 146]) { const Y = y + 52, W = 70, H = 138; L.k(X - 8, Y - 8, W + 16, H + 16, k2, 208, 0.65); L.k(X - 12, Y - 14, W + 24, 6, k1, 225, 0.65); cam(L, X, Y, W, H, { cerceve: "#6b4632", kayit: 2, yatay: 0.34, isikPay: 0.5 }); L.k(X - 11, Y + H + 7, W + 22, 6, k1, 225, 0.65); }
+      }
+    }
+    return L.bitir(3);
+  },
   ahsap() {
     const L = new Levha(1024, 1024, "#e9dfcd", 23);
     for (let y = 0; y < 1024; y += 16) { const t = 214 + L.r() * 26; L.k(0, y, 1024, 14, `rgb(${t + 12},${t + 6},${t - 6})`, 165, 0.75); L.k(0, y + 13, 1024, 3, "#8d816d", 80, 0.9); }
@@ -258,12 +270,12 @@ Object.assign(CEPHE, {
 const hazir = {}; unutulacak(() => { for (const k in hazir) delete hazir[k]; sirada.length = 0; });
 // Her kaplamaya hangi fotoğraf, hangi ölçüyle işlenecek
 const K12 = [12, 12.2], FOTO = {
-  apartman: ["siva", { uv: K12, guc: 0.6, kabart: 0.7, doy: 0.4 }], kamu: ["siva", { uv: K12, guc: 0.9, kabart: 0.7, doy: 0.5 }], modern: ["puruzlu", { uv: K12, guc: 0.55, kabart: 0.4, doy: 0.2 }], dukkan: ["puruzlu", { uv: [12, 3.2], guc: 0.6, kabart: 0.4, doy: 0.3 }], ahsap: ["ahsap", { uv: K12, guc: 0.45, kabart: 0.35, doy: 0.2, cevir: true }], tas: ["puruzlu", { uv: K12, guc: 0.9, kabart: 0.9, doy: 0.5 }],
+  apartman: ["siva", { uv: K12, guc: 0.6, kabart: 0.7, doy: 0.4 }], konak: ["siva", { uv: K12, guc: 0.6, kabart: 0.6, doy: 0.3 }], kamu: ["siva", { uv: K12, guc: 0.9, kabart: 0.7, doy: 0.5 }], modern: ["puruzlu", { uv: K12, guc: 0.55, kabart: 0.4, doy: 0.2 }], dukkan: ["puruzlu", { uv: [12, 3.2], guc: 0.6, kabart: 0.4, doy: 0.3 }], ahsap: ["ahsap", { uv: K12, guc: 0.45, kabart: 0.35, doy: 0.2, cevir: true }], tas: ["puruzlu", { uv: K12, guc: 0.9, kabart: 0.9, doy: 0.5 }],
   cami: ["tas", { uv: [12, 10.4], guc: 1, kabart: 1.1, doy: 0.55 }], kesme: ["tas", { uv: [4, 4], guc: 1, kabart: 1.1, doy: 0.35 }], siva: ["siva", { uv: [4, 4], guc: 0.75, kabart: 0.4, doy: 0.4 }], mermer: ["puruzlu", { uv: [4, 4], guc: 0.5, kabart: 0.3, doy: 0.25, dik: false }],
   kiremit: ["kiremit", { uv: [2.4, 2.4], guc: 1, kabart: 1.5, doy: 0.75, dik: false }], moloz: ["moloz", { uv: [3, 3], guc: 1, kabart: 1.6, doy: 0.9 }], tugla: ["puruzlu", { uv: [2, 2], guc: 0.8, kabart: 0.7, doy: 0.4 }], serit: ["puruzlu", { uv: [2, 2], guc: 0.8, kabart: 0.6, doy: 0.4 }], almasik: ["moloz", { uv: [2, 2], guc: 0.95, kabart: 1.3, doy: 0.7 }], lambri: ["ahsap", { uv: [2, 2], guc: 0.4, kabart: 0.35, doy: 0.2, cevir: true, dik: false }], ahsapTavan: ["ahsap", { uv: [2, 2], guc: 0.8, kabart: 0.6, doy: 0.6, dik: false }]
 };
 // Pencereler ve sövelere gerçek derinlik: bakış ışını yükseklik haritasında yürür, güneşin gölgesi de oyuğa düşer
-const DERIN = { apartman: [12, 12.4, 0.24], ahsap: [12, 12.4, 0.13], tas: [12, 12.4, 0.3], modern: [12, 12.4, 0.2], kamu: [12, 12.4, 0.26], cami: [12, 12.4, 0.36], dukkan: [12, 3.1, 0.22] }; let derinlikVar = false;
+const DERIN = { apartman: [12, 12.4, 0.24], ahsap: [12, 12.4, 0.13], konak: [12, 12.4, 0.16], tas: [12, 12.4, 0.3], modern: [12, 12.4, 0.2], kamu: [12, 12.4, 0.26], cami: [12, 12.4, 0.36], dukkan: [12, 3.1, 0.22] }; let derinlikVar = false;
 export const derinligiAc = (v) => (derinlikVar = v);
 function oy(m, [bx, by, dr]) {
   const eski = m.onBeforeCompile, key = m.customProgramCacheKey;
