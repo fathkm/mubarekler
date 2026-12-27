@@ -12,6 +12,7 @@ const HEPSI = {
   "sultan-ii-selim": ["ii-selim", "iiSelim"],
   "gomec-hatun": ["gomec-hatun", "gomecHatun"],
   "sultan-iii-murad": ["iii-murad", "iiiMurad"],
+  "candarli-kara-halil-hayreddin-pasa": ["candarli", "candarli"], "sultan-i-murad": ["i-murad", "iMurad"],
   "sadreddin-i-konevi": ["sadreddin-konevi", "sadreddinKonevi"],
   "selcuklu-sultanlari": ["selcuklu-sultanlari", "selcukluSultanlari"],
   "lala-sahin-pasa": ["lala-sahin", "lalaSahin"],
@@ -60,12 +61,17 @@ const HEPSI = {
   "hz-nuh": ["hz-nuh", "hzNuh"],
   "gazanfer-aga": ["gazanfer", "gazanfer"],
   
+  
+  "sultan-i-mustafa-ve-sultan-ibrahim": ["vaftizhane", "vaftizhane"],
+  "sultan-abdulmecid": ["abdulmecid", "abdulmecid"], "sehzadeler-turbesi-yavuz-selim": ["abdulmecid", "abdulmecid", "AM_ODAK"], "hafsa-sultan": ["abdulmecid", "abdulmecid", "AM_ODAK"], "servetseza-kadinefendi": ["abdulmecid", "abdulmecid", "AM_ODAK"],
   "sultan-ii-bayezid": ["ii-bayezid", "iiBayezid"],
   "sultan-iii-mustafa-ve-sultan-iii-selim": ["laleli", "laleli"],
   "selcuk-hatun": ["ii-bayezid", "iiBayezid", "BY_ODAK"], "mustafa-resid-pasa": ["ii-bayezid", "iiBayezid", "BY_ODAK"],
   "aynulhayat-hatun": ["laleli", "laleli", "LA_ODAK"],
+  "gazi-osman-pasa": ["gazi-osman", "gaziOsman"],
   
   
+  "hatice-turhan-sultan": ["turhan", "turhan"], "sultan-v-murad": ["turhan", "turhan", "HT_ODAK"],
   "sultan-ii-murad": ["muradiye", "muradiye"], "sehzade-alaeddin": ["muradiye", "muradiye"], "gulcicek-hatun": ["gulcicek", "gulcicek"],
   "uskudar-mevlevihanesi-turbesi": ["uskudar-mevlevi", "uskudarMevlevi"],
   "sehzade-ahmed": ["muradiye", "muradiye"], "sehzade-mustafa": ["muradiye", "muradiye"], "cem-sultan": ["muradiye", "muradiye"], "sehzade-mahmud-osmangazi": ["muradiye", "muradiye"], "gulruh-hatun": ["muradiye", "muradiye"], "sirin-hatun": ["muradiye", "muradiye"], "mukrime-hatun": ["muradiye", "muradiye"], "gulsah-hatun": ["muradiye", "muradiye"], "huma-hatun": ["muradiye", "muradiye"], "ebe-hatun": ["muradiye", "muradiye"], "saraylilar-turbesi": ["muradiye", "muradiye"]

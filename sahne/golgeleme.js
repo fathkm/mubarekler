@@ -2,6 +2,9 @@
 import * as THREE from "three";
 import { Pass, FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 
+// Çok örneklemeli kenarlarda taşan ya da tanımsız parlaklık beyaz nokta bırakıyordu; her yüzeyin ışığı burada sınırlanır
+if (!THREE.ShaderChunk.opaque_fragment.includes("uSinir")) THREE.ShaderChunk.opaque_fragment += "\n/*uSinir*/ { vec3 q = gl_FragColor.rgb; gl_FragColor.rgb = vec3( q.r >= 0. && q.r < 1e4 ? min( q.r, 12. ) : 0., q.g >= 0. && q.g < 1e4 ? min( q.g, 12. ) : 0., q.b >= 0. && q.b < 1e4 ? min( q.b, 12. ) : 0. ); }";
+
 const V = "varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }";
 const ORTAK = "uniform sampler2D tD; uniform mat4 uPi; varying vec2 vUv; vec3 yer(vec2 u){ float d=texture2D(tD,u).r; vec4 p=uPi*vec4(vec3(u,d)*2.-1.,1.); return p.xyz/p.w; }";
 

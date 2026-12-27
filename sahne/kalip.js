@@ -6,11 +6,11 @@ import { renk, B, uz, alan, ccw, orta, kutuP, temel, cepheYap, direkHat, bahce, 
 import { kIcMalzeme, odaYap, odaCanli } from "./kalip-ic.js";
 
 // Fotoğrafta görülen renk, kaplamanın kendi rengiyle çarpılınca koyulaşmasın: kaplamanın ortalamasına bölünür, güneş payı için biraz soldurulur
-const ORT = { kesme: "#d6ccb8", moloz: "#c4ab84", siva: "#f1ece2", mermer: "#f1ede5", almasik: "#c9bda9", tugla: "#a3563f", serit: "#ffffff", lambri: "#efece6" };
+const ORT = { kesme: "#d6ccb8", moloz: "#c4ab84", siva: "#f1ece2", mermer: "#f1ede5", almasik: "#c9bda9", tugla: "#a3563f", tuglaA: "#978b78", serit: "#ffffff", lambri: "#efece6" };
 const fotoRenk = (ad, h) => { const c = renk(h), t = renk(ORT[ad] || "#ffffff"), g = (c[0] + c[1] + c[2]) / 3; return c.map((q, i) => Math.min(1.6, ((q * 0.86 + g * 0.14) / t[i] ** 0.6) * (ad === "kesme" ? [1.1, 1.13, 1.2][i] : 0.95))); };
 const KAL = 0.62; let KIBLE = [0.485, -0.875], AYAK = [0.875, 0.485]; // baş batıda, ayak doğuda; yüz kıbleye döner
 function kibleKur([lo, la]) { const R = Math.PI / 180, x = (39.8262 - lo) * R, f = la * R, h = 21.4225 * R, a = Math.atan2(Math.sin(x), Math.cos(f) * Math.tan(h) - Math.sin(f) * Math.cos(x)); KIBLE = [Math.sin(a), Math.cos(a)]; AYAK = [-KIBLE[1], KIBLE[0]]; }
-const MAL = { kesme: ["kesme", "#e6dcc6"], mermer: ["mermer", "#ece8df"], almasik: ["almasik", "#ddcdbb"], siva: ["siva", "#eee3cd"], moloz: ["moloz", "#cfc0a6"], lambri: ["lambri", "#8a5a3c"], tugla: ["tugla", "#c99a80"], serit: ["serit", "#ffffff"] };
+const MAL = { kesme: ["kesme", "#e6dcc6"], mermer: ["mermer", "#ece8df"], almasik: ["almasik", "#ddcdbb"], siva: ["siva", "#eee3cd"], moloz: ["moloz", "#cfc0a6"], lambri: ["lambri", "#8a5a3c"], tugla: ["tugla", "#c99a80"], tuglaA: ["tuglaA", "#d0bb92"], serit: ["serit", "#ffffff"] };
 
 function ozellik(p) {
   const m = orta(p), n = p.length; let ap = 1e9; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], l = uz(a, b) || 1; ap = Math.min(ap, Math.abs((b[0] - a[0]) * (a[1] - m[1]) - (a[0] - m[0]) * (b[1] - a[1])) / l); }
