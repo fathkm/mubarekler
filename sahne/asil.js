@@ -3,6 +3,7 @@
 // Yalnız açılan türbenin dosyası indirilir; hepsini birden yüklemek telefonda açılışı geciktiriyordu.
 // [dosya, işlev, odak listesi]: odak, aynı külliyedeki hangi türbeden başlanacağını söyler.
 const HEPSI = {
+  "mimar-sinan": ["mimar-sinan", "mimarSinan"], "sultan-iii-mehmed": ["iii-mehmed", "iiiMehmed"],
   "seyfeddin-torumtay": ["torumtay", "torumtay"], "sultan-i-ahmed": ["i-ahmed", "iAhmed"],
   "sehzade-mehmed": ["sehzade-mehmed", "sehzadeMehmed"], "sultan-ii-mahmud": ["ii-mahmud", "iiMahmud"],
   "sitte-melik": ["sitte-melik", "sitteMelik"],
@@ -55,6 +56,8 @@ const HEPSI = {
   "mehmet-bey": ["mevlana", "mevlana", "MEV_ODAK"], "fatma-hatun-konya": ["mevlana", "mevlana", "MEV_ODAK"], "sinan-pasa": ["mevlana", "mevlana", "MEV_ODAK"], "hasan-pasa": ["mevlana", "mevlana", "MEV_ODAK"], "hurrem-pasa": ["mevlana", "mevlana", "MEV_ODAK"],
   "seyyid-battal-gazi": ["battal-gazi", "battalGazi"],
   "seyh-saban-i-veli": ["saban-veli", "sabanVeli"],
+  "hz-nuh": ["hz-nuh", "hzNuh"],
+  "gazanfer-aga": ["gazanfer", "gazanfer"],
   "sultan-ii-murad": ["muradiye", "muradiye"], "sehzade-alaeddin": ["muradiye", "muradiye"], "gulcicek-hatun": ["gulcicek", "gulcicek"],
   "uskudar-mevlevihanesi-turbesi": ["uskudar-mevlevi", "uskudarMevlevi"],
   "sehzade-ahmed": ["muradiye", "muradiye"], "sehzade-mustafa": ["muradiye", "muradiye"], "cem-sultan": ["muradiye", "muradiye"], "sehzade-mahmud-osmangazi": ["muradiye", "muradiye"], "gulruh-hatun": ["muradiye", "muradiye"], "sirin-hatun": ["muradiye", "muradiye"], "mukrime-hatun": ["muradiye", "muradiye"], "gulsah-hatun": ["muradiye", "muradiye"], "huma-hatun": ["muradiye", "muradiye"], "ebe-hatun": ["muradiye", "muradiye"], "saraylilar-turbesi": ["muradiye", "muradiye"]
