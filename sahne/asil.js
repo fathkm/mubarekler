@@ -60,8 +60,10 @@ const HEPSI = {
   "seyh-saban-i-veli": ["saban-veli", "sabanVeli"],
   "hz-nuh": ["hz-nuh", "hzNuh"],
   "gazanfer-aga": ["gazanfer", "gazanfer"],
-  
-  
+  "mahmud-pasa": ["mahmud-pasa", "mahmudPasa"],
+  "husrev-pasa": ["husrev-pasa", "husrevPasa"],
+  "kececizade-fuad-pasa": ["fuad-pasa", "fuadPasa"],
+  "kara-ahmed-pasa": ["kara-ahmed", "karaAhmed"],
   "sultan-i-mustafa-ve-sultan-ibrahim": ["vaftizhane", "vaftizhane"],
   "sultan-abdulmecid": ["abdulmecid", "abdulmecid"], "sehzadeler-turbesi-yavuz-selim": ["abdulmecid", "abdulmecid", "AM_ODAK"], "hafsa-sultan": ["abdulmecid", "abdulmecid", "AM_ODAK"], "servetseza-kadinefendi": ["abdulmecid", "abdulmecid", "AM_ODAK"],
   "sultan-ii-bayezid": ["ii-bayezid", "iiBayezid"],
@@ -69,8 +71,8 @@ const HEPSI = {
   "selcuk-hatun": ["ii-bayezid", "iiBayezid", "BY_ODAK"], "mustafa-resid-pasa": ["ii-bayezid", "iiBayezid", "BY_ODAK"],
   "aynulhayat-hatun": ["laleli", "laleli", "LA_ODAK"],
   "gazi-osman-pasa": ["gazi-osman", "gaziOsman"],
-  
-  
+  "gulbahar-hatun": ["gulbahar-hatun", "gulbahar"],
+  "naksidil-valide-sultan": ["naksidil", "naksidil"], "gulustu-kadinefendi": ["naksidil", "naksidil", "NV_ODAK"],
   "hatice-turhan-sultan": ["turhan", "turhan"], "sultan-v-murad": ["turhan", "turhan", "HT_ODAK"],
   "sultan-ii-murad": ["muradiye", "muradiye"], "sehzade-alaeddin": ["muradiye", "muradiye"], "gulcicek-hatun": ["gulcicek", "gulcicek"],
   "uskudar-mevlevihanesi-turbesi": ["uskudar-mevlevi", "uskudarMevlevi"],

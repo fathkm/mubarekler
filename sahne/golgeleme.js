@@ -2,8 +2,8 @@
 import * as THREE from "three";
 import { Pass, FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 
-// Çok örneklemeli kenarlarda taşan ya da tanımsız parlaklık beyaz nokta bırakıyordu; her yüzeyin ışığı burada sınırlanır
-if (!THREE.ShaderChunk.opaque_fragment.includes("uSinir")) THREE.ShaderChunk.opaque_fragment += "\n/*uSinir*/ { vec3 q = gl_FragColor.rgb; gl_FragColor.rgb = vec3( q.r >= 0. && q.r < 1e4 ? min( q.r, 12. ) : 0., q.g >= 0. && q.g < 1e4 ? min( q.g, 12. ) : 0., q.b >= 0. && q.b < 1e4 ? min( q.b, 12. ) : 0. ); }";
+// Kimi ekran kartı (Intel) yüzey kenarlarında gölge haritasını ve komşu piksele bakan pürüz hesabını şaşırıyor: gölgede beyaz, yüzeylerde siyah noktacıklar. Harita hep ve sabit düzeyde okunur; pürüze normal türevi eklenmez; sayı olmayan sonuç (bitlerinden anlaşılır) yüzeyin kendi rengine döner.
+{ const C = THREE.ShaderChunk, a = "shadowmap_pars_fragment"; C[a] = C[a].replace("texture2D( depths, uv )", "textureLod( depths, uv, 0. )").replace("if ( frustumTest ) {", "{").replace("return mix( 1.0, shadow, shadowIntensity );", "return frustumTest ? mix( 1.0, shadow, shadowIntensity ) : 1.0;"); if (!C.opaque_fragment.includes("uSay")) C.opaque_fragment += "\n{ /*uSay*/ vec3 q = gl_FragColor.rgb; uvec3 b = floatBitsToUint( q ) & 0x7f800000u; if ( max( b.x, max( b.y, b.z ) ) == 0x7f800000u ) q = clamp( diffuseColor.rgb, 0., 1. ) * .7; gl_FragColor.rgb = clamp( q, 0., 12. ); }"; C.lights_physical_fragment = C.lights_physical_fragment.replace("max( max( dxy.x, dxy.y ), dxy.z )", "0.0"); }
 
 const V = "varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }";
 const ORTAK = "uniform sampler2D tD; uniform mat4 uPi; varying vec2 vUv; vec3 yer(vec2 u){ float d=texture2D(tD,u).r; vec4 p=uPi*vec4(vec3(u,d)*2.-1.,1.); return p.xyz/p.w; }";
@@ -26,8 +26,9 @@ export class SahneGecisi extends Pass {
     this.ub = { tA: { value: null }, uY: { value: new THREE.Vector2() } };
     this.q2 = M(`uniform sampler2D tA; uniform vec2 uY; varying vec2 vUv; void main(){ vec2 c=texture2D(tA,vUv).rg; float s=c.r*1.2,w=1.2; for(int i=-3;i<=3;i++){ if(i==0) continue; vec2 q=texture2D(tA,vUv+uY*float(i)).rg; float k=exp(-abs(q.g-c.g)*(900./(1.+c.g*40.)))*(1.-abs(float(i))*.18); s+=q.r*k; w+=k; } gl_FragColor=vec4(s/w,c.g,0.,1.); }`, this.ub);
     this.uc = { tR: { value: this.h.texture }, tA: { value: null }, uAo: { value: 1 }, uSis: { value: 0 } };
+    // Sekiz komşusunun hepsinden parlak ya da koyu kalan tek piksel hatalıdır, komşularına çekilir; çizgi ve desen etkilenmez
     // Gölge tam siyaha değil sıcak bir koyuya gider; uzakta sise karışır
-    this.q3 = M("uniform sampler2D tR,tA; uniform float uAo,uSis; varying vec2 vUv; void main(){ vec4 c=texture2D(tR,vUv); vec2 a=texture2D(tA,vUv).rg; float g=mix(1.,a.r,uAo*(1.-smoothstep(.45,1.,a.g))); c.rgb*=mix(vec3(g*g*.15+g*.85),vec3(g),vec3(.0,.5,1.)); float l=dot(c.rgb,vec3(.2126,.7152,.0722)); c.rgb=max(mix(vec3(l),c.rgb,1.1),0.); c.rgb*=pow(max(l,1e-4)/.22,.25)*1.12; c.rgb*=mix(vec3(.955,1.,1.065),vec3(1.025,1.,.965),smoothstep(.03,.5,l)); gl_FragColor=vec4(c.rgb,1.); }", this.uc);
+    this.q3 = M("uniform sampler2D tR,tA; uniform float uAo,uSis; varying vec2 vUv; void main(){ vec4 c=texture2D(tR,vUv); ivec2 P=ivec2(gl_FragCoord.xy), U=textureSize(tR,0)-1; vec3 n0=vec3(1e4), n1=vec3(0.); for(int i=0;i<9;i++){ if(i==4) continue; vec3 q=texelFetch(tR,clamp(P+ivec2(i%3-1,i/3-1),ivec2(0),U),0).rgb; n0=min(n0,q); n1=max(n1,q); } c.rgb=clamp(c.rgb,n0*.88,n1*1.12); vec2 a=texture2D(tA,vUv).rg; float g=mix(1.,a.r,uAo*(1.-smoothstep(.45,1.,a.g))); c.rgb*=mix(vec3(g*g*.15+g*.85),vec3(g),vec3(.0,.5,1.)); float l=dot(c.rgb,vec3(.2126,.7152,.0722)); c.rgb=max(mix(vec3(l),c.rgb,1.1),0.); c.rgb*=pow(max(l,1e-4)/.22,.25)*1.12; c.rgb*=mix(vec3(.955,1.,1.065),vec3(1.025,1.,.965),smoothstep(.03,.5,l)); gl_FragColor=vec4(c.rgb,1.); }", this.uc);
   }
   setSize(w, h) { this.h.setSize(w, h); const a = Math.max(2, w >> 1), b = Math.max(2, h >> 1); this.a.setSize(a, b); this.b.setSize(a, b); this.u.uPx.value.set(1 / w, 1 / h).multiplyScalar(2); }
   render(g, yaz) {
