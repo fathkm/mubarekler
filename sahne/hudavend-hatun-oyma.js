@@ -1,0 +1,70 @@
+// Taş oyma araçları: desen bir yükseklik tuvaline çizilir; renk (oyuk gölgesi, üstten ışık) ve kabartı ondan hesaplanır.
+// Hüdâvend Hatun Türbesi ile Döner Kümbet modelleri kullanır. Desenler Commons fotoğraflarından çıkarıldı.
+import { rasgele, tuval } from "./dokular.js";
+
+const PI2 = Math.PI * 2;
+/* ---------- Yükseklikten renk ---------- */
+// f(x, w, h, r): gri tonla yükseklik çizer (siyah dip, beyaz üst). sar: kenarlar dikişsiz. Dönüş: [renk, kabartı]
+export function oyma(w, h, f, { zemin = 120, ton = [255, 250, 242], dip = 0.42, isik = 1, tohum = 5, leke = 0.1, yum = 1, sonra } = {}) {
+  const [k, y] = tuval(w, h), r = rasgele(tohum); y.fillStyle = `rgb(${zemin},${zemin},${zemin})`; y.fillRect(0, 0, w, h); f(y, w, h, r);
+  const D = y.getImageData(0, 0, w, h), a = D.data, N = w * h; let H = new Float32Array(N); for (let i = 0; i < N; i++) H[i] = a[i * 4] / 255;
+  const bul = (S, q) => { const T = new Float32Array(N), U = new Float32Array(N), b = 1 / (2 * q + 1); for (let j = 0; j < h; j++) { const o = j * w; let s = 0; for (let i = -q; i <= q; i++) s += S[o + ((i + w) % w)]; for (let i = 0; i < w; i++) { T[o + i] = s * b; s += S[o + ((i + q + 1) % w)] - S[o + ((i - q + w) % w)]; } } for (let i = 0; i < w; i++) { let s = 0; for (let j = -q; j <= q; j++) s += T[((j + h) % h) * w + i]; for (let j = 0; j < h; j++) { U[j * w + i] = s * b; s += T[((j + q + 1) % h) * w + i] - T[((j - q + h) % h) * w + i]; } } return U; };
+  if (yum) H = bul(H, yum); const G = bul(H, Math.max(4, Math.round(w / 110))), [c, x] = tuval(w, h), I = x.createImageData(w, h), q = I.data; let g = 0;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const n = j * w + i, d = H[((j + 1) % h) * w + i] - H[((j + h - 1) % h) * w + i] + 0.5 * (H[j * w + ((i + 1) % w)] - H[j * w + ((i + w - 1) % w)]), oy = Math.min(0, H[n] - G[n]), z = Math.max(0.12, Math.min(1.12, dip + (1 - dip) * Math.min(1, H[n] * 1.12) + oy * 0.75 + Math.max(-0.3, Math.min(0.22, d * isik * 0.75)))); g = g * 0.6 + (r() - 0.5) * 0.09; const v = z * (1 + g); q[n * 4] = ton[0] * v; q[n * 4 + 1] = ton[1] * v * (0.985 + z * 0.015); q[n * 4 + 2] = ton[2] * v * (0.95 + z * 0.05); q[n * 4 + 3] = 255; const b = H[n] * 255; a[n * 4] = a[n * 4 + 1] = a[n * 4 + 2] = b; }
+  x.putImageData(I, 0, 0); y.putImageData(D, 0, 0);
+  for (let i = 0; i < (N / 9000) * leke * 10; i++) { const X = r() * w, Y = r() * h, e = 6 + r() * 40, s = x.createRadialGradient(X, Y, 0, X, Y, e), t = r() < 0.5 ? "70,52,34" : "255,244,220"; s.addColorStop(0, `rgba(${t},${0.05 + r() * 0.1})`); s.addColorStop(1, `rgba(${t},0)`); x.fillStyle = s; x.fillRect(X - e, Y - e, 2 * e, 2 * e); }
+  sonra?.(x, y, w, h, r); return [c, k];
+}
+/* ---------- Çizgiler ---------- */
+const gr = (v) => `rgb(${v},${v},${v})`;
+export const hat = (x, L, en, v, kap) => { x.strokeStyle = gr(v); x.lineWidth = en; x.lineJoin = x.lineCap = "round"; x.beginPath(); L.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); if (kap) x.closePath(); x.stroke(); };
+// Yuvarlak sırtlı şerit; oluk: ortasında çift çizgi veren kanal
+export const bant = (x, L, en, { kap = false, oluk = 0, alt = 40 } = {}) => { hat(x, L, en + 3, alt, kap); hat(x, L, en, 185, kap); hat(x, L, en * 0.72, 225, kap); hat(x, L, en * 0.45, 250, kap); if (oluk) hat(x, L, en * oluk, 150, kap); };
+export const kirp = (x, X, Y, W, H, f) => { x.save(); x.beginPath(); x.rect(X, Y, W, H); x.clip(); f(); x.restore(); };
+export const dolu = (x, X, Y, W, H, v) => { x.fillStyle = gr(v); x.fillRect(X, Y, W, H); };
+export const daire = (x, a, b, q, v) => { x.fillStyle = gr(v); x.beginPath(); x.arc(a, b, q, 0, 7); x.fill(); };
+const don = (a, b, t, q) => [a + q * Math.cos(t), b + q * Math.sin(t)];
+// Palmet: (a, b) dip, t yönü, q boy, n dilim
+export function palmet(x, a, b, t, q, n = 5) { for (let i = 0; i < n; i++) { const e = i % 2 ? (i + 1) / 2 : -i / 2, u = t + e * (1.9 / n), l = q * (1 - Math.abs(e) * 0.13), m = don(a, b, u, l * 0.56); x.save(); x.translate(...m); x.rotate(u); for (const [k, v] of [[1.12, 60], [1, 205], [0.6, 245]]) { x.fillStyle = gr(v); x.beginPath(); x.ellipse(0, 0, l * 0.46 * k, q * 0.17 * k, 0, 0, 7); x.fill(); } x.restore(); } }
+// Kıvrık dal (sarmal) ve ucundaki palmet
+export function dal(x, a, b, q, t, s, en, { tur = 6.4, n = 5, yap = true } = {}) { const L = []; for (let i = 0; i <= 40; i++) { const k = i / 40; L.push(don(a, b, t + s * k * tur, q * (1 - 0.7 * k))); } bant(x, L, en); if (yap) for (const k of [0.12, 0.3, 0.46, 0.62]) { const u = t + s * k * tur, p = don(a, b, u, q * (1 - 0.7 * k)); palmet(x, ...p, u + s * (k < 0.4 ? 1 : 2.4), q * 0.36, 3); } const p = don(a, b, t + s * tur, q * 0.3); palmet(x, ...p, t + s * tur + Math.PI - s * 0.3, q * 0.6, n); }
+// Dallarla dolu alan
+export function dallar(x, X, Y, W, H, R, en, r) { const n = Math.max(1, Math.round(W / (R * 2))), m = Math.max(1, Math.round(H / (R * 1.9))); kirp(x, X, Y, W, H, () => { for (let j = 0; j <= m; j++) { const L = []; for (let i = 0; i <= n * 8; i++) L.push([X + (i * W) / (n * 8), Y + (j * H) / m + Math.sin((i / 8 + j) * Math.PI) * (H / m) * 0.2]); bant(x, L, en * 1.1); for (let i = 0; i <= n; i++) for (const s of [-1, 1]) palmet(x, X + (i * W) / n, Y + (j * H) / m, s * 1.57, R * 0.5, 3); } for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) dal(x, X + ((i + 0.5) * W) / n, Y + ((j + 0.5) * H) / m, Math.min(W / n, H / m) * 0.49, r() * 6.28, (i + j) % 2 ? 1 : -1, en); }); }
+/* ---------- Şeritler: genişlik w, boyu 4w ve dikişsiz ---------- */
+export const cerceve = (x, X, W, H, e = 9) => { dolu(x, X, 0, e, H, 235); dolu(x, X + W - e, 0, e, H, 235); dolu(x, X + e, 0, 3, H, 60); dolu(x, X + W - e - 3, 0, 3, H, 60); };
+export const SERIT = {
+  // On iki kollu yıldızlar ve beşgenler
+  yildiz(x, X, W, H, sira = 4) { const p = H / (sira * 0.8660254), a0 = X + W / 2; for (let j = -1; j < sira + 2; j++) for (let i = -2; i <= 2; i++) { const a = a0 + (i + (j & 1) * 0.5) * p, b = j * p * 0.8660254 + p * 0.43, S = []; for (let k = 0; k < 24; k++) S.push(don(a, b, (k * Math.PI) / 12 + Math.PI / 2, p * (k % 2 ? 0.255 : 0.35))); for (let k = 0; k < 6; k++) { const t = (k * Math.PI) / 3 + Math.PI / 2, u = t + Math.PI / 6; bant(x, [don(a, b, t, p * 0.35), don(a, b, t, p * 0.45), don(a, b, t + 0.16, p * 0.58)], p * 0.055); bant(x, [don(a, b, u, p * 0.35), don(a, b, u, p * 0.52)], p * 0.055); } bant(x, S, p * 0.06, { kap: true, oluk: 0.22 }); const Q = []; for (let k = 0; k < 12; k++) Q.push(don(a, b, (k * Math.PI) / 6, p * 0.17)); bant(x, Q, p * 0.045, { kap: true }); } },
+  // İkili dalga örgüsü, gözlerinde küçük palmetler
+  orgu(x, X, W, H) { const p = H / 6, A = W * 0.33, m = X + W / 2; for (let k = 0; k < 6; k++) { const Y = (k + 0.5) * p; palmet(x, m, Y + p * 0.3, -Math.PI / 2, p * 0.5, 3); for (const s of [-1, 1]) palmet(x, m + s * W * 0.4, Y + p * 0.78, -Math.PI / 2, p * 0.34, 3); } for (const s of [-1, 1]) { const L = []; for (let i = 0; i <= 120; i++) L.push([m + s * A * Math.cos((i / 120) * 6 * Math.PI), (i / 120) * H]); bant(x, L, W * 0.085, { oluk: 0.2 }); } for (let k = 0; k < 6; k += 2) { const L = []; for (let i = -6; i <= 6; i++) L.push([m + A * Math.cos(((k + 0.5) + i / 24) * Math.PI) * 1, ((k + 0.5) + i / 24) * p]); bant(x, L, W * 0.085, { oluk: 0.2 }); } },
+  // Üç yönlü çift çizgili geçme: altıgen ve üçgen gözler
+  gecme(x, X, W, H) { const b = H / 12, c = X + W / 2, r3 = Math.sqrt(3), en = b * 0.33; for (let j = 0; j <= 12; j += 1) bant(x, [[X, (j + 0.5) * b], [X + W, (j + 0.5) * b]], en, { oluk: 0.22 }); for (const s of [-1, 1]) for (let j = -6; j < 14; j++) { const y0 = j * 2 * b + b * 1.5; bant(x, [[X, y0 + s * r3 * (X - c)], [X + W, y0 + s * r3 * (X + W - c)]], en, { oluk: 0.22 }); } },
+  // Halka halka dolanan dalın içinde palmetler
+  palmetli(x, X, W, H) { const p = H / 6, m = X + W / 2, R = Math.min(p * 0.44, W * 0.38); for (let k = 0; k < 6; k++) { const Y = (k + 0.5) * p, s = k % 2 ? 1 : -1; for (const e of [-1, 1]) { palmet(x, m + e * W * 0.37, Y + p * 0.5, s * e > 0 ? -0.6 + (e < 0 ? Math.PI : 0) : 0.6 + (e < 0 ? Math.PI : 0), W * 0.17, 3); } const L = []; for (let i = 0; i <= 36; i++) { const t = -Math.PI / 2 + s * (0.25 + (i / 36) * 5.7); L.push([m + R * Math.cos(t), Y + R * Math.sin(t)]); } bant(x, L, W * 0.075); palmet(x, m, Y - s * R * 0.72, (s * Math.PI) / 2, R * 1.35, 5); } for (let k = 0; k <= 6; k++) daire(x, m, k * p, W * 0.055, 240); },
+  // Sütunce ağı: kalın geçme, derin altıgen gözler
+  ag(x, X, W, H) { const p = W / 2, q = H / 8; for (let j = 0; j < 9; j++) for (let i = -1; i < 3; i++) { const a = X + (i + (j & 1) * 0.5) * p, b = j * q, L = []; for (let k = 0; k < 6; k++) L.push([a + p * 0.36 * Math.cos((k * Math.PI) / 3 + 0.5236), b + q * 0.4 * Math.sin((k * Math.PI) / 3 + 0.5236)]); bant(x, L, W * 0.07, { kap: true, oluk: 0.2 }); bant(x, [[a - p * 0.34, b + q * 0.2], [a - p * 0.12, b + q * 0.85]], W * 0.06); bant(x, [[a + p * 0.34, b + q * 0.2], [a + p * 0.12, b + q * 0.85]], W * 0.06); } },
+  // Çapraz dal kafesi (kapı nişinin arkası)
+  kafes(x, X, W, H) { const n = 3, p = W / n, q = H / 12; for (const s of [-1, 1]) for (let j = -8; j < 22; j++) { const L = []; for (let i = 0; i <= 24; i++) { const t = i / 24; L.push([X + t * W, (j + s * t * n) * q + q * 0.13 * Math.sin(t * n * PI2)]); } bant(x, L, W * 0.042, { oluk: 0.25 }); } for (let j = 0; j <= 12; j++) for (let i = 0; i <= n; i++) { const a = X + i * p, b = j * q; for (const e of [-1, 1]) { bant(x, [[a, b], [a + e * p * 0.2, b - q * 0.24], [a + e * p * 0.3, b - q * 0.08], [a + e * p * 0.2, b - q * 0.02]], W * 0.03); } palmet(x, a, b + q * 0.05, -Math.PI / 2, q * 0.36, 3); } },
+  // Kıvrımlı rumi dizisi
+  rumi(x, X, W, H) { const p = H / 5, m = X + W / 2, L = []; for (let i = 0; i <= 100; i++) L.push([m + W * 0.27 * Math.sin((i / 100) * 5 * PI2), (i / 100) * H]); for (let k = 0; k < 10; k++) { const s = k % 2 ? -1 : 1, Y = (k + 0.5) * p * 0.5; dal(x, m - s * W * 0.12, Y, W * 0.24, s > 0 ? 0 : Math.PI, -s, W * 0.055, { tur: 4, n: 3, yap: false }); } bant(x, L, W * 0.075, { oluk: 0.2 }); },
+  // Balık sırtı burma
+  burma(x, X, W, H) { for (let k = -2; k < 26; k++) bant(x, [[X, (k * H) / 24], [X + W / 2, ((k + 1) * H) / 24], [X + W, (k * H) / 24]], H / 24 / 1.7); }
+};
+export const seritTuval = (adlar, g = 256, h = 1024, tohum = 11, o = {}) => oyma(g * adlar.length, h, (x) => adlar.forEach((a, i) => { kirp(x, i * g, 0, g, h, () => { dolu(x, i * g, 0, g, h, 70); SERIT[a](x, i * g, g, h); if (!/^(ag|burma|kafes)$/.test(a)) cerceve(x, i * g, g, h); }); }), { tohum, zemin: 70, ...o });
+
+/* ---------- Mukarnas gözü ---------- */
+const sv = (s) => 0.6 * Math.sqrt(Math.max(0, 1 - s ** 2.4)) + 0.4 * (1 - s);
+// Üstü sivri oyuk; alt kenarı dA'da, üst kenarı dB'de taşan taş. dA, dB: u'nun fonksiyonu ya da sayı
+export function goz(ag, Y, M, u0, u1, h0, h1, dA, dB, c, { n = 10, m = 7, ek = 0, tepe = 0.94, yay = 0.4, w = 0.9, alt = true, dilim = 0 } = {}) {
+  const fa = typeof dA === "function" ? dA : () => dA, fb = typeof dB === "function" ? dB : () => dB, ic = (s, t) => { const k = t < yay ? 1 : t >= tepe ? 0 : (() => { let a = 0, b = 1; const v = (t - yay) / (tepe - yay); for (let i = 0; i < 9; i++) { const q = (a + b) / 2; sv(q) > v ? (a = q) : (b = q); } return a; })(), e = Math.abs(s) / (w * k + 1e-6); return e >= 1 ? 0 : Math.sqrt(1 - e * e) ** 0.8; };
+  const S = Array.from({ length: n + 1 }, (_, i) => -Math.cos((i / n) * Math.PI) * 0.35 + (-1 + (2 * i) / n) * 0.65), u = (s) => (u0 + u1) / 2 + (s * (u1 - u0)) / 2, d = (s, t) => { const U = u(s), q = ic(s, t); return fb(U) - (fb(U) - fa(U) + ek) * q * (1 + (dilim ? 0.12 * Math.cos(s * dilim * Math.PI) : 0)); };
+  ag(Y, (i, j) => M(u(S[i]), h0 + ((h1 - h0) * j) / m, d(S[i], j / m)), n, m, (i, j) => { const q = ic(S[i], j / m), k = 1 - 0.5 * q * (0.6 + 0.4 * (j / m)); return [c[0] * k, c[1] * k, c[2] * k * (1 - 0.05 * q)]; }, (i, j) => [(u(S[i]) + h0) / 4, (h0 + ((h1 - h0) * j) / m) / 4]);
+  if (alt) for (let i = 0; i < n; i++) { const a = u(S[i]), b = u(S[i + 1]), z = 0.42; Y.dort(M(a, h0, Math.min(fa(a), d(S[i], 0)) - 0.02), M(b, h0, Math.min(fa(b), d(S[i + 1], 0)) - 0.02), M(b, h0, d(S[i + 1], 0)), M(a, h0, d(S[i], 0)), [a / 4, 0, b / 4, 0, b / 4, 0.03, a / 4, 0.03], c.map((v) => v * z)); }
+}
+// Göz dizisi: uL..uR arasında yaklaşık en genişlikte
+export const gozler = (ag, Y, M, uL, uR, en, h0, h1, dA, dB, renk, o = {}) => { const n = Math.max(1, Math.round((uR - uL) / en)); for (let i = 0; i < n; i++) goz(ag, Y, M, uL + ((uR - uL) * i) / n, uL + ((uR - uL) * (i + 1)) / n, h0, h1, dA, dB, typeof renk === "function" ? renk(i) : renk, o); };
+// Atlas şeridi: yol boyunca, k. şerit, K şeritli tuval; en: genişlik (yolun soluna)
+export function kusakYol(Y, M, yol, en, d, k, K, c, { s0 = 0, uc = null } = {}) {
+  const N = yol.length, nr = yol.map((p, i) => { const f = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; }, n1 = i ? f(yol[i - 1], p) : uc?.[0] || f(p, yol[1]), n2 = i < N - 1 ? f(p, yol[i + 1]) : uc?.[1] || n1, q = Math.max(0.35, 1 + n1[0] * n2[0] + n1[1] * n2[1]); return [(n1[0] + n2[0]) / q, (n1[1] + n2[1]) / q]; }); let s = s0; const U = [(k + 0.012) / K, (k + 0.988) / K], D = typeof d === "function" ? d : () => d;
+  for (let i = 1; i < N; i++) { const a = yol[i - 1], b = yol[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(l / 0.6)), P = (t, e) => { const x = a[0] + (b[0] - a[0]) * t + (nr[i - 1][0] * (1 - t) + nr[i][0] * t) * e, y = a[1] + (b[1] - a[1]) * t + (nr[i - 1][1] * (1 - t) + nr[i][1] * t) * e; return M(x, y, D(x, y)); }; for (let j = 0; j < n; j++) { const t0 = j / n, t1 = (j + 1) / n, v0 = (s + l * t0) / (4 * Math.abs(en)), v1 = (s + l * t1) / (4 * Math.abs(en)), z = typeof c === "function" ? c(a[0], a[1] + (b[1] - a[1]) * t0) : c; Y.dort(...(en > 0 ? [P(t0, 0), P(t1, 0), P(t1, en), P(t0, en)] : [P(t0, en), P(t1, en), P(t1, 0), P(t0, 0)]), en > 0 ? [U[0], v0, U[0], v1, U[1], v1, U[1], v0] : [U[1], v0, U[1], v1, U[0], v1, U[0], v0], z); } s += l; } return s;
+}
