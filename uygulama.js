@@ -55,6 +55,7 @@
   const omt = (id, type, layer, ek) => ({ id, type, source: "omt", "source-layer": layer, ...ek }), sinif = (...s) => ["in", ["get", "class"], ["literal", s]];
   const adAl = ["coalesce", ["get", "name:tr"], ["get", "name"]], gir = (z, a, b) => ["interpolate", ["linear"], ["zoom"], z, 0, z + 1.2, a, ...(b ? b : [])];
   const TURKIYE = [[25.6, 35.7], [44.9, 42.2]];
+  for (let k = 0; !window.maplibregl && k < 50; k++) await new Promise((r) => setTimeout(r, 100)); // harita betiği yeniden isteniyor olabilir
   if (!window.maplibregl) uyar("Harita yüklenemedi. Listeden gezmeye devam edebilirsiniz.");
   const kose = () => (dar.matches ? { left: 0, right: 0, top: 70, bottom: 40 } : { left: document.body.classList.contains("listeKapali") ? 0 : 390, right: 0, top: 40, bottom: 30 });
   let harita = null;

@@ -59,6 +59,7 @@ const HEPSI = {
   "seyh-saban-i-veli": ["saban-veli", "sabanVeli"],
   "hz-nuh": ["hz-nuh", "hzNuh"],
   "gazanfer-aga": ["gazanfer", "gazanfer"],
+  
   "sultan-ii-bayezid": ["ii-bayezid", "iiBayezid"],
   "sultan-iii-mustafa-ve-sultan-iii-selim": ["laleli", "laleli"],
   "selcuk-hatun": ["ii-bayezid", "iiBayezid", "BY_ODAK"], "mustafa-resid-pasa": ["ii-bayezid", "iiBayezid", "BY_ODAK"],

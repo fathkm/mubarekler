@@ -8,6 +8,10 @@
 <meta name="theme-color" content="#74b4c6">
 <script>try { document.documentElement.dataset.tema = localStorage.getItem("tema") === "gece" ? "gece" : "gunduz" } catch { document.documentElement.dataset.tema = "gunduz" }
 document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "fetch", crossOrigin: "", href: `veri/zemin${document.documentElement.dataset.tema === "gece" ? "" : "-acik"}.webp` }));</script>
+<style>html, body { height: 100%; margin: 0; overflow: hidden }</style>
+<script>/* Bağlantı bir an koparsa tarayıcı biçim ve betik dosyasını yeniden istemez; burada dört kez daha istenir */
+function yine(e) { const n = +(e.dataset.n || 0) + 1, k = e.tagName === "LINK" ? "href" : "src"; if (n > 4) return; setTimeout(() => { const y = document.createElement(e.tagName), u = (e.dataset.u ||= e.getAttribute(k)); for (const a of e.attributes) if (a.name !== k && a.name !== "defer") y.setAttribute(a.name, a.value); y.dataset.n = n; y.async = false; y[k] = u + (u.includes("?") ? "&" : "?") + "y=" + n; e.replaceWith(y); }, 400 * n); }
+addEventListener("error", ({ target: r }) => { if (r?.tagName !== "IMG" || !/^veri\//.test(r.getAttribute("src")) || +(r.dataset.n || 0) > 1) return; const n = (r.dataset.n = +(r.dataset.n || 0) + 1), u = (r.dataset.u ||= r.getAttribute("src")); setTimeout(() => { if ((r.getAttribute("src") || "").startsWith(u)) r.src = u + "?y=" + n; }, 600 * n); }, true);</script>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071826'/%3E%3Cpath d='M16 5v4M10 12h12l-2 3c3 2 4 5 2 8l-3 3h-6l-3-3c-2-3-1-6 2-8z' fill='%23ffd58a' stroke='%23ffd58a' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="manifest" href="uygulama.webmanifest">
@@ -18,8 +22,8 @@ document.head.append(Object.assign(document.createElement("link"), { rel: "prelo
 <link rel="preload" as="fetch" href="veri/iller.json" crossorigin>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Marcellus&family=Amiri&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" onerror="yine(this)">
+<link rel="stylesheet" href="stil.css" onerror="yine(this)">
 <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/" } }</script>
 </head>
 <body>
@@ -87,7 +91,7 @@ document.head.append(Object.assign(document.createElement("link"), { rel: "prelo
 <div id="perde" role="status" hidden><img alt=""><div><p id="perdeAd"></p><blockquote></blockquote><cite></cite><p id="hazirlik"></p><i></i></div></div>
 <p id="uyari" role="alert" hidden></p>
 <noscript><p id="uyari">Bu site için tarayıcınızda JavaScript açık olmalı.</p></noscript>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-<script src="uygulama.js" defer></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" onerror="yine(this)" defer></script>
+<script src="uygulama.js" onerror="yine(this)" defer></script>
 </body>
 </html>
