@@ -18,17 +18,22 @@ export function sekil(P, x, w, y, h, t) {
   else { P.lineTo(r, y + h); P.lineTo(l, y + h); }
   P.closePath(); return P;
 }
+// Kapı ve pencere boşluğunun yan yüzlerinde taş sıraları yatay kalsın (varsayılan kaplama sıraları dikine çevirir)
+const SOVE = {
+  generateTopUV: (g, v, a, b, c) => [a, b, c].map((i) => new THREE.Vector2(v[i * 3], v[i * 3 + 1])),
+  generateSideWallUV: (g, v, a, b, c, d) => { const dik = Math.abs(v[a * 3 + 1] - v[b * 3 + 1]) > Math.abs(v[a * 3] - v[b * 3]) * 0.8; return [a, b, c, d].map((i) => (dik ? new THREE.Vector2(v[i * 3] + v[i * 3 + 2], v[i * 3 + 1]) : new THREE.Vector2(v[i * 3], v[i * 3 + 1] + v[i * 3 + 2]))); },
+};
 // a→b duvarı; dış yüz sağ tarafta. L: [{x,w,y,h,t,c,cg,iz,ir,kr}]
 export function cepheYap(S, ad, a, b, g, H, L, { r = B, uv = 0.25, kalin = 0.35, cam = true, camAd = "isikCam" } = {}) {
   const l = uz(a, b), d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = [d[1], -d[0]], at = (x, o) => [a[0] + d[0] * x + n[0] * o, a[1] + d[1] * x + n[1] * o];
   const mat = (o) => { const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(d[0], 0, -d[1]), new THREE.Vector3(0, 1, 0), new THREE.Vector3(n[0], 0, -n[1])), p = at(0, o); return m.setPosition(p[0], g, -p[1]); };
   const s = new THREE.Shape([[0, 0], [l, 0], [l, H], [0, H]].map((q) => new THREE.Vector2(...q)));
   for (const q of L) s.holes.push(sekil(new THREE.Path(), q.x, q.w, q.y, q.h, q.t));
-  S.b(ad).geo(new THREE.ExtrudeGeometry(s, { depth: kalin, bevelEnabled: false, curveSegments: 10 }), mat(-kalin), r, uv);
+  S.b(ad).geo(new THREE.ExtrudeGeometry(s, { depth: kalin, bevelEnabled: false, curveSegments: 10, UVGenerator: SOVE }), mat(-kalin), r, uv);
   if (cam && L.length) S.b(camAd).dort([...at(0.15, -kalin + 0.02), g], [...at(l - 0.15, -kalin + 0.02), g], [...at(l - 0.15, -kalin + 0.02), g + H], [...at(0.15, -kalin + 0.02), g + H], [0, 0, 1, 0, 1, 1, 0, 1]);
   for (const q of L) {
     const { x, w, y, h, t = "duz", c = "#f4efe4", cg = 0.16, cm = "duz", iz = "surme", ir = "#1f2626", kr = "#5a3a22", cik = 0.08 } = q, K = (X, Y, W, Hh, z, D, rr, m = "duz") => S.kutu(m, at(X, z), d, g + Y, W, D, Hh, renk(rr), 1);
-    if (c) { const f = sekil(new THREE.Shape(), x, w + 2 * cg, iz === "kapi" ? y : y - cg, h + cg * (iz === "kapi" ? 1 : 2), t); f.holes.push(sekil(new THREE.Path(), x, w, y + (iz === "kapi" ? 0.001 : 0), h, t)); S.b(cm).geo(new THREE.ExtrudeGeometry(f, { depth: kalin * 0.5 + cik, bevelEnabled: false, curveSegments: 10 }), mat(-kalin * 0.5), renk(c), 0.25); if (q.denizlik) K(x, y - cg - 0.08, w + 2 * cg + 0.24, 0.1, cik + 0.05, 0.3, c, cm); }
+    if (c) { const f = sekil(new THREE.Shape(), x, w + 2 * cg, iz === "kapi" ? y : y - cg, h + cg * (iz === "kapi" ? 1 : 2), t); f.holes.push(sekil(new THREE.Path(), x, w - 0.016, y + (iz === "kapi" ? 0.001 : 0.008), h - (iz === "kapi" ? 0.009 : 0.016), t)); S.b(cm).geo(new THREE.ExtrudeGeometry(f, { depth: kalin * 0.5 + cik, bevelEnabled: false, curveSegments: 10 }), mat(-kalin * 0.5), renk(c), 0.25); if (q.denizlik) K(x, y - cg - 0.08, w + 2 * cg + 0.24, 0.1, cik + 0.05, 0.3, c, cm); }
     const ust = (X) => { const u = Math.abs(X - x) / (w / 2); return t === "yuvarlak" ? h - w / 2 + (w / 2) * Math.sqrt(Math.max(0, 1 - u * u)) : t === "sivri" ? h - w * 0.62 * Math.pow(u, 1.5) : t === "basik" ? h - w * 0.2 * u * u : h; };
     if (iz === "surme") { const z = -kalin * 0.55; for (const e of [-1, 1]) K(x + e * (w / 2 - 0.03), y, 0.06, ust(x + e * w * 0.47), z, 0.07, c); K(x, y, w, 0.07, z, 0.07, c); K(x, y + h * 0.5, w, 0.07, z + 0.02, 0.07, c); if (t === "duz") K(x, y + h - 0.06, w, 0.06, z, 0.07, c); K(x, y, 0.045, ust(x), z, 0.05, c); if (h > 1.5) K(x, y + h * 0.75, w, 0.04, z, 0.05, c); if (h > 1.5) K(x, y + h * 0.25, w, 0.04, z, 0.05, c); }
     else if (iz === "dokme") { const z = -0.06, m = Math.max(3, Math.round(w / 0.19)); for (let i = 0; i <= m; i++) { const X = x - w / 2 + (i * w) / m; K(X, y, 0.026, ust(X), z, 0.026, ir, "demir"); } for (const e of [0.06, 0.33, 0.6]) K(x, y + h * e, w, 0.035, z, 0.03, ir, "demir"); for (let i = 0; i < m; i++) for (const e of [0.2, 0.47]) S.b("demir").geo(new THREE.TorusGeometry((w / m) * 0.46, 0.012, 4, 12), mat(z).multiply(new THREE.Matrix4().makeTranslation(x - w / 2 + ((i + 0.5) * w) / m, y + h * e, 0)), renk(ir)); if (t === "yuvarlak") for (const e of [0.3, 0.17]) S.b("demir").geo(new THREE.TorusGeometry(w * e, 0.014, 4, 18, Math.PI), mat(z).multiply(new THREE.Matrix4().makeTranslation(x, y + h - w / 2, 0)), renk(ir)); }

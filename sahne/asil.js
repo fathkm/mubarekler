@@ -14,8 +14,14 @@ import { haciBektas, HBV_ODAK } from "./haci-bektas.js";
 import { somuncuBaba } from "./somuncu-baba.js";
 import { yesilTurbe } from "./yesil-turbe.js";
 import { bursaTophane } from "./bursa-tophane.js";
+import { muradiye, ODAK as MURADIYE_ODAK } from "./muradiye.js";
 import { emirSultan } from "./emir-sultan.js";
 import { suleymaniye, SULEY_ODAK } from "./suleymaniye.js";
+import { zeynelBey } from "./zeynel-bey.js";
+import { mamaHatun } from "./mama-hatun.js";
+import { ucKumbetler } from "./uc-kumbetler.js";
+import { ertugrulGazi } from "./ertugrul-gazi.js";
+import { seyhEdebali } from "./seyh-edebali.js";
 import { kalip } from "./kalip.js";
 
 /* ================= 3. DEVÂTÎ MUSTAFA EFENDİ ================= */
@@ -183,6 +189,9 @@ function ziyad(S) {
   };
 }
 
-const HEPSI = { "somuncu-baba-darende": somuncuBaba, "haci-bektas-i-veli": haciBektas, ...Object.fromEntries(Object.entries(HBV_ODAK).map(([k, o]) => [k, (S) => haciBektas(S, o)])),
+const HEPSI = { "zeynel-bey": zeynelBey, "mama-hatun": mamaHatun, "uc-kumbetler": ucKumbetler, "emir-saltuk": ucKumbetler, 
+  "ertugrul-gazi": ertugrulGazi, "seyh-edebali": seyhEdebali, "mal-hatun": seyhEdebali,
+  "somuncu-baba-darende": somuncuBaba, "haci-bektas-i-veli": haciBektas, ...Object.fromEntries(Object.entries(HBV_ODAK).map(([k, o]) => [k, (S) => haciBektas(S, o)])),
+  ...Object.fromEntries(Object.keys(MURADIYE_ODAK).map((k) => [k, muradiye])),
   "kanuni-sultan-suleyman": suleymaniye, ...Object.fromEntries(Object.entries(SULEY_ODAK).map(([k, o]) => [k, (S) => suleymaniye(S, o)])), "yesil-turbe": yesilTurbe, "osman-gazi": bursaTophane, "orhan-gazi": bursaTophane, "emir-sultan": emirSultan, "eyup-sultan": eyup, "aziz-mahmud-hudayi": hudayi, "haci-bayram-i-veli": haciBayram, "mevlana-celaleddin-i-rumi": mevlana, "sems-i-tebrizi": sems, "aksemseddin": aksemseddin, "fatih-sultan-mehmed": fatih, "yavuz-sultan-selim": yavuz, ...Object.fromEntries(Object.entries(MEV_ODAK).map(([k, o]) => [k, (S) => mevlana(S, o)])), "devati-mustafa-efendi": devati, "abdulfettah-akri": akri, "yahya-efendi": yahya, "hz-yusa": yusa, "kirklar-sultan": kirklar, "muhammed-ziyad": ziyad };
 export const asilAl = (S, t) => HEPSI[t.id]?.(S) || (t.y ? (t.id === "eflaki-dede" || t.id === "adi-bilinmeyen-turbe-konya" ? mevKomsu(S, kalip(S, t)) : t.id === "ishak-pasa-meram" ? semsKomsu(S, kalip(S, t)) : kalip(S, t)) : undefined);

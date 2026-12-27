@@ -419,7 +419,7 @@
         $("#zDur").onclick = () => { sahne.zOto = !sahne.zOto; $("#zDur").textContent = sahne.zOto ? "Duraklat" : "Devam et"; };
         sahne.ziyaretHaber = (d) => {
           $("#sahne").classList.toggle("ziyarette", !!d); $("#durak").hidden = !d; $("#ziyaret").hidden = !sahne.ziyaretVar; if (!d) return;
-          $("#durakNo").textContent = `${d.i + 1} / ${d.n}`; $("#durakAd").textContent = d.ad; $("#durakYazi").textContent = d.yazi; $("#zGeri").disabled = d.i === 0; $("#zIleri").textContent = d.i === d.n - 1 ? "Bitir" : "İleri"; $("#zDur").textContent = d.oto ? "Duraklat" : "Devam et";
+          $("#durakNo").textContent = `${d.i + 1} / ${d.n}`; $("#durakAd").textContent = d.ad; $("#durakYazi").textContent = d.yazi; $("#zGeri").disabled = d.i === 0; { const s = d.i === d.n - 1; $("#zIleri").textContent = s ? "Ziyareti bitir" : "İleri"; $("#zBitir").style.display = s ? "none" : ""; } $("#zDur").textContent = d.oto ? "Duraklat" : "Devam et";
         };
         document.querySelectorAll("#yon button").forEach((b) => { const y = b.dataset.yon; b.onpointerdown = (e) => { e.preventDefault(); sahne.tus[y] = 1; }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => (sahne.tus[y] = 0); });
       }

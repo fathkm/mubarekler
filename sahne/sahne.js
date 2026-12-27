@@ -1,4 +1,5 @@
 // Türbe sahnesi: ışık, gökyüzü, su, bitki örtüsü, kamera ve yürüyüş
+import { tabelaMat } from "./sokak-esya.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -101,7 +102,7 @@ export class TurbeSahnesi {
   malzeme() {
     if (this.mat) return this.mat; const S = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, ...o });
     this.mat = { duz: S({}), demir: S({ roughness: 0.45, metalness: 0.7 }), altin: S({ color: "#e2a93b", metalness: 1, roughness: 0.24, emissive: "#5a3500", emissiveIntensity: 0.35 }), yesil: S({ color: "#4e8a4c", roughness: 1 }), cimen: S({ color: "#5f7d3a", roughness: 1 }), toprakK: S({ color: "#54422e", roughness: 1, side: THREE.DoubleSide }), yesilCam: S({ color: "#1f7a55", roughness: 0.18, metalness: 0.1, emissive: "#19c978", emissiveIntensity: 0.06 }), isikCam: S({ color: "#26343b", roughness: 0.16, metalness: 0.2, emissive: "#ffae52", emissiveIntensity: 0 }),
-      fener: S({ color: "#fff2d8", emissive: "#ffb65a", vertexColors: false }), far: S({ color: "#fff", emissive: "#ffeccc", vertexColors: false }), arkaFar: S({ color: "#8c1410", emissive: "#ff2a12", vertexColors: false }) };
+      fener: S({ color: "#fff2d8", emissive: "#ffb65a", vertexColors: false }), far: S({ color: "#fff", emissive: "#ffeccc", vertexColors: false }), arkaFar: S({ color: "#8c1410", emissive: "#ff2a12", vertexColors: false }), tabela: tabelaMat() };
     return this.mat;
   }
   async ac(t, veri, haber = () => {}) {
@@ -128,7 +129,7 @@ export class TurbeSahnesi {
   async insanKur(s, K, no) {
     try {
       const i = new Insanlar(this); const d = this.dag, yakin = (q) => Math.hypot(q[0] - s.merkez[0], q[1] - s.merkez[1]) < 75;
-      await i.kur(s, [...["cinar", "servi", "cam"].flatMap((a) => d.agac[a] || []).filter(yakin).map((q) => [q[0], q[1], 0.75]), ...(s.asil?.agac || []).map((a) => [a[1], a[2], 0.95]), ...d.lamba.filter(yakin).map((q) => [q[0], q[1], 0.4]), ...d.araba.filter(yakin).flatMap((q) => [-1.4, 0, 1.4].map((k) => [q[0] + Math.cos(q[2]) * k, q[1] + Math.sin(q[2]) * k, 1.25]))]); if (no !== this.sira) return;
+      await i.kur(s, [...["cinar", "servi", "cam"].flatMap((a) => d.agac[a] || []).filter(yakin).map((q) => [q[0], q[1], 0.75]), ...[...(s.asil?.agac || []), ...(s.ekAgac || [])].map((a) => [a[1], a[2], 0.95]), ...d.lamba.filter(yakin).map((q) => [q[0], q[1], 0.4]), ...d.araba.filter(yakin).flatMap((q) => [-1.4, 0, 1.4].map((k) => [q[0] + Math.cos(q[2]) * k, q[1] + Math.sin(q[2]) * k, 1.25]))]); if (no !== this.sira) return;
       const h = this.g.getRenderTarget(); this.g.setRenderTarget(this.sg.h); const der = this.g.compileAsync(i.g, this.k, this.s); this.g.setRenderTarget(h); await Promise.race([der, new Promise((r) => setTimeout(r, 8000))]); if (no !== this.sira) return;
       K.add(i.g); this.insan = i; this.golge();
     } catch (e) { console.warn("Ziyaretçiler yüklenemedi", e); }

@@ -1,5 +1,6 @@
 // Gerçek şehir verisinden bina, cami, türbe ve zemin üretir.
 // Yerel düzlem: x doğu, y kuzey (metre), türbe (0,0). Three.js karşılığı: (x, yükseklik, -y)
+import { sokakEsya, tabela } from "./sokak-esya.js";
 import * as THREE from "three";
 import { rasgele, zeminDesenleri, tuval } from "./dokular.js";
 import { asilAl } from "./asil.js";
@@ -128,7 +129,9 @@ export class Sehir {
       // Tamamlayıcı haritadan gelen binalar elle kurulan yapıların, avlunun ve ziyaret yolunun üstüne binmesin
       { const B = [...as.dolu, ...as.alan.map((q) => q[1])].filter((p) => p.length > 2), nok = [[as.yuru[0], as.yuru[1]], [as.yuru[2], as.yuru[3]], ...(as.ziyaret ? as.ziyaret().flatMap((d) => d.yol.map((q) => [q[0], q[1]])) : [])], O = (p) => { const r = []; p.forEach((q, i) => { const e = p[(i + 1) % p.length], n = Math.max(1, Math.ceil(Math.hypot(e[0] - q[0], e[1] - q[1]) / 2)); for (let k = 0; k < n; k++) r.push([q[0] + ((e[0] - q[0]) * k) / n, q[1] + ((e[1] - q[1]) * k) / n]); }); return r; };
         this.binalar = this.binalar.filter((b) => { if (!b.ek || b.d > 90 || as.cepheler?.some((q) => icinde(b.p, ...q))) return true; const o = [b.m, ...O(b.p)]; return !nok.some((q) => icinde(b.p, ...q) || o.some((e) => Math.hypot(e[0] - q[0], e[1] - q[1]) < 1.5)) && !B.some((p) => o.some((q) => icinde(p, ...q)) || O(p).some((q) => icinde(b.p, ...q))); }); }
-      const cik = this.binalar.filter((b) => as.sil(b)); as.bina = cik.sort((a, b) => b.A - a.A)[0]; if (as.hepsi) as.dolu.push(...cik.map((b) => b.p)); this.binalar = this.binalar.filter((b) => !cik.includes(b)); for (const [k, p] of as.alan) this.doldur(p, (i) => (this.yer[i] = k === "mezarlik" ? 3 : k === "cim" ? 5 : 2)); this.merkez = as.merkez; }
+      const cik = this.binalar.filter((b) => as.sil(b)); as.bina = cik.sort((a, b) => b.A - a.A)[0]; if (as.hepsi) as.dolu.push(...cik.map((b) => b.p)); this.binalar = this.binalar.filter((b) => !cik.includes(b)); for (const [k, p] of as.alan) this.doldur(p, (i) => (this.yer[i] = k === "mezarlik" ? 3 : k === "cim" ? 5 : 2)); this.merkez = as.merkez;
+      // Haritada türbenin üstünü kaplayan sınır ya da isimsiz yapı: kendi başına duran türbe çatının altında kalmasın (cami ve tarihî yapı korunur)
+      if (as.d && as.d.tip !== "cephe") this.binalar = this.binalar.filter((b) => /^(cami|tarihi)$/.test(b.tur || "") || b.A < 60 || !icinde(b.p, ...as.merkez)); }
     // Türbenin kendi yapısı: temsilî modelimiz onun ölçüsüne oturur
     const aday = !as && this.binalar.filter((b) => !b.parca && b.d < 14 && (b.tur === "turbe" || (t.model === "mescid" && icinde(b.p, 0, 0)))).sort((a, b) => a.d - b.d)[0];
     if (aday && t.model !== "acik" && t.model !== "uzun") { this.taban = aday; this.binalar = this.binalar.filter((b) => b !== aday); }
@@ -342,6 +345,7 @@ export class Sehir {
     b.p.forEach((a, i) => {
       const c = b.p[(i + 1) % b.p.length], L = Math.hypot(c[0] - a[0], c[1] - a[1]); if (L < 2.4) return; const u = [(c[0] - a[0]) / L, (c[1] - a[1]) / L], n = [u[1], -u[0]], M = Math.max(1, Math.round(L / 3)), w = L / M, N = Math.max(1, Math.round((ust - y) / 3.1)), fh = (ust - y) / N, at = (x, o) => [a[0] + u[0] * x + n[0] * o, a[1] + u[1] * x + n[1] * o], bos = (x, o) => !this.bina(...at(x, o)) && this.yerde(...at(x, Math.min(o, 1.1))) !== 1;
       if (!this.bina(...at(L / 2, 2.4)) && s !== "modern") this.kutu("siva", at(0.22, 0.07), u, y, 0.1, 0.11, ust - y, renk("#d9d4c8"), 1);
+      if (dk && L > 5 && uz < 110 && [2, 4, 6].some((e) => { const z = this.yerde(...at(L / 2, e)); return z === 1 || z === 2; })) for (let j = 0; j < M; j++) { const no = Math.abs(((th >> 3) + i * 7 + j * 5) | 0); if (w < 2.3 || (s === "apartman" && (ku + i + j) % 4 === 1) || no % 5 === 0 || !bos((j + 0.5) * w, 1.2)) continue; const Y = y - 0.28, e0 = j * w + 0.12, e1 = (j + 1) * w - 0.12; this.kutu("duz", at((e0 + e1) / 2, 0.12), u, Y - 0.02, e1 - e0 + 0.04, 0.2, 0.46, renk("#3a3633"), 1); tabela(this, at(e0, 0.23), at(e1, 0.23), Y, no); }
       if (dk) { let q = 0, rk = null; for (let j = 0; j < M; j++) { if (q-- <= 0) { q = (r() * 3) | 0; rk = r() < 0.62 ? renk(sec(["#8c2f2a", "#2d5a4f", "#27466b", "#b7822c", "#d8cdb8", "#6d2436", "#3f4a3a"])) : null; } if (!rk || (ku + i * 1 + j) % 4 === 3 || !bos((j + 0.5) * w, 2)) continue; const Y = y - 3.2, A = at(j * w + 0.04, 0.03), B = at((j + 1) * w - 0.04, 0.03), C = at((j + 1) * w - 0.04, 1.35), D = at(j * w + 0.04, 1.35), h1 = Y + 2.86, h2 = Y + 2.34, uv = [0, 0, 1, 0, 1, 1, 0, 1], T = this.b("duz"), ic = rk.map((e) => e * 0.55);
         T.dort([...D, h2], [...C, h2], [...B, h1], [...A, h1], uv, rk); T.dort([...A, h1], [...B, h1], [...C, h2], [...D, h2], uv, ic); T.dort([...D, h2 - 0.22], [...C, h2 - 0.22], [...C, h2], [...D, h2], uv, rk.map((e) => e * 0.85)); T.dort([...C, h2 - 0.22], [...D, h2 - 0.22], [...D, h2], [...C, h2], uv, ic); } }
       if (L < 1.9 * 1.5) return;
@@ -438,7 +442,7 @@ export class Sehir {
     for (const [x, y, h] of this.v.minare) if (Math.hypot(x, y) < R && !this.binalar.some((b) => b.minare && Math.hypot(b.m[0] - x, b.m[1] - y) < 6)) this.minare([x, y], this.h(x, y), sinir(h || 30, 18, 60));
     for (const [cit, H, d] of this.v.duvar) { const p = ikili(d); for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), o = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], q = Math.hypot(o[0] - this.merkez[0], o[1] - this.merkez[1]); if (L < 0.4 || Math.max(Math.abs(o[0]), Math.abs(o[1])) > R || q < this.yari + 5) continue; const n = Math.ceil(L / 8), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; for (let k = 0; k < n; k++) { const c = [a[0] + u[0] * L * ((k + 0.5) / n), a[1] + u[1] * L * ((k + 0.5) / n)], y = this.h(...c); if (cit) { if (q < 130) this.korkuluk([[c[0] - (u[0] * L) / n / 2, c[1] - (u[1] * L) / n / 2], [c[0] + (u[0] * L) / n / 2, c[1] + (u[1] * L) / n / 2]], y, 1.3, 0.34); } else { const h = sinir(H || 1.9, 0.6, 9); this.kutu("kesme", c, u, y - 1.2, L / n + 0.05, 0.42, h + 1.2); this.kutu("kesme", c, u, y + h, L / n + 0.1, 0.56, 0.1); } } } }
     for (let i = 0; i < this.v.cesme.length; i += 2) { const c = [this.v.cesme[i], this.v.cesme[i + 1]], y = this.h(...c); if (Math.hypot(...c) > R || this.bina(...c)) continue; this.kademe("mermer", c, [[1.5, y - 0.5], [1.5, y + 0.25], [1, y + 0.25], [1, y + 2.4], [1.2, y + 2.5], [1.2, y + 2.7]], 8, BEYAZ); this.kubbe(c, y + 2.7, 1.15, 0.8, 16); this.alem(c, y + 3.45, 0.4); }
-    yield "Uzaktaki mahalleler"; this.uzaklar(); yield "Zemin";
+    try { sokakEsya(this); } catch (e) { console.warn("sokak eşyası", e); } yield "Uzaktaki mahalleler"; this.uzaklar(); yield "Zemin";
   }
 
   /* ---- Zemin resmi ---- */
@@ -464,6 +468,9 @@ export class Sehir {
     x.lineCap = "butt"; for (const y of ar) if (/primary|secondary|tertiary|trunk/.test(y.tur) && y.en > 5) { hat(y.p); x.strokeStyle = "rgba(240,238,228,.75)"; x.lineWidth = 0.14; x.setLineDash([3, 4.5]); x.stroke(); x.setLineDash([]); }
     if (this.asil) { // aslındaki zemin düzeni
       for (const [k, p] of this.asil.alan) { cok(p); x.fillStyle = S[{ mezarlik: "yaprakYer", tasZ: "tasDoseme", kaldirimZ: "kaldirim", cim: "cim" }[k] || k]; x.fill(); if (k !== "mezarlik" && k !== "cim") { x.strokeStyle = "rgba(70,62,52,.45)"; x.lineWidth = 0.14; x.stroke(); } }
+      if (this.asil.esik) { // kapı önü döşemesi araba yoluna taşmasın: yol üstte kalır, yalnız eşik döşemesi durur
+        x.save(); x.beginPath(); for (const [, p] of this.asil.alan) { p.forEach(([a, b], i) => (i ? x.lineTo(a, -b) : x.moveTo(a, -b))); x.closePath(); } x.clip(); x.lineCap = "round"; for (const y of ar) { hat(y.p); x.strokeStyle = y.tas ? S.tasDoseme : S.asfalt; x.lineWidth = y.en; x.stroke(); } x.restore();
+        cok(this.asil.esik); x.fillStyle = S.mermerZ || S.kaldirim; x.fill(); }
       x.save(); x.shadowColor = "rgba(24,18,10,.8)"; x.shadowBlur = (1.5 * px) / (2 * yari); x.fillStyle = "rgba(60,52,40,.9)"; for (const p of this.asil.dolu) { cok(p); x.fill(); } x.restore(); return c;
     }
     // Türbenin önündeki taş avlu
@@ -505,7 +512,7 @@ export class Sehir {
       if (y.alan || /path|track|steps|cycleway/.test(y.tur)) continue; let d = r() * 14; const arabali = /residential|living|tertiary|unclassified/.test(y.tur);
       for (let i = 1; i < y.p.length; i++) {
         const [a, b] = [y.p[i - 1], y.p[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n = [u[1], -u[0]];
-        for (; d < L; d += 27) { const x = a[0] + u[0] * d + n[0] * (y.en / 2 + 0.7), z = a[1] + u[1] * d + n[1] * (y.en / 2 + 0.7); if (Math.max(Math.abs(x), Math.abs(z)) < R - 4 && !this.bina(x, z) && this.yerde(x, z) !== 1 && this.yerde(x, z) !== 3 && !(bakis && Math.hypot(x - m[0] - bakis[0] * bakis[2], z - m[1] - bakis[1] * bakis[2]) < 6) && lamba.length < 420 && !lamba.some((q) => Math.hypot(q[0] - x, q[1] - z) < 13)) lamba.push([x, z]); } d -= L;
+        for (; d < L; d += 27) { const x = a[0] + u[0] * d + n[0] * (y.en / 2 + 0.7), z = a[1] + u[1] * d + n[1] * (y.en / 2 + 0.7); if (Math.max(Math.abs(x), Math.abs(z)) < R - 4 && !this.bina(x, z) && this.yerde(x, z) !== 1 && this.yerde(x, z) !== 3 && !(bakis && Math.hypot(x - m[0] - bakis[0] * bakis[2], z - m[1] - bakis[1] * bakis[2]) < 6) && !(this.asil?.on && ((dx, dz, f) => { const o = dx * f[0] + dz * f[1]; return o > -1 && o < this.asil.yari + 9 && Math.abs(dx * f[1] - dz * f[0]) < 3.2; })(x - m[0], z - m[1], this.asil.on)) /* türbe kapısının önü açık kalsın */ && lamba.length < 420 && !lamba.some((q) => Math.hypot(q[0] - x, q[1] - z) < 13)) lamba.push([x, z]); } d -= L;
         if (arabali && y.en > 4.4) for (let e = 6; e < L - 6; e += 5.4) if (r() < 0.36) { const o = y.en / 2 - 1.05, x = a[0] + u[0] * e + n[0] * o, z = a[1] + u[1] * e + n[1] * o; if (Math.hypot(x, z) < 330 && !this.bina(x, z) && Math.hypot(x - m[0], z - m[1]) > this.yari + 9 && this.yerde(x, z) !== 3 && araba.length < 260) araba.push([x, z, Math.atan2(u[1], u[0])]); }
       }
     }
