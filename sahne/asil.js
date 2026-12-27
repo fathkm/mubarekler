@@ -6,8 +6,10 @@ const HEPSI = {
   "seyfeddin-torumtay": ["torumtay", "torumtay"], "sultan-i-ahmed": ["i-ahmed", "iAhmed"],
   "sehzade-mehmed": ["sehzade-mehmed", "sehzadeMehmed"], "sultan-ii-mahmud": ["ii-mahmud", "iiMahmud"],
   "sitte-melik": ["sitte-melik", "sitteMelik"],
-  
-  
+  "mahperi-hunat-hatun": ["mahperi-hunat", "mahperiHunat"],
+  "sultan-ii-selim": ["ii-selim", "iiSelim"],
+  "gomec-hatun": ["gomec-hatun", "gomecHatun"],
+  "sultan-iii-murad": ["iii-murad", "iiiMurad"],
   "sadreddin-i-konevi": ["sadreddin-konevi", "sadreddinKonevi"],
   "selcuklu-sultanlari": ["selcuklu-sultanlari", "selcukluSultanlari"],
   "lala-sahin-pasa": ["lala-sahin", "lalaSahin"],
