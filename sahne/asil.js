@@ -4,8 +4,8 @@
 // [dosya, işlev, odak listesi]: odak, aynı külliyedeki hangi türbeden başlanacağını söyler.
 const HEPSI = {
   
-  
-  
+  "sitte-melik": ["sitte-melik", "sitteMelik"],
+  "sadreddin-i-konevi": ["sadreddin-konevi", "sadreddinKonevi"],
   "selcuklu-sultanlari": ["selcuklu-sultanlari", "selcukluSultanlari"],
   "lala-sahin-pasa": ["lala-sahin", "lalaSahin"],
   "sari-saltuk-diyarbakir": ["sari-saltuk-diyarbakir", "sariSaltukDiyarbakir"],
