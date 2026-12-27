@@ -31,7 +31,10 @@ export function tasDuvar(Y, M, H, U, { delik = [], renk, en = [0.45, 0.8], g = 0
       if (!don) { P = kirp(P, 1, -(L1 - L0) / (h1 - h0), -L0 + (h0 * (L1 - L0)) / (h1 - h0)); P = kirp(P, -1, (R1 - R0) / (h1 - h0), R0 - (h0 * (R1 - R0)) / (h1 - h0)); } if (P.length < 3) return;
       const I = P.map(([u, h]) => [Math.min(kb - gu, Math.max(ka + gu, u)), Math.min(k1 - g, Math.max(k0 + g, h))]), O = I.map(([u, h]) => M(u, h, T)), uv = (q) => [q[0] * 0.25 * (don === "a" ? 4 : 1) + uk[0], q[1] / 4 + uk[1]];
       for (let i = 1; i + 1 < P.length; i += 2) { const s = [0, i, i + 1, Math.min(i + 2, P.length - 1)]; Y.dort(...s.map((z) => O[z]), s.flatMap((z) => uv(I[z])), c); }
-      const ck = derz || c.map((v) => v * 0.62); for (let i = 0; i < P.length; i++) { const z = (i + 1) % P.length, yan = (v, a) => Math.abs(P[i][v] - a) < 1e-5 && Math.abs(P[z][v] - a) < 1e-5; if (yan(0, ka) || yan(0, kb) || yan(1, k0) || yan(1, k1)) Y.dort(M(...P[i], -dd), M(...P[z], -dd), O[z], O[i], [...uv(P[i]), ...uv(P[z]), ...uv(P[z]), ...uv(P[i])], ck); }
+      const ck = derz || c.map((v) => v * 0.62);
+      // Harç yüzeyi: derzlerin buluştuğu köşelerde siyah nokta kalmasın
+      const mu = (ka + kb) / 2, mh = (P[0][1] + P[P.length >> 1][1]) / 2, G = P.map(([u, h]) => M(u + Math.sign(u - mu) * 0.0012, h + Math.sign(h - mh) * 0.0012, -dd * 1.5)); for (let i = 1; i + 1 < P.length; i += 2) { const s = [0, i, i + 1, Math.min(i + 2, P.length - 1)]; Y.dort(...s.map((z) => G[z]), s.flatMap((z) => uv(P[z])), ck); }
+      for (let i = 0; i < P.length; i++) { const z = (i + 1) % P.length, yan = (v, a) => Math.abs(P[i][v] - a) < 1e-5 && Math.abs(P[z][v] - a) < 1e-5; if (yan(0, ka) || yan(0, kb) || yan(1, k0) || yan(1, k1)) Y.dort(M(...P[i], -dd), M(...P[z], -dd), O[z], O[i], [...uv(P[i]), ...uv(P[z]), ...uv(P[z]), ...uv(P[i])], ck); }
     }
   }
 }
