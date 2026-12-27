@@ -37,16 +37,17 @@ function normal(c, guc) {
 
 // Yumuşak, dikişsiz gürültü
 export function gurultu(n, tohum, oktav = [[8, 1], [16, 0.5], [32, 0.25], [64, 0.13]]) {
-  const r = rasgele(tohum), v = new Float32Array(n * n); let top = 0;
-  for (const [g, a] of oktav) {
+  const r = rasgele(tohum), v = new Float32Array(n * n), X = new Uint16Array(n), X1 = new Uint16Array(n), S = new Float64Array(n), A = new Float64Array(n), B = new Float64Array(n); let top = 0;
+  for (const [g, a] of oktav) { // yatay ara değerler satır başına bir kez hesaplanır; nokta nokta hesap telefonda saniyeler tutuyordu
     const k = Float32Array.from({ length: g * g }, r); top += a;
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const x = (i / n) * g, y = (j / n) * g, X = x | 0, Y = y | 0, fx = x - X, fy = y - Y, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
-      const q = (p, s) => k[(s % g) * g + (p % g)];
-      v[j * n + i] += a * ((q(X, Y) * (1 - sx) + q(X + 1, Y) * sx) * (1 - sy) + (q(X, Y + 1) * (1 - sx) + q(X + 1, Y + 1) * sx) * sy);
+    for (let i = 0; i < n; i++) { const x = (i / n) * g, f = x - (x | 0); X[i] = (x | 0) % g; X1[i] = (X[i] + 1) % g; S[i] = f * f * (3 - 2 * f); }
+    const satir = (y, h) => { const o = (y % g) * g; for (let i = 0; i < n; i++) h[i] = k[o + X[i]] * (1 - S[i]) + k[o + X1[i]] * S[i]; };
+    let son = -1; for (let j = 0; j < n; j++) {
+      const y = (j / n) * g, Y = y | 0, f = y - Y, t = f * f * (3 - 2 * f), u = a * (1 - t), w = a * t, o = j * n; if (Y !== son) { satir(Y, A); satir(Y + 1, B); son = Y; }
+      for (let i = 0; i < n; i++) v[o + i] += A[i] * u + B[i] * w;
     }
   }
-  return v.map((x) => x / top);
+  for (let i = 0; i < v.length; i++) v[i] /= top; return v;
 }
 
 // Renk, yükseklik, pürüz ve gece ışığını aynı anda çizen yardımcı

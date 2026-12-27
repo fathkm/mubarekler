@@ -7,6 +7,8 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { Sehir, R } from "./sehir.js";
+import { asilHazirla } from "./asil.js";
+export { asilHazirla };
 import { fotoYukle, foto, fotoOlcu, hepsiniUnut, isle, zeminBilgi } from "./foto.js";
 import { SahneGecisi } from "./golgeleme.js";
 import { Insanlar } from "./insanlar.js";
@@ -106,8 +108,8 @@ export class TurbeSahnesi {
     return this.mat;
   }
   async ac(t, veri, haber = () => {}) {
-    this.kapat(); const no = (this.sira = (this.sira || 0) + 1), ara = async (m) => { haber(m); await new Promise((r) => setTimeout(r, 0)); return no === this.sira; };
-    if (!(await ara("Dokular"))) return false; await fotoYukle(); if (no !== this.sira) return false;
+    this.kapat(); const no = (this.sira = (this.sira || 0) + 1), sure = (this.sure = []), ara = async (m) => { sure.push([m, performance.now() | 0]); haber(m); await new Promise((r) => setTimeout(r, 0)); return no === this.sira; };
+    if (!(await ara("Dokular"))) return false; await Promise.all([fotoYukle(), asilHazirla(t)]); if (no !== this.sira) return false;
     const M = this.malzeme(), s = (this.sehir = Object.assign(new Sehir(veri, t), { cep: this.cep, hafif: this.hafif })), K = (this.kok = new THREE.Group()); this.lambalar = [];
     for (const m of s.kur()) if (!(await ara(m))) return false;
     if (s.asil?.icMalzeme) { try { await document.fonts.load("700 64px Amiri", "\u0627"); } catch { /* yedek yazı tipi */ } } const IM = s.asil?.icMalzeme?.() || {}; this.icAg = [];

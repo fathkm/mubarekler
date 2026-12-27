@@ -1,5 +1,6 @@
 // Birbirine yakın türbeler tek çevre verisini paylaşır. Veriyi seçilen türbe tam ortaya gelecek biçimde kaydırır.
 const bellek = new Map();
+export const sahneIndir = (id) => indir(id);
 async function indir(id) {
   if (!bellek.has(id)) { if (bellek.size > 3) bellek.delete(bellek.keys().next().value); bellek.set(id, (async () => { const c = await fetch(`veri/sahne/${id}.json.gz`); if (!c.ok) throw new Error(`Çevre verisi yok: ${id}`); let a = c.body; const b = new Uint8Array(await new Response(a).arrayBuffer()); if (b[0] === 0x7b) return JSON.parse(new TextDecoder().decode(b)); /* sunucu kendisi açmış olabilir */ return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json(); })().catch((e) => { bellek.delete(id); throw e; })); }
   return bellek.get(id);
