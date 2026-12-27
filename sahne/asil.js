@@ -5,6 +5,7 @@
 const HEPSI = {
   "sultan-i-abdulhamid-ve-sultan-iv-mustafa": ["i-abdulhamid", "iAbdulhamid"], "sultan-resad": ["sultan-resad", "sultanResad"],
   "mimar-sinan": ["mimar-sinan", "mimarSinan"], "sultan-iii-mehmed": ["iii-mehmed", "iiiMehmed"],
+  
   "seyfeddin-torumtay": ["torumtay", "torumtay"], "sultan-i-ahmed": ["i-ahmed", "iAhmed"],
   "sehzade-mehmed": ["sehzade-mehmed", "sehzadeMehmed"], "sultan-ii-mahmud": ["ii-mahmud", "iiMahmud"],
   "sitte-melik": ["sitte-melik", "sitteMelik"],
@@ -64,6 +65,7 @@ const HEPSI = {
   "husrev-pasa": ["husrev-pasa", "husrevPasa"],
   "kececizade-fuad-pasa": ["fuad-pasa", "fuadPasa"],
   "kara-ahmed-pasa": ["kara-ahmed", "karaAhmed"],
+  "zal-mahmud-pasa-ve-sah-sultan": ["zal-mahmud", "zalMahmud"], "rustem-pasa": ["rustem", "rustemPasa"],
   "sultan-i-mustafa-ve-sultan-ibrahim": ["vaftizhane", "vaftizhane"],
   "sultan-abdulmecid": ["abdulmecid", "abdulmecid"], "sehzadeler-turbesi-yavuz-selim": ["abdulmecid", "abdulmecid", "AM_ODAK"], "hafsa-sultan": ["abdulmecid", "abdulmecid", "AM_ODAK"], "servetseza-kadinefendi": ["abdulmecid", "abdulmecid", "AM_ODAK"],
   "sultan-ii-bayezid": ["ii-bayezid", "iiBayezid"],
@@ -72,6 +74,8 @@ const HEPSI = {
   "aynulhayat-hatun": ["laleli", "laleli", "LA_ODAK"],
   "gazi-osman-pasa": ["gazi-osman", "gaziOsman"],
   "gulbahar-hatun": ["gulbahar-hatun", "gulbahar"],
+  "gulbahar-hatun-ortahisar": ["trabzon-gulbahar", "trabzonGulbahar"],
+  "koprulu-mehmed-pasa": ["koprulu", "koprulu"],
   "naksidil-valide-sultan": ["naksidil", "naksidil"], "gulustu-kadinefendi": ["naksidil", "naksidil", "NV_ODAK"],
   "hatice-turhan-sultan": ["turhan", "turhan"], "sultan-v-murad": ["turhan", "turhan", "HT_ODAK"],
   "sultan-ii-murad": ["muradiye", "muradiye"], "sehzade-alaeddin": ["muradiye", "muradiye"], "gulcicek-hatun": ["gulcicek", "gulcicek"],

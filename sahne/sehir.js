@@ -507,7 +507,7 @@ export class Sehir {
       else if (!k && s < (kirsal ? 0.06 : 0.032) && bos(x, y, 3) && !engel(x, y, 5)) (r() < 0.25 ? A.cam : A.cinar).push([x, y, 0.5 + r() * 0.5]);
     }
     for (let i = 0; i < 60000 && tas.length < 2600; i++) { const q = i < 26000 ? 110 : 400, x = m[0] + (r() * 2 - 1) * q, y = m[1] + (r() * 2 - 1) * q; if (this.yerde(x, y) === 3 && bos(x, y, 0.9) && Math.hypot(x - m[0], y - m[1]) > (this.asil ? 3 : this.yari + 4.5)) tas.push([Math.round(x / 1.5) * 1.5 + r() * 0.4, Math.round(y / 2.1) * 2.1 + r() * 0.4, 0.75 + r() * 0.6, (r() - 0.5) * 0.5, r() < 0.4 ? 1 : 0]); }
-    for (let i = 0; i < 30000 && ot.length < 5200; i++) { const a = r() * 6.283, q = Math.sqrt(r()) * 95, x = m[0] + Math.cos(a) * q, y = m[1] + Math.sin(a) * q, k = this.yerde(x, y); if ((k === 3 || k === 4 || k === 5 || (kirsal && !k)) && !this.bina(x, y) && q > this.yari + 6) ot.push([x, y, 0.35 + r() * 0.5]); }
+    for (let i = 0; i < 30000 && ot.length < 5200; i++) { const a = r() * 6.283, q = Math.sqrt(r()) * 95, x = m[0] + Math.cos(a) * q, y = m[1] + Math.sin(a) * q, k = this.yerde(x, y); if ((k === 3 || k === 4 || k === 5 || (kirsal && !k)) && !this.bina(x, y) && q > this.yari + 6 && !this.suda(x, y)) ot.push([x, y, 0.35 + r() * 0.5]); }
     for (const y of this.yollar) {
       if (y.alan || /path|track|steps|cycleway/.test(y.tur)) continue; let d = r() * 14; const arabali = /residential|living|tertiary|unclassified/.test(y.tur);
       for (let i = 1; i < y.p.length; i++) {
