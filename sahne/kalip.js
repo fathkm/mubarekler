@@ -169,7 +169,7 @@ export function kalip(S, t) {
     o.ziyaret = () => { const giris = ic(KAL + 0.75, 0), dur = o.durNok || giris, bas = o.basNok || m; return [
       { yol: [R(rv + 9, 2.4, 2.2), R(rv + 5, 0.8, 1.8)], bak: I(d.kp, Math.min(4, d.H * 0.6)), ad: t.ad, yazi: kisalt(t.ozet) },
       { yol: [R(rv + 2.6, 0.2, 1.7), I(one(1.5), 1.7)], bak: I(ic(3, 0), 1.7), ad: "Türbenin kapısı", yazi: kisalt(T1 || t.adres) },
-      { yol: [I(one(0.4), 1.68), I(ic(0.5, 0), 1.66), I(giris, gz)], bak: I(bas, 1.05), ad: "Huzurda", yazi: kisalt(t.icYazi || `Türbede ${o.sandukaSay} sanduka var. ${t.vefat ? "Vefatı: " + t.vefat + "." : ""}`) },
+      { yol: [I(one(0.4), 1.68), I(ic(0.5, 0), 1.66), I(giris, gz)], bak: I(bas, 1.05), ad: "Huzurda", yazi: kisalt(t.icYazi || `${o.sandukaSay ? `Türbede ${o.sandukaSay} sanduka var.` : "Türbenin içinde bugün sanduka yok."} ${t.vefat ? "Vefatı: " + t.vefat + "." : ""}`) },
       { yol: [I(dur, 1.78)], bak: I(bas, 1.15), ad: t.ad, yazi: kisalt(H1) },
       { yol: [I(giris, 1.6)], bak: [m[0] - on[0] * 0.4, m[1] - on[1] * 0.4, d.g + d.H + 0.8], ad: d.tip === "kubbe" ? "Kubbenin altı" : "Tavan", yazi: t.y.kay === "foto" && t.y.ickay ? "İç düzen türbenin fotoğraflarına göre hazırlandı." : "Türbenin dışı kaynaklara göre kuruldu. İç süslemesi, bulunduğu dönemin üslubunda bir canlandırmadır." },
       { yol: [I(ic(0.4, 0), 1.7), I(one(1.2), 1.8), R(rv + 6, -2.4, 4.2)], bak: [...m, d.g + d.H * 0.6], ad: "Türbenin çevresi", yazi: kisalt(t.turbe?.[1] || t.adres) }]; };
