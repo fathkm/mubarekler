@@ -2,14 +2,15 @@
 // Dayanak: yer, yön ve oturum OpenStreetMap; kubbe sayıları, revak düzeni, pencere ve minare biçimleri Wikimedia Commons fotoğraflarından ("Üç Şerefeli Mosque" ve "Old Mosque, Edirne" kategorileri; adlar raporda).
 // Üç Şerefeli: ana kubbe 24 m, güneybatı minaresi 67 m (Vikipedi). Öteki yükseklikler fotoğraf oranından tahmindir: harim 13,5, avlu 9,9 m; baklavalı minare 52, burmalı 37, çubuklu 36 m; Eski Cami duvarı 13,6 m, minareleri 49 ve 42 m.
 // Kitabe yerleri düz bırakılır. Eksenler: (0,0) yapının ortası, x avludan kıbleye, y kuzeydoğuya.
-import { takim, simgeAg, CAMI, rk, kar, cok, dk, ofset } from "./simge-yap.js";
+import { simgeAg, CAMI, rk, kar, cok, dk, ofset } from "./simge-yap.js";
+import { medreseTakim } from "./simge-medrese.js";
 
-const PI = Math.PI, TAS = [1.0, 0.955, 0.875], TAS2 = [0.88, 0.835, 0.76], MER = [1.12, 1.12, 1.11], GOL = [0.6, 0.55, 0.48], KIR = [0.72, 0.38, 0.32], TUG = [0.8, 0.5, 0.38], BIR = [1, 1, 1], KUL = [0.62, 0.65, 0.7], PET = rk("#8a8880"), KOYU = rk("#2b2c2c"), KAPI = rk("#4a3627"), ALT = rk("#d9a02a"), DIP = -7;
+const PI = Math.PI, TAS = [0.86, 0.735, 0.565], TAS2 = [0.74, 0.64, 0.5], MER = [1.12, 1.12, 1.11], GOL = [0.6, 0.55, 0.48], KIR = [0.42, 0.16, 0.12], TUG = [0.54, 0.29, 0.2], BIR = [1, 1, 1], KUL = [0.62, 0.65, 0.7], PET = rk("#8a8880"), KOYU = rk("#2b2c2c"), KAPI = rk("#4a3627"), ALT = rk("#d9a02a"), DIP = -7;
 const dizi = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 
 // İki yapının ortak ayrıntıları
 function edirneTakim(yakin, sade) {
-  const t = takim(sade), { S, K, D, yuz, uc, at, delikli, torna, kubbeli } = t;
+  const t = medreseTakim(yakin, sade), { S, K, D, yuz, uc, at, delikli, torna, kubbeli, orgu } = t;
   // Kırmızı ve beyaz taşları dönüşümlü kemer halkası
   const halka = (q, x, y, g, u, en, n, o, c = [KIR, MER]) => { const P = (i, e) => { const a = PI * (1 - i / n); return q(x + (g + e) * Math.cos(a), y + (u + e) * Math.sin(a), o); }; for (let i = 0; i < n; i++) yuz(S, P(i, 0), P(i + 1, 0), P(i + 1, en), P(i, en), c[i % 2]); };
   const kutucuk = (q, x0, x1, y0, y1, o, r) => yuz(S, q(x0, y0, o), q(x1, y0, o), q(x1, y1, o), q(x0, y1, o), r);
@@ -17,7 +18,7 @@ function edirneTakim(yakin, sade) {
   const altP = (x, y = 1.9, w = 1.45, h = 2.3) => [x, y, w, h, 0, KOYU, 0.3], ustP = (x, y, w = 1.15, h = 2.1) => [x, y, w, h, 1, PET, 0.5];
   const altS = (a, b, [x, y, w, h], c = KIR) => { if (sade) return; const q = at(a, b)[1], g = w / 2, W = g + 0.85, T = y + h + 2.35; for (const s of [-1, 1]) { kutucuk(q, x + s * (W - 0.13) - 0.13, x + s * (W - 0.13) + 0.13, y - 0.35, T, 0.06, c); if (yakin) kutucuk(q, x + s * (g + 0.14) - 0.14, x + s * (g + 0.14) + 0.14, y - 0.2, y + h, 0.07, MER); } kutucuk(q, x - W + 0.26, x + W - 0.26, T - 0.26, T, 0.06, c); if (!yakin) return; kutucuk(q, x - g - 0.28, x + g + 0.28, y + h, y + h + 0.26, 0.08, MER); halka(q, x, y + h + 0.42, g, g * 1.25, 0.26, 10, 0.07, [c, c]); };
   const ustS = (a, b, [x, y, w, h]) => { if (yakin) halka(at(a, b)[1], x, y + h - w / 2, w / 2, w / 2, 0.42, 7, 0.06); };
-  const duvar = (a, b, H, alt, ust, r, ek = [], c) => { delikli(S, a, b, H, [...alt, ...ust, ...ek], r, 0.5); alt.forEach((w) => altS(a, b, w, c)); ust.forEach((w) => ustS(a, b, w)); };
+  const duvar = (a, b, H, alt, ust, r, ek = [], c) => { orgu(a, b, ...H, [...alt, ...ust, ...ek], r, { d: 0.17, sira: 0.72, boy: 1.7, ic: 0.5 }); alt.forEach((w) => altS(a, b, w, c)); ust.forEach((w) => ustS(a, b, w)); };
   // Üçgen yüzlü geçiş (n köşeden n köşeye, yarım adım dönük)
   const ucgenli = (m, r0, h0, r1, h1, n, r) => { const a = cok(m, r0, n), b = cok(m, r1, n, PI / n); a.forEach((p, i) => { const j = (i + 1) % n; uc(S, [...p, h0], [...a[j], h0], [...b[i], h1], r); uc(S, [...a[j], h0], [...b[j], h1], [...b[i], h1], kar(r, 0.93)); }); };
   // Minare kaidesi: çokgen, yüzlerinde kemerli sağır nişler
@@ -92,7 +93,7 @@ export function ucSerefeli({ yakin, sade, sahne }) {
 
 export function eskiCami({ yakin, sade, sahne }) {
   const t = edirneTakim(yakin, sade), { S, K, D, yuz, uc, yan, kapak, kutu, silme, sacak, at, delikli, torna, kubbe, alem, minare, kutucuk, altP, ustP, duvar, kucuk } = t, nk = yakin ? 1 : 0;
-  const X0 = -30.1, XH = -19.6, X1 = 30.1, Y0 = -25.2, Y1 = 25.2, HH = 13.6, HP = 12.8, F = 0.3, KT = [0.95, 0.905, 0.825], TK = [0.68, 0.45, 0.385];
+  const X0 = -30.1, XH = -19.6, X1 = 30.1, Y0 = -25.2, Y1 = 25.2, HH = 13.6, HP = 12.8, F = 0.3, KT = [0.76, 0.67, 0.55], TK = [0.43, 0.23, 0.18];
   yan(S, ofset(dk(X0, X1, Y0, Y1), 0.15), DIP, F, TAS2); kapak(S, ofset(dk(X0, X1, Y0, Y1), 0.15), F, TAS2);
 
   /* --- Harim duvarları --- */
