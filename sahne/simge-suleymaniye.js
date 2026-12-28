@@ -1,0 +1,97 @@
+// Süleymaniye Camii (Fatih, 1557), şehir simgesi: türbe sahnelerinden 100 m ile 2,6 km arasından görünen dış görünüş.
+// Dayanak: ölçüler suleymaniye-cami.js ile aynı (C. Gurlitt'in 1912 tarihli ölçekli yan cephesi, A. S. Ülgen rölövesi, OpenStreetMap); görünüş ve şerefe sayıları Wikimedia Commons fotoğraflarıyla denetlendi.
+// Haziredeki türbelerin sahneleri camiyi kendi ayrıntılı modeliyle çizer (simge.js, haric). Eksenler: (0,0) ana kubbenin altı, x kuzeydoğuya, y kıbleden avluya; q = y + 30.
+import { takim, simgeAg, rk, kar, cok, dk, ofset } from "./simge-yap.js";
+
+const TAS = [1.02, 1.0, 0.98], TAS2 = [0.93, 0.92, 0.9], AK = [1.1, 1.08, 1.05], KUR = [0.8, 0.82, 0.84], PET = rk("#76726a"), GIR = [0.86, 0.85, 0.83], GOL = [0.52, 0.5, 0.48], KOYU = rk("#2b2c2c"), MER = rk("#d8d2c6"), ALT = rk("#d9a02a"), SAC = rk("#6b5a49");
+const Hh = 20.9, YAN = 29.9, DIS = 33.3, AV = 31, IA = 21.8, DIP = -7, HA0 = 14;
+
+export function suleymaniyeSimge({ yakin, sahne, zemin, icte }) {
+  const t = takim(), { S, K, D, yuz, uc, yan, kapak, kutu, silme, sacak, at, delikli, kusak, kemerli, torna, kubbe, alem, kubbeli } = t, nk = yakin ? 1 : 0;
+  const Q = (s, q) => [s, q - 30], kt = (s0, s1, q0, q1) => dk(s0, s1, q0 - 30, q1 - 30), isn = (s0, s1, q0, q1, e) => (e > 0 ? kt(s0, s1, q0, q1) : kt(-s1, -s0, q0, q1));
+  const yanD = (e, s, q0, q1) => (e > 0 ? [Q(s, q0), Q(s, q1), (q) => q - q0] : [Q(-s, q1), Q(-s, q0), (q) => q1 - q]); // dışa bakan yan duvar
+  const pen = (x, y, w, h) => [x, y, w, h, 2, PET, 0.55], alt = (x, y, w = 1.45, h = 2.5) => [x, y, w, h, 0, KOYU, 0.25];
+  const korkuluk = (a, b, h) => { const [L, q] = at(a, b), p = [q(0, 0), q(L, 0), q(L, 0, -0.3), q(0, 0, -0.3)].map((x) => x.slice(0, 2)); if (!yakin) return kutu(S, p, h, h + 1, AK); const n = Math.max(2, Math.round(L / 0.9)); kemerli(S, a, b, [h, h + 1.05], Array.from({ length: n }, (_, i) => [((i + 0.5) * L) / n, h + 0.18, (L / n) * 0.55, 0.62, 0]), AK, 0.26); kapak(S, p, h + 1.05, AK); };
+
+  const ic = (e, q0, q1, h0, h1, n) => { const [a, b] = yanD(e, YAN + 0.7, q0, q1), L = q1 - q0; delikli(S, a, b, [h0, h1], n ? Array.from({ length: n }, (_, i) => [((i + 0.5) * L) / n, h0 + 0.6, 1.2, 2.2, 0, KOYU, 0.5]) : [[L / 2, h0 + 0.02, 2.2, 3.8, 0, rk("#33261a"), 0.2], [L * 0.17, 2, 1.3, 2.1, 0, KOYU, 0.4], [L * 0.83, 2, 1.3, 2.1, 0, KOYU, 0.4]], GOL, 0.3); }; // galeri ve sundurmaların gölgede kalan arka yüzü
+
+  /* --- Harim gövdesi --- */
+  const G = kt(-YAN, YAN, 0, 62); yan(S, G, DIP, 0, TAS2);
+  for (const e of [1, -1]) {
+    const [a, b, X] = yanD(e, YAN, 0, 62), KM = [[8.6, 9.6, 12, 8], [55.4, 9.6, 12, 8], [31.6, 9.4, 12.4, 7.6], [21.6, 6.2, 12.4, 5.8], [41.6, 6.2, 12.4, 5.8]]; // büyük sivri kemerli girintiler
+    delikli(S, a, b, [0, Hh], [...KM.map(([q, w, y, h]) => [X(q), y, w, h, 2, null, 0]), ...(yakin ? [20, 24, 28, 32, 36, 40, 44].map((q) => alt(X(q), 2.6)) : []), ...[18.9, 25.5, 37.7, 44.3].map((q) => [X(q), 18.4, 0.85, 1.35, 1, KOYU, 0])], TAS, 0.55);
+    const u3 = (q, w, h, y) => [pen(X(q), y, w, h), pen(X(q - w * 1.5), y, w * 0.8, h * 0.68), pen(X(q + w * 1.5), y, w * 0.8, h * 0.68)], u2 = (q) => [pen(X(q - 1.3), 12.9, 1.25, 3.3), pen(X(q + 1.3), 12.9, 1.25, 3.3)], n = at(a, b)[1];
+    for (const [q, w, y, h] of KM) { const x0 = X(q) - w / 2, x1 = X(q) + w / 2, c = n(x0, 0, -0.55).slice(0, 2), d = n(x1, 0, -0.55).slice(0, 2); kusak(S, a, b, [X(q), y, w, h, 2], 0.6, 0.22, AK); delikli(S, c, d, [y - 0.2, y + h + 0.1], (w > 8 ? (q > 30 && q < 33 ? u3(q, 1.7, 5, 12.8) : u3(q, 1.9, 5.1, 12.4)) : u2(q)).map((k) => [k[0] - x0, ...k.slice(1)]), GIR, 0.45); }
+    for (const [q0, q1] of [[14.2, 18.1], [45.8, 49.6]]) { // payanda kuleleri
+      const k = isn(YAN - 9, DIS, q0, q1, e), us = isn(DIS - 4.4, DIS, q0, q1, e); yan(S, k, DIP, 22.4, TAS); sacak(k, 22.4, 0.25); const [c, d] = yanD(e, DIS, q0, q1); us.forEach((p, i) => { const r = us[(i + 1) % 4], dis = Math.hypot(p[0] - c[0], p[1] - c[1]) < 0.1 && Math.hypot(r[0] - d[0], r[1] - d[1]) < 0.1; dis ? delikli(S, p, r, [22.5, 25.7], [[(q1 - q0) / 2, 23.4, 0.85, 1.25, 0, KOYU, 0]], TAS, 0.35) : yuz(S, [...p, 22.5], [...r, 22.5], [...r, 25.7], [...p, 25.7], TAS); }); silme(S, us, 25.7, 0.25, 0.25, AK); sacak(us, 25.95, 0.32); kubbeli(Q(e * (DIS - 2.2), (q0 + q1) / 2), 26.1, 1.75, 1.6, 0.35, { n: 14, k: 4, ek: 0.15, al: 0.7, alR: MER, renk: TAS });
+      const ba = isn(YAN - 7.6, DIS - 6.2, q0 + 0.1, q1 - 0.1, e), bb = isn(16, YAN - 7.4, q0 - 0.3, q1 + 0.3, e); yan(S, ba, 22.4, 27.2, TAS); sacak(ba, 27.2, 0.2); yan(S, bb, 21, 30.6, TAS); sacak(bb, 30.6, 0.25); }
+    { // iki katlı mermer galeri
+      const q0 = 18.1, q1 = 45.8, L = q1 - q0, [c, d] = yanD(e, DIS, q0, q1), n = 7, gz = L / n, tab = isn(YAN, DIS, q0, q1, e); yan(S, tab, DIP, 2, AK); kapak(S, tab, 2, AK); kemerli(S, c, d, [2, 7.3], Array.from({ length: n }, (_, i) => [gz * (i + 0.5), 2.02, gz - 0.5, 4.75, 2, null, 0]), AK, 0.45); kapak(S, tab, 7.3, AK); ic(e, q0, q1, 2, 7.28, 7); ic(e, q0, q1, 7.32, 11.4, 9);
+      kemerli(S, c, d, [7.3, 10.55], Array.from({ length: 16 }, (_, i) => [(L / 16) * (i + 0.5), 7.95, L / 16 - 0.32, 2.35, 1, null, 0]), AK, 0.3); const A = (s, q, h) => [...Q(e * s, q), h], pt = [A(DIS + 1.9, q0 - 0.9, 10.5), A(DIS + 1.9, q1 + 0.9, 10.5), A(YAN - 0.05, q1 - 0.05, 12.2), A(YAN - 0.05, q0 + 0.05, 12.2)], o = e > 0 ? pt : [pt[1], pt[0], pt[3], pt[2]]; yuz(K, ...o, [1, 1, 1]); yuz(D, ...o.map(([x, y, h]) => [x, y, h - 0.16]).reverse(), SAC); yuz(K, [...o[0].slice(0, 2), 10.34], [...o[1].slice(0, 2), 10.34], o[1], o[0], KUR); }
+    for (const [q0, q1] of [[3.4, 14.2], [49.6, 59]]) { // üç kubbeli giriş sundurmaları
+      const L = q1 - q0, [c, d] = yanD(e, DIS, q0, q1), tab = isn(YAN, DIS, q0, q1, e); yan(S, tab, DIP, 1.3, AK); kapak(S, tab, 1.3, AK); ic(e, q0, q1, 1.3, 9.2, 0); kemerli(S, c, d, [1.3, 9.3], [[L * 0.17, 1.32, L * 0.25, 6.2, 2, null, 0], [L * 0.5, 1.32, L * 0.36, 7.1, 2, null, 0], [L * 0.83, 1.32, L * 0.25, 6.2, 2, null, 0]], TAS, 0.5); yan(S, tab, 7.8, 9.3, TAS); silme(S, tab, 9.3, 0.2, 0.2, AK); sacak(tab, 9.5, 0.25); [0.17, 0.5, 0.83].forEach((x, i) => kubbeli(Q(e * (DIS - 1.65), q0 + L * x), 9.6, i === 1 ? 1.65 : 1.2, i === 1 ? 1.35 : 0.95, 0.3, { n: 12, k: 4, ek: 0.12, renk: TAS, al: nk * 0.5, alR: MER }));
+      for (let i = 0; i < 4 * nk; i++) kutu(S, isn(DIS, DIS + 2.1 - i * 0.5, (q0 + q1) / 2 - 3 + i * 0.3, (q0 + q1) / 2 + 3 - i * 0.3, e), DIP, 0.3 + i * 0.28, AK); }
+    for (const [q0, q1] of [[0.5, 14], [18.3, 45.6], [49.8, 59.5]]) korkuluk(...yanD(e, YAN + 0.15, q0, q1).slice(0, 2), Hh + 0.3);
+    for (const [q, r, h] of [[8, 5, 4.6], [55, 5, 4.6], [31.8, 5.3, 4.8], [22.3, 3.2, 3.3], [41.4, 3.2, 3.3]]) kubbeli(Q(e * 22.4, q), Hh + 0.2, r, h, 3.6, { n: r > 4 ? 28 : 20, k: r > 4 ? 7 : 5, pen: r > 4 ? PET : 0, renk: TAS, al: 0.85, alR: MER });
+  }
+  silme(S, G, Hh, 0.3, 0.4, AK); sacak(G, Hh + 0.3 - 0.16, 0.42);
+
+  /* --- Kıble ve avlu duvarları --- */
+  delikli(S, Q(-YAN, 0), Q(YAN, 0), [0, Hh], [...[-24.5, -21.2, -11.6, -8.8, 8.8, 11.6, 21.2, 24.5].flatMap((s) => [alt(s + YAN, 1.6), pen(s + YAN, 7, 1.35, 3.1), pen(s + YAN, 12.6, 1.35, 3.3)]), ...[-3, 0, 3].map((s) => pen(s + YAN, 12.2, 1.6, 4.6))], TAS, 0.45);
+  for (const [s, w, d] of [[-28.2, 4.2, 2.2], [-15.8, 4.4, 2.6], [-6.3, 3, 2.1], [6.3, 3, 2.1], [15.8, 4.4, 2.6], [28.2, 4.2, 2.2]]) { const k = kt(s - w / 2, s + w / 2, -d, 0.2), y = Hh - 1.2, z = ofset(k, 0.15), c = (i, h) => [...z[i], h]; yan(S, k, DIP, y, TAS); yuz(K, c(0, y), c(1, y), c(2, y + 1.4), c(3, y + 1.4), [1, 1, 1]); uc(K, c(1, y), c(2, y), c(2, y + 1.4), KUR); uc(K, c(3, y), c(0, y), c(3, y + 1.4), KUR); }
+  for (const s of [-1, 1]) korkuluk(Q(s > 0 ? 7 : -29.5, -0.1), Q(s > 0 ? 29.5 : -7, -0.1), Hh + 0.3);
+  delikli(S, Q(YAN, 62), Q(-YAN, 62), [HA0, Hh], [], TAS);
+
+  /* --- Üst örtü --- */
+  { const k = kt(-14.2, 14.2, 15.4, 44.6); yan(S, k, Hh, 31.2, TAS); kapak(K, k, 31.2, [1, 1, 1]); }
+  for (const e of [1, -1]) { // basamaklı ağırlık kemerleri
+    const X0 = 14.9, KAL = 1.6, [a, b] = yanD(e, X0, 15.6, 44.4), L = 28.8, m = L / 2, bas = [[14.4, 31.2], [12.2, 31.2], [12.2, 32.8], [10.9, 32.8], [10.9, 34.3], [9.4, 34.3], [9.4, 35.7], [7.8, 35.7], [7.8, 36.9], [5.8, 36.9], [5.8, 38], [3.4, 38], [3.4, 39]], P = [[0, Hh], [L, Hh], ...bas.map(([x, y]) => [m + x, y]), ...bas.slice().reverse().map(([x, y]) => [m - x, y])], [, n] = at(a, b);
+    delikli(S, a, b, P, [[m, 24, 20.8, 13.2, 2, null, 0]], TAS, 0.7); kusak(S, a, b, [m, 24, 20.8, 13.2, 2], 1.1, 0.35, AK); const c = n(m - 10.6, 0, -0.7).slice(0, 2), d = n(m + 10.6, 0, -0.7).slice(0, 2), y = (x) => 10.6 + x;
+    delikli(S, c, d, [23.8, 37.4], [...[[-2.3, 2.7], [0, 3.1], [2.3, 2.7]].map(([x, h]) => pen(y(x), 31.2, 1.35, h)), ...[-4.7, 4.7].map((x) => [y(x), 31.3, 1.3, 1.3, 3, PET, 0.55]), ...[-6.6, -4.5, 4.5, 6.6].map((x) => pen(y(x), 27.4, 1.3, 2.4))], GIR, 0.35);
+    const ha = n(0, 0, -KAL).slice(0, 2), hb = n(L, 0, -KAL).slice(0, 2); delikli(S, hb, ha, P.map(([x, h]) => [L - x, h]).reverse(), [], TAS2);
+    for (let i = 2; i < P.length; i++) { const p = P[i], r = P[(i + 1) % P.length]; if (i === P.length - 1) break; const yatay = Math.abs(p[1] - r[1]) < 0.01; yuz(yatay ? K : S, n(p[0], p[1], 0), n(p[0], p[1], -KAL), n(r[0], r[1], -KAL), n(r[0], r[1], 0), yatay ? [1, 1, 1] : TAS); } }
+  for (const e of [-1, 1]) { // yarım kubbeler
+    const m = Q(0, 30 + e * 13.4), R = 13.2, N = yakin ? 24 : 18, p = (i, r = R) => { const a = (i / N) * Math.PI * e; return [m[0] + r * Math.cos(a), m[1] + r * Math.sin(a)]; }, yay = e > 0 ? { a0: 0, a1: Math.PI } : { a0: -Math.PI, a1: 0 };
+    for (let i = 0; i < N; i++) { const [a, b] = e > 0 ? [p(i), p(i + 1)] : [p(i + 1), p(i)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); yuz(S, [...a, Hh], [...b, Hh], [...b, 26.2], [...a, 26.2], TAS); delikli(K, a, b, [26.2, 31.2], [pen(l / 2, 27.4, 0.95, 2.6)], KUR, 0.3); }
+    for (let i = 0; i <= N; i++) { const a = (i / N) * Math.PI * e, u = [Math.cos(a), Math.sin(a)], c = p(i, R - 0.1), k = [[0, -0.27], [0.75, -0.27], [0.75, 0.27], [0, 0.27]].map(([x, y]) => [c[0] + u[0] * x - u[1] * y, c[1] + u[1] * x + u[0] * y]); kutu(K, k, 26.2, 30.9, KUR); }
+    torna(K, m, [[R + 0.75, 26.1], [R - 0.05, 26.55]], N, [1, 1, 1], { ...yay, uk: 9 }); torna(K, m, [[R + 0.2, 31.0], [R + 0.65, 31.05], [R + 0.65, 31.25], [R - 0.3, 31.6]], N, [0.95, 0.95, 0.95], { ...yay, uk: 9, sert: 1 }); kubbe(m, 31.5, R - 0.35, 6.9, 32, 8, yay);
+    for (const k of [-1, 1]) kubbeli(Q(k * 11.4, 30 + e * 21.4), Hh + 0.2, 5.6, 3.1, 3, { kos: 12, n: 26, k: 6, pen: PET, renk: TAS });
+    if (e > 0) { const k = kt(-6.6, 6.6, 56.4, 60.6); yan(S, k, Hh, 27.6, TAS); silme(S, k, 27.4, 0.3, 0.3, AK); sacak(k, 27.7, 0.35); } }
+  for (const a of [-1, 1]) for (const b of [-1, 1]) { const m = Q(a * 16.4, 30 + b * 16), k = cok(m, 4.1, 8, Math.PI / 8); yan(S, k, Hh, 35.2, TAS); silme(S, k, 31, 0.25, 0.14, AK); silme(S, k, 35.2, 0.25, 0.25, AK); kubbeli(m, 35.4, 3.6, 3.2, 0, { n: 22, k: 6, ek: 0.55, al: 0.95, alR: MER }); }
+
+  /* --- Kasnak ve ana kubbe --- */
+  { const N = 32, R = 13.75, o = [0, 0], kp = cok(o, R / Math.cos(Math.PI / N), N, Math.PI / N); yan(K, cok(o, 13.3, N), 31, 37.8, KUR); torna(K, o, [[14.7, 37.75], [14.6, 38], [13.7, 38.7]], 48, [1, 1, 1], { uk: 22 });
+    kp.forEach((a, i) => { const b = kp[(i + 1) % N]; delikli(K, a, b, [38.4, 44], [pen(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2, 39.5, 1.2, 3.4)], KUR, 0.35); });
+    for (let i = 0; i < N; i++) { const a = ((i + 0.5) / N) * 2 * Math.PI, u = [Math.cos(a), Math.sin(a)], bu = i % 8 === 3 || i % 8 === 4, k = (x0, x1, w) => [[x0, -w], [x1, -w], [x1, w], [x0, w]].map(([x, y]) => [u[0] * x - u[1] * y, u[1] * x + u[0] * y]); if (bu) { kutu(K, k(R - 0.1, R + 3.4, 0.68), 34, 42.5, KUR); kutu(K, k(R + 3.4, R + 5.9, 0.68), 33, 39.7, KUR); } else kutu(K, k(R - 0.1, R + 1.2, 0.43), 38.2, 43.5, KUR); }
+    torna(K, o, [[R + 0.1, 43.7], [14.6, 43.95], [14.6, 44.2], [13.35, 44.7]], 64, [0.95, 0.95, 0.95], { uk: 28, sert: 1 }); kubbe(o, 44.6, 13.35, 8.4, yakin ? 96 : 64, 12); torna(D, o, [[0.9, 52.8], [0.5, 53.3], [0.15, 53.6], [0.62, 54.1], [0.62, 54.5], [0.14, 55], [0.4, 55.5], [0.12, 55.9], [0.24, 56.3], [0.02, 57.6]], 10, ALT); }
+
+  /* --- Minareler: kıble tarafındaki ikisi üç, avlu köşesindeki ikisi iki şerefeli --- */
+  const minare = (m, r, yB, ser, yK, tepe) => { const k = cok(m, r * 1.72, 8, Math.PI / 8), n = 16; yan(S, k, DIP, yB * 0.72, TAS); silme(S, k, yB * 0.72, 0.25, 0.16, AK); yan(S, k, yB * 0.72 + 0.25, yB, TAS, cok(m, r * 1.06, 8, Math.PI / 8)); let y = yB, q = r;
+    [...ser, yK].forEach((h, i) => { const q1 = q * (1 - (h - y) * 0.0032), sr = i < ser.length, ust = sr ? h - 2.2 : h; torna(S, m, [[q, y - 0.05], [q1, ust]], n, TAS, { uk: 4 });
+      if (sr) { const R = q1 + 1.32; torna(S, m, yakin ? Array.from({ length: 5 }, (_, j) => [[q1 + j * 0.26, ust + j * 0.44], [q1 + (j + 1) * 0.26, ust + j * 0.44 + 0.22]]).flat().concat([[R, h]]) : [[q1, ust], [q1 + 0.5, ust + 0.9], [R, h - 0.25], [R, h]], n, TAS2, { uk: 4, sert: 1 }); const o = cok(m, R, n), ic = cok(m, R - 0.16, n); kapak(S, o, h, AK); yan(S, o, h, h + 1.15, AK); o.forEach((_, v) => { const w = (v + 1) % n; yuz(S, [...ic[w], h], [...ic[v], h], [...ic[v], h + 1.15], [...ic[w], h + 1.15], TAS2); yuz(S, [...o[v], h + 1.15], [...o[w], h + 1.15], [...ic[w], h + 1.15], [...ic[v], h + 1.15], AK); }); const a = Math.PI * 1.5 + 0.2; delikli(D, [m[0] + (q1 + 0.03) * Math.cos(a), m[1] + (q1 + 0.03) * Math.sin(a)], [m[0] + (q1 + 0.03) * Math.cos(a + 0.5), m[1] + (q1 + 0.03) * Math.sin(a + 0.5)], [h, h + 1.9], [], KOYU); }
+      y = h; q = q1 * (sr ? 0.94 : 1); });
+    torna(D, m, [[q * 1.03, yK - 1.1], [q * 1.03, yK - 0.55]], n, rk("#4f8f95")); torna(S, m, [[q, yK - 0.4], [q * 1.2, yK], [q * 1.2, yK + 0.2]], n, AK, { sert: 1 }); torna(K, m, [[q * 1.26, yK + 0.18], [q * 1.08, yK + 1], [q * 0.55, yK + (tepe - yK) * 0.55], [0.05, tepe]], n, [0.7, 0.71, 0.73], { uk: 4 }); alem(m, tepe - 0.15, 1, ALT); };
+  for (const e of [-1, 1]) { minare(Q(e * 32.4, 62.3), 2.15, 16.4, [44, 52, 59.4], 66.5, 76); minare(Q(e * 32, 108.4), 1.75, 11.4, [32.6, 40.6], 47.6, 56.5); }
+
+  /* --- Revaklı avlu: 28 kubbe --- */
+  { const Q0 = 62, QI0 = 71.4, QI1 = 101.2, A1 = 110, HA = 11.9, HS = 14.8, F = 0.75; yan(S, kt(-AV, AV, Q0, A1), DIP, 0, TAS2); kapak(S, kt(-AV + 0.2, AV - 0.2, Q0, A1 - 0.2), F, kar(TAS2, 0.95));
+    for (const e of [1, -1]) { const [a, b, X] = yanD(e, AV, Q0, A1); delikli(S, a, b, [0, HA], [...[68.6, 80.5, 86.2, 91.9, 97.6, 103.3].map((q) => alt(X(q), 1.9, 1.45, 2.6)), ...[80.5, 86.2, 91.9, 97.6, 103.3].map((q) => pen(X(q), 7.6, 1.45, 2.7)), [X(74.8), F, 2.6, 6, 2, rk("#4a3c2c"), 0.3]], TAS, 0.6); const [c, d] = yanD(e, AV, Q0, QI0); delikli(S, c, d, [HA, HS], [pen((QI0 - Q0) / 2, HA + 0.5, 1.2, 1.9)], TAS, 0.4); yuz(S, ...(e > 0 ? [[...Q(IA, QI0), HA], [...Q(AV, QI0), HA]] : [[...Q(-AV, QI0), HA], [...Q(-IA, QI0), HA]]).reverse(), ...(e > 0 ? [[...Q(IA, QI0), HS], [...Q(AV, QI0), HS]] : [[...Q(-AV, QI0), HS], [...Q(-IA, QI0), HS]]), TAS); korkuluk(...yanD(e, AV + 0.1, QI0 + 1, A1 - 2).slice(0, 2), HA + 0.15);
+      yuz(S, ...(([p, q]) => [[...p, F], [...q, F], [...q, HA], [...p, HA]])(e > 0 ? [Q(AV - 0.7, A1), Q(AV - 0.7, Q0)] : [Q(-AV + 0.7, Q0), Q(-AV + 0.7, A1)]), GOL); // revakın arka duvarı
+      const g0 = e > 0 ? Q(AV, A1) : Q(-10.1, A1), g1 = e > 0 ? Q(10.1, A1) : Q(-AV, A1), l = AV - 10.1; delikli(S, g0, g1, [0, HA], [0.22, 0.5, 0.78].flatMap((x) => [alt(l * x, 1.9, 1.45, 2.6), pen(l * x, 7.6, 1.45, 2.7)]), TAS, 0.6); korkuluk(e > 0 ? Q(AV - 2, A1 + 0.1) : Q(-10.2, A1 + 0.1), e > 0 ? Q(10.2, A1 + 0.1) : Q(-AV + 2, A1 + 0.1), HA + 0.15); }
+    yuz(S, [...Q(-AV, A1 - 0.6), F], [...Q(AV, A1 - 0.6), F], [...Q(AV, A1 - 0.6), HA], [...Q(-AV, A1 - 0.6), HA], GOL); delikli(S, Q(AV, 62.7), Q(-AV, 62.7), [F, HS], [[AV, F + 0.02, 3.7, 9.4, 2, rk("#4c473e"), 0.3], ...[-23, -18, -13, -8, 8, 13, 18, 23].map((s) => alt(s + AV, 1.7, 1.45, 2.7))], GOL, 0.35);
+    for (const p of [kt(IA, AV, QI0, A1), kt(-AV, -IA, QI0, A1), kt(-IA, IA, QI1, A1)]) sacak(p, HA, 0.02); { const p = kt(-AV, AV, Q0, QI0); silme(S, p, HS - 0.2, 0.2, 0.25, AK); sacak(p, HS, 0.3); }
+    const gs = (2 * IA) / 7, gq = (QI1 - QI0) / 5, L7 = (h, H) => Array.from({ length: 7 }, (_, i) => [gs * (i + 0.5), h, gs - 0.9, H + (i === 3 ? 0.5 : 0), 2, null, 0]), L5 = Array.from({ length: 5 }, (_, i) => [gq * (i + 0.5), F + 0.02, gq - 0.9, 9.2, 2, null, 0]);
+    kemerli(S, Q(IA, QI0), Q(-IA, QI0), [F, HS], L7(F + 0.02, 11.7), TAS, 0.8); kemerli(S, Q(-IA, QI1), Q(IA, QI1), [F, HA], L7(F + 0.02, 9.2), TAS, 0.8); kemerli(S, Q(-IA, QI0), Q(-IA, QI1), [F, HA], L5, TAS, 0.8); kemerli(S, Q(IA, QI1), Q(IA, QI0), [F, HA], L5, TAS, 0.8);
+    const kb = (s, q, h, kas, r = 2.55, H = 1.95) => kubbeli(Q(s, q), h + 0.12, r, H, kas, { n: yakin ? 20 : 14, k: yakin ? 5 : 4, ek: 0.35, renk: TAS, al: nk * 0.7, alR: MER });
+    for (let i = -1; i < 8; i++) { const s = i < 0 ? -(IA + AV) / 2 : i > 6 ? (IA + AV) / 2 : -IA + gs * (i + 0.5); kb(s, 66.9, HS, i === 3 ? 1.5 : 0.55, i === 3 ? 2.75 : 2.55, i === 3 ? 2.5 : 1.95); kb(s, 105.3, HA, i > 1 && i < 5 ? 1.3 : 0.55); } for (let i = 0; i < 5; i++) for (const e of [-1, 1]) kb((e * (IA + AV)) / 2, QI0 + gq * (i + 0.5), HA, 0.55);
+    { // anıtsal taçkapı
+      const w = 10.15, d0 = A1 - 3.2, d1 = A1 + 1.8, HB = 16.6, T = kt(-w, w, d0, d1); yan(S, T, DIP, 0, TAS2); delikli(S, Q(w, d1), Q(-w, d1), [0, HB], [...[1.9, 5.3, 2 * w - 5.3, 2 * w - 1.9].flatMap((x) => [1.9, 6.6, 11.4].map((y, i) => alt(x, y, 1.15, i ? 1.9 : 2.3))), [w, F, 3.8, 12, 2, null, 0]], TAS, 1.3); delikli(S, Q(2.4, d1 - 1.3), Q(-2.4, d1 - 1.3), [0, 13.2], [[2.4, F, 2.7, 4.8, 1, KOYU, 0.3]], kar(GIR, 0.8), 0.5); kusak(S, Q(w, d1), Q(-w, d1), [w, F, 3.8, 12, 2], 0.7, 0.25, AK);
+      for (const [a, b] of [[Q(w, d0), Q(w, d1)], [Q(-w, d1), Q(-w, d0)]]) yuz(S, [...a, 0], [...b, 0], [...b, HB], [...a, HB], TAS); yuz(S, [...Q(-w, d0), F], [...Q(w, d0), F], [...Q(w, d0), HB], [...Q(-w, d0), HB], TAS); silme(S, T, HB - 0.2, 0.25, 0.3, AK); sacak(T, HB, 0.36);
+      const tk = kt(-4.7, 4.7, d1 - 1.3, d1 - 0.1); kutu(S, tk, HB, 20.2, TAS); silme(S, tk, 20, 0.3, 0.25, AK); const te = [[0, 20.2], [9.8, 20.2], [9.9, 21.7], [9.2, 21.1], [7.7, 20.8], [6.2, 21.7], [4.9, 22.7], [3.6, 21.7], [2.1, 20.8], [0.6, 21.1], [-0.1, 21.7]]; delikli(S, Q(4.9, d1), Q(-4.9, d1), te, [], AK); delikli(S, Q(-4.9, d1 - 0.45), Q(4.9, d1 - 0.45), te.map(([x, h]) => [9.8 - x, h]).reverse(), [], AK);
+      for (let i = 0; i < 4 * nk; i++) kutu(S, kt(-5.6 + i * 0.3, 5.6 - i * 0.3, d1, d1 + 1.9 - i * 0.45), DIP, 0.1 + i * 0.2, AK); }
+    kutu(S, kt(-2.7, 2.7, 84.6, 88), F, 3.5, AK); sacak(kt(-2.7, 2.7, 84.6, 88), 3.5, 0.3); }
+
+  /* --- Dış avlu duvarı: ayrıntılı alanda haritadan zaten çizilir; onun dışında kalanı burada --- */
+  for (const L of [[[75, -87], [74, 16], [74, 52]], [[-69, -81], [-70, -37], [-72, 25], [-74, 108], [-74, 118]], [[-3, -99], [-32, -98], [-32, -89], [-61, -90], [-69, -81]], [[45, -91], [36, -90], [36, -99], [9, -99]]]) for (let i = 1; i < L.length; i++) { const [a, b] = [L[i - 1], L[i]], [U, n] = at(a, b), N = Math.ceil(U / 9); for (let k = 0; k < N; k++) { const x0 = (k * U) / N, x1 = ((k + 1) * U) / N, o = n((x0 + x1) / 2, 0); if (icte(o[0], o[1])) continue; const h = zemin(o[0], o[1]), p = [n(x0, 0, 0.4), n(x1, 0, 0.4), n(x1, 0, -0.4), n(x0, 0, -0.4)].map((q) => q.slice(0, 2)); kutu(S, p, h - 3, h + 3.6, TAS2, S, AK); } }
+  return simgeAg(t, sahne, "suleymaniye", "vec3(1.,.72,.38)*.36*smoothstep(-2.,4.,vG.y)*(1.-.45*smoothstep(30.,60.,vG.y))");
+}

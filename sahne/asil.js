@@ -5,19 +5,22 @@
 const HEPSI = {
   "sultan-i-abdulhamid-ve-sultan-iv-mustafa": ["i-abdulhamid", "iAbdulhamid"], "sultan-resad": ["sultan-resad", "sultanResad"],
   "mimar-sinan": ["mimar-sinan", "mimarSinan"], "sultan-iii-mehmed": ["iii-mehmed", "iiiMehmed"],
-  
+  "halifet-gazi": ["amasya-uclu", "amasyaUclu", "AU_ODAK"], "sadgeldi-pasa": ["amasya-uclu", "amasyaUclu", "AU_ODAK"], "kadilar": ["amasya-uclu", "amasyaUclu", "AU_ODAK"],
   "seyfeddin-torumtay": ["torumtay", "torumtay"], "sultan-i-ahmed": ["i-ahmed", "iAhmed"],
   "sehzade-mehmed": ["sehzade-mehmed", "sehzadeMehmed"], "sultan-ii-mahmud": ["ii-mahmud", "iiMahmud"],
   "sitte-melik": ["sitte-melik", "sitteMelik"],
   "mahperi-hunat-hatun": ["mahperi-hunat", "mahperiHunat"],
   "sultan-ii-selim": ["ii-selim", "iiSelim"],
   "gomec-hatun": ["gomec-hatun", "gomecHatun"],
+  
+  "kalender-baba": ["konya-ikili", "konyaIkili", "KI_ODAK"], "kesikbas": ["konya-ikili", "konyaIkili", "KI_ODAK"],
   "sultan-iii-murad": ["iii-murad", "iiiMurad"],
   "candarli-kara-halil-hayreddin-pasa": ["candarli", "candarli"], "sultan-i-murad": ["i-murad", "iMurad"],
   "sadreddin-i-konevi": ["sadreddin-konevi", "sadreddinKonevi"],
   "selcuklu-sultanlari": ["selcuklu-sultanlari", "selcukluSultanlari"],
   "lala-sahin-pasa": ["lala-sahin", "lalaSahin"],
   "sari-saltuk-diyarbakir": ["sari-saltuk-diyarbakir", "sariSaltukDiyarbakir"],
+  "uftade-hazretleri": ["uftade", "uftade"], "sultan-mesud": ["sultan-mesud", "sultanMesud"],
   "nasreddin-hoca": ["nasreddin-hoca", "nasreddinHoca"],
   "veysel-karani-baykan": ["veysel-karani", "veyselKarani"],
   "halime-hatun": ["halime-hatun", "halimeHatun"],

@@ -4,6 +4,7 @@ import { sokakEsya, tabela } from "./sokak-esya.js";
 import * as THREE from "three";
 import { rasgele, zeminDesenleri, tuval } from "./dokular.js";
 import { asilAl } from "./asil.js";
+import { simgeAl, simgeDolu } from "./simge.js";
 
 export const R = 480;            // ayrıntılı alanın yarısı
 const G = R * 2;                 // 1 m'lik ızgara
@@ -79,10 +80,10 @@ const ARABA_YOLU = /motorway|trunk|primary|secondary|tertiary|residential|unclas
 let DESEN; // zemin desenleri türbeden türbeye değişmez
 export class Sehir {
   constructor(v, t) {
-    this.v = v; this.t = t; this.y = {}; let s = 7; for (const c of t.id) s = (s * 31 + c.charCodeAt(0)) | 0; this.r = rasgele(s);
+    [this.v, this.simge] = simgeAl(v, t); this.t = t; this.y = {}; let s = 7; for (const c of t.id) s = (s * 31 + c.charCodeAt(0)) | 0; this.r = rasgele(s);
     this.h0 = this.ham(0, 0); this.ekAgac = []; this.lambaNok = []; this.merkez = [0, 0];
     this.bh = new Float32Array(G * G); this.yer = new Uint8Array(G * G); // yer: 1 yol, 2 kaldırım, 3 mezarlık, 4 orman, 5 çim, 6 saha/otopark
-    this.hazirla();
+    this.denizAyikla(); simgeDolu(this); this.hazirla();
   }
   b(ad) { return (this.y[ad] ||= new Yigin()); }
   sec(a) { return a[(this.r() * a.length) | 0]; }
@@ -484,6 +485,11 @@ export class Sehir {
     return c;
   }
 
+  /** Harita ve uydu verisindeki tekneler bina sanılmış olabilir: her yanı 30 m deniz olan bina çizilmez. Kıyıdaki iskele ve yalılar kalır. */
+  denizAyikla() {
+    const { v } = this; if (!v.su?.some((s) => s[1])) return; const deniz = (p) => { let x = 0, y = 0; for (let i = 0; i < p.length; i += 2) { x += p[i]; y += p[i + 1]; } x *= 2 / p.length; y *= 2 / p.length; return [[0, 0], [30, 0], [-30, 0], [0, 30], [0, -30], [21, 21], [-21, 21], [21, -21], [-21, -21]].every(([a, b]) => Math.max(Math.abs(x + a), Math.abs(y + b)) < v.arazi.yari - 8 && this.suda(x + a, y + b)); };
+    const bina = v.bina.filter((b) => b.ad || !deniz(b.p)), uzakBina = v.uzakBina.filter((b) => !deniz(b[1])); if (bina.length < v.bina.length || uzakBina.length < v.uzakBina.length) this.v = { ...v, bina, uzakBina };
+  }
   suda(x, y) {
     const n = 1024, { yari } = this.v.arazi; if (!this.suV) { const c = this.suMaskesi(n); this.suV = c.getContext("2d").getImageData(0, 0, n, n).data; }
     const k = (a, b) => this.suV[(sinir(((yari - b) / (2 * yari)) * n | 0, 0, n - 1) * n + sinir(((a + yari) / (2 * yari)) * n | 0, 0, n - 1)) * 4] > 100; return k(x, y) || k(x + 4, y) || k(x - 4, y) || k(x, y + 4) || k(x, y - 4);

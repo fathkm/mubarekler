@@ -8,6 +8,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { Sehir, R } from "./sehir.js";
 import { asilHazirla } from "./asil.js";
+import { simgeKur } from "./simge.js";
 export { asilHazirla };
 import { fotoYukle, foto, fotoOlcu, hepsiniUnut, isle, zeminBilgi } from "./foto.js";
 import { SahneGecisi } from "./golgeleme.js";
@@ -119,6 +120,7 @@ export class TurbeSahnesi {
     if (!(await ara("Zemin"))) return false; this.zeminKur(s, K); if (!(await ara("Ağaçlar"))) return false;
     const b = s.bakisBul(), d = ((s.cimenSay = this.cep > 1 ? 1500 : this.cep ? 4500 : this.hafif ? 9000 : 15000), (this.dag = s.serpistir([b.u[0], b.u[1], b.d]))); this.bitki(s, K, d); if (!(await ara("Sokak"))) return false; this.sokak(s, K, d);
     this.levhaKur(s, K); this.ic = null; if (s.asil?.icCanli) { if (!(await ara("Türbenin içi"))) return false; const n = K.children.length; this.ic = s.asil.icCanli(K, this, mergeGeometries); this.icAg.push(...K.children.slice(n).filter((q) => !q.isLight)); }
+    if (s.simge.length) { await simgeKur(THREE, s, K, this); if (no !== this.sira) return false; }
     this.s.add(K); daralt(this.cep > 1 ? 256 : this.cep ? 512 : Infinity); if (!(await ara("Işık"))) return false; { // gölgelendiricileri sahnenin çizileceği hedefe göre ve koşut derle
       const h = this.g.getRenderTarget(); this.g.setRenderTarget(this.sg.h); const d = this.g.compileAsync(this.s, this.k); this.g.setRenderTarget(h); await Promise.race([d, new Promise((r) => setTimeout(r, 10000))]); if (no !== this.sira) return false;
       // Köşe noktalarını ve dokuları karta azar azar gönder; tek karede yüklemek zayıf kartlarda bağlantıyı koparıyor
