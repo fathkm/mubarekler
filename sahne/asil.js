@@ -3,18 +3,20 @@
 // Yalnız açılan türbenin dosyası indirilir; hepsini birden yüklemek telefonda açılışı geciktiriyordu.
 // [dosya, işlev, odak listesi]: odak, aynı külliyedeki hangi türbeden başlanacağını söyler.
 const HEPSI = {
+  
   "sultan-i-abdulhamid-ve-sultan-iv-mustafa": ["i-abdulhamid", "iAbdulhamid"], "sultan-resad": ["sultan-resad", "sultanResad"],
   "mimar-sinan": ["mimar-sinan", "mimarSinan"], "sultan-iii-mehmed": ["iii-mehmed", "iiiMehmed"],
+  
   "halifet-gazi": ["amasya-uclu", "amasyaUclu", "AU_ODAK"], "sadgeldi-pasa": ["amasya-uclu", "amasyaUclu", "AU_ODAK"], "kadilar": ["amasya-uclu", "amasyaUclu", "AU_ODAK"],
   "seyfeddin-torumtay": ["torumtay", "torumtay"], "sultan-i-ahmed": ["i-ahmed", "iAhmed"],
   "sehzade-mehmed": ["sehzade-mehmed", "sehzadeMehmed"], "sultan-ii-mahmud": ["ii-mahmud", "iiMahmud"],
-  
+  "sultan-divani": ["sultan-divani", "sultanDivani"], "ahmed-bican": ["gelibolu-kardesler", "geliboluKardesler", "GK_ODAK"], "yazicioglu-mehmed-efendi": ["gelibolu-kardesler", "geliboluKardesler", "GK_ODAK"],
   "sitte-melik": ["sitte-melik", "sitteMelik"],
   "mahperi-hunat-hatun": ["mahperi-hunat", "mahperiHunat"],
   "sultan-ii-selim": ["ii-selim", "iiSelim"],
   "gomec-hatun": ["gomec-hatun", "gomecHatun"],
   "ii-serefhan": ["bitlis-ihlasiye", "bitlisIhlasiye", "BI_ODAK"], "uc-bacilar": ["bitlis-ihlasiye", "bitlisIhlasiye", "BI_ODAK"], "ziyaettin-han": ["bitlis-ihlasiye", "bitlisIhlasiye", "BI_ODAK"], "veli-semseddin-han": ["bitlis-ihlasiye", "bitlisIhlasiye", "BI_ODAK"],
-  
+  "tahir-ile-zuhre-mescidi-ve": ["tahir-zuhre", "tahirZuhre"], "ulvi-sultan-mescidi-ve": ["ulvi-sultan", "ulviSultan"],
   "kalender-baba": ["konya-ikili", "konyaIkili", "KI_ODAK"], "kesikbas": ["konya-ikili", "konyaIkili", "KI_ODAK"],
   "sultan-iii-murad": ["iii-murad", "iiiMurad"],
   "candarli-kara-halil-hayreddin-pasa": ["candarli", "candarli"], "sultan-i-murad": ["i-murad", "iMurad"],
@@ -46,6 +48,7 @@ const HEPSI = {
   "osman-gazi": ["bursa-tophane", "bursaTophane"], "orhan-gazi": ["bursa-tophane", "bursaTophane"],
   "emir-sultan": ["emir-sultan", "emirSultan"],
   "eyup-sultan": ["eyup", "eyup"],
+  "gulnus-emetullah-valide-sultan": ["gulnus", "gulnus"], "ya-vedud-hazretleri": ["ya-vedud", "yaVedud"],
   "aziz-mahmud-hudayi": ["hudayi", "hudayi"],
   "haci-bayram-i-veli": ["haci-bayram", "haciBayram"],
   "mevlana-celaleddin-i-rumi": ["mevlana", "mevlana"],
