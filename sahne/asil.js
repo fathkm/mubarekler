@@ -3,10 +3,11 @@
 // Yalnız açılan türbenin dosyası indirilir; hepsini birden yüklemek telefonda açılışı geciktiriyordu.
 // [dosya, işlev, odak listesi]: odak, aynı külliyedeki hangi türbeden başlanacağını söyler.
 const HEPSI = {
-  
+  "karyagdi-hatun": ["karyagdi", "karyagdi"], "melike-adile-hatun": ["melike-adile", "melikeAdile"],
+  "zaganos-pasa": ["zaganos", "zaganosPasa"], "seyh-isa": ["seyh-isa", "seyhIsa", "SI_ODAK"], "seyh-ilyas-celebi": ["seyh-isa", "seyhIsa", "SI_ODAK"],
   "sultan-i-abdulhamid-ve-sultan-iv-mustafa": ["i-abdulhamid", "iAbdulhamid"], "sultan-resad": ["sultan-resad", "sultanResad"],
   "mimar-sinan": ["mimar-sinan", "mimarSinan"], "sultan-iii-mehmed": ["iii-mehmed", "iiiMehmed"],
-  
+  "pir-ilyas": ["pir-ilyas", "pirIlyas"], "burmali-minare-camii": ["burmali-minare", "burmaliMinare", "BM_ODAK"], "cumudar": ["burmali-minare", "burmaliMinare", "BM_ODAK"],
   "halifet-gazi": ["amasya-uclu", "amasyaUclu", "AU_ODAK"], "sadgeldi-pasa": ["amasya-uclu", "amasyaUclu", "AU_ODAK"], "kadilar": ["amasya-uclu", "amasyaUclu", "AU_ODAK"],
   "seyfeddin-torumtay": ["torumtay", "torumtay"], "sultan-i-ahmed": ["i-ahmed", "iAhmed"],
   "sehzade-mehmed": ["sehzade-mehmed", "sehzadeMehmed"], "sultan-ii-mahmud": ["ii-mahmud", "iiMahmud"],

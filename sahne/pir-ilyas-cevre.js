@@ -1,0 +1,35 @@
+// Yukarı Pîrler Türbesi çevresi: çizgili beton karo avlu, set duvarı ve beyaz korkuluk, çamların arasında kıvrılan parke yol (Commons'taki iki dış fotoğraf; yolun kesin çizgisi tahminîdir)
+import { renk, B } from "./yapi.js";
+import { cubuk } from "./hudayi.js";
+import { ag, ot } from "./uc-kumbetler-orgu.js";
+import { T_, kar, PI2 } from "./burmali-minare-ortak.js";
+import { HA, HB, R } from "./pir-ilyas-doku.js";
+
+export const SET = { a0: -9.5, a1: 9.5, b: 13.6, h: 1.65 };
+// parke yolun orta çizgisi ve yarı eni
+const yolX = (b) => 2.2 + 2.6 * Math.sin((b - SET.b) * 0.06) + (b - SET.b) * 0.03, yolW = (b) => 3.4 + 1.4 * Math.exp(-(b - SET.b) / 5);
+export const yolAlan = (K) => { const L = []; for (let i = 0; i <= 12; i++) { const b = SET.b + (34 * i) / 12; L.push(K(yolX(b) - yolW(b) - 0.2, b)); } for (let i = 12; i >= 0; i--) { const b = SET.b + (34 * i) / 12; L.push(K(yolX(b) + yolW(b) + 0.2, b)); } return L; };
+export function piCevre(S, o) {
+  const { P, K, r, w, g } = o, { cep, Y, kutK, bank, DZ, levha, kut } = P, yh = (a, b) => S.h(...K(a, b)) - g;
+  const karo = (a0, a1, b0, b1, h) => { const n = Math.max(1, Math.round((a1 - a0) / 5)), m = Math.max(1, Math.round((b1 - b0) / 5)); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const A = a0 + ((a1 - a0) * i) / n, C = a0 + ((a1 - a0) * (i + 1)) / n, D = b0 + ((b1 - b0) * j) / m, E = b0 + ((b1 - b0) * (j + 1)) / m; Y("piKaro").dort(w(A, D, h), w(C, D, h), w(C, E, h), w(A, E, h), [A / 1.6, D / 1.6, C / 1.6, D / 1.6, C / 1.6, E / 1.6, A / 1.6, E / 1.6]); } };
+  karo(SET.a0 + 0.2, SET.a1 - 0.2, HB - 0.1, SET.b - 0.2, 0.025); karo(-9.3, -HA, -6, HB - 0.1, 0.025); karo(HA, 9.3, -6, HB - 0.1, 0.025); kutK("piSilme", 0, HB + 1.05, -0.05, 3.5, 2.1, 0.085, renk("#a9a7a3"));
+  bankCiz(-4.0, HB + 0.62);
+  function bankCiz(a, b) { bank(a, b, Math.PI + Math.PI, 0.03, renk("#c08a5c")); }
+  // moloz taş duvar: üstü beton harpuştalı
+  const duvar = (L, alt, ust, k = 0.4, har = 0.1) => { for (let i = 1; i < L.length; i++) { const p = L[i - 1], q = L[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]), e = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], n = [e[1] * k * 0.5, -e[0] * k * 0.5], h = [ust(...p), ust(...q)], d = [alt(...p), alt(...q)]; for (const s of [-1, 1]) { const A = [p[0] + n[0] * s, p[1] + n[1] * s], C = [q[0] + n[0] * s, q[1] + n[1] * s], f = s > 0 ? [A, C, d[0], d[1], h[1], h[0]] : [C, A, d[1], d[0], h[0], h[1]]; Y("piMoloz").dort(w(...f[0], f[2]), w(...f[1], f[3]), w(...f[1], f[4]), w(...f[0], f[5]), [i * 0.7, f[2] / 4, i * 0.7 + l / 4, f[3] / 4, i * 0.7 + l / 4, f[4] / 4, i * 0.7, f[5] / 4]); } for (const [z, s] of [[0, 0], [1, 1]]) { const Q0 = z ? q : p; Y("piMoloz").dort(w(Q0[0] - n[0], Q0[1] - n[1], d[z]), w(Q0[0] + n[0], Q0[1] + n[1], d[z]), w(Q0[0] + n[0], Q0[1] + n[1], h[z]), w(Q0[0] - n[0], Q0[1] - n[1], h[z]), [0, 0, 0.1, 0, 0.1, 0.4, 0, 0.4]); }
+      if (!har) Y("piMoloz").dort(w(p[0] + n[0], p[1] + n[1], h[0]), w(q[0] + n[0], q[1] + n[1], h[1]), w(q[0] - n[0], q[1] - n[1], h[1]), w(p[0] - n[0], p[1] - n[1], h[0]), [i * 0.7, 0, i * 0.7 + l / 4, 0, i * 0.7 + l / 4, 0.1, i * 0.7, 0.1]); if (har) { const m = 1.2, N = [n[0] * m, n[1] * m], v = (Q0, s, y) => w(Q0[0] + N[0] * s, Q0[1] + N[1] * s, y), c = renk("#b9b6b0"); Y("piSilme").dort(v(p, 1, h[0] + har), v(q, 1, h[1] + har), v(q, -1, h[1] + har), v(p, -1, h[0] + har), [0, 0, l / 4, 0, l / 4, 0.1, 0, 0.1], c); Y("piSilme").dort(v(p, 1, h[0]), v(q, 1, h[1]), v(q, 1, h[1] + har), v(p, 1, h[0] + har), [0, 0, l / 4, 0, l / 4, 0.03, 0, 0.03], c); Y("piSilme").dort(v(q, -1, h[1]), v(p, -1, h[0]), v(p, -1, h[0] + har), v(q, -1, h[1] + har), [0, 0, l / 4, 0, l / 4, 0.03, 0, 0.03], c); } } };
+  const yatayDuvar = (M, H) => P.orgu(M, H, [-M.l / 2, M.l / 2], [], { p: T_(["#c4beb2", "#b4aea2", "#cfc9bd", "#a8a297"]), en: [0.3, 0.7], kaba: 0.03 });
+  // set duvarı: ince yontulmuş taş sıraları
+  const sira = 0.2; { const M = DZ([SET.a1, SET.b], [SET.a0, SET.b]), H = []; for (let h = -SET.h - 0.4; h < -0.01; h += sira) H.push(h); H.push(0.06); yatayDuvar(M, H); kutK("piSilme", 0, SET.b - 0.18, 0.05, SET.a1 - SET.a0 + 0.1, 0.44, 0.1, renk("#bdbab3")); for (const [a, s] of [[SET.a0, 1], [SET.a1, -1]]) { const N = s > 0 ? DZ([a, SET.b], [a, SET.b - 4]) : DZ([a, SET.b - 4], [a, SET.b]); yatayDuvar(N, H); } }
+  // beyaz demir korkuluk
+  const kork = (L, h0 = 0.12) => { const BY = R.beyaz; for (let i = 1; i < L.length; i++) { const p = L[i - 1], q = L[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.round(l / (cep ? 0.24 : 0.14)), at = (k, h) => w(p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, (p[2] || 0) + ((q[2] || 0) - (p[2] || 0)) * k + h); for (const h of [h0 + 0.1, h0 + 0.88]) cubuk(S, "piBoya", at(0, h), at(1, h), 0.024, BY, 6); for (let j = 0; j <= n; j++) { const d = j % 12 === 0; cubuk(S, "piBoya", at(j / n, h0), at(j / n, h0 + (d ? 0.95 : 0.88)), d ? 0.03 : 0.011, BY, 5); } } };
+  kork([[SET.a0 + 0.2, SET.b - 0.18], [SET.a1 - 0.2, SET.b - 0.18]]); kork([[SET.a0 + 0.2, SET.b - 0.18], [SET.a0 + 0.2, HB + 1.4]]); kork([[-9.2, HB + 0.1], [-HA - 0.1, HB + 0.1]], 0.03);
+  // doğu ucunda yola inen basamaklar
+  { const n = 10, a0 = SET.a1 + 0.1, a1 = a0 + 2.0; for (let i = 0; i < n; i++) kutK("piSilme", (a0 + a1) / 2, SET.b - 2.6 + i * 0.36, -SET.h - 0.7, a1 - a0, 0.37, SET.h + 0.7 - (i * SET.h) / n, kar(renk("#b4b1ab"), 0.94 + (i % 2) * 0.06)); for (const a of [a0 + 0.05, a1 - 0.05]) kork([[a, SET.b - 2.6, 0], [a, SET.b + 0.8, -SET.h]], 0); duvar([[a1 + 0.15, SET.b - 3.2], [a1 + 0.15, SET.b + 1.2]], () => -SET.h - 0.8, (a, b) => 0.1 - Math.max(0, b - SET.b + 2.6) * 0.42, 0.3); }
+  // parke yol: setten kuzeye, hafif kıvrılarak iner
+  const m = 30, bs = SET.b + 0.1; ag(Y("piParke"), (i, j) => { const b = bs + (34 * j) / m, a = yolX(b) + (i / 6 - 0.5) * 2 * yolW(b); return w(a, b, yh(a, b) + 0.05); }, 6, m, B, (i, j) => [((i / 6 - 0.5) * 2 * yolW(bs + (34 * j) / m)) / 1.8, (34 * j) / m / 1.8]);
+  for (const s of [-1, 1]) { const L = []; for (let b = bs + 0.4; b < bs + 30; b += 2) L.push([yolX(b) + s * (yolW(b) + 0.25), b]); duvar(L, (a, b) => yh(a, b) - 0.5, (a, b) => yh(a, b) + (s > 0 ? 0.62 : 0.3), 0.42, s > 0 ? 0.12 : 0); }
+  // çam altı toprağı
+  { const n = cep ? 16 : 26; for (const [a0, a1, b0, b1] of [[-24, SET.a0, -16, 40], [SET.a1, 24, -16, 40], [SET.a0, SET.a1, -16, -6]]) ag(Y("piYer"), (i, j) => { const a = a0 + ((a1 - a0) * i) / 8, b = b0 + ((b1 - b0) * j) / n; return w(a, b, yh(a, b) + 0.03); }, 8, n, B, (i, j) => [(a0 + ((a1 - a0) * i) / 8) / 4, (b0 + ((b1 - b0) * j) / n) / 4]); for (const s of [-1, 1]) ag(Y("piYer"), (i, j) => { const b = bs + (26 * j) / n, x = yolX(b) + s * (yolW(b) + 0.4), a = x + (s * 9.6 - x) * (i / 5) * (s * 9.6 > x === s > 0 ? 1 : 0); return w(a, b, yh(a, b) + 0.03 + (s > 0 ? 0.5 : 0.24) * (1 - i / 5)); }, 5, n, B, (i, j) => [i * 0.4, (26 * j) / n / 4]);
+    const OT = T_(["#7f8a45", "#8f9250", "#6d7c3a", "#a5975e"]); for (let i = 0; i < (cep ? 220 : 800); i++) { const s = r() < 0.5 ? -1 : 1, b = -8 + r() * 42, a = b > SET.b ? yolX(b) + s * (yolW(b) + 0.8 + r() * 7) : s * (9.9 + r() * 9); ot(Y("piBitki"), w(a, b, yh(a, b) + 0.05), 0.1 + r() * 0.16, r, OT, 4); } }
+}

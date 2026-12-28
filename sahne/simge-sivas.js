@@ -1,7 +1,7 @@
 // Sivas Gök Medrese ve Çifte Minareli Medrese (ikisi de 1271), şehir simgeleri: yakından 2,6 km'ye kadar dış görünüş.
 // Dayanak: yer, yön, oturum ve Çifte Minareli'nin iki minaresinin yeri OpenStreetMap; Gök Medrese avlusu (24,25 x 14,40 m) Vikipedi; cephe düzeni Wikimedia Commons fotoğraflarından ("Gök Medrese (Sivas)" ve "Çifte Minareli Medrese (Sivas)" kategorileri).
 // Yükseklikler fotoğraf oranından tahmindir: Gök Medrese saçak 11, taçkapı 14, külah ucu 28,5 m (Vikipedi minare için yalnız "25 m" der); Çifte Minareli saçak 13,3, taçkapı 16, külah ucu 37,5 m (OpenStreetMap: 37-40 m).
-// Kitabelerin ve çini panolardaki yazının yerine bezeme konur; Gök Medrese taçkapısındaki hayvan başlı kabartma çizilmez. Çifte Minareli'nin bugün yalnız ön cephesi ayaktadır; arkasındaki alçak temel duvarları OpenStreetMap çiziminden 0,75 m yükseltilir (yükseklik tahmin).
+// Kitabelerin ve çini panolardaki yazının yerine bezeme konur; Gök Medrese taçkapısındaki hayvan başlı kabartma çizilmez. Çifte Minareli'nin bugün yalnız ön cephesi ayaktadır; arkasındaki alçak temel duvarları OpenStreetMap çiziminden çevresinden 0,6 m yükseltilir (yükseklik tahmin).
 // Eksenler: (0,0) yapının ortası, y taçkapının baktığı yön.
 import { simgeAg, CAMI, rk, kar, cok, dk, ofset } from "./simge-yap.js";
 import { medreseTakim, KOYU } from "./simge-medrese.js";
@@ -42,7 +42,7 @@ export function gokMedrese({ yakin, sade, sahne }) {
 // Medresenin toprak üstünde kalan alçak temel duvarları (OpenStreetMap çizimi, modelin eksenlerinde)
 const TEMEL = [[-5.2,-54.3],[4.9,-54.2],[4.7,-39.3],[7.1,-39.2],[7.2,-45.6],[17,-45.5],[16.9,-39.9],[8.1,-40],[8.1,-39.2],[16.9,-39.1],[16.9,-36],[12.4,-36.1],[12.4,-35.2],[16.8,-35.1],[16.8,-31.8],[12.3,-31.8],[12.3,-30.9],[16.8,-30.8],[16.7,-27.7],[12.3,-27.7],[12.3,-26.6],[16.7,-26.5],[16.7,-22.1],[12.2,-22.2],[12.2,-21],[16.7,-21],[16.6,-17.4],[12.1,-17.5],[12.1,-16.6],[16.6,-16.5],[16.5,-10.6],[12,-10.6],[12,-8.9],[-13.6,-9.2],[-13.6,-7.9],[-18.1,-8],[-18.1,-9.8],[-13.6,-9.7],[-13.6,-10.9],[-18.1,-10.9],[-18.1,-13.3],[-13.6,-13.2],[-13.5,-13.8],[-18.1,-13.8],[-18,-17],[-13.5,-16.9],[-13.5,-17.7],[-18,-17.7],[-18,-20.9],[-13.5,-20.9],[-13.4,-21.8],[-18,-21.8],[-17.9,-26.5],[-13.4,-26.4],[-13.4,-27.4],[-17.9,-27.5],[-17.9,-31],[-13.3,-30.9],[-13.3,-32.1],[-17.8,-32.2],[-17.8,-35.4],[-13.2,-35.3],[-13.2,-36.2],[-17.8,-36.2],[-17.7,-39.3],[-8.9,-39.2],[-8.8,-39.9],[-17.7,-40.1],[-17.7,-42.8],[-8.8,-42.7],[-8.8,-43.3],[-17.7,-43.4],[-17.6,-47.6],[-7.5,-47.5],[-7.6,-39.3],[-5.4,-39.2]];
 
-export function cifteMinareliSivas({ yakin, sade, sahne }) {
+export function cifteMinareliSivas({ yakin, sade, sahne, zemin }) {
   const t = medreseTakim(yakin, sade), { S, K, D, yuz, uc, yan, kapak, silme, at, kusak, delikli, torna, alem, dizi, orgu, serit, bordur, kavsara, pano, kule } = t;
   const KT = [0.7, 0.685, 0.64], KM = [0.57, 0.53, 0.46], SRT = [0.42, 0.455, 0.48], KR = [0.66, 0.44, 0.355], SAC = [0.46, 0.33, 0.29], KUR = [0.8, 0.84, 0.88], W = 19.3, Y0 = -1.45, Y1 = 1.45, H = 13.3, C = 1.1, PW = 5.8, PH = 16, YP = 2.6, G = dk(-W, W, Y0, Y1);
   yan(S, ofset(G, 0.1), DIP, 0.6, KM); kapak(S, ofset(G, 0.1), 0.6, KM); orgu([-W, Y0], [W, Y0], 0.6, H, [[W + C, 0.7, 3, 4.4, 1, KOYU, 0.3], [W - 9, 1, 1.2, 2.2, 1, KOYU, 0.3], [W + 11, 1, 1.2, 2.2, 1, KOYU, 0.3]], KM, { d: 0.26, sira: 0.6, boy: 1.3 }); orgu([W, Y0], [W, Y1], 0.6, H, [], KM); orgu([-W, Y1], [-W, Y0], 0.6, H, [], KM);
@@ -63,7 +63,7 @@ export function cifteMinareliSivas({ yakin, sade, sahne }) {
   /* --- Köşe kulelerinin kalanı ve arkadaki duvar kanatları --- */
   for (const e of [1, -1]) { const m = [e * (W - 0.4), 0.6]; kule(m, 1.75, 0, H + 0.6, KT, { kai: 2.6, n: yakin ? 22 : 12 }); if (yakin) for (let i = 0; i < 12; i++) { const f = (i / 12) * 2 * Math.PI; torna(S, [m[0] + 1.75 * Math.cos(f), m[1] + 1.75 * Math.sin(f)], [[0.16, 2.9], [0.16, 6.9], [0.24, 7.1], [0.02, 7.6]], 5, KT); } torna(K, m, [[2.25, H + 0.58], [2.25, H + 0.74], [0.05, H + 1.7]], 16, SAC); }
   const kanat = (x0, x1, l, h0, h1, kursun) => { const q = (x, y, h) => [x, Y0 - y, h], yn = (x, s) => { const a = [x, s > 0 ? Y0 - l : Y0], b = [x, s > 0 ? Y0 : Y0 - l]; delikli(S, a, b, s > 0 ? [[0, DIP], [l, DIP], [l, h0], [0, h1]] : [[0, DIP], [l, DIP], [l, h1], [0, h0]], [], KM); }; yn(x1, 1); yn(x0, -1); yuz(S, q(x0, l, DIP), q(x1, l, DIP), q(x1, l, h1), q(x0, l, h1), KM); const c = kursun ? 0.35 : 0; yuz(kursun ? K : S, q(x0 - c, l + c, h1 - c * 0.6 + 0.04), q(x1 + c, l + c, h1 - c * 0.6 + 0.04), q(x1 + c, 0, h0 + 0.04), q(x0 - c, 0, h0 + 0.04), kursun ? KUR : kar(KM, 1.1)); };
-  yan(S, TEMEL, DIP, 0.75, kar(KM, 0.95)); kapak(S, TEMEL, 0.75, kar(KM, 1.1));
+  { const y = Math.max(...[[-15, -14], [14, -14], [0, -30], [-15, -45], [14, -44]].map((m) => zemin(...m))) + 0.6; yan(S, TEMEL, DIP, y, kar(KM, 0.95)); kapak(S, TEMEL, y, kar(KM, 1.1)); }
   kanat(-W, -W + 2.6, 15, 12.4, 5.2, 1); kanat(W - 2.4, W, 7.5, 8.5, 1.2, 0); kanat(C - 6.3, C - 4.4, 8.5, 9.8, 2.6, 0); kanat(C + 4.4, C + 6.3, 8.5, 9.8, 2.6, 0);
   return simgeAg(t, sahne, ...CAMI);
 }

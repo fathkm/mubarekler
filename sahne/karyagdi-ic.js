@@ -1,0 +1,66 @@
+// KARYAĞDI HATUN TÜRBESİ, İÇ MEKÂN: krem sıvalı sekizgen oda, yeşil atlas kaplı korkuluk içinde siyah örtülü kabir, güneyde siyah perde ve besmele çerçevesi, taşlı avize
+// Dayanak: Dosseman'ın kapıdan çektiği tek iç fotoğraf (2026, CC BY-SA 4.0). Görünmeyen duvarlar, kubbe içi ve odanın geri kalanı sade bırakıldı (tahmin).
+import * as THREE from "three";
+import { renk, B } from "./yapi.js";
+import { rasgele } from "./dokular.js";
+import { cubuk } from "./hudayi.js";
+import { yum, icKubbe, kemerN } from "./bursa-ortak.js";
+import { duzM, ag } from "./uc-kumbetler-orgu.js";
+import { takim } from "./tahir-zuhre-orgu.js";
+import { khMalzeme, A, R } from "./karyagdi-doku.js";
+import { PEN, UST, ALT, USTK, AZ } from "./karyagdi.js";
+
+const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), SV = renk("#d9cdb8"), AH = renk("#5e2f20"), KNT = renk("#7a4128"), YS = renk("#17a25c");
+
+export function khIc(S, o) {
+  const P0 = o.g + A.ICZ, C = o.C, r = rasgele(1577), cep = !!S.cep, e8 = A.IC * Math.tan(PI / 8), w = (a, b, h) => [...o.P(a, b), P0 + h], T = takim(S, "ic", { r, L: [B], dz: B }), { pano, yanlar, kutu } = T, z0 = -A.ICZ, KY = 5.35, KR = 3.0;
+  const IM = (k) => { const M = duzM(C, AZ(k), A.IC, P0); return (u, h, d = 0) => M(-u, h, -d); }; // u içeriden bakana göre sağa, d odaya doğru
+  S.b("icHali").duz(Array.from({ length: 8 }, (_, i) => { const t = PI / 8 + (i * PI) / 4, q = A.IC / Math.cos(PI / 8); return o.P(q * Math.cos(t), q * Math.sin(t)); }).reverse(), null, P0 + 0.004, renk("#8f8e8c"));
+  for (let k = 0; k < 8; k++) {
+    const M = IM(k), D = [], kal = A.AP - A.IC, W = PEN.w / 2 + 0.08, y0 = PEN.h0 + z0 - 0.06, y1 = PEN.h1 + z0 + 0.06, U = UST.w / 2 + 0.05, u0 = UST.h0 + z0 - 0.05, uk = [[-U, u0], [U, u0], ...kemerN(U, UST.H + 0.05, UST.y + z0, 16).reverse()];
+    if (ALT.includes(k)) D.push([[-W, y0], [W, y0], [W, y1], [-W, y1]]); if (USTK.includes(k)) D.push(uk);
+    const kp = [[-0.5, 0], [-0.5, 1.72], ...Array.from({ length: 13 }, (_, i) => { const t = PI * (1 - i / 12); return [0.5 * Math.cos(t), 1.72 + 0.26 * Math.sin(t)]; }), [0.5, 1.72], [0.5, 0]], dis = k === 0 ? [[-e8, 0], ...kp, [e8, 0], [e8, KY], [-e8, KY]] : [[-e8, 0], [e8, 0], [e8, KY], [-e8, KY]];
+    pano("icSiva", M, dis, 0, kar(SV, 0.97 + (k % 2) * 0.03), undefined, D); kutu("icAhsap", M, 0, 0, 2 * e8, 0.1, 0, 0.018, kar(AH, 0.8));
+    if (k === 0) yanlar("icSiva", M, kp, 0, -0.45, kar(SV, 0.82));
+    if (ALT.includes(k)) { // derin pencere, koyu kızıl kanat
+      const g1 = -kal + 0.42; yanlar("icSiva", M, [[-W, y0], [W, y0], [W, y1], [-W, y1], [-W, y0]], 0, g1, kar(SV, 0.88)); pano("icGun", M, [[-W, y0], [W, y0], [W, y1], [-W, y1]], g1 - 0.0, B, (u, h) => [u, h]); const c = AH; for (const s of [-1, 1]) { kutu("icAhsap", M, s * (W - 0.05), y0, 0.1, y1 - y0, g1, g1 + 0.09, c); kutu("icAhsap", M, s * (W + 0.05), y0 - 0.1, 0.1, y1 - y0 + 0.2, 0, 0.035, c); } kutu("icAhsap", M, 0, y0, 0.15, y1 - y0, g1, g1 + 0.1, c); for (let j = 0; j < 5; j++) kutu("icAhsap", M, 0, y0 + ((y1 - y0 - 0.09) * j) / 4, 2 * W, 0.09, g1, g1 + 0.085, c); for (const h of [y0 - 0.1, y1]) kutu("icAhsap", M, 0, h, 2 * W + 0.2, 0.1, 0, 0.04, c); kutu("icAhsap", M, 0, y0 - 0.03, 2 * W, 0.035, g1, 0.06, kar(c, 1.15));
+      for (let i = 1; i < 7; i++) cubuk(S, "icMetal", M(-W + (i * 2 * W) / 7, y0, g1 + 0.012), M(-W + (i * 2 * W) / 7, y1, g1 + 0.012), 0.008, renk("#2a2c2e"), 4); for (let i = 1; i < 10; i++) cubuk(S, "icMetal", M(-W, y0 + ((y1 - y0) * i) / 10, g1 + 0.012), M(W, y0 + ((y1 - y0) * i) / 10, g1 + 0.012), 0.008, renk("#2a2c2e"), 4); }
+    if (USTK.includes(k)) { const g1 = -0.4, f = uk; yanlar("icSiva", M, [...f, f[0]], 0, g1, kar(SV, 0.9)); pano("icGun", M, f, g1 - 0.03); const H = [], a = 0.141, q = 0.054; for (let j = 0; j < 10; j++) for (let i = -2; i <= 2; i++) { const x = (i + (j & 1) * 0.5) * a, y = u0 + 0.13 + j * a * 0.87; if (Math.abs(x) > U - q - 0.02 || y + q > UST.y + z0 + UST.H * Math.sqrt(Math.max(0, 1 - ((Math.abs(x) + q) / U) ** 2)) - 0.0) continue; H.push(Array.from({ length: 6 }, (_, z) => [x + q * Math.sin((z * PI) / 3), y + q * Math.cos((z * PI) / 3)])); } pano("icSiva", M, f, g1, renk("#efece4"), undefined, H); }
+  }
+  // Sekizgenden kubbeye yumuşak geçiş, sade beyaz kubbe
+  { const N = 64, m = 8; ag(S.b("icSiva"), (i, j) => { const f = (i / N) * 2 * PI, v = (((f + PI / 8) % (PI / 4)) + PI / 4) % (PI / 4) - PI / 8, t = j / m, a = A.IC / Math.cos(v), q = a + (KR - a) * yum(0, 1, t); return w(q * Math.sin(f), q * Math.cos(f), KY + 0.5 * t); }, N, m, SV, (i, j) => [i / 8, j / 8]); S.torna("icSiva", C, [[KR, P0 + KY + 0.48], [KR - 0.05, P0 + KY + 0.5], [KR - 0.05, P0 + KY + 0.56], [KR, P0 + KY + 0.58]], 64, kar(SV, 1.04)); icKubbe(S, "icSiva", C, P0 + KY + 0.56, KR, 2.05, kar(SV, 1.05)); }
+  // Kapının içe açılan oyma kanatları; dış kenarında burma çıta
+  for (const s of [-1, 1]) { const m = w(s * 0.47, A.IC - 0.02, 0), d = [s * 0.14, -0.99], G = (u, h, z = 0) => { const q = o.P(s * 0.47 + d[0] * u - s * d[1] * z * -1, A.IC - 0.02 + d[1] * u - d[0] * z); return [q[0], q[1], P0 + h]; }; void m; kutu("icAhsap", G, 0.24, 0.03, 0.46, 1.86, -0.022, 0.022, KNT); for (const z of [-1, 1]) for (const [h, b] of [[0.12, 0.36], [0.62, 0.68], [1.46, 0.34]]) { for (const [q, k] of [[0, 0.62], [0.035, 1.1], [0.07, 0.7]]) kutu("icAhsap", G, 0.22, h + q, 0.3 - 2 * q, b - 2 * q, Math.min(0, z * (0.026 + q * 0.12)), Math.max(0, z * (0.026 + q * 0.12)), kar(KNT, k)); } for (const h of [0.54, 1.38]) for (let i = 0; i < 3; i++) S.b("icMetal").geo(new THREE.SphereGeometry(0.02, 8, 6), new THREE.Matrix4().makeTranslation(...((p) => [p[0], p[2], -p[1]])(G(0.1 + i * 0.12, h, -s * 0.026))), renk("#3a302a"));
+    if (s < 0) { const n = cep ? 40 : 90; ag(S.b("icAhsap"), (i, j) => { const f = (i / 12) * 2 * PI, h = 0.05 + (j / n) * 1.8, q = 0.022 + 0.006 * Math.sin(f * 2 + h * 60), p = G(0.475, h, 0); return [p[0] + q * Math.cos(f), p[1] + q * Math.sin(f), p[2]]; }, 12, n, (i, j) => kar(KNT, 0.75 + 0.4 * Math.sin((i / 12) * 4 * PI + (j / n) * 108))); } S.b("icMetal").geo(new THREE.TorusGeometry(0.035, 0.008, 6, 16), new THREE.Matrix4().makeTranslation(...((p) => [p[0], p[2], -p[1]])(G(0.4, 1.02, -s * 0.035))), renk("#2c2825")); }
+
+  /* ---- Kabir: ahşap ızgara üstünde atlas kaplı korkuluk; baş ve ayak ucu üçgen alınlıklı ---- */
+  {
+    const a0 = -1.0, a1 = 0.32, b0 = -1.85, b1 = 1.05, z = 0.11, H = 0.78, TP = 1.08, am = (a0 + a1) / 2, kal = 0.05; o.eng.push([a0, a1, b0, b1]);
+    for (const a of [a0 + 0.04, a1 - 0.04]) S.kutu("icAhsap", o.P(a, (b0 + b1) / 2), [1, 0], P0 + 0.01, b1 - b0 + 0.06, 0.08, 0.09, renk("#a5602f")); for (const b of [b0, b1]) S.kutu("icAhsap", o.P(am, b), [0, 1], P0 + 0.01, a1 - a0 + 0.04, 0.08, 0.085, renk("#a5602f")); for (let i = 0; i < 6; i++) S.kutu("icAhsap", o.P(a0 + 0.1 + i * 0.225, b1 + 0.01), [1, 0], P0 + 0.08, 0.1, 0.08, 0.035, renk("#8f4f26"));
+    const kir = (s, h, n) => 0.007 * Math.sin(s * 23 + n) * Math.sin(h * 5 + n * 2) + 0.012 * Math.exp(-(((s * 4.3 + 0.03 * Math.sin(h * 11 + n)) % 1 - 0.5) ** 2) / 0.003), ton = (s, h, n) => 0.86 + 0.1 * Math.sin(h * 19 + 3 * Math.sin(s * 2 + n)) + 0.1 * Math.sin(s * 11 + n) * Math.sin(h * 3 + n) + 0.4 * Math.exp(-(((s * 4.3 + 0.03 * Math.sin(h * 11 + n)) % 1 - 0.55) ** 2) / 0.0012) - 0.2 * Math.exp(-(((s * 4.3) % 1 - 0.42) ** 2) / 0.004);
+    const N = cep ? 40 : 110, m = cep ? 9 : 16; // uç yüzler
+    for (const [b, d] of [[b1, 1], [b0, -1]]) for (const ic of [0, 1]) { const ust = (t) => H + (TP - H) * (1 - Math.abs(t * 2 - 1)) ** 0.85; ag(S.b("icSaten"), (i, j) => { const t = i / N, h = z + (ust(t) - z) * (j / m); return w(a0 + (a1 - a0) * t, b + d * (ic ? -kal : 0) + d * kir(t * 1.32, h, b) * (ic ? -1 : 1), h); }, N, m, (i, j) => kar(YS, ton((i / N) * 1.32, (j / m) * 0.8, b) * (ic ? 0.7 : 1))); if (!ic) for (let i = 0; i < N; i++) { const t = i / N, u = (i + 1) / N; S.b("icSaten").dort(w(a0 + (a1 - a0) * t, b, ust(t)), w(a0 + (a1 - a0) * u, b, ust(u)), w(a0 + (a1 - a0) * u, b - d * kal, ust(u)), w(a0 + (a1 - a0) * t, b - d * kal, ust(t)), [0, 0, 1, 0, 1, 1, 0, 1], kar(YS, 1.15)); } for (const h of [0.72]) if (!ic) cubuk(S, "icSaten", w(a0, b + d * 0.008, h), w(a1, b + d * 0.008, h), 0.006, kar(YS, 0.7), 4); }
+    for (const [a, d] of [[a1, 1], [a0, -1]]) for (const ic of [0, 1]) { const L = b1 - b0; ag(S.b("icSaten"), (i, j) => { const t = i / N, h = z + (H - z) * (j / m); return w(a + d * (ic ? -kal : 0) + d * kir(t * L, h, a) * (ic ? -1 : 1), b0 + L * t, h); }, N, m, (i, j) => kar(YS, ton((i / N) * L, (j / m) * 0.7, a) * (ic ? 0.7 : 1))); if (!ic) S.b("icSaten").dort(w(a, b0, H), w(a, b1, H), w(a - d * kal, b1, H), w(a - d * kal, b0, H), [0, 0, 1, 0, 1, 1, 0, 1], kar(YS, 1.15)); }
+    // içindeki örtülü kabir
+    const x0 = a0 + 0.13, x1 = a1 - 0.13, y0 = b0 + 0.14, y1 = b1 - 0.14, hk = (a) => 0.52 + 0.13 * Math.sqrt(Math.max(0, 1 - ((a - am) / ((x1 - x0) / 2 + 0.02)) ** 2)); ag(S.b("icOrtu"), (i, j) => { const a = x0 + ((x1 - x0) * i) / 14; return w(a, y0 + ((y1 - y0) * j) / 20, hk(a) + 0.006 * Math.sin(j * 1.3 + i)); }, 14, 20, B, (i, j) => [j / 20, i / 14]); for (const [p, q] of [[[x0, y0], [x1, y0]], [[x1, y0], [x1, y1]], [[x1, y1], [x0, y1]], [[x0, y1], [x0, y0]]]) S.b("icBoya").dort(w(...p, 0.1), w(...q, 0.1), w(...q, 0.53), w(...p, 0.53), [0, 0, 1, 0, 1, 1, 0, 1], renk("#111012"));
+  }
+  /* ---- Güney duvarı: perde, borusu, çerçeveler ---- */
+  { const M = IM(2), h0 = 0.42, h1 = 2.12, n = 40; ag(S.b("icPerde"), (i, j) => M(-0.62 + (1.16 * i) / n, h0 + ((h1 - h0) * j) / 8, 0.055 + 0.012 * Math.sin(i * 0.9) * (1 - (j / 8) * 0.5)), n, 8, B, (i, j) => [i / n, j / 8]); cubuk(S, "icAhsap", M(-0.72, 2.17, 0.06), M(0.64, 2.17, 0.06), 0.02, AH, 8); for (const u of [-0.72, 0.64]) S.b("icAhsap").geo(new THREE.SphereGeometry(0.034, 10, 8), new THREE.Matrix4().makeTranslation(...((p) => [p[0], p[2], -p[1]])(M(u, 2.17, 0.06))), AH); for (let i = 0; i < 9; i++) cubuk(S, "icMetal", M(-0.58 + i * 0.135, 2.1, 0.06), M(-0.58 + i * 0.135, 2.18, 0.06), 0.008, renk("#7d6a4a"), 4);
+    const cer = (ad, u, h, L, H) => { kutu("icAhsap", M, u, h, L, H, 0.0, 0.03, renk("#6b4c1c")); pano(ad, M, [[u - L / 2, h], [u + L / 2, h], [u + L / 2, h + H], [u - L / 2, h + H]], 0.033, B, (x, y) => [(x - u + L / 2) / L, (y - h) / H]); }; cer("icBesmele", -0.1, 2.24, 0.82, 0.37); cer("icLevha", 0.75, 2.24, 0.42, 0.56); }
+  /* ---- Taşlı avize ---- */
+  { const c = o.P(0.1, -0.6), y = P0 + 2.55, AL = renk("#b48a3c"); cubuk(S, "icMetal", [...c, P0 + KY + 2.55], [...c, y + 0.42], 0.007, renk("#6d5a34"), 5); S.torna("icMetal", c, [[0.31, y + 0.1], [0.325, y + 0.115], [0.325, y + 0.15], [0.31, y + 0.165]], 36, AL); S.torna("icMetal", c, [[0.11, y + 0.4], [0.12, y + 0.42], [0.02, y + 0.46]], 20, AL);
+    const n = cep ? 18 : 30, tas = (q, f, h, s) => S.b("icKristal").geo(new THREE.OctahedronGeometry(s, 0), new THREE.Matrix4().makeTranslation(c[0] + q * Math.cos(f), h, -(c[1] + q * Math.sin(f))), kar(B, 0.8 + r() * 0.3)); for (let i = 0; i < n; i++) { const f = (i / n) * 2 * PI; for (let j = 0; j < 9; j++) { const t = (j / 8) * (PI / 2) * 0.96; tas(0.315 * Math.cos(t), f + j * 0.05, y + 0.09 - 0.27 * Math.sin(t), 0.0155); } if (i % 2) for (let j = 1; j < 6; j++) { const t = j / 6; tas(0.31 + (0.11 - 0.31) * t ** 0.6, f, y + 0.16 + 0.25 * t, 0.012); } } }
+}
+
+/* ================= Işık ================= */
+export function khCanli(o, S, Kk, sahne) {
+  const M = khMalzeme(), g = o.g + A.ICZ, w = (a, b, h) => { const q = o.P(a, b); return [q[0], g + h, -q[1]]; }, isik = new THREE.SpotLight("#ffe9cb", 0, 14, 1.35, 0.85, 1.05), dolgu = new THREE.PointLight("#eef2ff", 0, 12, 1.0), yan = new THREE.PointLight("#fff0dc", 0, 12, 1.1);
+  isik.castShadow = true; isik.shadow.mapSize.set(1024, 1024); isik.shadow.camera.near = 0.3; isik.shadow.camera.far = 8; isik.shadow.bias = -0.0015; isik.shadow.normalBias = 0.03; isik.shadow.radius = 5; isik.position.set(...w(0.5, 0.6, 4.4)); isik.target.position.set(...w(-0.3, -0.4, 0)); dolgu.position.set(...w(1.4, 1.2, 2.3)); yan.position.set(...w(1.1, -1.6, 2.5)); Kk.add(isik, isik.target, dolgu, yan); isik.target.updateMatrixWorld();
+  return {
+    isik, dolgu,
+    icerde(x, y, h) { if (h < g - 0.4 || h > g + 7.6) return false; const [a, b] = o.ab(x, y); return o.uzak(a, b) < A.IC + 0.02 || (Math.abs(a) < 0.5 && b > 0 && b < A.IC + 0.35); },
+    zaman(z) { const n = z.gece > 0.7, e = n ? 0.03 : z.gece > 0.1 ? 0.4 : 1; isik.userData.g = n ? 12 : 9; dolgu.userData.g = 3.6; yan.userData.g = 4; M.icGun.emissiveIntensity = 1.05 * e; M.icKristal.emissiveIntensity = n ? 1.2 : 0.35; },
+    yak(a) { for (const l of [isik, dolgu, yan]) l.intensity = a ? l.userData.g ?? 6 : 0; },
+    ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.12, 60, rt)); kam.position.set(...w(1.3, 0.8, 2.2)); sahne.s.add(kam); const L = Object.entries(M).filter(([k]) => k.startsWith("ic")).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const q of L) { q.envMap = p.texture; q.envMapIntensity = i ? 1 : 0.8; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
+  };
+}
