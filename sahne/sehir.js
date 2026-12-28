@@ -483,12 +483,15 @@ export class Sehir {
     return c;
   }
   suMaskesi(n) {
+    const v = this.v, h = this.suH; if (h && n === 1024 && ["arazi", "su", "uzakYesil", "alan", "uzakBina", "bina"].every((k) => h.v[k] === v[k])) { this.suH = null; return h.c; } // suda() aynı resmi az önce çizdi
     const { yari } = this.v.arazi, [c, x] = tuval(n); x.fillStyle = "#000"; x.fillRect(0, 0, n, n); x.setTransform(n / (2 * yari), 0, 0, -n / (2 * yari), n / 2, n / 2);
     for (const k of [1, 0]) for (const [p, dis] of this.v.su) { if (dis !== k) continue; const q = ikili(p); if (k && Math.min(...q.map((a) => this.ham(...a))) > 7) continue; x.beginPath(); q.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.closePath(); x.fillStyle = k ? "#fff" : "#000"; x.fill(); }
     // Aynı resmin yeşili orman ve yeşil alan, mavisi yerleşim: uzak arazinin gölgelendiricisi okur (kırmızı, yani su değişmez)
     const yol = (p) => { for (let i = 0; i < p.length; i += 2) i ? x.lineTo(p[i], p[i + 1]) : x.moveTo(p[i], p[i + 1]); x.closePath(); }; x.globalCompositeOperation = "lighter"; x.lineJoin = "round";
     for (const [p, o] of this.v.uzakYesil) { x.beginPath(); yol(p); x.fillStyle = o ? "#00ff00" : "#000000"; x.fill(); } for (const [k, p] of this.v.alan) if (k === "orman") { x.beginPath(); yol(p); x.fillStyle = "#00ff00"; x.fill(); }
-    x.beginPath(); for (const b of this.v.uzakBina) yol(b[1]); for (const b of this.v.bina) yol(b.p); x.fillStyle = x.strokeStyle = "#0000ff"; x.fill(); x.globalAlpha = 0.5; for (const w of [34, 14]) { x.lineWidth = w; x.stroke(); }
+    // on binlerce noktayı tek yola eklemek noktadan noktaya yavaşlıyor (yarım saniye); yüzer binalık parçalar birleştirilir, resim aynıdır
+    const B = new Path2D(), L = [...this.v.uzakBina.map((b) => b[1]), ...this.v.bina.map((b) => b.p)]; for (let i = 0; i < L.length; i += 100) { const q = new Path2D(); for (const p of L.slice(i, i + 100)) { for (let k = 0; k < p.length; k += 2) k ? q.lineTo(p[k], p[k + 1]) : q.moveTo(p[k], p[k + 1]); q.closePath(); } B.addPath(q); }
+    x.fillStyle = x.strokeStyle = "#0000ff"; x.fill(B); x.globalAlpha = 0.5; for (const w of [34, 14]) { x.lineWidth = w; x.stroke(B); }
     return c;
   }
 
@@ -498,7 +501,7 @@ export class Sehir {
     const bina = v.bina.filter((b) => b.ad || !deniz(b.p)), uzakBina = v.uzakBina.filter((b) => !deniz(b[1])); if (bina.length < v.bina.length || uzakBina.length < v.uzakBina.length) this.v = { ...v, bina, uzakBina };
   }
   suda(x, y) {
-    const n = 1024, { yari } = this.v.arazi; if (!this.suV) { const c = this.suMaskesi(n); this.suV = c.getContext("2d").getImageData(0, 0, n, n).data; }
+    const n = 1024, { yari } = this.v.arazi; if (!this.suV) { const c = this.suMaskesi(n); this.suH = { v: this.v, c }; this.suV = c.getContext("2d").getImageData(0, 0, n, n).data; }
     const k = (a, b) => this.suV[(sinir(((yari - b) / (2 * yari)) * n | 0, 0, n - 1) * n + sinir(((a + yari) / (2 * yari)) * n | 0, 0, n - 1)) * 4] > 100; return k(x, y) || k(x + 4, y) || k(x - 4, y) || k(x, y + 4) || k(x, y - 4);
   }
 

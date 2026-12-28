@@ -18,6 +18,12 @@ import { ARAZI, araziBilgi, iklim, iklimAdi } from "./arazi.js";
 import { cephe, cepheVar, hazirCepheler, dalga, ayrinti, doku, rasgele, tuval, derinligiAc, daralt } from "./dokular.js";
 
 const C = (h) => new THREE.Color(h);
+/** Çevre verisi inerken fotoğraf dokuları ve türbenin modeli de istenir; sahne kurulurken ikisi birbirini beklemez */
+export const onYukle = (t, cep) => { if (cep) fotoOlcu(cep > 1 ? 256 : 512); return Promise.all([fotoYukle(), asilHazirla(t)]); };
+/** Kart okunurken dokular yalnız tarayıcının önbelleğine iner: çözülmez, bellekte yer tutmaz */
+export async function dokuIndir() { const k = new URL("../doku/", import.meta.url).href, b = await (await fetch(k + "bilgi.json")).json(); for (const ad of [...Object.keys(b).flatMap((a) => [a + "_r", a + "_n"]), "y_ot"]) await (await fetch(k + ad + ".webp", { priority: "low" })).blob(); }
+// Dokuların ölçü bilgisi resimlerden çok önce gelir; modeller kurulurken yalnız o gerekir
+const bilgiGelsin = async (y) => { let son = false; y.then(() => (son = true), () => (son = true)); while (!son) { try { zeminBilgi(); return; } catch { await new Promise((r) => setTimeout(r, 10)); } } };
 // az: güneşin yönü (kuzeyden saat yönüne), el: yüksekliği
 export const ZAMAN = {
   sabah: { ad: "Sabah", az: 98, el: 28.3, gok: 1, gokU: 0.5972, gunes: "#ffe4c0", guc: 5, tepe: "#5470a5", ufuk: "#c6d8e8", hale: "#ffd9a0", yer: "#a79d8a", ortam: 0.95, sis: 0.0007, gece: 0, poz: 0.8, bulut: "#fff4e4", parla: 0.08 },
@@ -77,6 +83,7 @@ export class TurbeSahnesi {
     const m = (ek) => new THREE.ShaderMaterial({ uniforms: { ...u, ...ek }, side: THREE.BackSide, depthWrite: false, fog: false, vertexShader: "varying vec3 vY; void main(){ vY=position; vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=p.xyww; }", fragmentShader: GOK });
     this.gokK = new THREE.Mesh(new THREE.SphereGeometry(100, 48, 32), m()); this.gokK.frustumCulled = false; this.gokK.renderOrder = -1; this.s.add(this.gokK);
     this.ortamS = new THREE.Scene(); const mo = m({ uTavan: { value: 7 } }); mo.vertexShader = "varying vec3 vY; void main(){ vY=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }"; this.ortamS.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 24), mo)); this.pm = new THREE.PMREMGenerator(this.g);
+    { const h = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }); this.g.setRenderTarget(h); this.g.compile(this.ortamS, this.k); this.g.setRenderTarget(null); h.dispose(); } // ortam ışığının gölgelendiricisi arkada derlenir, sırası gelince beklenmez
   }
   isik() {
     const g = (this.gun = new THREE.DirectionalLight(0xffffff, 3)); g.castShadow = true; g.shadow.mapSize.setScalar(this.cep > 1 ? 1024 : this.hafif ? 2048 : 4096); const c = g.shadow.camera; c.left = c.bottom = -190; c.right = c.top = 190; c.near = 10; c.far = 1100; g.shadow.bias = -0.00025; g.shadow.normalBias = 0.12; g.shadow.radius = 2.5; this.s.add(g, g.target);
@@ -96,10 +103,16 @@ export class TurbeSahnesi {
     const z = ZAMAN[ad]; this.an = ad; this.zamanHaber?.(ad); const a = (z.az * Math.PI) / 180, e = (z.el * Math.PI) / 180, y = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); this.gunYon = y; this.bitkiler?.zaman(y, z.gece);
     const u = this.gu; u.uTepe.value.set(z.tepe); u.uUfuk.value.set(z.ufuk); u.uHale.value.set(z.hale); u.uYer.value.set(z.yer); u.uBulut.value.set(z.bulut); u.uGunes.value.copy(y); { const f = this.gokAl(ad); u.uFoto.value = f ? 1 : 0; u.uGok.value = f; u.uU.value = z.gokU || 0; u.uTon.value.set(...(z.ton || [1, 1, 1])); } u.uGece.value = z.gece; this.u.uGece.value = z.gece; this.u.uYaprak.value = (1 - z.gece) * 0.09;
     this.gun.color.set(z.gunes); this.gun.intensity = z.guc; this.dolgu.color.set(z.tepe).lerp(C(z.gece === 1 ? "#ffffff" : "#ffe9d2"), 0.72); this.dolgu.groundColor.set(z.yer); this.dolgu.intensity = z.gece === 1 ? 0.55 : 0.16; this.s.fog.color.set(z.ufuk).lerp(C(z.tepe), 0.12); this.s.fog.density = z.sis; this.pozH = z.poz; this.g.toneMappingExposure = z.poz * (this.icerde ? this.icPoz() : 1); this.parla.strength = z.parla; this.parla.threshold = z.gece > 0.7 ? 0.75 : 1;
-    this.ortam?.dispose(); this.ortam = this.pm.fromScene(this.ortamS, 0.02); this.s.environment = this.ortam.texture; this.s.environmentIntensity = z.ortam;
+    this.s.environmentIntensity = z.ortam; const oa = ad + u.uFoto.value; if (this.ortamAc && this.ortamAd !== oa) { this.ortamAd = oa; this.ortam?.dispose(); this.ortam = this.pm.fromScene(this.ortamS, 0.02); this.s.environment = this.ortam.texture; } // kurulum bitmeden ve aynı gök için ikinci kez çekilmez
     for (const [q, m] of hazirCepheler()) { m.emissiveIntensity = q === "dukkan" ? z.gece * 1.5 : q === "cami" ? z.gece * 0.95 : z.gece * 0.85; m.envMapIntensity = 1; }
     if (this.mat) { this.mat.isikCam.emissiveIntensity = z.gece * 1.5; this.mat.fener.emissiveIntensity = 0.15 + z.gece * 5; this.mat.far.emissiveIntensity = z.gece * 5; this.mat.arkaFar.emissiveIntensity = 0.1 + z.gece * 3; for (const l of this.lambalar) l.intensity = z.gece * l.userData.g; }
-    this.golge(); if (this.ic) { this.ic.zaman(z, y); if (this.kurulu) { this.ic.yak(true); this.ic.ortam(); this.ic.yak(!!this.icerde); } }
+    this.golge(); if (this.ic) { this.ic.zaman(z, y); if (this.kurulu && (!this.gir || !this.calisiyor)) this.icOrtam(); else this.icBekle = true; }
+  }
+  /** Türbe içinin yansıma haritası on iki kez sahne çizer; ilk kareyi bekletmesin diye sahne açıldıktan sonra alınır */
+  icOrtam() {
+    this.icBekle = false; if (!this.ic) return; const g = this.icAg.map((m) => m.visible), v = !this.icIlk; this.icIlk = false;
+    // Gök fotoğrafı ilk kez iniyorsa harita iç yapı gizliyken, dışarının aydınlığıyla alınır: onaylanan iç görünümler böyle çekilmişti; ötekilerde iç yapının kendisi yansır
+    for (const m of this.icAg) m.visible = v; this.g.shadowMap.needsUpdate = true; this.ic.yak(true); this.ic.ortam(); this.ic.yak(!!this.icerde); this.icAg.forEach((m, i) => (m.visible = g[i]));
   }
   golge() { this.bitkiler?.guncelle(this.k.position); const h = this.gh || new THREE.Vector3(), c = this.gun.shadow.camera, y = this.icerde ? 13 : this.kip === "yuru" || this.kip === "ziyaret" ? 75 : 190; if (c.right !== y) { c.left = c.bottom = -y; c.right = c.top = y; c.updateProjectionMatrix(); this.gun.shadow.normalBias = y < 20 ? 0.025 : y < 100 ? 0.06 : 0.12; this.gun.shadow.radius = y < 20 ? 3.5 : 2.5; } this.gun.target.position.copy(h); this.gun.position.copy(h).addScaledVector(this.gunYon, 520); this.gun.target.updateMatrixWorld(); this.g.shadowMap.needsUpdate = true; }
 
@@ -112,9 +125,11 @@ export class TurbeSahnesi {
   }
   async ac(t, veri, haber = () => {}) {
     this.kapat(); const no = (this.sira = (this.sira || 0) + 1), sure = (this.sure = []), ara = async (m) => { sure.push([m, performance.now() | 0]); haber(m); await new Promise((r) => setTimeout(r, 0)); return no === this.sira; };
-    if (!(await ara("Dokular"))) return false; await Promise.all([fotoYukle(), asilHazirla(t)]); if (no !== this.sira) return false;
+    if (!(await ara("Dokular"))) return false; const foy = fotoYukle(); await Promise.all([asilHazirla(t), bilgiGelsin(foy)]); if (no !== this.sira) return false;
     const M = this.malzeme(), s = (this.sehir = new Sehir(veri, t, { cep: this.cep, hafif: this.hafif })), K = (this.kok = new THREE.Group()); this.lambalar = [];
+    const vakit = (!this.vakitSecildi && s.asil?.vakit) || this.an; this.icIlk = !!ZAMAN[vakit].gok && !this.gokD?.[vakit]; this.gokAl(vakit);
     for (const m of s.kur()) if (!(await ara(m))) return false;
+    await foy; if (no !== this.sira) return false;
     if (s.asil?.icMalzeme) { try { await document.fonts.load("700 64px Amiri", "\u0627"); } catch { /* yedek yazı tipi */ } } const IM = s.asil?.icMalzeme?.() || {}; this.icAg = [];
     for (const ad of [...Object.keys(s.y), "mermer"]) if (cepheVar(ad)) { cephe(ad); if (this.cep) daralt(this.cep > 1 ? 256 : 512); if (!(await ara("Dokular"))) return false; }
     for (const [ad, y] of Object.entries(s.y)) { if (!y.i.length) continue; const m = new THREE.Mesh(y.kur(), M[ad] || IM[ad] || cephe(ad)); m.castShadow = !/^(isikCam|yesilCam|camI|v[MKY]|sacakCam|icKristal|icAlev|icKure)/.test(ad); m.receiveShadow = true; if (ad.startsWith("ic")) this.icAg.push(m); K.add(m); } s.y = {};
@@ -122,13 +137,18 @@ export class TurbeSahnesi {
     const b = s.bakisBul(), d = ((s.cimenSay = this.cep > 1 ? 1500 : this.cep ? 4500 : this.hafif ? 9000 : 15000), (this.dag = s.serpistir([b.u[0], b.u[1], b.d]))); this.bitki(s, K, d); if (!(await ara("Sokak"))) return false; this.sokak(s, K, d);
     this.levhaKur(s, K); this.ic = null; if (s.asil?.icCanli) { if (!(await ara("Türbenin içi"))) return false; const n = K.children.length; this.ic = s.asil.icCanli(K, this, mergeGeometries); this.icAg.push(...K.children.slice(n).filter((q) => !q.isLight)); }
     if (s.simge.length) { await simgeKur(THREE, s, K, this); if (no !== this.sira) return false; }
-    this.s.add(K); daralt(this.cep > 1 ? 256 : this.cep ? 512 : Infinity); if (!(await ara("Işık"))) return false; { // gölgelendiricileri sahnenin çizileceği hedefe göre ve koşut derle
-      const h = this.g.getRenderTarget(); this.g.setRenderTarget(this.sg.h); const d = this.g.compileAsync(this.s, this.k); this.g.setRenderTarget(h); await Promise.race([d, new Promise((r) => setTimeout(r, 10000))]); if (no !== this.sira) return false;
+    this.s.add(K); const kucult = () => daralt(this.cep > 1 ? 256 : this.cep ? 512 : Infinity); if (!(await ara("Işık"))) return false; this.gh = new THREE.Vector3(s.merkez[0], s.kh, -s.merkez[1]); this.ortamAc = true; this.zaman(vakit); { // gölgelendiricileri sahnenin çizileceği hedefe göre ve koşut derle
+      const h = this.g.getRenderTarget(); this.g.setRenderTarget(this.sg.h); const d = this.g.compileAsync(this.s, this.k); this.g.setRenderTarget(h);
+      // Derleme arkada sürerken zemin resimleri çizilir, dokular karta azar azar gönderilir
+      for (const ciz of this.zeminIs.splice(0)) { this.g.initTexture(ciz()); this.g.getContext().flush(); if (!(await ara("Işık"))) return false; } kucult();
+      const D = new Set(); K.traverse((n) => { for (const m of n.material ? [n.material].flat() : []) for (const q of [m, this.g.properties.get(m).uniforms || {}]) for (const k in q) { const t = q[k]?.isTexture ? q[k] : q[k]?.value; if (t?.isTexture && t.version && !t.isRenderTargetTexture && t.image) D.add(t); } }); let b = performance.now();
+      for (const t of D) { this.g.initTexture(t); if (performance.now() - b > 14) { this.g.getContext().flush(); await new Promise((r) => setTimeout(r, 0)); if (no !== this.sira) return false; b = performance.now(); } }
+      await Promise.race([d, new Promise((r) => setTimeout(r, 10000))]); if (no !== this.sira) return false;
       // Köşe noktalarını ve dokuları karta azar azar gönder; tek karede yüklemek zayıf kartlarda bağlantıyı koparıyor
       const ag = []; K.traverse((n) => { if (n.isMesh && n.visible) ag.push(n); }); for (const n of ag) n.visible = false; const kucuk = new THREE.WebGLRenderTarget(8, 8, { type: THREE.HalfFloatType }), gl = this.g.getContext(); let yuk = 0, grup = [];
       const gonder = async () => { for (const n of grup) { n.visible = true; n._k = n.frustumCulled; n.frustumCulled = false; } this.g.setRenderTarget(kucuk); this.g.render(this.s, this.k); this.g.setRenderTarget(null); gl.flush(); for (const n of grup) { n.visible = false; n.frustumCulled = n._k; } grup = []; yuk = 0; return ara("Işık"); };
       let tamam = true; for (const n of ag) { grup.push(n); yuk += (n.geometry.attributes.position?.count || 0) + 2e4; if (yuk > 2.5e5 && !(tamam = await gonder())) break; } if (tamam && grup.length) tamam = await gonder(); for (const n of ag) n.visible = true; kucuk.dispose(); if (!tamam) return false; }
-    this.kurulu = true; this.gh = new THREE.Vector3(s.merkez[0], s.kh, -s.merkez[1]); this.zaman(!this.vakitSecildi && s.asil?.vakit || this.an);
+    this.kurulu = true; if (this.an !== vakit) this.zaman(this.an); this.golge(); this.ic?.yak(false);
     this.bakis = b; if (s.asil && !s.asil.ziyaret) s.asil.ziyaret = () => genelZiyaret(s, b); this.ziyaretVar = !!s.asil?.ziyaret; this.ziyaretHaber?.(null); this.canlandir(this.u.uT.value, 0); this.giris(b); this.basla(); if (this.cep < 2) this.insanKur(s, K, no); return true;
   }
   /** Ziyaretçiler sahne açıldıktan sonra gelir; yüklenemezse türbe insansız gezilir */
@@ -138,7 +158,7 @@ export class TurbeSahnesi {
       await i.kur(s, [...["cinar", "servi", "cam"].flatMap((a) => d.agac[a] || []).filter(yakin).map((q) => [q[0], q[1], 0.75]), ...[...(s.asil?.agac || []), ...(s.ekAgac || [])].map((a) => [a[1], a[2], 0.95]), ...d.lamba.filter(yakin).map((q) => [q[0], q[1], 0.4]), ...d.araba.filter(yakin).flatMap((q) => [-1.4, 0, 1.4].map((k) => [q[0] + Math.cos(q[2]) * k, q[1] + Math.sin(q[2]) * k, 1.25]))]); if (no !== this.sira) return;
       if (this.cep) i.g.traverse((n) => { const t = n.material?.map, r = t?.image; if (!r?.width || Math.max(r.width, r.height) <= 512) return; const k = 512 / Math.max(r.width, r.height), [c, x] = tuval(Math.round(r.width * k), Math.round(r.height * k)); x.imageSmoothingQuality = "high"; x.drawImage(r, 0, 0, c.width, c.height); t.image = c; t.needsUpdate = true; }); // telefonda kişi başı 16 MB yerine 4 MB
       const h = this.g.getRenderTarget(); this.g.setRenderTarget(this.sg.h); const der = this.g.compileAsync(i.g, this.k, this.s); this.g.setRenderTarget(h); await Promise.race([der, new Promise((r) => setTimeout(r, 8000))]); if (no !== this.sira) return;
-      K.add(i.g); this.insan = i; this.golge();
+      if (this.icBekle) this.icOrtam(); K.add(i.g); this.insan = i; this.golge();
     } catch (e) { console.warn("Ziyaretçiler yüklenemedi", e); }
   }
   levhaKur(s, K) {
@@ -160,8 +180,10 @@ export class TurbeSahnesi {
     Promise.all(L).then(() => { t.needsUpdate = true; v.value = 1; }, () => {}); return t;
   }
   zeminKur(s, K) {
-    const { yari } = s.v.arazi, ma = Math.min(this.g.capabilities.maxTextureSize, this.cep > 1 ? 1024 : this.hafif ? 2048 : 4096), mb = ma / 2, T = (c, o) => { const t = doku(c, { tekrar: false, tam: true, ...o }); t.flipY = false; return t; }, m = s.merkez, Y = 90;
-    const uy = T(s.zemin(ma, R, 0, 0), { aniso: 16 }), ui = T(s.zemin(ma, Y, m[0], m[1]), { aniso: 16 }), uz = T(s.zemin(mb, yari)), us = T(s.suMaskesi(mb), { renk: false }), ay = (this.ayr ||= ayrinti()); const cy = T(s.zemin(mb, R, 0, 0, true), { renk: false }), ci = T(s.zemin(mb, Y, m[0], m[1], true), { renk: false }), zb = zeminBilgi(); this.atik = [uy, ui, uz, us, cy, ci];
+    const { yari } = s.v.arazi, ma = Math.min(this.g.capabilities.maxTextureSize, this.cep > 1 ? 1024 : this.hafif ? 2048 : 4096), mb = ma / 2, m = s.merkez, Y = 90, is = (this.zeminIs = []);
+    // Büyük zemin resimleri burada çizilmez: gölgelendiriciler arkada derlenirken sırayla çizilir, karta gider ve tuvali hemen boşaltılır
+    const T = (ciz, o) => { const c = typeof ciz !== "function", t = doku(c ? ciz : tuval(1)[0], { tekrar: false, tam: true, canli: !c, ...o }); t.flipY = false; if (!c) is.push(() => { const r = (t.image = ciz()); t.needsUpdate = true; t.onUpdate = () => { t.onUpdate = null; r.width = r.height = 1; }; return t; }); return t; };
+    const uy = T(() => s.zemin(ma, R, 0, 0), { aniso: 16 }), ui = T(() => s.zemin(ma, Y, m[0], m[1]), { aniso: 16 }), uz = T(() => s.zemin(mb, yari)), us = T(() => s.suMaskesi(mb), { renk: false }), ay = (this.ayr ||= ayrinti()); const cy = T(() => s.zemin(mb, R, 0, 0, true), { renk: false }), ci = T(() => s.zemin(mb, Y, m[0], m[1], true), { renk: false }), zb = zeminBilgi(); this.atik = [uy, ui, uz, us, cy, ci];
     const [lc, lx] = tuval(1024); lx.fillStyle = "#000"; lx.fillRect(0, 0, 1024, 1024); this.lambaCiz = (L) => { lx.globalCompositeOperation = "lighter"; for (const [x, y, q = 11, r = "255,170,86"] of L) { const X = ((x + R) / (2 * R)) * 1024, Z = ((R - y) / (2 * R)) * 1024, k = (q / (2 * R)) * 1024, g = lx.createRadialGradient(X, Z, 0, X, Z, k); g.addColorStop(0, `rgba(${r},.6)`); g.addColorStop(0.4, `rgba(${r},.2)`); g.addColorStop(1, `rgba(${r},0)`); lx.fillStyle = g; lx.fillRect(X - k, Z - k, 2 * k, 2 * k); } ul.needsUpdate = true; }; const ul = T(lc, { canli: true }); this.atik.push(ul);
     const uv = { value: 0 }, ud = { value: this.uyduAl(s.t.konum, yari, uv) }; this.atik.push(ud.value);
     const ab = araziBilgi(s.t.il), ym = s.asil?.yama, mat = (yakin, yama) => { const q = new THREE.MeshStandardMaterial({ roughness: 0.94 }); q.onBeforeCompile = (h) => {
@@ -339,14 +361,14 @@ export class TurbeSahnesi {
     const ham = this.saat.getDelta(), dt = Math.min(ham, 0.05); this.u.uT.value += dt; if (!this.kurulu) return;
     if (this.gir) this.girisAdim(dt); else if (this.kip === "yuru") this.yuruAdim(dt); else if (this.kip === "ziyaret") this.ziyaretAdim(dt);
     else { this.o.update(dt); const s = this.sehir, p = this.k.position, z = s.ham(p.x, -p.z) + 1.5, b = s.bina(p.x, -p.z); if (p.y < z + (b || 0)) p.y = z + (b || 0); const T = this.o.target, d = Math.hypot(T.x, T.z); if (d > R * 0.7) { T.x *= (R * 0.7) / d; T.z *= (R * 0.7) / d; } }
-    this.icKontrol(dt); if (!this.icerde) this.bitkiler?.guncelle(this.k.position); this.canlandir(this.u.uT.value, dt); this.insan?.adim(dt, this.k.position); this.e.render();
+    this.icKontrol(dt); if (this.icBekle && !this.gir) this.icOrtam(); if (!this.icerde) this.bitkiler?.guncelle(this.k.position); this.canlandir(this.u.uT.value, dt); this.insan?.adim(dt, this.k.position); this.e.render();
     // Yavaş bilgisayarda çözünürlüğü kademeli düşür
     if (document.visibilityState === "visible" && ham < 0.5) { const o = this.olc; o.n++; o.t += ham; if (o.t > 2.5) { const f = o.n / o.t; this.fps = f; if (f < 27 && this.cimenM?.count > 1800) this.cimenM.count >>= 1; else if (f < 27 && this.oran > 0.65) { this.oran = Math.max(0.65, this.oran * 0.8); this.boyut(); } else if (f < 24 && this.sg.ao) this.sg.ao = false; else if (f < 24 && this.parla.enabled) this.parla.enabled = false; o.n = o.t = 0; } }
   }
   /** Ekran kartı bağlantısı koptuğunda her şeyi bırak; yerine yeni bir sahne kurulur */
   yokEt() { this.bitti = true; for (const h of this.bitkiler?.pis || []) h.dispose(); hepsiniUnut(); try { this.kapat(); } catch { /* bağlam zaten yok */ } this.boy.disconnect(); this.g.setAnimationLoop(null); this.g.dispose(); this.g.domElement.remove(); }
   kapat() {
-    this.k.clearViewOffset(); this.cimenM = null; this.zz = null; this.ic = null; this.icerde = false; this.k.near = 0.25; this.sira = (this.sira || 0) + 1; this.g.setAnimationLoop(null); this.calisiyor = false; this.kurulu = false; this.gir = null; this.tus = {}; if (this.insan) { this.insan.g.traverse((n) => { if (n.isSkinnedMesh) n.skeleton.dispose(); }); this.insan.g.removeFromParent(); this.insan = null; } if (!this.kok) return;
+    this.k.clearViewOffset(); this.cimenM = null; this.zz = null; this.ic = null; this.icBekle = false; this.icerde = false; this.k.near = 0.25; this.sira = (this.sira || 0) + 1; this.g.setAnimationLoop(null); this.calisiyor = false; this.kurulu = false; this.gir = null; this.tus = {}; if (this.insan) { this.insan.g.traverse((n) => { if (n.isSkinnedMesh) n.skeleton.dispose(); }); this.insan.g.removeFromParent(); this.insan = null; } if (!this.kok) return;
     const tut = new Set([...(this.bitkiler?.tut() || []), ...Object.values(this.sG || {}), this.kayaG, this.otG, this.cimG]); this.bitkiler?.birak(); this.kok.traverse((n) => { if (n.isInstancedMesh) n.dispose(); if (n.geometry && !tut.has(n.geometry)) n.geometry.dispose(); }); this.s.remove(this.kok); for (const t of this.atik || []) t.dispose(); this.kok = this.sehir = null;
   }
 }

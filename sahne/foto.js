@@ -11,7 +11,7 @@ async function yap(ad, renk, ek = {}) {
   let r = await resim(ad); if (olcu < 1024 && Math.max(r.width, r.height) > olcu) { const k = olcu / Math.max(r.width, r.height), c = document.createElement("canvas"); c.width = Math.round(r.width * k); c.height = Math.round(r.height * k); const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(r, 0, 0, c.width, c.height); r = c; }
   const t = new THREE.Texture(r); if (renk) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = ek.kart ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = ek.kart ? 4 : 8; t.needsUpdate = true; return t;
 }
-const YUZEY = ["siva", "puruzlu", "tas", "moloz", "kiremit", "ahsap", "mermer", "kadife", "hali", "kabuk"], KART = ["y_cinar", "y_ihlamur", "y_cam", "y_servi", "y_ot"], ZEMIN = 6;
+const YUZEY = ["siva", "puruzlu", "tas", "moloz", "kiremit", "ahsap", "mermer", "kadife", "hali", "kabuk"], KART = ["y_ot"], ZEMIN = 6;
 
 // Zemin katmanları tek dizide: doku birimi sayısı sınırlı
 function dizi(L, renk) {
