@@ -1,0 +1,54 @@
+// Şeyh Zâfir Türbesi, iç: kare oda, köşelerde sıvasız taş, sekiz kaburgalı boyalı kubbe, ahşap lambri, mavi halı, üç sanduka ve kristal avize.
+// Düzen Commons'taki iki iç fotoğraftan. Kubbenin yüksekliği ve sandukaların odadaki tam yeri kestirmedir.
+import { icKubbe } from "./bursa-ortak.js";
+import { szMalzeme } from "./seyh-zafir-doku.js";
+import { IA, FL, YARIK, GEN, KAPI } from "./seyh-zafir.js";
+import { cevre, duz } from "./mihrisah-ortak.js";
+import { P2, UV, kar, kasa, sandik, canliYap, cubuk, ag, billurAvize, renk, B } from "./barok-ortak.js";
+
+const YU = 3.2, TEPE = 6.62, SAND = [{ r: -0.75, n: -0.55, L: 2.5, w: 1.12, H: 1.42, no: 0 }, { r: 1.42, n: -0.55, L: 2.35, w: 0.95, H: 1.2 }, { r: 2.62, n: -0.55, L: 2.35, w: 0.95, H: 1.2 }];
+export function szIc(S, o) {
+  const { P, I } = o, cep = o.cep, g = o.G, BE = renk("#e9e8e3"), AH = renk("#8a5634"), AHK = renk("#5e3820"), ay = (q) => ({ ...q, x: -q.x, y: q.y - FL }), D = "icBlDuz";
+  S.b("icSzHali").duz([P(-IA, -IA), P(-IA, IA), P(IA, IA), P(IA, -IA)], null, g, B, 1); S.b("icBlAhsap").dort(I(-IA, KAPI.x - 0.5, 0.004), I(-IA - 0.62, KAPI.x - 0.5, 0.004), I(-IA - 0.62, KAPI.x + 0.5, 0.004), I(-IA, KAPI.x + 0.5, 0.004), UV, kar(AH, 0.7));
+  const F = [duz(S, P(IA, IA), P(-IA, IA), g), duz(S, P(-IA, IA), P(-IA, -IA), g), duz(S, P(IA, -IA), P(IA, IA), g), duz(S, P(-IA, -IA), P(IA, -IA), g)], A = [[{ ...GEN, x: -1.64 }, { ...GEN, x: 1.64 }], [{ ...GEN, x: -1.36, w: 0.86 }, { ...GEN, x: 1.64 }], [{ ...GEN, x: 1.64 }], []];
+  F.forEach((f, i) => {
+    const w = A[i].map(ay), y = i < 3 ? [ay({ ...YARIK })] : [], k = i === 1 ? [{ ...ay(KAPI), y: 0.002, h: KAPI.y + KAPI.h - FL }] : [], ust = (x) => YU + Math.sqrt(Math.max(0, IA * IA - x * x)), O = [...w, ...y, ...k];
+    f.duvar(D, 0, YU, O.map((q) => (q === y[0] ? { ...q, h: YU - q.y + 0.001, dik: 0.001, p: 40 } : q)), BE);
+    { const X = Array.from({ length: (cep ? 20 : 40) + 1 }, (_, j, n = cep ? 20 : 40) => -IA * Math.cos((j / n) * Math.PI)); if (!y.length) f.ser(D, X, () => YU, ust, 0, BE); else { const s = y[0], a = s.w / 2; f.ser(D, X.filter((q) => q < -a - 0.02).concat(-a), () => YU, ust, 0, BE); f.ser(D, [a, ...X.filter((q) => q > a + 0.02)], () => YU, ust, 0, BE); const xs = Array.from({ length: 11 }, (_, j) => -a * Math.cos((j / 10) * Math.PI)); f.ser(D, xs, (x) => s.y + s.h - s.dik + Math.sqrt(Math.max(0, a * a - x * x)), ust, 0, BE); } }
+    // Lambri ve denizlik
+    const L = [-IA, ...O.flatMap((q) => [q.x - q.w / 2, q.x + q.w / 2]).sort((a, b) => a - b), IA]; for (let j = 0; j < L.length; j += 2) if (L[j + 1] - L[j] > 0.03) { f.ser("icSzLambri", [L[j], L[j + 1]], () => 0, () => 0.98, 0.03, AH, (x, h) => [h / 1.6, x / 1.0]); f.kut("icBlAhsap", L[j], L[j + 1], 0.96, 1.02, 0, 0.055, AHK); f.kut("icBlAhsap", L[j], L[j + 1], 0, 0.1, 0, 0.045, AHK); }
+    for (const q of w) { f.ser("icSzLambri", [q.x - q.w / 2, q.x + q.w / 2], () => 0, () => q.y, 0.03, AH, (x, h) => [h / 1.6, x / 1.0]); f.kut("icBlMermer", q.x - q.w / 2 - 0.05, q.x + q.w / 2 + 0.05, q.y - 0.05, q.y, -0.26, 0.07, B); f.icYan(D, q, 0, -0.26, BE, 0); f.dolgu("icBlGun", q, -0.255, renk("#dfe6e8")); const nd = q.w > 1 ? 4 : 2; for (let j = 0; j <= nd; j++) { const x = q.x - q.w / 2 + (j * q.w) / nd; f.kut("icBlDuz", Math.max(q.x - q.w / 2, x - 0.035), Math.min(q.x + q.w / 2, x + 0.035), q.y, q.y + q.h, -0.25, -0.19, BE); } for (const h of [0, 0.36, 0.7, 0.96]) f.kut("icBlDuz", q.x - q.w / 2, q.x + q.w / 2, q.y + h * q.h, q.y + h * q.h + 0.05, -0.25, -0.2, BE);
+      const R = 0.16, nh = q.w > 1 ? 4 : 3; if (!cep) for (let a = 0; a < nh; a++) for (let b = -1; b < 2; b++) f.boru("icBlDemir", Array.from({ length: 12 }, (_, t) => [q.x + (a - (nh - 1) / 2) * (q.w / nh) + R * Math.cos((t / 12) * P2), q.y + q.h / 2 + b * 0.34 + R * Math.sin((t / 12) * P2)]), -0.245, 0.009, B, true, 3); }
+    for (const q of y) { f.icYan(D, q, 0, -0.17, BE, 0); f.kut("icBlMermer", q.x - q.w / 2, q.x + q.w / 2, q.y - 0.04, q.y + 0.012, -0.17, 0.06, B); f.dolgu("icBlGun", q, -0.165, B); sebekeIc(f, q); }
+    for (const q of k) { f.icYan(D, q, 0, -0.02, BE, 0); f.boru("icBlAhsap", cevre(q, 4), 0.02, 0.045, AH, false, 4); }
+  });
+  // İçeriden şebeke: damla boşlukların arasında koyu örgü
+  function sebekeIc(f, q) { const nx = 4, dx = q.w / nx, dy = 0.232, c = q.y + q.h - q.dik, ust = (x) => c + Math.sqrt(Math.max(0, 0.36 ** 2 - x * x)), K = renk("#6a5a38"), ny = Math.floor(q.h / dy); for (let j = 0; j < ny; j++) for (let i = 0; i < nx * 2 - 1; i++) { const X = -q.w / 2 + ((i + 1) * dx) / 2, y0 = q.y + 0.02 + j * dy + (i % 2 ? 0 : dy / 2) - dy / 2, m = y0 + dy / 2, w = dx / 2; if (y0 < q.y || y0 + dy > ust(Math.min(0.355, Math.abs(X) + w * 0.4))) continue; for (const s of [-1, 1]) for (const e of [0, 1]) cubuk(S, "icBlDemir", f.V(X + (e ? s * w : 0), e ? m : y0, -0.145), f.V(X + (e ? 0 : s * w), e ? y0 + dy : m, -0.145), 0.012, K, 3); f.ser("icBlDemir", [X - w, X - w * 0.5, X, X + w * 0.5, X + w], (x) => m - (dy / 2) * (1 - Math.abs(x - X) / w), (x) => m - 0.045 * (1 - (Math.abs(x - X) / w) ** 2) - 0.002, -0.147, K); } for (const h of [1.62 - FL, 3.93 - FL]) for (const s of [-1, 1]) for (let i = 0; i < (cep ? 6 : 12); i++) { const t = -1.4 + (i / (cep ? 5 : 11)) * 2.8; f.yaprak("icBlDemir", s * 0.14 * Math.cos(t), h + 0.27 * Math.sin(t), s > 0 ? t + 1.57 : Math.PI - t - 1.57, 0.12, -0.14, K, s); } }
+  /* Köşeler: üçgen geçişler; altı sıvasız taş, üstü beyaz. Köşe payesi ve kademeli konsol */
+  const R2 = 2 * IA * IA, hr = (r) => YU + Math.sqrt(Math.max(0, R2 - r * r)), HT = 4.36, rT = Math.sqrt(R2 - (HT - YU) ** 2), n = cep ? 16 : 28;
+  for (let k = 0; k < 4; k++) {
+    const t0 = k * (Math.PI / 2), pt = (i) => { const q = (i / n) * 2 - 1, t = t0 + Math.PI / 4 + Math.sign(q) * Math.abs(q) ** 1.9 * (Math.PI / 4); return [t, IA / Math.max(Math.abs(Math.cos(t)), Math.abs(Math.sin(t)))]; }, W = (t, r, e = 0) => I((r - e) * Math.cos(t), (r - e) * Math.sin(t), hr(r));
+    ag(S.b(D), (i, j) => { const [t, rs] = pt(i), a = Math.min(rs, rT); return W(t, a + ((IA - a) * j) / 8); }, n, 8, renk("#dfdfdc"), (i, j) => [i / 8, j / 8]); ag(S.b("icSzTas"), (i, j) => { const [t, rs] = pt(i), a = Math.min(rs, rT); return W(t, rs + ((a - rs) * j) / 4, 0.012); }, n, 4, renk("#cfc8bb"), (i, j) => [i / 10, j / 8]);
+    const sr = k === 0 || k === 3 ? 1 : -1, sn = k < 2 ? 1 : -1, V = (x, y, h) => I(sr * (IA - x), sn * (IA - y), h), ko = (a, h0, h1, c = renk("#c9c2b5")) => kasa(S, "icSzTas", V, 0, a, 0, a, h0, h1, c); ko(0.2, sr < 0 && sn < 0 ? 2.3 : 1.02, 2.95); ko(0.26, 2.95, 3.03); ko(0.34, 3.03, 3.14); ko(0.44, 3.14, 3.26);
+  }
+  // Dört kemerin silmesi, kubbe eteği, küçük siyah madalyonlar
+  F.forEach((f) => { const L = Array.from({ length: 25 }, (_, i) => { const t = 0.36 + (i / 24) * (Math.PI - 0.72); return [(IA - 0.05) * Math.cos(t), YU + (IA - 0.05) * Math.sin(t)]; }); f.boru(D, L, 0.03, 0.03, renk("#b07a68"), false, 4); });
+  S.torna(D, [0, 0], [[IA + 0.05, g + TEPE - 0.06], [IA - 0.1, g + TEPE], [IA - 0.12, g + TEPE + 0.07], [IA - 0.02, g + TEPE + 0.12]], cep ? 40 : 72, renk("#b98a79")); icKubbe(S, "icSzKubbe", [0, 0], g + TEPE + 0.1, IA - 0.03, 2.85, B, cep ? 40 : 72, cep ? 9 : 16);
+  for (let k = 0; k < 4; k++) { const t = (k + 0.5) * (Math.PI / 2), r = 3.62, h = hr(r) - 0.36, c = [Math.cos(t), Math.sin(t)], e = [-c[1], c[0]], m = cep ? 14 : 24, z = (a, q, d = 0.09) => I((r + 0.18 + q * 0.12 - d) * c[0] + a * e[0], (r + 0.18 + q * 0.12 - d) * c[1] + a * e[1], h - q * 0.9); ag(S.b("icSzMad"), (i, j) => { const f = (i / m) * P2; return z(0.27 * j * Math.cos(f), 0.27 * j * Math.sin(f)); }, m, 1, B, (i, j) => { const f = (i / m) * P2; return [0.5 + 0.49 * j * Math.cos(f), 0.5 - 0.49 * j * Math.sin(f)]; }); }
+
+  /* Sandukalar */
+  kasa(S, "icBlMermer", (a, b, h) => I(a, b, h), 0.78, 3.24, -2.05, 0.95, 0, 0.1, renk("#e4e2dc")); kasa(S, "icBlMermer", (a, b, h) => I(a, b, h), -1.55, 0.05, -2.1, 1.0, 0, 0.14, renk("#e4e2dc")); o.engeller = [[-1.55, 0.05, -2.1, 1.0], [0.78, 3.24, -2.05, 0.95]];
+  for (const s of SAND) {
+    const V = (x, y, h) => I(s.r - y, s.n - x, h), y0 = s.no === 0 ? 0.14 : 0.1, dik = 0.6, H1 = s.H * 0.86, w1 = s.w * 0.86; sandik(S, "icSzBrokar", V, { L: s.L, w: s.w, w1, H: s.H, H1, y: y0, dik, r: renk("#e4dcc4") }); kasa(S, D, V, -s.L / 2 - 0.012, s.L / 2 + 0.012, -s.w / 2 - 0.012, s.w / 2 + 0.012, y0, y0 + 0.06, renk("#5fa9b8"));
+    const kes = (x, w, h) => [[-w / 2 * 1.06 - 0.03, h * dik - 0.05], [-0.02, h + 0.015], [0.02, h + 0.015], [w / 2 * 1.06 + 0.03, h * dik - 0.05]].map(([a, b]) => V(x, a, y0 + b)), p = kes(-s.L / 2 - 0.02, s.w, s.H), q = kes(s.L / 2 + 0.02, w1, H1); S.b("icSzYesil").dort(p[0], q[0], q[1], p[1], [0, 0, 3, 0, 3, 1, 0, 1], B); S.b("icSzYesil").dort(q[3], p[3], p[2], q[2], [0, 0, 3, 0, 3, 1, 0, 1], B); for (const [a, b] of [[p[0], q[0]], [p[3], q[3]], [p[0], p[1]], [p[2], p[3]], [q[0], q[1]], [q[2], q[3]]]) cubuk(S, "icBlAltin", a, b, 0.012, B, 4);
+    { const c = V(-s.L / 2 + 0.16, 0, 0), y = g + y0 + s.H * 0.98, m = cep ? 24 : 48, pr = [[0.23, -0.34], [0.2, -0.16], [0.13, 0.04], [0.085, 0.2], [0.08, 0.24], [0.13, 0.28], [0.155, 0.34], [0.135, 0.4], [0.07, 0.44], [0.004, 0.45]]; ag(S.b("icSzBez"), (i, j) => { const t = (i / m) * P2, k = j < 5 ? 1 + 0.16 * (1 - j / 5) * Math.sin(t * 7) : 1 + 0.05 * Math.sin(t * 9 + j), r = pr[j][0] * k * (s.no === 0 ? 1.12 : 1); return [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t), y + pr[j][1] + (j ? 0 : 0.07 * Math.cos(t * 4))]; }, m, 9, (i, j) => kar(B, 0.72 + 0.28 * Math.abs(Math.cos(((i / m) * P2 * 7) / 2)) + 0.004 * j), (i, j) => [i / 12, j / 9]); }
+    if (s.no === 0) { const x = s.L / 2 + 0.014, y = y0 + 0.62; S.b("icSzEtiket").dort(V(x, -0.2, y), V(x, 0.2, y), V(x, 0.2, y + 0.17), V(x, -0.2, y + 0.17), UV, B); }
+  }
+  // Duvardaki çerçeveler: okunabilen tek levha lafza-i celâl; ötekiler bezeme
+  const cer = (f, x, y, w, h, ad) => { f.kut("icBlAhsap", x - w / 2 - 0.05, x + w / 2 + 0.05, y - 0.05, y + h + 0.05, 0, 0.03, renk("#a5843f")); f.levha(ad, x - w / 2, x + w / 2, y, y + h, 0.034, [0, 0, 1, 1]); }; cer(F[3], 0.2, 1.75, 0.8, 1.02, "icSzPano"); cer(F[3], -1.75, 1.9, 0.86, 0.66, "icSzAllah"); cer(F[2], 1.75, 1.75, 0.7, 0.9, "icSzPano");
+  billurAvize(S, [0, 0], g + 3.7, g + TEPE + 2.8, 1.05); void cevre;
+}
+export function szCanli(o, S, K, sahne) {
+  const M = szMalzeme(S.cep), g = o.G, at = (r, n, h) => { const p = o.P(r, n); return [p[0], g + h, -p[1]]; };
+  return canliYap(S, K, sahne, M, { at, spot: [-1.2, 1.4, 6.6], hedef: [0.5, -0.8, 0], guc: 24, isik: [["#f4f2ec", [0, 0, 4.6], 11, 15], ["#eef3f8", [-2.4, 2.2, 2.6], 4.5, 9], ["#ffeed8", [2.4, 2.3, 2.6], 4, 8]], bas: [["icBlGun", 0.95]], kam: [-2.4, 1.6, 2.2], icerde: (x, y, h) => { const [r, n] = o.ab(x, y); return h > g - 0.3 && h < g + 9.6 && ((Math.abs(r) < IA + 0.05 && Math.abs(n) < IA + 0.05) || (Math.abs(n - KAPI.x) < 0.5 && r < 0 && r > -4)); } });
+}
