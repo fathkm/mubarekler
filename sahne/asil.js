@@ -3,11 +3,11 @@
 // Yalnız açılan türbenin dosyası indirilir; hepsini birden yüklemek telefonda açılışı geciktiriyordu.
 // [dosya, işlev, odak listesi]: odak, aynı külliyedeki hangi türbeden başlanacağını söyler.
 const HEPSI = {
-  
-  
+  "fatma-hanim": ["fatma-hanim", "fatmaHanim"], "hasan-sezai-i-gulseni": ["hasan-sezai", "hasanSezai"], "veli-dede-edirne": ["veli-dede", "veliDede"], "beylerbeyi-sinaneddin-yusuf-pasa": ["beylerbeyi-sinan", "beylerbeyiSinan"],
+  "akdede-sultan": ["akdede", "akdede"], "karacabey": ["karacabey", "karacabey"], "taceddin-sultan": ["taceddin-sultan", "taceddinSultan"], "melike-hatun": ["melike-hatun", "melikeHatun"],
   "karanlik-kumbet": ["karanlik-kumbet", "karanlikKumbet"], "yirmi-iki-sultanlar": ["yirmi-iki", "yirmiIki"],
   "usta-sagird-kumbeti": ["usta-sagird", "ustaSagird"],
-  
+  "hasan-padisah": ["ahlat-hasan", "ahlatHasan"], "huseyin-timur-ve-esen-tekin": ["ahlat-cifte", "ahlatCifte"], "bugatay-aka-ve-sirin-hatun": ["ahlat-cifte", "ahlatCifte", "AC_ODAK"], "emir-bayindir": ["ahlat-bayindir", "ahlatBayindir"], "emir-ali-kumbeti": ["ahlat-emir-ali", "ahlatEmirAli"],
   "evhaduddin-i-kirmani": ["evhaduddin", "evhaduddin"], "ic-karaaslan": ["ic-karaaslan", "icKaraaslan"], "seyyid-burhaneddin-muhakkik-tirmizi": ["burhaneddin", "burhaneddin"], "emir-erdogmus": ["burhaneddin", "burhaneddin"],
   "kuddusi-baba": ["kuddusi", "kuddusi"], "hz-eyyub-turbesi": ["eyyub-turbe", "eyyubTurbe"], "hz-eyyub-makami": ["eyyub-makam", "eyyubMakam"],
   "ahmed-gazi": ["ahmed-gazi-becin", "ahmedGaziBecin"], "ahmet-gazi-medresesi": ["ahmed-gazi-becin", "ahmedGaziBecin"], "sefer-pasa": ["sefer-pasa", "seferPasa"], "sunbul-baba": ["sunbul-baba", "sunbulBaba"],
@@ -67,8 +67,8 @@ const HEPSI = {
   "yesil-turbe": ["yesil-turbe", "yesilTurbe"],
   "osman-gazi": ["bursa-tophane", "bursaTophane"], "orhan-gazi": ["bursa-tophane", "bursaTophane"],
   "emir-sultan": ["emir-sultan", "emirSultan"],
-  
-  
+  "hamza-bey": ["hamza-bey", "hamzaBey"], "pir-emir": ["pir-emir", "pirEmir"],
+  "pars-bey": ["pars-bey", "parsBey"], "gazi-timurtas-pasa": ["timurtas", "timurtas"],
   "eyup-sultan": ["eyup", "eyup"],
   "gulnus-emetullah-valide-sultan": ["gulnus", "gulnus"], "ya-vedud-hazretleri": ["ya-vedud", "yaVedud"],
   "aziz-mahmud-hudayi": ["hudayi", "hudayi"],

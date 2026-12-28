@@ -253,3 +253,5 @@ body, #araclar button { font-family: Figtree, "Segoe UI", sans-serif; }
 @media (max-width: 1440px) { .listeTam:not(.sonucYok) #sayi { display: none; } }
 @media (max-width: 760px) { .listeTam:not(.sonucYok) #sayi { display: block; } }
 .defterUst:focus-visible, .defterUst > :not(button):focus-visible { outline: none; }
+
+.fotoKunye .fotoNe { display: block; font-size: 15px; font-weight: 600; color: #fff; }
