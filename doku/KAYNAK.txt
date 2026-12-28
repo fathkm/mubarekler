@@ -9,3 +9,8 @@ gok_sabah.webp  - "Rustig Koppie (Pure Sky)", Poly Haven, CC0 (https://polyhaven
 gok_ogle.webp   - "Kloofendal 48d Partly Cloudy (Pure Sky)", Poly Haven, CC0 (https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)
 gok_aksam.webp  - "Evening Road 01 (Pure Sky)", Poly Haven, CC0 (https://polyhaven.com/a/evening_road_01_puresky)
 Zemin rengi - Sentinel-2 cloudless 2016, EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0, https://s2maps.eu
+
+veri/pano/ klasörü: modellerimizin Blender Cycles ile çizilmiş 360 derece görüntüleri (araclar/film). Fotoğraf değildir. Çizimde kullanılan ek malzemelerin hepsi Poly Haven, CC0 (polyhaven.com/license):
+  Zemin dokuları: park_dirt, gravel_ground_01, rocky_trail, rocky_terrain_02, aerial_grass_rock, sparse_grass, withered_grass, leafy_grass, asphalt_02, asphalt_04, cobblestone_floor_08, granite_tile, sandstone_blocks_08
+  Bitki modelleri: island_tree_01, island_tree_02, tree_small_02, pine_tree_01, shrub_02, shrub_03, shrub_04, searsia_lucida, weed_plant_02, grass_medium_01, grass_medium_02
+  Gökyüzü: kloofendal_48d_partly_cloudy_puresky, rustig_koppie_puresky, evening_road_01_puresky (yukarıdakilerin 4K asılları)

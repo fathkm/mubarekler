@@ -21,7 +21,7 @@ addEventListener("error", ({ target: r }) => { if (r?.tagName !== "IMG" || !/^ve
 <link rel="preload" as="fetch" href="veri/ozet.json" crossorigin>
 <link rel="preload" as="fetch" href="veri/iller.json" crossorigin>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Marcellus&family=Amiri&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,600;0,7..72,700;1,7..72,500&family=Figtree:wght@400;500;600;700&family=Alegreya:wght@500;700&family=Amiri&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" onerror="yine(this)">
 <link rel="stylesheet" href="stil.css" onerror="yine(this)">
 <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/" } }</script>
@@ -30,38 +30,43 @@ addEventListener("error", ({ target: r }) => { if (r?.tagName !== "IMG" || !/^ve
 <div id="harita" aria-label="Türbeler haritası"></div>
 
 <header id="ust">
-  <h1><a href="#">MÜBAREKLER</a></h1>
-  <p id="altbaslik">ANADOLU’YU AYDINLATAN KANDİLLER</p>
+  <h1><a href="#">Mübarekler</a></h1>
+  <p id="altbaslik">Anadolu’yu aydınlatan kandiller</p>
   <figure id="nefes"><blockquote></blockquote><figcaption></figcaption></figure>
 </header>
 
 <section id="bul" aria-label="Türbe ara">
-  <div id="araKutu">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
-    <label for="ara" class="gizli">Türbe ara</label>
-    <input id="ara" type="search" placeholder="İsim, şehir ya da yüzyıl" autocomplete="off" enterkeyhint="search">
-    <button id="listeAc" type="button" aria-expanded="true" aria-controls="liste"><span>Listeyi gizle</span></button>
-  </div>
-  <div id="liste">
+  <div id="araSatir">
+    <div id="araKutu">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <label for="ara" class="gizli">Türbe ara</label>
+      <input id="ara" type="search" placeholder="İsim, şehir ya da yüzyıl" autocomplete="off" enterkeyhint="search">
+    </div>
     <div id="secim">
-      <label><span>İl</span><select id="il"></select></label>
-      <label><span>Yüzyıl</span><select id="yy"></select></label>
+      <label><span class="gizli">İl</span><select id="il"></select></label>
+      <label><span class="gizli">Yüzyıl</span><select id="yy"></select></label>
     </div>
     <div id="suzgec" role="group" aria-label="Türe göre süz"></div>
     <div id="sayiSatir"><p id="sayi" role="status"></p><button id="temizle" type="button" hidden>Seçimi kaldır</button></div>
+    <button id="tamAc" type="button" aria-pressed="false">Tümünü gör</button>
+    <button id="listeAc" type="button" aria-expanded="true" aria-controls="liste"><span>Listeyi gizle</span></button>
+  </div>
+  <div id="liste">
+    <button type="button" class="kaydir" hidden data-yon="-1" aria-label="Önceki türbeler"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
     <ul id="sonuclar"></ul>
+    <button type="button" class="kaydir" hidden data-yon="1" aria-label="Sonraki türbeler"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
 </section>
 
 <div id="araclar">
   <button id="turkiye" type="button">Bütün Türkiye</button>
   <button id="egik" type="button" aria-pressed="false">Eğik bak</button>
-  <button id="defterAc" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4.500h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8.500h6"/></svg><span>Rotalar ve defterim</span></button>
+  <button id="defterAc" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4.500h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8.500h6"/></svg><span>Rotalar ve rehber</span></button>
   <button id="konumum" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3"/><circle cx="12" cy="12" r="1.600"/></svg><span>Bana en yakın</span></button>
   <button id="tema" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><g class="gunes"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></g><path class="ay" d="M20 14.6A8.4 8.4 0 0 1 9.4 4 8.4 8.4 0 1 0 20 14.6z"/></svg><span class="gizli"></span></button>
 </div>
 
-<figure id="soz" aria-live="off"><div><blockquote></blockquote><figcaption></figcaption></div></figure>
+<figure id="soz" aria-live="off"><div><blockquote></blockquote><figcaption></figcaption><button type="button" id="sozAc">Bütün sözler</button></div></figure>
 
 <section id="rota" aria-label="Ziyaret rotam" hidden></section>
 
@@ -69,7 +74,7 @@ addEventListener("error", ({ target: r }) => { if (r?.tagName !== "IMG" || !/^ve
 
 <div id="halka" hidden></div>
 
-<dialog id="defter" aria-label="Rotalar ve ziyaret defterim"><div class="defterUst"><button type="button" data-sekme="rota">Rotalar</button><button type="button" data-sekme="silsile">Silsileler</button><button type="button" data-sekme="defter">Defterim</button><button type="button" data-sekme="adab">Âdâb</button></div><div id="defterIc"></div><button type="button" class="kapat" aria-label="Kapat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<dialog id="defter" autofocus tabindex="-1" aria-label="Rotalar ve rehber"><div class="defterUst"><button type="button" data-sekme="rota">Rotalar</button><button type="button" data-sekme="silsile">Silsileler</button><button type="button" data-sekme="soz">Sözler</button><button type="button" data-sekme="adab">Ziyaret âdâbı</button><button type="button" data-sekme="defter">Defterim</button></div><div id="defterIc"></div><button type="button" class="kapat" aria-label="Kapat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
 
 <section id="sahne" aria-label="Türbenin üç boyutlu görünümü" hidden>
   <div id="tuval"></div>
