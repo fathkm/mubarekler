@@ -1,0 +1,58 @@
+{
+ "sunbul-baba": {
+  "1": {
+   "ad": "Mermer taçkapı",
+   "y": -2.99001
+  }
+ },
+ "yirmi-iki-sultanlar": {
+  "1": {
+   "ad": "Mukarnaslı taçkapı",
+   "y": -1.18669
+  },
+  "3": {
+   "ad": "Yirmi iki sanduka",
+   "y": -1.25755
+  }
+ },
+ "kuddusi-baba": {
+  "3": {
+   "ad": "Kapıda",
+   "y": -2.92343
+  }
+ },
+ "haci-bayram-i-veli": {
+  "1": {
+   "ad": "Mermer yüz ve kapı",
+   "y": 0.21796
+  },
+  "3": {
+   "ad": "Hacı Bayrâm-ı Velî",
+   "y": 0.56928
+  }
+ },
+ "i-izzeddin-keykavus": {
+  "1": {
+   "ad": "Güney eyvanı",
+   "y": -1.26498
+  },
+  "2": {
+   "ad": "Çini ve tuğla",
+   "y": -1.38645
+  },
+  "5": {
+   "ad": "Çinili sandukalar",
+   "y": -1.1829
+  }
+ },
+ "ahmed-gazi": {
+  "1": {
+   "ad": "Taçkapı",
+   "y": 1.81654
+  },
+  "4": {
+   "ad": "Türbe eyvanı",
+   "y": 1.69219
+  }
+ }
+}

@@ -1,0 +1,27 @@
+// Tâcü'l-Vezîr Türbesi: ölçüler, renkler, kaplamalar (tamamı çizim). Dayanak: Commons "Tâcû'l-Vezir Tomb" dizisi (CC BY-SA 4.0).
+import * as THREE from "three";
+import { doku } from "./dokular.js";
+import { isle, unutulacak } from "./foto.js";
+import { renk } from "./yapi.js";
+import { cz, leke } from "./barok-ortak.js";
+import { gozenekDoku } from "./uc-kumbetler-orgu.js";
+
+const T_ = (L) => L.map((c) => renk(c));
+/* AP: iç yarıçap, SAC: saçak, TEP: külah ucu, YD: güneydeki ek duvarın ön yüzü, X0/X1: ek duvarın iki ucu, KX: kapı düzlemi (sekizgenin doğu yüzü), PY: kapı girintisinin güney kenarı */
+export const A = { AP: 4.2, SAC: 6.1, TEP: 14.9, YD: -4.85, X0: -3.7, X1: 5.2, PY: -3.5 };
+export const R = {
+  tug: T_(["#b2996f", "#a38a62", "#bca47b", "#9a825d", "#ab9068", "#c2ab84", "#94794f"]), tugIs: T_(["#8a7454", "#7b664a", "#6d5a43"]), kul: T_(["#9b8767", "#8b7759", "#a69272", "#7f6c50", "#94805f"]), tugHarc: renk("#6b5a43"), kulHarc: renk("#5e503e"),
+  tas: T_(["#9f8875", "#917a68", "#a9937c", "#857060", "#b09e84", "#96846f", "#a48f76"]), harc: renk("#a79a87"), bozTas: T_(["#8f8676", "#9b9180", "#807564"]), siva: renk("#aaa89f"), sari: renk("#c9b48e"), kir: renk("#5a5147"), mermer: T_(["#bdb6a8", "#c8c2b5", "#aea797"]), kapi: renk("#4a2320"), demir: renk("#1b1a1a"), beton: renk("#a59d90"), yazili: T_(["#cfcabd", "#c4beb0"])
+};
+// Lekeli çimento sıva: su izleri, dökük yerler
+const siva = (ta, koyu, t) => () => cz(1024, 512, ta, (x, w, h, r) => { leke(x, w, h, t, 0.34, "240,236,226", "70,62,50"); for (let i = 0; i < 60; i++) { const X = r() * w, l = 40 + r() * 260, G = x.createLinearGradient(0, 0, 0, l); G.addColorStop(0, `rgba(${koyu},${0.06 + r() * 0.14})`); G.addColorStop(1, `rgba(${koyu},0)`); x.fillStyle = G; x.fillRect(X, 0, 3 + r() * 24, l); } for (let i = 0; i < 26; i++) { x.strokeStyle = `rgba(60,52,44,${0.2 + r() * 0.3})`; x.lineWidth = 0.6 + r() * 1.1; let X = r() * w, Z = r() * h; x.beginPath(); x.moveTo(X, Z); for (let k = 0; k < 9; k++) { X += (r() - 0.5) * 46; Z += (r() - 0.3) * 26; x.lineTo(X, Z); } x.stroke(); } for (let i = 0; i < 900; i++) { x.fillStyle = r() < 0.6 ? `rgba(70,62,54,${r() * 0.28})` : `rgba(245,242,234,${r() * 0.3})`; const q = 0.5 + r() ** 4 * 4; x.beginPath(); x.ellipse(r() * w, r() * h, q, q * 0.7, r() * 3, 0, 7); x.fill(); } });
+// Kurum ve boya kalıntılı kapı üstü sıvası
+const kurum = () => cz(512, 512, "#9b8f80", (x, w, h, r) => { leke(x, w, h, 71, 0.5, "228,214,190", "40,32,26"); for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(${r() < 0.3 ? "150,74,58" : r() < 0.6 ? "36,30,26" : "214,202,180"},${0.05 + r() * 0.16})`; x.beginPath(); x.ellipse(r() * w, r() * h, 8 + r() * 46, 5 + r() * 26, r() * 3, 0, 7); x.fill(); } const G = x.createLinearGradient(0, 0, 0, h); G.addColorStop(0, "rgba(22,18,15,.72)"); G.addColorStop(0.5, "rgba(26,21,17,.22)"); G.addColorStop(1, "rgba(26,21,17,0)"); x.fillStyle = G; x.fillRect(0, 0, w, h); });
+const tahta = () => cz(256, 512, "#e9dcd6", (x, w, h, r) => { for (let k = 0; k < 7; k++) { x.fillStyle = `rgba(30,10,8,${0.05 + r() * 0.2})`; x.fillRect((k * w) / 7, 0, w / 7, h); x.fillStyle = "rgba(10,4,3,.85)"; x.fillRect((k * w) / 7, 0, 3, h); } for (let i = 0; i < 420; i++) { x.fillStyle = r() < 0.5 ? `rgba(226,200,184,${r() * 0.55})` : `rgba(24,10,8,${r() * 0.4})`; x.fillRect(r() * w, r() * h, 0.6 + r() * 1.8, 3 + r() * 30); } });
+// Devşirme mermer: yuvarlak gülçeli lento
+const gulce = () => cz(1024, 128, "#d9d3c6", (x, w, h, r) => { leke(x, w, h, 31, 0.25); for (let k = 0; k < 8; k++) { const X = (k + 0.5) * (w / 8), Z = h / 2; for (const [q, c, l] of [[45, "rgba(64,54,44,.75)", 5], [41, "rgba(255,252,240,.6)", 2.5], [12, "rgba(64,54,44,.7)", 4]]) { x.strokeStyle = c; x.lineWidth = l; x.beginPath(); x.arc(X, Z, q, 0, 7); x.stroke(); } for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; x.save(); x.translate(X, Z); x.rotate(a); x.fillStyle = "rgba(78,66,54,.55)"; x.beginPath(); x.ellipse(26, 0, 13, 6, 0, 0, 7); x.fill(); x.fillStyle = "rgba(255,250,238,.5)"; x.beginPath(); x.ellipse(25, -2, 9, 3, 0, 0, 7); x.fill(); x.restore(); } } for (let i = 0; i < 240; i++) { x.fillStyle = `rgba(80,68,56,${r() * 0.3})`; x.fillRect(r() * w, r() * h, 1 + r() * 4, 1 + r() * 3); } });
+let onb = null; unutulacak(() => (onb = null));
+export function tvMalzeme() {
+  if (onb) return onb; const gz = gozenekDoku(), Y = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.95, ...o });
+  return (onb = { tvTas: isle(Y({ map: gz }), "tas", { uv: [4, 4], guc: 0.7, kabart: 1, doy: 0.12, buyut: 0.7 }), tvTugla: isle(Y({ map: gz }), "puruzlu", { uv: [4, 4], guc: 0.6, kabart: 0.95, doy: 0.08 }), tvSiva: isle(Y({ map: doku(siva("#e6e3da", "64,58,50", 61)()) }), "siva", { uv: [4, 2], guc: 0.45, kabart: 0.8, doy: 0.05 }), tvSari: isle(Y({ map: doku(siva("#eee6d4", "120,84,50", 67)()) }), "siva", { uv: [4, 2], guc: 0.4, kabart: 0.7, doy: 0.05 }), tvKurum: Y({ map: doku(kurum(), { tekrar: false }) }), tvMermer: isle(Y({ map: gz, roughness: 0.7 }), "puruzlu", { uv: [4, 4], guc: 0.4, kabart: 0.5, doy: 0.05 }), tvGulce: Y({ map: doku(gulce(), { tekrar: false, tam: true }), roughness: 0.75 }), tvTahta: Y({ map: doku(tahta(), { tekrar: false }), roughness: 0.75 }), tvDemir: Y({ roughness: 0.55, metalness: 0.4 }), tvKara: Y({ color: "#0b0a09", roughness: 1 }), tvLevha: Y({ color: "#23292b", roughness: 0.2, metalness: 0.4 }), tvBeton: isle(Y({ map: gz }), "siva", { uv: [4, 4], guc: 0.7, kabart: 0.9, doy: 0.05, dik: false }), tvOt: Y({ roughness: 1 }) });
+}

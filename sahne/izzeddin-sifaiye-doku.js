@@ -33,7 +33,7 @@ const pano = () => ciz(1024, 1024, TUG, (x) => {
   // kapı üstü panosu: çifte düğüm
   kutu(384, 684, 384, 230, (w, h) => { for (let i = 0; i < 8; i++) ok(24 + i * 48, 6, h - 46, 11); for (const X of [118, 266]) { x.strokeStyle = TUR; x.lineWidth = 12; x.beginPath(); x.arc(X, 108, 52, 0, 7); x.stroke(); for (let k = -2; k <= 2; k++) for (const s of [-1, 1]) hat(x, TURK, 8, [[X + k * 17 - s * 34, 74], [X + k * 17 + s * 34, 142]]); } alt(w, h); hat(x, TUG, 8, [[0, 0], [w, 0], [w, h], [0, h]], 1); });
   // baklava yüzlü çini başlık
-  kutu(0, 780, 128, 128, (w) => { x.fillStyle = TUG; x.fillRect(0, 0, w, w); dol(x, TURK, [[64, 2], [126, 64], [64, 126], [2, 64]]); hat(x, "#8fc3d6", 5, [[64, 14], [114, 64], [64, 114], [14, 64]], 1); for (let i = 0; i < 4; i++) { const t = (i * PI) / 2; hat(x, "#bfe0ea", 6, [[64 + 8 * Math.cos(t), 64 + 8 * Math.sin(t)], [64 + 30 * Math.cos(t), 64 + 30 * Math.sin(t)], [64 + 22 * Math.cos(t + 0.8), 64 + 22 * Math.sin(t + 0.8)]]); } });
+  kutu(0, 780, 128, 128, (w) => { x.fillStyle = TUG; x.fillRect(0, 0, w, w); dol(x, TURK, [[64, 2], [126, 64], [64, 126], [2, 64]]); hat(x, "#8fc3d6", 5, [[64, 14], [114, 64], [64, 114], [14, 64]], 1); for (let i = 0; i < 4; i++) { const t = (i * PI) / 2; hat(x, "#bfe0ea", 6, [[64 + 8 * Math.cos(t), 64 + 8 * Math.sin(t)], [64 + 30 * Math.cos(t), 64 + 30 * Math.sin(t)]]); hat(x, "#bfe0ea", 5, [[64 + 26 * Math.cos(t), 64 + 26 * Math.sin(t)], [64 + 13 * Math.cos(t + PI / 4), 64 + 13 * Math.sin(t + PI / 4)], [64 + 26 * Math.cos(t + PI / 2), 64 + 26 * Math.sin(t + PI / 2)]]); } });
   lekele(x, 1024, 1024, 21, 0.1);
 });
 // Üst yarı: lacivert üstüne beyaz dal; alt yarı: beyaz üstüne lacivert dal

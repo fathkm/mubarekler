@@ -3,6 +3,9 @@
 // Yalnız açılan türbenin dosyası indirilir; hepsini birden yüklemek telefonda açılışı geciktiriyordu.
 // [dosya, işlev, odak listesi]: odak, aynı külliyedeki hangi türbeden başlanacağını söyler.
 const HEPSI = {
+  
+  
+  
   "fatma-hanim": ["fatma-hanim", "fatmaHanim"], "hasan-sezai-i-gulseni": ["hasan-sezai", "hasanSezai"], "veli-dede-edirne": ["veli-dede", "veliDede"], "beylerbeyi-sinaneddin-yusuf-pasa": ["beylerbeyi-sinan", "beylerbeyiSinan"],
   "akdede-sultan": ["akdede", "akdede"], "karacabey": ["karacabey", "karacabey"], "taceddin-sultan": ["taceddin-sultan", "taceddinSultan"], "melike-hatun": ["melike-hatun", "melikeHatun"],
   "karanlik-kumbet": ["karanlik-kumbet", "karanlikKumbet"], "yirmi-iki-sultanlar": ["yirmi-iki", "yirmiIki"],
@@ -33,10 +36,14 @@ const HEPSI = {
   "candarli-kara-halil-hayreddin-pasa": ["candarli", "candarli"], "sultan-i-murad": ["i-murad", "iMurad"],
   "sadreddin-i-konevi": ["sadreddin-konevi", "sadreddinKonevi"],
   "selcuklu-sultanlari": ["selcuklu-sultanlari", "selcukluSultanlari"],
+  "ulas-baba": ["ulas-baba", "ulasBaba"],
   
   
   
   
+  "tacul-vezir": ["tacul-vezir", "taculVezir"],
+  "seyyid-taceddin-ahmet": ["seyyid-taceddin", "seyyidTaceddin"],
+  "i-izzeddin-keykavus-selcuklu": ["keykavus-konya", "keykavusKonya"],
   "lala-sahin-pasa": ["lala-sahin", "lalaSahin"],
   "sari-saltuk-diyarbakir": ["sari-saltuk-diyarbakir", "sariSaltukDiyarbakir"],
   "uftade-hazretleri": ["uftade", "uftade"], "sultan-mesud": ["sultan-mesud", "sultanMesud"],
@@ -49,10 +56,10 @@ const HEPSI = {
   "asik-pasa": ["asik-pasa", "asikPasa"],
   "hudavend-hatun": ["hudavend-hatun", "hudavendHatun"],
   "doner-kumbet": ["doner-kumbet", "donerKumbet"],
-  
-  
-  
-  
+  "emir-ali": ["kayseri-kumbet-emir-ali", "emirAli"],
+  "ali-cafer": ["kayseri-kumbet-ali-cafer", "aliCafer"],
+  "alaca-kumbeti": ["kayseri-kumbet-alaca", "alacaKumbet"],
+  "sah-kutlug-hatun-kumbeti": ["kayseri-kumbet-sah-kutlug", "sahKutlug"],
   "barbaros-hayreddin-pasa": ["barbaros", "barbaros"],
   "ahi-serafeddin": ["ahi-serafeddin", "ahiSerafeddin"],
   "zeynel-bey": ["zeynel-bey", "zeynelBey"],
@@ -79,7 +86,7 @@ const HEPSI = {
   "fatih-sultan-mehmed": ["fatih", "fatih"],
   "yavuz-sultan-selim": ["yavuz", "yavuz"],
   "devati-mustafa-efendi": ["kucuk-turbeler", "devati"],
-  "abdulfettah-akri": ["kucuk-turbeler", "akri"],
+  "abdulfettah-akri": ["akri", "akri"],
   "yahya-efendi": ["kucuk-turbeler", "yahya"],
   "hz-yusa": ["kucuk-turbeler", "yusa"],
   "kirklar-sultan": ["kucuk-turbeler", "kirklar"],
