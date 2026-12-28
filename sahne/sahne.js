@@ -14,6 +14,7 @@ import { fotoYukle, foto, fotoOlcu, hepsiniUnut, isle, zeminBilgi } from "./foto
 import { SahneGecisi } from "./golgeleme.js";
 import { Insanlar } from "./insanlar.js";
 import { agacKur, serviKur } from "./agac.js";
+import { ARAZI, araziBilgi } from "./arazi.js";
 import { cephe, cepheVar, hazirCepheler, dalga, ayrinti, doku, rasgele, tuval, derinligiAc, daralt } from "./dokular.js";
 
 const C = (h) => new THREE.Color(h);
@@ -162,12 +163,13 @@ export class TurbeSahnesi {
     const uy = T(s.zemin(ma, R, 0, 0), { aniso: 16 }), ui = T(s.zemin(ma, Y, m[0], m[1]), { aniso: 16 }), uz = T(s.zemin(mb, yari)), us = T(s.suMaskesi(mb), { renk: false }), ay = (this.ayr ||= ayrinti()); const cy = T(s.zemin(mb, R, 0, 0, true), { renk: false }), ci = T(s.zemin(mb, Y, m[0], m[1], true), { renk: false }), zb = zeminBilgi(); this.atik = [uy, ui, uz, us, cy, ci];
     const [lc, lx] = tuval(1024); lx.fillStyle = "#000"; lx.fillRect(0, 0, 1024, 1024); this.lambaCiz = (L) => { lx.globalCompositeOperation = "lighter"; for (const [x, y, q = 11, r = "255,170,86"] of L) { const X = ((x + R) / (2 * R)) * 1024, Z = ((R - y) / (2 * R)) * 1024, k = (q / (2 * R)) * 1024, g = lx.createRadialGradient(X, Z, 0, X, Z, k); g.addColorStop(0, `rgba(${r},.6)`); g.addColorStop(0.4, `rgba(${r},.2)`); g.addColorStop(1, `rgba(${r},0)`); lx.fillStyle = g; lx.fillRect(X - k, Z - k, 2 * k, 2 * k); } ul.needsUpdate = true; }; const ul = T(lc, { canli: true }); this.atik.push(ul);
     const uv = { value: 0 }, ud = { value: this.uyduAl(s.t.konum, yari, uv) }; this.atik.push(ud.value);
-    const ym = s.asil?.yama, mat = (yakin, yama) => { const q = new THREE.MeshStandardMaterial({ roughness: 0.94 }); q.onBeforeCompile = (h) => {
-      Object.assign(h.uniforms, { uYakin: { value: uy }, uIc: { value: ui }, uUzak: { value: uz }, uSu: { value: us }, uAy: { value: ay }, uLamba: { value: ul }, uCy: { value: cy }, uCi: { value: ci }, uZr: { value: foto("zr") }, uZn: { value: foto("zn") }, uZo: { value: zb.map((b) => new THREE.Vector4(1 / b.o[0], 1 / b.o[1], 1 / b.o[2], 1 / b.m)) }, uUydu: ud, uUV: uv, uGece: this.u.uGece, uM: { value: new THREE.Vector2(m[0], -m[1]) } });
-      h.vertexShader = h.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vD;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvD=position;");
-      h.fragmentShader = h.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vD; uniform sampler2D uYakin,uIc,uUzak,uSu,uAy,uLamba,uUydu; uniform float uUV; uniform sampler2D uCy,uCi; uniform mediump sampler2DArray uZr,uZn; uniform vec4 uZo[6]; uniform float uGece; uniform vec2 uM; vec3 zN; float zP;\nvoid kat(int i,float w,inout vec3 c,inout vec3 n){ if(w<.02) return; vec2 q=vD.xz*uZo[i].w; vec3 a=texture(uZr,vec3(q,float(i))).rgb*uZo[i].rgb,b=texture(uZr,vec3(q.yx*.171+.3,float(i))).rgb*uZo[i].rgb; c+=w*a*mix(1.,dot(b,vec3(.333)),.5); n+=w*texture(uZn,vec3(q,float(i))).rgb; }")
+    const ab = araziBilgi(s.t.il), ym = s.asil?.yama, mat = (yakin, yama) => { const q = new THREE.MeshStandardMaterial({ roughness: 0.94 }); q.onBeforeCompile = (h) => {
+      Object.assign(h.uniforms, ab, { uYakin: { value: uy }, uIc: { value: ui }, uUzak: { value: uz }, uSu: { value: us }, uAy: { value: ay }, uLamba: { value: ul }, uCy: { value: cy }, uCi: { value: ci }, uZr: { value: foto("zr") }, uZn: { value: foto("zn") }, uZo: { value: zb.map((b) => new THREE.Vector4(1 / b.o[0], 1 / b.o[1], 1 / b.o[2], 1 / b.m)) }, uUydu: ud, uUV: uv, uGece: this.u.uGece, uM: { value: new THREE.Vector2(m[0], -m[1]) } });
+      h.vertexShader = h.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vD,vN;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvD=position; vN=normal;");
+      h.fragmentShader = h.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vD,vN; uniform sampler2D uYakin,uIc,uUzak,uSu,uAy,uLamba,uUydu; uniform float uUV; uniform sampler2D uCy,uCi; uniform mediump sampler2DArray uZr,uZn; uniform vec4 uZo[6]; uniform float uGece; uniform vec2 uM; vec3 zN; float zP;\nvoid kat(int i,float w,inout vec3 c,inout vec3 n){ if(w<.02) return; vec2 q=vD.xz*uZo[i].w; vec3 a=texture(uZr,vec3(q,float(i))).rgb*uZo[i].rgb,b=texture(uZr,vec3(q.yx*.171+.3,float(i))).rgb*uZo[i].rgb; c+=w*a*mix(1.,dot(b,vec3(.333)),.5); n+=w*texture(uZn,vec3(q,float(i))).rgb; }")
+        .replace("void main() {", (this.hafif ? "" : "#define AR_GOLGE\n") + ARAZI + "void main() {")
         .replace("#include <map_fragment>", `
-          if(texture2D(uSu,(vD.xz+${yari}.)/${2 * yari}.).r>.5) discard;
+          vec3 su=texture2D(uSu,(vD.xz+${yari}.)/${2 * yari}.).rgb; if(su.r>.5) discard; float fw=length(fwidth(vD.xz))*.6;
           ${yakin ? "" : `if(max(abs(vD.x),abs(vD.z))<${R - 2}.) discard;`}
           ${yakin && ym && !yama ? `if(max(abs(vD.x-(${ym.m[0].toFixed(2)})),abs(vD.z-(${(-ym.m[1]).toFixed(2)})))<${(ym.y - 0.3).toFixed(2)}) discard;` : ""}
           vec3 zr=${yakin ? `texture2D(uYakin,(vD.xz+${R}.)/${2 * R}.).rgb` : `texture2D(uUzak,(vD.xz+${yari}.)/${2 * yari}.).rgb`};
@@ -178,7 +180,15 @@ export class TurbeSahnesi {
           ${yakin ? `vec3 cn=texture2D(uCy,(vD.xz+${R}.)/${2 * R}.).rgb; if(kn>0.) cn=mix(cn,texture2D(uCi,clamp(ic,0.,1.)).rgb,kn);
           float tp=min(cn.r,cn.g), as=min(cn.g,cn.b), yk=1.-smoothstep(120.,420.,length(vViewPosition)); vec3 c1=vec3(0.),n1=vec3(0.); float w1=cn.r-tp,w2=max(cn.g-tp-as,0.),w3=cn.b-as,w0=max(0.,1.-w1-w2-w3-tp-as); ${s.t.y ? "{ float tg=tp*(.5+.5*smoothstep(.42,.6,a2)); w3+=tg; tp-=tg; zr=mix(zr,zr*vec3(.86,1.,.7),tg*yk); }" : ""}
           { vec3 uy=textureLod(uUydu,(vD.xz+${yari}.)/${2 * yari}.,1.6).rgb*1.3; uy*=mix(vec3(1.32,1.06,.66),vec3(1.),smoothstep(.04,.22,uy.g)); zr=mix(zr,uy*(.92+a1*.16)*(.86+a3*.28),(.72*(1.-.6*yk)*min(1.,w3+tp)+.2*w0)*uUV); }
-          kat(0,w0,c1,n1); kat(1,w1,c1,n1); kat(2,w2,c1,n1); kat(3,w3,c1,n1); kat(4,tp,c1,n1); kat(5,as,c1,n1); zr*=mix(vec3(1.),c1,.35+.6*yk); zN=mix(zN,n1,yk);` : ""} diffuseColor.rgb=zr;`)
+          kat(0,w0,c1,n1); kat(1,w1,c1,n1); kat(2,w2,c1,n1); kat(3,w3,c1,n1); kat(4,tp,c1,n1); kat(5,as,c1,n1); zr*=mix(vec3(1.),c1,.35+.6*yk); zN=mix(zN,n1,yk);
+          float aw=smoothstep(110.,215.,length(vD.xz-uM))*clamp(w3+tp+(w0*1.8+w2*.9*smoothstep(.1,.26,length(vN.xz)/max(vN.y,.2)))*(1.-su.b),0.,1.);` : "float aw=1.;"}
+          if(aw>.01){ vec3 G=vec3(0.,1.,0.);
+            #if NUM_DIR_LIGHTS>0
+            G=inverseTransformDirection(directionalLights[0].direction,viewMatrix);
+            #endif
+            vec3 uy=textureLod(uUydu,(vD.xz+${yari}.)/${2 * yari}.,0.).rgb*1.3; uy*=mix(vec3(1.32,1.06,.66),vec3(1.),smoothstep(.04,.22,uy.g));
+            vec3 az=zr; vec2 eg; arazi(vD.xz,vD.y,normalize(vN),normalize(cameraPosition-vD),G,uy,uUV,su,fw,az,eg); zr=mix(zr,az,aw); zN=mix(zN,vec3(.5+eg/2.3,.9),aw); }
+          diffuseColor.rgb=zr;`)
         .replace("#include <roughnessmap_fragment>", "float roughnessFactor=clamp(roughness*mix(1.,zN.b/.85,.7),.3,1.);")
         .replace("#include <normal_fragment_maps>", "{ vec2 b=(zN.rg*2.-1.)*1.15; vec3 nd=inverseTransformDirection(normal,viewMatrix); nd=normalize(nd+vec3(b.x,0.,b.y)); normal=normalize((viewMatrix*vec4(nd,0.)).xyz); }")
         .replace("#include <emissivemap_fragment>", yakin ? `totalEmissiveRadiance+=texture2D(uLamba,(vD.xz+${R}.)/${2 * R}.).rgb*diffuseColor.rgb*uGece*2.1;` : "");
@@ -219,7 +229,7 @@ export class TurbeSahnesi {
     if (s.caliL) kur(this.bitkiG.cali[0], this.yapMat.ihlamur, s.caliL, ([x, z, b], i, q) => { O.position.set(x, s.h(x, z), -z); O.rotation.y = x * 5; O.scale.set(b, b * 0.95, b); q.setColorAt(i, F.setHSL(0.2, 0.12, 0.6)); });
     // Yamaçlardaki uzak ağaçlar: aynı yaprak dokusundan birkaç geniş kart, içi koyu
     this.uzG ||= mergeGeometries([kart(15, kume(5.4, 3.7, 3.4, 6), 4.6), kart(4, kure(4.6, 1.2, 1.4), 5)]);
-    kur(this.uzG, this.yapMat.ihlamur, d.agac.uzak, ([x, z, b], i, q) => { O.position.set(x, s.ham(x, z) - 1, -z); O.rotation.y = x; O.scale.set(b, b * (0.8 + r() * 0.5), b); q.setColorAt(i, F.setHSL(0.16 + r() * 0.1, 0.12 + r() * 0.16, 0.5 + r() * 0.26)); }, false);
+    kur(this.uzG, this.yapMat.ihlamur, d.agac.uzak, ([x, z, b], i, q) => { O.position.set(x, (Math.max(Math.abs(x), Math.abs(z)) < 470 ? s.h(x, z) : s.ham(x, z)) - 1, -z); O.rotation.y = x; O.scale.set(b, b * (0.8 + r() * 0.5), b); q.setColorAt(i, F.setHSL(0.16 + r() * 0.1, 0.12 + r() * 0.16, 0.5 + r() * 0.26)); }, false);
     if (!this.otG) { const g = []; for (let i = 0; i < 3; i++) { const q = new THREE.PlaneGeometry(1.3, 1); q.translate(0, 0.48, 0); q.rotateY((i * Math.PI) / 3); const N = q.attributes.normal; for (let j = 0; j < 4; j++) N.setXYZ(j, 0, 1, 0); g.push(q); } this.otG = mergeGeometries(g); this.otM = new THREE.MeshStandardMaterial({ map: foto("y_ot"), alphaTest: 0.35, side: THREE.DoubleSide, roughness: 1 }); this.otM.onBeforeCompile = (h) => { h.fragmentShader = h.fragmentShader.replace("#include <normal_fragment_begin>", "vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;").replace("#include <map_fragment>", "#include <map_fragment>\n{ float ku=abs(vMapUv.x*2.-1.); diffuseColor.a*=smoothstep(0.,.3,1.-pow(ku,2.2)-vMapUv.y*.72); diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11)))*vec3(1.12,1.06,.8),diffuseColor.rgb,.55)*(.62+.6*vMapUv.y); }").replace("#include <lights_physical_fragment>", "#include <lights_physical_fragment>\nmaterial.specularColor*=.2; material.specularF90=.06;"); }; }
     if (!this.cimG) { // on dört sap: dipte koyu, uçta açık; rüzgârda salınır
       const q = rasgele(12), P = [], N = [], C = []; for (let i = 0; i < 14; i++) { const a = q() * 6.283, u = Math.sqrt(q()) * 0.42, x = Math.cos(a) * u, z = Math.sin(a) * u, t = q() * 6.283, w = 0.011 + q() * 0.012, h = 0.16 + q() * 0.24, e = (0.25 + q() * 0.7) * h, dx = Math.cos(t), dz = Math.sin(t), L = [[-w, 0, 0], [w, 0, 0], [-w * 0.75, h * 0.55, e * 0.3], [w * 0.75, h * 0.55, e * 0.3], [0, h, e]].map(([k, y, f]) => [x + dx * k - dz * f, y, z + dz * k + dx * f]);

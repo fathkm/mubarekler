@@ -7,9 +7,12 @@ const HEPSI = {
   "usta-sagird-kumbeti": ["usta-sagird", "ustaSagird"],
   
   
+  "kuddusi-baba": ["kuddusi", "kuddusi"], "hz-eyyub-turbesi": ["eyyub-turbe", "eyyubTurbe"], "hz-eyyub-makami": ["eyyub-makam", "eyyubMakam"],
+  "ahmed-gazi": ["ahmed-gazi-becin", "ahmedGaziBecin"], "ahmet-gazi-medresesi": ["ahmed-gazi-becin", "ahmedGaziBecin"], "sefer-pasa": ["sefer-pasa", "seferPasa"], "sunbul-baba": ["sunbul-baba", "sunbulBaba"],
   "ramazanoglu-halil-bey": ["ramazanoglu", "ramazanoglu"],
+  
   "karyagdi-hatun": ["karyagdi", "karyagdi"], "melike-adile-hatun": ["melike-adile", "melikeAdile"],
-  "zaganos-pasa": ["zaganos", "zaganosPasa"], "seyh-isa": ["seyh-isa", "seyhIsa", "SI_ODAK"], "seyh-ilyas-celebi": ["seyh-isa", "seyhIsa", "SI_ODAK"],
+  "ozdemiroglu-osman-pasa": ["ozdemiroglu", "ozdemiroglu"], "zubeyde-ve-leyla-hanim": ["zubeyde-leyla", "zubeydeLeyla"], "hz-suleyman-ve-27-sahabe": ["hz-suleyman", "hzSuleyman"], "zaganos-pasa": ["zaganos", "zaganosPasa"], "seyh-isa": ["seyh-isa", "seyhIsa", "SI_ODAK"], "seyh-ilyas-celebi": ["seyh-isa", "seyhIsa", "SI_ODAK"],
   "sultan-i-abdulhamid-ve-sultan-iv-mustafa": ["i-abdulhamid", "iAbdulhamid"], "sultan-resad": ["sultan-resad", "sultanResad"],
   "mimar-sinan": ["mimar-sinan", "mimarSinan"], "sultan-iii-mehmed": ["iii-mehmed", "iiiMehmed"],
   "pir-ilyas": ["pir-ilyas", "pirIlyas"], "burmali-minare-camii": ["burmali-minare", "burmaliMinare", "BM_ODAK"], "cumudar": ["burmali-minare", "burmaliMinare", "BM_ODAK"],
@@ -35,10 +38,12 @@ const HEPSI = {
   "veysel-karani-baykan": ["veysel-karani", "veyselKarani"],
   "halime-hatun": ["halime-hatun", "halimeHatun"],
   "selime-sultan": ["selime-sultan", "selimeSultan"],
+  
   "ahi-evran": ["ahi-evran", "ahiEvran"],
   "asik-pasa": ["asik-pasa", "asikPasa"],
   "hudavend-hatun": ["hudavend-hatun", "hudavendHatun"],
   "doner-kumbet": ["doner-kumbet", "donerKumbet"],
+  
   "barbaros-hayreddin-pasa": ["barbaros", "barbaros"],
   "ahi-serafeddin": ["ahi-serafeddin", "ahiSerafeddin"],
   "zeynel-bey": ["zeynel-bey", "zeynelBey"],
@@ -98,7 +103,9 @@ const HEPSI = {
   "sultan-ii-murad": ["muradiye", "muradiye"], "sehzade-alaeddin": ["muradiye", "muradiye"], "gulcicek-hatun": ["gulcicek", "gulcicek"],
   "ismail-hakki-bursevi": ["bursevi", "bursevi"], "seyyid-mahmud-hayrani": ["hayrani", "hayrani"],
   "uskudar-mevlevihanesi-turbesi": ["uskudar-mevlevi", "uskudarMevlevi"],
-  "sehzade-ahmed": ["muradiye", "muradiye"], "sehzade-mustafa": ["muradiye", "muradiye"], "cem-sultan": ["muradiye", "muradiye"], "sehzade-mahmud-osmangazi": ["muradiye", "muradiye"], "gulruh-hatun": ["muradiye", "muradiye"], "sirin-hatun": ["muradiye", "muradiye"], "mukrime-hatun": ["muradiye", "muradiye"], "gulsah-hatun": ["muradiye", "muradiye"], "huma-hatun": ["muradiye", "muradiye"], "ebe-hatun": ["muradiye", "muradiye"], "saraylilar-turbesi": ["muradiye", "muradiye"]
+  "sehzade-ahmed": ["muradiye", "muradiye"], "sehzade-mustafa": ["muradiye", "muradiye"], "cem-sultan": ["muradiye", "muradiye"], "sehzade-mahmud-osmangazi": ["muradiye", "muradiye"], "gulruh-hatun": ["muradiye", "muradiye"], "sirin-hatun": ["muradiye", "muradiye"], "mukrime-hatun": ["muradiye", "muradiye"], "gulsah-hatun": ["muradiye", "muradiye"], "huma-hatun": ["muradiye", "muradiye"], "ebe-hatun": ["muradiye", "muradiye"], "saraylilar-turbesi": ["muradiye", "muradiye"],
+  "i-izzeddin-keykavus": ["izzeddin-sifaiye", "izzeddinSifaiye"],
+  
 };
 const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"], "ishak-pasa-meram": ["sems", "semsKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler
 const yuklu = new Map();

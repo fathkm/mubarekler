@@ -5,6 +5,9 @@ import { Pass, FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 // Kimi ekran kartı (Intel) yüzey kenarlarında gölge haritasını ve komşu piksele bakan pürüz hesabını şaşırıyor: gölgede beyaz, yüzeylerde siyah noktacıklar. Harita hep ve sabit düzeyde okunur; pürüze normal türevi eklenmez; sayı olmayan sonuç (bitlerinden anlaşılır) yüzeyin kendi rengine döner.
 { const C = THREE.ShaderChunk, a = "shadowmap_pars_fragment"; C[a] = C[a].replace("texture2D( depths, uv )", "textureLod( depths, uv, 0. )").replace("if ( frustumTest ) {", "{").replace("return mix( 1.0, shadow, shadowIntensity );", "return frustumTest ? mix( 1.0, shadow, shadowIntensity ) : 1.0;"); if (!C.opaque_fragment.includes("uSay")) C.opaque_fragment += "\n{ /*uSay*/ vec3 q = gl_FragColor.rgb; uvec3 b = floatBitsToUint( q ) & 0x7f800000u; if ( max( b.x, max( b.y, b.z ) ) == 0x7f800000u ) q = clamp( diffuseColor.rgb, 0., 1. ) * .7; gl_FragColor.rgb = clamp( q, 0., 12. ); }"; C.lights_physical_fragment = C.lights_physical_fragment.replace("max( max( dxy.x, dxy.y ), dxy.z )", "0.0"); }
 
+// Hava perdesi: ilk 180 m'ye dokunmaz, ötesinde uzaklıkla düzgün artar (FogExp2 orta uzaklıkta çok zayıf kalıyordu)
+THREE.ShaderChunk.fog_fragment = THREE.ShaderChunk.fog_fragment.replace("exp( - fogDensity * fogDensity * vFogDepth * vFogDepth )", "exp( - fogDensity * fogDensity * vFogDepth * vFogDepth - fogDensity * .2 * max( 0., vFogDepth - 180. ) )");
+
 const V = "varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }";
 const ORTAK = "uniform sampler2D tD; uniform mat4 uPi; varying vec2 vUv; vec3 yer(vec2 u){ float d=texture2D(tD,u).r; vec4 p=uPi*vec4(vec3(u,d)*2.-1.,1.); return p.xyz/p.w; }";
 

@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { rasgele, zeminDesenleri, tuval } from "./dokular.js";
 import { asilAl } from "./asil.js";
 import { simgeAl, simgeDolu } from "./simge.js";
+import { iklim } from "./arazi.js";
 
 export const R = 480;            // ayrıntılı alanın yarısı
 const G = R * 2;                 // 1 m'lik ızgara
@@ -482,6 +483,10 @@ export class Sehir {
   suMaskesi(n) {
     const { yari } = this.v.arazi, [c, x] = tuval(n); x.fillStyle = "#000"; x.fillRect(0, 0, n, n); x.setTransform(n / (2 * yari), 0, 0, -n / (2 * yari), n / 2, n / 2);
     for (const k of [1, 0]) for (const [p, dis] of this.v.su) { if (dis !== k) continue; const q = ikili(p); if (k && Math.min(...q.map((a) => this.ham(...a))) > 7) continue; x.beginPath(); q.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.closePath(); x.fillStyle = k ? "#fff" : "#000"; x.fill(); }
+    // Aynı resmin yeşili orman ve yeşil alan, mavisi yerleşim: uzak arazinin gölgelendiricisi okur (kırmızı, yani su değişmez)
+    const yol = (p) => { for (let i = 0; i < p.length; i += 2) i ? x.lineTo(p[i], p[i + 1]) : x.moveTo(p[i], p[i + 1]); x.closePath(); }; x.globalCompositeOperation = "lighter"; x.lineJoin = "round";
+    for (const [p, o] of this.v.uzakYesil) { x.beginPath(); yol(p); x.fillStyle = o ? "#00ff00" : "#000000"; x.fill(); } for (const [k, p] of this.v.alan) if (k === "orman") { x.beginPath(); yol(p); x.fillStyle = "#00ff00"; x.fill(); }
+    x.beginPath(); for (const b of this.v.uzakBina) yol(b[1]); for (const b of this.v.bina) yol(b.p); x.fillStyle = x.strokeStyle = "#0000ff"; x.fill(); x.globalAlpha = 0.5; for (const w of [34, 14]) { x.lineWidth = w; x.stroke(); }
     return c;
   }
 
@@ -524,7 +529,12 @@ export class Sehir {
     }
     // Uzak ormanlar
     const { yari } = this.v.arazi, O = this.v.uzakYesil.filter((a) => a[1]).map((a) => ikili(a[0])), ak = O.map((p) => Math.abs(alan(p))), T = ak.reduce((a, b) => a + b, 0);
-    O.forEach((p, i) => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [a, b] of p) { x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); } const n = Math.min(ak[i] / 95, (7500 * ak[i]) / T); for (let k = 0, d = 0; k < n && d < n * 8; d++) { const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0); if (Math.max(Math.abs(x), Math.abs(y)) < R || Math.hypot(x, y) > yari * 0.97 || !icinde(p, x, y) || this.suda(x, y)) continue; A.uzak.push([x, y, 0.8 + r() * 0.7]); k++; } });
+    // Öbek öbek ve karışık boyda: sık yerde büyük ağaçlar, kenarda seyrek ve bodur; yakın yamaçlar daha sık (uzağını gölgelendirici çizer)
+    const ur = rasgele(311), kar = (a, b) => { const q = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return q - Math.floor(q); }, gur = (x, y) => { const i = Math.floor(x), j = Math.floor(y), a = yumusak(0, 1, x - i), b = yumusak(0, 1, y - j), u = kar(i, j), v = kar(i, j + 1); return (u + (kar(i + 1, j) - u) * a) * (1 - b) + (v + (kar(i + 1, j + 1) - v) * a) * b; };
+    O.forEach((p, i) => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [a, b] of p) { x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); } const n = Math.min(ak[i] / 95, (7500 * ak[i]) / T); for (let k = 0, d = 0; k < n && d < n * 9; d++) { const x = x0 + ur() * (x1 - x0), y = y0 + ur() * (y1 - y0), q = Math.hypot(x, y), g = gur(x / 85, y / 85) * 0.6 + gur(x / 24 + 9, y / 24) * 0.4, s = ur(); if (Math.max(Math.abs(x), Math.abs(y)) < R || q > yari * 0.97 || s > yumusak(0.3, 0.62, g) * (q < 1300 ? 1 : 0.55) + 0.04 || !icinde(p, x, y) || this.suda(x, y)) continue; A.uzak.push([x, y, 0.5 + yumusak(0.35, 0.75, g) * 0.55 + ur() * ur() * 0.6]); k++; } });
+    // Nemli iklimde (Karadeniz) haritada çizilmemiş yamaçlar da ağaçlıktır: yerleşim, yol ve su dışında, eğimli yerde öbekler
+    if (iklim(this.t.il).bit[0] > 0.9) { this.suda(0, 0); const son = Math.min(7500, A.uzak.length + (this.cep ? 700 : this.hafif ? 1000 : 2400)), yerlesim = (x, y) => this.suV[(sinir(((yari - y) / (2 * yari)) * 1024 | 0, 0, 1023) * 1024 + sinir(((x + yari) / (2 * yari)) * 1024 | 0, 0, 1023)) * 4 + 2] > 40;
+      for (let d = 0; d < 24000 && A.uzak.length < son; d++) { const f = ur() * 6.283, q = 135 + 1345 * ur() ** 1.4, x = Math.cos(f) * q, y = Math.sin(f) * q, g = gur(x / 95, y / 95) * 0.6 + gur(x / 26 + 9, y / 26) * 0.4, k = this.yerde(x, y); if (ur() > yumusak(0.36, 0.6, g) || (k && k !== 4) || this.bina(x, y) || yerlesim(x, y) || this.suda(x, y) || Math.hypot(this.ham(x + 15, y) - this.ham(x - 15, y), this.ham(x, y + 15) - this.ham(x, y - 15)) < 3.6) continue; A.uzak.push([x, y, 0.5 + yumusak(0.4, 0.75, g) * 0.5 + ur() * ur() * 0.55]); } }
     // Hareketli araçların güzergâhları
     const hat = this.yollar.filter((y) => /primary$|secondary$|tertiary$|trunk$/.test(y.tur) && !y.alan).map((y) => { let L = 0; const s = [0]; for (let i = 1; i < y.p.length; i++) s.push((L += Math.hypot(y.p[i][0] - y.p[i - 1][0], y.p[i][1] - y.p[i - 1][1]))); return { p: y.p, s, L, en: y.en }; }).filter((h) => h.L > 45);
     // Otlar: türbeye yakın yerde sık, uzaklaştıkça seyrek gerçek ot sapları

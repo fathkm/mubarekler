@@ -22,7 +22,7 @@ const IL = {
 export const iklim = (il) => IKLIM[Object.keys(IL).find((k) => IL[k].split(" ").includes(il)) || "ic"];
 export const araziBilgi = (il) => { const q = iklim(il); return { uBit: { value: new THREE.Vector4(...q.bit) }, uKuru: { value: L(q.kuru) }, uTop: { value: L(q.top) }, uKaya: { value: L(q.kaya) }, uYes: { value: L(q.yes) }, uOrm: { value: L(q.orm) } }; };
 
-// main'den önceye girer. AR_GOLGE tanımlıysa ağaçların yere düşen gölgesi de hesaplanır (telefonda kapalı). su: su/orman/yerleşim maskesi (r su, g orman, b yerleşim), uy: uydunun rengi, uv: uydu geldi mi
+// main'den önceye girer. AR_GOLGE tanımlıysa ağaçların yere düşen gölgesi de hesaplanır (hafif düzende ve telefonda kapalı). su: su/orman/yerleşim maskesi (r su, g orman, b yerleşim), uy: uydunun rengi, uv: uydu geldi mi
 export const ARAZI = `
 uniform vec4 uBit; uniform vec3 uKuru,uTop,uKaya,uYes,uOrm;
 vec3 arH(vec2 p){ vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)); q+=dot(q,q.yxz+33.33); return fract((q.xxy+q.yzz)*q.zyx); }

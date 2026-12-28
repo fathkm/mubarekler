@@ -1,0 +1,21 @@
+// Eyyüp Nebi köyündeki Hz. Eyyûb Türbesi: renkler ve kaplamalar (tamamı çizim). Renkler Commons fotoğrafından ölçüldü (Ramazan B., 2010, CC BY 3.0).
+import { doku } from "./dokular.js";
+import { isle, unutulacak } from "./foto.js";
+import { blok } from "./bursa-ortak.js";
+import { malzemeler, cz, leke, renk } from "./barok-ortak.js";
+
+export const TAS = [0.84, 0.67, 0.5], OYM = [0.74, 0.57, 0.42], BAZ = [0.065, 0.082, 0.115], AHS = renk("#96501f"), GUM = renk("#b9bcb8"), KAP = [0.56, 0.47, 0.39], ZEM = [1.12, 1.02, 0.92];
+// Kubbe saçı: pas lekeleri aşağı akar
+const sac = () => cz(512, 512, "#5a4842", (x, w, h, r) => { leke(x, w, h, 71, 0.5, "136,108,92", "34,22,19"); for (let i = 0; i < 520; i++) { const X = r() * w, Y = r() * h, l = 20 + r() * 150; x.strokeStyle = `rgba(${["96,56,40", "70,44,38", "165,140,126", "52,40,40"][(r() * 4) | 0]},${0.08 + r() * 0.26})`; x.lineWidth = 1 + r() * 5; for (const v of [0, -h]) { x.beginPath(); x.moveTo(X, Y + v); x.lineTo(X + (r() - 0.5) * 5, Y + v + l); x.stroke(); } } }, 1310);
+const zemin = () => cz(1024, 1024, "#77716f", (x, w, h, r) => { const n = 14, e = h / n; for (let j = 0; j < n; j++) { let X = 0; const L = []; while (X < w - 60) { const l = 70 + r() * 90; L.push(l); X += l; } const k = w / X; X = 0; for (const l of L) { x.fillStyle = ["#a09894", "#958e8b", "#aca39d", "#a89a90", "#8d8886", "#b0a49b"][(r() * 6) | 0]; x.fillRect(X + 2, j * e + 2, l * k - 4, e - 4); X += l * k; } } leke(x, w, h, 33, 0.3); }, 77);
+// Kapı üstündeki sarı levha: yazı fotoğrafta okunur
+const levha = () => cz(384, 288, "#1d1a14", (x, w, h) => { x.fillStyle = "#d9c668"; x.beginPath(); x.roundRect(16, 16, w - 32, h - 32, 26); x.fill(); x.strokeStyle = "#6b5f2a"; x.lineWidth = 4; x.stroke(); x.fillStyle = "#1c1a12"; x.textAlign = "center"; x.textBaseline = "middle"; for (const [t, y, b] of [["EYYÜP NEBİ TÜRBESİ", 116, 34], ["TOMB OF PROPHET EYYÜP", 178, 30]]) { x.font = `700 ${b}px Arial, sans-serif`; x.fillText(t, w / 2, y, w - 66); } });
+// Oyma kuşak: yan yana yaprak ve inci dizisi
+const oyma = () => cz(512, 128, "#8a6f59", (x, w, h) => { for (let i = 0; i < 16; i++) { const X = i * 32 + 16; for (const [c, k] of [["#4f3a2b", 1.14], ["#d3b397", 1], ["#a78468", 0.55]]) { x.fillStyle = c; x.beginPath(); x.moveTo(X, 20); x.quadraticCurveTo(X + 17 * k, 52, X, 20 + 62 * k); x.quadraticCurveTo(X - 17 * k, 52, X, 20); x.fill(); } } x.fillStyle = "#c9a88b"; x.fillRect(0, 0, w, 14); x.fillRect(0, 88, w, 6); for (let i = 0; i < 32; i++) { x.fillStyle = "#cfae92"; x.beginPath(); x.arc(i * 16 + 8, 108, 6.5, 0, 7); x.fill(); } });
+const ibre = () => cz(256, 256, "#3a4a26", (x, w, h, r) => { for (let i = 0; i < 1500; i++) { x.strokeStyle = ["#25381a", "#506b33", "#6b8544", "#33491f"][(r() * 4) | 0]; x.lineWidth = 2 + r() * 2; const X = r() * w, Y = r() * h, t = r() * 6.3, l = 6 + r() * 14; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + l * Math.cos(t), Y + l * Math.sin(t)); x.stroke(); } });
+
+let onb = null; unutulacak(() => (onb = null));
+export function etMalzeme(cep) {
+  if (onb) return onb; const { Y, tek, M } = malzemeler(cep, { tas: { sira: 13, yas: 0.2 } }), n = cep ? 512 : 1024, t1 = doku(blok(1381, ["#d2b190", "#c8a686", "#d9ba9b", "#cda988", "#c5a88f", "#d5b593"], { sira: 16, w0: 0.38, w1: 0.82, derz: "#f0dfcb", dg: 4, yas: 0.26, n })), t2 = doku(blok(1382, ["#d0af90", "#ccab8d", "#d4b394"], { sira: 1, w0: 3.9, w1: 4.1, derz: "#d0af90", dg: 0, yas: 0.34, n: 512 })), pu = (m, b, k = {}) => isle(m, "puruzlu", { uv: [4, 4], guc: 0.5, kabart: b, doy: 0.08, buyut: 0.7, ...k });
+  return (onb = { ...M, etTas: pu(Y({ map: t1, roughness: 0.92 }), 0.8), etDuz: pu(Y({ map: t2, roughness: 0.92 }), 0.8), etSac: Y({ map: doku(sac()), roughness: 0.62, metalness: 0.35 }), etZemin: pu(Y({ map: doku(zemin()), roughness: 0.9 }), 0.5, { dik: false }), etLevha: Y({ map: tek(levha(), true), roughness: 0.4 }), etOyma: Y({ color: "#e8d6c4", map: doku(oyma()), roughness: 0.92 }), etAhsap: isle(Y({ map: t2, roughness: 0.42 }), "ahsap", { uv: [2, 2], guc: 0.55, kabart: 0.3, doy: 0.1 }), etCam: Y({ color: "#262625", roughness: 0.4, metalness: 0 }), etMaden: Y({ roughness: 0.3, metalness: 0.75 }), etKumas: Y({ roughness: 0.95 }), etIbre: Y({ map: doku(ibre()), roughness: 0.95 }) });
+}

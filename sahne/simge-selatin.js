@@ -2,14 +2,15 @@
 // Dayanak: yer, yön, oturum ve avlu OpenStreetMap; kat düzeni, pencere, şerefe sayısı ve minare biçimi Wikimedia Commons fotoğraflarından. Yeni Cami'nin ölçüleri sitedeki elle modelden (turhan-cevre.js) alındı ki iki sahnede aynı görünsün.
 // Fatih'in yükseklikleri fotoğraf oranından tahmindir: ana kubbe çapı 19 m, tepesi 43, minare ucu 69, avlu duvarı 12 m. Avlu revaklarının derinliği ve arka cephe pencereleri tahmin. İç mekân yoktur; kitabe yerleri düz bırakılır.
 // Eksenler: x avludan kıbleye, y kuzeydoğuya.
-import { simgeAg, CAMI, rk, kar, cok, dk, ofset } from "./simge-yap.js";
+import { rk, kar, cok, dk, ofset } from "./simge-yap.js";
 import { medreseTakim } from "./simge-medrese.js";
+import { tasTakim, tasAg } from "./simge-tas.js";
 
 const PI = Math.PI, DIP = -9, AK = [0.9, 0.885, 0.845], KUR = [0.8, 0.82, 0.84], BIR = [1, 1, 1], PET = rk("#7a766d"), KOYU = rk("#2b2c2c"), KAPI = rk("#4a3627"), AHS = rk("#6b4a34"), ALT = rk("#d9a02a"), GOL = [0.52, 0.49, 0.45], F = 0.5;
 const dizi = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 
 function merkezi({ yakin, sade, sahne }, c) {
-  const t = medreseTakim(yakin, sade), { S, K, D, yuz, uc, yan, kapak, kutu, silme, sacak, at, delikli, kusak, kemerli, torna, kubbe, alem, kubbeli, minare, orgu, serit } = t, nk = yakin ? 1 : 0, { TAS, TAS2, m0, hx, hy, HB } = c, [mx, my] = m0;
+  const ac = !!c.orgu && (yakin || (!!sahne.cep && !sade)), t = tasTakim(medreseTakim(yakin, sade), c.orgu, ac), { S, K, D, yuz, uc, yan, kapak, kutu, silme, sacak, at, delikli, kusak, kemerli, torna, kubbe, alem, kubbeli, minare, orgu, serit } = t, nk = yakin ? 1 : 0, { TAS, TAS2, m0, hx, hy, HB } = c, [mx, my] = m0;
   const kz = (k, u, v) => { const [a, b] = [[u, v], [-v, u], [-u, -v], [v, -u]][k]; return [mx + a, my + b]; }, pen = (x, y, w, h, b = 1) => [x, y, w, h, b, PET, 0.55], alt = (x, y = 1.6, w = 1.3, h = 2.2) => [x, y, w, h, 0, KOYU, 0.3], O = { d: 0.11, sira: 0.8, boy: 1.9, ic: 0.45 };
   const kuc = (p, h, r, H, kas, al = 0.6, o = {}) => kubbeli(p, h, r, H, kas, { n: yakin ? 22 : 14, k: yakin ? 6 : 4, ek: 0.3, renk: TAS, al: nk * al, alR: ALT, ...o });
 
@@ -61,7 +62,7 @@ function merkezi({ yakin, sade, sahne }, c) {
     Yk.forEach((y, i) => { const o = i === (ny + 1) / 2; kb((xi1 + x1) / 2, y, HS, o ? kr * 1.08 : kr, o ? 1.2 : 0.5); kb((x0 + xi0) / 2, y, HA, o ? kr * 1.1 : kr, o ? 1.3 : 0.55); }); for (let i = 0; i < nx; i++) for (const y of [(a0 + i0) / 2, (i1 + a1) / 2]) kb(xi0 + gx * (i + 0.5), y, HA);
     // şadırvan
     { const m = [(xi0 + xi1) / 2, yo], q = cok(m, c.avlu.sr, 8, PI / 8), h = 4.6; q.forEach((a, i) => { const b = q[(i + 1) % 8]; kemerli(S, a, b, [F, h], [[Math.hypot(b[0] - a[0], b[1] - a[1]) / 2, F + 0.02, c.avlu.sr * 0.6, 3.3, 2, null, 0]], AK, 0.25); }); torna(S, m, [[c.avlu.sr * 0.6, F], [c.avlu.sr * 0.6, 2.3], [c.avlu.sr * 0.45, 2.7]], 12, AK, { uk: 2 }); const z = ofset(q, c.avlu.ss); yan(K, z, h - 0.05, h + 0.2, KUR); kapak(K, z, h + 0.2, BIR); kubbe(m, h + 0.2, c.avlu.sr * 0.95, c.avlu.sr * 0.62, 18, 5); alem(m, h + 0.1 + c.avlu.sr * 0.62, 0.7, ALT); } }
-  c.ek?.({ ...t, kuc, alt, pen, O, nk, KUR, kz }); return simgeAg(t, sahne, ...CAMI);
+  c.ek?.({ ...t, kuc, alt, pen, O, nk, KUR, kz }); return tasAg(t, sahne, "fatih", c.orgu, ac);
 }
 
 /* ================= Yeni Cami ================= */
@@ -84,7 +85,8 @@ export function fatihCamii(o) {
   const TAS = [0.84, 0.79, 0.695], TAS2 = [0.74, 0.695, 0.61], hx = 26.4, hy = 24.2, m0 = [15.6, 0.65], HB = 18.6, P = (x, y, w = 1.35, h = 2.7, b = 1) => [x, y, w, h, b, PET, 0.55], A = (x, y = 1.6, w = 1.5, h = 2.4) => [x, y, w, h, 0, KOYU, 0.3];
   // Yan ve kıble cepheleri: üçer pencereli büyük sağır kemerler, altta dikdörtgen pencereler
   const buyuk = (x) => [[x, 9.4, 6.6, 7.6, 1, null, 0, 0, 1], P(x - 1.9, 10.6), P(x, 11.6, 1.45, 3.4), P(x + 1.9, 10.6), A(x - 1.9, 6.4), A(x, 6.4), A(x + 1.9, 6.4), A(x - 1.9, 1.7), A(x + 1.9, 1.7)], cep = (L) => [-0.375, -0.125, 0.125, 0.375].flatMap((v) => buyuk(L * (0.5 + v)));
-  return merkezi(o, { TAS, TAS2, m0, hx, hy, HB, cephe: [cep, cep, cep, (L) => dizi(8, (i) => P(((i + 0.5) * L) / 8, 14.4, 1.3, 2.6))], payanda: [[0, -22.8], [0, 0.01], [0, 22.8]], yarim: { off: 10, r: 8.6, H: 5.6, h0: 21.4, h1: 24.6 }, eks: [[18.2, -7.2, 3.4], [18.2, 7.2, 3.4]], R: 9.5, H: 6.4, kasnak: { y0: 32.4, y1: 36.2, n: 20 }, kose: [17.7, 4.2, 2.4, 2.8], kule: { u: 11.6, r: 2.25, h: 32.4, H: 1.9 }, kulecik: [[22.4, 12.6, 22, 1.5], [23.9, 23.9, 23.4, 1.95]], kemerR: [0.62, 0.36, 0.3],
+  const ORG = [{ renk: [TAS, TAS2], sira: 0.44, boy: 1.05, derz: 0.018, koyu: 0.36, yama: 7, yk: 0.35, kir: 0.16, ton: [[0.17, 0.72, 0.73, 0.76], [0.3, 0.92, 0.93, 0.95], [0.36, 1.04, 1.06, 1.12], [0.17, 1.16, 1.21, 1.33]] }]; // kesme küfeki; paylar fotoğraftan
+  return merkezi(o, { orgu: ORG, TAS, TAS2, m0, hx, hy, HB, cephe: [cep, cep, cep, (L) => dizi(8, (i) => P(((i + 0.5) * L) / 8, 14.4, 1.3, 2.6))], payanda: [[0, -22.8], [0, 0.01], [0, 22.8]], yarim: { off: 10, r: 8.6, H: 5.6, h0: 21.4, h1: 24.6 }, eks: [[18.2, -7.2, 3.4], [18.2, 7.2, 3.4]], R: 9.5, H: 6.4, kasnak: { y0: 32.4, y1: 36.2, n: 20 }, kose: [17.7, 4.2, 2.4, 2.8], kule: { u: 11.6, r: 2.25, h: 32.4, H: 1.9 }, kulecik: [[22.4, 12.6, 22, 1.5], [23.9, 23.9, 23.4, 1.95]], kemerR: [0.62, 0.36, 0.3],
     min: [[-13.6, 0.65 - 26.4], [-13.6, 0.65 + 26.4]], mn: { r: 1.95, g: 2.7, yB: 14.5, ser: [37.7, 48.7], yK: 58.4, tepe: 69.5, yiv: 0, kul: [0.86, 0.87, 0.86] }, HA: 12, avlu: { x0: -54.4, y0: -27.4, y1: 28.7, d: 7.3, n: [5, 4], HS: 13.2, sc: 7, py: 7, yk: 1, kw: 7.4, kh: 1, sr: 2.7, ss: 1.3 },
     ek: ({ S, K, D, yuz, yan, kapak, torna, kutu, delikli, kuc, sacak }) => { const { sade, yakin } = o; // yanlarda ahşap direkli, kurşun saçaklı abdest revakları; güneydoğuda hünkâr mahfili
       for (const e of [-1, 1]) { const y0 = 0.65 + e * 24.2, y1 = y0 + e * 3.4, x0 = -8, x1 = e > 0 ? 27 : 33, kt = dk(x0, x1, Math.min(y0, y1), Math.max(y0, y1)); yan(S, kt, DIP, 0.9, AK); kapak(S, kt, 0.9, TAS2); const R = [[x0 - 0.4, y1 + e * 0.9, 4.5], [x1 + 0.4, y1 + e * 0.9, 4.5], [x1 + 0.4, y0, 5.6], [x0 - 0.4, y0, 5.6]], U = e < 0 ? R : [R[1], R[0], R[3], R[2]]; yuz(K, ...U, BIR); yuz(D, ...U.map(([x, y, h]) => [x, y, h - 0.15]).reverse(), AHS); yuz(D, [U[0][0], U[0][1], 4.25], [U[1][0], U[1][1], 4.25], U[1], U[0], AHS); const n = sade ? 5 : 13; for (let i = 0; i < n; i++) torna(D, [x0 + 0.3 + ((x1 - x0 - 0.6) * i) / (n - 1), y1 - e * 0.25], [[0.13, 0.9], [0.13, 4.4]], 6, rk("#c9c0ae")); }
