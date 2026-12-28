@@ -12,7 +12,7 @@ const HEPSI = {
   "mahperi-hunat-hatun": ["mahperi-hunat", "mahperiHunat"],
   "sultan-ii-selim": ["ii-selim", "iiSelim"],
   "gomec-hatun": ["gomec-hatun", "gomecHatun"],
-  
+  "ii-serefhan": ["bitlis-ihlasiye", "bitlisIhlasiye", "BI_ODAK"], "uc-bacilar": ["bitlis-ihlasiye", "bitlisIhlasiye", "BI_ODAK"], "ziyaettin-han": ["bitlis-ihlasiye", "bitlisIhlasiye", "BI_ODAK"], "veli-semseddin-han": ["bitlis-ihlasiye", "bitlisIhlasiye", "BI_ODAK"],
   "kalender-baba": ["konya-ikili", "konyaIkili", "KI_ODAK"], "kesikbas": ["konya-ikili", "konyaIkili", "KI_ODAK"],
   "sultan-iii-murad": ["iii-murad", "iiiMurad"],
   "candarli-kara-halil-hayreddin-pasa": ["candarli", "candarli"], "sultan-i-murad": ["i-murad", "iMurad"],
@@ -66,6 +66,7 @@ const HEPSI = {
   "gazanfer-aga": ["gazanfer", "gazanfer"],
   "mahmud-pasa": ["mahmud-pasa", "mahmudPasa"],
   "husrev-pasa": ["husrev-pasa", "husrevPasa"],
+  "ismail-fakirullah": ["tillo-fakirullah", "tilloFakirullah"], "sultan-memduh": ["tillo-memduh", "tilloMemduh"],
   "kececizade-fuad-pasa": ["fuad-pasa", "fuadPasa"],
   "kara-ahmed-pasa": ["kara-ahmed", "karaAhmed"],
   "zal-mahmud-pasa-ve-sah-sultan": ["zal-mahmud", "zalMahmud"], "rustem-pasa": ["rustem", "rustemPasa"],
@@ -76,12 +77,14 @@ const HEPSI = {
   "selcuk-hatun": ["ii-bayezid", "iiBayezid", "BY_ODAK"], "mustafa-resid-pasa": ["ii-bayezid", "iiBayezid", "BY_ODAK"],
   "aynulhayat-hatun": ["laleli", "laleli", "LA_ODAK"],
   "gazi-osman-pasa": ["gazi-osman", "gaziOsman"],
+  
   "gulbahar-hatun": ["gulbahar-hatun", "gulbahar"],
   "gulbahar-hatun-ortahisar": ["trabzon-gulbahar", "trabzonGulbahar"],
   "koprulu-mehmed-pasa": ["koprulu", "koprulu"],
-  "naksidil-valide-sultan": ["naksidil", "naksidil"], "gulustu-kadinefendi": ["naksidil", "naksidil", "NV_ODAK"],
+  "mihrisah-valide-sultan": ["mihrisah", "mihrisah"], "naksidil-valide-sultan": ["naksidil", "naksidil"], "gulustu-kadinefendi": ["naksidil", "naksidil", "NV_ODAK"],
   "hatice-turhan-sultan": ["turhan", "turhan"], "sultan-v-murad": ["turhan", "turhan", "HT_ODAK"],
   "sultan-ii-murad": ["muradiye", "muradiye"], "sehzade-alaeddin": ["muradiye", "muradiye"], "gulcicek-hatun": ["gulcicek", "gulcicek"],
+  
   "uskudar-mevlevihanesi-turbesi": ["uskudar-mevlevi", "uskudarMevlevi"],
   "sehzade-ahmed": ["muradiye", "muradiye"], "sehzade-mustafa": ["muradiye", "muradiye"], "cem-sultan": ["muradiye", "muradiye"], "sehzade-mahmud-osmangazi": ["muradiye", "muradiye"], "gulruh-hatun": ["muradiye", "muradiye"], "sirin-hatun": ["muradiye", "muradiye"], "mukrime-hatun": ["muradiye", "muradiye"], "gulsah-hatun": ["muradiye", "muradiye"], "huma-hatun": ["muradiye", "muradiye"], "ebe-hatun": ["muradiye", "muradiye"], "saraylilar-turbesi": ["muradiye", "muradiye"]
 };

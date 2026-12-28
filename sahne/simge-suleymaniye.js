@@ -1,13 +1,13 @@
 // Süleymaniye Camii (Fatih, 1557), şehir simgesi: türbe sahnelerinden 100 m ile 2,6 km arasından görünen dış görünüş.
 // Dayanak: ölçüler suleymaniye-cami.js ile aynı (C. Gurlitt'in 1912 tarihli ölçekli yan cephesi, A. S. Ülgen rölövesi, OpenStreetMap); görünüş ve şerefe sayıları Wikimedia Commons fotoğraflarıyla denetlendi.
 // Haziredeki türbelerin sahneleri camiyi kendi ayrıntılı modeliyle çizer (simge.js, haric). Eksenler: (0,0) ana kubbenin altı, x kuzeydoğuya, y kıbleden avluya; q = y + 30.
-import { takim, simgeAg, rk, kar, cok, dk, ofset } from "./simge-yap.js";
+import { takim, simgeAg, CAMI, rk, kar, cok, dk, ofset } from "./simge-yap.js";
 
 const TAS = [1.02, 1.0, 0.98], TAS2 = [0.93, 0.92, 0.9], AK = [1.1, 1.08, 1.05], KUR = [0.8, 0.82, 0.84], PET = rk("#76726a"), GIR = [0.86, 0.85, 0.83], GOL = [0.52, 0.5, 0.48], KOYU = rk("#2b2c2c"), MER = rk("#d8d2c6"), ALT = rk("#d9a02a"), SAC = rk("#6b5a49");
 const Hh = 20.9, YAN = 29.9, DIS = 33.3, AV = 31, IA = 21.8, DIP = -7, HA0 = 14;
 
-export function suleymaniyeSimge({ yakin, sahne, zemin, icte }) {
-  const t = takim(), { S, K, D, yuz, uc, yan, kapak, kutu, silme, sacak, at, delikli, kusak, kemerli, torna, kubbe, alem, kubbeli } = t, nk = yakin ? 1 : 0;
+export function suleymaniyeSimge({ yakin, sade, sahne, zemin, icte }) {
+  const t = takim(sade), { S, K, D, yuz, uc, yan, kapak, kutu, silme, sacak, at, delikli, kusak, kemerli, torna, kubbe, alem, kubbeli } = t, nk = yakin ? 1 : 0;
   const Q = (s, q) => [s, q - 30], kt = (s0, s1, q0, q1) => dk(s0, s1, q0 - 30, q1 - 30), isn = (s0, s1, q0, q1, e) => (e > 0 ? kt(s0, s1, q0, q1) : kt(-s1, -s0, q0, q1));
   const yanD = (e, s, q0, q1) => (e > 0 ? [Q(s, q0), Q(s, q1), (q) => q - q0] : [Q(-s, q1), Q(-s, q0), (q) => q1 - q]); // dışa bakan yan duvar
   const pen = (x, y, w, h) => [x, y, w, h, 2, PET, 0.55], alt = (x, y, w = 1.45, h = 2.5) => [x, y, w, h, 0, KOYU, 0.25];
@@ -93,5 +93,5 @@ export function suleymaniyeSimge({ yakin, sahne, zemin, icte }) {
 
   /* --- Dış avlu duvarı: ayrıntılı alanda haritadan zaten çizilir; onun dışında kalanı burada --- */
   for (const L of [[[75, -87], [74, 16], [74, 52]], [[-69, -81], [-70, -37], [-72, 25], [-74, 108], [-74, 118]], [[-3, -99], [-32, -98], [-32, -89], [-61, -90], [-69, -81]], [[45, -91], [36, -90], [36, -99], [9, -99]]]) for (let i = 1; i < L.length; i++) { const [a, b] = [L[i - 1], L[i]], [U, n] = at(a, b), N = Math.ceil(U / 9); for (let k = 0; k < N; k++) { const x0 = (k * U) / N, x1 = ((k + 1) * U) / N, o = n((x0 + x1) / 2, 0); if (icte(o[0], o[1])) continue; const h = zemin(o[0], o[1]), p = [n(x0, 0, 0.4), n(x1, 0, 0.4), n(x1, 0, -0.4), n(x0, 0, -0.4)].map((q) => q.slice(0, 2)); kutu(S, p, h - 3, h + 3.6, TAS2, S, AK); } }
-  return simgeAg(t, sahne, "suleymaniye", "vec3(1.,.72,.38)*.36*smoothstep(-2.,4.,vG.y)*(1.-.45*smoothstep(30.,60.,vG.y))");
+  return simgeAg(t, sahne, ...CAMI);
 }
