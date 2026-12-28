@@ -5,7 +5,7 @@
 const HEPSI = {
   "sah-huban-hatun": ["sah-huban", "sahHuban"],
   "ramazan-efendi": ["ramazan-efendi", "ramazanEfendi"], "molla-lutfi": ["molla-lutfi", "mollaLutfi"], "lohusa-sultan": ["lohusa-sultan", "lohusaSultan"],
-  
+  "umur-bey": ["umur-bey", "umurBey"], "sari-saltuk": ["sari-saltuk", "sariSaltuk"], "memi-dede": ["memi-dede", "memiDede"], "seref-han": ["seref-han", "serefHan"],
   "fatma-hanim": ["fatma-hanim", "fatmaHanim"], "hasan-sezai-i-gulseni": ["hasan-sezai", "hasanSezai"], "veli-dede-edirne": ["veli-dede", "veliDede"], "beylerbeyi-sinaneddin-yusuf-pasa": ["beylerbeyi-sinan", "beylerbeyiSinan"],
   "akdede-sultan": ["akdede", "akdede"], "karacabey": ["karacabey", "karacabey"], "taceddin-sultan": ["taceddin-sultan", "taceddinSultan"], "melike-hatun": ["melike-hatun", "melikeHatun"],
   "karanlik-kumbet": ["karanlik-kumbet", "karanlikKumbet"], "yirmi-iki-sultanlar": ["yirmi-iki", "yirmiIki"],
@@ -37,10 +37,10 @@ const HEPSI = {
   "sadreddin-i-konevi": ["sadreddin-konevi", "sadreddinKonevi"],
   "selcuklu-sultanlari": ["selcuklu-sultanlari", "selcukluSultanlari"],
   "ulas-baba": ["ulas-baba", "ulasBaba"],
-  
-  
-  
-  
+  "felahoglu-nureddin": ["felahoglu", "felahoglu"],
+  "seyyid-kutbuddin": ["seyyid-kutbuddin", "seyyidKutbuddin"],
+  "karesi-bey": ["karesi-bey", "karesiBey"],
+  "nureddin-bin-sentimur": ["nureddin-sentimur", "nureddinSentimur"],
   "tacul-vezir": ["tacul-vezir", "taculVezir"],
   "seyyid-taceddin-ahmet": ["seyyid-taceddin", "seyyidTaceddin"],
   "i-izzeddin-keykavus-selcuklu": ["keykavus-konya", "keykavusKonya"],

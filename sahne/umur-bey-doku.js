@@ -1,0 +1,55 @@
+// Umur Bey Türbesi ve Camii: renkler ve kaplamalar (tamamı çizim). Renkler Commons fotoğraflarından (Mustafa Duman, CC BY 3.0; Emirhan Sağdır, CC BY-SA 4.0) ölçüldü.
+import { doku, rasgele, tuval } from "./dokular.js";
+import { isle, unutulacak } from "./foto.js";
+import { eskit, gul } from "./bursa-ortak.js";
+import { renk } from "./yapi.js";
+import { T_, D, almasik, orguMat, kabartDoku, benek, kursunCiz, eskimeMat } from "./hamza-bey-orgu.js";
+
+export const MD = 3.2, MT = 2.15; // örgü resimlerinin duvardaki boyu (metre)
+export const R = {
+  tugla: T_(["#a2664d", "#945a45", "#ad7056", "#8a5441"]), dis: T_(["#7f4f3e", "#734637", "#8a5846"]), derz: renk("#b49c87"), tas: T_(["#bfb2a4", "#b3a698", "#c9bdb0"]), tuf: T_(["#75695c", "#6a5f53", "#81756a"]),
+  kir: T_(["#9a5a47", "#a5644f", "#8f513f", "#ab6d57"]), siva: renk("#eeece6"), mer: renk("#dcd8cf"), kus: renk("#d5cfc4"), mez: T_(["#cfccc4", "#c2beb4", "#dad7cf", "#b6b1a6"]), ahsap: renk("#5b2d21"), yesil: renk("#43775a"), demir: renk("#22211f"), zemin: renk("#c9bfb0"), dip: renk("#8b7a6c"), kursun: renk("#dfe3e4"), kapi: renk("#58331f")
+};
+const TG = ["#a2664d", "#945a45", "#ad7056", "#8a5441", "#9e6149"], TUF = ["#6f6458", "#7b6f62", "#645a4f", "#857a6c", "#75695b"], ACIK = ["#c4b6aa", "#b8a99d", "#cdc0b5", "#bcaea3"], MLZ = ["#7c7166", "#8d8175", "#6d6a63", "#a08d7c", "#93806f", "#6a6057", "#a89a89"];
+const CIZ = {
+  tugla() { // ince tuğla, kalın horasan derz; arada tek tük yassı mavimsi taş
+    const n = 1024, [c, x] = tuval(n), [h, y] = tuval(n), r = rasgele(1449), K = 32, P = n / K; x.fillStyle = "#b29b86"; x.fillRect(0, 0, n, n); y.fillStyle = "#5c5c5c"; y.fillRect(0, 0, n, n);
+    for (let j = 0; j < K; j++) { let X = r() * 60; const son = X + n; while (X < son - 20) { const tas = r() < 0.035, W = Math.min(son - X, tas ? 90 + r() * 70 : 78 + r() * 44), H = P * (tas ? 0.66 : 0.5 + r() * 0.1), Y = j * P + (P - H) / 2 + (r() - 0.5) * 3, k = tas ? ["#7d8486", "#8b8d88", "#6f7678"][(r() * 3) | 0] : TG[(r() * TG.length) | 0], v = (165 + r() * 50) | 0, a = (r() - 0.5) * 0.012; for (const o of [0, -n]) { for (const [z, f] of [[x, k], [y, `rgb(${v},${v},${v})`]]) { z.save(); z.translate(X + o, Y); z.rotate(a); z.fillStyle = f; z.beginPath(); z.roundRect(0, 0, W - 8 - r() * 4, H, 3); z.fill(); z.restore(); } } X += W; } }
+    for (let i = 0; i < 1500; i++) { x.fillStyle = `rgba(${r() < 0.5 ? "70,45,36" : "236,214,200"},${0.05 + r() * 0.13})`; x.beginPath(); x.ellipse(r() * n, r() * n, 1 + r() * 7, 1 + r() * 3, r() * 3, 0, 7); x.fill(); }
+    eskit(c, x, 1450, 0.17); return [c, h]; },
+  tuf: () => almasik({ tohum: 1451, kat: 8, tasP: 0.5, tug: 3, tas: TUF, tugla: TG, derz: "#ad9480", kaba: 0.24, dikT: 0.95, w0: 88, w1: 140, delik: 3, tugK: 0.5, yakin: 0.3 }),
+  kasnak: () => almasik({ tohum: 1452, kat: 8, tasP: 0.56, tug: 2, tas: ACIK, tugla: ["#a5705f", "#9b6656", "#b07d6c"], derz: "#b89c88", kaba: 0.12, dikT: 0.9, w0: 110, w1: 170, delik: 1, tugK: 0.52 }),
+  moloz: () => almasik({ tohum: 1453, kat: 6, tasS: 2, tasP: 0.76, tug: 2, tas: MLZ, tugla: TG, derz: "#a18a78", kaba: 1, dikT: 0.12, w0: 54, w1: 130, tugK: 0.46, yakin: 0.15, cesit: 0.6 }),
+  kiremit() { const n = 256, [c, x] = tuval(n), r = rasgele(1454); x.fillStyle = "#f2eeea"; x.fillRect(0, 0, n, n); for (let i = 0; i < 500; i++) { x.fillStyle = `rgba(${r() < 0.6 ? "60,38,30" : "255,236,220"},${r() * 0.16})`; x.beginPath(); x.ellipse(r() * n, r() * n, 1 + r() * 9, 1 + r() * 4, r() * 3, 0, 7); x.fill(); } eskit(c, x, 1455, 0.3); return c; },
+  mermer() { // avlu taşı: damarsız, yağmur ve yosun lekeli mermer
+    const n = 512, [c, x] = tuval(n), r = rasgele(1458); x.fillStyle = "#e6e4de"; x.fillRect(0, 0, n, n); for (let i = 0; i < 520; i++) { x.fillStyle = `rgba(${r() < 0.6 ? "104,102,94" : "252,250,244"},${r() * 0.09})`; x.beginPath(); x.ellipse(r() * n, r() * n, 2 + r() * 30, 2 + r() * 24, r() * 3, 0, 7); x.fill(); } for (let i = 0; i < 70; i++) { const X = r() * n, Y = r() * n, g = x.createLinearGradient(0, Y, 0, Y + 130); g.addColorStop(0, `rgba(82,80,72,${r() * 0.13})`); g.addColorStop(1, "rgba(82,80,72,0)"); x.fillStyle = g; x.fillRect(X, Y, 2 + r() * 12, 130); } eskit(c, x, 1459, 0.16); return c; },
+  petek() { // alçı pencere: altıgen delikli şebeke
+    const w = 256, h = 512, [c, x] = tuval(w, h); x.fillStyle = "#edeae3"; x.fillRect(0, 0, w, h); const a = 43; for (let j = -1; j < 14; j++) for (let i = -1; i < 7; i++) { const X = i * a + (j % 2 ? a / 2 : 0), Y = j * 38 + 20, g = x.createLinearGradient(0, Y - 18, 0, Y + 18); g.addColorStop(0, "#1b2124"); g.addColorStop(1, "#39454a"); x.fillStyle = g; x.beginPath(); for (let k = 0; k < 6; k++) { const t = (k / 6) * 6.2832 + 0.5236; x.lineTo(X + 16.5 * Math.cos(t), Y + 16.5 * Math.sin(t)); } x.fill(); x.strokeStyle = "rgba(120,112,100,.5)"; x.lineWidth = 2; x.stroke(); } x.strokeStyle = "#edeae3"; x.lineWidth = 16; x.strokeRect(0, 0, w, h); return c; },
+  levha(b) { // yeşil şâhidenin altın yazılı panosu: metin okunamadığı için aynı kuşaklara kıvrık dal konur
+    const w = 384, h = 1024, [c, x] = tuval(w, h); x.fillStyle = "#1c2a22"; x.fillRect(0, 0, w, h); const A = "#d1a94a", K = 5, H = h / K; for (let j = 0; j < K; j++) dalga(x, 14, w - 14, (j + 0.5) * H, H * 0.5, 3 + ((j + (b | 0)) % 2), { dal: A, yaprak: "#dcb95f", kalin: 7 }); x.strokeStyle = A; x.lineWidth = 8; for (let j = 1; j < K; j++) { x.beginPath(); x.moveTo(0, j * H); x.lineTo(w, j * H); x.stroke(); } return c; },
+  lahit() { // çiçekli, vazolu mermer lahit yüzü: yükseklik resmi
+    const w = 1024, h = 320, [c, x] = tuval(w, h), [k, y] = tuval(w, h); x.fillStyle = "#ffffff"; x.fillRect(0, 0, w, h); y.fillStyle = "#808080"; y.fillRect(0, 0, w, h);
+    const iki = (f) => { x.save(); f(x, 0); x.restore(); y.save(); f(y, 1); y.restore(); }; iki((z, t) => { z.strokeStyle = t ? "#d8d8d8" : "rgba(92,88,80,.42)"; z.lineWidth = 6; z.strokeRect(14, 58, w - 28, h - 74); z.fillStyle = t ? "#c0c0c0" : "rgba(110,104,94,.24)"; for (let i = 0; i < 40; i++) { z.beginPath(); z.moveTo(i * 25.6, 40); z.lineTo(i * 25.6 + 12.8, 14); z.lineTo(i * 25.6 + 25.6, 40); z.fill(); } });
+    for (const X of [190, 512, 834]) iki((z, t) => { for (const [n, q, e] of [[14, 92, 24], [12, 70, 22], [8, 44, 18]]) for (let i = 0; i < n; i++) { const a = ((i + (q === 70 ? 0.5 : 0)) / n) * 6.2832; z.beginPath(); z.ellipse(X + Math.cos(a) * q * 0.72, 186 + Math.sin(a) * q * 0.72, q * 0.34, e * 0.62, a, 0, 7); z.fillStyle = t ? (q === 92 ? "#a8a8a8" : q === 70 ? "#c8c8c8" : "#f0f0f0") : "rgba(255,255,255,.5)"; z.fill(); z.strokeStyle = t ? "#707070" : "rgba(84,80,72,.5)"; z.lineWidth = 2.5; z.stroke(); } z.beginPath(); z.arc(X, 186, 9, 0, 7); z.fillStyle = t ? "#fff" : "rgba(120,114,104,.6)"; z.fill(); });
+    for (const X of [351, 673]) iki((z, t) => { z.fillStyle = z.strokeStyle = t ? "#d0d0d0" : "rgba(104,98,88,.42)"; z.beginPath(); z.ellipse(X, 262, 12, 16, 0, 0, 7); z.ellipse(X, 222, 7, 28, 0, 0, 7); z.fill(); z.lineWidth = 4; for (const a of [-0.8, -0.4, 0, 0.4, 0.8]) { z.beginPath(); z.moveTo(X, 196); z.quadraticCurveTo(X + a * 18, 150, X + a * 52, 128 + Math.abs(a) * 26); z.stroke(); z.beginPath(); z.arc(X + a * 52, 124 + Math.abs(a) * 26, 8, 0, 7); z.fill(); } });
+    return [c, k]; },
+  tabela() { const [c, x] = tuval(256, 160); x.fillStyle = "#8f9a92"; x.fillRect(0, 0, 256, 160); x.strokeStyle = "#5f6a62"; x.lineWidth = 6; x.strokeRect(6, 6, 244, 148); x.fillStyle = "#3e463f"; x.textAlign = "center"; x.font = "600 34px Georgia,serif"; x.fillText("UMUR BEY", 128, 60); x.fillText("TÜRBESİ", 128, 100); x.font = "italic 22px Georgia,serif"; x.fillText("15. yüzyıl", 128, 134); return c; },
+  bezeme() { const w = 512, h = 256, [c, x] = tuval(w, h), A = "#c9ad63"; x.fillStyle = "#25231f"; x.fillRect(0, 0, w, h); dalga(x, 26, w - 26, 128, 150, 4, { dal: A, yaprak: "#d8c07e", kalin: 6 }); x.strokeStyle = A; x.lineWidth = 12; x.strokeRect(8, 8, w - 16, h - 16); return c; },
+  pabuc() { const w = 512, h = 128, [c, x] = tuval(w, h); x.fillStyle = "#d8d4ca"; x.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { x.fillStyle = "#a9705c"; x.beginPath(); x.moveTo(i * 64 + 8, 6); x.lineTo(i * 64 + 56, 6); x.lineTo(i * 64 + 32, 120); x.fill(); } eskit(c, x, 1460, 0.15); return c; }
+};
+let onbellek = null; unutulacak(() => (onbellek = null));
+export function ubMalzeme() {
+  if (onbellek) return onbellek; const t = (c) => doku(c), tk = (c) => doku(c, { tekrar: false }), tas = (m, q = MD, o = {}) => isle(m, "tas", { uv: [q, q], guc: 0.28, kabart: 0.4, doy: 0.2, ...o }), L = CIZ.lahit();
+  return (onbellek = {
+    ubTugla: tas(orguMat(D, CIZ.tugla(), 2.6), MT), ubTuf: tas(orguMat(D, CIZ.tuf(), 3)), ubKasnak: tas(orguMat(D, CIZ.kasnak(), 2.6)), ubMoloz: tas(orguMat(D, CIZ.moloz(), 3)), ubDuz: D({ map: t(benek(1456, 0.22)), roughness: 0.95 }), ubKir: D({ map: t(CIZ.kiremit()), roughness: 0.82 }),
+    ubSiva: isle(D({ map: t(benek(1457, 0.07)), roughness: 0.92 }), "siva", { uv: [2, 2], guc: 0.3, kabart: 0.4, doy: 0.1 }), ubMer: isle(D({ map: t(CIZ.mermer()), roughness: 0.72 }), "mermer", { uv: [2, 2], guc: 0.4, kabart: 0.5, doy: 0.2 }), ubLahit: D({ map: tk(L[0]), normalMap: kabartDoku(L[1], 3), roughness: 0.75 }), ubPetek: D({ map: tk(CIZ.petek()), roughness: 0.8 }), ubYazi: D({ map: tk(CIZ.levha(0)), roughness: 0.45, metalness: 0.15 }), ubTabela: D({ map: tk(CIZ.tabela()), roughness: 0.5 }), ubBezeme: D({ map: tk(CIZ.bezeme()), roughness: 0.6 }),
+    ubPabuc: D({ map: t(CIZ.pabuc()), roughness: 0.8 }), ubAhsap: isle(D({ map: t(benek(1459, 0.14)), roughness: 0.6 }), "ahsap", { uv: [1.5, 1.5], guc: 0.5, kabart: 0.5, doy: 0.1 }), ubBoya: D({ map: t(benek(1461, 0.1)), roughness: 0.6 }), ubDemir: D({ roughness: 0.5, metalness: 0.45 }), ubKursun: D({ map: t(kursunCiz(1462)), roughness: 0.56, metalness: 0.3 }), ubCam: D({ color: "#161c1f", roughness: 0.14, metalness: 0.15 }), ubFener: D({ color: "#d9d6c8", roughness: 0.3 }), ubEski: eskimeMat(1463), ubYap: D({ roughness: 0.95 })
+  });
+}
+void gul;
+// Dalgalı dal: kuşak boyunca kıvrılan ince sap, iki yanında karşılıklı yapraklar, koyaklarda beş yapraklı küçük çiçek (çark ya da kancalı biçim yok)
+function dalga(x, x0, x1, y, q, adet, { dal, yaprak, kalin = 5 }) {
+  const L = x1 - x0, Y = (t) => y + Math.sin(t * adet * Math.PI) * q * 0.42; x.strokeStyle = dal; x.lineWidth = kalin; x.lineCap = "round"; x.beginPath(); for (let i = 0; i <= 80; i++) x[i ? "lineTo" : "moveTo"](x0 + (L * i) / 80, Y(i / 80)); x.stroke();
+  const n = adet * 4; for (let i = 1; i < n; i++) { if (i % 4 === 2) continue; const t = i / n, X = x0 + L * t; for (const s of [-1, 1]) { x.fillStyle = yaprak; x.beginPath(); x.ellipse(X, Y(t) + s * q * 0.22, q * 0.09, q * 0.2, 0, 0, 7); x.fill(); } }
+  for (let k = 0; k < adet; k++) { const X = x0 + (L * (k + 0.5)) / adet, Z = y + (k % 2 ? 1 : -1) * q * 0.42; x.fillStyle = yaprak; for (let i = 0; i < 5; i++) { const a = (i / 5) * 6.283 - 1.571; x.beginPath(); x.arc(X + Math.cos(a) * q * 0.17, Z + Math.sin(a) * q * 0.17, q * 0.12, 0, 7); x.fill(); } x.fillStyle = dal; x.beginPath(); x.arc(X, Z, q * 0.09, 0, 7); x.fill(); }
+}
