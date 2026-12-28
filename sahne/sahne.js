@@ -113,7 +113,7 @@ export class TurbeSahnesi {
   async ac(t, veri, haber = () => {}) {
     this.kapat(); const no = (this.sira = (this.sira || 0) + 1), sure = (this.sure = []), ara = async (m) => { sure.push([m, performance.now() | 0]); haber(m); await new Promise((r) => setTimeout(r, 0)); return no === this.sira; };
     if (!(await ara("Dokular"))) return false; await Promise.all([fotoYukle(), asilHazirla(t)]); if (no !== this.sira) return false;
-    const M = this.malzeme(), s = (this.sehir = Object.assign(new Sehir(veri, t), { cep: this.cep, hafif: this.hafif })), K = (this.kok = new THREE.Group()); this.lambalar = [];
+    const M = this.malzeme(), s = (this.sehir = new Sehir(veri, t, { cep: this.cep, hafif: this.hafif })), K = (this.kok = new THREE.Group()); this.lambalar = [];
     for (const m of s.kur()) if (!(await ara(m))) return false;
     if (s.asil?.icMalzeme) { try { await document.fonts.load("700 64px Amiri", "\u0627"); } catch { /* yedek yazı tipi */ } } const IM = s.asil?.icMalzeme?.() || {}; this.icAg = [];
     for (const ad of [...Object.keys(s.y), "mermer"]) if (cepheVar(ad)) { cephe(ad); if (this.cep) daralt(this.cep > 1 ? 256 : 512); if (!(await ara("Dokular"))) return false; }
@@ -136,6 +136,7 @@ export class TurbeSahnesi {
     try {
       const i = new Insanlar(this); const d = this.dag, yakin = (q) => Math.hypot(q[0] - s.merkez[0], q[1] - s.merkez[1]) < 75;
       await i.kur(s, [...["cinar", "servi", "cam"].flatMap((a) => d.agac[a] || []).filter(yakin).map((q) => [q[0], q[1], 0.75]), ...[...(s.asil?.agac || []), ...(s.ekAgac || [])].map((a) => [a[1], a[2], 0.95]), ...d.lamba.filter(yakin).map((q) => [q[0], q[1], 0.4]), ...d.araba.filter(yakin).flatMap((q) => [-1.4, 0, 1.4].map((k) => [q[0] + Math.cos(q[2]) * k, q[1] + Math.sin(q[2]) * k, 1.25]))]); if (no !== this.sira) return;
+      if (this.cep) i.g.traverse((n) => { const t = n.material?.map, r = t?.image; if (!r?.width || Math.max(r.width, r.height) <= 512) return; const k = 512 / Math.max(r.width, r.height), [c, x] = tuval(Math.round(r.width * k), Math.round(r.height * k)); x.imageSmoothingQuality = "high"; x.drawImage(r, 0, 0, c.width, c.height); t.image = c; t.needsUpdate = true; }); // telefonda kişi başı 16 MB yerine 4 MB
       const h = this.g.getRenderTarget(); this.g.setRenderTarget(this.sg.h); const der = this.g.compileAsync(i.g, this.k, this.s); this.g.setRenderTarget(h); await Promise.race([der, new Promise((r) => setTimeout(r, 8000))]); if (no !== this.sira) return;
       K.add(i.g); this.insan = i; this.golge();
     } catch (e) { console.warn("Ziyaretçiler yüklenemedi", e); }

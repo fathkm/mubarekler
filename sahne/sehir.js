@@ -81,7 +81,8 @@ const ARABA_YOLU = /motorway|trunk|primary|secondary|tertiary|residential|unclas
 
 let DESEN; // zemin desenleri türbeden türbeye değişmez
 export class Sehir {
-  constructor(v, t) {
+  constructor(v, t, { cep = 0, hafif = false } = {}) { // cep/hafif modellerden önce bilinmeli: elle modeller kurulurken okur
+    this.cep = cep; this.hafif = hafif;
     [this.v, this.simge] = simgeAl(v, t); this.t = t; this.y = {}; let s = 7; for (const c of t.id) s = (s * 31 + c.charCodeAt(0)) | 0; this.r = rasgele(s);
     this.h0 = this.ham(0, 0); this.ekAgac = []; this.lambaNok = []; this.merkez = [0, 0];
     this.bh = new Float32Array(G * G); this.yer = new Uint8Array(G * G); // yer: 1 yol, 2 kaldırım, 3 mezarlık, 4 orman, 5 çim, 6 saha/otopark
