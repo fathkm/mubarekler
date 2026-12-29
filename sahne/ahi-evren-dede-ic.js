@@ -1,0 +1,53 @@
+// Ahî Evren Dede Türbesi'nin içi: beyaz sıvalı oda, kalemişi kuşaklı kubbe, dört sanduka, kristal avize. Dayanak: Dosseman'ın iki iç fotoğrafı (Commons, CC BY-SA 4.0).
+// Fotoğraflar güney duvarını, batı köşesini ve iki sandukayı gösterir; doğu duvarı, kuzey duvarının içi ve dördüncü sandukanın örtüsü benzetmedir.
+import { cubuk } from "./hudayi.js";
+import { ag } from "./uc-kumbetler-orgu.js";
+import { icKubbe } from "./bursa-ortak.js";
+import { yayN } from "./cimcime-ortak.js";
+import { canliYap } from "./barok-ortak.js";
+import { aeMalzeme, R } from "./ahi-evren-dede-doku.js";
+import { FL, KAPI, KW, KH, PEN, PW, PY0, PY1, D4, PI, kar } from "./ahi-evren-dede.js";
+
+const XI = 3.2, YI = 2.85, HK = 4.42, QK = 2.8, B = [1, 1, 1], HB = 1.24;
+export function aeIc(S, o) {
+  const { P, W, g, r, T_: T, kmr } = o, cep = !!S.cep, { pano, yanlar, kutu } = T, Y = (ad) => S.b("icAe" + ad), F = (u, h, z = 0) => null; void F;
+  const ic = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), d = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], M = (u, h, z = 0) => W(p[0] + d[0] * u + d[1] * z, p[1] + d[1] * u - d[0] * z, FL + h); M.l = l; return M; }, G = ic([XI, -YI], [-XI, -YI]), K = ic([-XI, YI], [XI, YI]), D = ic([XI, YI], [XI, -YI]), Bt = ic([-XI, -YI], [-XI, YI]);
+  const uv1 = (x0, x1, y0, y1) => (u, h) => [(u - x0) / (x1 - x0), (h - y0) / (y1 - y0)], gk = (h) => h - FL;
+  // Zemin ve halı: çizgiler doğu batı yönünde
+  Y("Hali").dort(W(-XI, -YI, FL), W(XI, -YI, FL), W(XI, YI, FL), W(-XI, YI, FL), [-XI / 2.4, -YI / 2.4, XI / 2.4, -YI / 2.4, XI / 2.4, YI / 2.4, -XI / 2.4, YI / 2.4], B); Y("Duz").dort(W(-KAPI - KW / 2, YI, FL), W(-KAPI + KW / 2, YI, FL), W(-KAPI + KW / 2, 3.5, FL), W(-KAPI - KW / 2, 3.5, FL), [0, 0, 1, 0, 1, 1, 0, 1], kar(R.mermer, 0.75));
+  // Kuzey duvarı: iki pencere ve kapı. Dışarıdaki u batıya, içerideki u doğuya artar
+  const kx = XI - KAPI, kp = D4(kx - KW / 2, kx + KW / 2, 0, gk(KH)), pn = PEN.map((u) => kmr(XI - u - 0.05, PW + 0.16, gk(PY0), gk(PY1) + 0.05)); pano("icAeSiva", K, D4(0, K.l, 0, HK + 0.4), 0, R.siva, undefined, [kp, ...pn]); yanlar("icAeSiva", K, [[kx - KW / 2, 0], [kx - KW / 2, gk(KH)], [kx + KW / 2, gk(KH)], [kx + KW / 2, 0]], 0, -0.34, kar(R.siva, 0.85)); pano("icAeSiva", K, yayN(KW / 2 - 0.1, 0.74, gk(2.62), 0.2, 16, kx), 0.003, B); pano("icAeGun", K, yayN(KW / 2 - 0.14, 0.7, gk(2.64), 0.2, 16, kx), 0.006);
+  const penI = (M, L, x, y0, y1) => { yanlar("icAeSiva", M, [...L, L[0]], 0, -0.36, kar(R.siva, 0.9)); pano("icAeGun", M, L, -0.36); for (const [u, h, w, b] of [[x, y0, 0.06, y1 - y0], [x, y0 + 0.55, PW + 0.16, 0.06], [x, y0 + 1.1, PW + 0.16, 0.06], [x, y0, PW + 0.16, 0.07], [x - PW / 2 - 0.05, y0, 0.07, y1 - y0 - 0.5], [x + PW / 2 + 0.05, y0, 0.07, y1 - y0 - 0.5]]) kutu("icAeAhsap", M, u, h, w, b, -0.35, -0.3, R.dograma); }; PEN.forEach((u, i) => penI(K, pn[i], XI - u - 0.05, gk(PY0), gk(PY1) + 0.05));
+  { const x = [1.55, 4.15], L = x.map((q) => kmr(q, PW + 0.16, gk(PY0), gk(PY1) + 0.05)); pano("icAeSiva", D, D4(0, D.l, 0, HK + 0.4), 0, R.siva, undefined, L); L.forEach((q, i) => penI(D, q, x[i], gk(PY0), gk(PY1) + 0.05)); } pano("icAeSiva", Bt, D4(0, Bt.l, 0, HK + 0.4), 0, R.siva);
+  // Güney duvarı: basık kemerli derin niş, önünde ipe gerili krem perde
+  const nx = 2.75, nw = 1.12, N = [[nx - nw, 0], ...yayN(nw, 0.62, 1.6, 0.02, 24, nx), [nx + nw, 0]]; pano("icAeSiva", G, D4(0, G.l, 0, HK + 0.4), 0, R.siva, undefined, [N]); yanlar("icAeSiva", G, N, 0, -0.42, kar(R.siva, 0.82)); pano("icAeSiva", G, N, -0.42, kar(R.siva, 0.9)); for (const [u, c] of [[-0.5, "#5b4a56"], [0.25, "#37425c"]]) kutu("icAeDuz", G, nx + u, 1.62, 0.6, 0.07, -0.4, -0.12, c === "#5b4a56" ? [0.1, 0.07, 0.09] : [0.04, 0.06, 0.11]);
+  ag(Y("Perde"), (i, j) => { const t = i / 60, u = nx - 1.5 + t * 3.0, s = j / 10; return G(u + 0.02 * Math.sin(i), 1.62 + 0.1 * (2 * t - 1) ** 2 * 0.6 - s * (1.22 + 0.1 * Math.sin(t * PI)), 0.12 + 0.028 * Math.sin(i * 1.45) * (0.3 + s) + 0.012 * Math.sin(i * 0.6 + j)); }, 60, 10, (i, j) => kar([0.72, 0.67, 0.52], 0.9 + 0.1 * Math.sin(i * 1.45))); cubuk(S, "icAeDuz", G(nx - 1.56, 1.68, 0.12), G(nx + 1.56, 1.68, 0.12), 0.005, [0.3, 0.28, 0.24], 4);
+  // Alt duvarda leylak grisi boyalı seki
+  for (const [M, a, b] of [[G, 0, G.l], [Bt, 0, Bt.l], [D, 0, D.l], [K, 0, kx - KW / 2 - 0.02], [K, kx + KW / 2 + 0.02, K.l]]) { kutu("icAeDuz", M, (a + b) / 2, 0, b - a, 0.27, 0, 0.12, R.sup); kutu("icAeDuz", M, (a + b) / 2, 0.27, b - a, 0.03, 0, 0.13, kar(R.sup, 1.1)); }
+  // Köşe geçişleri: dörtgenden daireye içbükey yüzey
+  { const n = cep ? 48 : 96, m = 10, kn = (t) => { const c = Math.cos(t), s = Math.sin(t), q = Math.min(XI / Math.abs(c || 1e-6), YI / Math.abs(s || 1e-6)); return [c * q, s * q, q]; }, kq = Math.hypot(XI, YI); ag(Y("Siva"), (i, j) => { const t = -(i / n) * 2 * PI, [x, y, q] = kn(t), e = Math.min(1, Math.max(0, (q - YI) / (kq - YI))), h0 = HK - 1.35 * e ** 0.8, s = j / m, f = Math.sin((s * PI) / 2), z = 1 - Math.cos((s * PI) / 2), a = Math.cos(t) * QK, b = Math.sin(t) * QK; return W(x + (a - x) * z, y + (b - y) * z, FL + h0 + (HK - h0) * f); }, n, m, (i, j) => kar(R.siva, 0.97), (i, j) => [i * 0.05, j * 0.05]); }
+  // Kalemişi kuşak ve kubbe
+  { const m = P(0, 0), z = g + FL + HK, nk = 12, sg = cep ? 48 : 96, pr = [[QK, 0], [QK, 0.16], [QK - 0.02, 0.5], [QK - 0.06, 0.54], [QK - 0.09, 0.8], [QK - 0.2, HB]]; for (let j = 1; j < pr.length; j++) ag(Y("Halka"), (a, b) => { const t = -(a / sg) * 2 * PI, [q, h] = pr[j - 1 + b]; return [m[0] + q * Math.cos(t), m[1] + q * Math.sin(t), z + h]; }, sg, 1, B, (a, b) => [(a / sg) * nk, pr[j - 1 + b][1] / HB]); S.torna("icAeSiva", m, [[QK - 0.22, z + HB - 0.01]], 3); icKubbe(S, "icAeSiva", m, z + HB - 0.004, QK - 0.2, 1.62, R.siva, cep ? 40 : 64, 14); }
+  // Levhalar
+  const lev = (ad, M, x, y, w, h) => pano(ad, M, D4(x - w / 2, x + w / 2, y - h / 2, y + h / 2), 0.02, B, uv1(x - w / 2, x + w / 2, y - h / 2, y + h / 2)); lev("icAeTevhid", G, 2.95, 3.0, 2.3, 1.15); lev("icAeMuhammed", G, 1.0, 3.3, 1.02, 1.02); lev("icAeAllah", G, 4.9, 3.1, 1.02, 1.02);
+  // Sandukalar: baş uçları batıda. V(x boy, y en, h)
+  const sanduka = (cx, cy, L, w, H, { ust, bas, tas, ad }) => {
+    const V = (x, y, h) => W(cx + x, cy + y, FL + h), l = L / 2, e = w / 2, om = H * 0.72, ks = [[-e, 0], [-e, om * 0.5], [-e * 0.97, om], [0, H], [e * 0.97, om], [e, om * 0.5], [e, 0]], kv = "icAeKadife";
+    for (let i = 1; i < 7; i++) { const [a, b] = [ks[i - 1], ks[i]], n = 14; ag(S.b(kv), (u, v) => { const [p, h] = v ? b : a, x = l - (u / n) * L, k = h < 0.05 ? 0.012 * Math.sin(u * 2.4 + i) : 0; return V(x, p + Math.sign(p) * k, h); }, n, 1, kar(B, i === 1 || i === 6 ? 0.85 : 1), (u, v) => [u / 4, (i + v) * 0.6]); }
+    for (const s of [-1, 1]) for (const [i, j, k, q] of [[0, 1, 5, 6], [1, 2, 4, 5], [2, 3, 3, 4]]) { const p = [ks[i], ks[j], ks[k], ks[q]].map(([y, h]) => V(s * l, y, h)); S.b(kv).dort(...(s > 0 ? [p[0], p[3], p[2], p[1]] : p), [0, 0, 0, 0.5, 0.5, 0.5, 0.5, 0], kar(B, 0.92)); }
+    // Üst örtü: iki yana sarkar, kenarı saçaklı
+    const z = 0.012, x0 = -l + 0.34, x1 = l - 0.02, al = om * 0.42; for (const s of [-1, 1]) { const Uz = [[0, H + z], [s * (e * 0.97 + z), om + z], [s * (e + 0.02), al]], t = [Math.hypot(e, H - om), om - al], tt = t[0] + t[1], q = [1, 1 - t[0] / tt, 0]; for (let i = 1; i < 3; i++) { const A = V(x0, ...Uz[i]), D2 = V(x1, ...Uz[i]), C2 = V(x1, ...Uz[i - 1]), B2 = V(x0, ...Uz[i - 1]), Yk = S.b(ust); if (s < 0) Yk.dort(A, D2, C2, B2, [0, q[i], 1, q[i], 1, q[i - 1], 0, q[i - 1]], B); else Yk.dort(D2, A, B2, C2, [0, q[i], 1, q[i], 1, q[i - 1], 0, q[i - 1]], B); } const a = V(x0, s * (e + 0.024), al), b = V(x1, s * (e + 0.024), al), dn = (p) => [p[0], p[1], p[2] - 0.07]; S.b("icAeSacak").dort(...(s < 0 ? [dn(a), dn(b), b, a] : [dn(b), dn(a), a, b]), [0, 0, L * 2, 0, L * 2, 1, 0, 1], B); }
+    // Baş taşı ve kavuk
+    const p = P(cx - l - 0.12, cy), y = g + FL, c = bas === "t" ? R.turkuaz : kar(R.mermer, 0.95), m = bas === "t" ? "icAeDuz" : "icAeMermer"; if (tas) { S.kutu(m, p, [1, 0], y, 0.16, 0.3, H + 0.02, c); if (bas === "t") S.torna(m, p, [[0.09, H], [0.085, H + 0.1], [0.12, H + 0.12], [0.135, H + 0.16], [0.13, H + 0.3], [0.115, H + 0.37], [0.07, H + 0.42], [0.005, H + 0.43]].map(([a, h]) => [a, y + h]), 28, c); else { S.torna(m, p, [[0.09, H], [0.08, H + 0.08], [0.15, H + 0.1]].map(([a, h]) => [a, y + h]), 24, c); for (let i = 0; i < 4; i++) S.torna(m, p, [[0.15, H + 0.1 + i * 0.055], [0.162, H + 0.115 + i * 0.055], [0.162, H + 0.14 + i * 0.055], [0.15, H + 0.155 + i * 0.055]].map(([a, h]) => [a, y + h]), 28, kar(c, 0.96 + 0.04 * (i % 2))); S.torna(m, p, [[0.15, y + H + 0.315], [0.12, y + H + 0.34], [0.004, y + H + 0.345]], 24, c); } }
+    if (ad) { const q = V(-l + 0.62, e * 0.97 + 0.035, om - 0.02), up = [0, -0.1, 0.2], a = [q[0] + 0.2, q[1], q[2]], b = [q[0] - 0.2, q[1], q[2]], s = (v) => v.map((k, i) => k + up[i]); S.b(ad).dort(a, b, s(b), s(a), [0, 0, 1, 0, 1, 1, 0, 1], B); }
+  };
+  sanduka(-1.55, -0.62, 2.05, 0.92, 0.98, { ust: "icAeDal", bas: "t", tas: 1, ad: "icAeAd1" }); sanduka(1.18, -0.62, 1.95, 0.86, 0.9, { ust: "icAeAyet", tas: 1, ad: "icAeAd2" }); sanduka(1.25, -1.62, 1.8, 0.74, 0.72, { ust: "icAeAyet", ad: "icAeAd3" }); sanduka(1.25, 0.4, 1.8, 0.74, 0.72, { ust: "icAeAtlas" });
+  // Kristal avize
+  { const m = P(0.1, 0), y = g + FL + 2.75, u = (a, h) => [a, y + h], tav = g + FL + HK + HB + 1.6; cubuk(S, "icAeAltin", [...m, tav], [...m, y + 0.72], 0.008, B, 5); S.torna("icAeAltin", m, [u(0.1, 0.74), u(0.12, 0.7), u(0.12, 0.62), u(0.09, 0.6)], 20); S.torna("icAeKristal", m, [u(0.11, 0.62), u(0.15, 0.4), u(0.24, 0.16), u(0.37, 0.02)], 28, B, 1.6, 1); S.torna("icAeAltin", m, [u(0.36, 0), u(0.4, 0.02), u(0.4, 0.06), u(0.37, 0.08)], 28); S.torna("icAeKristal", m, [u(0.39, 0.01), u(0.39, -0.1), u(0.3, -0.14), u(0.3, -0.2), u(0.2, -0.25), u(0.2, -0.3), u(0.09, -0.36), u(0.02, -0.44)], 28, B, 2, 1.1); }
+  // Hoparlör, kitap rafı
+  kutu("icAeDuz", G, 5.25, 1.95, 0.24, 0.26, 0, 0.14, [0.66, 0.63, 0.57]); kutu("icAeDuz", G, 5.27, 1.99, 0.16, 0.18, 0.14, 0.145, [0.12, 0.11, 0.1]);
+}
+export function aeCanli(o, S, K, sahne) {
+  const at = (a, b, h) => { const q = o.W(a, b, h); return [q[0], q[2], -q[1]]; };
+  return canliYap(S, K, sahne, aeMalzeme(S.cep), { at, spot: [0.6, 2.2, 4.3], hedef: [0.1, -0.9, 0.9], guc: 16, isik: [["#fff3e0", [0.1, 0.3, 3.7], 7, 9], ["#eef4ff", [-1.8, 1.8, 2.6], 4, 8], ["#fff6ea", [0, 0, 5.6], 5, 8]], gun: ["icAeGun"], bas: [["icAeKristal", 0.12]], kam: [0.2, 1.4, 2.0], icerde(x, y, h) { const [a, b] = o.ab(x, y); return h > o.g && h < o.g + 7.6 && Math.abs(a) < 3.3 && Math.abs(b) < 3.1; } });
+}
