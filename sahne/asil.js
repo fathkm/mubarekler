@@ -141,7 +141,9 @@ const HEPSI = {
   "karamanoglu-ibrahim-bey": ["karamanoglu-ibrahim", "karamanogluIbrahim"],
   "kilic-ali-pasa": ["kilic-ali-pasa", "kilicAliPasa"], "burgac-hatun": ["burgac-hatun", "burgacHatun"], "gazi-iskender-pasa": ["gazi-iskender-pasa", "gaziIskenderPasa"], "veli-baba": ["veli-baba", "veliBaba"],
   "zincirkiran-mehmed-bey": ["zincirkiran", "zincirkiran"], "unsi-hasan-efendi": ["unsi-hasan", "unsiHasan"], "beyce-sultan": ["beyce-sultan", "beyceSultan"], "bala-suleyman-aga": ["bala-suleyman", "balaSuleyman"],
-  "cimcime-hatun": ["cimcime", "cimcime"], "rabia-hatun-kumbeti": ["rabia-hatun", "rabiaHatun"], "suya-kanmis-hatun": ["suya-kanmis", "suyaKanmis", "SK_ODAK"], "emir-sahap": ["suya-kanmis", "suyaKanmis", "SK_ODAK"]
+  "cimcime-hatun": ["cimcime", "cimcime"], "rabia-hatun-kumbeti": ["rabia-hatun", "rabiaHatun"], "suya-kanmis-hatun": ["suya-kanmis", "suyaKanmis", "SK_ODAK"], "emir-sahap": ["suya-kanmis", "suyaKanmis", "SK_ODAK"],
+  "muhyiddin-i-rumi": ["muhyiddin-rumi", "muhyiddinRumi"], "bostanzade-mehmed-efendi": ["bostanzade", "bostanzade"],
+  "ahi-emir-ahmet-zencani": ["ahi-emir", "ahiEmir"], "ebu-seybe-el-hudri-hazretleri": ["ebu-seybe", "ebuSeybe"]
 };
 const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"], "ishak-pasa-meram": ["sems", "semsKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler
 const yuklu = new Map();

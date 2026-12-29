@@ -1,0 +1,26 @@
+// Ahi Emir Ahmed Zencânî Kümbeti (Bayburt): renkler ve kaplamalar (tamamı çizim). Renkler Ali Osman Dilekoğlu'nun Commons'taki 2024 fotoğraflarından ölçüldü.
+import { doku, rasgele, tuval } from "./dokular.js";
+import { isle } from "./foto.js";
+import { blok, eskit } from "./bursa-ortak.js";
+import { malzeme, oymaM, yarim } from "./cimcime-ortak.js";
+import { Mt, T_ } from "./bursevi-hayrani-doku.js";
+import { renk } from "./yapi.js";
+
+export const R = {
+  tas: T_(["#c19b66", "#bc9560", "#c6a16d", "#b9915c", "#c39c69", "#c29a70"]), koyu: T_(["#ae8755", "#a88050", "#b28a5b", "#ac8661"]), acik: T_(["#cbb087", "#c4ae8b"]), derz: renk("#a08058"), cati: T_(["#dbc391", "#d5bc89", "#e0ca9b", "#d0b682", "#d8c08d"]), catiD: renk("#97805a"),
+  alem: renk("#cf9345"), demir: renk("#1b1c1e"), dograma: renk("#7a4526"), direk: renk("#a8a8a4"), eski: T_(["#c4a263", "#b99757", "#caa96c"]), toprak: renk("#b0a184"), ot: T_(["#7c8a45", "#93954f", "#b3a261", "#6a7c3c", "#c0ac6c"]), yaprak: T_(["#5f7c36", "#6f8c40", "#4f6a2e", "#82994a"])
+};
+// Kumtaşı: yumuşak, eğri damarlar, pas lekesi, ince gözenek (4 m; taş taş ayrı yere düşer)
+const kum = () => { const n = 1024, [c, x] = tuval(n), r = rasgele(1315); x.fillStyle = "#ece6da"; x.fillRect(0, 0, n, n); for (let k = 0; k < 34; k++) { const X = r() * n, Y = r() * n, q = 40 + r() * 110; for (let j = 0; j < 6; j++) { x.strokeStyle = r() < 0.6 ? `rgba(150,92,40,${0.05 + r() * 0.09})` : `rgba(255,246,226,${0.08 + r() * 0.12})`; x.lineWidth = 2 + r() * 7; x.beginPath(); x.ellipse(X, Y, q + j * 13, (q + j * 13) * 0.45, k * 0.4, 0.3, 2.6); x.stroke(); } } for (let i = 0; i < 60; i++) { const X = r() * n, Y = r() * n, q = 20 + r() * 80; const g = x.createRadialGradient(X, Y, 0, X, Y, q); g.addColorStop(0, r() < 0.5 ? "rgba(128,82,44,.16)" : "rgba(255,250,238,.2)"); g.addColorStop(1, "rgba(160,120,80,0)"); x.fillStyle = g; x.fillRect(X - q, Y - q, 2 * q, 2 * q); } for (let i = 0; i < 9000; i++) { x.fillStyle = r() < 0.55 ? "rgba(96,66,36,.16)" : "rgba(255,255,255,.15)"; x.fillRect(r() * n, r() * n, 1 + r() * 2.5, 1 + r() * 1.6); } for (let i = 0; i < 90; i++) { const X = r() * n, Y = r() * n, L = 50 + r() * 190, w = 5 + r() * 26; for (const v of [0, -n]) { const g = x.createLinearGradient(0, Y + v, 0, Y + v + L); g.addColorStop(0, "rgba(110,58,26,0)"); g.addColorStop(0.25, `rgba(110,58,26,${0.1 + r() * 0.2})`); g.addColorStop(1, "rgba(110,58,26,0)"); x.fillStyle = g; x.fillRect(X, Y + v, w, L); } } eskit(c, x, 1316, 0.22); return c; };
+const kabart = (w, h, zemin, ust, f) => { const [c, x] = tuval(w, h), [k, y] = tuval(w, h); x.fillStyle = zemin; x.fillRect(0, 0, w, h); eskit(c, x, 1317, 0.5); y.fillStyle = "#000"; y.fillRect(0, 0, w, h); x.save(); x.translate(3, 4); f(x, "rgba(70,46,20,.7)"); x.restore(); f(x, ust); { const r = rasgele(1320); for (let i = 0; i < 260; i++) { x.fillStyle = r() < 0.7 ? `rgba(74,52,26,${0.05 + r() * 0.16})` : `rgba(150,140,110,${0.06 + r() * 0.14})`; x.beginPath(); x.ellipse(r() * w, h * Math.pow(r(), 0.6), 3 + r() * 34, 2 + r() * 14, r() * 3, 0, 7); x.fill(); } } f(y, "#fff"); return [c, k]; };
+const yaprak = (x, X, Y, a, L, q) => { x.save(); x.translate(X, Y); x.rotate(a); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(L * 0.45, -q, L, 0); x.quadraticCurveTo(L * 0.45, q, 0, 0); x.fill(); x.restore(); };
+// Sandukanın yan yüzü: aslında kabartma yazı vardır; okunamadığı için yerine dalgalı dal ve üçlü yapraklar
+const dal = () => kabart(1024, 256, "#c9a663", "#d9ba7a", (x, c) => { x.strokeStyle = x.fillStyle = c; x.lineCap = "round"; x.lineWidth = 9; x.strokeRect(12, 14, 1000, 228); const Y = (X) => 128 + Math.sin((X / 1024) * 6.2832 * 3) * 44; x.lineWidth = 12; x.beginPath(); for (let X = 34; X <= 990; X += 8) X === 34 ? x.moveTo(X, Y(X)) : x.lineTo(X, Y(X)); x.stroke(); for (let i = 0; i < 6; i++) { const X = 85 + i * 170.7, s = i % 2 ? -1 : 1; for (const k of [-0.65, 0, 0.65]) yaprak(x, X, Y(X) - s * 6, -s * Math.PI / 2 * (1) + k, k ? 78 : 96, 30); } });
+// Baş taşının yüzü: sivri kemer çerçevesi ve içinde tek damla
+const kemerli = () => kabart(384, 640, "#c6a362", "#d8b977", (x, c) => { x.strokeStyle = x.fillStyle = c; x.lineWidth = 16; x.beginPath(); x.moveTo(60, 640); x.lineTo(60, 210); x.quadraticCurveTo(80, 100, 192, 52); x.quadraticCurveTo(304, 100, 324, 210); x.lineTo(324, 640); x.stroke(); x.beginPath(); x.moveTo(192, 170); x.bezierCurveTo(270, 270, 262, 360, 192, 392); x.bezierCurveTo(122, 360, 114, 270, 192, 170); x.lineWidth = 11; x.stroke(); });
+export const aeMalzeme = (cep) => malzeme("ae", cep, () => { const Y = yarim(cep); return {
+  aeKum: isle(Mt({ map: doku(Y(kum())), roughness: 0.96 }), "tas", { uv: [4, 4], guc: 0.3, kabart: 0.8, doy: 0.05 }),
+  aeDos: isle(Mt({ map: doku(Y(blok(1318, ["#b4b4b0", "#aaaba8", "#bcbcb7", "#b8a298", "#c0a59a", "#b1b0ab"], { sira: 6, w0: 0.9, w1: 1.5, derz: "#83817b", dg: 2, yas: 0.3 }))), roughness: 0.95 }), "puruzlu", { uv: [4, 4], guc: 0.35, kabart: 0.7, doy: 0.04 }),
+  aeKald: isle(Mt({ map: doku(Y(blok(1319, ["#b9b9b6", "#b1b2af", "#c1c1bd"], { sira: 8, w0: 0.7, w1: 1.0, derz: "#8c8b87", dg: 2, yas: 0.2 }))), roughness: 0.95 }), "puruzlu", { uv: [4, 4], guc: 0.3, kabart: 0.6, doy: 0.03 }),
+  aeDal: oymaM(dal(), cep, false), aeKemer: oymaM(kemerli(), cep, false), aeCam: Mt({ color: "#22272b", roughness: 0.14, metalness: 0.35 })
+}; });
