@@ -3,10 +3,10 @@
 // Yalnız açılan türbenin dosyası indirilir; hepsini birden yüklemek telefonda açılışı geciktiriyordu.
 // [dosya, işlev, odak listesi]: odak, aynı külliyedeki hangi türbeden başlanacağını söyler.
 const HEPSI = {
-  
-  
-  
-  
+  "sumbul-efendi": ["sumbul-efendi", "sumbulEfendi"],
+  "seyh-ebul-vefa": ["ebul-vefa", "ebulVefa"],
+  "seyyid-nizam": ["seyyid-nizam", "seyyidNizam"],
+  "karaca-ahmed-sultan": ["karaca-ahmed", "karacaAhmed"],
   "erzurumlu-ibrahim-hakki": ["erzurumlu-ibrahim-hakki", "ibrahimHakki"],
   "seyh-hasan-bey": ["guduk-minare", "gudukMinare"],
   "abdal-mehmed": ["abdal-mehmed", "abdalMehmed"],
@@ -147,7 +147,8 @@ const HEPSI = {
   "zincirkiran-mehmed-bey": ["zincirkiran", "zincirkiran"], "unsi-hasan-efendi": ["unsi-hasan", "unsiHasan"], "beyce-sultan": ["beyce-sultan", "beyceSultan"], "bala-suleyman-aga": ["bala-suleyman", "balaSuleyman"],
   "cimcime-hatun": ["cimcime", "cimcime"], "rabia-hatun-kumbeti": ["rabia-hatun", "rabiaHatun"], "suya-kanmis-hatun": ["suya-kanmis", "suyaKanmis", "SK_ODAK"], "emir-sahap": ["suya-kanmis", "suyaKanmis", "SK_ODAK"],
   "muhyiddin-i-rumi": ["muhyiddin-rumi", "muhyiddinRumi"], "bostanzade-mehmed-efendi": ["bostanzade", "bostanzade"],
-  "ahi-emir-ahmet-zencani": ["ahi-emir", "ahiEmir"], "ebu-seybe-el-hudri-hazretleri": ["ebu-seybe", "ebuSeybe"]
+  "ahi-emir-ahmet-zencani": ["ahi-emir", "ahiEmir"], "ebu-seybe-el-hudri-hazretleri": ["ebu-seybe", "ebuSeybe"],
+  
 };
 const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"], "ishak-pasa-meram": ["sems", "semsKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler
 const yuklu = new Map();
