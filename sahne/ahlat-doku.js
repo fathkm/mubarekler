@@ -69,9 +69,9 @@ const panolar = () => oyma(2048, 1024, (x) => {
 
 let onb = null; unutulacak(() => (onb = null));
 export function ahlatMalzeme(cep, icli = false) {
-  if (!onb) {
+  if (!onb || (icli && !onb.icAtTas)) { // içi gezilen kümbet, içi gezilmeyenden sonra açılırsa iç malzemeler eklenir
     const gz = gozenekDoku(), kc = (c) => { if (!cep) return c; const [y, x] = tuval(c.width / 2, c.height / 2); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, y.width, y.height); return y; }, K = ([c, k], t, b = 3) => Mt({ map: doku(kc(c), { tekrar: t, tam: true }), bumpMap: doku(kc(k), { renk: false, tekrar: t, tam: true }), bumpScale: b, roughness: 0.95 });
-    onb = {
+    onb ??= {
       atTas: isle(Mt({ map: gz, roughness: 0.95 }), "tas", { uv: [4, 4], guc: 0.34, kabart: 1.2, doy: 0.08, buyut: 0.6 }), atKaide: isle(Mt({ map: gz, roughness: 0.96 }), "tas", { uv: [4, 4], guc: 0.6, kabart: 1.5, doy: 0.1, buyut: 0.7 }), atDuz: isle(Mt({ map: gz }), "puruzlu", { uv: [4, 4], guc: 0.45, kabart: 0.6, doy: 0.08 }),
       atSerit: K(atlas([zincir, yildiz, rumi, burma], 1279, [3]), true, 4), atKusak: K(atlas([hasir, dugum, geo, burma], 1280, [3]), true, 5), atPano: K(panolar(), false, 4), atKara: Mt({ color: "#0f0c0a", roughness: 0.7 }), atCam: Mt({ color: "#33414a", roughness: 0.1, metalness: 0.3 }), atDemir: Mt({ roughness: 1, metalness: 0, envMapIntensity: 0.5 }), atAhsap: isle(Mt({ map: gz, roughness: 0.6 }), "ahsap", { uv: [2, 2], guc: 0.5, kabart: 0.4, doy: 0.1 }), atOt: Mt({ roughness: 1 })
     };

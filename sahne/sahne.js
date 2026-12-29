@@ -132,7 +132,7 @@ export class TurbeSahnesi {
     await foy; if (no !== this.sira) return false;
     if (s.asil?.icMalzeme) { try { await document.fonts.load("700 64px Amiri", "\u0627"); } catch { /* yedek yazı tipi */ } } const IM = s.asil?.icMalzeme?.() || {}; this.icAg = [];
     for (const ad of [...Object.keys(s.y), "mermer"]) if (cepheVar(ad)) { cephe(ad); if (this.cep) daralt(this.cep > 1 ? 256 : 512); if (!(await ara("Dokular"))) return false; }
-    for (const [ad, y] of Object.entries(s.y)) { if (!y.i.length) continue; const m = new THREE.Mesh(y.kur(), M[ad] || IM[ad] || cephe(ad)); m.castShadow = !/^(isikCam|yesilCam|camI|v[MKY]|sacakCam|icKristal|icAlev|icKure)/.test(ad); m.receiveShadow = true; if (ad.startsWith("ic")) this.icAg.push(m); K.add(m); } s.y = {};
+    for (const [ad, y] of Object.entries(s.y)) { if (!y.i.length) continue; const m = new THREE.Mesh(y.kur(), M[ad] || IM[ad] || (cepheVar(ad) ? cephe(ad) : (console.warn("malzeme yok: " + ad), M.duz))); m.castShadow = !/^(isikCam|yesilCam|camI|v[MKY]|sacakCam|icKristal|icAlev|icKure)/.test(ad); m.receiveShadow = true; if (ad.startsWith("ic")) this.icAg.push(m); K.add(m); } s.y = {};
     if (!(await ara("Zemin"))) return false; this.zeminKur(s, K); if (!(await ara("Ağaçlar"))) return false;
     const b = s.bakisBul(), d = ((s.cimenSay = this.cep > 1 ? 1500 : this.cep ? 4500 : this.hafif ? 9000 : 15000), (this.dag = s.serpistir([b.u[0], b.u[1], b.d]))); this.bitki(s, K, d); if (!(await ara("Sokak"))) return false; this.sokak(s, K, d);
     this.levhaKur(s, K); this.ic = null; if (s.asil?.icCanli) { if (!(await ara("Türbenin içi"))) return false; const n = K.children.length; this.ic = s.asil.icCanli(K, this, mergeGeometries); this.icAg.push(...K.children.slice(n).filter((q) => !q.isLight)); }

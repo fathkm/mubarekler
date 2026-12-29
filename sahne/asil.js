@@ -3,6 +3,8 @@
 // Yalnız açılan türbenin dosyası indirilir; hepsini birden yüklemek telefonda açılışı geciktiriyordu.
 // [dosya, işlev, odak listesi]: odak, aynı külliyedeki hangi türbeden başlanacağını söyler.
 const HEPSI = {
+  
+  
   "zeynelabidin": ["zeynelabidin", "zeynelabidin"],
   "koca-husrev-mehmed-pasa": ["koca-husrev", "kocaHusrev"],
   "osman-bey": ["osman-bey", "osmanBey"],
