@@ -19,7 +19,7 @@ const AP = 7.98, H = 8.95, HW = AP * Math.tan(PI / 16), C = [0, 0], WY = -4.75, 
 export function siyavusPasa(S) {
   const g = S.ham(-8, -11), W = (x, y, h) => [x, y, g + h], r = rasgele(1602), cep = !!S.cep, az = (x, y) => Math.hypot(x, y), GOV = cokgenP(C, AP / Math.cos(PI / 16), 16, PI / 16), DU = [[-12, -5.4], [-7, -5.4], [-7, -4.1], [-12, -4.1]], KM = [[-20.5, -5.1], [-12, -5.1], [-10.2, 1.2], [-20.5, 1.2]], HZ = [[1.9, -8.2], [3, -9.95], [13.4, -9.95], [13.4, -9.1], [3.4, -9.1]];
   const o = {
-    C, g, W, T: (x, y) => [x, y], merkez: [-0.6, -1.2], yari: 9, on: [-0.62, -0.78], tepe: 15.4, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, yama: { m: [0, -3], y: 21 }, icMalzeme: () => syMalzeme(S.cep), yayDar: [-15, 15],
+    C, g, W, T: (x, y) => [x, y], merkez: [-0.6, -1.2], yari: 9, on: [-0.62, -0.78], tepe: 15.4, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, yama: { m: [0, -3], y: 21 }, icMalzeme: () => syMalzeme(S.cep), yayDar: [-15, 1],
     yer: (x, y, h) => { const d = Math.hypot(Math.max(0, -22 - x, x - 16), Math.max(0, -22 - y, y - 9)), z = g - 0.04; return z + (h - z) * yum(0, 9, d); },
     serbest: (x, y) => { if (az(x, y) < 8.7) return false; if (x < -6.5 && x > -21 && y > -6.6 && y < 2) return false; if (x > 0.8 && x < 14 && y > -11 && y < -6) return false; return undefined; },
     dolu: [GOV, DU, KM, HZ], sil: (b) => { const [x, y] = b.m, z = Math.min(...b.p.map(([a, c]) => Math.hypot(a, c))); return az(x, y) < 7 || (x < 8 && x > -30 && y < -12 && z < 24); }, // caddenin karşısındaki yapı açılış bakışını kestiği için çizilmez
