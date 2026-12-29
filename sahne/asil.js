@@ -157,7 +157,8 @@ const HEPSI = {
   "ibrahim-pasa": ["ibrahim-pasa", "ibrahimPasa"],
   "guzelce-ali-pasa": ["guzelce-ali", "guzelceAliPasa"], "ferhad-pasa": ["ferhad-pasa", "ferhadPasa"], "cerrah-mehmed-pasa": ["cerrah-mehmed", "cerrahMehmed"], "koca-sinan-pasa": ["koca-sinan", "kocaSinan"],
   "sehzade-mahmud": ["sehzade-mahmud", "sehzadeMahmud"], "rum-mehmed-pasa": ["rum-mehmed", "rumMehmed"], "halil-pasa": ["halil-pasa", "halilPasa"], "bayram-pasa": ["bayram-pasa", "bayramPasa"],
-  
+  "hattat-mustafa-rakim-efendi": ["mustafa-rakim", "mustafaRakim"],
+  "haci-ahmed-pasa": ["haci-ahmed-pasa", "haciAhmedPasa"], "hubbi-hatun": ["hubbi-hatun", "hubbiHatun"], "mihrimah-sultan-camii-turbesi-uskudar": ["mihrimah-turbe", "mihrimahTurbe"], "sehzadeler-turbesi-ayasofya": ["sehzadeler-ayasofya", "sehzadelerAyasofya"]
 };
 const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"], "ishak-pasa-meram": ["sems", "semsKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler
 const yuklu = new Map();
