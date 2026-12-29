@@ -156,7 +156,7 @@ const HEPSI = {
   "destari-mustafa-pasa": ["destari-mustafa-pasa", "destariMustafaPasa"],
   "ibrahim-pasa": ["ibrahim-pasa", "ibrahimPasa"],
   "guzelce-ali-pasa": ["guzelce-ali", "guzelceAliPasa"], "ferhad-pasa": ["ferhad-pasa", "ferhadPasa"], "cerrah-mehmed-pasa": ["cerrah-mehmed", "cerrahMehmed"], "koca-sinan-pasa": ["koca-sinan", "kocaSinan"],
-  
+  "sehzade-mahmud": ["sehzade-mahmud", "sehzadeMahmud"], "rum-mehmed-pasa": ["rum-mehmed", "rumMehmed"], "halil-pasa": ["halil-pasa", "halilPasa"], "bayram-pasa": ["bayram-pasa", "bayramPasa"],
   
 };
 const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"], "ishak-pasa-meram": ["sems", "semsKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler
