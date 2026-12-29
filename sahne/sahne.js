@@ -368,7 +368,7 @@ export class TurbeSahnesi {
     if (!Y.aday && k0[0] > es) for (let u = 1, en = 0; u <= YN / 2 && !en; u++) for (const e of [-u, u]) { const a = k0[(e + YN) % YN] <= es && acikYay(k0, es, e); if (a && a[1] - a[0] >= 6) { i0 = e; en = 1; break; } } // ziyaretçinin seçtiği açı kapalıysa en yakın açık yay
     const yay = k0[(i0 + YN) % YN] <= es ? acikYay(k0, es, i0) : null, gen = yay === "tam" ? YN : yay ? yay[1] - yay[0] : 0; (Y.den ||= []).push([Y.aday, gen * (360 / YN), k0]);
     if (!Y.en || gen > Y.en.gen + 2) Y.en = { gen, yay, aday: Y.aday }; const L = [[1, 0.2], [1, 0.42], [0.78, 0.2]], sira = Y.den.length - 1;
-    if (Y.en.gen < (sira ? 12 : 8) && sira < L.length) { Y.aday = L[sira]; Y.kap = []; Y.n = 0; if (!sira) Y.gec = yay || [0, 0]; return; } // yay 40 dereceden darsa daha yüksek ya da yakın yörünge denenir
+    if (Y.en.gen < (sira ? 12 : 8) && sira < L.length && !this.sehir.asil?.yayDar) { Y.aday = L[sira]; Y.kap = []; Y.n = 0; if (!sira) Y.gec = yay || [0, 0]; return; } // yay 40 dereceden darsa daha yüksek ya da yakın yörünge denenir
     const e = Y.en; if (e.aday) { Y.R1 = Math.max(this.o.minDistance, Y.R0 * e.aday[0]); Y.f1 = Math.max(Math.min(0.35, Y.f0), Y.f0 - e.aday[1]); } Y.yay = e.yay === "tam" ? "tam" : (([a, b]) => (b - a < 3 ? [Math.min(a, -1), Math.max(b, 1)] : [a, b]))(e.yay || [0, 0]); const dar = this.sehir.asil?.yayDar; if (dar) { const y = Y.yay === "tam" ? [-YN, YN] : Y.yay; Y.yay = [Math.max(y[0], dar[0]), Math.min(y[1], dar[1])]; } this.yorBirak();
   }
   /** OrbitControls'un kendi dönüşünün hızını ayarlar: açık yayda gidip gelir, uçlarda yavaşlar */
