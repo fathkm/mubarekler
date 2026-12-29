@@ -149,6 +149,7 @@ const HEPSI = {
   "muhyiddin-i-rumi": ["muhyiddin-rumi", "muhyiddinRumi"], "bostanzade-mehmed-efendi": ["bostanzade", "bostanzade"],
   "ahi-emir-ahmet-zencani": ["ahi-emir", "ahiEmir"], "ebu-seybe-el-hudri-hazretleri": ["ebu-seybe", "ebuSeybe"],
   
+  "zenbilli-ali-efendi": ["zenbilli", "zenbilliAliEfendi"], "seyh-galib": ["seyh-galib", "seyhGalib"], "ummi-sinan": ["ummi-sinan", "ummiSinan"], "seyyid-velayet": ["seyyid-velayet", "seyyidVelayet"]
 };
 const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"], "ishak-pasa-meram": ["sems", "semsKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler
 const yuklu = new Map();
