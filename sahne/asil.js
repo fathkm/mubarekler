@@ -151,6 +151,10 @@ const HEPSI = {
   "hamdullah-el-ensari": ["hamdullah", "hamdullah"], "kab-bin-malik": ["kab-malik", "kabMalik"], "ebud-derda": ["ebud-derda", "ebudDerda"], "muhammed-el-ensari": ["muhammed-ensari", "muhammedEnsari"], "abdussadik-amir-bin-same": ["abdussadik", "abdussadik"],
   "zenbilli-ali-efendi": ["zenbilli", "zenbilliAliEfendi"], "seyh-galib": ["seyh-galib", "seyhGalib"], "ummi-sinan": ["ummi-sinan", "ummiSinan"], "seyyid-velayet": ["seyyid-velayet", "seyyidVelayet"], "molla-gurani": ["molla-gurani", "mollaGurani"], "mehmed-nasuhi": ["mehmed-nasuhi", "mehmedNasuhi"], "seyyid-seyfullah-kasim-efendi": ["seyyid-seyfullah", "seyyidSeyfullah"],
   "tuz-baba": ["tuz-baba", "tuzBaba"], "asikpasazade": ["asikpasazade", "asikpasazade"], "ahmed-pir-edirnevi": ["ahmed-pir", "ahmedPir"], "fenai-ali-efendi": ["fenai-ali", "fenaiAli"],
+  "siyavus-pasa": ["siyavus-pasa", "siyavusPasa"],
+  "kuyucu-murad-pasa": ["kuyucu-murad-pasa", "kuyucuMuradPasa"],
+  "destari-mustafa-pasa": ["destari-mustafa-pasa", "destariMustafaPasa"],
+  "ibrahim-pasa": ["ibrahim-pasa", "ibrahimPasa"],
   
 };
 const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"], "ishak-pasa-meram": ["sems", "semsKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler
