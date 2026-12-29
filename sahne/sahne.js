@@ -3,6 +3,7 @@ import { tabelaMat } from "./sokak-esya.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -67,6 +68,18 @@ function genelZiyaret(s, b) {
     { yol: [yer(g)], bak: hedef, ad: "Huzurda", yazi: kis(t.hayat?.[0] || t.ozet) },
     { yol: [yer(0), hava(0.06, b.d, b.e)], bak: tepe, ad: "Türbenin çevresi", yazi: kis(t.turbe?.[1] || t.hayat?.[1] || t.adres) }];
 }
+/* Dönüş yörüngesinin ölçümü: çember YN açıya bölünür; her açıdan YP×YP piksellik bir derinlik çizimi alınır */
+const YN = 72, YP = 64, YA = (Math.PI * 2) / YN, DON = 0.42, KENDI = new Set(["eyup-sultan", "osman-bey"]); // KENDI: dönüşünü model dosyası yönetir
+/* Kapalılık puanı; 1'in üstü kapalıdır. Türbenin önü (4'te 1; alem, direk, dal gibi yakın şeylerde 0,07), ekranın yakın bir yüzeyle dolması (0,3) ve kameraya değen yüzey (0,06) ayrı ayrı sayılır; her pikselin payı ayrı çizilir, ortalaması mipmap'in son düzeyidir; puan uS'yi aşmazsa sorgu pikseli çizilir */
+const ESIK = [1, 1.25, 1.6, 2], YOR_OLC = `uniform highp sampler2D tD; uniform mat4 uK; uniform vec4 uB; uniform vec3 uM,uE,uC,uY; uniform float uH[8];
+  void main(){ ivec2 P=ivec2(gl_FragCoord.xy); vec3 p=uK[3].xyz, c=(p-uM)*uE; float cc=dot(c,c), d=texelFetch(tD,P,0).r, uz=d>=1.?1e6:uB.z*uB.w/(uB.w-d*(uB.w-uB.z)); vec3 v=mat3(uK)*vec3(((vec2(P)+.5)/${YP}.*2.-1.)*uB.xy,-1.), w=v*uE, X=p+v*uz; vec4 k=vec4(0.);
+    float A=dot(w,w), B=dot(w,c), F=B*B-A*(cc-1.); if(F>0.&&cc>1.&&uz<(-B-sqrt(F))/A-uC.x&&length(X.xz-uM.xz)>uC.y){ k.x=1.; if(uz<uC.z*.4) k.y=1.; }
+    if(uz<1.3) k.w=1.; if(uz<uC.z*.45){ float t=clamp(dot(X.xz-p.xz,uY.xy)/uY.z,0.,6.99); int j=int(t); if(X.y>mix(uH[j],uH[j+1],t-float(j))+.8) k.z=1.; }
+    gl_FragColor=k; }`, YOR_ES = `uniform sampler2D tO; uniform float uN,uS; void main(){ vec4 k=texelFetch(tO,ivec2(0),${Math.log2(YP)}); if(max(max(k.x/.25,k.y/.07)/max(uN,.0002),max(k.z/.3,k.w/.06))>uS) discard; gl_FragColor=vec4(1.); }`;
+const sar = (a) => a - Math.PI * 2 * Math.round(a / (Math.PI * 2));
+/** i'yi içeren açık yayın iki ucu (adım olarak); çember baştan başa açıksa "tam" */
+function acikYay(k, esik, i) { const ac = (n) => k[((n % YN) + YN) % YN] <= esik; let a = i, b = i; while (b - i < YN && ac(b + 1)) b++; if (b - i >= YN - 1) return "tam"; while (ac(a - 1)) a--; return [a, b]; }
+
 export class TurbeSahnesi {
   constructor(kap, { hafif = false, cep = 0, koptu } = {}) { // cep: 1 telefon, 2 telefonda bir kez çöktüyse en hafif düzen
     this.cep = cep; hafif ||= !!cep; if (cep) fotoOlcu(cep > 1 ? 256 : 512); derinligiAc(!hafif); this.kap = kap; this.hafif = hafif; // hafif: ekran kartı belleği yetmeyen cihazlar için küçük doku ve gölge
@@ -312,7 +325,63 @@ export class TurbeSahnesi {
   }
   girisAdim(dt) {
     const g = this.gir; g.t += dt / g.sure; const x = Math.min(1, g.t), e = 1 - Math.pow(1 - x, 3.2), q = 1 - e, d = g.d + q * 400, a = g.a + q * 1.35; this.k.position.set(g.h.t.x + Math.cos(a) * d, g.h.t.y + g.y + q * 250, g.h.t.z + Math.sin(a) * d); this.k.lookAt(g.h.t);
+    if (x > 0.8 && !this.yor) { this.yorungeKur(g.h.c, g.h.t); if (this.yor) this.yor.bekle = true; }
     if (x >= 1) { this.gir = null; this.o.enabled = true; this.o.autoRotate = true; this.donHaber?.(true); }
+  }
+  /* ---- Etrafında dönüş: önü kapanan açılara girmeden ---- */
+  yorAlt(p) { const s = this.sehir; return Math.max(p.y, s.ham(p.x, -p.z) + 1.5 + (s.bina(p.x, -p.z) || 0)); } // kare() kamerayı bundan aşağı indirmez
+  yorungeKur(p, t) {
+    const s = this.sehir; if (KENDI.has(s.t.id)) return; const o = this.o, v = p.clone(); v.y = this.yorAlt(v); v.sub(t); const R = Math.max(o.minDistance, Math.min(o.maxDistance, v.length())), f = Math.min(o.maxPolarAngle, Math.acos(v.y / v.length()));
+    this.yorBirak(); this.yor = { t: t.clone(), a0: Math.atan2(v.x, v.z), b: 0, R, f, R0: R, f0: f, R1: R, f1: f, dik: this.k.aspect < 0.9, kap: [], n: 0, yon: 1, hiz: 0, aday: null, en: null, yay: null, kare: 0 };
+  }
+  /** Ölçümün çizim hedeflerini bırakır; yarım kalan ölçüm kaldığı açıdan yeniden başlar */
+  yorBirak() { const h = this.yorH; if (this.yor) this.yor.n = this.yor.kap.length; if (!h) return; this.yorH = null; const gl = this.g.getContext(); for (const w of h.sor) w.q?.forEach((q) => gl.deleteQuery(q)); h.a.depthTexture.dispose(); h.a.dispose(); h.b.dispose(); h.o.dispose(); this.yorQ.o.material.uniforms.tD.value = this.yorQ.e.material.uniforms.tO.value = null; }
+  /** Yörüngenin i. açısında kameranın yeri; binanın üstüne çıkmak gerekiyorsa true döner */
+  yorYer(Y, i, R, f, p) { const a = Y.a0 - i * YA; p.set(Y.t.x + R * Math.sin(f) * Math.sin(a), Y.t.y + R * Math.cos(f), Y.t.z + R * Math.sin(f) * Math.cos(a)); const y = this.yorAlt(p), ic = this.sehir.bina(p.x, -p.z) && y - p.y > 0.15; p.y = y; return ic; }
+  /** Karede en çok bir küçük çizim; dönüş sürerken ya da iniş biterken çalışır. Çizim yapıldıysa true döner */
+  yorOlc(ham) {
+    const Y = this.yor; if (!Y || Y.yay) return false; if (this.kip !== "kus" || this.icerde || !(this.gir || this.o.autoRotate)) { this.yorBirak(); return false; }
+    const g = this.g, gl = g.getContext(), s = this.sehir, U = THREE.WebGLRenderTarget;
+    // Sonuç piksel okunarak değil örtme sorgusuyla alınır: piksel okumak ekran kartını bekletip 60 ms takıltıyordu
+    const Q = (this.yorQ ||= (() => { // bir kez, arkada derlenir
+      const V = (value) => ({ value }), kur = (uniforms, fragmentShader) => new FullScreenQuad(new THREE.ShaderMaterial({ uniforms, depthTest: false, depthWrite: false, blending: THREE.NoBlending, vertexShader: "void main(){ gl_Position=vec4(position.xy,0.,1.); }", fragmentShader })), W = THREE.Vector3;
+      const q = { o: kur({ tD: V(null), uK: V(new THREE.Matrix4()), uB: V(new THREE.Vector4()), uM: V(new W()), uE: V(new W()), uC: V(new W()), uY: V(new W()), uH: V(new Float32Array(8)) }, YOR_OLC), e: kur({ tO: V(null), uN: V(1), uS: V(1) }, YOR_ES) }, h = new U(4, 4, { depthBuffer: false }), e = g.getRenderTarget(), son = () => { q.hazir = true; h.dispose(); };
+      g.setRenderTarget(h); Promise.all([q.o, q.e].map((w) => g.compileAsync(w._mesh, this.k))).then(son, son); g.setRenderTarget(e); return q; })());
+    if (!Q.hazir) return false; const h = (this.yorH ||= (() => { const a = new U(YP, YP, { depthTexture: new THREE.DepthTexture(YP, YP, THREE.UnsignedIntType) }); const o = new U(YP, YP, { type: THREE.HalfFloatType, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapNearestFilter }); Q.o.material.uniforms.tD.value = a.depthTexture; Q.e.material.uniforms.tO.value = o.texture; return { a, o, b: new U(1, 1, { depthBuffer: false }), k: new THREE.PerspectiveCamera(), sor: [] }; })());
+    while (h.sor.length) { const w = h.sor[0]; if (w.q) { if (!w.q.every((q) => gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE))) { if (++w.yas > 900) { Y.yay = "tam"; this.yorBirak(); } break; } w.k = ESIK.find((_, i) => gl.getQueryParameter(w.q[i], gl.QUERY_RESULT)) ?? 3; for (const q of w.q) gl.deleteQuery(q); } h.sor.shift(); Y.kap.push(w.k); }
+    if (Y.yay) return false; if (Y.kap.length >= YN) { this.yorSec(Y); return false; } if (Y.n >= YN || h.sor.length > 11 || ++Y.kare % (Y.aday ? 4 : ham < 0.022 ? 2 : 3)) return false;
+    const [dR, df] = Y.aday || [1, 0], k = h.k, m = s.merkez; k.fov = this.k.fov; k.aspect = this.k.aspect; k.near = 0.25; k.far = Y.R0 + 2 * s.yari + 6; k.updateProjectionMatrix();
+    if (this.yorYer(Y, Y.n++, Math.max(this.o.minDistance, Y.R0 * dR), Math.max(Math.min(0.35, Y.f0), Y.f0 - df), k.position)) { h.sor.push({ k: 3 }); return false; } k.lookAt(Y.t); k.updateMatrixWorld();
+    // Yalnız türbeden yakını gerekir: uzak düzlem kısadır, gök, çimen, kuş ve kişiler gizlenir. Yüzeylerin arkası da çizilir ki binanın içine giren kamera duvarı görsün
+    const giz = [this.gokK, this.cimenM, this.kus, this.insan?.g, ...this.icAg].filter((n) => n?.visible), eski = g.getRenderTarget(), gn = g.shadowMap.needsUpdate, C = gl.CULL_FACE; for (const n of giz) n.visible = false; g.shadowMap.needsUpdate = false; g.state.disable(C); const ac = gl.enable; gl.enable = function (q) { if (q !== C) ac.call(gl, q); };
+    try { g.setRenderTarget(h.a); g.clear(); g.render(this.s, k); } finally { delete gl.enable; g.state.disable(C); g.shadowMap.needsUpdate = gn; for (const n of giz) n.visible = true; }
+    const u = Q.o.material.uniforms, v = Q.e.material.uniforms, p = k.position, H = Math.max(2.4, s.tepe - s.kh), r = Math.max(1.6, s.yari * 0.85), ty = Math.tan((k.fov * Math.PI) / 360), D = Math.hypot(p.x - m[0], p.z + m[1]) || 1, x = (Y.t.x - p.x), z = (Y.t.z - p.z), l = Math.hypot(x, z) || 1; u.uK.value.copy(k.matrixWorld); u.uB.value.set(ty * k.aspect, ty, k.near, k.far); u.uM.value.set(m[0], s.kh + H / 2, -m[1]); u.uE.value.set(1 / r, 2 / H, 1 / r); u.uC.value.set(Math.max(1, s.yari * 0.2), s.yari * 1.25 + 0.5, D); u.uY.value.set(x / l, z / l, (D * 0.6) / 7);
+    for (let i = 0; i < 8; i++) { const q = i * u.uY.value.z; u.uH.value[i] = s.h(p.x + (x / l) * q, -(p.z + (z / l) * q)); }
+    v.uN.value = this.yorPay(k, u); g.setRenderTarget(h.o); Q.o.render(g); g.setRenderTarget(h.b); const q = ESIK.map((e) => { const w = gl.createQuery(); v.uS.value = e; gl.beginQuery(gl.ANY_SAMPLES_PASSED, w); Q.e.render(g); gl.endQuery(gl.ANY_SAMPLES_PASSED); return w; }); h.sor.push({ q, yas: 0 }); g.setRenderTarget(eski); return true;
+  }
+  /** Türbenin ekrandaki payı (32×32 ışınla) */
+  yorPay(k, u) { const c = k.position.clone().sub(u.uM.value).multiply(u.uE.value), cc = c.lengthSq() - 1, v = new THREE.Vector3(), N = 32; if (cc <= 0) return 1; let n = 0; for (let i = 0; i < N * N; i++) { v.set(((((i % N) + 0.5) / N) * 2 - 1) * u.uB.value.x, (((((i / N) | 0) + 0.5) / N) * 2 - 1) * u.uB.value.y, -1).applyQuaternion(k.quaternion).multiply(u.uE.value); const B = v.dot(c); if (B < 0 && B * B > v.lengthSq() * cc) n++; } return n / N / N; }
+  /** Bütün çember ölçülünce dönüş yayını seçer */
+  yorSec(Y) {
+    // Çember bitti. Açılış açısının kendi önü biraz kapalı olabilir (dal, sütun): eşik ona göre esner
+    const es = (Y.esik ??= Math.max(1, Math.min(2, Y.kap[0]))), k0 = Y.kap; let i0 = 0;
+    if (!Y.aday && k0[0] > es) for (let u = 1, en = 0; u <= YN / 2 && !en; u++) for (const e of [-u, u]) { const a = k0[(e + YN) % YN] <= es && acikYay(k0, es, e); if (a && a[1] - a[0] >= 6) { i0 = e; en = 1; break; } } // ziyaretçinin seçtiği açı kapalıysa en yakın açık yay
+    const yay = k0[(i0 + YN) % YN] <= es ? acikYay(k0, es, i0) : null, gen = yay === "tam" ? YN : yay ? yay[1] - yay[0] : 0; (Y.den ||= []).push([Y.aday, gen * (360 / YN), k0]);
+    if (!Y.en || gen > Y.en.gen + 2) Y.en = { gen, yay, aday: Y.aday }; const L = [[1, 0.2], [1, 0.42], [0.78, 0.2]], sira = Y.den.length - 1;
+    if (Y.en.gen < (sira ? 12 : 8) && sira < L.length) { Y.aday = L[sira]; Y.kap = []; Y.n = 0; if (!sira) Y.gec = yay || [0, 0]; return; } // yay 40 dereceden darsa daha yüksek ya da yakın yörünge denenir
+    const e = Y.en; if (e.aday) { Y.R1 = Math.max(this.o.minDistance, Y.R0 * e.aday[0]); Y.f1 = Math.max(Math.min(0.35, Y.f0), Y.f0 - e.aday[1]); } Y.yay = e.yay === "tam" ? "tam" : (([a, b]) => (b - a < 3 ? [Math.min(a, -1), Math.max(b, 1)] : [a, b]))(e.yay || [0, 0]); this.yorBirak();
+  }
+  /** OrbitControls'un kendi dönüşünün hızını ayarlar: açık yayda gidip gelir, uçlarda yavaşlar */
+  donus(dt) {
+    const o = this.o; o.autoRotateSpeed = DON; if (!o.autoRotate || KENDI.has(this.sehir.t.id)) { this.doner = false; return; }
+    const p = this.k.position, v = (this.yv ||= new THREE.Vector3()).copy(p); if (!this.doner) v.y = this.yorAlt(p); v.sub(o.target); const R = v.length(), f = Math.acos(v.y / R), a = Math.atan2(v.x, v.z); let Y = this.yor;
+    if (!Y || Y.dik !== this.k.aspect < 0.9 || (!this.doner && (Math.abs(R / Y.R - 1) > 0.02 || Math.abs(f - Y.f) > 0.02 || Y.t.distanceTo(o.target) > 0.1))) { this.yorungeKur(p, o.target); Y = this.yor; } if (!this.doner) Y.hiz = 0; this.doner = true;
+    Y.b += sar(Y.a0 - a - Y.b); let lo = 0, hi = 0; const y = Y.yay || Y.gec;
+    if (y === "tam") { lo = -1e9; hi = 1e9; } else if (y) { const O = ((y[0] + y[1]) / 2) * YA, T = Math.PI * 2 * Math.round((Y.b - O) / (Math.PI * 2)); lo = y[0] * YA + T; hi = y[1] * YA + T; }
+    else if (!Y.bekle) { const L = Y.kap; let n = 0; while (n < L.length && L[n] <= Math.max(1, Math.min(2, L[0]))) n++; hi = Math.max(0, n - 1) * YA; } // ölçüm sürerken yalnız açık olduğu bilinen yere kadar; açılıştan sonraki ilk birkaç saniye kamera hiç dönmez, ölçümün uzattığı kareler sezilmez
+    if (y && y !== "tam") { if (Y.b >= hi - 0.004) Y.yon = -1; else if (Y.b <= lo + 0.004) Y.yon = 1; } else Y.yon = 1;
+    const u = Y.yon > 0 ? hi - Y.b : Y.b - lo, z = y ? Math.min(0.16, (hi - lo) * 0.35) : 0.1, hd = u <= 0 ? 0 : Math.max(y ? 0.08 : 0, Math.min(Math.abs(Y.f1 - Y.f) > 0.04 ? 0.25 : 1, Math.sqrt(u / z))); Y.hiz += (Y.yon * hd - Y.hiz) * Math.min(1, dt * 1.8); if (!y && Y.b + 0.002 > hi) Y.hiz = 0; o.autoRotateSpeed = DON * Y.hiz;
+    const q = Math.min(1, dt * 0.55); Y.R += (Y.R1 - Y.R) * q; Y.f += (Y.f1 - Y.f) * q; p.set(o.target.x + Y.R * Math.sin(Y.f) * Math.sin(a), o.target.y + Y.R * Math.cos(Y.f), o.target.z + Y.R * Math.sin(Y.f) * Math.cos(a));
   }
   don(v) { if (this.kip === "yuru") this.yuru(false); if (this.kip === "ziyaret") this.ziyaretBitir(true); this.o.autoRotate = v; this.donHaber?.(v); }
   yuru(v) {
@@ -360,15 +429,15 @@ export class TurbeSahnesi {
   kare() {
     const ham = this.saat.getDelta(), dt = Math.min(ham, 0.05); this.u.uT.value += dt; if (!this.kurulu) return;
     if (this.gir) this.girisAdim(dt); else if (this.kip === "yuru") this.yuruAdim(dt); else if (this.kip === "ziyaret") this.ziyaretAdim(dt);
-    else { this.o.update(dt); const s = this.sehir, p = this.k.position, z = s.ham(p.x, -p.z) + 1.5, b = s.bina(p.x, -p.z); if (p.y < z + (b || 0)) p.y = z + (b || 0); const T = this.o.target, d = Math.hypot(T.x, T.z); if (d > R * 0.7) { T.x *= (R * 0.7) / d; T.z *= (R * 0.7) / d; } }
-    this.icKontrol(dt); if (this.icBekle && !this.gir) this.icOrtam(); if (!this.icerde) this.bitkiler?.guncelle(this.k.position); this.canlandir(this.u.uT.value, dt); this.insan?.adim(dt, this.k.position); this.e.render();
+    else { this.donus(dt); this.o.update(dt); const s = this.sehir, p = this.k.position, z = s.ham(p.x, -p.z) + 1.5, b = s.bina(p.x, -p.z); if (p.y < z + (b || 0)) p.y = z + (b || 0); const T = this.o.target, d = Math.hypot(T.x, T.z); if (d > R * 0.7) { T.x *= (R * 0.7) / d; T.z *= (R * 0.7) / d; } }
+    this.icKontrol(dt); if (this.icBekle && !this.gir) this.icOrtam(); if (!this.icerde) this.bitkiler?.guncelle(this.k.position); this.canlandir(this.u.uT.value, dt); this.insan?.adim(dt, this.k.position); this.e.render(); const yo = this.yorCiz; this.yorCiz = this.yorOlc(ham);
     // Yavaş bilgisayarda çözünürlüğü kademeli düşür
-    if (document.visibilityState === "visible" && ham < 0.5) { const o = this.olc; o.n++; o.t += ham; if (o.t > 2.5) { const f = o.n / o.t; this.fps = f; if (f < 27 && this.cimenM?.count > 1800) this.cimenM.count >>= 1; else if (f < 27 && this.oran > 0.65) { this.oran = Math.max(0.65, this.oran * 0.8); this.boyut(); } else if (f < 24 && this.sg.ao) this.sg.ao = false; else if (f < 24 && this.parla.enabled) this.parla.enabled = false; o.n = o.t = 0; } }
+    if (document.visibilityState === "visible" && ham < 0.5 && !yo) { const o = this.olc; o.n++; o.t += ham; if (o.t > 2.5) { const f = o.n / o.t; this.fps = f; if (f < 27 && this.cimenM?.count > 1800) this.cimenM.count >>= 1; else if (f < 27 && this.oran > 0.65) { this.oran = Math.max(0.65, this.oran * 0.8); this.boyut(); this.e.render(); } else if (f < 24 && this.sg.ao) this.sg.ao = false; else if (f < 24 && this.parla.enabled) this.parla.enabled = false; o.n = o.t = 0; } }
   }
   /** Ekran kartı bağlantısı koptuğunda her şeyi bırak; yerine yeni bir sahne kurulur */
   yokEt() { this.bitti = true; for (const h of this.bitkiler?.pis || []) h.dispose(); hepsiniUnut(); try { this.kapat(); } catch { /* bağlam zaten yok */ } this.boy.disconnect(); this.g.setAnimationLoop(null); this.g.dispose(); this.g.domElement.remove(); }
   kapat() {
-    this.k.clearViewOffset(); this.cimenM = null; this.zz = null; this.ic = null; this.icBekle = false; this.icerde = false; this.k.near = 0.25; this.sira = (this.sira || 0) + 1; this.g.setAnimationLoop(null); this.calisiyor = false; this.kurulu = false; this.gir = null; this.tus = {}; if (this.insan) { this.insan.g.traverse((n) => { if (n.isSkinnedMesh) n.skeleton.dispose(); }); this.insan.g.removeFromParent(); this.insan = null; } if (!this.kok) return;
+    this.yor = null; this.yorBirak(); this.k.clearViewOffset(); this.cimenM = null; this.zz = null; this.ic = null; this.icBekle = false; this.icerde = false; this.k.near = 0.25; this.sira = (this.sira || 0) + 1; this.g.setAnimationLoop(null); this.calisiyor = false; this.kurulu = false; this.gir = null; this.tus = {}; if (this.insan) { this.insan.g.traverse((n) => { if (n.isSkinnedMesh) n.skeleton.dispose(); }); this.insan.g.removeFromParent(); this.insan = null; } if (!this.kok) return;
     const tut = new Set([...(this.bitkiler?.tut() || []), ...Object.values(this.sG || {}), this.kayaG, this.otG, this.cimG]); this.bitkiler?.birak(); this.kok.traverse((n) => { if (n.isInstancedMesh) n.dispose(); if (n.geometry && !tut.has(n.geometry)) n.geometry.dispose(); }); this.s.remove(this.kok); for (const t of this.atik || []) t.dispose(); this.kok = this.sehir = null;
   }
 }

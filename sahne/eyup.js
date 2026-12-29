@@ -54,7 +54,7 @@ export function eyup(S) {
     const x = k.x - h.x, z = k.z - h.z, m = Math.atan2(o.bakis.u[0], -o.bakis.u[1]), R0 = Math.hypot(x, z);
     if (sal.a === null) { let a = (((m - Math.atan2(x, z)) % tur) + tur) % tur; if (a > tur - 0.03) a = 0; if (a > A1D) return; sal.a = a; sal.y = 1; sal.R = R0; sal.h = k.y; sal.yat = a < 0.1 && globalThis.innerWidth >= globalThis.innerHeight * 0.8 ? 1 : 0; } // çınarın önündeyse kendi dönüşü çıkarır
     const u = sal.y > 0 ? A1D - sal.a : sal.a - A0D, v = 0.044 * Math.min(1, 0.06 + u / 0.25); sal.a += sal.y * v * dt; if (sal.a >= A1D - 0.004) sal.y = -1; else if (sal.a <= 0) sal.y = 1;
-    const q = Math.max(0, Math.min(1, sal.a / 1.1)), ac = sal.yat * q * q * (3 - 2 * q), R1 = sal.R * (1 + 0.42 * ac); // yatayda alçak açılıştan uzaklaşıp yükselir: çatılar ve serviler önü kapatmaz
+    const q = Math.max(0, Math.min(1, sal.a / 0.4)), ac = sal.yat * q * q * (3 - 2 * q), R1 = sal.R * (1 + 0.42 * ac); // yatayda alçak açılıştan uzaklaşıp yükselir: çatılar ve serviler önü kapatmaz
     k.x = h.x + R1 * Math.sin(m - sal.a); k.z = h.z + R1 * Math.cos(m - sal.a); k.y = sal.h + 10 * ac; sahne.k.lookAt(h);
   }
   o.ziyaret = () => [
