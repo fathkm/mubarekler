@@ -150,6 +150,7 @@ const HEPSI = {
   "ahi-emir-ahmet-zencani": ["ahi-emir", "ahiEmir"], "ebu-seybe-el-hudri-hazretleri": ["ebu-seybe", "ebuSeybe"],
   "hamdullah-el-ensari": ["hamdullah", "hamdullah"], "kab-bin-malik": ["kab-malik", "kabMalik"], "ebud-derda": ["ebud-derda", "ebudDerda"], "muhammed-el-ensari": ["muhammed-ensari", "muhammedEnsari"], "abdussadik-amir-bin-same": ["abdussadik", "abdussadik"],
   "zenbilli-ali-efendi": ["zenbilli", "zenbilliAliEfendi"], "seyh-galib": ["seyh-galib", "seyhGalib"], "ummi-sinan": ["ummi-sinan", "ummiSinan"], "seyyid-velayet": ["seyyid-velayet", "seyyidVelayet"], "molla-gurani": ["molla-gurani", "mollaGurani"], "mehmed-nasuhi": ["mehmed-nasuhi", "mehmedNasuhi"], "seyyid-seyfullah-kasim-efendi": ["seyyid-seyfullah", "seyyidSeyfullah"],
+  "tuz-baba": ["tuz-baba", "tuzBaba"], "asikpasazade": ["asikpasazade", "asikpasazade"], "ahmed-pir-edirnevi": ["ahmed-pir", "ahmedPir"], "fenai-ali-efendi": ["fenai-ali", "fenaiAli"],
   
 };
 const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"], "ishak-pasa-meram": ["sems", "semsKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler
