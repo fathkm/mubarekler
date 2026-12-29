@@ -148,8 +148,8 @@ const HEPSI = {
   "cimcime-hatun": ["cimcime", "cimcime"], "rabia-hatun-kumbeti": ["rabia-hatun", "rabiaHatun"], "suya-kanmis-hatun": ["suya-kanmis", "suyaKanmis", "SK_ODAK"], "emir-sahap": ["suya-kanmis", "suyaKanmis", "SK_ODAK"],
   "muhyiddin-i-rumi": ["muhyiddin-rumi", "muhyiddinRumi"], "bostanzade-mehmed-efendi": ["bostanzade", "bostanzade"],
   "ahi-emir-ahmet-zencani": ["ahi-emir", "ahiEmir"], "ebu-seybe-el-hudri-hazretleri": ["ebu-seybe", "ebuSeybe"],
-  
-  "zenbilli-ali-efendi": ["zenbilli", "zenbilliAliEfendi"], "seyh-galib": ["seyh-galib", "seyhGalib"], "ummi-sinan": ["ummi-sinan", "ummiSinan"], "seyyid-velayet": ["seyyid-velayet", "seyyidVelayet"]
+  "hamdullah-el-ensari": ["hamdullah", "hamdullah"], "kab-bin-malik": ["kab-malik", "kabMalik"], "ebud-derda": ["ebud-derda", "ebudDerda"], "muhammed-el-ensari": ["muhammed-ensari", "muhammedEnsari"], "abdussadik-amir-bin-same": ["abdussadik", "abdussadik"],
+  "zenbilli-ali-efendi": ["zenbilli", "zenbilliAliEfendi"], "seyh-galib": ["seyh-galib", "seyhGalib"], "ummi-sinan": ["ummi-sinan", "ummiSinan"], "seyyid-velayet": ["seyyid-velayet", "seyyidVelayet"], "molla-gurani": ["molla-gurani", "mollaGurani"], "mehmed-nasuhi": ["mehmed-nasuhi", "mehmedNasuhi"], "seyyid-seyfullah-kasim-efendi": ["seyyid-seyfullah", "seyyidSeyfullah"]
 };
 const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"], "ishak-pasa-meram": ["sems", "semsKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler
 const yuklu = new Map();

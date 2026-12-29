@@ -80,6 +80,7 @@ const YOL = { motorway: 11, trunk: 10, primary: 9, secondary: 8, tertiary: 7, pr
 const ARABA_YOLU = /motorway|trunk|primary|secondary|tertiary|residential|unclassified|living|service|busway/;
 
 let DESEN; // zemin desenleri türbeden türbeye değişmez
+const SUR_ADI = /(^|\s)Surlar[ıi]?$/; // haritada tek parça bina olarak duran tarihî surlar
 export class Sehir {
   constructor(v, t, { cep = 0, hafif = false } = {}) { // cep/hafif modellerden önce bilinmeli: elle modeller kurulurken okur
     this.cep = cep; this.hafif = hafif;
@@ -157,7 +158,7 @@ export class Sehir {
   }
   yukseklik(b) {
     if ((b.A < 34 && b.h > 17) || b.tur === "minare") return (b.minare = 1), Math.min(b.h || 26, 76);
-    if (b.avlu) return 6.5; if (b.parcalar) return 14;
+    if (SUR_ADI.test(b.ad || "") && b.tur === "tarihi") { b.sur = 1; return 9; } if (b.avlu) return 6.5; if (b.parcalar) return 14;
     if (b.tur === "cami") return b.harim ? 14.5 : sinir(b.h && b.h < 16 ? b.h : 3.9 + Math.sqrt(b.A) * 0.36, 4.4, 15);
     if (b.tur === "turbe") return sinir(3 + Math.sqrt(b.A) * 0.32, 4, 8);
     const koy = this.t.kirsal || this.t.id === "kirklar-sultan" || this.t.id === "hz-yusa", r = this.r();
@@ -194,6 +195,18 @@ export class Sehir {
   }
 
   /* ---- Yapı parçaları ---- */
+  surCiz(b) { // arazinin eğimini izleyen, taş ve tuğla sıralı sur; üstü yıpranmış, mazgalları yer yer eksik
+    const r = rasgele(4177), H = 8.6, bol = (p) => p.flatMap((a, i) => { const c = p[(i + 1) % p.length], L = Math.hypot(c[0] - a[0], c[1] - a[1]), n = Math.max(1, Math.ceil(L / 4)); return Array.from({ length: n }, (_, k) => [a[0] + ((c[0] - a[0]) * k) / n, a[1] + ((c[1] - a[1]) * k) / n]); });
+    const kat = [["kesme", -1.6, 2.7], ["tugla", 2.7, 3.15], ["kesme", 3.15, 5.7], ["tugla", 5.7, 6.15], ["kesme", 6.15, 99]], ton = (x, y, h) => { const k = 0.84 + 0.1 * Math.sin(x * 0.31 + y * 0.17) + 0.07 * Math.sin(x * 0.11 - y * 0.43 + h * 0.6); return [k * 0.84, k * 0.79, k * 0.71]; }, tug = (k) => [k[0] * 0.8, k[1] * 0.56, k[2] * 0.47];
+    const cev = [b.p, ...(b.ic || [])].map((p) => bol(p).map((q) => ({ q, g: this.h(...q), u: H + 0.55 * Math.sin(q[0] * 0.23 + q[1] * 0.31) - (r() < 0.14 ? 0.9 * r() : 0) })));
+    for (const p of cev) { let S0 = 0; for (let i = 0; i < p.length; i++) {
+      const a = p[i], c = p[(i + 1) % p.length], L = Math.hypot(c.q[0] - a.q[0], c.q[1] - a.q[1]); if (L < 0.05) continue; const s0 = S0 / 4, s1 = (S0 + L) / 4; S0 += L;
+      for (const [ad, y0, y1] of kat) { const k = ton(...a.q, y0), ya = Math.min(y1, a.u), yc = Math.min(y1, c.u); this.b(ad).dort([...a.q, a.g + y0], [...c.q, c.g + y0], [...c.q, c.g + yc], [...a.q, a.g + ya], [s0, y0 / 4, s1, y0 / 4, s1, yc / 4, s0, ya / 4], ad === "tugla" ? tug(k) : k, y0 < 0 ? 0.6 : undefined); }
+      if (L > 1.6 && Math.hypot(...a.q) < 260 && r() > 0.34) { const w = [(c.q[0] - a.q[0]) / L, (c.q[1] - a.q[1]) / L], t = 0.5 + (r() - 0.5) * 0.2; this.kutu("kesme", [a.q[0] + w[0] * L * t - w[1] * 0.4, a.q[1] + w[1] * L * t + w[0] * 0.4], w, Math.min(a.g + a.u, c.g + c.u) - 0.3, Math.min(L * 0.6, 1.7), 0.7, 1.1 + r() * 0.9, ton(...a.q, 9)); }
+    } }
+    const V = (p) => p.map((e) => new THREE.Vector2(...e.q)), T = cev.flat(), Y = this.b("kesme");
+    for (const f of THREE.ShapeUtils.triangulateShape(V(cev[0]), cev.slice(1).map(V))) { let [a, c, e] = f.map((i) => T[i]); if ((c.q[0] - a.q[0]) * (e.q[1] - a.q[1]) - (c.q[1] - a.q[1]) * (e.q[0] - a.q[0]) < 0) [c, e] = [e, c]; const v = (n) => [...n.q, n.g + n.u], w = (n) => [n.q[0] / 4, n.q[1] / 4]; Y.dort(v(a), v(c), v(e), v(e), [...w(a), ...w(c), ...w(e), ...w(e)], [0.72, 0.73, 0.6]); }
+  }
   duvar(ad, p, y0, y1, { r = BEYAZ, kat = 4, aralik = 4, genis = 3, katYuk = 3.1, ku = 0, kv = 0, koyu = 0.62, duzAd = "siva" } = {}) {
     const n = Math.max(1, Math.round((y1 - y0) / katYuk)), Y = this.b(ad);
     for (let i = 0; i < p.length; i++) {
@@ -442,7 +455,7 @@ export class Sehir {
 
   *kur() { // parça parça kurulur, arayüz donmasın
     this.kahraman(); yield "Türbe";
-    let i = 0; for (const b of this.binalar) { if (b.minare) this.minare(b.m, this.h(...b.m), b.yuk); else if (b.tur === "cami" || b.tur === "turbe") this.cami(b); else if (b.alt > 6) continue; else this.konut(b); if (++i % 120 === 0) yield "Sokaklar"; }
+    let i = 0; for (const b of this.binalar) { if (b.minare) this.minare(b.m, this.h(...b.m), b.yuk); else if (b.tur === "cami" || b.tur === "turbe") this.cami(b); else if (b.alt > 6) continue; else if (b.sur) this.surCiz(b); else this.konut(b); if (++i % 120 === 0) yield "Sokaklar"; }
     for (const [x, y, h] of this.v.minare) if (Math.hypot(x, y) < R && !this.binalar.some((b) => b.minare && Math.hypot(b.m[0] - x, b.m[1] - y) < 6)) this.minare([x, y], this.h(x, y), sinir(h || 30, 18, 60));
     for (const [cit, H, d] of this.v.duvar) { const p = ikili(d); for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), o = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], q = Math.hypot(o[0] - this.merkez[0], o[1] - this.merkez[1]); if (L < 0.4 || Math.max(Math.abs(o[0]), Math.abs(o[1])) > R || q < this.yari + 5) continue; const n = Math.ceil(L / 8), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; for (let k = 0; k < n; k++) { const c = [a[0] + u[0] * L * ((k + 0.5) / n), a[1] + u[1] * L * ((k + 0.5) / n)], y = this.h(...c); if (cit) { if (q < 130) this.korkuluk([[c[0] - (u[0] * L) / n / 2, c[1] - (u[1] * L) / n / 2], [c[0] + (u[0] * L) / n / 2, c[1] + (u[1] * L) / n / 2]], y, 1.3, 0.34); } else { const h = sinir(H || 1.9, 0.6, 9); this.kutu("kesme", c, u, y - 1.2, L / n + 0.05, 0.42, h + 1.2); this.kutu("kesme", c, u, y + h, L / n + 0.1, 0.56, 0.1); } } } }
     for (let i = 0; i < this.v.cesme.length; i += 2) { const c = [this.v.cesme[i], this.v.cesme[i + 1]], y = this.h(...c); if (Math.hypot(...c) > R || this.bina(...c)) continue; this.kademe("mermer", c, [[1.5, y - 0.5], [1.5, y + 0.25], [1, y + 0.25], [1, y + 2.4], [1.2, y + 2.5], [1.2, y + 2.7]], 8, BEYAZ); this.kubbe(c, y + 2.7, 1.15, 0.8, 16); this.alem(c, y + 3.45, 0.4); }
