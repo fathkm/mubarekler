@@ -164,7 +164,7 @@ export function burmaliMinare(S, odak) {
 // Kümbetin kendi kaydı: aynı yapıya kümbetten başlayan ziyaret
 export const BM_ODAK = {
   "cumudar": ({ K, w, wi, g }) => ({
-    merkez: K(KB.a, KB.b), yari: 6, tepe: 12, hedefKay: K(4.2, 14.2), bakis: { u: [K(-0.7, 0.71)[0] - K(0, 0)[0], K(-0.7, 0.71)[1] - K(0, 0)[1]], e: 0.13, d: 15 }, yuru: [...K(1.6, 21.5), ...K(5, 17)],
+    merkez: K(KB.a, KB.b), yari: 6, tepe: 12, hedefKay: [0, 0], bakis: { u: [K(-0.594, 0.8)[0] - K(0, 0)[0], K(-0.594, 0.8)[1] - K(0, 0)[1]], e: 0.2, d: 20 }, yuru: [...K(1.6, 21.5), ...K(5, 17)],
     insan: () => [[...K(2.5, 20.2), g, K(5.8, 15), "dua", "amca"]],
     ziyaret: () => [
       { yol: [w(-5, 24.6, 3.2), w(-3.4, 22.6, 2.1)], bak: w(6, 15, 4.9), ad: "Cümûdâr Türbesi", yazi: "Burmalı Minare Camii'ne bitişik bu kümbet, camiyle birlikte 13. yüzyılın ortasında yapılmış sayılır. Kesme taştan sekizgen bir gövdesi ve piramit külahı vardır." },

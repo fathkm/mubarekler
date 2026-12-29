@@ -28,7 +28,7 @@ export function melikeHatun(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y); if (a > A0 - 0.22 && a < A1 + 0.2 && b > B0 - 0.22 && b < B1 + 0.2) return g - 0.09; if (a > KP[0] - 0.2 && a < KP[1] + 0.2 && b > B0 - 1 && b < 0) return Math.min(h, g - 0.12); return h; },
     dolu: [dk(MA, 3.3, MB, 4.95), dk(-3.9, MA, B1, 5.3)], engeller: [], sil: (b) => b.tur === "turbe" || (b.m[0] > -9 && b.m[0] < 4 && b.m[1] > 4 && b.m[1] < 20) || (b.m[0] > 8 && b.m[0] < 20 && b.m[1] > 0 && b.m[1] < 12.5),
     alan: [["andezitZ", dk(A0, A1, B0, B1)]], agac: [["cinar", ...K(8.0, 0.2), 0.42]],
-    bakis: { u: K(-0.87, -0.5), e: 0.1, d: 9.8 }, yuru: [...K(-9, -3), ...K(-2.7, -2.4)], icMalzeme: mhMalzeme,
+    bakis: { u: K(-0.426, -0.909), e: 0.42, d: 13 }, yuru: [...K(-9, -3), ...K(-2.7, -2.4)], icMalzeme: mhMalzeme,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a < A0 - 0.8 || a > A1 + 0.8 || b < B0 - 0.8 || b > B1 + 0.8) return undefined; if (a > KP[0] + 0.2 && a < KP[1] - 0.2 && b < 0) return true; if (!ic(a, b, -0.3)) return false; return !(a > SD[0] - 0.35 && a < SD[1] + 0.3 && b > SD[2] - 0.35 && b < SD[3] + 0.3); }, icKat: g
   };
   o.ziyaret = () => [

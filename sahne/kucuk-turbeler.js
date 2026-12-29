@@ -9,7 +9,7 @@ export function devati(S) {
     merkez: [0, 0], yari: 6.2, on: [-0.61, -0.79], duz: [9, 24], sil: (b) => b.tur === "turbe" || /Devati/.test(b.ad || ""), tepe: 7,
     dolu: [p, ccw([[-1.5, -14.6], [11.4, -26.6], [22.3, -15], [15, -8.2], [20.7, -2.1], [15.2, 3.1]])], alan: [["mezarlik", hz], ["tasZ", ccw([[-8.5, -1], [1, -8], [-1.5, -14], [-5.5, -8.5]])], ["kaldirimZ", ccw([[-8.5, 0], [-1.6, 8], [8.5, 0.6], [15, 3.6], [8, -4], [-1.5, -14], [-6, -8]])]],
     agac: [["servi", -7.5, -22, 1.15], ["servi", 0, -28, 1.25], ["servi", 7, -34, 1.1], ["servi", 17, -30, 1.2], ["servi", 27, -26, 1.1], ["servi", 24, -20, 0.95], ["cinar", 3, -23.5, 1], ["cinar", 13, -34, 1.05], ["cinar", 29, -31, 0.95], ["servi", -9.5, -17, 0.9]],
-    vakit: "ogle", bakis: { u: [-0.17, -0.985], e: 0.8, d: 27 }, yuru: [-4.6, -12.5, 1, 1],
+    vakit: "ogle", bakis: { u: [-0.982, 0.187], e: 0.28, d: 20 }, yuru: [-4.6, -12.5, 1, 1],
     yap() {
       const g = S.h(0, 0) + 0.25, bz = "#efe9dc"; temel(S, "kesme", p, g); S.silme("kesme", p, g - 0.02, 0.3, 0.08);
       govde(S, "siva", p, g, 3.6, (i, L, a, b) => { const n = [(b[1] - a[1]) / L, -(b[0] - a[0]) / L], on = n[0] * -0.61 + n[1] * -0.79 > 0.9; const w = { w: 1.05, y: 0.95, h: 1.65, t: "duz", c: "#6b452b", cg: 0.11, iz: "lokma", denizlik: true }; return on ? [{ x: L / 2, w: 1.35, y: 0.05, h: 2.35, t: "basik", c: "#e9e2d3", cm: "mermer", cg: 0.2, iz: "kapi", kr: "#2f5c4b", kr2: "#3b7260" }, { x: L * 0.2, ...w }, { x: L * 0.8, ...w }] : dizi(L, 3, w, 0.8); }, { r: renk("#fbf5e8") });

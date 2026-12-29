@@ -39,10 +39,24 @@ export function eyup(S) {
     sil: (b) => b.ad === "Eyüp Sultan Camii" || b.parca || (b.A < 32 && b.h > 10 && b.d < 50) || b.tur === "roof" || uz(b.m || [999, 999], C) < 7,
     dolu: [dk(-21, 21, -30.5, 0), dk(-21, -20, 0, 6.3), dk(-21, -20, 9.7, 16), dk(20, 21, 0, 6.3), dk(20, 21, 9.7, 16), dk(-21, DUV.w0, 15.8, 16.6), dk(9, 21, 15.8, 16.6), ccw(DIS), dk(SF.a0, SF.a1, SF.b0, SF.b1)],
     vakit: "ogle", alan: [["mezarlik", ccw([P(-21, 16.6), P(-26, 24), P(-22, 46), P(2, 52), P(20, 40), P(22, 16.6)])], ["mermerZ", dk(-21, 21, 0, 16)], ["mermerZ", ccw([P(-21, 16), P(-21, -31), P(-58, -31), P(-64, 0), P(-48, 20)])]],
-    bakis: { u: [0.35, -0.94], e: 0.24, d: 20.5 }, hedefKay: [1.8, -4.4], yuru: [...P(-8.4, 7.4), ...P(-1.5, 16)],
+    bakis: { u: [-0.08, -0.997], e: 0.348, d: 18.8 }, hedefKay: [1.13, -6.09], yuru: [...P(-8.4, 7.4), ...P(-1.5, 16)],
     agac: [...cinar.map((q) => ["cinar", ...q]), ["cinar", ...P(-31, -8), 1.5], ["cinar", ...P(-40, 4), 1.4], ["cinar", ...P(-33, 11), 1.3], ["servi", ...Q(9, 7), 1.3], ["servi", ...Q(-9.5, 6), 1.35], ["servi", ...Q(-3, 10), 1.2], ["servi", ...Q(5, 12), 1.4], ["servi", ...Q(14, 1), 1.1], ["servi", ...Q(-14, 1), 1.2]],
-    icMalzeme: eyMalzeme, icCanli: (K, sahne) => eyCanli(o, S, K, sahne), engeller: []
+    icMalzeme: eyMalzeme, icCanli: (K, sahne) => { const c = eyCanli(o, S, K, sahne), yak = c.yak; c.yak = function (...q) { yak.apply(this, q); salin(sahne); }; return c; }, engeller: []
   };
+  // Dik telefon ekranında caminin revak çatısı görüşü kapatmasın: daha yüksekten ve uzaktan bakılır
+  o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) { Object.assign(o.bakis, { u: [-0.166, -0.986], e: 0.6, d: 30 }); o.hedefKay = [1.8, -4.4]; } }; o.bakisSec();
+  // Yatay ekranda avlunun batı ucundan, revak sütunlarının, sebilin ve büyük çınarın önünden bakılır: çinili duvar ve kubbe bütün görünür.
+  // "Etrafında dön" tam turun sonunda avludaki büyük çınarın arkasına giriyordu. Çınarın yeri gerçektir: kamera açılıştan 246 derece döner, yavaşlar, aynı yoldan geri gelir.
+  const sal = { t: 0, y: 1, a: null }, A0D = -0.02, A1D = 4.29, tur = Math.PI * 2;
+  function salin(sahne) {
+    const T = sahne.u.uT.value, dt = Math.max(0, Math.min(0.05, T - sal.t)), k = sahne.k.position, h = sahne.o.target; sal.t = T;
+    if (sahne.kip !== "kus" || sahne.gir || !sahne.o.autoRotate) { sal.a = null; return; }
+    const x = k.x - h.x, z = k.z - h.z, m = Math.atan2(o.bakis.u[0], -o.bakis.u[1]), R0 = Math.hypot(x, z);
+    if (sal.a === null) { let a = (((m - Math.atan2(x, z)) % tur) + tur) % tur; if (a > tur - 0.03) a = 0; if (a > A1D) return; sal.a = a; sal.y = 1; sal.R = R0; sal.h = k.y; sal.yat = a < 0.1 && globalThis.innerWidth >= globalThis.innerHeight * 0.8 ? 1 : 0; } // çınarın önündeyse kendi dönüşü çıkarır
+    const u = sal.y > 0 ? A1D - sal.a : sal.a - A0D, v = 0.044 * Math.min(1, 0.06 + u / 0.25); sal.a += sal.y * v * dt; if (sal.a >= A1D - 0.004) sal.y = -1; else if (sal.a <= 0) sal.y = 1;
+    const q = Math.max(0, Math.min(1, sal.a / 1.1)), ac = sal.yat * q * q * (3 - 2 * q), R1 = sal.R * (1 + 0.42 * ac); // yatayda alçak açılıştan uzaklaşıp yükselir: çatılar ve serviler önü kapatmaz
+    k.x = h.x + R1 * Math.sin(m - sal.a); k.z = h.z + R1 * Math.cos(m - sal.a); k.y = sal.h + 10 * ac; sahne.k.lookAt(h);
+  }
   o.ziyaret = () => [
     { yol: [W(P(-9.4, 6.6), 2.9), W(P(-6.6, 8.6), 1.7)], bak: W(P(-2.2, 16), 3.3), ad: "Çinili avlu duvarı", yazi: "Türbenin avluya bakan duvarı baştan başa çiniyle kaplıdır. Panoların her biri ayrı desendedir. Çiniler farklı yüzyıllara aittir." },
     { yol: [W(P(-5.6, 12.6), 1.65), W(P(-3.2, 13.4), 1.65)], bak: W(P(DUV.hacet, 16), 2.1), ad: "Hacet penceresi", yazi: "Sultan I. Ahmed devrinde 1613-14'te açıldı. Gelenler yüzyıllardır bu pencerenin önünde dua eder." },
@@ -74,7 +88,9 @@ export function eyup(S) {
     // Holü ve sebili örten alçak kütlenin duvarları
     const dv = [[P(9, 16), Q(10.05, -0.8), [2.2, 5.2]], [Q(10.05, -0.8), Q(AP, -0.8), [1.6, 4]], [Q(-AP, -0.7), Q(-7.35, -0.7), [1.4]], [Q(-7.35, -0.7), P(-9.05, 16), [2.5, 4.95, 7.4]]];
     temel(S, "eyTas", ccw(DIS), g); dv.forEach(([a, b, xs], k) => { const F = yuz(S, a, b, g); cepheYap(S, "eyTas", a, b, g, HW, xs.flatMap((x) => [{ x, w: 1.25, y: 0.95, h: 1.9, t: "duz", c: "#ece7dc", cm: "eyMermer", cg: 0.18, iz: "lokma", ir: "#24302b", ara: 0.18 }, { x, w: 0.8, y: 4.4, h: 1.35, t: "yuvarlak", c: "#ece7dc", cm: "eyMermer", cg: 0.12, iz: "yok" }]), { kalin: 0.4, cam: false }); if (k < 3) F.dik("eyGolge", -F.l / 2 + 0.1, F.l / 2 - 0.1, 0.3, HW - 0.2, -0.39); F.kutu("eyTas", 0, HW - 0.18, 0.12, F.l + 0.3, 0.2, 0.3, T2); F.kutu("kursun", 0, HW + 0.02, 0.2, F.l + 0.5, 0.07, 0.5, KU); });
-    { const k = DIS, iz = (p) => { const [a, b] = qab(...p), c = cok(a, b); return Q((a / c) * AP, (b / c) * AP); }, yk = (i) => (i < 2 ? HW + 0.75 : HW + 0.08); for (const [i, j] of [[0, 1], [1, 2], [2, 3], [8, 9], [9, 0]]) { const m = 12, L = uz(k[i], k[j]); for (let t = 0; t < m; t++) { const u0 = t / m, u1 = (t + 1) / m, nk = (u) => [k[i][0] + (k[j][0] - k[i][0]) * u, k[i][1] + (k[j][1] - k[i][1]) * u], yy = (u) => g + yk(i) + (yk(j) - yk(i)) * u; const a = nk(u0), b = nk(u1), c = iz(b), d = iz(a); S.b("kursun").dort([...a, yy(u0)], [...b, yy(u1)], [...c, g + 8], [...d, g + 8], [(u0 * L) / 2.4, 0, (u1 * L) / 2.4, 0, (u1 * L) / 2.4, 1.2, (u0 * L) / 2.4, 1.2]); } } }
+    { const k = DIS, iz = (p) => { const [a, b] = qab(...p), c = cok(a, b); return Q((a / c) * AP, (b / c) * AP); }, yk = (i) => (i < 2 ? HW + 0.75 : HW + 0.08); for (const [i, j] of [[0, 1], [1, 2], [2, 3], [8, 9], [9, 0]]) { const m = 12, L = uz(k[i], k[j]); for (let t = 0; t < m; t++) { const u0 = t / m, u1 = (t + 1) / m, nk = (u) => [k[i][0] + (k[j][0] - k[i][0]) * u, k[i][1] + (k[j][1] - k[i][1]) * u], yy = (u) => g + yk(i) + (yk(j) - yk(i)) * u; const a = nk(u0), b = nk(u1), c = iz(b), d = iz(a); S.b("kursun").dort([...a, yy(u0)], [...b, yy(u1)], [...c, g + 8], [...d, g + 8], [(u0 * L) / 2.4, 0, (u1 * L) / 2.4, 0, (u1 * L) / 2.4, 1.2, (u0 * L) / 2.4, 1.2]); } }
+      // Çatı, avlu duvarının üstünden arkaya doğru alçalır: iki yanda duvarın üstüyle çatı arasında kalan üçgeni kurşun kaplı alınlık kapatır
+      for (const [a, b, ya, yb] of [[k[1], k[2], HW + 0.76, HW + 0.09], [k[9], k[0], HW + 0.09, HW + 0.76]]) { const L = uz(a, b); S.b("kursun").dort([...a, g + HW - 0.05], [...b, g + HW - 0.05], [...b, g + yb], [...a, g + ya], [0, 0, L / 1.8, 0, L / 1.8, (yb - HW + 0.05) / 1.8, 0, (ya - HW + 0.05) / 1.8], KU); } }
   }
 
   /* ---------- Avluya bakan çinili duvar ---------- */

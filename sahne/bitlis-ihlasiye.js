@@ -46,7 +46,7 @@ export function bitlisIhlasiye(S, odak) {
   let kat = Z; const serbest = (X, Y) => { for (const p of dolu) if (icteP(p, X, Y)) return false; if (icteP(BAHCE, X + kay[0], Y + kay[1])) { kat = Z; return true; } };
   const o = {
     Z, w, P, kay, r, MS, MB, MZ, MV, ham, plaza, serbest, get icKat() { return kat; }, vakit: "ogle", eskiMezar: true, engeller: [], dolu, insanOto: 0,
-    merkez: P(...SER.C), yari: 5, on: [0.75, -0.66], tepe: SER.TEP, T: (a, b) => P(SER.C[0] + a, SER.C[1] + b), bakis: { u: [0.9, -0.44], e: 0.1, d: 13.5 }, yuru: [...P(-3.5, -4.5), ...P(-8, 2)],
+    merkez: P(...SER.C), yari: 5, on: [0.75, -0.66], tepe: SER.TEP, T: (a, b) => P(SER.C[0] + a, SER.C[1] + b), bakis: { u: [-0.99, -0.157], e: 0.14, d: 19 }, yuru: [...P(-3.5, -4.5), ...P(-8, 2)],
     yama: { m: P(-6, 24), y: 46 }, yer: (X, Y, b) => yerA(X + kay[0], Y + kay[1], b), icMalzeme: () => biMalzeme(S.cep),
     sil: (b) => { const x = b.m[0] + kay[0], y = b.m[1] + kay[1]; return /İhlasiye/.test(b.ad || "") || b.tur === "turbe" || (x > -42 && x < 19 && y > 0 && y < 60 && true); },
     alan: [["cim", [[-46, 31], [-20, 27], [-19, 32], [-20, 46], [-48, 46]].map((q) => P(...q))], ["cim", [[8.6, -6.6], [17, 23.4], [16.5, 26], [-20, 28], [-52, 24], [-37, 10], [-31, -4], [-20, -4.3]].map((q) => P(...q))], ["cim", [[-12, 32], [-20, 30], [-50, 34], [-44, 70], [-24, 72], [26, 59], [40, 50], [34, 25], [20, 26], [20, 54], [8, 60], [-10, 57]].map((q) => P(...q))]],
