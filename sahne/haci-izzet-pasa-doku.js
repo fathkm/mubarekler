@@ -1,0 +1,17 @@
+// Hacı İzzet Paşa Türbesi'nin (Edirne) kaplamaları (tamamı çizim): gözenekli kesme taş, avlu duvarı, kurşun levhalar
+import { Mt, T_ } from "./bursevi-hayrani-doku.js";
+import { doku } from "./dokular.js";
+import { duzT } from "./vezir-ortak.js";
+import { genelM, kabartM } from "./bulut-b-ortak.js";
+import { icMalz } from "./pasa-ic.js";
+import { cz, leke } from "./barok-ortak.js";
+import { kesmeOrgu } from "./kesme-orgu-ortak.js";
+
+export const R = { tas: T_(["#d8c39a"]), derz: [0.45, 0.38, 0.27], govde: [0.98, 0.95, 0.88], sove: [1.0, 0.94, 0.8], silme: [0.96, 0.88, 0.7], duvar: [0.95, 0.91, 0.84], kapak: [0.6, 0.53, 0.42], kursun: [0.66, 0.7, 0.71], sacak: [0.1, 0.095, 0.09], dikis: [0.38, 0.41, 0.42], demir: [0.03, 0.03, 0.035], pas: [0.12, 0.05, 0.035], ahsap: [0.13, 0.055, 0.035], cam: [0.03, 0.04, 0.05], yesil: [0.005, 0.019, 0.013], ic: [0.012, 0.014, 0.014], cim: [0.16, 0.25, 0.06], ot: [[0.1, 0.19, 0.04], [0.14, 0.24, 0.05], [0.18, 0.26, 0.08]], yer: [0.66, 0.6, 0.52] };
+export const MG = [4.2, 3.3], MD = [5.4, 2.9];
+const govdeO = () => kesmeOrgu(...MG, 280, 31011, { K: ["#dcc698", "#d5bd8c", "#e0cca2", "#d2b987", "#dac392"], harc: "#cdb688", sira: [0.44, 0.42, 0.45, 0.4, 0.43, 0.41, 0.42, 0.33], boy: [0.55, 1.15], der: 0.004, asin: 0.005, goz: 1.3, kir: 0.6, ton: 0.08, tane: 34, leke: [["122,106,80", 0.22], ["238,222,186", 0.22]], n: 70 });
+const duvarO = () => kesmeOrgu(...MD, 240, 31013, { K: ["#d6c094", "#c9b184", "#dcc89e", "#c2a878", "#d0ba92", "#b8a07a"], harc: "#a48c60", sira: [0.42, 0.35, 0.46, 0.38, 0.44, 0.4, 0.45], boy: [0.4, 1.1], der: 0.012, asin: 0.022, goz: 0.8, kir: 0.8, ton: 0.16, tane: 32, leke: [["112,92,62", 0.35], ["236,220,184", 0.3]], n: 110 });
+const kursunT = () => cz(1024, 1024, "#c6cbcb", (x, w, h, r) => { leke(x, w, h, 31021, 0.35, "226,230,230", "150,158,160"); for (let i = 0; i < 260; i++) { x.fillStyle = r() < 0.5 ? "rgba(120,130,132,.08)" : "rgba(240,244,244,.12)"; x.fillRect(r() * w, r() * h, 3 + r() * 10, 60 + r() * 300); } });
+const cimT = () => cz(1024, 1024, "#c4c8a4", (x, w, h, r) => { leke(x, w, h, 31031, 0.4, "226,232,176", "92,104,56"); for (let i = 0; i < 24000; i++) { x.strokeStyle = r() < 0.5 ? "rgba(76,96,40,.4)" : "rgba(232,240,180,.35)"; x.lineWidth = 1 + r(); const X = r() * w, Y = r() * h; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + (r() - 0.5) * 12, Y - 4 - r() * 12); x.stroke(); } });
+const yerT = () => cz(1024, 1024, "#d2c6b4", (x, w, h, r) => { const n = 4, a = w / n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const t = 0.95 + r() * 0.09; x.fillStyle = `rgb(${210 * t},${198 * t},${180 * t})`; x.fillRect(i * a, j * a, a, a); x.strokeStyle = "rgba(120,106,88,.6)"; x.lineWidth = 3; x.strokeRect(i * a, j * a, a, a); } leke(x, w, h, 31041, 0.2, "232,224,208", "150,138,120"); });
+export const hipMalzeme = (cep) => genelM("hip", cep, 31001, (Y) => { const D = (T, o = {}) => Mt({ map: doku(Y(T()), { tam: true }), roughness: 0.94, ...o }); return { ...icMalz("Hip", cep, Y), hipDuz: Mt({ map: duzT(), roughness: 0.9 }), hipYag: Mt({ map: duzT(), roughness: 0.45 }), hipCam: Mt({ map: duzT(), roughness: 0.12 }), hipYaprak: Mt({ map: duzT(), roughness: 1, side: 2 }), hipGovde: kabartM(govdeO().map(Y), cep, {}, 2.5), hipDuvar: kabartM(duvarO().map(Y), cep, {}, 3), hipKursun: D(kursunT, { roughness: 0.55 }), hipCim: D(cimT), hipYer: D(yerT) }; }, { goz: 0.5, iz: 0.4, nem: 0.4 });

@@ -431,15 +431,15 @@ const HEPSI = {
   "nizameddin-yagibasan": ["nizameddin-yagibasan", "nizameddinYagibasan"],
   "alihan-dede": ["alihan-dede", "alihanDede"],
   "hatice-ana": ["hatice-ana", "haticeAna"],
-  
-  
-  
-  
-  
-  
-  
-  
-  
+  "mimar-ahmet-oglu-mehmet": ["mimar-ahmet-oglu-mehmet", "mimarAhmetOgluMehmet"],
+  "karagoz-ahmed-pasa": ["karagoz-ahmed-pasa", "karagozAhmed"],
+  "ergun-celebi": ["ergun-celebi", "ergunCelebi"],
+  "adi-bilinmeyen-turbe-bergama": ["adi-bilinmeyen-turbe-bergama", "bergamaTurbe"],
+  "aflak-baba-kumbeti": ["aflak-baba-kumbeti", "aflakBaba"],
+  "hasbek-kadi": ["hasbek-kadi", "hasbekKadi"],
+  "dev-ali": ["dev-ali", "devAli"],
+  "serif-ali": ["serif-ali", "serifAli"],
+  "sungur-bey-nigde": ["sungur-bey-nigde", "sungurBeyNigde"],
   
   
   
@@ -458,6 +458,15 @@ const HEPSI = {
   "yarim-kumbet": ["yarim-kumbet", "yarimKumbet"],
   "mirza-muhammet-kumbeti": ["mirza-muhammet-kumbeti", "mirzaMuhammetKumbeti"],
   "ahlat-anonim-kumbet": ["ahlat-anonim-kumbet", "ahlatAnonimKumbet"],
+  "haci-yusuf-i-saruhani-bitlisi": ["haci-yusuf-i-saruhani-bitlisi", "haciYusufSaruhani"],
+  "emirci-sultan": ["emirci-sultan", "emirciSultan"],
+  "seyh-kutbuddin-izniki": ["seyh-kutbuddin-izniki", "seyhKutbuddinIzniki"],
+  "bayezid-i-bistami": ["bayezid-i-bistami", "bayezidBistami"],
+  "esad-erbili": ["esad-erbili", "esadErbili"],
+  "cenabi-ahmed-pasa": ["cenabi-ahmed-pasa", "cenabiAhmed"],
+  "ali-baba-ve-hasan-baba": ["ali-baba-ve-hasan-baba", "aliBabaHasanBaba"],
+  "gomecli-dede": ["gomecli-dede", "gomecliDede"],
+  "haci-izzet-pasa": ["haci-izzet-pasa", "haciIzzet"],
   
   
   
@@ -475,12 +484,7 @@ const HEPSI = {
   
   
   
-  
-  
-  
-  
-  
-  
+  "tutunsuz-baba": ["tutunsuz-baba", "tutunsuzBaba"],
   
   
   

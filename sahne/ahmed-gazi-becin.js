@@ -30,7 +30,7 @@ export function ahmedGaziBecin(S, odak) {
     dolu: [dk(-Z.A, Z.A, 0, Z.BB), dk(-Z.GP, Z.GP, Z.P0, 0.5), dk(6, Z.A, 15, Z.DB), dk(Z.BA, Z.KD, 15, Z.N)], engeller: [], sil: (b) => Math.hypot(b.m[0] - K(-1, 11)[0], b.m[1] - K(-1, 11)[1]) < 9,
     alan: [["toprak", dk(-14, 15, -16, -0.2)], ["toprak", dk(Z.A, 14.6, -0.2, 14)]],
     agac: [["cinar", -17.5, 3, 1.05], ["cinar", -19, 10, 1.15], ["cinar", -16.5, 18, 1.1], ["cinar", -13, 27.5, 1.2], ["cinar", -4, 30, 1.1], ["cinar", -23, 16, 1.2], ["cinar", -22, -2, 1.0], ["servi", -15, 33, 1.5], ["cinar", 5, 33, 0.95], ["cinar", 29.5, 20, 0.5], ["cinar", 31, 9, 0.55], ["cinar", 28, 31, 0.5], ["cinar", 24, 3, 0.42], ["cinar", 14, 31, 0.5]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
-    bakis: { u: [K(0.62, -0.785)[0] - K(0, 0)[0], K(0.62, -0.785)[1] - K(0, 0)[1]], e: 0.36, d: 37 }, yuru: [...K(3, -13), ...K(0, -1)], icMalzeme: () => agMalzeme(cep)
+    yayDar: [-15, 12], bakis: { u: [K(0.62, -0.785)[0] - K(0, 0)[0], K(0.62, -0.785)[1] - K(0, 0)[1]], e: 0.36, d: 37 }, yuru: [...K(3, -13), ...K(0, -1)], icMalzeme: () => agMalzeme(cep)
   };
   o.ziyaret = () => [
     { yol: [w(13, -17, 9), w(4.2, -12.5, 2.2)], bak: w(-0.3, 0, 3.7), ad: "Ahmed Gazi Medresesi", yazi: "Menteşe beyi Ahmed Gazi yaptırdı. Kapıdaki kitabeye göre yapım yılı 777, yani 1375-76'dır. Ahmed Gazi beyliğin merkezini buraya, Beçin'e taşımış ve kasabayı imar etmişti." },

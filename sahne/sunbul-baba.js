@@ -24,7 +24,7 @@ export function sunbulBaba(S) {
     dolu: [dk(Q.TA, Q.MA, 0, Q.TB), dk(Q.MA, Q.EA, -0.3, Q.MB), dk(-Q.PG, Q.EA, 5, Q.WB)], engeller: [], sil: (b) => Math.hypot(...b.m) < 4 || Math.hypot(b.m[0] + 8.9, b.m[1] - 0.3) < 3,
     alan: [["cim", dk(1.1, 8.4, -6.2, -0.3)], ["cim", dk(-13, -2, -6.2, -0.1)], ["kaldirimZ", dk(-13.4, 8.6, -8.4, -6.2)], ["cim", dk(-13.4, -2.4, Q.MB, 13.5)]],
     agac: [["cam", 8.6, -5.4, 0.55], ["cam", -14.2, -3.6, 0.42], ["cinar", -13.6, 9.5, 0.55], ["cinar", 9.5, 13.5, 0.5]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
-    bakis: { u: [K(-0.18, -0.98)[0] - O[0], K(-0.18, -0.98)[1] - O[1]], e: 0.13, d: 25.5 }, yuru: [...K(-0.2, -8.4), ...K(0, 0)], icMalzeme: () => sbMalzeme(cep)
+    yayDar: [-12, 9], bakis: { u: [K(-0.18, -0.98)[0] - O[0], K(-0.18, -0.98)[1] - O[1]], e: 0.13, d: 25.5 }, yuru: [...K(-0.2, -8.4), ...K(0, 0)], icMalzeme: () => sbMalzeme(cep)
   };
   o.ziyaret = () => [
     { yol: [w(-5.5, -15, 4.6), w(-2.6, -12.5, 2.8)], bak: w(-2, 0, 4.3), ad: "Sünbül Baba Zaviyesi", yazi: "Hacı Sünbül'ün 1292'de, Sultan II. Mesud devrinde yaptırdığı zaviyeden taçkapı, mescit ve türbe bölümü ayaktadır. Hacı Sünbül, vezir Muînüddin Pervâne'nin kızının âzatlısıydı." },

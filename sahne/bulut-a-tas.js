@@ -1,0 +1,6 @@
+// Türkiye Türbeleri: bulut "a" işinin yıpranmış taş kaplaması (tamamı çizim)
+import { rasgele } from "./dokular.js";
+import { kufekiT } from "./pasa-ortak.js";
+
+// Yenmiş küfeki: yatay çatlaklar, kovuklar, taşı yer yer örten açık harç
+export const asinT = (tohum, g = 1.5) => { const c = kufekiT(tohum, g), x = c.getContext("2d"), n = c.width, r = rasgele(tohum + 3); for (let k = 0; k < 900; k++) { const X = r() * n, Y = r() * n, w = 20 + r() * 90, m = 4 + ((r() * 9) | 0); for (let i = 0; i < m; i++) { const a = X + (r() - 0.5) * w, b = Y + (r() - 0.5) * 34, L = 3 + r() ** 2 * 34; for (const o of [0, -n]) { x.strokeStyle = `rgba(58,52,48,${0.08 + r() * 0.2})`; x.lineWidth = 0.6 + r() ** 3 * 2.4; x.beginPath(); x.moveTo(a + o, b); for (let q = 1; q <= 4; q++) x.lineTo(a + o + (L * q) / 4, b + (r() - 0.5) * 4); x.stroke(); } } } for (let i = 0; i < 7000; i++) { const q = 0.6 + r() ** 6 * 2.6; x.fillStyle = `rgba(48,43,40,${0.1 + r() * 0.24})`; x.beginPath(); x.ellipse(r() * n, r() * n, q * 1.7, q * 0.8, 0, 0, 7); x.fill(); } for (let i = 0; i < 240; i++) { x.fillStyle = "rgba(255,250,240,.16)"; x.beginPath(); x.ellipse(r() * n, r() * n, 8 + r() * 46, 3 + r() * 9, (r() - 0.5) * 0.1, 0, 7); x.fill(); } return c; };

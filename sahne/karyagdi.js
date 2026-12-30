@@ -31,7 +31,7 @@ export function karyagdi(S) {
     A, C, g, mey, P, W, ab, uzak, eng, yer, serbest, get icKat() { return kat; }, T: (a, b) => P(a, b), merkez: C, yari: 6.4, on: [1, 0], tepe: 9.6, vakit: "sabah", hedefKay: [0, 0], icMerkez: C, yama: { m: C, y: 11 },
     dolu: [RC(A.AP)], engeller: [], sil: (b) => /karya/i.test(b.ad || "") || HAN(b), alan: [["mermerZ", RC(CK)], ["kaldirimZ", RC(15)]],
     agac: [["cinar", ...P(-12.5, 0.5), 0.85], ["cinar", ...P(-9.5, -7.5), 0.8], ["cam", ...P(-7.6, -9.8), 0.55], ["cinar", ...P(-15, 8), 0.8]],
-    bakis: { u: [0.985, -0.17], e: 0.07, d: 15.5 }, yuru: [...P(-1.5, 12), ...P(0, 5)], icMalzeme: khMalzeme, icCanli: (K, sahne) => khCanli(o, S, K, sahne)
+    yayDar: [-14, 7], bakis: { u: [0.985, -0.17], e: 0.07, d: 15.5 }, yuru: [...P(-1.5, 12), ...P(0, 5)], icMalzeme: khMalzeme, icCanli: (K, sahne) => khCanli(o, S, K, sahne)
   };
   function HAN(b) { return b.d < 34 && b.d > 3 && b.m[1] > 4 && b.m[0] > -30 && b.m[0] < 30 && b.A > 30 && !b.tur; }
   o.ziyaret = () => [
