@@ -44,7 +44,7 @@ export function kcIc(S, o) {
 }
 /* ================= Işık ================= */
 export function kcCanli(o, S, Kk, sahne) {
-  const M = kcMalzeme(), { g } = o, w = (a, b, h) => { const q = o.P(a, b); return [q[0], g + h, -q[1]]; }, isik = new THREE.SpotLight("#fff0dc", 0, 16, 1.3, 0.85, 1.05), dolgu = new THREE.PointLight("#f0f3ff", 0, 14, 1.0), yan = new THREE.PointLight("#fff1e0", 0, 14, 1.1), ey = new THREE.PointLight("#4dff86", 0, 4.5, 1.4);
+  const M = kcMalzeme(), { g } = o, w = (a, b, h) => { const q = o.P(a, b); return [q[0], g + h, -q[1]]; }, isik = new THREE.SpotLight("#fff0dc", 0, 16, 1.3, 0.85, 1.05), dolgu = new THREE.PointLight("#f0f3ff", 0, 14, 1.0), yan = new THREE.PointLight("#fff1e0", 0, 14, 1.1), ey = new THREE.PointLight("#fff2de", 0, 4.5, 1.4);
   isik.castShadow = true; isik.shadow.mapSize.set(1024, 1024); isik.shadow.camera.near = 0.3; isik.shadow.camera.far = 10; isik.shadow.bias = -0.0015; isik.shadow.normalBias = 0.03; isik.shadow.radius = 5; isik.position.set(...w(-1.6, 1.2, 5.6)); isik.target.position.set(...w(0.3, -1, 0.4)); dolgu.position.set(...w(-2.2, -1.2, 2.4)); yan.position.set(...w(1.8, 1.9, 2.6)); ey.position.set(...w(-0.1, 5.0, 3.0)); ey.intensity = 1.6; Kk.add(isik, isik.target, dolgu, yan, ey); isik.target.updateMatrixWorld();
   return {
     isik, dolgu,

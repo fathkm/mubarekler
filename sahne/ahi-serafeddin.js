@@ -31,7 +31,7 @@ export function orgu(S, F, ad, { x0, x1, y0, y1, sira = [0.3, 0.6], en = [0.4, 1
     } y += h;
   }
 }
-export const TB = ["#eeeae2", "#e2ded6", "#f4f1ea", "#d8d4cc"].map(renk), TK = ["#a48b7d", "#92796d", "#b19889", "#9a8375", "#866f64"].map(renk), TR = ["#9c5a45", "#a8644a", "#8d5340"].map(renk), TG = ["#99948d", "#aaa49b"].map(renk), sec = (r, L) => L[(r() * L.length) | 0];
+export const TB = ["#eeeae2", "#e2ded6", "#f4f1ea", "#d8d4cc"].map(renk), TK = ["#a08c7b", "#8f7b6b", "#ad9986", "#968371", "#837061"].map(renk), TR = ["#9c5a45", "#a8644a", "#8d5340"].map(renk), TG = ["#99948d", "#aaa49b"].map(renk), sec = (r, L) => L[(r() * L.length) | 0];
 export const karis = (ak, kz = 0.07) => (r, x, y) => { const q = r(), a = typeof ak === "function" ? ak(x, y) : ak; return q < a ? sec(r, TB) : q < a + kz ? sec(r, TR) : q < a + kz + 0.08 ? sec(r, TG) : sec(r, TK); };
 
 // Eğimi izleyen demir korkuluk ve taş istinat duvarı
@@ -62,8 +62,8 @@ export function ahiSerafeddin(S) {
     sil: (b) => Math.hypot(b.m[0] - T[0], b.m[1] - T[1]) < 4 || (b.m[0] > -20 && b.m[0] < 9 && b.m[1] > -31 && b.m[1] < -6 && b.A < 420) || (b.m[0] > -20 && b.m[0] < -9 && b.m[1] > -16 && b.m[1] < 1) || (b.A > 450 && Math.hypot(b.m[0] + 27, b.m[1] + 40) < 9) || Math.hypot(b.m[0] + 19.7, b.m[1] + 25.3) < 4,
     dolu: [kp([[-HY, -HY], [HY, -HY], [HY, HY], [-HY, HY]]), kp([[-3.2, -5.2], [2.9, -5.2], [2.9, -3.8], [-3.2, -3.8]]), kp([[-3.7, -6.6], [0.7, -6.6], [0.7, -5.2], [-3.7, -5.2]]), mp(0, 25.6, -28.5, 0), mp(3.2, 9.1, 0, 2.7), mp(9, 13.3, 0, 1.5), [[-19, -0.3], [-16.7, -15.6], [-9.8, -13.1], [-12.3, 0.6]], [[-8.6, -11.7], [-8.1, -18], [8.8, -16.6], [8, -10.3]], [[1.6, -16.8], [2.9, -28.6], [10.3, -27.1], [8.8, -16.6]], pp(-3.4, 3.4, -2.6, 2.4)],
     alan: [["andezitZ", avlu], ["molozZ", kp([[-4.6, -9], [-1.4, -9.4], [-1.2, -6.8], [-4.6, -6.8]])], ["cim", ccw([[-17, 29.5], [-3.4, 29.8], [-4, 18], [-5.4, 8.4], [-5.6, 0.9], [-18, 0.4]])], ["andezitZ", onM], ["molozZ", pp(-9, 9, 4.6, 9)], ["#8a6b52", cokgenP([-11, 11], 1.7, 18)], ["#8a6b52", cokgenP([-10.4, 15], 1.25, 18)]],
-    yama: { m: [-8, -9], y: 27 }, agac: [["cinar", ...K(-4.2, -8.4), 0.62], ["cinar", 9.9, -5.2, 0.7], ["servi", -7.4, 3.9, 0.9], ["servi", -6.7, 6.6, 0.75], ["cinar", 5.5, 8.2, 0.6], ["cinar", -8.6, 9.4, 0.95], ["cinar", -13.6, 24, 0.7]],
-    bakis: { u: [0.16, 0.987], e: 0.13, d: 18 }, yuru: [...K(4.8, 5.2), ...K(kapiA, 4.6)], icMalzeme: ahiMalzeme, icCanli: (Q, sahne) => ahiCanli(o, S, Q, sahne)
+    yama: { m: [-8, -9], y: 27 }, agac: [["cinar", ...K(-4.2, -8.4), 0.62], ["cinar", 9.9, -5.2, 0.7], ["servi", -7.4, 3.9, 0.9], ["servi", -6.7, 6.6, 0.75], ["cinar", 9.6, 8.8, 0.6], ["cinar", -8.6, 9.4, 0.95], ["cinar", -13.6, 24, 0.7]],
+    yayDar: [-9, 14], kamBos: (x, y) => Math.max(S.h(x, y), S.ham(x, y)) + 1.9, bakis: { u: [0.16, 0.987], e: 0.2, d: 19.5 }, yuru: [...K(4.8, 5.2), ...K(kapiA, 4.6)], icMalzeme: ahiMalzeme, icCanli: (Q, sahne) => ahiCanli(o, S, Q, sahne)
   };
   o.ziyaret = () => [
     { yol: [hh(10.5, 19, 2.2), hh(7, 14, 1.8)], bak: w(0, 0, 5.4), ad: "Kale eteğindeki türbe", yazi: "Ahi Şerafeddin, Ankara ahilerinin önde gelen adlarındandı. Türbesi Samanpazarı'nda, kalenin güney eteğindedir." },
@@ -76,7 +76,7 @@ export function ahiSerafeddin(S) {
   ];
   o.insan = () => [[...K(-2.3, 5.5), S.h(...K(-2.3, 5.5)), K(kapiA, 3), "dua", "amca"], [...K(2.8, 5), S.h(...K(2.8, 5)), K(0, 0), "bagli", "hanim"], [...K(-2.2, 1.95), P, K(0.2, -0.8), "dua", "amca", 1], [...M(14.4, 5), gm, M(11, 0), "bagli", "genc"], [...M(9, 5.6), gm, M(11, 0), "bagli", "hanim"]];
   o.yap = () => { S.yollar = S.yollar.map((y) => (/residential|living|tertiary|unclassified/.test(y.tur) && y.p.some((p, i) => i && Array.from({ length: 9 }, (_, k) => k / 8).some((k) => { const a = y.p[i - 1], q = [a[0] + (p[0] - a[0]) * k, a[1] + (p[1] - a[1]) * k]; return icinde(onM, ...q) || kenar(onM, ...q) < 4; })) ? { ...y, tur: "service" } : y)); // caminin ön avlusuna araç konmasın
-    if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !icinde(avlu, x, y) && Math.hypot(x, y) > 12 && !icinde(onM, x, y)); govde(); kasnak(); avluYap(); ahiCami(S, o); ahiIc(S, o); };
+    if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !icinde(avlu, x, y) && Math.hypot(x, y) > 12 && !icinde(onM, x, y)); govde(); koseler(); kasnak(); avluYap(); ahiCami(S, o); ahiIc(S, o); };
 
   /* ================= Kare gövde ================= */
   function govde() {
@@ -101,6 +101,10 @@ export function ahiSerafeddin(S) {
       const r = rasgele(60 + i); for (let X = -HY - 0.12; X < HY + 0.1; ) { const L = Math.min(0.7 + r() * 0.9, HY + 0.12 - X); if (L < 0.05) break; const mr = i === 0 || i === 3 ? r() < 0.8 : r() < 0.25, c = mr ? sec(r, TB) : sec(r, TK), d = (r() - 0.5) * 0.03; for (const [y, H, e] of [[DH - 0.02, 0.09, 0.07], [DH + 0.07, 0.08, 0.14], [DH + 0.15, 0.09, 0.2]]) F.kutu(mr ? "ahMermer" : "ahTas", X + L / 2, y + d, e / 2 - 0.15, L - 0.012, H, e + 0.3, c); X += L; }
     }
   }
+  // Köşe taşları: iki yüzü birden dönen bütün bloklar
+  function koseler() {
+    const r = rasgele(303); for (const [a, b, ak] of [[-1, -1, 0.7], [1, -1, 0.5], [1, 1, 0.2], [-1, 1, 0.35]]) for (let y = -2.3, k = 0; y < DH - 0.03; k++) { const oneTas = b > 0 && y < 2.68, son = oneTas ? 2.7 : DH - 0.02, h = Math.min(son - y, 0.34 + r() * 0.24), H = son - y - h < 0.16 ? son - y : h, L = 0.5 + r() * 0.25, W = 0.42 + r() * 0.1, [la, lb] = k % 2 ? [L, W] : [W, L], ek = 0.034, by = HY + ek + (oneTas ? 0.19 : 0), c = r() < (y > 0.7 ? ak : ak * 0.4) ? sec(r, TB) : sec(r, TK); S.kutu("ahTas", K(a * (HY + ek - la / 2), b * (by - lb / 2)), A, g + y + 0.008, la, lb, H - 0.016, c); y += H; }
+  }
   /* ================= Köşe örtüsü, sekizgen kasnak, külah ================= */
   function kasnak() {
     const o8 = sek8(OA), yk = DH + 0.2, kr = (t) => { const c = Math.cos(t), s = Math.sin(t), m = (HY + 0.02) / Math.max(Math.abs(c), Math.abs(s)); return K(c * m, s * m); }, ic = (t) => { const k = Math.PI / 4, e = ((((t + k / 2) % k) + k) % k) - k / 2, q = (OA - 0.03) / Math.cos(e); return K(q * Math.cos(t), q * Math.sin(t)); }, N8 = 32;
@@ -113,7 +117,7 @@ export function ahiSerafeddin(S) {
       const u45 = [(F.d[0] + F.n[0]) * 0.7071, (F.d[1] + F.n[1]) * 0.7071], r = rasgele(i + 90); for (const [y, z] of [[OH, 0.05], [OH + 0.14, 0.13]]) { const L = F.l + z * 0.8, n = Math.round(L / 0.135); F.kutu("ahTugla", 0, y - 0.045, z / 2, L, 0.045, z + 0.06, renk("#c08a70")); for (let k = 0; k < n; k++) S.kutu("ahTugla", F.at(-L / 2 + ((k + 0.5) * L) / n, z - 0.02), u45, g + y, 0.095, 0.095, 0.095, renk(["#b9735a", "#a4604a", "#c98268", "#94543f"][(r() * 4) | 0])); }
     }
     // sıra sıra bindirilmiş ince tuğla örtü
-    const y0 = g + OH + 0.26, H = 4.95, R0 = OA + 0.32, n = 62, KR = ["#c4a088", "#be9a82", "#c9a791", "#b8947d", "#c2a08a"], f = (k) => R0 * (1 - k / n) + 0.02; cokTorna(S, "ahTugla", T, [[3.12 * KS, y0], [R0 * KS, y0], [R0 * KS, y0 + 0.02]], 8, faz, renk("#b08a74")); for (let j = 0; j < n; j++) { const a = (f(j) + 0.004) * KS, h0 = y0 + (j / n) * H; cokTorna(S, "ahOrtu", T, [[a, h0], [a, h0 + 0.035], [Math.max(0.01, f(j + 1) * KS), h0 + H / n + 0.004]], 8, faz, renk(KR[(j * 7) % 5]), 1); }
+    const y0 = g + OH + 0.26, H = 4.95, R0 = OA + 0.32, n = 62, KR = ["#dbbfa4", "#d4b79b", "#e0c7ae", "#ccae93", "#d8bca2"], f = (k) => R0 * (1 - k / n) + 0.02; cokTorna(S, "ahTugla", T, [[3.12 * KS, y0], [R0 * KS, y0], [R0 * KS, y0 + 0.02]], 8, faz, renk("#b08a74")); for (let j = 0; j < n; j++) { const a = (f(j) + 0.004) * KS, h0 = y0 + (j / n) * H; cokTorna(S, "ahOrtu", T, [[a, h0], [a, h0 + 0.035], [Math.max(0.01, f(j + 1) * KS), h0 + H / n + 0.004]], 8, faz, renk(KR[(j * 7) % 5]), 1); }
     const y = y0 + H, AL = renk("#dcb35c"); S.torna("altin", T, [[0.13, y - 0.12], [0.1, y + 0.03], [0.05, y + 0.1], [0.12, y + 0.2], [0.12, y + 0.27], [0.04, y + 0.36], [0.08, y + 0.44], [0.08, y + 0.49], [0.025, y + 0.57], [0.02, y + 0.86]], 14, AL); S.b("altin").geo(new THREE.TorusGeometry(0.11, 0.018, 7, 18, 4.9), new THREE.Matrix4().makeTranslation(T[0], y + 0.98, -T[1]).multiply(new THREE.Matrix4().makeRotationZ(Math.PI / 2 + 0.7)), AL);
   }
   /* ================= Avlu: istinat duvarı, demir korkuluk, mermer kabirler ================= */

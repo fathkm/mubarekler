@@ -15,7 +15,7 @@ import { tcMalzeme, R } from "./taceddin-sultan-doku.js";
 import { tcIc, tcCanli } from "./taceddin-sultan-ic.js";
 
 // Türbe odası (iç yüzler), duvar kalınlığı, saçak
-export const OD = { a0: 0.72, a1: 5.35, b0: -19.65, b1: -14.95, H: 4.35 }, KP = { b: -15.62, w: 0.46, h: 1.95 }, PB = { b: -17.95, w: 0.5, h0: 0.95, y: 2.45 }, PG = { a: 3.0, w: 0.62, h0: 0.75, y: 3.0 };
+export const OD = { a0: 0.72, a1: 5.0, b0: -19.65, b1: -14.95, H: 4.35 }, KP = { b: -15.62, w: 0.46, h: 1.95 }, PB = { b: -17.95, w: 0.5, h0: 0.95, y: 2.45 }, PG = { a: 2.71, w: 0.5, h0: 1.05, y: 2.35 };
 const EN = 19.25, D0 = -20.33, D1 = -2.45, SC = 5.55, HV = 0.62, MIN = [EN + 1.12, -4.0]; // cami eni, güney ve kuzey yüzü, saçak altı, saçak çıkıntısı, minare
 const yarim = (w, y, n = 14, c = 0) => Array.from({ length: n + 1 }, (_, i) => { const t = PI * (1 - i / n); return [c + w * Math.cos(t), y + w * Math.sin(t)]; });
 
@@ -38,13 +38,13 @@ export function taceddinSultan(S) {
   o.ziyaret = () => [
     { yol: [w(-6, -36, 4.5), w(-4.5, -31, 3.2)], bak: w(6.5, -14, 3.4), ad: "Tâceddin Dergâhı", yazi: "Dergâhın bugünkü camisi 1892'de yıkılanın yerine yapılmış, 1319 (1901) yılında tamamlanmıştır. Türbe yapının batı kanadındadır, minare doğudadır. İkisinde de Ankara yöresinin kırmızı andeziti kullanılmıştır." },
     { yol: [w(-2.6, -26, 1.8), w(-2.6, -18.5, 1.7), w(-1.9, -15.7, 1.65)], bak: w(1.2, -15.7, 1.6), ad: "Türbenin kapısı", yazi: "Tâceddin Sultan, Celvetî yolunun Ankara'daki büyüklerindendir. Adı ilk kez 1664 tarihli bir vakfiyenin şahitleri arasında görülür. Türbe camiye bitişiktir." },
-    { yol: [w(-0.3, -15.62, 1.72), w(1.5, -15.6, 1.75), w(4.35, -15.5, 1.78)], bak: w(1.6, -18.7, 1.45), ad: "Türbenin içi", yazi: "Koyu ahşap parmaklığın içinde, yeşil atlas örtülü iki sanduka yan yana durur. Baş uçlarında yeşil sarıklı kavuklar vardır. Pencerelerden biri batıya, biri güneye bakar." },
-    { yol: [w(4.2, -15.55, 1.72), w(3.2, -15.7, 1.6)], bak: w(2.95, -17.6, 4.75), ad: "Bağdadî kubbe", yazi: "Tavanın ortasında ahşap üzerine sıvanmış Bağdadî bir kubbe açılır; krem dilimlerini siyah çıtalar ayırır. Burada sessizce Fâtiha okunur." },
+    { yol: [w(-0.3, -15.62, 1.72), w(0.95, -15.62, 1.72), w(1.25, -15.4, 1.68)], bak: w(3.2, -18.1, 1.3), ad: "Türbenin içi", yazi: "Koyu ahşap parmaklığın içinde, yeşil atlas örtülü iki sanduka yan yana durur. Örtülerde Besmele, kelime-i tevhid ve “Her nefis ölümü tadacaktır, sonra bize döndürüleceksiniz” âyeti işlidir. Soldaki pencere camiye, sağdaki güneye bakar." },
+    { yol: [w(1.5, -15.45, 1.68), w(2.3, -15.5, 1.55)], bak: w(2.95, -17.5, 4.6), ad: "Bağdadî kubbe", yazi: "Tavanın ortasında ahşap üzerine sıvanmış Bağdadî bir kubbe açılır; krem dilimlerini siyah çıtalar ayırır. Burada sessizce Fâtiha okunur." },
     { yol: [w(1.4, -15.6, 1.7), w(-1.6, -15.6, 1.7), w(-2.8, -9, 1.9), w(-2.6, 0.2, 2.2), w(0.2, 1.7, 2.1)], bak: w(-5.9, -1.4, 2.4), ad: "Âkif'in kaldığı ev", yazi: "Dergâhın selâmlık binası bugün müzedir. Mehmed Âkif Ersoy, İstiklâl Marşı'nı 1921'de bu evde yazmıştır." },
-    { yol: [w(2.2, 1.9, 2.1), w(5.0, 1.0, 1.75)], bak: w(9.4, 4.6, 0.8), ad: "Hazire", yazi: "Avluda dergâh mensuplarının mezar taşları durur. Silindir biçimli şahidelerin satırları modelde okunur hâlde değildir, yerlerine dal bezemesi konmuştur." },
+    { yol: [w(2.2, 1.9, 2.1), w(5.0, 1.0, 1.75)], bak: w(9.4, 4.6, 0.8), ad: "Hazire", yazi: "Avluda dergâh mensuplarının mezar taşları durur. Silindir biçimli şahidelerin satırları fotoğraflardan okunamadığı için boş bırakılmıştır." },
     { yol: [w(12, 1.2, 1.9), w(20.8, 0.4, 2.0), w(21.3, -13.5, 1.8)], bak: w(20.0, -5, 9.2), ad: "Minare", yazi: "Kare kaideli, silindir gövdeli minare andezit taşından örülmüştür. Petek kısmı külahsızdır; model 2005 tarihli fotoğrafa göre yapılmıştır." }
   ];
-  o.insan = () => [[...K(4.5, -15.6), g + 0.12, K(2.5, -18), "dua", "hoca", 1], [...K(-6.4, 3.6), g, K(-8.5, -2), "bagli", "ceketli"], [...K(5.2, 9.8), g, K(8.5, 6), "dua", "hanim"], [...K(-1.7, -20.4), g, K(1, -17), "dua", "amca"]];
+  o.insan = () => [[...K(4.3, -15.55), g + 0.12, K(3.2, -18), "dua", "hoca", 1], [...K(-6.4, 3.6), g, K(-8.5, -2), "bagli", "ceketli"], [...K(5.2, 9.8), g, K(8.5, 6), "dua", "hanim"], [...K(-1.7, -20.4), g, K(1, -17), "dua", "amca"]];
   o.yap = () => { cep = !!S.cep; ML = moloz(S, r, "tcTas"); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return !(a > -26 && a < 25 && b > -40 && b < 13); }); govde(); cati(); minare(); akif(); hazire(); cevre(); tcIc(S, o); };
   return o;
 

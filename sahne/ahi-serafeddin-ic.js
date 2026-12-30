@@ -1,27 +1,31 @@
 // AHİ ŞERAFEDDİN TÜRBESİ, İÇ MEKÂN: harcı belirgin koyu moloz taş duvarlar, köşe tromplar, on altı dilimli külah içi, yedi yüksek kaideli sanduka
 // Sandukaların yeri, biçimi, çini kalıntısı ve batı penceresi Commons'taki 2023 iç mekân fotoğraflarındandır. Fotoğrafta görünmeyen güney sırası ile tavan yazılı tariflere göredir.
-// Yazılı sandukaların kitabeleri fotoğraftan tam okunamadığı için yerlerine kabartma bezeme konuldu.
+// Yazılı sandukaların kitabeleri fotoğraftan tam okunamadığı için o yüzler boş bırakıldı.
 import * as THREE from "three";
 import { renk, B } from "./yapi.js";
 import { doku } from "./dokular.js";
 import { isle, unutulacak } from "./foto.js";
 import { cubuk } from "./hudayi.js";
 import { ciz, lekele } from "./fatih.js";
-import { yuz, sekilN, dortN, sarma, gul } from "./bursa-ortak.js";
+import { yuz, sekilN, dortN } from "./bursa-ortak.js";
 import { orgu, kemP, yuvP } from "./ahi-serafeddin.js";
 
 const IH = 2.95, Y0 = 3.15, Y1 = 4.62, Y2 = 6.5, TEP = 11.05, YK = IH * Math.tan(Math.PI / 8); // iç yarı en, tromp altı ve üstü, külah başlangıcı ve tepesi, sekizgenin yarı kenarı
 
 /* ================= Çizimler ================= */
 const tasC = () => ciz(256, 256, "#f0eeea", (x, w, h, r) => { lekele(x, w, h, 231, 0.34); for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(${r() < 0.6 ? "20,16,14" : "255,250,240"},${0.06 + r() * 0.2})`; x.beginPath(); x.ellipse(r() * w, r() * h, 0.8 + r() * 3, 0.7 + r() * 2, r() * 3, 0, 7); x.fill(); } });
-// Altıgen çini: firuze ve koyu mavi; dökülen yerlerde sıva
-const ciniC = (dolu, t) => ciz(768, 288, "#cfc8bc", (x, _w, _h, r) => { const w = 1024, h = 384; x.scale(0.75, 0.75);
-  lekele(x, w, h, 233 + t, 0.16); const R = 46, ku = Array.from({ length: 9 }, () => [r() * w, r() * h, 60 + r() * 150]); for (let j = -1; j < h / (R * 1.5) + 1; j++) for (let i = -1; i < w / (R * 1.732) + 1; i++) {
-    const X = (i + (j & 1) / 2) * R * 1.732, Y = j * R * 1.5, bos = ku.some(([a, b, q]) => Math.hypot(a - X, b - Y) < q * (1 - dolu)) || r() > dolu + 0.32; x.beginPath(); for (let k = 0; k < 6; k++) x.lineTo(X + (R - 3.5) * Math.sin(k * 1.0472), Y + (R - 3.5) * Math.cos(k * 1.0472)); x.closePath(); if (bos) { x.strokeStyle = "rgba(120,110,98,.35)"; x.lineWidth = 2; x.stroke(); continue; }
-    x.fillStyle = ["#1b6f82", "#16596c", "#237f8f", "#12475a", "#1e6577"][(r() * 5) | 0]; x.fill(); x.fillStyle = `rgba(190,240,240,${0.04 + r() * 0.1})`; x.fillRect(X - R * 0.5, Y - R * 0.5, R * 0.7, R * 0.3); if (r() < 0.25) { x.strokeStyle = "rgba(230,225,214,.6)"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(X - R * 0.7, Y - 8); x.lineTo(X + 6, Y + r() * 20); x.lineTo(X + R * 0.7, Y - 4); x.stroke(); }
-  }
+// Koyu petrol rengi, dikine uzun altıgen çiniler, ince beyaz derz. ust: örtünün sıvalı eğimi, yalnız birkaç çini parçası kalmış
+const ciniC = (ust, t) => ciz(768, 288, "#bdb7ac", (x, w, h, r) => {
+  lekele(x, w, h, 233 + t, 0.18); const K = ["#1a343a", "#203f46", "#162c32", "#25474f", "#1c363f"], y0 = ust ? h * 0.58 : 0, W = 38, H = ust ? 110 : 196, U = H * 0.24, n = Math.ceil(w / W) + 1, m = Math.ceil((h - y0) / (H - U)) + 1;
+  const J = Array.from({ length: (m + 2) * 2 * (n + 3) }, () => [(r() - 0.5) * 9, (r() - 0.5) * 13]), kay = (i, j) => J[(((j + 2) * (n + 3) + i + 1) % J.length + J.length) % J.length];
+  x.save(); x.beginPath(); x.rect(0, y0, w, h - y0); x.clip(); x.fillStyle = "#c9c5bc"; x.fillRect(0, y0, w, h - y0);
+  for (let j = -1; j < m; j++) for (let i = -1; i < n; i++) { const X = (i + (j & 1) / 2) * W, Y = y0 + j * (H - U), L = [[0, U], [W / 2, 0], [W, U], [W, H - U], [W / 2, H], [0, H - U]], q = kay(i, j), z = 2; x.fillStyle = K[(r() * 5) | 0]; x.beginPath(); for (const [a, b] of L) x.lineTo(X + a + q[0] * 0.5 + (a < W / 2 ? z : a > W / 2 ? -z : 0), Y + b + q[1] * 0.5 + (b < H / 2 ? z : -z)); x.fill(); x.fillStyle = `rgba(190,225,230,${r() * 0.09})`; x.fill(); }
+  x.restore(); if (!ust) return;
+  for (let X = 0; X < w; ) { const l = 60 + r() * 50; if (r() < 0.8) { x.fillStyle = K[(r() * 5) | 0]; x.beginPath(); x.moveTo(X + 3, y0 - 4); x.lineTo(X + l - 3, y0 - 4); x.lineTo(X + l - 5 - r() * 6, y0 - 26 - r() * 8); x.lineTo(X + 6 + r() * 6, y0 - 24 - r() * 8); x.fill(); } X += l; }
+  for (const [a, b, q] of [[0.12, 0.3, 30], [0.36, 0.24, 24], [0.55, 0.33, 22], [0.8, 0.2, 34]]) { x.fillStyle = K[(r() * 5) | 0]; x.beginPath(); for (let k = 0; k < 9; k++) { const f = (k / 9) * 6.2832, s = q * (0.6 + r() * 0.5); x.lineTo(a * w + s * 1.25 * Math.cos(f), b * h + s * 0.8 * Math.sin(f)); } x.fill(); }
 });
-const kabC = () => ciz(768, 384, "#a9a196", (x, w, h) => { const G = "#ddd6ca"; x.strokeStyle = G; x.lineWidth = 12; x.strokeRect(8, 8, w - 16, h - 16); x.lineWidth = 6; for (const y of [92, 292]) { x.beginPath(); x.moveTo(8, y); x.lineTo(w - 8, y); x.stroke(); } for (let i = 0; i < 6; i++) { sarma(x, 72 + i * 125, 192, 74, i % 2 ? 1 : -1, { dal: G, yaprak: [G, "#cbc3b6"], cicek: ["#ece6da", "#bdb4a6", G], kalin: 10 }); for (const y of [50, 334]) { gul(x, 40 + i * 125, y, 22, [G, "#bdb4a6", "#ece6da"]); sarma(x, 102 + i * 125, y, 24, 1, { dal: G, yaprak: [G], cicek: [G, "#bdb4a6", G], kalin: 6 }); } } lekele(x, w, h, 237, 0.16); });
+// Kabartma yazılı sandukalar: yazılar fotoğrafta tam okunamadığı için yalnız silmeleri ve boş kuşakları var
+const kabC = () => ciz(768, 384, "#a29b90", (x, w, h, r) => { for (const [y, H, k] of [[26, 14, "#c3bcb0"], [150, 10, "#8b8479"], [162, 12, "#c6bfb3"], [222, 12, "#c6bfb3"], [236, 8, "#8b8479"], [346, 14, "#b9b2a6"]]) { x.fillStyle = k; x.fillRect(0, y, w, H); } x.strokeStyle = "#b9b2a6"; x.lineWidth = 12; x.strokeRect(8, 8, w - 16, h - 16); for (let i = 0; i < 1600; i++) { x.fillStyle = `rgba(${r() < 0.6 ? "52,46,40" : "236,230,218"},${r() * 0.2})`; x.fillRect(r() * w, r() * h, 1 + r() * 4, 1 + r() * 3); } lekele(x, w, h, 237, 0.24); });
 const merC = () => ciz(512, 512, "#d9d5cc", (x, w, h, r) => { lekele(x, w, h, 239, 0.22); for (let i = 0; i < 30; i++) { x.strokeStyle = `rgba(110,108,108,${0.05 + r() * 0.14})`; x.lineWidth = 1 + r() * 7; const y = r() * h; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(160, y + 40, 340, y - 50, w, y + 20); x.stroke(); } });
 const doseC = () => ciz(512, 512, "#3b3632", (x, _w, _h, r) => { const n = 1024; x.scale(0.5, 0.5); let y = 0; while (y < n) { const h = Math.min(n - y, 110 + r() * 80); let X = 0; while (X < n) { const w = Math.min(n - X, 130 + r() * 170); x.fillStyle = ["#6b645d", "#7a726a", "#5f5852", "#807870"][(r() * 4) | 0]; x.beginPath(); x.moveTo(X + 6 + r() * 8, y + 5 + r() * 6); x.lineTo(X + w - 6 - r() * 8, y + 5 + r() * 6); x.lineTo(X + w - 6 - r() * 8, y + h - 5 - r() * 6); x.lineTo(X + 6 + r() * 8, y + h - 5 - r() * 6); x.fill(); X += w; } y += h; } lekele(x, n, n, 241, 0.25); });
 const tugC = () => ciz(512, 512, "#a8978a", (x, n, _, r) => { for (let j = 0; j < 32; j++) for (let i = -1; i < 9; i++) { x.fillStyle = ["#7f5a4a", "#8c6553", "#735143", "#94705e"][(r() * 4) | 0]; x.fillRect(i * 64 + (j % 2) * 32 + 2, j * 16 + 2, 60, 12); } lekele(x, n, n, 243, 0.3); });
@@ -32,7 +36,7 @@ export function ahiIcMalzeme() {
   if (onb) return onb; const D = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.92, ...o }), tk = (c) => doku(c, { tekrar: false }), al = ciz(128, 128, "#ffffff", (x, w, h) => lekele(x, w, h, 245, 0.24)), kf = tk(kafesC());
   onb = {
     icAhTas: isle(D({ map: doku(tasC()) }), "puruzlu", { uv: [2, 2], guc: 0.35, kabart: 1, doy: 0.2, dik: false }), icAhHarc: isle(D({ map: doku(al) }), "siva", { uv: [2, 2], guc: 0.4, kabart: 1, doy: 0.2, dik: false }), icAhSiva: isle(D({ map: doku(ciz(256, 256, "#ffffff", (x, w, h, r) => { for (let i = 0; i < 700; i++) { x.fillStyle = `rgba(${r() < 0.6 ? "60,52,44" : "255,255,255"},${0.03 + r() * 0.09})`; x.beginPath(); x.ellipse(r() * w, r() * h, 0.6 + r() * 3, 0.5 + r() * 2, r() * 3, 0, 7); x.fill(); } })) }), "siva", { uv: [2, 2], guc: 0.25, kabart: 0.5, doy: 0.1, dik: false }), icAhTug: D({ map: doku(tugC()) }), icAhMer: D({ map: doku(merC()), roughness: 0.6 }), icAhDose: D({ map: doku(doseC()), roughness: 0.8 }),
-    icAhCini0: D({ map: tk(ciniC(0.86, 0)), roughness: 0.3 }), icAhCini1: D({ map: tk(ciniC(0.42, 1)), roughness: 0.35 }), icAhKab: D({ map: tk(kabC()), roughness: 0.85 }), icAhAhsap: D({ color: "#4a3022", roughness: 0.55 }), icAhDemir: D({ color: "#26221f", roughness: 0.5 }), icAhCam: D({ color: "#cfd6da", emissive: "#f2f6ff", emissiveIntensity: 1 }), icAhKafes: D({ map: kf, emissiveMap: kf, emissive: "#ffffff", emissiveIntensity: 0.8 })
+    icAhCini0: D({ map: tk(ciniC(0, 0)), roughness: 0.36 }), icAhCini1: D({ map: tk(ciniC(1, 1)), roughness: 0.35 }), icAhKab: D({ map: tk(kabC()), roughness: 0.85 }), icAhAhsap: D({ color: "#4a3022", roughness: 0.55 }), icAhDemir: D({ color: "#26221f", roughness: 0.5 }), icAhCam: D({ color: "#cfd6da", emissive: "#f2f6ff", emissiveIntensity: 1 }), icAhKafes: D({ map: kf, emissiveMap: kf, emissive: "#ffffff", emissiveIntensity: 0.8 })
   };
   for (const m of Object.values(onb)) { const e = m.onBeforeCompile, k = m.customProgramCacheKey?.(); m.onBeforeCompile = (h, g) => { e?.call(m, h, g); h.fragmentShader = h.fragmentShader.replace("#include <lights_fragment_begin>", THREE.ShaderChunk.lights_fragment_begin.replace("#if ( NUM_HEMI_LIGHTS > 0 )", "#if 0")); }; m.customProgramCacheKey = () => "ahic" + k; }
   return onb;
@@ -46,7 +50,7 @@ export function ahiIc(S, o) {
   for (let i = 0; i < 4; i++) { // duvarlar ve boşlukları
     const F = yuz(S, q[(i + 1) % 4], q[i], P), V = F.V, kz = i === 2, pn = o.pen[i], D = kz ? kemP(0.44, 0.09, 1.38 - dg, 0.62, 16, kapiA * 1) : dortN(-pn[0] - pn[1], -pn[0] + pn[1], pn[2] - dg, pn[3] - dg), xs = D.map((p) => p[0]), ys = D.map((p) => p[1]), bx = [Math.min(...xs) - 0.06, Math.max(...xs) + 0.06, kz ? -1 : Math.min(...ys) - 0.06, Math.max(...ys) + 0.08], X0 = bx[0] + 0.06, X1 = bx[1] - 0.06;
     F.pano("icAhHarc", sekilN(dortN(-IH, IH, 0, Y1), [D]), 0, HR); orgu(S, F, "icAhTas", { x0: -IH, x1: IH, y0: 0, y1: Y1, sira: [0.2, 0.4], en: [0.24, 0.8], kab: 0.045, derz: 0.05, oyn: 0.055, z: 0.004, ren: koyu, tohum: 500 + i, dl: [bx, [-IH - 1, -YK + 0.02, Y0, 9], [YK - 0.02, IH + 1, Y0, 9]] });
-    D.forEach((p, j) => { const s = D[(j + 1) % D.length], z = kz ? -0.86 : -0.48; if (kz && j === 0) return; S.b("icAhHarc").dort(V(...p, 0), V(...s, 0), V(...s, z), V(...p, z), [0, 0, 0.5, 0, 0.5, 0.4, 0, 0.4], renk("#8d8278")); });
+    D.forEach((p, j) => { const s = D[(j + 1) % D.length], z = kz ? -0.86 : -0.48; if (kz && j === 0) return; const m = (X0 + X1) / 2, e = (v) => (kz ? [m + (v[0] - m) * 0.98, v[1] - 0.009] : v); S.b("icAhHarc").dort(V(...e(p), 0), V(...e(s), 0), V(...e(s), z), V(...e(p), z), [0, 0, 0.5, 0, 0.5, 0.4, 0, 0.4], renk("#8d8278")); });
     if (kz) continue; const [y0, y1] = [D[0][1], D[2][1]], xm = (X0 + X1) / 2, W = X1 - X0; F.dik("icAhCam", X0, X1, y0, y1, -0.485); F.kutu("icAhAhsap", xm, y0, -0.46, 0.09, y1 - y0, 0.04); F.kutu("icAhAhsap", xm, y0 + (y1 - y0) * 0.36, -0.46, W, 0.08, 0.04); for (const x of [X0 + 0.04, X1 - 0.04]) F.kutu("icAhAhsap", x, y0, -0.46, 0.08, y1 - y0, 0.05); for (const y of [y0, y1 - 0.08]) F.kutu("icAhAhsap", xm, y, -0.46, W, 0.08, 0.05); for (let k = 1; k < 5; k++) cubuk(S, "icAhDemir", V(X0 + (k * W) / 5, y0, -0.475), V(X0 + (k * W) / 5, y1, -0.475), 0.008, B, 5); for (let k = 1; k < 7; k++) cubuk(S, "icAhDemir", V(X0, y0 + (k * (y1 - y0)) / 7, -0.475), V(X1, y0 + (k * (y1 - y0)) / 7, -0.475), 0.008, B, 5);
     F.serit("icAhAhsap", dortN(X0 - 0.05, X1 + 0.05, y0 - 0.05, y1 + 0.05), 0.05, 0.05, {});
   }
