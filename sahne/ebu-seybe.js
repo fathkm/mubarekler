@@ -1,7 +1,7 @@
 // EBÛ ŞEYBE EL-HUDRÎ HAZRETLERİ TÜRBESİ (Toklu Dede Haziresi, Ayvansaray): sırtını iç sura ve ortadaki burca vermiş tek odalı yapı; kuzeyine Hamdullah el-Ensârî'nin odası bitişiktir.
 // Dayanak: Commons'ta Sadrettin (28 Ekim 2023), Dosseman (9 Aralık 2015) ve Canercangul (2023) fotoğrafları; OpenStreetMap yapı ve sur sınırları. Bugünkü (2023) pembe sıvalı hâli çizildi.
 // Tahminler: çatının kaplaması ve biçimi (fotoğraflarda yalnız geniş ahşap saçak görünür), sur ve burç yükseklikleri; fotoğraflarda sur kapının hemen yanında durduğu için sur yüzü haritadaki yerinden yapıya doğru yaklaştırıldı; mezar taşlarının tek tek yeri.
-// Okunamayan ya da doğrulanmayan yazılar (kitabeler, örtüdeki sırma yazı, levhalar) yerine dal bezemesi kondu ya da boş bırakıldı. Hamdullah el-Ensârî odasının içi çizilmedi.
+// Okunamayan ya da doğrulanmayan yazılar (kitabeler, levhalar) yerine dal bezemesi kondu ya da boş bırakıldı. Hamdullah el-Ensârî odasının içi çizilmedi.
 // Yerel eksen: b güneye (kapılı yüz), a oradan bakanın sağına (doğuya, sura); (0, 0) odanın ortası.
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
@@ -10,8 +10,9 @@ import { ot } from "./uc-kumbetler-orgu.js";
 import { takim } from "./tahir-zuhre-orgu.js";
 import { kar } from "./cimcime-ortak.js";
 import { ayikla, dikTas } from "./fatma-hanim-ortak.js";
-import { ebMalzeme, R } from "./ebu-seybe-doku.js";
-import { ebIc, ebCanli } from "./ebu-seybe-ic.js";
+import { R } from "./ebu-seybe-doku.js";
+import { ebIc } from "./ebu-seybe-ic.js";
+import { esIc, esCanli, esMalzeme } from "./ebu-seybe-oda.js";
 import { ebCati, ebCardak, ebSurlar } from "./ebu-seybe-cevre.js";
 
 export const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], FL = 0.32, FB = 3.2, FA = -3.8, FD = 4.7, KAPI = 3.0, KW = 1.1, KH = 2.2, PEN = [0.85, -1.05, -2.75], PW = 1.0, PY0 = 0.95, PY1 = 2.85, BP = [1.35, -1.25], B1 = [1, 1, 1]; // FB güney yüz, FA batı yüz, FD doğu uç, BP batı pencereleri
@@ -24,7 +25,7 @@ export function ebuSeybe(S) {
   const surA = (b) => SUR[0][0] + ((b - SUR[0][1]) * (SUR[1][0] - SUR[0][0])) / (SUR[1][1] - SUR[0][1]), HAZ = [[-6.7, -15], [-6.7, 5.9], [2.9, 5.9], [2.4, 12], [2.2, 21.5], [-14, 23], [-27, 21], [-15, -12.6], [-17, -16]];
   const oda = (a, b) => a > -2.9 && a < 3.9 && b > -2.35 && b < 2.45 && !(a > -2.75 && a < 2.75 && b > -1.35 && b < 0.75);
   const o = {
-    C, g, P, W, ab, r, T: P, merkez: C, yari: 7, on: n, tepe: 6.2, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMerkez: C, icMalzeme: () => ebMalzeme(S.cep), icCanli: (K, sahne) => ebCanli(o, S, K, sahne), get icKat() { return g + FL; }, yama: { m: P(-5, 4), y: 30 },
+    C, g, P, W, ab, r, T: P, merkez: C, yari: 7, on: n, tepe: 6.2, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMerkez: C, icMalzeme: () => esMalzeme(S.cep), icCanli: (K, sahne) => esCanli(o, S, K, sahne), get icKat() { return g + FL; }, yama: { m: P(-5, 4), y: 30 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -16 - a, a - 7), Math.max(0, -14 - b, b - 16)); return g - 0.03 + (h - g + 0.03) * yum(0, 12, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (oda(a, b) || (Math.abs(a - KAPI) < 0.4 && b > 2.3 && b < 3.9)) return true; if (a > FA - 0.4 && a < 8 && b > HS - 0.1 && b < FB + 0.35) return false; if (a > HA - 0.4 && a < 9 && b > HB - 5 && b <= HS) return false; if (a > surA(b) - 0.5 && a < 16 && b > -4 && b < 24) return false; if (icte(HAZ, a, b)) return false; return undefined; },
     dolu: [Q(HA, FD, HB, HS), Q(FA, FD, HS, FB), pol([SUR[0], [12.4, -3.3], [10.2, 23.2], SUR[1]]), Q(K1[0] - 6.3, K1[0] + 6.3, K1[1] - 6.3, K1[1] + 6.3), Q(K2[0] - 7.6, K2[0] + 7.6, K2[1] - 7.6, K2[1] + 7.6)],
@@ -38,7 +39,7 @@ export function ebuSeybe(S) {
     { yol: [W(-2.6, 12.6, 1.95), W(-1.6, 10.8, 1.8)], bak: W(0.4, 1, 2.3), ad: "Ebû Şeybe el-Hudrî Türbesi", yazi: "Türbe, Ayvansaray'da iki surun arasındaki Toklu Dede Haziresi'nde, sur duvarına yaslanmış küçük bir yapıdır. Kaynaklar Ebû Şeybe el-Hudrî'yi ensardan bir sahâbî olarak anar." },
     { yol: [W(-6.6, 7.4, 1.9), W(-8.2, 1.5, 1.95), W(-8.5, -2.9, 1.85)], bak: W(-4.4, -7.5, 1.75), ad: "Bitişikteki oda", yazi: "Kuzeydeki kapı, yanındaki Hamdullah el-Ensârî türbesine açılır. Kapıların üstündeki kitabeler fotoğraflarda okunamadığı için yerlerine dal bezemesi çizildi." },
     { yol: [W(-8.0, 3.2, 1.95), W(-4.6, 7.2, 1.95), W(0.6, 7.0, 1.8)], bak: W(3.1, 3.2, 1.75), ad: "Kapı", yazi: "Ebû Şeybe türbesinin mermer söveli kapısı doğu uçta, surun hemen yanındadır." },
-    { yol: [W(2.9, 4.7, 1.7), W(KAPI, 3.2, FL + 1.6), W(KAPI, 2.2, FL + 1.6), W(0.2, 1.9, FL + 1.6), W(-2.5, 2.1, FL + 1.6), W(-2.9, 0.2, FL + 1.65), W(-2.95, -2.2, FL + 1.7)], bak: W(0.2, 0.05, FL + 1.25), ad: "Türbenin içi", yazi: "Uzun sandukanın üstünde yeşil kadife örtü vardır. Arkadaki iki duvar surun ve burcun taşlarıdır. Örtüdeki sırma yazılar doğrulanamadığı için yerlerine dallar çizildi. Burada sessizce Fâtiha okunur." }
+    { yol: [W(2.9, 4.7, 1.7), W(KAPI, 3.2, FL + 1.6), W(KAPI, 2.2, FL + 1.6), W(0.2, 1.9, FL + 1.6), W(-2.5, 2.1, FL + 1.6), W(-2.9, 0.2, FL + 1.65), W(-2.95, -2.2, FL + 1.7)], bak: W(0.2, 0.05, FL + 1.25), ad: "Türbenin içi", yazi: "Uzun sandukanın üstünde yeşil kadife örtü vardır. Arkadaki iki duvar surun ve burcun taşlarıdır. Üstünde enine şeritler hâlinde “Allah’tan başka ilâh yoktur, O apaçık gerçek hükümdardır” ve “Muhammed, sözünde duran, güvenilir Allah elçisidir” anlamındaki Arapça ibareler işlidir. Burada sessizce Fâtiha okunur." }
   ];
   o.insan = () => [[...P(3.7, 7.6), g, P(3.1, 3.2), "dua", cep ? "ceketli" : "amca", 1]];
   // Haritanın bu yöredeki bahçe duvarı çizgileri, aşağıda çizilen surların üstüne düşmesin (yalnız bu sahnenin kopyasında)
@@ -75,6 +76,6 @@ export function ebuSeybe(S) {
     const tip = ["levha", "kavuk", "silindir", "sekiz", "levha", "silindir"], on = (a, b) => a > -12 && a < 2.4 && b > 6.4 && b < 16; let k = 0; for (let i = 0; i < (cep ? 90 : 170); i++) { const a = -24 + r() * 26, b = -14 + r() * 35; if (!icte(HAZ, a, b) || (a > -7.6 && b < 6.8) || (on(a, b) && (b > 9.5 || r() < 0.5)) || (Math.hypot(a + 8.4, b + 1) < 3.4)) continue; const H = on(a, b) ? 0.5 + r() * 0.4 : 0.8 + r() * 0.95; dikTas(S, "ebDuz", P(a, b), g, [Math.cos(0.1 + r() * 0.3), Math.sin(0.2)], { tip: tip[k++ % 6], H, w: 0.11 + r() * 0.05, c: sec(R.mezar), r, cep });
       if (k % 3 === 0) { const L = 1.7 + r() * 0.4, q = 0.42, V = (x, h, z = 0) => W(a + x, b + z, h); for (const [x, w, z0, z1] of [[L / 2, L, -q, -q + 0.14], [L / 2, L, q - 0.14, q], [0.07, 0.14, -q, q], [L - 0.07, 0.14, -q, q]]) kutu("ebDuz", V, x, -0.05, w, 0.22, z0, z1, kar(sec(R.mezar), 0.92)); for (let j = 0; j < (cep ? 5 : 14); j++) ot(Y("Ot"), W(a + 0.2 + r() * (L - 0.4), b + (r() - 0.5) * 0.5, 0.02), 0.1 + r() * 0.18, r, r() < 0.25 ? R.cic : R.yaprak, 4); } }
     for (let i = 0; i < (cep ? 260 : 1300); i++) { const a = -22 + r() * 24.5, b = -13 + r() * 33; if (icte(HAZ, a, b)) ot(Y("Ot"), W(a, b, -0.02), 0.06 + r() * 0.2, r, R.ot, 4); } for (const [a, b] of [[-7.3, 1.2], [-7.4, -3.8], [-4.2, 6.5], [0.6, 6.5], [-7.4, -8.8]]) for (let j = 0; j < (cep ? 22 : 60); j++) ot(Y("Ot"), W(a + (r() - 0.5) * 0.8, b + (r() - 0.5) * 0.9, 0.1), 0.18 + r() * 0.26, r, r() < 0.4 ? R.cic : R.yaprak, 4); }
-  o.yap = () => { yapi(); ebCati(S, o); ebCardak(S, o); ebSurlar(S, o); hazire(); ebIc(S, o); };
+  o.yap = () => { yapi(); ebCati(S, o); ebCardak(S, o); ebSurlar(S, o); hazire(); (o.merkez === C ? esIc : ebIc)(S, o); }; // komşu odanın sahnesinde (hamdullah.js) bu odanın eski, hafif çizimi kalır
   return o;
 }
