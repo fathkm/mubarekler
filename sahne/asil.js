@@ -218,6 +218,22 @@ const HEPSI = {
   "kasap-ilyas": ["kasap-ilyas", "kasapIlyas"],
   "koca-ragib-pasa": ["koca-ragib", "kocaRagib"],
   "mehmed-izzi-bedreddin-efendi": ["izzi-bedreddin", "izziBedreddin"],
+  "cebe-ali": ["cebe-ali", "cebeAli"],
+  "ali-fakih": ["ali-fakih", "aliFakih"],
+  "derya-i-ali-baba": ["derya-i-ali-baba", "deryaiAliBaba"],
+  "cafer-pasa-tekkesi-turbesi": ["cafer-pasa", "caferPasa"],
+  "gozcu-baba-kadikoy": ["gozcu-baba", "gozcuBaba"],
+  "cennet-efendi": ["cennet-efendi", "cennetEfendi"],
+  "yunus-dede": ["yunus-dede", "yunusDede"],
+  "kazanci-sadi-mehmed-efendi": ["kazanci-sadi", "kazanciSadi"],
+  "mehmed-tevfik-bosnevi": ["bosnevi", "bosnevi"],
+  "mustafa-kasvar-baba": ["kasvar-baba", "kasvarBaba"],
+  "ahmed-amis-efendi": ["ahmed-amis", "ahmedAmis"],
+  "asude-hatun": ["asude-hatun", "asudeHatun"],
+  "tezveren-dede-pasabahce": ["tezveren-dede-pasabahce", "tezverenDedePasabahce"],
+  "cabir-hazretleri": ["cabir-hazretleri", "cabirHazretleri"],
+  "neccar-mehmed-efendi": ["neccar-mehmed", "neccarMehmed"],
+  "serasker-riza-pasa": ["riza-pasa", "rizaPasa"],
   
   
   
