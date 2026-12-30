@@ -1,0 +1,80 @@
+// ŞEYH ŞÜCÂEDDİN TÜRBESİ (Konya, Musalla Mezarlığı): kesme taştan kare gövde, sekiz köşeli kasnak, dilimli tuğla kubbe; mermer söveli, sivri kemer alınlıklı pencere.
+// Dayanak: Imperissionist'in Commons'taki tek fotoğrafı (CC BY-SA 4.0): bir yüz, kasnağın üç yüzü ve kubbenin yalnız tepesi. Kamera duvar kenarları, pencere ve kasnaktan çözüldü.
+// Tahminler: baktığı yön (kaynakta yok), öteki üç yüz, kapının yeri (çizilmedi), kubbenin saçak ardında kalan altı. İçerisi görülmüyor, çizilmedi.
+// Yerel eksen: ön yüz b = 0, a = -3.54 .. 3.74; b bakana doğru, a sağa; h yukarı (0 = çimen).
+import { cubuk } from "./hudayi.js";
+import { kar, PI, aralikAc } from "./cimcime-ortak.js";
+import { eksen, sahneO, takimla, bosalt } from "./sahabe-ortak.js";
+import { D4 } from "./vezir-ortak.js";
+import { ayikla } from "./fatma-hanim-ortak.js";
+import { isle } from "./foto.js";
+import { doku, tuval, rasgele } from "./dokular.js";
+import { Mt, T_ } from "./bursevi-hayrani-doku.js";
+import { renk } from "./yapi.js";
+import { bcMalzeme, inceTas, iz, yolBosalt, yaprakKume, seritOt, dqYap, kabaYap } from "./bulut-c-ortak.js";
+
+const AZ = 165, A0 = -3.54, A1 = 3.74, G = A1 - A0, CA = 0.1, CB = -3.64, H = 4.42, HC = 4.65, K = 3.25, HK = 6.0;
+// Gözenekli sarı taş yüzü: ince delikler, yatay damar
+const gozenekT = () => { const n = 1024, [c, x] = tuval(n), r = rasgele(1431); x.drawImage(inceTas(1432, 0.45), 0, 0, n, n); for (let i = 0; i < 900; i++) { const X = r() * n, Y = r() * n, a = 1 + r() ** 4 * 9, b = 1 + r() ** 4 * 5; x.fillStyle = "rgba(255,240,214,.35)"; x.beginPath(); x.ellipse(X + 1.2, Y + 1.4, a, b, 0, 0, 7); x.fill(); x.fillStyle = `rgba(58,42,26,${0.35 + r() * 0.4})`; x.beginPath(); x.ellipse(X, Y, a, b, 0, 0, 7); x.fill(); } for (let i = 0; i < 60; i++) { const Y = r() * n, X = r() * n, l = 60 + r() * 260; x.strokeStyle = `rgba(110,86,56,${0.08 + r() * 0.16})`; x.lineWidth = 1 + r() * 3; x.beginPath(); x.moveTo(X, Y); x.quadraticCurveTo(X + l / 2, Y + (r() - 0.5) * 20, X + l, Y + (r() - 0.5) * 14); x.stroke(); } return c; };
+// Kubbe tuğlası: ince yatay sıralar, solmuş harç
+const tuglaT = () => { const n = 1024, [c, x] = tuval(n), r = rasgele(1433); x.fillStyle = "#b5a68e"; x.fillRect(0, 0, n, n); const m = 32, h = n / m; for (let j = 0; j < m; j++) { let u = -r() * 90; while (u < n) { const w = 84 + r() * 16, k = 0.86 + r() * 0.26, q = r() < 0.7 ? [168, 142, 112] : [150, 118, 92]; x.fillStyle = `rgb(${q.map((v) => (v * k) | 0)})`; x.fillRect(u + 3, j * h + 5, w - 6, h - 10); u += w; } } for (let i = 0; i < 90; i++) { const s = 20 + r() * 110, X = r() * n, Y = r() * n, g = x.createRadialGradient(X, Y, 0, X, Y, s); g.addColorStop(0, `rgba(${r() < 0.5 ? "190,178,154" : "96,86,70"},${0.15 + r() * 0.3})`); g.addColorStop(1, "rgba(120,110,90,0)"); x.fillStyle = g; x.fillRect(X - s, Y - s, 2 * s, 2 * s); } return c; };
+const malzeme = (cep) => bcMalzeme("sc", cep, 1430, { mermer: {}, ek: (Y) => { const P = (c, uv, g, k, o = {}) => isle(Mt({ map: doku(Y(c), { tam: true }), roughness: 0.96, ...o }), "puruzlu", { uv, guc: g, kabart: k, doy: 0.02, dik: false }); return {
+  scTas: P(gozenekT(), [1.1, 1.1], 0.75, 2.2), scHarc: Mt({ roughness: 1 }), scMer: P(inceTas(1434, 0.35), [0.9, 0.9], 0.45, 1), scKub: P(tuglaT(), [1.6, 1.6], 0.5, 1.6), scDem: Mt({ roughness: 0.75, metalness: 0.25 }), scKara: Mt({ roughness: 0.6 }), scYap: Mt({ roughness: 0.9, side: 2 }) }; } });
+const TS = T_(["#c2a883", "#bca17c", "#c7ae8b", "#b89d79", "#bfa787", "#c9b290"]), KO = T_(["#b8966e", "#b4916a", "#bb9b76"]), GR = T_(["#b9ad98", "#c0b4a0", "#b2a58f"]), SC = T_(["#8b8474", "#7f7868", "#969080", "#777060"]), MR = T_(["#96989f", "#8d9098", "#a0a2a8"]), YE = T_(["#6d7a34", "#7f8a3c", "#5a6a2c", "#95883e", "#8f6a34"]), CI = T_(["#58743a", "#6a8646", "#4a642f"]);
+
+export function seyhSucaeddin(S) {
+  const X = eksen(S, [0, 0], AZ, [3.7, 3.7], 0.12), { P, ab, W: V, g } = X, cep = !!S.cep, lr = (a, b, t) => a + (b - a) * t, yum = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  const o = sahneO(S, X, {
+    yari: 4.4, tepe: 9.3, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(CA, CB), hedefKay: [0, 0], bakisAyar: { u: 0.2, e: 0.03, d: 15, dik: { s: 0.2, e: 0.06, d: 21 } }, yayDar: [-7, 7], yama: { m: P(0, -2), y: 13 },
+    yer: (x, y, h) => { const [a, b] = ab(x, y); return lr(g - 0.04, h, yum(Math.max(Math.hypot(a - CA, b - CB) - 9, 0) / 8)); },
+    serbest: (x, y) => { const [a, b] = ab(x, y); return a > A0 - 0.3 && a < A1 + 0.3 && b > -G - 0.3 && b < 0.3 ? false : (a > -1.7 && a < 2.6 && b > 0 && b < 1.9) ? false : undefined; },
+    dolu: [], sil: (z) => Math.hypot(...(z.m || [99, 99])) < 6, alan: [], agac: [["servi", ...P(6.6, -4.5), 0.85], ["servi", ...P(7.4, -8.5), 0.95], ["servi", ...P(-6.8, -6.5), 0.9], ["cam", ...P(-9.5, -11), 0.9]], yuru: [...P(-10, 7), ...P(-12, 10)]
+  });
+  o.alttan = 1; o.insan = () => [];
+  o.ziyaret = () => [
+    { yol: [V(3.6, 10.6, 1.7), V(2.9, 9, 1.7)], bak: V(0.1, -1.5, 3.1), ad: "Şeyh Şücâeddin Türbesi", yazi: "Musalla Mezarlığı'nda, kesme taştan kare gövdeli bir türbe. Kaynağa göre burada yatanın kim olduğu tartışmalıdır: bir görüş onu 1349'da vefat eden Şücâüddin Uğurlu, bir başkası 1537'de vefat eden bir Rifâî şeyhi sayar. Baktığı yön ve mezarlıktaki tam yeri yaklaşıktır." },
+    { yol: [V(1.2, 4.3, 1.6), V(0.7, 3.3, 1.6)], bak: V(0.06, 0, 1.95), ad: "Pencere", yazi: "Pencerenin söveleri gri mermerdir, üstünde sivri kemerli sığ bir alınlık durur. Demir parmaklığın ardı fotoğrafta seçilmediği için iç mekân çizilmedi. Öteki üç yüz de görülmüyor; sade bırakıldı, kapı konmadı." },
+    { yol: [V(4.9, 7.8, 1.7), V(4.6, 7.2, 1.7)], bak: V(0.6, -2.2, 6.2), ad: "Kasnak ve kubbe", yazi: "Gövdenin üstünde sekiz köşeli bir kasnak, onun üstünde tuğladan bir kubbe vardır. Kaynağa göre kubbe on altı dilimlidir ve bir zamanlar çinilerle kaplıydı. Fotoğrafta yalnız tepesi göründüğünden kubbenin altı yaklaşıktır. Bir Fâtiha okunur." }
+  ];
+  takimla(S, "sc", o, TS, renk("#c4ae8c"), 1430); const { r, T_: T } = o, { pano, kutu, yanlar } = T, dq = dqYap(S), ton = (c, k = 0.05) => kar(c, 1 - k + r() * 2 * k), kaba = kabaYap(dq, r, T.sec, (c, k = 0.04) => kar(c, 1 - k + r() * 2 * k), renk("#b39a76"), { ad: "scTas", harcAd: "scHarc", cep });
+  // saçak silmesi: M yüzü, L boyu, h0-h1; kırık kenarlı, yosunlu taş dilimler
+  const silme = (M, L, h0, h1, o_, uc) => { const PF = [[0, h0], [0.05, h0 + 0.02], [0.07, h0 + (h1 - h0) * 0.3], [o_ * 0.75, h0 + (h1 - h0) * 0.55], [o_, h0 + (h1 - h0) * 0.62], [o_, h1]]; let u = 0; while (u < L - 0.01) { const w = Math.min(L - u, 0.65 + r() * 0.5), c = ton(T.sec(SC), 0.08), s = L - u - w < 0.3 ? L - u : w, f = (x, d) => (x <= 0.001 ? -d * uc : x >= L - 0.001 ? L + d * uc : x), z = (r() - 0.5) * 0.012, pa = 0.005; for (let i = 1; i < PF.length; i++) { const [d0, a] = PF[i - 1], [d1, b] = PF[i]; dq("scTas", [M(f(u, d0) + (u ? pa : 0), a, d0 + z), M(f(u + s, d0) - pa, a, d0 + z), M(f(u + s, d1) - pa, b, d1 + z), M(f(u, d1) + (u ? pa : 0), b, d1 + z)], kar(c, i < 4 ? 0.82 : 1), M(L / 2, i < 5 ? h0 - 4 : h1, 30), [[u, i * 0.1], [u + s, i * 0.1], [u + s, i * 0.1 + 0.1], [u, i * 0.1 + 0.1]]); } dq("scTas", [M(f(u, o_) + (u ? pa : 0), h1, o_ + z), M(f(u + s, o_) - pa, h1, o_ + z), M(f(u + s, 0) - pa, h1 + 0.03, -0.45), M(f(u, 0) + (u ? pa : 0), h1 + 0.03, -0.45)], kar(c, 1.12), M(L / 2, h1 + 50, 0), [[u, 0], [u + s, 0], [u + s, 0.6], [u, 0.6]]); dq("scHarc", [M(f(u, 0), h0, 0.01), M(f(u + s, 0), h0, 0.01), M(f(u + s, o_), h1 - 0.01, o_ - 0.02), M(f(u, o_), h1 - 0.01, o_ - 0.02)], kar(SC[3], 0.6), M(L / 2, h1, 30)); u += s; } };
+  const SS = [-0.25, 0.02, 0.38, 0.8, 1.14, 1.63, 2.0, 2.36, 2.65, 2.99, 3.37, 3.75, 4.12, H];
+  const kemerY = (x) => { x = Math.min(1, Math.abs(x)); const R = 1.24, k = R - 1; return Math.sqrt(Math.max(0, R * R - (x + k) * (x + k))) / Math.sqrt(R * R - k * k); };
+  function govde() {
+    const YZ = [[(u, h, d) => V(A0 + u, d, h), 1], [(u, h, d) => V(A1 + d, -u, h), 0], [(u, h, d) => V(A1 - u, -G - d, h), 0], [(u, h, d) => V(A0 - d, -G + u, h), 0]];
+    YZ.forEach(([M, on], i) => {
+      const bak = M(G / 2, 2, 40), U = 0.06 - A0, KT = (u, h) => (h > 3.65 && r() < 0.3 ? GR : r() < (u > G * 0.55 && h > 0.3 && h < 3.2 ? 0.3 : 0.1) ? KO : TS), k = 0.81, h0 = 2.57, hs = 2.76, ht = 3.63;
+      if (!on) kaba(M, bak, () => 0, () => G, SS, KT, { en: [0.5, 1.15], ar: 0.004, boz: 0.005, cik: 0.012, oyn: 0.05 });
+      else { // pencere ve alınlık boşluğu; kemer kıvrımının üstünü kesme parçalar doldurur
+        const S2 = [-0.25, 0.02, 0.4, 0.8, 1.14, 1.63, 2.0, 2.36, 2.57, 2.99, 3.37, 3.7, 4.12, H]; kaba(M, bak, () => 0, () => G, S2, KT, { en: [0.5, 1.15], ar: 0.004, boz: 0.005, cik: 0.012, oyn: 0.05, bos: [[U - k, U + k, 0.4, 2.57], [U - k, U + k, 2.57, 3.7]] });
+        const f = (x) => hs + (ht - hs) * kemerY(x), n = cep ? 14 : 36; for (const y of [-1, 1]) { const nt = 5; for (let j = 0; j < nt; j++) { const c = ton(T.sec(TS), 0.05), x0 = 1 - j / nt, x1 = 1 - (j + 1) / nt; for (let q = 0; q < n / nt; q++) { const p = lr(x0, x1, q / (n / nt)), s = lr(x0, x1, Math.min(1, (q + 1) / (n / nt))); dq("scTas", [M(U + y * p * k, f(p), 0.004), M(U + y * s * k, f(s), 0.004), M(U + y * s * k, 3.7, 0.004), M(U + y * p * k, 3.7, 0.004)], c, bak, [[p * k + j, f(p)], [s * k + j, f(s)], [s * k + j, 3.7], [p * k + j, 3.7]]); } } }
+        // kemer derinliği, içeride kalan alınlık taşları
+        const N = cep ? 16 : 40, ic = -0.07; for (let j = 0; j < N; j++) { const p = -1 + (2 * j) / N, q = -1 + (2 * (j + 1)) / N; dq("scTas", [M(U + p * k, f(p), 0.004), M(U + q * k, f(q), 0.004), M(U + q * k, f(q), ic), M(U + p * k, f(p), ic)], kar(TS[1], 0.62), M(U, 2.8, 0)); } for (const y of [-1, 1]) dq("scTas", [M(U + y * k, h0, 0.004), M(U + y * k, hs, 0.004), M(U + y * k, hs, ic), M(U + y * k, h0, ic)], kar(TS[1], 0.7), M(U, 2.8, 0));
+        for (const [a, b, L] of [[h0, 2.93, [-1, -0.32, 0.5, 1]], [2.93, 3.26, [-1, -0.05, 0.42, 1]], [3.26, 3.64, [-1, 0.02, 1]]]) for (let j = 1; j < L.length; j++) { const c = ton(T.sec(r() < 0.4 ? KO : TS), 0.05), m = cep ? 5 : 14; for (let q = 0; q < m; q++) { const p = lr(L[j - 1], L[j], q / m) + (q ? 0 : 0.006), s = lr(L[j - 1], L[j], (q + 1) / m) - (q === m - 1 ? 0.006 : 0), z = (x) => Math.max(a + 0.004, Math.min(b - 0.004, f(x))); dq("scTas", [M(U + p * k, a + 0.004, ic), M(U + s * k, a + 0.004, ic), M(U + s * k, z(s), ic), M(U + p * k, z(p), ic)], c, bak, [[p * k + j, a], [s * k + j, a], [s * k + j, z(s)], [p * k + j, z(p)]]); } } pano("scHarc", M, [[U - k, h0], [U + k, h0], ...Array.from({ length: 21 }, (_, j) => { const x = 1 - j / 10; return [U + x * k, f(x)]; })], ic - 0.008, renk("#9c8462"));
+        // mermer söve: lento, iki dik taş, altta yan parçalar ve eşik
+        const w = 0.49, p0 = 0.74, p1 = 2.27; kutu("scMer", M, U, p1 + 0.003, 2 * k - 0.012, h0 - p1 - 0.006, -0.12, 0.004, MR[2]); for (const y of [-1, 1]) { kutu("scMer", M, U + y * (w + (k - w) / 2 - 0.003), p0 + 0.004, k - w - 0.004, p1 - p0 - 0.006, -0.3, 0.002, ton(MR[1])); kutu("scMer", M, U + y * (w + (k - w) / 2 - 0.02), 0.44, k - w - 0.03, 0.292, -0.2, 0.0, ton(MR[0])); } kutu("scMer", M, U, 0.44, 2 * w + 0.02, 0.292, -0.4, -0.02, kar(MR[2], 1.08)); kutu("scTas", M, U, 0.4, 2 * k, 0.04, -0.2, 0, TS[3]);
+        pano("scKara", M, D4(U - w, U + w, p0, p1), -0.42, [0.01, 0.01, 0.011]); yanlar("scMer", M, D4(U - w, U + w, p0, p1), -0.28, -0.42, kar(MR[0], 0.6));
+        // koyu ahşap doğrama ve lokmalı demir parmaklık
+        const AH = [0.07, 0.035, 0.022], DE = [0.045, 0.03, 0.024]; for (const x of [-w + 0.04, 0, w - 0.04]) kutu("scDem", M, U + x, p0, 0.08, p1 - p0, -0.4, -0.36, AH); for (const h of [p0, 1.45, p1 - 0.08]) kutu("scDem", M, U, h, 2 * w, 0.08, -0.4, -0.355, AH); for (let j = 1; j < 5; j++) cubuk(S, "scDem", M(U - w + (2 * w * j) / 5, p0, -0.13), M(U - w + (2 * w * j) / 5, p1, -0.13), 0.013, DE, 6); for (let q = 0; q < 6; q++) { const h = p0 + 0.13 + q * 0.255; cubuk(S, "scDem", M(U - w, h, -0.13), M(U + w, h, -0.13), 0.013, DE, 6); for (let j = 1; j < 5; j++) kutu("scDem", M, U - w + (2 * w * j) / 5, h - 0.028, 0.056, 0.056, -0.16, -0.1, DE); } }
+      iz(T, "scNem", M, D4(0, G, H - 0.7, H), H, H - 0.7, 0.018, { en: 5, kay: i, c: [0.62, 0.57, 0.5] }); iz(T, "scNem", M, on ? D4(0, G, -0.05, 0.38) : D4(0, G, -0.05, 0.6), -0.05, 0.5, 0.018, { en: 4, kay: i + 2, c: [0.62, 0.58, 0.48] }); silme(M, G, H, HC, 0.17, 1);
+    });
+    // damın görünmeyen düzlüğü
+    dq("scTas", [V(A0, 0, HC + 0.02), V(A1, 0, HC + 0.02), V(A1, -G, HC + 0.02), V(A0, -G, HC + 0.02)], kar(SC[0], 0.95), V(0, 0, 60), [[0, 0], [7, 0], [7, 7], [0, 7]]);
+    // sekizgen kasnak
+    const w = 2 * K * Math.tan(PI / 8); for (let i = 0; i < 8; i++) { const f = (i * PI) / 4, n = [Math.sin(f), Math.cos(f)], t = [n[1], -n[0]], M = (u, h, d) => V(CA + n[0] * (K + d) + t[0] * (u - w / 2), CB + n[1] * (K + d) + t[1] * (u - w / 2), h); kaba(M, M(w / 2, 5, 40), () => 0, () => w, [HC - 0.05, 4.98, 5.38, HK - 0.22], () => (r() < 0.6 ? GR : TS), { en: [0.4, 0.85], ar: 0.004, boz: 0.005, cik: 0.01, oyn: 0.05 }); silme(M, w, HK - 0.22, HK, 0.15, Math.tan(PI / 8)); }
+    // on altı dilimli tuğla kubbe
+    const R = 2.78, YH = 2.95, N = 16, m = cep ? 5 : 12, nk = cep ? 10 : 22, q = (f, e) => { const l = Math.abs(Math.cos((f * N) / 2)), y = Math.pow(l, 0.55), c = Math.cos(e), s = Math.sin(e), z = R * (0.925 + 0.095 * y) * Math.pow(c, 0.94); return V(CA + Math.sin(f) * z, CB + Math.cos(f) * z, HK - 0.12 + YH * s * (0.985 + 0.02 * y * c)); }; for (let i = 0; i < nk; i++) for (let j = 0; j < N * m; j++) { const e0 = (i / nk) * PI / 2, e1 = Math.min(((i + 1) / nk) * PI / 2, PI / 2 - 1e-4), f0 = ((j / m - 0.5) / N) * 2 * PI, f1 = (((j + 1) / m - 0.5) / N) * 2 * PI, l = Math.abs(((j + 0.5) % m) / m - 0.5) * 2; dq("scKub", [q(f0, e0), q(f1, e0), q(f1, e1), q(f0, e1)], kar([1.12, 1.06, 0.96], 1 - 0.22 * l ** 5), V(CA + Math.sin(f0) * 30, CB + Math.cos(f0) * 30, 14), [[f0 * R / 1.6, e0 * R / 1.6], [f1 * R / 1.6, e0 * R / 1.6], [f1 * R / 1.6, e1 * R / 1.6], [f0 * R / 1.6, e1 * R / 1.6]]); }
+    S.torna("scKub", P(CA, CB), [[0.34, g + HK - 0.12 + YH - 0.09], [0.36, g + HK + YH - 0.12], [0.3, g + HK + YH - 0.03], [0.14, g + HK + YH + 0.03], [0.001, g + HK + YH + 0.05]], 20, [0.62, 0.52, 0.4]);
+  }
+  function cevre() {
+    const top = (a, b, h, q, e, n, K_, s) => yaprakKume(S, "scYap", V, [a, b, h], q, e, n, K_, s, r, {});
+    // pencerenin önündeki budanmış çalı: fotoğraftakinden alçak, pencere açıkta kalsın diye
+    for (let i = 0; i < (cep ? 26 : 90); i++) { const a = lr(-1.35, 0.3, r()), b = lr(0.55, 1.3, r()), h = 0.1 + r() * 0.42; top(a, b, h, 0.15, 0.13, cep ? 40 : 80, YE, 0.07); } for (let i = 0; i < 14; i++) cubuk(S, "scYap", V(-0.5, 0.95, -0.05), V(lr(-1.2, 0.2, r()), lr(0.6, 1.2, r()), 0.45), 0.012, renk("#5c4a34"), 5);
+    // öndeki yazısız mermer kabir kapağı (fotoğrafın alt kenarında yalnız üstü görünüyor)
+    { const c = [1.5, 1.28], M = (u, h, d) => V(c[0] + u, c[1] + d, h), m = renk("#c3c5c4"); kutu("scMer", M, 0, -0.05, 1.7, 0.3, -0.36, 0.36, kar(m, 0.92)); kutu("scMer", M, 0, 0.25, 1.78, 0.07, -0.4, 0.4, m); dq("scMer", [M(-0.89, 0.322, 0.4), M(0.89, 0.322, 0.4), M(0.89, 0.322, -0.4), M(-0.89, 0.322, -0.4)], kar(m, 1.05), V(0, 0, 40), [[0, 0], [1.8, 0], [1.8, 0.8], [0, 0.8]]); dq("scKara", [M(0.4, 0.326, 0.1), M(0.72, 0.326, 0.1), M(0.72, 0.326, -0.1), M(0.4, 0.326, -0.1)], [0.05, 0.045, 0.035], V(0, 0, 40)); }
+    for (let i = 0; i < (cep ? 160 : 620); i++) { const a = lr(-8, 8, r()), b = lr(-12, 6, r()); if (a > A0 - 0.05 && a < A1 + 0.05 && b > -G - 0.05 && b < 0.05) continue; if (a > 0.5 && a < 2.5 && b > 0.8 && b < 1.75) continue; seritOt(S, "scYap", V, [a, b, -0.05], 0.05 + r() * 0.12, 6, CI, r, { w: 0.005, yat: 0.8, m: 3 }); }
+  }
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 6.5 && b > -11 && b < 11; }; aralikAc(S, o, bos); bosalt(S, o, [[-6, 6, -10.5, 8]]); ayikla(S, o, (x, y) => !bos(x, y)); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 5 && b > -8.5 && b < 2; }, {}); govde(); cevre(); };
+  return o;
+}

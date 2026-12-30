@@ -4,7 +4,7 @@
 // Yerel eksen: x doğu, y kuzey; (0, 0) türbenin ortası.
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
-import { cokgenP } from "./yapi.js";
+import { cokgenP, renk } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
 import { duzM, ot } from "./uc-kumbetler-orgu.js";
 import { takim } from "./tahir-zuhre-orgu.js";
@@ -13,6 +13,7 @@ import { ayikla } from "./fatma-hanim-ortak.js";
 import { PI, kar, yayF, yayN, profil, kemerTas, aralikAc } from "./cimcime-ortak.js";
 import { orgu, dik, kemB, eskime, silmeCok, kubbe } from "./surici-orgu.js";
 import { D4, cerceve, silK, dal, altPencere, ustPencere, kasF } from "./pasa-ortak.js";
+import { kirSer } from "./bulut-d-ortak.js";
 import { syMalzeme, R } from "./siyavus-pasa-doku.js";
 
 const AP = 7.98, H = 8.95, HW = AP * Math.tan(PI / 16), C = [0, 0], WY = -4.75, FY = -9.65;
@@ -24,7 +25,7 @@ export function siyavusPasa(S) {
     serbest: (x, y) => { if (az(x, y) < 8.7) return false; if (x < -6.5 && x > -21 && y > -6.6 && y < 2) return false; if (x > 0.8 && x < 14 && y > -11 && y < -6) return false; return undefined; },
     dolu: [GOV, DU, KM, HZ], sil: (b) => { const [x, y] = b.m, z = Math.min(...b.p.map(([a, c]) => Math.hypot(a, c))); return az(x, y) < 7 || (x < 8 && x > -30 && y < -12 && z < 24); }, // caddenin karşısındaki yapı açılış bakışını kestiği için çizilmez
     alan: [["tasZ", [[-23, -23], [16, -23], [16, -9.6], [3, -9.6], [1.5, -8], [-7, -4.6], [-23, -4.8]]], ["cim", [[3.4, -9.2], [13.4, -9.2], [13.4, 2], [8.2, 2], [7.4, -4]]], ["cim", [[-20, 1.4], [-9, 1.4], [-8, 8], [-20, 8]]]],
-    agac: [["cinar", -14.5, 8.5, 1.0], ["cinar", -7.5, 13.5, 1.05], ["servi", -9.7, 3.2, 0.62], ["cinar", 14, 2, 0.8], ["cinar", 4, 14, 0.95]],
+    agac: [["cinar", -14.2, 10.4, 1.2], ["cinar", -9.0, 11.2, 1.2], ["servi", -9.7, 3.2, 0.62], ["cinar", 14, 2, 0.8], ["cinar", 4, 14, 0.95]],
     bakis: { u: [-0.6, -0.8], e: 0.1, d: 20 }, yuru: [-9, -14, 2, -13]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = ((dikey ? 214 : 217) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.11, d: dikey ? 34 : 25 }); }; o.bakisSec();
@@ -42,10 +43,11 @@ export function siyavusPasa(S) {
   function yuzCiz(k) { // k = 0 güney; saat yönünde tek yüzler dolu, çiftler pencereli
     const a = PI + (k * PI) / 8, M = duzM(C, a, AP, g), pen = ((k % 2) + 2) % 2 === 0, yaz = k === 0, ton = eskime(r, { H, ak: 0.2, nem: 0.2, leke: 0.05, nemH: 0.9, akH: 2.6 }), del = pen ? [dik(0, pw + sv, p0 - sv * 0.95, p1 + sv), kemB(0, aw, ay, ay, aH, (u) => sivN(aw, aH, 0, 40).reduce((b, q) => (Math.abs(q[0] - u) < Math.abs(b[0] - u) ? q : b))[1]), kemB(0, uw, u0, uy, uH, kasF(uw, uH), uw)] : [];
     or(M, -HW, HW, -0.4, H, del, { ton, ...(k > 4 && k < 12 && !cep ? { boy: [0.36, 0.5], en: [0.7, 1.4] } : {}) });
+    kirSer(T, "syKir", M, [-HW + 0.06, HW - 0.06, 0.02, H - 0.04], pen ? [[[-pw - sv - 0.02, p0 - sv], [pw + sv + 0.02, p0 - sv], [pw + sv + 0.02, p1 + sv + 0.02], [aw + 0.14, ay], ...sivN(aw + 0.14, aH + 0.14, ay, 20).reverse(), [-aw - 0.14, ay], [-pw - sv - 0.02, p1 + sv + 0.02]], [[-uw - 0.14, u0 - 0.1], [uw + 0.14, u0 - 0.1], ...sivN(uw + 0.14, uH + 0.2, uy, 20).reverse()]] : undefined, k * 0.37, 0.012, 3.4);
     // Yüzü çeviren iki kademeli silme çerçeve ve dipteki çıkıntılı kaide
     cerceve(Y("Duz"), M, -HW + 0.02, HW - 0.02, 0.42, H - 0.02, 0.15, 0.1, R.silme, true); cerceve(Y("Duz"), M, -HW + 0.22, HW - 0.22, 0.6, H - 0.18, 0.13, 0.055, R.silme, true);
     if (!pen) return; altPencere(S, T, "sy", M, 0, pw, p0, p1, { sv, cs: R.kizil, ad: "Bres", esik: R.mermer[1], demir: R.demir, ahsap: R.ahsap, d: 0.035, silme: 0.03, a: cep ? 0.24 : 0.165 });
-    const N = sivN(aw, aH, ay, 24), F = [...N].reverse(), D = -0.07; if (yaz) pano("syAlin", M, F, D, [1, 1, 1], (u, h) => [(u + aw) / (2 * aw), (h - ay) / aH]); else pano("syMermer", M, F, D, kar(R.alin, 0.96)); yanlar("syDuz", M, F, 0.01, D, kar(R.silme, 0.8)); profil(Y("Duz"), M, N, silK(0.13, 0.03), R.silme);
+    const N = sivN(aw, aH, ay, 24), F = [...N].reverse(), D = -0.07; if (yaz) pano("syAlin", M, F, D, [1, 1, 1], (u, h) => [(u + aw) / (2 * aw), (h - ay) / aH]); else pano("syDuz", M, F, D, kar(R.alin, 0.98)); yanlar("syDuz", M, F, 0.01, D, kar(R.silme, 0.8)); profil(Y("Duz"), M, N, silK(0.13, 0.03), R.silme);
     kemerTas(Y("Tas"), M, sivN(aw + 0.14, aH + 0.14, ay, 36), sivN(aw + 0.4, aH + 0.4, ay, 36), 11, 0.007, () => kar(sec(R.tas), 0.96 + r() * 0.06), { dd: 0.006, bos: 0.004 }); // hafifletme kemeri
     ustPencere(T, "sy", M, 0, uw, u0, uy, uH, { c: R.silme, cs: R.silme, cp: R.petek, der: 0.12, g: 0.2, k: 0.04, p: 0.168, q: 0.225 }); kutu("syDuz", M, 0, u0 - 0.07, 2 * uw + 0.4, 0.07, -0.1, 0.03, R.silme);
     if (!cep) S.torna("syDuz", M(0.03, 0, 0.06).slice(0, 2), [[0.004, g + 4.62], [0.05, g + 4.66], [0.06, g + 4.72], [0.04, g + 4.78], [0.004, g + 4.8]], 8, R.silme);
@@ -54,11 +56,12 @@ export function siyavusPasa(S) {
     for (let k = 0; k < 16; k++) yuzCiz(k);
     const p = GOV, c = R.silme; silmeCok(Y("Duz"), p, g - 0.3, [[0.2, 0, 0.7], [0.2, 0.42, 0.82], [0.17, 0.47, 0.95], [0.09, 0.52, 0.92], [0.09, 0.62, 0.95], [0.03, 0.7, 1], [0, 0.71]], c);
     silmeCok(Y("Duz"), p, g + H, [[0, 0, 0.72], [0.05, 0.03, 0.8], [0.06, 0.13, 1], [0.1, 0.16, 0.78], [0.18, 0.27, 0.95], [0.2, 0.36, 1.02], [0.22, 0.37, 0.75], [0.36, 0.5, 0.98], [0.38, 0.6, 1.0]], c); silmeCok(Y("Kursun"), p, g + H + 0.6, [[0.38, 0, 0.7], [0.47, -0.02, 0.7], [0.48, 0.08, 1], [0.44, 0.1, 1.2], [-0.4, 0.32, 1.5]], R.kursunK); Y("Kursun").duz(p.map(([x, y]) => [x * 0.97, y * 0.97]), null, g + H + 0.88, kar(R.kursun, 0.7), 4);
-    const z = g + H + 0.72; kubbe(S, "syKursun", C, z, 6.55, 5.85, 48, R.kursun, { ara: 0 }); for (let i = 1; i < 9; i++) { const f = i * 0.165, q = 6.55 * Math.cos(f), h = z + 5.85 * Math.sin(f); S.torna("syKursun", C, [[q + 0.014, h - 0.02], [q + 0.02, h + 0.02]], cep ? 32 : 60, kar(R.kursun, 0.88)); }
+    const z = g + H + 0.72; kubbe(S, "syKursun", C, z, 6.55, 5.85, 60, R.kursun, { ara: 0 }); for (const i of [2.4, 5.2, 8]) { const f = i * 0.165, q = 6.55 * Math.cos(f), h = z + 5.85 * Math.sin(f); S.torna("syKursun", C, [[q + 0.014, h - 0.02], [q + 0.02, h + 0.02]], cep ? 32 : 60, kar(R.kursun, 0.88)); }
   }
   function kapiDuvari() {
     const M = duzM([0, WY], PI, 0, g), Mi = duzM([0, WY + 0.62], 0, 0, g), x0 = -12.1, x1 = -6.6, kx = -9.4, kw = 0.98, sl = 0.62, ky = 3.52, kH = 0.44, h1 = 4.62, ek = { K: R.duvar, harc: R.duvarH, g: 0.005, kose: 0.016, oyn: 0.006, kal: [0, 0.016], dip: -0.014, ara: 0.14, ince: !cep, boy: cep ? [0.34, 0.46] : [0.27, 0.42], en: [0.35, 0.95], ton: eskime(r, { H: h1, ak: 0.5, nem: 0.26, leke: 0.1, akH: 1.7 }) }, f = yayF(kw, kH, 0, 0), N = yayN(kw, kH, ky, 0, 24, kx), N2 = yayN(kw + 0.36, kH + 0.36, ky - 0.06, 0, 24, kx);
     or(M, x0, x1, -0.5, h1, [kemB(kx, kw, -0.5, ky, kH, f)], ek); or(Mi, -x1, -x0, -0.4, h1, [kemB(-kx, kw, -0.4, ky, kH, f)], { ...ek, ince: false, boy: [0.4, 0.5], en: [0.6, 1.1] }); kemerTas(Y("Tas"), M, N, N2, 11, 0.018, () => kar(sec(R.duvar), 0.94 + r() * 0.1), { dd: 0.02, bos: 0.007 }); pano("syTas", M, [...N2, [kx + kw, ky], ...[...N].reverse(), [kx - kw, ky]], 0.001, kar(R.duvarH, 1.1));
+    kirSer(T, "syKirK", M, [x0, x1, 0, h1], [[[kx - kw - 0.02, 0.01], [kx + kw + 0.02, 0.01], ...yayN(kw + 0.02, kH + 0.02, ky, 0, 20, kx).reverse()]], 0.2, 0.024, 3.6);
     pano("syKara", M, D4(kx - kw, kx + kw, sl, ky + kH), -0.4); const F = [[kx - kw, sl], [kx + kw, sl], ...[...N].reverse()]; yanlar("syTas", M, [...F, F[0]], 0.016, -0.63, kar(R.duvar[1], 0.8));
     for (const e of [-1, 1]) { const a = e < 0 ? kx - kw : kx + 0.012, b = e < 0 ? kx - 0.012 : kx + kw, y = Array.from({ length: 9 }, (_, i) => { const u = a + ((b - a) * i) / 8; return [u, ky + f(u - kx)]; }); pano("syBoya", M, [[a, sl], [b, sl], ...y.reverse()], -0.32, kar(R.ahsap, 0.75)); const u0 = kx + e * 0.49; pano("syKanat", M, D4(u0 - 0.3, u0 + 0.3, sl + 0.95, sl + 2.75), -0.3, [1, 1, 1], (u, h) => [(u - u0 + 0.3) / 0.6, ((h - sl - 0.95) / 1.8) * 1]); pano("syKanat", M, D4(u0 - 0.3, u0 + 0.3, sl + 0.14, sl + 0.8), -0.3, [1, 1, 1], (u, h) => [(u - u0 + 0.3) / 0.6, ((h - sl - 0.14) / 1.8)]);
       for (const u of [a + 0.05, b - 0.05]) kutu("syBoya", M, u, sl, 0.1, ky - sl + 0.05, -0.32, -0.27, R.ahsap); for (const h of [sl, sl + 0.82, sl + 2.77]) kutu("syBoya", M, (a + b) / 2, h, b - a, 0.12, -0.32, -0.272, kar(R.ahsap, 0.95)); S.torna("syBoya", M(kx + e * 0.13, 0, -0.25).slice(0, 2), [[0.004, g + 2.0], [0.05, g + 2.02], [0.05, g + 2.1], [0.004, g + 2.12]], 10, kar(R.demir, 1.2)); }
@@ -79,7 +82,7 @@ export function siyavusPasa(S) {
   function hazireDuvari() {
     const a = [1.75, -7.95], b = [2.95, FY], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(b[1] - a[1]) / l, -(b[0] - a[0]) / l], t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], K = (u, h, d = 0) => [a[0] + t[0] * u + n[0] * d, a[1] + t[1] * u + n[1] * d, g + h], m = R.mermer;
     // Köşedeki mermer kaplı yüz: üç sıra levha, silmeli harpuşta, musluk ve yalak
-    for (const [h0, h1, c, d] of [[-0.4, 0.5, 1, 0.03], [0.5, 1.72, 0, 0], [1.72, 2.86, 2, 0.02]]) { pano("syMermer", K, D4(0, l, h0, h1 - 0.006), d, kar(m[c], 0.98)); kutu("syMermer", K, l / 2, h1 - 0.02, l, 0.02, -0.1, d, kar(m[1], 0.6)); } for (const u of [l * 0.36, l * 0.7]) kutu("syDuz", K, u, 0.5, 0.008, 1.2, -0.01, 0.003, kar(m[1], 0.55));
+    for (const [h0, h1, c, d] of [[-0.4, 0.5, 1, 0.03], [0.5, 1.72, 0, 0], [1.72, 2.86, 2, 0.02]]) { pano("syDamar", K, D4(0, l, h0, h1 - 0.006), d, kar(m[c], 0.98), (u, h) => [(u * 0.8 + h * 0.6) / 2.6, (h * 0.8 - u * 0.6) / 2.6 + c * 0.3]); kirSer(T, "syKirK", K, [0, l, Math.max(h0, 0), h1 - 0.02], undefined, 0.3 * c, d + 0.008, 3); kutu("syMermer", K, l / 2, h1 - 0.02, l, 0.02, -0.1, d, kar(m[1], 0.6)); } for (const u of [l * 0.36, l * 0.7]) kutu("syDuz", K, u, 0.5, 0.008, 1.2, -0.01, 0.003, kar(m[1], 0.55));
     const HR = (M, L0, L1, z) => { profil(Y("Duz"), M, [[L0, z], [L1, z]], [[0, 0, 0.7], [0.03, 0.06], [0.1, 0.08, 0.95], [0.16, 0.17, 0.8], [0.26, 0.2, 1], [0.3, 0.18, 0.95], [0.44, 0.02, 1], [0.52, -0.25, 1.02], [0.5, -0.6, 0.9]], kar(R.silme, 0.92)); }; HR(K, -0.1, l + 0.1, 2.86);
     S.kutu("syDuz", [K(l * 0.62, 0, 0.36)[0], K(l * 0.62, 0, 0.36)[1]], t, g - 0.1, 1.55, 0.72, 0.62, kar(m[1], 0.95), 0.75); kutu("syKara", K, l * 0.62, 0.53, 1.25, 0.005, 0.12, 0.6); { const u = l * 0.62, p = K(u, 0, 0.03); for (let i = 0; i < 6; i++) { const f = (i / 6) * 2 * PI; kutu("syBoya", K, u + Math.cos(f) * 0.06, 1.2 + Math.sin(f) * 0.06, 0.07, 0.07, 0, 0.02, R.pirinc); } cubuk(S, "syBoya", [p[0], p[1], g + 1.23], [...K(u, 0, 0.2).slice(0, 2), g + 1.22], 0.018, R.pirinc, 6); cubuk(S, "syBoya", [...K(u, 0, 0.2).slice(0, 2), g + 1.23], [...K(u, 0, 0.21).slice(0, 2), g + 1.13], 0.016, R.pirinc, 6); }
     // Caddeye bakan kemerler: ilki nişli çeşme, öbür ikisi parmaklıklı açıklık
@@ -91,12 +94,16 @@ export function siyavusPasa(S) {
       else { const f = yayF(w, h, y, 0, x), nn = Math.round((2 * w) / 0.13); for (let i = 1; i < nn; i++) { const u = x - w + (i * 2 * w) / nn; cubuk(S, "syBoya", M(u, h0, -0.2), M(u, f(u), -0.2), 0.012, R.demir, 5); } for (const z of [h0 + 0.12, y]) cubuk(S, "syBoya", M(x - w, z, -0.2), M(x + w, z, -0.2), 0.016, R.demir, 5); } }
     or(duzM([0, FY + 0.6], 0, 0, g), -x1, -3, -0.4, 2.7, KM.slice(1).map(([x, w, h0, y, h]) => ({ ...kemB(-x, w, h0, y, h, f0(w, h)), h1: Math.min(2.7, y + h) })), { ...ek, ince: false }); kutu("syTas", M, x1 - 0.02, -0.4, 0.04, 3.2, -0.6, 0, R.duvar[1]);
     // Duvar üstünden taşan gür yeşillik ve türbe dibindeki otlar
-    for (let i = 0; i < (cep ? 30 : 130); i++) { const u = 1.9 + r() ** 1.4 * 4.2, v = -8.6 + r() * 1.3; dal(Y("Ot"), W(u, v, 2.75 + r() * 1.35 * (1 - (u - 1.9) / 6)), 0.6 + r() * 0.6, -PI / 2 + (r() - 0.5) * 4.4, 0.15 + r() * 0.9, r, R.ote, cep ? 7 : 11); }
-    for (let i = 0; i < (cep ? 70 : 420); i++) { const t1 = PI + (r() * 1.25 - 0.45) * 0.9 * (r() < 0.8 ? 1 : 1.3), q = 8.25 + r() ** 2 * 0.5; ot(Y("Ot"), W(Math.sin(t1) * q, Math.cos(t1) * q, 0), 0.07 + r() ** 2 * 0.28, r, R.ot, 5); }
+    for (let i = 0; i < (cep ? 70 : 380); i++) { const u = 1.7 + r() ** 1.4 * 4.6, v = -8.7 + r() * 1.4; dal(Y("Ot"), W(u, v, 2.62 + r() * 1.7 * (1 - (u - 1.9) / 6)), 0.6 + r() * 0.6, -PI / 2 + (r() - 0.5) * 4.4, 0.15 + r() * 0.9, r, R.ote, cep ? 7 : 12); }
+    for (let i = 0; i < (cep ? 60 : 330); i++) { const t1 = PI + (r() * 1.25 - 0.45) * 0.9 * (r() < 0.8 ? 1 : 1.3), q = 8.25 + r() ** 2 * 0.5; ot(Y("Ot"), W(Math.sin(t1) * q, Math.cos(t1) * q, 0), 0.07 + r() ** 2 * 0.28, r, R.ot, 5); }
   }
-  function kaldirim() { const p = [[-23, -23], [16, -23], [16, -9.2], [3, -9.2], [1.5, -7.6], [-1, -7], [-6, -4], [-23, -4]], q = 0.012; Y("Dos").duz(p, null, g + q, R.yer, 4); }
-  function demirler() { // Kapının solundaki demir bariyer
-    const c = R.demir, P = (u, h) => W(-11.9 + u, -6.0, h); for (const h of [0.22, 1.12]) cubuk(S, "syBoya", P(0.1, h), P(1.8, h), 0.018, c, 6); for (const u of [0, 1.9]) { cubuk(S, "syBoya", P(u, 0.02), P(u, 1.0), 0.02, c, 6); cubuk(S, "syBoya", P(u, 1.0), P(u + (u ? -0.12 : 0.12), 1.12), 0.02, c, 6); cubuk(S, "syBoya", W(-11.9 + u, -6.3, 0.02), W(-11.9 + u, -5.7, 0.02), 0.02, c, 6); } for (let u = 0.12; u < 1.85; u += 0.115) cubuk(S, "syBoya", P(u, 0.22), P(u, 1.12), 0.008, c, 5); }
+  function kaldirim() { const p = [[-23, -23], [16, -23], [16, -9.2], [3, -9.2], [1.5, -7.6], [-1, -7], [-6, -4], [-23, -4]], q = 0.012; Y("Dos").duz(p, null, g + q, R.yer, 3.6); }
+  function demirler() { // Kapının solundaki demir bariyer ve dört kollu sokak lambası
+    const c = kar(R.demir, 0.8), P = (u, h) => W(-11.95 + u, -6.05 + u * 0.12, h), ay2 = (u) => { const q = P(u, 0); for (const [e, h] of [[-0.32, 0.02], [0.32, 0.02]]) cubuk(S, "syBoya", [q[0], q[1] + e, g + h], [q[0], q[1], g + 0.32], 0.022, c, 6); };
+    for (const [h, k] of [[0.24, 0.026], [0.34, 0.016], [1.08, 0.016], [1.18, 0.026]]) cubuk(S, "syBoya", P(0.08, h), P(1.82, h), k, c, 6); for (const u of [0, 1.9]) { cubuk(S, "syBoya", P(u, 0.24), P(u, 1.06), 0.026, c, 6); cubuk(S, "syBoya", P(u, 1.06), P(u + (u ? -0.1 : 0.1), 1.18), 0.026, c, 6); ay2(u ? 1.8 : 0.1); }
+    for (let u = 0.1; u < 1.85; u += 0.085) cubuk(S, "syBoya", P(u, 0.24), P(u, 1.18), 0.009, c, 5); for (const [u0, u1] of [[0.8, 1.1]]) Y("Boya").dort(P(u0, 0.36), P(u1, 0.36), P(u1, 1.06), P(u0, 1.06), [0, 0, 1, 0, 1, 1, 0, 1], c);
+    const D = (h) => W(-12.15 + h * 0.055, -6.75, h), m = renk("#a9a69b"); S.torna("syBoya", D(0).slice(0, 2), [[0.13, g], [0.13, g + 0.12], [0.075, g + 0.2]], 12, m); for (const [h0, h1, q] of [[0.1, 3.2, 0.068], [3.2, 6.2, 0.056], [6.2, 8.1, 0.045]]) cubuk(S, "syBoya", D(h0), D(h1), q, m, 10); const t = D(8.1); for (let i = 0; i < 4; i++) { const f = (i / 4) * 2 * PI + 0.5, k = [t[0] + Math.cos(f) * 0.5, t[1] + Math.sin(f) * 0.5]; cubuk(S, "syBoya", t, [t[0] + Math.cos(f) * 0.22, t[1] + Math.sin(f) * 0.22, t[2] + 0.05], 0.025, m, 6); S.torna("syBoya", k, [[0.02, t[2] + 0.14], [0.26, t[2] + 0.08], [0.31, t[2] + 0.02], [0.27, t[2] - 0.02], [0.02, t[2] - 0.05]], 18, kar(R.demir, 1.8)); S.torna("syBoya", k, [[0.24, t[2] - 0.022], [0.15, t[2] - 0.07], [0.02, t[2] - 0.09]], 16, renk("#c9c8c0")); }
+  }
   o.yap = () => { const bos = (x, y) => x > -24 && x < 18 && y > -26 && y < 10; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); govde(); kapiDuvari(); komsu(); hazireDuvari(); kaldirim(); demirler(); };
   return o;
 }

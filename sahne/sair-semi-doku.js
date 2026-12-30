@@ -4,12 +4,13 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { rasgele, tuval } from "./dokular.js";
 import { renk } from "./yapi.js";
 import { eskit } from "./bursa-ortak.js";
+import { yipranik } from "./bulut-b13-ortak.js";
 import { genelM, tasMB, tekD } from "./bulut-b-ortak.js";
 
 // Yüz kuzeye baktığı için hep gölgede; renkler fotoğraftaki gölge ışığına göre biraz açıldı
 const isik = (L) => L.map(([a, b, c]) => [a * 1.34, b * 1.27, c * 1.16]);
 export const R = {
-  tas: isik(T_(["#e2d3bd", "#dccbb4", "#e7d9c4", "#d6c5ae"])), derz: isik([renk("#c9b9a4")])[0], silme: isik([renk("#dccfbd")])[0], harc: isik([renk("#d0aa9a")])[0], moloz: isik(T_(["#a59a89", "#b5a995", "#8f8779", "#c2b39c"])), tugla: isik(T_(["#b0705e", "#a06150", "#bd8270"])), demir: renk("#1f1d1d"), levha: isik([renk("#cfa23c")])[0], yazi: renk("#8d6d28"), beton: renk("#b9b1a6"),
+  tas: isik(T_(["#e6dcd2", "#e0d5ca", "#e9e0d6", "#dbcfc3", "#e3d6c6"])), derz: isik([renk("#d3c7ba")])[0], silme: isik([renk("#e0d8cf")])[0], harc: isik([renk("#d2b3a6")])[0], moloz: isik(T_(["#b4aa9e", "#c4b9ab", "#a39a90", "#cdc0ae", "#aea89f"])), tugla: isik(T_(["#b27868", "#a56b5b", "#bd8c7c"])), demir: renk("#1f1d1d"), levha: isik([renk("#cfa23c")])[0], yazi: renk("#8d6d28"), beton: renk("#b9b1a6"),
   toprak: renk("#4a4032"), ot: isik(T_(["#5a8c42", "#6da04c", "#477634"])), siva: isik([renk("#a3a18a")])[0], kursun: renk("#55565a"), yol: T_(["#ffffff"])
 };
 // İki basamaklı 64'lük sayı çiftleri: x, y; çokgenler "|" ile ayrılır
@@ -22,4 +23,4 @@ const kitabeT = () => { const w = 1024, h = 768, [c, x] = tuval(w, h), r = rasge
 const kirikT = () => { const n = 1024, [c, x] = tuval(n), r = rasgele(2921), N = 9, q = n / N, P = []; x.fillStyle = "#a7a199"; x.fillRect(0, 0, n, n); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) P.push([(i + 0.18 + r() * 0.64) * q, (j + 0.18 + r() * 0.64) * q]); const A = P.flatMap(([a, b]) => [-n, 0, n].flatMap((u) => [-n, 0, n].map((v) => [a + u, b + v]))).filter(([a, b]) => a > -q * 2 && b > -q * 2 && a < n + q * 2 && b < n + q * 2);
   for (const p of A) { let H = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [p[0] + a * q * 1.6, p[1] + b * q * 1.6]); for (const s of A) { if (s === p) continue; const nx = s[0] - p[0], ny = s[1] - p[1], l = Math.hypot(nx, ny); if (l > q * 3.4) continue; const d = l / 2 - 4, f = ([a, b]) => ((a - p[0]) * nx + (b - p[1]) * ny) / l - d, O = []; H.forEach((v, i) => { const w = H[(i + 1) % H.length], a = f(v), b = f(w); if (a <= 0) O.push(v); if (a < 0 !== b < 0) O.push([v[0] + ((w[0] - v[0]) * a) / (a - b), v[1] + ((w[1] - v[1]) * a) / (a - b)]); }); H = O; if (H.length < 3) break; } if (H.length < 3) continue; const e = Math.abs(Math.sin(((p[0] + n) % n) * 12.9 + ((p[1] + n) % n) * 7.3)), t = e < 0.12 ? 118 : 196 + e * 44; x.fillStyle = `rgb(${t},${t - 4},${t - 10})`; x.beginPath(); H.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.fill(); } eskit(c, x, 2923, 0.12); return c; };
 const asfaltT = () => { const n = 512, [c, x] = tuval(n), r = rasgele(2931); x.fillStyle = "#85807a"; x.fillRect(0, 0, n, n); for (let i = 0; i < 30000; i++) { const t = 70 + r() * 110; x.fillStyle = `rgba(${t + 4},${t},${t - 5},.35)`; x.fillRect(r() * n, r() * n, 1 + r() * 2, 1 + r() * 2); } return c; };
-export const ssMalzeme = (cep) => genelM("ss", cep, 2901, (Y) => ({ ssKitabe: tekD(Y(kitabeT()), { roughness: 0.8 }), ssKirik: tasMB(Y(kirikT()), { roughness: 0.6 }), ssAsfalt: tasMB(Y(asfaltT())), ssPanel: Mt({ color: "#ffffff", roughness: 0.5 }) }), { goz: 0.8, iz: 0.9, nem: 1.1 });
+export const ssMalzeme = (cep) => genelM("ss", cep, 2901, (Y) => ({ ...yipranik("ss", cep, Y, 2951, { tas: { tarak: 0.8, oyuk: 0.22, kir: 0.5, sari: 0.6, zemin: "#f4f1ea" }, leke: { n: 24, guc: 0.4, z: "84,72,58" }, g: 7, sik: 2.5 }), ssKitabe: tekD(Y(kitabeT()), { roughness: 0.8 }), ssKirik: tasMB(Y(kirikT()), { roughness: 0.6 }), ssAsfalt: tasMB(Y(asfaltT())), ssPanel: Mt({ color: "#ffffff", roughness: 0.5 }) }), { goz: 0.8, iz: 0.9, nem: 1.1 });
