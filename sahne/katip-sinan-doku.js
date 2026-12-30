@@ -1,0 +1,32 @@
+// Kâtip Sinan Camii: renkler ve kaplamalar (tamamı çizim). Dayanak: Aykhan Zayedzadeh'in Commons'taki üç fotoğrafı.
+import { T_, Mt } from "./bursevi-hayrani-doku.js";
+import { yaz } from "./bursa-ortak.js";
+import { renk } from "./yapi.js";
+import { isle } from "./foto.js";
+import { doku, rasgele, tuval } from "./dokular.js";
+import { sekizMalzeme } from "./sekiz-ortak.js";
+import { kirM } from "./bulut-d-ortak.js";
+import { almasikT, dosemeT, eskiT, kiremitT } from "./bulut-d-bursa.js";
+
+const G_ = (h, k) => renk(h).map((v) => v * k);
+export const R = {
+  yuz: [1.1, 1.07, 1.02], tas: G_("#c3b79d", 1.02), harc: G_("#a0674a", 1), silme: G_("#bdb097", 1.02), minare: G_("#d3cab6", 1.06), minareG: G_("#a89d88", 1), kursun: G_("#807f7f", 1.0), kursunK: G_("#6b6d70", 1), dikis: G_("#989897", 1.0), kenar: G_("#3a3735", 1), alem: G_("#b08a3c", 1.05), oyuk: renk("#1a1917"),
+  kapi: G_("#aaa293", 1.04), kapiK: G_("#6f695f", 1), tunc: G_("#86705a", 1), numara: G_("#7b1f2b", 1), ak: [1.1, 1.09, 1.06], levha: [0.86, 0.87, 0.9], demir: G_("#26282a", 1), tente: G_("#3f9a80", 1), dos: [0.98, 0.95, 0.9],
+  mozaik: [1.06, 1.06, 1.06], krem: G_("#e6d3a4", 1.04), beton: G_("#c9c4ba", 1.02), cam: G_("#5c6a78", 1), cerceve: G_("#e6e8e8", 1.05), beyaz: G_("#e4e2dc", 1.04), agac: G_("#5a5046", 1), kir: G_("#3e3830", 1),
+  ot: T_(["#5f7a42", "#728c52", "#4c6236"])
+};
+// Kırmızı harçlı kesme taş (kasnak): altı sıra 1,5 m
+const kasT = almasikT(1901, Array.from({ length: 6 }, (_, i) => ["tas", 0.24 + (i % 3) * 0.015]), { tas: ["#c6b99c", "#b5a78c", "#cfc3a8", "#a09078", "#bfb094"], tug: ["#a0674a"], harc: "#9a7058", en: [0.17, 0.36], derz: 10, k: 0.55 });
+// Kapı kitâbesi: üstte tek satır âyet (Zümer 73), altında Türkçe üç satır; fotoğrafta açıkça okunuyor
+const kitabeT = () => { const [c, x] = tuval(1536, 560); x.fillStyle = "#dfe0e0"; x.fillRect(0, 0, 1536, 560); const r = rasgele(1903); for (let i = 0; i < 9000; i++) { x.fillStyle = r() < 0.5 ? `rgba(120,124,128,${r() * 0.12})` : `rgba(255,255,255,${r() * 0.3})`; x.fillRect(r() * 1536, r() * 560, 2 + r() * 5, 1 + r() * 2); } x.strokeStyle = "#8a745c"; x.lineWidth = 22; x.strokeRect(11, 11, 1514, 538); x.lineWidth = 12; x.beginPath(); x.moveTo(86, 268); x.lineTo(1450, 268); x.stroke(); x.lineWidth = 9;
+  for (const [y0, y1] of [[24, 262], [274, 536]]) for (const s of [1, -1]) { const X = (v) => (s > 0 ? v : 1536 - v), m = (y0 + y1) / 2; x.beginPath(); x.moveTo(X(96), y0); x.quadraticCurveTo(X(46), y0 + 26, X(52), m - 26); x.quadraticCurveTo(X(40), m, X(24), m); x.quadraticCurveTo(X(40), m, X(52), m + 26); x.quadraticCurveTo(X(46), y1 - 26, X(96), y1); x.stroke(); }
+  yaz(x, "سَلَامٌ عَلَيْكُمْ طِبْتُمْ فَادْخُلُوهَا خَالِدِينَ", 780, 160, 1090, 128, "#46362b"); x.fillStyle = "#46362b"; x.textBaseline = "middle"; x.textAlign = "center"; for (const [t, X, y, b, en] of [["KÂTİP SİNAN CAMİİ", 770, 326, 78, 1050], ["1496", 780, 406, 74, 230], ["MÜŞTEMİLATI İLE TAMİR VE TANZİMİ", 676, 486, 56, 1120], ["2000", 1338, 486, 56, 140]]) { x.font = `700 ${b}px "Rockwell", "Roboto Slab", "Liberation Serif", Georgia, serif`; const m = x.measureText(t).width; x.save(); x.translate(X, y); x.scale(en / m, 1); x.fillText(t, 0, 0); x.restore(); } return c; };
+const noT = () => { const [c, x] = tuval(256, 192); x.fillStyle = "#7d1f2b"; x.fillRect(0, 0, 256, 192); x.strokeStyle = "#5c141d"; x.lineWidth = 10; x.strokeRect(8, 8, 240, 176); x.fillStyle = "#e9e4e0"; x.font = '700 130px Arial, "Liberation Sans", sans-serif'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("8", 128, 102); return c; };
+// Şerefe korkuluğu: delikli taş levha
+const delikT = () => { const [c, x] = tuval(512, 512), r = rasgele(1904); x.fillStyle = "#d2c9b6"; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 9000; i++) { x.fillStyle = r() < 0.6 ? `rgba(90,80,64,${r() * 0.2})` : `rgba(255,250,238,${r() * 0.2})`; x.fillRect(r() * 512, r() * 512, 2 + r() * 3, 1 + r() * 3); } x.fillStyle = "#2f2a24"; for (let j = 0; j < 9; j++) for (let i = 0; i < 7; i++) { const X = 76 + i * 60 + (j % 2 ? 30 : 0), Y = 50 + j * 52; if (X > 446) continue; const q = j % 3 === 1 ? 19 : 22; x.beginPath(); for (let k = 0; k < 6; k++) { const f = (k / 6) * 6.283 + 0.52; x[k ? "lineTo" : "moveTo"](X + Math.cos(f) * q, Y + Math.sin(f) * q); } x.fill(); } return c; };
+// Mavi cam mozaik kaplama
+const mozaikT = () => { const n = 1024, [c, x] = tuval(n, n), r = rasgele(1905), L = ["#3f93b4", "#57a9c6", "#2f7fa3", "#7fc0d4", "#4a9cbc", "#a9d3dd", "#2c6f94", "#5fb0ca"]; for (let j = 0; j < 128; j++) for (let i = 0; i < 128; i++) { x.fillStyle = L[(r() * L.length) | 0]; x.fillRect(i * 8, j * 8, 8, 8); } x.filter = "blur(18px)"; for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(190,196,192,${0.1 + r() * 0.22})`; x.beginPath(); x.ellipse(r() * n, r() * n, 30 + r() * 70, 60 + r() * 140, 0, 0, 7); x.fill(); } x.filter = "none"; return c; };
+export const knMalzeme = (cep) => sekizMalzeme("kn", cep, 1900, { guc: 0.9 }, () => ({
+  knKas: Mt({ map: doku(kasT()), roughness: 0.94 }), knEski: Mt({ map: doku(eskiT(1906, "#dcd6ca", "92,80,64", 0.3)()), roughness: 0.93 }), knMin: Mt({ map: doku(almasikT(1907, Array.from({ length: 5 }, () => ["tas", 1]), { tas: ["#ded8ca", "#d8d1c1", "#e2dccf", "#d2cab9"], tug: ["#ccc"], harc: "#c2b8a5", en: [0.2, 0.4], derz: 3, k: 0.2 })()), roughness: 0.93 }), knKursun: Mt({ map: doku(eskiT(1908, "#dedfe0", "70,74,80", 0.34, { damar: 26 })()), roughness: 0.82, metalness: 0.05 }), knSiva: Mt({ map: doku(eskiT(1909, "#ecebe6", "110,104,92", 0.14, { damar: 6 })()), roughness: 0.95 }), knKiremit: Mt({ map: doku(kiremitT(1910, [150, 84, 66])()), roughness: 0.95 }), knDos: Mt({ map: doku(dosemeT(1911, ["#a9a59c", "#9c988f", "#b4b0a6"], "#77736b", { sira: [1, 1, 1, 1], en: [0.2, 0.3] })()), roughness: 0.95 }), knMozaik: Mt({ map: doku(mozaikT()), roughness: 0.5 }),
+  knKitabe: Mt({ map: doku(kitabeT(), { tekrar: false }), roughness: 0.6 }), knNo: Mt({ map: doku(noT(), { tekrar: false }), roughness: 0.4 }), knDelik: Mt({ map: doku(delikT(), { tekrar: false }), roughness: 0.92 }), knKir: kirM(cep, 1912, { ust: 0.5, akinti: 0.55, leke: 0.24, dip: 0.4, renk: [48, 42, 36], yosun: [92, 92, 66] }), knYer: isle(Mt({ roughness: 0.98 }), "puruzlu", { uv: [1, 1], guc: 0.7, kabart: 0.6, doy: 0.05 }), knDemir: Mt({ roughness: 0.42, metalness: 0.3 }), knCam: Mt({ roughness: 0.15, metalness: 0.2 }), knKabuk: isle(Mt({ roughness: 0.95 }), "puruzlu", { uv: [1, 1], guc: 0.8, kabart: 1.2, doy: 0.03 }), knOt: Mt({ roughness: 0.6, side: 2 })
+}));

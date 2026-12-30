@@ -23,7 +23,7 @@ export function iiBayezid(S, odak) {
     C, merkez: C, yari: 9.2, on: u, P, T: P, ab, uzak, G, Z, u, v, kay, Kn, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 15.8, vakit: "ogle", insanOto: 0, eskiMezar: true, yer: YER(Z, C, kay), duz: [80, 120],
     sil: (b) => { const x = b.m[0] + kay[0], y = b.m[1] + kay[1], q = (X, Y, r) => Math.hypot(x - X, y - Y) < r; return /Bayez[ıi]d|Beyaz[ıi]t Cami|Selçuk|Reşi[dt]/.test(b.ad || "") || q(-17.3, -6.9, 8) || q(0.1, -0.75, 5) || q(-37.9, -25.8, 5) || q(-39.6, -8, 5) || q(-51, -6.5, 5) || q(-44.5, 48.5, 32) || q(-74.4, 23.6, 6) || q(-13.5, 77.3, 6); },
     dolu: [D, cok([[5, -BE], [AE + 0.3, -BE], [AE + 0.3, BE], [5, BE]])], alan: [], agac: [],
-    bakis: { u: [u[0] * 0.3 + v[0] * 0.95, u[1] * 0.3 + v[1] * 0.95], e: 0.2, d: 25 }, yuru: [...P(13.5, 9), ...P(AE + 1.4, 0)], engeller: [], icMalzeme: () => byMalzeme(S.cep), icCanli: (K, sahne) => byCanli(o, S, K, sahne)
+    yayDar: [-3, 6], bakis: { u: [u[0] * 0.3 + v[0] * 0.95, u[1] * 0.3 + v[1] * 0.95], e: 0.2, d: 25 }, yuru: [...P(13.5, 9), ...P(AE + 1.4, 0)], engeller: [], icMalzeme: () => byMalzeme(S.cep), icCanli: (K, sahne) => byCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); byCevre.hazirla(S, o, cok);
   o.ziyaret = () => [
@@ -95,12 +95,12 @@ export function iiBayezid(S, odak) {
 
 // Aynı hazirenin öteki iki türbesi: aynı model, kendi merkezinden ve kendi kapısında biten kısa dış turla. İçlerinin fotoğrafı bulunamadığı için içeri girilmez.
 export const BY_ODAK = {
-  "selcuk-hatun": (P, W) => ({ merkez: P(-6.3, -17.3), yari: 5.6, tepe: 10.8, bakis: { u: [P(0.967, 0.254)[0] - P(0, 0)[0], P(0.967, 0.254)[1] - P(0, 0)[1]], e: 0.1, d: 17.5 }, yuru: [...P(11, -14), ...P(1.4, -17.3)], ziyaret: () => [
+  "selcuk-hatun": (P, W) => ({ merkez: P(-6.3, -17.3), yari: 5.6, tepe: 10.8, yayDar: [-6, 8], bakis: { u: [P(0.967, 0.254)[0] - P(0, 0)[0], P(0.967, 0.254)[1] - P(0, 0)[1]], e: 0.1, d: 17.5 }, yuru: [...P(11, -14), ...P(1.4, -17.3)], ziyaret: () => [
     { yol: [W(14, -6, 5), W(13, -10, 2.6), W(11.6, -12.6, 1.8)], bak: W(-5, -17.3, 4), ad: "Selçuk Hatun Türbesi", yazi: "Selçuk Hatun, Sultan II. Bayezid'in kızıdır; 1508'de vefat etti. Sekiz kenarlı kesme taş türbesi, babasının türbesinin yanında onun küçük bir benzeri gibidir." },
     { yol: [W(9.6, -20, 1.75), W(8.4, -26.6, 1.8)], bak: W(-3.4, -11.5, 4.6), ad: "Baba ile kızın türbeleri", yazi: "Arkadaki büyük türbe Sultan II. Bayezid'indir. Selçuk Hatun'un türbesini kardeşi Yavuz Sultan Selim'in yaptırdığı yazılır." },
     { yol: [W(6.4, -20.4, 1.7), W(4.2, -17.5, 1.7), W(3.0, -17.3, 1.7)], bak: W(-1.9, -17.3, 1.85), ad: "Kapı önü", yazi: "Kapının önünde ahşap bir sundurma ve iki taş seki vardır. Ziyaret burada, kapının önünde biter." }
   ] }),
-  "mustafa-resid-pasa": (P, W) => { const m = P(-1.5, 27.9), K = (x, y, h) => [m[0] + x, m[1] + y, W(0, 0, h)[2]]; return { merkez: m, yari: 4.8, tepe: 8.9, bakis: { u: [0.62, -0.785], e: 0.16, d: 16.5 }, yuru: [m[0] + 5.2, m[1] + 9, m[0] + 5.2, m[1]], ziyaret: () => [
+  "mustafa-resid-pasa": (P, W) => { const m = P(-1.5, 27.9), K = (x, y, h) => [m[0] + x, m[1] + y, W(0, 0, h)[2]]; return { merkez: m, yari: 4.8, tepe: 8.9, yayDar: [-3, 6], bakis: { u: [0.62, -0.785], e: 0.16, d: 16.5 }, yuru: [m[0] + 5.2, m[1] + 9, m[0] + 5.2, m[1]], ziyaret: () => [
     { yol: [K(12, -17, 5), K(8.5, -14, 2.6), K(6, -11.5, 1.6)], bak: K(0, -1.5, 3.2), ad: "Mustafa Reşid Paşa Türbesi", yazi: "Tanzimat Fermanı'nı okuyan sadrazam Mustafa Reşid Paşa 1858'de vefat etti. Kare planlı türbesi, Beyazıt Camii haziresinin caddeye bakan köşesindedir." },
     { yol: [K(3, -10, 1.4), K(-1.5, -9, 1.4)], bak: K(-0.2, -2.9, 3), ad: "Cadde cephesi", yazi: "Caddeye bakan mermer yüzünde üç geniş kemerli açıklık vardır. Açıklıkları süslü döküm şebekeler kapatır; saçağın üstünü oyma bir tepelik dolanır." },
     { yol: [K(4.6, -8.6, 2.6), K(7.0, -5, 3.3), K(7.6, -1.6, 2.5), K(7.5, 0.1, 1.8)], bak: K(3.2, 0, 1.75), ad: "Kapı önü", yazi: "Türbenin kapısı hazirenin içindedir ve iki sütunlu bir sundurması vardır. Ziyaret burada, kapının önünde biter." }

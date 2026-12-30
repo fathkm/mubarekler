@@ -20,7 +20,7 @@ export function merkezEfendi(S) {
   const Q = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], X = (x, y, h) => [x, y, Z + h];
   const o = {
     C: [0, 0], merkez: [0, 0], yari: 6.6, on: f, P, T: P, ab, Q, I, Z, G, e, f, get cep() { return !!S.cep; }, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: P(-1, 1.6), tepe: 7.6, vakit: "ogle", insanOto: 0, eskiMezar: true,
-    dolu: [ccw([P(A0, B0), P(A1, B0), P(A1, B1), P(A0, B1)])], alan: [], agac: [], bakis: { u: P(-0.62, 0.78), e: 0.16, d: 17 }, yuru: [...P(-4, 11), ...P(-2.4, 4)], engeller: [], icMalzeme: () => meMalzeme(S.cep), icCanli: (K, sahne) => meCanli(o, S, K, sahne)
+    dolu: [ccw([P(A0, B0), P(A1, B0), P(A1, B1), P(A0, B1)])], alan: [], agac: [], yayDar: [-13, 1], bakis: { u: P(-0.62, 0.78), e: 0.16, d: 17 }, yuru: [...P(-4, 11), ...P(-2.4, 4)], engeller: [], icMalzeme: () => meMalzeme(S.cep), icCanli: (K, sahne) => meCanli(o, S, K, sahne)
   };
   o.serbest = (x, y) => {
     const [a, b] = ab(x, y); kat = Z; if (Math.abs(a + 2.3) < 0.36 && b > 4.4 && b < 6) { kat = b < 5.3 ? G : Z + 0.08; return true; }

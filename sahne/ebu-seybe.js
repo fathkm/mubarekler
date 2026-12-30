@@ -31,7 +31,7 @@ export function ebuSeybe(S) {
     sil: (b) => { const [a, c] = ab(...b.m); if (Math.hypot(a, c + 2) < 9) return true; return !!b.p?.some((q) => { const [x, y] = ab(...q); return Math.hypot(x - 2.4, y + 8.3) < 3; }); }, // iç sur haritada tek parça bina; yakındaki bölümü aşağıda yeniden çizilir
     alan: [["mezarlik", pol(HAZ)], ["tasZ", pol([[-6.7, -15], [-3.8, -15], [-3.8, 3.2], [6, 3.2], [4.8, 14], [2.4, 14], [2.9, 5.9], [-6.7, 5.9]])]],
     agac: [["servi", ...P(-9.4, -7.5), 0.72], ["servi", ...P(-12.6, -3.5), 0.8], ["servi", ...P(0.2, 19), 0.8], ["servi", ...P(-16.5, 4.5), 0.75], ["cam", ...P(-13.2, -9), 0.75], ["cam", ...P(-20.5, 14), 0.8]],
-    bakis: { u: n, e: 0.22, d: 15 }, yuru: [...P(3.9, 11), ...P(3.4, 4)]
+    yayDar: [-9, 12], bakis: { u: n, e: 0.22, d: 15 }, yuru: [...P(3.9, 11), ...P(3.4, 4)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? -0.22 : -0.55, l = Math.hypot(1, s); Object.assign(o.bakis, { u: [(n[0] + t[0] * s) / l, (n[1] + t[1] * s) / l], e: dik ? 0.42 : 0.24, d: dik ? 20.5 : 14.5 }); }; o.bakisSec();
   o.ziyaret = () => [

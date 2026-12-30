@@ -22,7 +22,7 @@ export function vaftizhane(S) {
   const o = {
     C, merkez: P(9, 1), yari: 14, on: u, P, T: P, ab, uzak, G, Z, u, v, kay, M, HB, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 19, vakit: "ogle", insanOto: 0, eskiMezar: true, yer: vhYer(Z, P), duz: [70, 110],
     sil: (b) => { const [a, c] = ab(...b.m), A = a - 28.2, K = c - 53.8, x = b.m[0] + kay[0], y = b.m[1] + kay[1]; return /Ayasofya|Selim Türbesi|Selim II|III\. Mura[dt]|III\. Mehme[dt]|Şehzadeler Türbesi/.test(b.ad || "") || (Math.abs(A) < 62 && Math.abs(K) < 52) || Math.hypot(a, c) < 11 || [[0, 0, 5], [2.7, -14.7, 9], [25, -13.2, 10], [39, -30, 9], [43.9, -25.7, 6]].some(([X, Y, r]) => Math.hypot(x - X, y - Y) < r); },
-    dolu: [D, [[7.6, 1.8], [18.4, 1.8], [18.4, 11.6], [16, 11.6], [16, 18], [7.6, 18]].map((q) => P(...q))], alan: [], agac: [], bakis: { u: [u[0] * 0.96 - v[0] * 0.28, u[1] * 0.96 - v[1] * 0.28], e: 0.09, d: 24 }, yuru: [...P(24, -1), ...P(17, HB)], engeller: [], icMalzeme: () => vhMalzeme(S.cep), icCanli: (K, sahne) => vhCanli(o, S, K, sahne)
+    dolu: [D, [[7.6, 1.8], [18.4, 1.8], [18.4, 11.6], [16, 11.6], [16, 18], [7.6, 18]].map((q) => P(...q))], alan: [], agac: [], yayDar: [-2, 3], bakis: { u: [u[0] * 0.96 - v[0] * 0.28, u[1] * 0.96 - v[1] * 0.28], e: 0.09, d: 24 }, yuru: [...P(24, -1), ...P(17, HB)], engeller: [], icMalzeme: () => vhMalzeme(S.cep), icCanli: (K, sahne) => vhCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g);
   o.W = W; vhCevre.hazirla(S, o);

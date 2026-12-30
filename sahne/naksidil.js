@@ -27,7 +27,7 @@ export function naksidil(S, odak) {
   const o = {
     C, merkez: C, yari: 8.4, on: u, P, T: P, ab, G, Z, u, v, kay, M, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 15.4, vakit: "ogle", insanOto: 0, eskiMezar: true,
     yer: (x, y, h) => Z - 0.05 + (h - Z + 0.05) * yum(30, 62, Math.hypot(x - P(12, 6)[0], y - P(12, 6)[1])),
-    dolu: [D], alan: [], agac: [], bakis: { u: [-0.985, 0.17], e: 0.12, d: 23.5 }, yuru: [...P(-13.5, 11.5), ...P(-3, 11.6)], engeller: [], icMalzeme: () => nvMalzeme(S.cep), icCanli: (K, sahne) => nvCanli(o, S, K, sahne)
+    dolu: [D], alan: [], agac: [], yayDar: [-10, 2], bakis: { u: [-0.985, 0.17], e: 0.12, d: 23.5 }, yuru: [...P(-13.5, 11.5), ...P(-3, 11.6)], engeller: [], icMalzeme: () => nvMalzeme(S.cep), icCanli: (K, sahne) => nvCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); o.W = W; o.I = I; o.Fy = Fy;
   nvCevre.hazirla(S, o);
@@ -138,7 +138,7 @@ export function naksidil(S, odak) {
 
 /* Avlunun arkasındaki Gülüstü Kadınefendi Türbesi: aynı sahne, kendi merkezinden; içinin fotoğrafı yoktur */
 export const NV_ODAK = {
-  "gulustu-kadinefendi": (o) => { const { P, W } = o, [a, b] = GU.c, c = P(a, b); return { oda: "yok", merkez: c, icMerkez: undefined, icCanli: undefined, tepe: 13, yari: 6.4, on: o.u.map((q) => -q), T: (x, y) => P(a + x, b + y), bakis: { u: [-0.23, -0.973], e: 0.11, d: 18.8 }, yuru: [...P(a - 12, b - 1), ...P(a - 7, b)], insan: () => [[...P(a - 9.6, b - 1.6), o.Z, c, "dua", "hanim", 1]], ziyaret: () => [
+  "gulustu-kadinefendi": (o) => { const { P, W } = o, [a, b] = GU.c, c = P(a, b); return { oda: "yok", merkez: c, icMerkez: undefined, icCanli: undefined, tepe: 13, yari: 6.4, on: o.u.map((q) => -q), T: (x, y) => P(a + x, b + y), yayDar: [-6, 1], bakis: { u: [-0.23, -0.973], e: 0.11, d: 18.8 }, yuru: [...P(a - 12, b - 1), ...P(a - 7, b)], insan: () => [[...P(a - 9.6, b - 1.6), o.Z, c, "dua", "hanim", 1]], ziyaret: () => [
     { yol: [W(a - 17, b - 9, 6.5), W(a - 14.5, b - 6, 3), W(a - 13, b - 3.4, 2)], bak: W(a, b, 4.9), ad: "Gülüstü Kadınefendi Türbesi", yazi: "Gülüstü Kadınefendi, Sultan Abdülmecid'in hanımı ve son padişah Vahdeddin'in annesidir. Mayıs 1861'de vefat etti." },
     { yol: [W(a - 12.4, b - 6.5, 1.75), W(a - 11.4, b - 4.6, 1.7)], bak: W(a - 3, b - 0.4, 4.3), ad: "Yuvarlak türbe", yazi: "Yapının cephesi, 2018'deki onarım sırasında çevresine gerilen örtünün üstündeki resme bakılarak çizildi. İki sıra kemerli penceresi ve kurşun kubbesi vardır. İçinin serbest fotoğrafı bulunmadığından ziyaret burada biter." },
     { yol: [W(a - 12.2, b - 8, 1.8), W(a - 14, b - 11.5, 1.8)], bak: W(4, 1, 6.4), ad: "Komşusu", yazi: "Avlunun öbür ucunda Nakşidil Vâlide Sultan Türbesi görünür. Kaynaklarda Gülüstü Kadınefendi'nin kabri için iki ayrı yer söylenir; hangisi olduğu kesin değildir." }

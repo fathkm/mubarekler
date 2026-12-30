@@ -37,7 +37,7 @@ export function uskudarMevlevi(S) {
     yer: (x, y, h) => { const t = Math.min(1, uzakP(AV, x, y) / 14); return G + (h - G) * t * t * (3 - 2 * t); }, sil: (b) => { const [x, y] = [b.m[0] - K0[0], b.m[1] - K0[1]]; return icinde([[-28, 8], [-8, -6], [-1, 18], [-8, 40], [-13, 60], [-25, 62], [-29, 26]], x, y); },
     alan: [["tasZ", pp([[-15.3, 10.2], [-7.3, 22.4], [-1.6, 18.2], [3.4, 31.5], [-4, 42], [-12, 41], [-18.6, 41], [-26, 30], [-21, 13]])], ["cim", pp([[-4, 42], [3.4, 31.5], [6, 39], [-1, 55], [-12, 58], [-16.5, 42]])], ["cim", pp([[-27, 27], [-19.8, 37.8], [-20, 41], [-26, 42.6], [-34, 38], [-34, 20]])], ["kaldirimZ", [FE.at(-7.4, 0), FE.at(-7.4, 2.4), FE.at(7.4, 2.4), FE.at(7.4, 0)]]],
     agac: [["cinar", ...BN.at(4.6, 5.6), 0.72], ["cinar", ...FE.at(5.9, 1.7), 0.36], ["cinar", ...T(-1, 44), 0.7], ["cinar", ...T(-6, 52), 0.8], ["cinar", ...T(-30, 30), 0.75], ["servi", ...T(-29, 19), 0.6], ["cinar", ...W_(12, 14, 0).slice(0, 2), 0.7]],
-    vakit: "sabah", bakis: { u: [0.985, 0.17], e: 0.09, d: 20 }, yuru: [...T(1, 9.5), ...T(-3, 13)], engeller: [], icMalzeme: umMalzeme, icCanli: (K, sahne) => umCanli(o, S, K, sahne)
+    vakit: "sabah", yayDar: [-8, 0], bakis: { u: [0.985, 0.17], e: 0.09, d: 20 }, yuru: [...T(1, 9.5), ...T(-3, 13)], engeller: [], icMalzeme: umMalzeme, icCanli: (K, sahne) => umCanli(o, S, K, sahne)
   };
   o.ziyaret = () => [
     { yol: [E(-5.5, 9.5, 1.9), E(-1.5, 9.2, 1.8)], bak: E(-0.6, 0, 4.2), ad: "Üsküdar Mevlevîhânesi", yazi: "Sultanzâde Halil Nûman Dede burayı 1792-93’te, yolculuk eden dervişler için kurdu. Bugünkü yapı 1872’den kalmadır. Üst katta, mihrabın üzerine gelen yerde sıvadan yapılmış bir Mevlevî tacı kabartması görülür." },

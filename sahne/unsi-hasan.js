@@ -24,7 +24,7 @@ export function unsiHasan(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y), q = Math.max(Math.abs(a), Math.abs(b)); if (q < 1.95) return !(Math.abs(b + 0.35) < 0.85 && a > -1.5 && a < 1.75); if (q < A + 0.25) return a < 0 && Math.abs(b + 1.2) < 0.4; if (a < BA + 0.25 && a > -9.5 && b < 6 && b > -5) return false; if (b < -2.5 && b > -12 && a > -8 && a < 11) return false; if (b < 2.6 && b > -2.5 && a > A && a < 4) return false; return undefined; },
     dolu: [Q(-9, -4, -5, 6)], sil: (b) => { const [a, c] = ab(...b.m); return a > -10 && a < 7 && c > -7 && c < 7; },
     alan: [["tasZ", Q(-4, 9, -3, 9)], ["cim", Q(-4, 9.5, -8, -2.6)]], agac: [["cinar", ...P(0.6, -6.4), 1.05], ["cinar", ...P(6.6, -7.2), 0.85]],
-    bakis: { u: n, e: 0.14, d: 9.6 }, yuru: [...P(5.5, 6.4), ...P(1, 5.6)]
+    yayDar: [-12, 0], bakis: { u: n, e: 0.14, d: 9.6 }, yuru: [...P(5.5, 6.4), ...P(1, 5.6)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = ((dik ? 252 : 278) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: dik ? 0.14 : 0.13, d: dik ? 14 : 11 }); }; o.bakisSec();
   o.ziyaret = () => [

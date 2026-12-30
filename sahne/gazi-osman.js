@@ -16,7 +16,7 @@ export function gaziOsman(S) {
   const o = {
     merkez: C, yari: 6.4, on: u, P, T: P, ab, G, Z, u, v, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 12.5, vakit: "ogle", insanOto: 0, eskiMezar: true, yer: (x, y, h) => Z - 0.05 + (h - Z + 0.05) * yum(15, 30, Math.hypot(x, y)),
     sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(a, c) < 7 || (b.A < 260 && Math.hypot(a - 2.3, c - 44.5) < 17) || Math.hypot(a - 12.6, c - 15.3) < 5; }, dolu: [D, dk(DU, PA, -PB, PB), cok(cokgenAb(2.3, 44.5, 7, 10)), dk(9, 13.6, 41.8, 47.2), cok(cokgenAb(12.6, 15.3, 5.2, 8))], alan: [["mezarlik", dk(-10, 15, -13, 13)], ["toprak", dk(-5.4, 15, -6.4, 6.4)], ["mermerZ", dk(DU, 17.5, -1.15, 1.15)], ["mermerZ", dk(15.2, 17.5, -13, 13)]],
-    agac: [["servi", ...P(-7.6, 3.4), 1.15], ["servi", ...P(-8, -4.6), 1.3], ["servi", ...P(-6.6, -10.5), 1.2], ["servi", ...P(3.4, 12.8), 1.35], ["servi", ...P(-1.5, -13), 0.9], ["cinar", ...P(-11, 9), 0.8]], bakis: { u: [0.93, 0.36], e: 0.15, d: 18 }, yuru: [...P(14, 0), ...P(PA + 1.2, 0)], engeller: [], icMalzeme: () => gopMalzeme(S.cep), icCanli: (K, sahne) => canli(o, S, K, sahne)
+    agac: [["servi", ...P(-7.6, 3.4), 1.15], ["servi", ...P(-8, -4.6), 1.3], ["servi", ...P(-6.6, -10.5), 1.2], ["servi", ...P(3.4, 12.8), 1.35], ["servi", ...P(-1.5, -13), 0.9], ["cinar", ...P(-11, 9), 0.8]], yayDar: [-10, 3], bakis: { u: [0.93, 0.36], e: 0.15, d: 18 }, yuru: [...P(14, 0), ...P(PA + 1.2, 0)], engeller: [], icMalzeme: () => gopMalzeme(S.cep), icCanli: (K, sahne) => canli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g);
   o.ziyaret = () => [

@@ -23,7 +23,7 @@ export function gaziIskenderPasa(S) {
     dolu: [dk(-A, A, -A, A), sekiz(MA)], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 5 || icinde(...b.m, cm) || Math.hypot(b.m[0] - hm(7.5, -25.4)[0], b.m[1] - hm(7.5, -25.4)[1]) < 3,
     alan: [["kaldirimZ", [hm(-9, -8), hm(1, -21), hm(16, -8.5), hm(24, 0), hm(12, 12), hm(4, 18), hm(-6, 6)]], ["cim", dk(-3.4, 3.6, -9.6, -A - 0.1)]],
     agac: [["cinar", ...P(9.5, 7.5), 1.15], ["cinar", ...P(8.6, -4.6), 0.95], ["cinar", ...P(2.6, 11.5), 1.1], ["cinar", ...P(-6.4, 12.5), 1], ["cinar", ...hm(-10.4, -9.5), 0.8]],
-    bakis: { u: [Math.sin(2.72), Math.cos(2.72)], e: 0.18, d: 17.5 }, hedefKay: [-0.7, -0.8], yuru: [...P(1.8, 9.5), ...P(0, 6), ...P(0, 2.6)]
+    yayDar: [-13, 12], bakis: { u: [Math.sin(2.72), Math.cos(2.72)], e: 0.18, d: 17.5 }, hedefKay: [-0.7, -0.8], yuru: [...P(1.8, 9.5), ...P(0, 6), ...P(0, 2.6)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, dik ? { u: [Math.sin(2.23), Math.cos(2.23)], e: 0.22, d: 21 } : { e: 0.18, d: 17.5 }); o.hedefKay = dik ? [0, 0] : [-0.7, -0.8]; }; o.bakisSec();
   o.ziyaret = () => [

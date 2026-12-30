@@ -18,7 +18,7 @@ export function laleli(S, odak) {
   const o = {
     C, merkez: C, yari: 9.4, on: u, P, T: P, ab, uzak, G, Z, HZ, u, v, kay, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 19.4, vakit: "ogle", insanOto: 0, eskiMezar: true, yer: YER(Z, C, kay), duz: [95, 135],
     sil: (b) => { const x = b.m[0] + kay[0], y = b.m[1] + kay[1], q = (X, Y, r) => Math.hypot(x - X, y - Y) < r; return /Laleli Cami|Mustafa|Selim/.test(b.ad || "") || q(0, 0, 9) || q(50, 34.5, 14) || q(40.9, 21.7, 6) || q(61, 42, 6) || q(9.6, 22.8, 4) || q(18.7, -7.4, 4) || q(23.5, -6, 4); },
-    dolu: [D, cok([[5, -RB], [RA, -RB], [RA, RB], [5, RB]])], alan: [], agac: [], bakis: { u: [0.36, -0.93], e: 0.12, d: 29 }, yuru: [...P(13.6, -9), ...P(RA + 0.9, 0)], engeller: [], icMalzeme: () => laMalzeme(S.cep), icCanli: (K, sahne) => laCanli(o, S, K, sahne)
+    dolu: [D, cok([[5, -RB], [RA, -RB], [RA, RB], [5, RB]])], alan: [], agac: [], yayDar: [-7, 6], bakis: { u: [0.36, -0.93], e: 0.12, d: 29 }, yuru: [...P(13.6, -9), ...P(RA + 0.9, 0)], engeller: [], icMalzeme: () => laMalzeme(S.cep), icCanli: (K, sahne) => laCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); laCevre.hazirla(S, o, cok);
   o.ziyaret = () => [
@@ -88,7 +88,7 @@ export function laleli(S, odak) {
 
 // Bitişikteki küçük türbe (Aynülhayat Hatun ile Şefîzar Hanım): aynı model, kendi merkezinden ve kapısında biten kısa dış turla. İçinin fotoğrafı bulunamadığı için içeri girilmez.
 export const LA_ODAK = {
-  "aynulhayat-hatun": (P, W) => ({ merkez: P(2.05, 10.35), yari: 5, tepe: 11, bakis: { u: [0.3, 0.95], e: 0.36, d: 14 }, yuru: [...P(12.6, 2), ...P(7.4, 10.35)], ziyaret: () => [
+  "aynulhayat-hatun": (P, W) => ({ merkez: P(2.05, 10.35), yari: 5, tepe: 11, yayDar: [-5, 1], bakis: { u: [0.3, 0.95], e: 0.36, d: 14 }, yuru: [...P(12.6, 2), ...P(7.4, 10.35)], ziyaret: () => [
     { yol: [W(12.6, -8, 2.7), W(12.9, 0, 2.7), W(12.9, 5.2, 2.7)], bak: W(5.2, 10.2, 3.6), ad: "Aynülhayat Hatun Türbesi", yazi: "Sultan III. Mustafa'nın eşi Aynülhayat Hatun burada yatar. Kare planlı, kubbeli küçük türbe, padişahın türbesine bitişiktir." },
     { yol: [W(13.0, 9, 2.7), W(13.2, 13.4, 2.8)], bak: W(4.5, 5.4, 6), ad: "İki türbe yan yana", yazi: "Arkada yükselen ongen yapı Sultan III. Mustafa ile Sultan III. Selim'in türbesidir. İki yapı da Laleli Külliyesi'nin parçasıdır." },
     { yol: [W(12.0, 11.4, 2.65), W(10.2, 10.35, 2.65)], bak: W(5.4, 10.35, 2.6), ad: "Kapı önü", yazi: "Dört sütun giriş yüzünü üç bölüme ayırır; ortada kapı, yanlarda birer pencere vardır. İçerideki ikinci sanduka, Sultan III. Selim'in başkadını Şefîzar Hanım'ındır. Ziyaret kapının önünde biter." }

@@ -18,7 +18,7 @@ export function seyhZafir(S) {
   const Q = (r, n, h) => [...P(r, n), Z + h], I = (r, n, h) => [...P(r, n), G + h];
   const o = {
     C: [0, 0], merkez: [0, 0], yari: 6.2, on: v, P, T: P, ab, Q, I, Z, G, u, v, get cep() { return !!S.cep; }, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: [0, 0], tepe: 12.6, vakit: "ogle", insanOto: 0,
-    dolu: [ccw([P(-W, -W), P(W, -W), P(W, W), P(-W, W)])], alan: [], agac: [], bakis: { u: P(-0.83, 0.56), e: 0.13, d: 15.5 }, yuru: [...P(-13, 0.2), ...P(-4, 0)], engeller: [], icMalzeme: () => szMalzeme(S.cep), icCanli: (K, sahne) => szCanli(o, S, K, sahne)
+    dolu: [ccw([P(-W, -W), P(W, -W), P(W, W), P(-W, W)])], alan: [], agac: [], yayDar: [-12, 2], bakis: { u: P(-0.83, 0.56), e: 0.13, d: 15.5 }, yuru: [...P(-13, 0.2), ...P(-4, 0)], engeller: [], icMalzeme: () => szMalzeme(S.cep), icCanli: (K, sahne) => szCanli(o, S, K, sahne)
   };
   o.serbest = (x, y) => {
     const [r, n] = ab(x, y); kat = Z; const kx = -(KAPI.x), dn = n + kx; // kapı n = -2.84 ekseninde

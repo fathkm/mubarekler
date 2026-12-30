@@ -20,7 +20,7 @@ export function turhan(S, odak) {
   const o = {
     C, merkez: C, yari: 12, on: U, P, T: P, ab, G, Z, u: U, v: V, kay, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 23, vakit: "ogle", insanOto: 0, eskiMezar: true, yer: (x, y, h) => Z + (h - Z) * yum(36, 78, Math.hypot(x - C[0], y - C[1])), duz: [36, 78],
     sil: (b) => { const [a, c] = ab(...b.m); return /Yeni Cami|Mısır Çarşısı/.test(b.ad || "") || (a > -44 && a < 27 && c > -21 && c < 48); },
-    dolu: [D, dk(DU, RA, -DU, DU), dk(6.9, 12.7, DU, 15), dk(-26.3, -11.9, -9, 13.6), dk(-12.2, -DU, -4.3, 4.3)], alan: [], agac: [], bakis: { u: [P(0.93, -0.37)[0] - P(0, 0)[0], P(0.93, -0.37)[1] - P(0, 0)[1]], e: 0.2, d: 33 }, yuru: [...P(23, -5), ...P(RA + 1.2, 0)], engeller: [], icMalzeme: () => htMalzeme(S.cep), icCanli: (K, sahne) => htCanli(o, S, K, sahne)
+    dolu: [D, dk(DU, RA, -DU, DU), dk(6.9, 12.7, DU, 15), dk(-26.3, -11.9, -9, 13.6), dk(-12.2, -DU, -4.3, 4.3)], alan: [], agac: [], yayDar: [-7, 7], bakis: { u: [P(0.93, -0.37)[0] - P(0, 0)[0], P(0.93, -0.37)[1] - P(0, 0)[1]], e: 0.2, d: 33 }, yuru: [...P(23, -5), ...P(RA + 1.2, 0)], engeller: [], icMalzeme: () => htMalzeme(S.cep), icCanli: (K, sahne) => htCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); Object.assign(o, { W, I, Fy, cok, dk }); htCevre.hazirla(S, o);
   o.ziyaret = () => [
@@ -124,7 +124,7 @@ export function turhan(S, odak) {
 
 // Sultan V. Murad bitişikteki Cedid Havatin Türbesi'ndedir: aynı model, kendi yapısına bakan dış tur. İçinin serbest lisanslı fotoğrafı bulunamadığı için içeri girilmez.
 export const HT_ODAK = {
-  "sultan-v-murad": (P, W) => ({ merkez: P(-19.1, 8.55), yari: 8, tepe: 15, bakis: { u: [-0.5, 0.87], e: 0.42, d: 27 }, yuru: [...P(-7, 38), ...P(-6.6, 16)], ziyaret: () => [
+  "sultan-v-murad": (P, W) => ({ merkez: P(-19.1, 8.55), yari: 8, tepe: 15, yayDar: [-16, 5], bakis: { u: [-0.5, 0.87], e: 0.42, d: 27 }, yuru: [...P(-7, 38), ...P(-6.6, 16)], ziyaret: () => [
     { yol: [W(-18, 48, 11), W(-22, 41, 9.5), W(-24, 35, 8)], bak: W(-19, 9, 5.6), ad: "Cedid Havatin Türbesi", yazi: "Sultan V. Murad burada, annesi Şevkefzâ Sultan'ın yanında yatar. Yapı 19. yüzyılda Hatice Turhan Sultan Türbesi'nin yanına eklendi." },
     { yol: [W(-4.6, 19.2, 2.2), W(-6.2, 18.6, 2)], bak: W(-17.5, 11.6, 5.4), ad: "Kurşun kubbe ve sıvalı duvarlar", yazi: "Büyük kubbeli yapının duvarları açık renk sıvalıdır. Basık kemerli geniş pencereleri demir parmaklıklıdır." },
     { yol: [W(-9, 20, 8), W(-10, 30, 13), W(-13, 38, 16)], bak: W(-13, 2, 8), ad: "Yan yana üç türbe", yazi: "Solda mermer cepheli Hatice Turhan Sultan Türbesi, arkada kesme taştan Havatin Türbesi vardır. Bilgi levhasına göre üç türbede hanedandan 82 kişi yatar." },
