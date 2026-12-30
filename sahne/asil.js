@@ -262,12 +262,27 @@ const HEPSI = {
   "sari-dede": ["sari-dede", "sariDede"],
   "hafir-hazretleri": ["hafir-hazretleri", "hafirHazretleri"],
   "kasap-demirhan": ["kasap-demirhan", "kasapDemirhan"],
-  
-  
-  
-  
-  
-  
+  "kenan-rifai": ["kenan-rifai", "kenanRifai"],
+  "sut-baba": ["sut-baba", "sutBaba"],
+  "selami-ali-efendi": ["selami-ali-efendi", "selamiAliEfendi"],
+  "fatma-hanim-sultan": ["fatma-hanim-sultan", "fatmaHanimSultan"],
+  "alaeddin-arabi": ["alaeddin-arabi", "alaeddinArabi"],
+  "amr-b-as": ["amr-b-as", "amrBAs"],
+  "cemaleddin-kumuki": ["cemaleddin-kumuki", "cemaleddinKumuki"],
+  "yaman-dede": ["yaman-dede", "yamanDede"],
+  "ali-behcet-efendi": ["ali-behcet", "aliBehcet"],
+  "haci-isa": ["haci-isa", "haciIsa"],
+  "ahiskali-ali-haydar-efendi": ["ahiskali-ali-haydar", "ahiskaliAliHaydar"],
+  "ahmed-tahir-marasi": ["ahmed-tahir-marasi", "ahmedTahirMarasi"],
+  "mehmed-akif-ersoy": ["mehmed-akif-ersoy", "mehmedAkif"],
+  "babanzade-ahmed-naim": ["babanzade-ahmed-naim", "babanzadeNaim"],
+  "ebu-said-el-hudri": ["ebu-said-el-hudri", "ebuSaidElHudri"],
+  "mahmut-baba": ["mahmut-baba", "mahmutBaba"],
+  "seyh-sadik-ve-seyh-feyzullah-efendi": ["seyh-sadik", "seyhSadik"],
+  "ali-emiri-efendi": ["ali-emiri-efendi", "aliEmiriEfendi"],
+  "ali-kuscu": ["ali-kuscu", "aliKuscu"],
+  "izmirli-ali-pasa": ["izmirli-ali-pasa", "izmirliAli"],
+  "gulfem-hatun": ["gulfem-hatun", "gulfemHatun"],
   
   
   
