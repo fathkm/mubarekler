@@ -20,7 +20,7 @@ export function abdulmecid(S, odak) {
   const o = {
     C, merkez: C, yari: 8, on: u, P, T: P, ab, uzak, G, Z, u, v, kay, M, KO, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 14.6, vakit: "ogle", insanOto: 0, eskiMezar: true, yer: YER(Z, kay), duz: [60, 90],
     sil: (b) => { const x = b.m[0] + kay[0], y = b.m[1] + kay[1]; return /Yavuz Sultan Selim|Abdülmecid|Hafsa|Selim Cami/.test(b.ad || "") || [[0, 0, 7], [34.5, 29.8, 7], [22.2, 17.6, 7], [19.8, 2.2, 7], [31.1, 20.3, 3], [-28, 36, 34], [41.2, 42.8, 8]].some(([X, Y, r]) => Math.hypot(x - X, y - Y) < r); },
-    dolu: [D], alan: [], agac: [], yayDar: [0, 10], bakis: { u: [-0.42, 0.907], e: 0.1, d: 21 }, yuru: [...P(13, 2.5), ...P(AP + 1.2, 0)], engeller: [], icMalzeme: () => amMalzeme(S.cep, o.oda || "abd"), icCanli: (K, sahne) => (o.oda === "seh" ? shCanli : amCanli)(o, S, K, sahne)
+    dolu: [D], alan: [], agac: [], yayDar: [-1, 1], bakis: { u: [-0.42, 0.907], e: 0.1, d: 21 }, yuru: [...P(13, 2.5), ...P(AP + 1.2, 0)], engeller: [], icMalzeme: () => amMalzeme(S.cep, o.oda || "abd"), icCanli: (K, sahne) => (o.oda === "seh" ? shCanli : amCanli)(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g), N = (x, y, h) => [...M(x, y), Z + h];
   o.W = W; o.N = N; amCevre.hazirla(S, o);

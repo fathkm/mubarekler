@@ -24,7 +24,7 @@ export function beylerbeyiSinan(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); kat = S.h(x, y); if (Math.abs(a) < 1.6 && b < -A && b > -A - 1.2) { kat = g + 0.3; return true; } return uz8(a, b) > A + 0.45 ? undefined : false; }, get icKat() { return kat; },
     dolu: [sek(A + 0.1).map((p) => K(...p))], engeller: [], sil: (b) => Math.hypot(b.m[0] - O[0], b.m[1] - O[1]) < 5, alan: [["mezarlik", dk(-13, 13, -11, 13)], ["kaldirimZ", dk(5, 26, -8.2, -6.4)]],
     agac: [["cinar", -8.5, -4.5, 0.85], ["cinar", -11, 9, 1.0], ["cinar", 9, 13, 0.9], ["cinar", -17, -3, 0.9], ["cam", 22, 24, 0.95], ["cam", 18, 27, 0.85], ["cam", 26, 21, 0.9]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
-    bakis: { u: [K(0.62, -0.79)[0] - O[0], K(0.62, -0.79)[1] - O[1]], e: 0.1, d: 21 }, yuru: [...K(3, -12), ...K(0, -4)], icMalzeme: () => bsMalzeme(cep)
+    yayDar: [-15, 8], bakis: { u: [K(0.62, -0.79)[0] - O[0], K(0.62, -0.79)[1] - O[1]], e: 0.1, d: 21 }, yuru: [...K(3, -12), ...K(0, -4)], icMalzeme: () => bsMalzeme(cep)
   };
   o.ziyaret = () => [
     { yol: [w(17, -13.5, 3.4), w(9.5, -11.5, 2.2)], bak: w(0, 0, 4.4), ad: "Beylerbeyi Türbesi", yazi: "Türbe, Sinâneddin Yûsuf Paşa'nın 1429'da yaptırdığı Beylerbeyi Camii'nin haziresindedir. Kitabesi yoktur; camiyle aynı yılda yapıldığı düşünülür." },

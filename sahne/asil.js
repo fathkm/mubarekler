@@ -386,31 +386,64 @@ const HEPSI = {
   "semseddin-sivasi": ["semseddin-sivasi", "semseddinSivasiTurbesi"],
   "hz-danyal": ["hz-danyal", "hzDanyal"],
   "mikdad-dede": ["mikdad-dede", "mikdadDede"],
+  "hz-sit-makami": ["hz-sit-makami", "hzSitMakami"], "hz-lokman-makami": ["hz-sit-makami", "hzSitMakami"], "halife-memun": ["hz-sit-makami", "hzSitMakami"],
+  "adi-bilinmeyen-turbe-akdeniz": ["adi-bilinmeyen-turbe-akdeniz", "adiBilinmeyenAkdeniz"],
+  "hasan-gazi": ["hasan-gazi", "hasanGazi"],
   
-  
-  
-  
-  
+  "arpaci-dede": ["arpaci-dede", "arpaciDede"],
   "hallac-i-mansur": ["hallac-i-mansur", "hallacMansur"],
   "serbetci-baba": ["serbetci-baba", "serbetciBaba"],
   "candarogullari-turbesi": ["candarogullari-turbesi", "candarogullariTurbesi"],
-  
-  
-  
-  
+  "hizir-baba-kirklareli": ["hizir-baba-kirklareli", "hizirBaba"],
+  "eren-dede-marmaris": ["eren-dede-marmaris", "erenDedeMarmaris"],
+  "seyh-sirvani": ["seyh-sirvani", "seyhSirvaniTurbesi"],
+  "sih-muhammed-abbari": ["sih-muhammed-abbari", "sihMuhammedAbbari"],
   
   
   "yildiz-baba": ["yildiz-baba", "yildizBaba"],
   "hamza-baba-kirklareli": ["hamza-baba-kirklareli", "hamzaBabaKirklareli"],
   "nadir-baba": ["nadir-baba", "nadirBaba"],
   "gundogdu": ["gundogdu", "gundogduKumbeti"],
-  
-  
-  
-  
+  "dortayak-nigde": ["dortayak-nigde", "dortAyakNigde"],
+  "bekar-sultan": ["bekar-sultan", "bekarSultan"],
+  "emir-cemaleddin-tanrivermis-kumbeti": ["tanrivermis-kumbeti", "tanrivermisKumbeti"],
+  "hz-yusa-ve-pir-sefa": ["hz-yusa-ve-pir-sefa", "hzYusaVePirSefa"],
   
   "haci-emin-efendi": ["haci-emin-efendi", "haciEminEfendi"],
   "revak-sultan": ["revak-sultan", "revakSultan"],
+  "yedi-kizlar": ["yedi-kizlar", "yediKizlar"],
+  "hz-hamza-makami": ["hz-hamza-makami", "hzHamzaMakami"],
+  "dursun-fakih-geyve": ["dursun-fakih-geyve", "dursunFakihGeyve"],
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   

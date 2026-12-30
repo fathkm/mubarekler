@@ -45,7 +45,7 @@ export function karacabey(S) {
     dolu: [RC(A.AP), dkP(-A.PW, A.PW, 3, A.FD), ...CAMI.dolu], engeller: [], sil: (b) => /karaca ?bey/i.test(b.ad || "") || b.tur === "turbe" || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 5 || (b.m[0] > 0 && b.m[0] < 28 && b.m[1] > -21 && b.m[1] < 8),
     alan: [["cim", [[-22, -24], [32, -24], [32, 22], [-22, 22]]], ["kaldirimZ", [cw(-1.5, 0.5), cw(30, 0.5), cw(30, 14), cw(3, 14.5), P(3.4, 9), P(-4.6, 5.4)]], ["kaldirimZ", RC(A.AP + YOL + 0.05)]],
     agac: [["cam", ...P(-9.5, -4.5), 0.95], ["cam", ...P(10.5, -3.5), 0.9], ["cam", ...P(-3, -13), 1.05], ["cam", ...P(5, -14), 1], ["cinar", ...P(12, 3), 0.6], ["servi", ...cw(-5, -15), 0.9], ["cam", ...cw(-4, -21), 0.9], ["cam", ...cw(29, -17), 0.95], ["cinar", ...cw(28.5, 4), 0.55], ["cam", ...cw(32, -4), 0.8], ["cinar", ...cw(5, -25), 0.6]],
-    bakis: { u: [0.92, 0.39], e: 0.075, d: 22.5 }, yuru: [...P(-1, 15), ...P(0, 9)], icMalzeme: kcMalzeme, icCanli: (K, sahne) => kcCanli(o, S, K, sahne)
+    yayDar: [-11, 2], bakis: { u: [0.92, 0.39], e: 0.075, d: 22.5 }, yuru: [...P(-1, 15), ...P(0, 9)], icMalzeme: kcMalzeme, icCanli: (K, sahne) => kcCanli(o, S, K, sahne)
   };
   const wc = (p, q, h) => [...cw(p, q), mey + h];
   o.ziyaret = () => [
