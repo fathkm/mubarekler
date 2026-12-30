@@ -11,7 +11,7 @@ import { PI, kar, yayN, yayF, profil } from "./cimcime-ortak.js";
 import { ayikla, dikTas } from "./fatma-hanim-ortak.js";
 import { boMalzeme, R } from "./bostanzade-doku.js";
 
-const D2 = PI / 180, AZ = 322.5 * D2, A = 2.9, T8 = Math.tan(PI / 8), E = A * T8, ST = 3.2, SV = 5.06, SC = 5.38, EKU = 3.3, EKH = 4.18, YK = 0.44; // A iç teğet, ST taş üstü, SV sıva üstü, SC saçak üstü, EKU ekin ucu, YK hazirenin yoldan yüksekliği
+const D2 = PI / 180, AZ = 322.5 * D2, A = 2.9, T8 = Math.tan(PI / 8), E = A * T8, ST = 3.2, SV = 5.22, SC = 5.54, EKU = 3.3, EKH = 4.18, YK = 0.44; // A iç teğet, ST taş üstü, SV sıva üstü, SC saçak üstü, EKU ekin ucu, YK hazirenin yoldan yüksekliği
 const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], B1 = [1, 1, 1], icte = (p, x, y) => { let v = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > y !== p[j][1] > y && x < ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) v = !v; return v; };
 const SAG = [[-1.5, 3.05], [1.3, 7.4], [2.95, 9.4], [9.3, 9.4], [2.8, -8.2], [-1.2, -3.2], [-2.4, 0.4]], SOL = [[-12.6, 0.25], [-3.35, -0.1], [-2.3, 0.5], [-0.9, -2.7], [2.8, -8.2], [-4, -26], [-12.6, -16.5]]; // yükseltilmiş hazire parçaları
 const IB = [7.35, 10.6], MH = [-8.75, 5.4], RP = [-14.6, -22], SM = [-23, -13.3];
@@ -63,7 +63,7 @@ export function bostanzade(S) {
     // Tuğla saçak ve kurşun kenar
     for (let k = 0; k < 8; k++) kirpi(yuz(k), -E, E, SV, 2, 1);
     const hal = (L, ad, c) => { for (let k = 0; k < 8; k++) for (let j = 1; j < L.length; j++) { const [a0, h0] = L[j - 1], [a1, h1, f = 1] = L[j], M0 = yuz(k, a0), M1 = yuz(k, a1); Y(ad).dort(M0(-a0 * T8, h0), M0(a0 * T8, h0), M1(a1 * T8, h1), M1(-a1 * T8, h1), [k * 0.6, j * 0.1, k * 0.6 + 0.6, j * 0.1, k * 0.6 + 0.6, j * 0.1 + 0.07, k * 0.6, j * 0.1 + 0.07], kar(c, f)); } }; hal([[A, SC - 0.02], [A + 0.26, SC - 0.01, 0.6], [A + 0.27, SC + 0.09, 1], [A + 0.25, SC + 0.11, 1.4]], "Kursun", R.kenar); hal([[A + 0.25, SC + 0.11], [2.3, SC + 0.22]], "Kursun", R.kursun);
-    kubbe(C, 2.52, SC + 0.12, 1.98, 20, 1);
+    kubbe(C, 2.52, SC + 0.12, 1.86, 20, 1);
     // A/B köşesindeki yağmur borusu
     { const M = yuz(0), u = -E + 0.03, z = 0.06; cubuk(S, "boKursun", M(u, SV - 0.06, z), M(u, 2.98, z), 0.036, R.boru, 8); cubuk(S, "boKursun", M(u, 2.98, z), M(u + 0.05, 2.78, z - 0.02), 0.034, R.boru, 8); cubuk(S, "boKursun", M(u + 0.05, 2.78, z - 0.02), M(u + 0.05, 1.7, 0.012), 0.008, R.kenar, 5); for (const h of [3.5, 4.4]) kutu("boKursun", M, u, h, 0.1, 0.03, 0, z + 0.04, kar(R.boru, 0.8)); }
   }
