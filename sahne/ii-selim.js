@@ -43,7 +43,7 @@ export function iiSelim(S) {
     sil: (b) => /Selim Türbesi|III\. Murad|III\. Mehmet|Şehzadeler Türbesi/.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 11 || [MURAD, MEHMED, SEHZ].some((q) => { const p = P(...q); return Math.hypot(b.m[0] - p[0], b.m[1] - p[1]) < 5; }),
     dolu: [D, revakP, ...[[MURAD, 11], [MEHMED, 10.4], [SEHZ, 4.9]].map(([q, R]) => Array.from({ length: 8 }, (_, i) => P(q[0] + R * Math.cos((i + 0.5) * 0.7854), q[1] + R * Math.sin((i + 0.5) * 0.7854))))],
     alan: [["tasZ", cok([[-27, -36], [24.5, -36], [24.5, 40], [-27, 40]])], ["cim", cok([[-25, -9], [-14.5, -8], [-14.5, 4], [-25, 9]])], ["cim", cok([[13, 24], [22, 24], [22, 38], [6, 38], [6, 33]])]], agac: [["servi", ...P(-17, -5), 1.25], ["cinar", ...P(-20, 2), 0.95], ["cinar", ...P(15, 33), 1], ["servi", ...P(20.6, 27), 1.2], ["cam", ...P(9, 36), 0.9]],
-    bakis: { u: P(0.7, 0.71).map((q, i) => q - C[i]), e: 0.27, d: 31 }, yuru: [...P(20.5, 3), ...P(14, 0)], engeller: [], icMalzeme: () => isMalzeme(S.cep), icCanli: (K, sahne) => isCanli(o, S, K, sahne)
+    yayDar: [-7, 4], bakis: { u: P(0.7, 0.71).map((q, i) => q - C[i]), e: 0.27, d: 31 }, yuru: [...P(20.5, 3), ...P(14, 0)], engeller: [], icMalzeme: () => isMalzeme(S.cep), icCanli: (K, sahne) => isCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h];
   o.ziyaret = () => [

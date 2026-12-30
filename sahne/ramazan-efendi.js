@@ -22,7 +22,7 @@ export function ramazanEfendi(S) {
   const o = {
     merkez: P(4.2, 3.5), yari: 8, on: n, T: P, tepe: 6.6, vakit: "ogle", insanOto: 0, dolu: [OP.map(([u, y]) => P(u, y)).reverse(), kutuP(CM.u0, CM.u1, CM.y0, CM.y1)], engeller: [], alan: [["kaldirimZ", kutuP(-9, 27, -13, 0)], ["kaldirimZ", kutuP(8, 27, 0, 3.4)]], yama: { m: P(6, 3), y: 26 }, icMerkez: P(5, 3.5), icMalzeme: reMalzeme,
     agac: [["cam", ...P(-5.2, 4.2), 1.1], ["cam", ...P(13.6, -4.6), 1.05], ["cinar", ...P(-8.2, 1.8), 0.6], ["servi", ...P(-4.6, 11.5), 1.1], ["servi", ...P(1.5, 14), 1.0], ["cam", ...P(6.5, 17.5), 0.9], ["cinar", ...P(20.5, -10.5), 0.7]],
-    bakis: { u: (() => { const a = P(-4.4, -8.6), b = P(4.2, 3.5), l = Math.hypot(a[0] - b[0], a[1] - b[1]); return [(a[0] - b[0]) / l, (a[1] - b[1]) / l]; })(), e: 0.13, d: 15 }, yuru: [...P(-1.2, -7.5), ...P(1.6, -2.4)],
+    yayDar: [-15, 3], bakis: { u: (() => { const a = P(-4.4, -8.6), b = P(4.2, 3.5), l = Math.hypot(a[0] - b[0], a[1] - b[1]); return [(a[0] - b[0]) / l, (a[1] - b[1]) / l]; })(), e: 0.13, d: 15 }, yuru: [...P(-1.2, -7.5), ...P(1.6, -2.4)],
     sil: (b) => { const [u, y] = uy(...b.m); return u > -8 && u < 26 && y > -13 && y < 21; },
     yer(x, y, h) { const [u, w] = uy(x, y), e = Math.hypot(Math.max(0, -10 - u, u - 27), Math.max(0, -13 - w, w - 20)), k = yum(0, 9, e); let z = g - 0.04; if (u < 0.2 && w > 0.4) z += 0.95 * yum(0.4, 0.55, w) * yum(-12, -10, u); if (icte(u, w, OP)) z = g - 0.3; return z * (1 - k) + h * k; }
   };

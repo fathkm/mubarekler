@@ -23,7 +23,7 @@ export function lohusaSultan(S) {
   const o = {
     merkez: [0, 0], yari: 4.5, on: EY.map((v) => -v), T: P, tepe: 7.2, vakit: "ogle", insanOto: 0, dolu: [dk(0, A, 0, B)], engeller: [], alan: [["cim", dk(-14, 12, -13, 7.3)]], yama: { m: [0, 0], y: 14 }, icMalzeme: lsMalzeme,
     agac: [["cinar", 8.1, 6.6, 0.85], ["cinar", 5.2, 6.7, 0.8], ["cam", -8.5, 11.5, 1.0], ["cinar", 12.5, -4.5, 0.75], ["cinar", 9.5, -10.5, 0.8], ["cinar", -15, -5, 0.9]],
-    bakis: { u: (() => { const a = P(-5.6, -4.4), l = Math.hypot(...a); return [a[0] / l, a[1] / l]; })(), e: 0.13, d: 11.5 }, yuru: [...P(-4.5, -3.8), ...P(-1.4, -1.2)],
+    yayDar: [-20, 12], bakis: { u: (() => { const a = P(-5.6, -4.4), l = Math.hypot(...a); return [a[0] / l, a[1] / l]; })(), e: 0.13, d: 11.5 }, yuru: [...P(-4.5, -3.8), ...P(-1.4, -1.2)],
     sil: (b) => Math.hypot(...b.m) < 8,
     yer(X, Y, h) { const [x, y] = xy(X, Y), e = Math.hypot(Math.max(0, D0[0] - x, x - D0[1]), Math.max(0, D0[2] - y, y - D0[3])), k = yum(0, 4.5, e); return (g - 0.05) * (1 - k) + h * k; }
   };

@@ -23,7 +23,7 @@ export function karacaAhmed(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.3 && a < L + 0.3 && b < 0.45 && b > -DR - 0.3) return false; if (Math.abs(b + 0.4) < 0.4 && a > -6 && a < L + 6) return false; if (Math.hypot(a - 5.55, b - 1.9) < 0.7 || (Math.abs(a - 8.4) < 1 && Math.abs(b - 2.0) < 0.5)) return false; return undefined; },
     dolu: [Q(0, L, -DR, 0)], sil: (b) => { const [a, c] = ab(...b.m); return a > -1 && a < L + 1 && c > -DR - 1 && c < 2; },
     alan: [["kaldirimZ", Q(-6, L + 6, 0, 1.8)], ["cim", Q(-7, -0.5, -12, -0.8)], ["cim", Q(L + 0.5, L + 5, -9, -0.8)]], agac: [["cam", ...P(-3.4, -4.2), 0.95], ["cam", ...P(-5.6, -8), 1.05], ["cam", ...P(L + 3.4, -5.4), 0.8]],
-    bakis: { u: n, e: 0.1, d: 15 }, yuru: [...P(5, 11), ...P(5.5, 5)]
+    yayDar: [-3, 7], bakis: { u: n, e: 0.1, d: 15 }, yuru: [...P(5, 11), ...P(5.5, 5)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 0.02 : 0.16, u = [n[0] + t[0] * s, n[1] + t[1] * s], l = Math.hypot(...u); Object.assign(o.bakis, { u: u.map((v) => v / l), e: dik ? 0.13 : 0.09, d: dik ? 21 : 15.5 }); }; o.bakisSec();
   o.ziyaret = () => [

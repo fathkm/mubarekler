@@ -36,7 +36,7 @@ export function barbaros(S) {
     alan: [["andezitZ", ccw([[-62, -4], [-14.6, 0.4], [-6.6, -24], [23.6, -14.8], [16.2, 11.6], [24, 15.4], [47, -58], [33, -66], [-24, -80], [-40, -74], [-68, -18]])],
       ...[[-52, -8, -30, -74], [-34, -4, -13, -73], [-60, -26, 34, -34.5], [-48, -52, 39, -50.5], [-30, -72, 44, -62]].map(([x0, y0, x1, y1]) => { const L = Math.hypot(x1 - x0, y1 - y0), e = [(-(y1 - y0) / L) * 0.6, ((x1 - x0) / L) * 0.6]; return ["#55565a", [[x0 - e[0], y0 - e[1]], [x1 - e[0], y1 - e[1]], [x1 + e[0], y1 + e[1]], [x0 + e[0], y0 + e[1]]]]; }),
       ["cim", dk(X0, X1, Y0, Y1)], ["#d6d3ca", sek8(AP + 0.95)], ["#d6d3ca", dk(-2.75, 2.75, AP, PB + 0.3)], ["andezitZ", dk(X0 - 1.5, 3.4, PB + 0.3, PB + 2.35)]],
-    yama: { m: K(-3, 0), y: 21 }, agac, bakis: { u: [-0.74, 0.672], e: 0.13, d: 21.5 }, yuru: [...K(-15, 9.6), ...K(0, 5.6)], icMalzeme: barbarosMalzeme, icCanli: (Q, sahne) => barbarosCanli(o, S, Q, sahne)
+    yama: { m: K(-3, 0), y: 21 }, agac, yayDar: [-8, 8], bakis: { u: [-0.74, 0.672], e: 0.13, d: 21.5 }, yuru: [...K(-15, 9.6), ...K(0, 5.6)], icMalzeme: barbarosMalzeme, icCanli: (Q, sahne) => barbarosCanli(o, S, Q, sahne)
   };
   const hm = (x, y) => [x, y, S.h(x, y) + 1.8];
   o.ziyaret = () => [

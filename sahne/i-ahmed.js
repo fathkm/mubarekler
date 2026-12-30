@@ -24,7 +24,7 @@ export function iAhmed(S) {
     sil: (b) => { const [a, q] = ab(...(b.m || [999, 999])); return /Ahme[dt].{0,12}Türbe/i.test(b.ad || "") || (a > -56 && a < 17 && q > -13 && q < 12) || (a > -55 && a < -8 && q > -54 && q < -16); },
     alan: [["tasZ", Q(-12, 27, -17, 20)], ["cim", Q(-9, 9, -19.5, -13.4)], ["cim", Q(20.5, 27, -19, -13)]],
     agac: [["cam", ...P(3, -16.4), 1.1], ["cinar", ...P(-7, 17.5), 1.15], ["cinar", ...P(3.5, 18.4), 1.0], ["servi", ...P(-5, -17), 1.0], ["cinar", ...P(-17, 14.5), 1.05]],
-    vakit: "sabah", bakis: { u: [0.27, 0.96], e: 0.16, d: 31 }, yuru: [...P(24, 2), ...P(12, 0)], engeller: [], icMalzeme: iaMalzeme, icCanli: (K, sahne) => iaCanli(o, S, K, sahne)
+    vakit: "sabah", yayDar: [-21, 4], bakis: { u: [0.27, 0.96], e: 0.16, d: 31 }, yuru: [...P(24, 2), ...P(12, 0)], engeller: [], icMalzeme: iaMalzeme, icCanli: (K, sahne) => iaCanli(o, S, K, sahne)
   };
   { const [x, y] = P(1, -0.62), l = Math.hypot(x, y); o.bakis.u = [x / l, y / l]; }
   o.ziyaret = () => [

@@ -28,7 +28,7 @@ export function sehzadeMehmed(S) {
     sil: (b) => /Damat İbrahim Paşa Camii|Şehzadebaşı Camii|Şehzade Mehmed? Camii/.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 24 || Math.hypot(b.m[0] - 49, b.m[1] + 28.4) < 14,
     alan: [["mezarlik", ccw([[-29.5, 38], [-20, 38], [1.4, 9], [23, 7.8], [24.3, -16], [-12.8, -24], [-18, -8.8], [-23, 8.7]].map((q) => P(...q)))], ["kaldirimZ", ccw([[-35, 42], [-29.6, 41], [-21.8, 8.7], [-16.8, -8.2], [-12, -22.4], [23, -15], [22.2, -5], [27, -5], [28, -19.6], [-15.5, -28.2], [-22, -10], [-27, 8]].map((q) => P(...q)))], ["tasZ", ccw([P(-9.4, -9.6), P(9, -10.5), P(9.4, -3.4), P(23.6, -3), P(23.4, 3.2), P(9.4, 3.6), P(4.4, 8.6), P(-4.6, 9.2), P(-9.6, 4.5)])], ["tasZ", ccw([P(-9.4, 4.4), P(-16, 14), P(-13.8, 15.4), P(-6.6, 7)])], ["cim", ccw([P(-17, 39), P(3, 11), P(24, 10), P(24, 39)])]],
     agac: [["servi", ...P(12.5, -8.5), 1.15], ["servi", ...P(-8, 13.6), 1.1], ["cinar", ...P(-2, -21), 1.05], ["cinar", ...P(-11, -14.5), 0.9], ["servi", ...P(19, -13), 1.3], ["cam", ...P(20.5, 17), 1], ["servi", ...P(-24, 17), 1.2], ["cinar", ...P(8, 27), 1], ["cinar", ...P(-6, 28), 0.85]],
-    vakit: "sabah", bakis: { u: P(1, 0.18).map((q, i) => q - P(0, 0)[i]), e: 0.2, d: 27 }, yuru: [...P(15.4, 0.6), ...P(11.4, 0)], engeller: [], icMalzeme: smMalzeme, icCanli: (K, sahne) => smCanli(o, S, K, sahne)
+    vakit: "sabah", yayDar: [-20, 3], bakis: { u: P(1, 0.18).map((q, i) => q - P(0, 0)[i]), e: 0.2, d: 27 }, yuru: [...P(15.4, 0.6), ...P(11.4, 0)], engeller: [], icMalzeme: smMalzeme, icCanli: (K, sahne) => smCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), G + h];
   o.ziyaret = () => [

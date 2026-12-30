@@ -162,7 +162,7 @@ export function suleymaniye(S, odak) {
   }
 }
 
-const YAN = { c: (W, X, H, P) => P.F.at(P.x, P.z), on: [EP[0] * 0.707 - EQ[0] * 0.707, EP[1] * 0.707 - EQ[1] * 0.707], yari: 4, tepe: 14, bakis: { u: EP, e: 0.2, d: 15 }, yuru: (W, X, H, P) => [...P.F.at(P.x + 1, 10), ...P.F.at(P.x, 4.6)] };
+const YAN = { c: (W, X, H, P) => P.F.at(P.x, P.z), on: [EP[0] * 0.707 - EQ[0] * 0.707, EP[1] * 0.707 - EQ[1] * 0.707], yari: 4, tepe: 14, yayDar: [-4, 4], bakis: { u: EP, e: 0.2, d: 15 }, yuru: (W, X, H, P) => [...P.F.at(P.x + 1, 10), ...P.F.at(P.x, 4.6)] };
 export const SULEY_ODAK = {
   "hurrem-sultan": { ic: "h", c: (W, X, H) => H(0, 0), on: EQ, yari: 8, tepe: 16, bakis: { u: [-0.932, -0.371], e: 0.17, d: 25 }, yuru: (W, X, H) => [...H(16, 0), ...H(9.6, 0)] },
   "gumushanevi": { ...YAN, yazi: "Ahmed Ziyâeddin Gümüşhânevî'nin kabri, türbenin duvarına yakın demir parmaklığın içindedir. Yanında hanımı Havva Seher Hanım yatar." },

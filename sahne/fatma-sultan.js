@@ -49,7 +49,7 @@ export function fatmaSultan(S) {
     agac: sm.agac.map(([t, x, y, k]) => [t, x + KAY[0], y + KAY[1], k]).filter(([, x, y]) => { const [a, b] = ab(x, y); return Math.hypot(a, b) > 4.5 && !(a < 0 && a > -16 && b > -4 && b < 12); }), engeller: [], hedefKay: [0, 0],
     yer: (x, y, h) => { const k = sm.yer(x - KAY[0], y - KAY[1], h); return k + (Z - 0.08 - k) * (1 - yum(5, 11, Math.hypot(x - C[0], y - C[1]))); },
     sil: (b) => sm.sil({ ...b, m: [b.m[0] - KAY[0], b.m[1] - KAY[1]] }) || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 8,
-    bakis: { u: [-u[0] * 0.93 + v[0] * 0.5, -u[1] * 0.93 + v[1] * 0.5], e: 0.04, d: 12.6 }, yuru: [...P(-7.6, 3.6), ...P(-3.2, 1.4)], icMalzeme: () => fsMalzeme(S.cep),
+    yayDar: [-10, 5], bakis: { u: [-u[0] * 0.93 + v[0] * 0.5, -u[1] * 0.93 + v[1] * 0.5], e: 0.04, d: 12.6 }, yuru: [...P(-7.6, 3.6), ...P(-3.2, 1.4)], icMalzeme: () => fsMalzeme(S.cep),
     serbest: (x, y) => { const [a, b] = ab(x, y); o.icKat = Z; if (a > 0.95 && a < 2.9 && Math.abs(b) < 0.36) return true; if (Math.abs(a) < d1 + 0.4 && Math.abs(b) < d1 + 0.4) { if (Math.max(Math.abs(a), Math.abs(b)) > 1.6) return false; return !LH.some((l) => Math.abs(b - l.y) < 0.75 && Math.abs(a) < 1.35); } if (engel.some(([p, q, k]) => Math.hypot(a - p, b - q) < k)) return false; return K.serbest(x, y); }
   };
   o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 14 : 12.6; }; // dar telefon ekranında yapının tamamı sığsın

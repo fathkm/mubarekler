@@ -44,7 +44,7 @@ export function iiiMurad(S) {
     sil: (b) => /Selim Türbesi|Selim II|III\. Mura[dt]|III\. Mehme[dt]|Şehzadeler Türbesi/.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 11 || komsu(kay).some((q) => Math.hypot(b.m[0] - q[0], b.m[1] - q[1]) < 5),
     dolu: [D, cok([[AP - 0.3, -5.2], [PA + 0.2, -5.2], [PA + 0.2, 5.2], [AP - 0.3, 5.2]]), ...komsu(kay).map(([x, y, R]) => Array.from({ length: 8 }, (_, i) => [x + R * Math.cos((i + 0.5) * 0.7854), y + R * Math.sin((i + 0.5) * 0.7854)]))],
     alan: [["tasZ", cok([[-11.2, -34], [33, -40], [33, 22], [-11.2, 24]])]], agac: [["servi", ...P(-9.6, -14.5), 1.15], ["cinar", ...P(-17.5, 4), 1.05], ["cinar", ...P(-18, -9), 1], ["cinar", ...P(-17, 16), 0.95]],
-    bakis: { u: [u[0] * 0.995 - v[0] * 0.09, u[1] * 0.995 - v[1] * 0.09], e: 0.13, d: 33 }, yuru: [...P(21, 1.5), ...P(14, 0)], engeller: [], icMalzeme: () => imMalzeme(S.cep), icCanli: (K, sahne) => imCanli(o, S, K, sahne)
+    yayDar: [-8, 2], bakis: { u: [u[0] * 0.995 - v[0] * 0.09, u[1] * 0.995 - v[1] * 0.09], e: 0.13, d: 33 }, yuru: [...P(21, 1.5), ...P(14, 0)], engeller: [], icMalzeme: () => imMalzeme(S.cep), icCanli: (K, sahne) => imCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], halka = (t, q, h) => I(q * Math.cos(t), q * Math.sin(t), h), D_ = Math.PI / 180;
   o.ziyaret = () => [

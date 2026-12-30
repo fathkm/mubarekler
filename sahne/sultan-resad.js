@@ -39,7 +39,7 @@ export function sultanResad(S) {
     dolu: [cok(ofsetA(TER, 0.2)), dort(10.5, 14.1, -3.1, 3.1), dort(-6, 28, -35.5, -13.6), dort(-3.5, 11, -42, -35), dort(30.5, 43.5, -28.5, -15.5), dort(-19.6, -12.8, -5, 14)],
     alan: [["cim", dort(-20, 46, 1.9, 21)], ["cim", dort(-20, 46, -12.6, -1.9)], ["tasZ", dort(14, 46, -1.9, 1.9)], ["tasZ", cok(Array.from({ length: 8 }, (_, k) => kose(11.2, k)))], ["tasZ", dort(-13.2, -9, -2, 9)], ["kaldirimZ", dort(47, 53, -34, 30)]],
     agac: [...[[16.2, 3.6, 0.34], [16.2, -3.6, 0.32], [18.6, 3.2, 0.36], [18.6, -3.2, 0.36], [23, 3.2, 0.33], [23, -3.2, 0.36], [28, 3.2, 0.37], [28, -3.2, 0.33], [33.5, 3.2, 0.34], [33.5, -3.2, 0.37], [39, 3.2, 0.36], [39, -3.2, 0.34], [-1, -11.4, 0.42], [-6, 11.6, 0.4]].map(([a, b, k]) => ["servi", ...P(a, b), k]), ["cinar", ...P(15, 19.2), 0.85], ["cinar", ...P(42.5, 19), 0.95], ["cinar", ...P(-14, 24.5), 1.0], ["servi", ...P(3, 24), 0.75], ["servi", ...P(-4, 24.4), 0.8], ["servi", ...P(-9, 24), 0.7]], yama: { m: P(12, 0), y: 40 }, vakit: "sabah",
-    bakis: { u: [Math.cos(PI / 6 + 0.42), Math.sin(PI / 6 + 0.42)], e: 0.13, d: 34 }, yuru: [...P(30, 6), ...P(12, -6)], engeller: [], icMalzeme: () => rsMalzeme(S.cep), icCanli: (K, sahne) => rsCanli(o, S, K, sahne)
+    yayDar: [-12, 5], bakis: { u: [Math.cos(PI / 6 + 0.42), Math.sin(PI / 6 + 0.42)], e: 0.13, d: 34 }, yuru: [...P(30, 6), ...P(12, -6)], engeller: [], icMalzeme: () => rsMalzeme(S.cep), icCanli: (K, sahne) => rsCanli(o, S, K, sahne)
   };
   o.ziyaret = () => [
     { yol: [W(50.5, 5, 2.4), W(48.6, 0, 1.9)], bak: W(6, 0, 8), ad: "Haliç kıyısındaki kapı", yazi: "Sultan V. Mehmed Reşad bu türbeyi hayattayken yaptırdı. Mimarı Kemaleddin Bey'dir. Osmanlı hanedanı için yapılan son türbedir." },

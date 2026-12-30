@@ -27,7 +27,7 @@ export function mimarSinan(S) {
     dolu: [cok([[-0.55, 0.7], [0, 0], E0, [15.35, 7], N1, [6, 8.6], N0, S1]), ccw(sek8(2.3))],
     alan: [["tasZ", cok([[-14, -8.2], [48, -8.2], [48, -1.35], [-3.4, -1.35], [-6.2, 0.5], [-9, 3]])], ["kaldirimZ", cok([[-3.5, -1.4], [18, -1.4], [18, 0.2], [0, 0.2], [-3.2, 0.4]])]],
     agac: [["cinar", ...P(9.0, 6.4), 0.78], ["servi", ...P(13.4, 11.2), 0.62], ["servi", ...P(11.6, 10.0), 0.5], ["cinar", ...P(4, -14), 0.85], ["cinar", ...P(17, -15), 0.95], ["cinar", ...P(33, -14), 0.9], ["cinar", ...P(-17, 17), 0.8], ["cinar", ...P(-9, 20), 0.7]],
-    bakis: { u: [u0[0] * 0.76 - M_[0] * 0.65, u0[1] * 0.76 - M_[1] * 0.65], e: 0.06, d: 14.5 }, yuru: [...P(-2.5, -5.4), ...P(AX, -1.6)], engeller: [], icMalzeme: () => msMalzeme(S.cep)
+    yayDar: [-1, 5], bakis: { u: [u0[0] * 0.76 - M_[0] * 0.65, u0[1] * 0.76 - M_[1] * 0.65], e: 0.06, d: 14.5 }, yuru: [...P(-2.5, -5.4), ...P(AX, -1.6)], engeller: [], icMalzeme: () => msMalzeme(S.cep)
   };
   o.ziyaret = () => [
     { yol: [W(-9.5, -5.2, 2.6), W(-7.2, -4.2, 1.8)], bak: W(1.6, 1.2, 2.6), ad: "Mimar Sinan Türbesi", yazi: "Koca Sinan 1588'de vefat etti ve Süleymaniye'nin yanı başındaki bu üçgen bahçeye defnedildi. İki sokağın birleştiği köşede sebili vardır. Bazı araştırmacılar bahçenin biçimini açık bir pergele benzetir." },

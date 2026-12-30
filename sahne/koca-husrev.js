@@ -20,7 +20,7 @@ export function kocaHusrev(S) {
   const o = {
     merkez: P(4.2, 3.4), yari: 14, on: yon(-0.9, -0.4), T: P, tepe: 9.8, vakit: "aksam", insanOto: 0, dolu: [dk(0, 29.7, 0, 6.2), dk(0, 19.3, 0, 34), dk(4.1, 25.4, -13, -7.1)], engeller: [], alan: [["tasZ", dk(-16, 34, -7.1, 0)], ["tasZ", dk(-7, 0, -2, 40)]], yama: { m: P(6, 4), y: 40 }, icMalzeme: () => hpMalzeme(S.cep),
     agac: [["cinar", ...P(33, 1.5), 1.0], ["cinar", ...P(24, 13), 1.05], ["servi", ...P(-7, -13.5), 1.1], ["servi", ...P(-4.6, -15), 1.0], ["cinar", ...P(-15, 12), 1.1], ["cinar", ...P(-19, 20), 1.15], ["cinar", ...P(-22, 9), 1.0]],
-    bakis: { u: yon(-0.92, -0.39), e: 0.1, d: 17.5 }, yuru: [...P(-7, -4), ...P(-2, -2.6)],
+    yayDar: [0, 1], bakis: { u: yon(-0.92, -0.39), e: 0.1, d: 17.5 }, yuru: [...P(-7, -4), ...P(-2, -2.6)],
     sil: (b) => { const [a, c] = ab(...b.m); return (a > -1 && a < 20 && c > -1 && c < 26) || (a > 3 && a < 26 && c > -14.6 && c < -6.4); },
     yer(x, y, h) { const [a, b] = ab(x, y), e = Math.max(-17 - a, a - 34, -13 - b, b - 36, 0), k = yum(0, 14, e); return (a > 0.4 && a < 29 && b > 0.4 && b < 33.5 && (b < 5.8 || a < 11.8) ? g - 0.4 : g - 0.03) * (1 - k) + h * k; }
   };

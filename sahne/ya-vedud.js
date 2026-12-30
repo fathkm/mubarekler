@@ -12,7 +12,7 @@ const pen = (x, w = 1.1) => ({ x, w, y: 0.9, h: 2.8, dik: w / 2, p: 2 }), KAPI =
 
 export function yaVedud(S) {
   const C = [1.4, -2.5], on = [0.868, -0.496], sag = [0.496, 0.868], P = (a, b) => [C[0] + a * on[0] + b * sag[0], C[1] + a * on[1] + b * sag[1]], ab = (x, y) => [(x - C[0]) * on[0] + (y - C[1]) * on[1], (x - C[0]) * sag[0] + (y - C[1]) * sag[1]], Z = S.ham(...C) + 0.05, Q = (a, b, h) => [...P(a, b), Z + h];
-  const o = { C, merkez: C, yari: 5.2, on, P, T: P, ab, Q, Z, tepe: 6.6, vakit: "ogle", insanOto: 0, engeller: [], dolu: [ccw([P(A, -BB), P(A, BB), P(-A, BB), P(-A, -BB)])], alan: [], agac: [], bakis: { u: [Math.cos(-0.62), Math.sin(-0.62)], e: 0.12, d: 11.8 }, yuru: [...P(8, 1.6), ...P(4.6, 1.2)], icMalzeme: () => yvMalzeme(S.cep), get cep() { return !!S.cep; } };
+  const o = { C, merkez: C, yari: 5.2, on, P, T: P, ab, Q, Z, tepe: 6.6, vakit: "ogle", insanOto: 0, engeller: [], dolu: [ccw([P(A, -BB), P(A, BB), P(-A, BB), P(-A, -BB)])], alan: [], agac: [], yayDar: [-10, 3], bakis: { u: [Math.cos(-0.62), Math.sin(-0.62)], e: 0.12, d: 11.8 }, yuru: [...P(8, 1.6), ...P(4.6, 1.2)], icMalzeme: () => yvMalzeme(S.cep), get cep() { return !!S.cep; } };
   yvCevre.hazirla(S, o);
   o.ziyaret = () => [
     { yol: [Q(9.6, -0.6, 2.0), Q(8.2, 0.2, 1.8)], bak: Q(3, -0.1, 2.5), ad: "Yâ Vedûd Türbesi", yazi: "İstanbul'un fethinde bulunan Şeyh Abdülvedûd burada anılır. \"Yâ Vedûd\" zikriyle tanındığı için bu adla bilinir. Bugünkü taş türbe 1876'da yapılmıştır." },

@@ -301,11 +301,40 @@ const HEPSI = {
   "seyyid-baba": ["seyyid-baba", "seyyidBaba"],
   "elmalili-hamdi-yazir": ["elmalili-hamdi-yazir", "elmaliliHamdiYazir"],
   "emin-baba": ["emin-baba", "eminBaba"],
-  
-  
+  "mehmed-ali-hilmi-dedebaba": ["hilmi-dede", "hilmiDede"],
+  "aya-dede": ["aya-dede", "ayaDede"],
   "piyale-pasa": ["piyale-pasa", "piyalePasa"],
   "kovaci-dede": ["kovaci-dede", "kovaciDede"],
   "balaban-tekkesi": ["balaban-tekkesi", "balabanTekkesi"],
+  "suleyman-celebi": ["suleyman-celebi", "suleymanCelebi"],
+  "kurban-nasuh": ["kurban-nasuh", "kurbanNasuh"],
+  "akbiyik-sultan": ["akbiyik-sultan", "akbiyikSultan"],
+  "segbanbasi-ramazan-aga": ["segbanbasi", "segbanbasi"],
+  "ismail-masuki": ["ismail-masuki", "ismailMasuki"],
+  "uc-hanim-kizlar": ["uc-hanim-kizlar", "ucHanimKizlar"],
+  "haci-ivaz-pasa": ["haci-ivaz-pasa", "haciIvazPasa"],
+  "sari-bayezid": ["sari-bayezid", "sariBayezid"],
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   

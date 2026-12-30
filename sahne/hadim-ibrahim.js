@@ -17,7 +17,7 @@ export function hadimIbrahim(S) {
   const W0 = Math.atan2(0.733, 0.68), u = [Math.cos(W0), Math.sin(W0)], v = [-u[1], u[0]], P = (a, b) => [u[0] * a + v[0] * b, u[1] * a + v[1] * b], ab = (x, y) => [x * u[0] + y * u[1], x * v[0] + y * v[1]], Z = S.ham(...P(2, 5)) + 0.1, V = (a, b, h) => [...P(a, b), Z + h], cok = (L) => ccw(L.map((q) => P(...q))), Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g), W = V, r = rasgele(1563), KP = 2.72; // KP: kapı ortası
   const o = {
     merkez: [0, 0], yari: 5.6, on: v, P, T: P, ab, V, Fy, Z, u, v, W0, cok, icKat: Z + TB, icMerkez: [0, 0], tepe: 4.2, vakit: "aksam", insanOto: 0, eskiMezar: true, dolu: [cok([[-AX - 0.4, -BX - 0.4], [AX + 0.4, -BX - 0.4], [AX + 0.4, BX + 0.9], [-AX - 0.4, BX + 0.9]]), cok(hiCamiCokgen)], alan: [], agac: [], engeller: [], hedefKay: [0, 0],
-    bakis: { u: [u[0] * 0.62 + v[0] * 0.78, u[1] * 0.62 + v[1] * 0.78], e: 0.09, d: 11.6 }, yuru: [...P(7.4, 9.6), ...P(4.6, 6.4)], icMalzeme: () => hiMalzeme(S.cep),
+    yayDar: [-9, 4], bakis: { u: [u[0] * 0.62 + v[0] * 0.78, u[1] * 0.62 + v[1] * 0.78], e: 0.09, d: 11.6 }, yuru: [...P(7.4, 9.6), ...P(4.6, 6.4)], icMalzeme: () => hiMalzeme(S.cep),
     serbest: (x, y) => { const [a, b] = ab(x, y); o.icKat = Z; if (Math.abs(a - KP) < 0.42 && b > BX - 0.6 && b < BX + 1.6) { o.icKat = Z + TB * Math.min(1, Math.max(0, (BX + 1.2 - b) / 0.9)); return true; } if (Math.abs(a) < AX - 0.42 && Math.abs(b) < BX - 0.42) { o.icKat = Z + TB; return !(Math.abs(a) < 2.85 && Math.abs(b + 0.25) < 1.95); } if (Math.abs(a) < AX + 0.55 && Math.abs(b) < BX + 0.55) return false; return o.cevreSerbest(a, b); }
   };
   hiCevre.hazirla(S, o);

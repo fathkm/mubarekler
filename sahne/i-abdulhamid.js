@@ -34,7 +34,7 @@ export function iAbdulhamid(S) {
     dolu: [cok(plan(AP + 0.3, HF, 0.4)), dort(6, 12.9, -7.1, -2.4), dort(6, 12.9, 2.4, 6.4), dort(9.2, 13.4, -11.6, -7.7), dort(12.9, 13.75, 5.6, 6.7), dort(15.85, 32, 5.7, 6.6)],
     alan: [["tasZ", dort(6, 32, -12, 6)], ["kaldirimZ", dort(-10.5, 33, 6, 9.2)], ["kaldirimZ", dort(-10.5, -6, -34, 9.2)], ["cim", dort(18, 31.4, -11.6, 3.2)]],
     agac: [["servi", ...P(19, -4.6), 0.42], ["servi", ...P(21.4, 1.4), 0.36], ["servi", ...P(25.5, -8.5), 0.5], ["cinar", ...P(29.2, -4), 0.95], ["cinar", ...P(12.5, 9.0), 1.05], ["cinar", ...P(25, 9), 0.9]], yama: { m: P(12, -2), y: 20 }, vakit: "sabah",
-    bakis: { u: [Math.cos(0.33), Math.sin(0.33)], e: 0.1, d: 28 }, hedefKay: [-0.6, 0.4], yuru: [...P(-9, 8.5), ...P(16, 8)], engeller: [], icMalzeme: () => ahMalzeme(S.cep), icCanli: (Kk, sahne) => ahCanli(o, S, Kk, sahne)
+    yayDar: [-2, 5], bakis: { u: [Math.cos(0.33), Math.sin(0.33)], e: 0.1, d: 28 }, hedefKay: [-0.6, 0.4], yuru: [...P(-9, 8.5), ...P(16, 8)], engeller: [], icMalzeme: () => ahMalzeme(S.cep), icCanli: (Kk, sahne) => ahCanli(o, S, Kk, sahne)
   };
   o.ziyaret = () => [
     { yol: [[...[21, 8.5], G + 3], W(-9.5, 11, 2)], bak: W(-2, 2, 6), ad: "Kavşaktaki türbe", yazi: "Sultan I. Abdülhamid 1789'da vefat edince Bahçekapı'da kendi yaptırdığı külliyenin türbesine defnedildi. Mermer cepheli barok yapının mimarı Mehmed Tahir Ağa'dır." },

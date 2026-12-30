@@ -1,5 +1,5 @@
 // EMİN BABA TEKKESİ HAZİRESİ (Edirnekapı dışı): ağaçların altında, çoğu eğilmiş mezar taşları; ortada yüksek kaideli, çiçek çelenkli büyük taş.
-// Dayanak: Commons'taki tek Canercangul fotoğrafı (hazirenin içi). Dikey çizgilerin kaçışından bakış açısı çözüldü; ölçek göz yüksekliğinden tahmindir (büyük taş kaidesiyle 2,3 m).
+// Dayanak: Commons'taki tek Canercangul fotoğrafı (hazirenin içi). Dikey çizgilerin kaçışından bakış açısı çözüldü; ölçek göz yüksekliğinden tahmindir (büyük taş kaidesiyle 2,8 m).
 // Yer: kayıt noktasındaki boş zemin; hazirenin içindeki yer ve yön yaklaşıktır. Emin Baba'nın taşının bunlardan hangisi olduğu fotoğraftan doğrulanamadı; hiçbir taşa onun adı verilmedi.
 // Çizilmeyenler: yazılar (okunamadı), tekke binası (fotoğrafta görünmüyor), parmaklıktaki tabela. Tahminler: taşların arkası, hazirenin yanları ve arkası.
 // Yerel eksen: fotoğrafı çekenin durduğu yer başlangıç; u bakanın sağına, d bakana doğru (taşlar eksi d'de); W(u, d, h).

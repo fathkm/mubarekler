@@ -24,7 +24,7 @@ export function sahSultan(S) {
   const o = {
     merkez: P(0, 0), yari: 11, on: yon(-0.76, 0.65), T: P, tepe: 14.4, vakit: "ogle", insanOto: 0, dolu: [dk(-4.7, 4.7, -7.2, 7.1), dk(-8.5, 5.4, 16, 25.6)], engeller: [], alan: [["mermerZ", dk(-19, 4.2, 7.4, 16)], ["tasZ", dk(5.2, 13, -14, 28)]], yama: { m: P(-3, 6), y: 34 }, icMerkez: T0, icMalzeme: () => ssMalzeme(S.cep),
     agac: [["cinar", ...P(8.6, -11), 1.25], ["cinar", ...P(10.6, 6.2), 1.2], ["cinar", ...P(3.6, -14.5), 1.1], ["servi", ...P(-15.5, -12.5), 1.0], ["servi", ...P(-17.2, -11), 0.9]],
-    bakis: { u: yon(-0.76, 0.65), e: 0.12, d: 21 }, yuru: [...P(-6, 11.5), ...P(0, 7.6)],
+    yayDar: [-12, 1], bakis: { u: yon(-0.76, 0.65), e: 0.12, d: 21 }, yuru: [...P(-6, 11.5), ...P(0, 7.6)],
     sil: (b) => { const [a, c] = ab(...b.m); return a > -19 && a < 8 && c > -13 && c < 27; },
     yer(x, y, h) { const [a, b] = ab(x, y), e = Math.max(-19 - a, a - 12, -13 - b, b - 27, 0), k = yum(0, 12, e), ic = (Math.abs(a) < 4.3 && b > -6.6 && b < 7) || (a > -8.3 && a < 5 && b > 16.3 && b < 25.4); return (ic ? g - 0.3 : g - 0.03) * (1 - k) + h * k; }
   };
