@@ -12,7 +12,7 @@ import { ahMalzeme, plan, uzakP, AP, HF, IA, FL, U, V } from "./i-abdulhamid-dok
 import { ahIc, ahCanli } from "./i-abdulhamid-ic.js";
 import { ahCevre, cevreSil } from "./i-abdulhamid-cevre.js";
 
-const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), KUR = renk("#8b949b"), KURK = renk("#3c4348"), DEM = renk("#1d2225"), AHS = renk("#6b3a22"), GRI = renk("#8b9094");
+const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), KUR = renk("#8b949b"), KURK = renk("#3c4348"), DEM = renk("#3a4043"), AHS = renk("#6b3a22"), GRI = renk("#8b9094");
 export const KW = 0.78, KH = 3.0; // kapı yarı eni ve boyu
 
 export function iAbdulhamid(S) {
@@ -21,7 +21,7 @@ export function iAbdulhamid(S) {
   const Fs = (p, q, g = G) => yuz(S, P(...p), P(...q), g), kutu = (ad, a, b, h, La, Lb, H, c = B) => S.kutu(ad, P(a, b), U, G + h, La, Lb, H, c); // Fs: dış yüz p→q'nun sağında
   const serbest = (x, y) => {
     const [a, b] = ab(x, y), q = uzakP(a, b); kat = G;
-    if (uzakP(a, b, IA, 2.95, 0.25) < IA - 0.3) { kat = G + FL; return a > 2.75 || (b < -3.0 && a > -0.75) ? true : a < 2.6 ? false : undefined; }
+    if (uzakP(a, b, IA, 2.95, 0.25) < IA - 0.3) { kat = G + FL; return a > 2.75 || (b < -4.12 && a > -0.75) ? true : a < 2.6 ? false : undefined; }
     if (a > 0 && a < 12.9 && Math.abs(b) < (a < 6.4 ? 0.5 : 2.2)) { kat = G + FL; return true; }
     if (a >= 12.9 && a < 14 && Math.abs(b) < 2.2) { kat = G + Math.max(0, FL * (1 - (a - 12.9) / 0.9)); return true; }
     if (q < AP + 0.4) return false; if (a > 6 && a < 12.8 && b > -6.9 && b < 5.9) { kat = G + FL; return a < 7.0 ? false : undefined; }
@@ -42,8 +42,8 @@ export function iAbdulhamid(S) {
     { yol: [W(8, 8.4, 1.7), W(14.8, 11.4, 1.7)], bak: W(14.8, 6, 2.9), ad: "Avlu kapısı", yazi: "Mermer kapının üstünde Ankebût sûresinden, her canlının ölümü tadacağını bildiren âyet yazılıdır." },
     { yol: [W(14.8, 6, 1.65), W(15.6, 1.6, 1.7), W(17.2, 0, 1.75)], bak: W(12.7, -0.4, 3.4), ad: "Avlu ve revak", yazi: "Türbeye mermer sütunlu, kavisli saçaklı bir revaktan girilir. Avluda gül ağaçlarının arasında eski mezar taşları durur." },
     { yol: [W(13.6, 0, 2.1), W(9.6, 0, FL + 1.65)], bak: W(6.2, 0, FL + 2.5), ad: "Türbe kapısı", yazi: "Kapının üstünde Fecr sûresinin son âyetleri altın harflerle yazılıdır: huzura eren ruh Rabbine dönmeye çağrılır." },
-    { yol: [W(5.6, 0, FL + 1.65), W(4.1, -0.9, FL + 1.75)], bak: W(-0.6, -0.3, FL + 1.7), ad: "Baba ile oğul", yazi: "Ortadaki iki büyük sanduka Sultan I. Abdülhamid ile oğlu Sultan IV. Mustafa'nındır. Çevrelerinde hanedandan başka kimselerin sandukaları vardır. Duvarı Mülk sûresi dolaşır." },
-    { yol: [W(3.6, -3.1, FL + 1.7), W(0.9, -3.45, FL + 1.65)], bak: W(-0.1, -5.4, FL + 1.75), ad: "Kadem-i Şerif", yazi: "Perdeli mermer nişin içindeki taş, Peygamber Efendimiz'in ayak izi olarak hürmet görür." }
+    { yol: [W(5.6, 0, FL + 1.65), W(4.15, 0.35, FL + 1.8)], bak: W(-0.6, -1.3, FL + 1.75), ad: "Baba ile oğul", yazi: "Kapının karşısındaki iki büyük sanduka Sultan I. Abdülhamid ile oğlu Sultan IV. Mustafa'nındır. Çevrelerinde hanedandan başka kimselerin sandukaları vardır. Duvarı Mülk sûresi dolaşır." },
+    { yol: [W(3.5, -4.25, FL + 1.7), W(1.3, -4.45, FL + 1.7), W(0.2, -4.14, FL + 1.7)], bak: W(0, -5.4, FL + 1.85), ad: "Kadem-i Şerif", yazi: "Perdeli mermer nişin içindeki taş, Peygamber Efendimiz'in ayak izi olarak hürmet görür." }
   ];
   o.insan = () => [[...P(15.4, 2.4), G, P(12, 0), "bagli", "amca", 1], [...P(4.1, 1.0), G + FL, P(0, 1), "dua", "genc"], [...P(17.0, -3.4), G, P(20, -4), "dua", "hanim"], [...P(-10, 2), G, P(-10, -20), "bagli", "ceketli"]];
   o.yap = () => { cep = !!S.cep; govde(); ustOrtu(); revak(); kapiDuvari(); avlu(); ahIc(S, o); ahCevre(S, o); };
@@ -62,8 +62,8 @@ export function iAbdulhamid(S) {
     const de = L.flatMap(([x, w, w2]) => [ters(dortN(x - w / 2, x + w / 2, 1.2, 3.97)), ...(w2 ? [ters(kemerli(x, w2, 6.3, 2.9, 14))] : [])]); F.yuzey("ahMermer", sekilN(dortN(-l / 2, l / 2, -0.6, H), de), 0, 0.25);
     for (const [x, w, w2] of L) {
       const a = dortN(x - w / 2, x + w / 2, 1.2, 3.97); gec(F, a, 0, -0.34, "ahMermer", kar(B, 0.9)); F.dik("ahCam", x - w / 2, x + w / 2, 1.2, 3.97, -0.34); lokma(F, x, w, 1.2, 2.77, -0.1); cerc(F, x, w, 1.2, 2.77); F.kutu("ahMermer", x, 4.14, 0.05, w + 0.42, 0.08, 0.16);
-      const R = Math.min(0.88, w * 0.62); yayS(F, x, R - 0.24, R, 4.72, 0, 0.05, kar(B, 0.94)); F.yuzey("ahMermer", sekilN([[x - R + 0.24, 4.72], ...Array.from({ length: 13 }, (_, i) => [x - (R - 0.24) * Math.cos((i / 12) * PI), 4.72 + (R - 0.24) * Math.sin((i / 12) * PI)])].slice(1).reverse()), 0.012, 0.25, kar(B, 0.84));
-      if (!w2) continue; const u = kemerli(x, w2, 6.3, 2.9, 14); gec(F, u, 0, -0.26, "ahMermer", kar(B, 0.9)); F.yuzey("ahHalka", sekilN(u), -0.2, 1 / (w2 / (w2 > 1.4 ? 2 : 1.5))); const T = kemerli(x, w2 + 0.32, 6.14, 3.22, 14); F.sek("ahMermer", sekilN(T, [ters(u)]), 0, 0.06, [1.07, 1.07, 1.06]); F.kutu("ahMermer", x, 6.1, 0.05, w2 + 0.5, 0.07, 0.14);
+      const R = Math.min(0.88, w * 0.62); yayS(F, x, R - 0.24, R, 4.72, 0, 0.05, kar(B, 0.94)); F.yuzey("ahMermer", sekilN([[x - R + 0.24, 4.72], ...Array.from({ length: 13 }, (_, i) => [x - (R - 0.24) * Math.cos((i / 12) * PI), 4.72 + (R - 0.24) * Math.sin((i / 12) * PI)])].slice(1).reverse()), 0.012, 0.25, kar(B, 0.84)); { const N = 16, R2 = R + 0.02, q = (e, t) => [x + (R2 + e) * Math.cos(t), 4.72 + (R2 + e) * Math.sin(t)]; for (let i = 0; i < N; i++) { const t0 = (i / N) * PI, t1 = ((i + 1) / N) * PI; S.b("ahMermer").dort(F.V(...q(0, t0), 0.09), F.V(...q(0.05, t0), 0.09), F.V(...q(0.05, t1), 0.09), F.V(...q(0, t1), 0.09), [0, 0, 0.02, 0, 0.02, 0.1, 0, 0.1], kar(B, 1.06)); S.b("ahMermer").dort(F.V(...q(0, t0), 0.0), F.V(...q(0, t0), 0.09), F.V(...q(0, t1), 0.09), F.V(...q(0, t1), 0.0), [0, 0, 0.02, 0, 0.02, 0.1, 0, 0.1], kar(B, 0.7)); S.b("ahMermer").dort(F.V(...q(0.05, t0), 0.09), F.V(...q(0.05, t0), 0), F.V(...q(0.05, t1), 0), F.V(...q(0.05, t1), 0.09), [0, 0, 0.02, 0, 0.02, 0.1, 0, 0.1], B); } }
+      if (!w2) continue; const u = kemerli(x, w2, 6.3, 2.9, 14); gec(F, u, 0, -0.26, "ahMermer", kar(B, 0.9)); F.yuzey("ahHalka", sekilN(u), -0.2, 1 / (w2 / (w2 > 1.4 ? 1.5 : 1))); const T = kemerli(x, w2 + 0.32, 6.14, 3.22, 14); F.sek("ahMermer", sekilN(T, [ters(u)]), 0, 0.06, [1.07, 1.07, 1.06]); F.kutu("ahMermer", x, 6.1, 0.05, w2 + 0.5, 0.07, 0.14);
     }
   }
   function govde() {
@@ -87,7 +87,7 @@ export function iAbdulhamid(S) {
     const tepe = ofset(T, 0.44), N = 48, R = 5.0; S.b("kursun").duz(tepe, bos(4.92), G + 12.74, KUR);
     S.torna("kursun", C, [[R + 0.2, G + 12.72], [R + 0.16, G + 12.95], [R, G + 13.0]], N); S.kubbe(C, G + 12.98, R, 3.25, cep ? 48 : 72); const dm = (f, e, k = 1) => [C[0] + (R + 0.012) * Math.cos(e) * Math.cos(f), C[1] + (R + 0.012) * Math.cos(e) * Math.sin(f), G + 12.98 + 3.262 * Math.sin(e) * k]; const nk = cep ? 32 : 44; for (let i = 0; i < nk; i++) { const f = (i / nk) * 2 * PI; for (let j = 0; j < 7; j++) cubuk(S, "ahDuz", dm(f, (j / 7) * 1.5), dm(f, ((j + 1) / 7) * 1.5), 0.028, KUR, 4); } S.alem(C, G + 16.15, 0.85);
     // Köşelerde kurşun yarım kubbecikler
-    for (let k = 0; k < 4; k++) { const t = ((k + 0.5) * PI) / 2, m = P(5.75 * Math.cos(t), 5.75 * Math.sin(t)); const pr = [[1.72, G + 10.5], [1.72, G + 10.66], ...Array.from({ length: 9 }, (_, i) => [1.6 * Math.cos((i / 8) * PI / 2) + 0.005, G + 10.72 + 1.0 * Math.sin((i / 8) * PI / 2)])], n = cep ? 14 : 24, on = Math.atan2(m[1] - C[1], m[0] - C[0]), q = (i, j, e = 0) => { const f = on + (i / n - 0.5) * 2.9, [R1, y] = pr[j]; return [m[0] + (R1 + e) * Math.cos(f), m[1] + (R1 + e) * Math.sin(f), y + e]; }; ag(S.b("kursun"), q, n, pr.length - 1, B, (i, j) => [i * 0.12, j * 0.15]); for (let i = 0; i <= n; i += 2) for (let j = 2; j < pr.length - 2; j++) cubuk(S, "ahDuz", q(i, j, 0.012), q(i, j + 1, 0.012), 0.02, KUR, 3); }
+    for (let k = 0; k < 4; k++) { const t = ((k + 0.5) * PI) / 2, m = P(5.75 * Math.cos(t), 5.75 * Math.sin(t)); const pr = [[1.98, G + 10.5], [1.98, G + 10.68], ...Array.from({ length: 9 }, (_, i) => [1.88 * Math.cos((i / 8) * PI / 2) + 0.005, G + 10.74 + 1.28 * Math.sin((i / 8) * PI / 2)])], n = cep ? 14 : 24, on = Math.atan2(m[1] - C[1], m[0] - C[0]), q = (i, j, e = 0) => { const f = on + (i / n - 0.5) * 2.9, [R1, y] = pr[j]; return [m[0] + (R1 + e) * Math.cos(f), m[1] + (R1 + e) * Math.sin(f), y + e]; }; ag(S.b("kursun"), q, n, pr.length - 1, B, (i, j) => [i * 0.12, j * 0.15]); for (let i = 0; i <= n; i += 2) for (let j = 2; j < pr.length - 2; j++) cubuk(S, "ahDuz", q(i, j, 0.012), q(i, j + 1, 0.012), 0.02, KUR, 3); }
   }
 
   /* ================= Revak ================= */

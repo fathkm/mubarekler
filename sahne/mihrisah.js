@@ -7,7 +7,7 @@ import { cokTorna } from "./bursa-ortak.js";
 import { mhMalzeme, YAZI_YER } from "./mihrisah-doku.js";
 import { mhIc, mhCanli, SAND } from "./mihrisah-ic.js";
 import { mhCevre } from "./mihrisah-cevre.js";
-import { MER, GRI, KOYU, PEM, YAL, DEMR, CEV, CEV2, KURR, KURKY, yum, kem, cevre, sarmal, dort, egri, duz, sutun, kemerTas, demirSebeke, delikli, tepelik, harpusta } from "./mihrisah-ortak.js";
+import { MER, GRI, KOYU, PEM, YAL, DEMR, CEV, CEV2, KURR, KURKY, yum, kem, cevre, sarmal, dort, egri, duz, sutun, kemerTas, demirSebeke, oval, tepelik, harpusta } from "./mihrisah-ortak.js";
 import { P2, kar, ters, kursunKubbe, kasa, cubuk, sekilN, ag, renk, B } from "./barok-ortak.js";
 
 export const N = 12, AP = 5.95, IA = 5.0, FL = 0.75, T1 = P2 / N, TA = Math.tan(Math.PI / N);
@@ -62,10 +62,13 @@ export function mihrisah(S, odak) {
     // Omuzdan kilide yükselen silme
     F.kiv("mhMermer", Array.from({ length: 11 }, (_, i) => { const q = i / 5 - 1; return [q * (w.w / 2 + e + 0.02), w.y + w.h + 0.12 - 0.3 * Math.abs(q) ** 1.5]; }), 0.03, 0.028, GRI, 4, 1); const yk = w.y + w.h; F.kut("mhPembe", -0.1, 0.1, yk - 0.05, yk + 0.18, 0.02, 0.12, kilit); if (buyuk) F.kabuk("mhPembe", 0, yk + 0.02, 0.27, 0.09, kilit, { n: 7, a: 1.7 }); else { F.kut("mhPembe", -0.13, 0.13, yk + 0.16, yk + 0.24, 0.02, 0.15, kilit); F.kabuk("mhPembe", 0, yk + 0.22, 0.12, 0.08, kilit, { n: 5, a: 1.1 }); }
   }; o.cerceveli = cerceveli;
+  // Üst pencere peteği: iri yuvarlak delikli mermer levha
+  const petek = (F, w, z, kal, r) => { const d = 0.203, m = cep ? 8 : 14, H = [], Y = S.b("mhMermer"); for (let j = 0; j <= Math.ceil(w.h / (d * 0.87)); j++) for (let i = -4; i <= 4; i++) { const X = w.x + (i + (j & 1 ? 0.5 : 0)) * d, y = w.y + 0.1 + j * d * 0.87; if (Math.abs(X - w.x) < w.w / 2 - 0.05 && y < kem(w, X + (X < w.x ? -0.06 : 0.06)) - 0.085) H.push(oval(X, y, 0.083, 0.083, m)); }
+    const g = new THREE.ShapeGeometry(sekilN(cevre(w, 10), H), 1), Q = g.attributes.position, n = Y.p.length / 3, q = F.yon(w.x), nn = [q[1], 0, q[0]]; for (let i = 0; i < Q.count; i++) Y.v(...F.V(Q.getX(i), Q.getY(i), z), nn, Q.getX(i) / 4, Q.getY(i) / 4, r); for (const k of g.index.array) Y.i.push(n + k); g.dispose(); for (const h of H) for (let i = 0; i < m; i++) { const a = h[i], b = h[(i + 1) % m]; Y.dort(F.V(...a, z), F.V(...b, z), F.V(...b, z - kal), F.V(...a, z - kal), [0, 0, 0.02, 0, 0.02, 0.02, 0, 0.02], kar(r, 0.82)); } };
   function govde() {
     const S1 = [[0, 0], [0.05, 0.01], [0.06, 0.09], [0.13, 0.14], [0.14, 0.2], [0.22, 0.25], [0.24, 0.33], [0, 0.37]], S2 = [[0, 0], [0.1, 0.04], [0.12, 0.12], [0.18, 0.16], [0.19, 0.23], [0, 0.28]], S3 = [[0, 0], [0.05, 0.02], [0.07, 0.1], [0.17, 0.18], [0.19, 0.27], [0, 0.32]], S4 = [[0, 0], [0.06, 0.02], [0.08, 0.1], [0.2, 0.18], [0.23, 0.27], [0.36, 0.35], [0.41, 0.46], [0.02, 0.53]];
     // Yuvarlanan basamaklar
-    for (let i = 0; i < N; i++) { const l = TA * AP; for (const [z, y0, y1, r] of [[1.35, -0.3, 0.16, GRI], [0.95, 0.1, 0.3, MER], [0.55, 0.26, 0.44, GRI]]) { const F = goz(i, AP + z, 0.3), n = 8; ag(S.b("mhMermer"), (a, j) => F.V(-F.l / 2 + (F.l * a) / n, [y0, y1 - 0.03, y1, y1][j], [0, 0, -0.03, -0.75][j]), n, 3, kar(r, 0.95), (a, j) => [a / 6 + i, j / 6]); } void l; }
+    for (let i = 0; i < N; i++) { const l = TA * AP; for (const [z, y0, y1, r] of [[1.35, -0.3, 0.16, GRI], [0.95, 0.1, 0.3, MER], [0.55, 0.26, 0.44, GRI]]) { const F = goz(i, AP + z, 0.3), n = 8; ag(S.b("mhMermer"), (a, j) => F.V(-F.l / 2 + (F.l * a) / n, [y0, y1 - 0.03, y1, y1][j], [0, 0, -0.03, -0.75][j]), n, 3, kar(r, 0.74), (a, j) => [a / 6 + i, j / 6]); } void l; }
     for (let i = 0; i < N; i++) {
       const F = goz(i), l = F.l / 2, kapi = !i, pe = i > 1 && i < 11, K = kir(l), r = kar(MER, 0.965 + 0.035 * Math.sin(i * 2.6)); if (kapi) continue;
       // Kaide, alt kat, bant, üst kat, friz
@@ -73,12 +76,14 @@ export function mihrisah(S, odak) {
       F.duvar("mhMermer", 1.45, 4.2, pe ? [ALT] : [], r); if (pe) { cerceveli(F, ALT, r, renk("#e8b6a2"), 1); demirSebeke(F, ALT, 0.03, DEMR, { n: 8 }); F.dolgu("blCam", ALT, -0.38, renk("#5e4c40")); for (const s of [-1, 0, 1]) F.kut("mhAhsap", s * 0.62 - 0.05, s * 0.62 + 0.05, ALT.y, ALT.y + (s ? 1.95 : 2.4), -0.34, -0.27, CEV); for (const h of [0.02, 0.62, 1.2, 1.86]) F.kut("mhAhsap", -0.66, 0.66, ALT.y + h, ALT.y + h + 0.07, -0.33, -0.28, CEV2); }
       for (const s of [-1, 1]) for (const [y0, y1] of pe ? [[1.52, 4.12], [5.44, 7.48]] : []) { const x = s * 1.13; F.kut("mhMermer", x - 0.1, x + 0.1, y0, y1, 0, 0.07, r); F.kut("mhMermer", x - 0.055, x + 0.055, y0 + 0.14, y1 - 0.14, 0.07, 0.095, GRI); }
       F.silme("mhMermer", 4.15, S1, GRI, { kir: K, uc: 0 }); F.duvar("mhMermer", 4.45, 5.22, [], r); for (const s of [-1, 1]) F.kut("mhMermer", s > 0 ? l - 0.27 : -l, s > 0 ? l : -l + 0.27, 4.5, 5.18, 0, 0.12, r); F.silme("mhMermer", 5.16, S2, GRI, { kir: K, uc: 0 });
-      F.duvar("mhMermer", 5.4, 7.6, pe ? [UST] : [], r); if (pe) { cerceveli(F, UST, r, renk("#f0c1a4"), 0); delikli(F, UST, -0.06, 0.09, renk("#f6f5f1")); F.dolgu("blCam", UST, -0.3, renk("#8fa0a8")); }
+      F.duvar("mhMermer", 5.4, 7.6, pe ? [UST] : [], r); if (pe) { cerceveli(F, UST, r, renk("#f0c1a4"), 0); petek(F, UST, -0.06, 0.09, renk("#f1efe8")); F.dolgu("blCam", UST, -0.3, renk("#8fa0a8")); }
+      // Silme altlarında biriken kir; pencere boşluklarının üstüne gelmez
+      for (const [y0, y1, z, dar] of [[0.62, 1.32, 0.012, 0], [2.6, 4.17, 0.012, pe], [4.48, 5.18, 0.012, 0], [5.9, 7.52, 0.012, pe], [7.8, 8.45, 0.012, 0]]) for (const [x0, x1] of dar ? [[-l, -0.9], [0.9, l]] : [[-l, l]]) F.levha("mhKir", x0, x1, y0, y1, z, [x0 / 2.4 + i * 0.37, 0, x1 / 2.4 + i * 0.37, 1]);
       F.silme("mhMermer", 7.5, S3, GRI, { kir: K, uc: 0 }); F.duvar("mhMermer", 7.78, 8.5, [], r); for (const s of [-1, 1]) F.kut("mhMermer", s > 0 ? l - 0.27 : -l, s > 0 ? l : -l + 0.27, 7.82, 8.45, 0, 0.12, r); F.kut("mhMermer", -0.2, 0.2, 7.82, 8.45, 0, 0.05, r); F.silme("mhMermer", 8.42, S4, r, { kir: kir(l, 0.3, 0.18), uc: 0 }); F.silme("kursun", 8.93, [[0.02, 0.02], [0.45, -0.07], [0.47, -0.02], [0.4, 0.04], [-0.35, 0.2]], (a, j) => (j < 3 ? KURKY : KURR), { kir: kir(l, 0.3, 0.18), uc: 0 });
     }
     // Köşe sütunları: altta gri breş, üstte turuncu-pembe breş
     for (let k = 0; k < N; k++) { const t = (k - 0.5) * T1, d = [Math.cos(t), Math.sin(t)], w = P(...d).map((q, j) => q - C[j]), tw = Math.atan2(w[1], w[0]), R = AP / Math.cos(T1 / 2) + 0.02; if (k !== 1 && k !== 0) { sutun(S, P(d[0] * R, d[1] * R), tw, Z, Z + 1.46, Z + 3.78, Z + 4.17, 0.155, { m: "mhBres", rg: B, kaide: 0 }); }
-      if (k !== 0 && k !== 1) sutun(S, P(d[0] * R, d[1] * R), tw, Z, Z + 5.38, Z + 7.12, Z + 7.5, 0.13, { m: "mhPembe", rg: renk("#f3b48c"), kaide: 0 }); }
+      if (k !== 0 && k !== 1) sutun(S, P(d[0] * R, d[1] * R), tw, Z, Z + 5.38, Z + 7.12, Z + 7.5, 0.13, { m: "mhPembe", rg: renk("#dba678"), kaide: 0 }); }
   }
 
   /* ---- Kasnak ve kubbe ---- */

@@ -17,7 +17,7 @@ export function vaftizhane(S) {
   const GOV = [...DV], serbest = (x, y) => {
     const [a, b] = ab(x, y), q = uzak(a, b), Bh = Math.abs(b - HB); kat = G;
     if (a > 2.7 && a < 8.7 && b > 4.55 && b < 5.25) return true; if (a > 8.3 && a < 15 && Bh < 1.85) return true; if (a > 14.3 && a < 19.4 && Bh < 1.3) { if (a > 18) kat = Z + Math.max(0, KO - (a - 18) * 0.25); return true; }
-    if (q < VH.IA - 0.32) return !icinde(CIT, a, b) && !CIT.some((c, i) => { const d = CIT[(i + 1) % CIT.length], e = [d[0] - c[0], d[1] - c[1]], t = Math.max(0, Math.min(1, ((a - c[0]) * e[0] + (b - c[1]) * e[1]) / (e[0] ** 2 + e[1] ** 2))); return Math.hypot(a - c[0] - e[0] * t, b - c[1] - e[1] * t) < 0.3; });
+    if (q < VH.IA - 0.32) return !(Math.abs(a + 1.05) < 0.78 && b > 3.02 && b < 5.6) && !icinde(CIT, a, b) && !CIT.some((c, i) => { const d = CIT[(i + 1) % CIT.length], e = [d[0] - c[0], d[1] - c[1]], t = Math.max(0, Math.min(1, ((a - c[0]) * e[0] + (b - c[1]) * e[1]) / (e[0] ** 2 + e[1] ** 2))); return Math.hypot(a - c[0] - e[0] * t, b - c[1] - e[1] * t) < 0.3; });
     kat = Z; if (icinde(GOV, a, b) || (a > 7 && a < 18.6 && b > 1.3 && b < 18)) return false; return undefined; };
   const o = {
     C, merkez: P(9, 1), yari: 14, on: u, P, T: P, ab, uzak, G, Z, u, v, kay, M, HB, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 19, vakit: "ogle", insanOto: 0, eskiMezar: true, yer: vhYer(Z, P), duz: [70, 110],
@@ -31,11 +31,11 @@ export function vaftizhane(S) {
     { yol: [W(23.5, -5, 1.8), W(19.9, 0.2, 1.75)], bak: W(18.9, 17.6, 6), ad: "Ayasofya'nın yanı", yazi: "Türbe Ayasofya'nın güneybatı köşesine bitişiktir. Sağda taş payandalar, karşıda mermer ızgaralı üç sıra pencere görülür. Arada kalan avlu çimdir." },
     { yol: [W(24, 0.4, 1.75), W(21, 3.4, 1.75)], bak: W(14.6, 5.6, 2.7), ad: "Sundurma", yazi: "Girişi ahşap direkli bir sundurma örter. Saçağın altı krem ve altın çizgilidir; tavanda yeşil zemine beyaz baklava kafesli panolar vardır." },
     { yol: [W(17, HB, 1.85), I(13.2, HB, 1.65)], bak: I(8.1, HB, 2.5), ad: "Tonozlu giriş", yazi: "Kemerin ardında tonozlu bir giriş holü vardır. Tonozu gri yaprak dizileri ve kırmızı çizgilerle bezenmiştir. Yerdeki taşlar altı köşelidir; türbenin kapısı kalın mermer sövelidir." },
-    { yol: [I(9.4, HB, 1.6), I(5, HB, 1.6), I(3.55, 3.95, 1.65)], bak: I(-1.2, -1.6, 1.5), ad: "Huzura giriş", yazi: "Kavuklu iki büyük sanduka iki padişahı gösterir: Sultan I. Mustafa ve Sultan İbrahim. Yanlarında Sultan I. Ahmed ile Sultan IV. Murad'ın kızları ve bazı şehzadeler yatar. On dokuz sanduka vardır." },
-    { yol: [I(3.4, 4.0, 1.65), I(2.1, 5.0, 1.6)], bak: I(-0.9, -0.6, 9.4), ad: "Kubbe ve kandiller", yazi: "Kubbede sekiz bordo madalyon ve ortada mavi yıldız kuşaklı bir göbek vardır. Köşelere inen sivri üçgenler de aynı renklerle doludur. Kandiller iç içe iki demir halkaya asılıdır." },
+    { yol: [I(9.4, HB, 1.6), I(4.4, HB, 1.6), I(2.75, 4.35, 1.68)], bak: I(-1.3, -1.6, 1.35), ad: "Huzura giriş", yazi: "Kavuklu iki büyük sanduka iki padişahı gösterir: Sultan I. Mustafa ve Sultan İbrahim. Yanlarında Sultan I. Ahmed ile Sultan IV. Murad'ın kızları ve bazı şehzadeler yatar. On dokuz sanduka vardır." },
+    { yol: [I(2.6, 4.5, 1.65), I(1.9, 4.9, 1.6)], bak: I(-0.9, -0.6, 9.4), ad: "Kubbe ve kandiller", yazi: "Kubbede sekiz bordo madalyon ve ortada mavi yıldız kuşaklı bir göbek vardır. Köşelere inen sivri üçgenler de aynı renklerle doludur. Kandiller iç içe iki demir halkaya asılıdır." },
     { yol: [I(1.4, 5.1, 1.65), I(0.35, 5.2, 1.75)], bak: W(0, 12.4, 0.5), ad: "Vaftiz havuzu", yazi: "Parmaklıklı büyük pencere vaftizhanenin avlusuna bakar. Tek parça mermerden oyulmuş vaftiz havuzu, yapı türbeye çevrilirken içeriden bu avluya çıkarılmıştır." }
   ];
-  o.insan = () => [[...P(22, 1.4), Z, P(15, 5), "dua", "amca", 1], [...P(24.6, -4), Z, P(10, 0), "bagli", "hanim"], [...P(4.3, 1.9), G, P(0, -1), "dua", "amca"]];
+  o.insan = () => [[...P(22, 1.4), Z, P(15, 5), "dua", "amca", 1], [...P(24.6, -4), Z, P(10, 0), "bagli", "hanim"], [...P(2.95, 0.6), G, P(-1, -1), "dua", "amca"]];
   o.yap = () => { if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return !(a > -18 && a < 40 && b > -16 && b < 20); }); govde(); hol(); sundurma(); vhCevre(S, o); vhIc(S, o); };
 
   // Beyaz ızgaralı kemerli pencere ve tuğla kemeri

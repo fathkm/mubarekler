@@ -6,7 +6,7 @@ import { duz, cevre, oval } from "./mihrisah-ortak.js";
 import { P2, UV, kar, kasa, cubuk, ag, cokgen, kursunKubbe, kavuk, renk, B } from "./barok-ortak.js";
 
 const MQ = [[-24.6, -11.1], [-23, -24.5], [-8.6, -22.7], [-10.2, -9.3]], MN = [-25.6, -19.6], SD = [18.5, 10.5], AY = [[10.7, -8.3], [14.6, -6.2], [11.3, -0.2], [7.4, -2.4]], KP = [-28.2, -7.5], AL = 1.15; // AL: caddenin avludan alçaklığı
-const KT = [-39.6, -1.5, -28.6, 9.5], AV = [[-25.1, 26], [-25.1, -4.6], [-27.2, -4.7], [-27.2, -27], [26, -27], [30, 26]], HZ = [[-7.2, -9.6], [6.9, -9.6], [10.7, -9.4], [16.2, -6.4], [25.4, -19.6], [14, -28.5], [-7.2, -28.5]];
+const KT = [-39.6, -1.5, -28.6, 9.5], AV = [[-25.1, 26], [-25.1, -4.6], [-27.2, -4.7], [-27.2, -27], [26, -27], [30, 26]], HZ = [[-1.9, -9.6], [6.9, -9.6], [10.7, -9.4], [16.2, -6.4], [25.4, -19.6], [14, -28.5], [-7.2, -28.5], [-7.2, -15.4]];
 // Haritada yüksekliği olmayan komşu yapılar; fotoğraflarda ağaçların altında kaldıkları için tek katlı çizilir
 const ALCAK = [[[[15.9, -6.6], [26.4, -20.4], [39.4, -10.5], [29, 3.2]]], [[[-20.5, -26.1], [-20, -37.4], [-8.3, -37.8], [-8.3, -25.7]]], [[[-41, -59.3], [-24.6, -59.6], [-23.9, -26.6], [-40.2, -26.2]]]];
 const uzak = (p, x, y) => { let d = 1e9; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * u + (y - a[1]) * v) / (u * u + v * v))); d = Math.min(d, Math.hypot(x - a[0] - u * t, y - a[1] - v * t)); } return d; };
@@ -28,7 +28,7 @@ meCevre.hazirla = (S, o) => {
 export function meCevre(S, o) {
   const { Z, cep } = o, X = (x, y, h) => [x, y, Z + h], hat = (...p) => (S.duvarHat ||= []).push(p), k = (ad, x0, x1, y0, y1, h0, h1, r = B) => kasa(S, ad, X, x0, x1, y0, y1, h0, h1, r), D = "meDemir";
   if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !(x > -44 && x < 32 && y > -30 && y < 30)); S.yollar = S.yollar.map((y) => { const p = y.p || y.n || null; if (!Array.isArray(p) || !Array.isArray(p[0])) return y; const q = p.filter(([a, b]) => !(a > -42 && a < 30 && b > -29 && b < 27)); return q.length === p.length ? y : q.length > 1 ? { ...y, [y.p ? "p" : "n"]: q } : null; }).filter(Boolean);
-  S.b("meDose").duz(ccw([[-25.1, 26], [-25.1, -4.6], [-27.2, -4.7], [-27.2, -12], [-24.6, -11.1], [-10.2, -9.3], [-7.2, -9.6], [6.9, -9.6], [10.7, -10.2], [17.4, -6.8], [15.8, -6.4], [28.8, 3.3], [29, 26]]), [AY], Z + 0.015, renk("#e6e6e4"), 1);
+  S.b("meDose").duz(ccw([[-25.1, 26], [-25.1, -4.6], [-27.2, -4.7], [-27.2, -12], [-24.6, -11.1], [-10.5, -15.4], [-7.2, -15.4], [-1.9, -9.6], [6.9, -9.6], [10.7, -10.2], [17.4, -6.8], [15.8, -6.4], [28.8, 3.3], [29, 26]]), [AY], Z + 0.015, renk("#e6e6e4"), 1);
   cami(); minare(); kutuphane(); kapi(); setDuvari(); sadirvan(); ayazma(); hazire(); cardak(); alcak();
 
   // Dikdörtgen pencere: taş söve, lokma demir, koyu cam
@@ -104,7 +104,7 @@ export function meCevre(S, o) {
 
   /* ================= Hazire ================= */
   function hazire() {
-    const p = HZ, G = renk("#c6bda9"); for (const [a, b] of [[p[0], p[1]], [p[2], p[3]], [p[3], p[4]]]) { const F = duz(S, b, a, Z); F.duvar("blTas", -0.3, 0.72, [], G); F.kut("blTas", -F.l / 2, F.l / 2, 0.72, 0.86, -0.42, 0.06, kar(G, 1.06)); const N = duz(S, F.at(F.l / 2, -0.36), F.at(-F.l / 2, -0.36), Z); N.duvar("blTas", -0.3, 0.72, [], G); hat(a, b); }
+    const p = HZ, G = renk("#c6bda9"); for (const [a, b] of [[p[0], p[1]], [p[2], p[3]], [p[3], p[4]], [p[7], p[0]]]) { const F = duz(S, b, a, Z); F.duvar("blTas", -0.3, 0.72, [], G); F.kut("blTas", -F.l / 2, F.l / 2, 0.72, 0.86, -0.42, 0.06, kar(G, 1.06)); const N = duz(S, F.at(F.l / 2, -0.36), F.at(-F.l / 2, -0.36), Z); N.duvar("blTas", -0.3, 0.72, [], G); hat(a, b); }
     // Osmanlı mezar taşları: kavuklu, fesli ve düz tepelikli; yazıları işlenmedi
     const r = S.r.bind(S), kib = [0.875, 0.485], yan = [-kib[1], kib[0]], T = "mhMermer", koy = []; for (let j = 0; j < 9; j++) for (let i = 0; i < 18; i++) { const x = -6.2 + i * 1.75 + (j % 2) * 0.7 + (r() - 0.5) * 0.5, y = -11.2 - j * 1.95 + (r() - 0.5) * 0.5; if (icinde(p, x, y) && uzak(p, x, y) > 1.0 && r() < 0.8 && (y < -11.8 || Math.abs(x) > 5)) koy.push([x, y]); }
     koy.slice(0, cep ? 48 : 110).forEach(([x, y], q) => {

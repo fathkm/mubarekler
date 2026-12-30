@@ -9,7 +9,7 @@ import { fpCevre } from "./fuad-pasa-cevre.js";
 import { UV, KUR, KURK, kar, ters, cokgen, cerceve, kursunKubbe, cubuk, yuz, sekilN, ag, ofset, renk, B } from "./barok-ortak.js";
 
 const AP = 3.72, HL = AP * Math.tan(Math.PI / 8), RV = AP / Math.cos(Math.PI / 8), KAPI = (33 * Math.PI) / 180, P2 = Math.PI * 2;
-const MER = renk("#e9e7e2"), GRI = renk("#d5d3cd"), KOY = renk("#a7a49c"), SOM = [0.8, 0.98, 0.98], KAPR = renk("#2c6049"), sag = (a, b, x) => a + (b - a) * x;
+const MER = renk("#ece6da"), GRI = renk("#d2ccbf"), KOY = renk("#a39d90"), SOM = [0.92, 0.92, 0.92], KAPR = renk("#4b7566"), sag = (a, b, x) => a + (b - a) * x;
 
 export function fuadPasa(S) {
   const C = [0, 0], Z = S.ham(0, 0) + 0.05, DV = cokgen(8, AP, KAPI), D3 = (x, y, h) => [x, y, Z + h], yon = (a) => [Math.cos(a), Math.sin(a)], uzak = (x, y) => { let m = -1e9; for (let k = 0; k < 8; k++) m = Math.max(m, x * Math.cos(KAPI + (k * Math.PI) / 4) + y * Math.sin(KAPI + (k * Math.PI) / 4)); return m; }, n0 = yon(KAPI), t0 = [-n0[1], n0[0]], W = (a, b, h) => [n0[0] * a + t0[0] * b, n0[1] * a + t0[1] * b, Z + h];
@@ -44,7 +44,8 @@ export function fuadPasa(S) {
       { if (p < 0.2) { const t = p / 0.2; D = [1.27 - 0.17 * Math.sin((t * Math.PI) / 2), YS - 0.42 + 0.5 * t]; } else { const t = (p - 0.2) / 0.8, a = sag(-0.42, Math.PI / 2, t), e = Math.max(0, Math.sin(a)); D = [1.205 * Math.cos(a), YS + 0.57 + (a < 0 ? 1.2 : 1.22) * Math.sin(a) + 0.13 * e ** 5]; } } }
       R.push([sag(D[0], I[0], s), sag(D[1], I[1], s)]); } return [...R, ...ters(R.slice(0, -1)).map(([x, y]) => [-x, y])]; }
   const KES = [[0, 0], [0.03, 0.075], [0.1, 0.09], [0.15, 0.06], [0.19, 0.0], [0.24, 0.0], [0.28, 0.045], [0.35, 0.05], [0.4, 0.0], [0.45, -0.05], [0.5, -0.05], [0.54, -0.015], [0.6, -0.03], [0.64, -0.1], [0.7, -0.14], [0.75, -0.11], [0.81, -0.13], [0.85, -0.22], [0.92, -0.26], [1, -0.24], [1, -0.5]];
-  function kemer(F, y0) { const K = KES.map(([s]) => sinir(s, y0)), n = K[0].length - 1; ag(S.b("fpMermer"), (i, j) => F.V(K[j][i][0], K[j][i][1], KES[j][1]), n, KES.length - 1, (i, j) => kar(MER, KES[j][1] < -0.2 ? 0.8 : KES[j][1] < -0.04 ? 0.88 : 1), (i, j) => [K[j][i][0] / 4 + j * 0.013, K[j][i][1] / 4]);
+  const KTON = [0.9, 0.98, 1, 0.94, 0.72, 0.74, 0.96, 1, 0.76, 0.66, 0.7, 0.95, 0.88, 0.64, 0.66, 0.88, 0.82, 0.58, 0.6, 0.72, 0.5]; // silme çukurları gölgede
+  function kemer(F, y0) { const K = KES.map(([s]) => sinir(s, y0)), n = K[0].length - 1; ag(S.b("fpMermer"), (i, j) => F.V(K[j][i][0], K[j][i][1], KES[j][1]), n, KES.length - 1, (i, j) => kar(MER, KTON[j]), (i, j) => [K[j][i][0] / 4 + j * 0.013, K[j][i][1] / 4]);
     // Üzengi taşları: iki yanda dışa kıvrılan küçük beyaz tomarlar
     for (const s of [-1, 1]) for (const [dx, dy, r] of [[0, 0, 0.075], [0.055, -0.07, 0.06], [0.05, 0.06, 0.055]]) { cubuk(S, "fpDuz", F.V(s * (0.6 + dx), YS + 0.06 + dy, -0.42), F.V(s * (0.6 + dx), YS + 0.06 + dy, -0.02), r, MER, 9); S.b("fpDuz").geo(new THREE.SphereGeometry(r, 9, 6), F.mat(s * (0.6 + dx), YS + 0.06 + dy, -0.02), MER); }
     return [K[0], K[K.length - 1]]; }
@@ -59,6 +60,7 @@ export function fuadPasa(S) {
         const n = 46; for (let k = 0; k < n; k++) { const t = ((k + 0.5) / n) * P2, r = dilim4(t) * 0.865, X = r * MAD.sx * Math.cos(t), Y = 2.93 + (MAD.y + r * MAD.sy * Math.sin(t)) * (1.97 / 1.9); S.b("fpDuz").geo(new THREE.SphereGeometry(0.043, cep ? 6 : 9, cep ? 4 : 6), F.mat(X, Y, 0.02), MER); }
         prof(F, "fpDuz", -l + 0.1, l - 0.1, [[0, 4.93], [0.07, 4.96], [0.07, 5.0], [0.03, 5.02]]); bant(F, "dis", -l + 0.12, l - 0.12, 5.02, 5.34, 0.03); }
       prof(F, "fpDuz", -l + 0.1, l - 0.1, acik ? [[0.02, 5.5], [0.05, 5.52], [0.05, 5.56], [0.01, 5.58]] : [[0, 5.34], [0.09, 5.37], [0.12, 5.44], [0.12, 5.48], [0.03, 5.56]]); if (!acik || 1) yarim(F, kapi ? "ustD" : acik ? "ustW" : "ustK", 0, 1.3, acik ? 5.62 : 5.56, 8.04, 0.02, acik ? MER : MER);
+      F.dik("fpAkinti", -l + 0.1, l - 0.1, acik ? 5.7 : 5.6, 8.03, 0.045, [i * 0.37, 0, i * 0.37 + 0.8, 1]); if (!acik) { F.dik("fpAkinti", -l + 0.2, l - 0.2, 3.0, 4.92, 0.1, [i * 0.61, 0, i * 0.61 + 0.7, 1], [1, 1, 1]); F.dik("fpAkinti", -l + 0.05, l - 0.05, 0.98, 2.05, 0.215, [i * 0.23, 0, i * 0.23 + 0.9, 1]); }
       if (acik) { // kemerin sivri tepesi panonun alt kenarına biner
         F.kutu("fpDuz", 0, 5.55, 0.05, 0.34, 0.12, 0.07, MER); }
     });
@@ -98,7 +100,7 @@ export function fuadPasa(S) {
     // [dışa çıkma, yükseklik] kesiti boyunca kesintisiz yüzey
     const kesit = (ad, L, r = MER) => { for (let i = 1; i < L.length; i++) { const A = hal(L[i - 1][0]), D = hal(L[i][0]), y0 = Z + L[i - 1][1], y1 = Z + L[i][1]; A.forEach((a, k) => { const m = (k + 1) % A.length, l = Math.hypot(A[m][0] - a[0], A[m][1] - a[1]) / 4; S.b(ad).dort([...a, y0], [...A[m], y0], [...D[m], y1], [...D[k], y1], [0, y0 / 4, l, y0 / 4, l, y0 / 4 + 0.03, 0, y0 / 4 + 0.03], r, L[i][0] > L[i - 1][0] + 0.02 ? 0.82 : 1); }); } };
     kesit("fpDuz", [[-0.1, 7.98], [0.02, 8.0], [0.05, 8.04], [0.05, 8.22], [0.12, 8.24], [0.14, 8.3], [0.1, 8.31]]); kn(0.05, (F, uz) => { const n = uz ? 9 : 1; for (let j = 0; j < n; j++) { const x = uz ? ((j + 0.5) / n - 0.5) * F.l : 0; F.sek("fpDuz", sekilN([[x - 0.09, 8.22], [x - 0.05, 8.08], [x + 0.05, 8.08], [x + 0.09, 8.22]]), 0, 0.045, MER); } });
-    kesit("fpSomaki", [[0.1, 8.31], [0.1, 8.62]], SOM); kn(0.1, (F, uz) => { for (const x of uz ? [-0.98, -0.72, 0, 0.72, 0.98] : F.l > 0.2 ? [0] : []) F.sek("fpSomaki", sekilN(Array.from({ length: 24 }, (_, i) => { const t = (i / 24) * P2, r = 0.135 * (0.9 + 0.1 * Math.cos(4 * t)); return [x + r * Math.cos(t), 8.465 + r * Math.sin(t)]; })), 0, 0.1, [0.7, 0.8, 0.8], 1); });
+    kesit("fpDuz", [[0.1, 8.31], [0.1, 8.36], [0.07, 8.37], [0.07, 8.56], [0.1, 8.57], [0.1, 8.62]]); kesit("fpSomaki", [[0.07, 8.385], [0.095, 8.39], [0.095, 8.54], [0.07, 8.545]], SOM); kn(0.1, (F, uz) => { for (const x of uz ? [-0.98, -0.72, 0, 0.72, 0.98] : F.l > 0.2 ? [0] : []) F.sek("fpSomaki", sekilN(Array.from({ length: 24 }, (_, i) => { const t = (i / 24) * P2, r = 0.135 * (0.9 + 0.1 * Math.cos(4 * t)); return [x + r * Math.cos(t), 8.465 + r * Math.sin(t)]; })), 0, 0.05, SOM, 1); });
     kesit("fpDuz", [[0.1, 8.62], [0.18, 8.63], [0.2, 8.69], [0.15, 8.7], [0.15, 8.97], [0.23, 8.99], [0.25, 9.03], [0.21, 9.05], [0.21, 9.48], [0.3, 9.5], [0.33, 9.57], [0.33, 9.68], [0.44, 9.73], [0.48, 9.8], [0.48, 9.86], [0.3, 9.87]]); kn(0.15, (F) => bant(F, "tab", -F.l / 2, F.l / 2, 8.7, 8.97, 0.006)); kn(0.21, (F) => bant(F, "friU", -F.l / 2, F.l / 2, 9.05, 9.48, 0.006));
     // Yumru dizisi ve dişli korkuluk: aralarında yuvarlak delikler, tepede iri boncuklar
     kn(0.33, (F, uz) => { const n = Math.max(1, Math.round(F.l / (cep ? 0.27 : 0.2))); for (let j = 0; j < n; j++) S.b("fpDuz").geo(new THREE.SphereGeometry(0.052, cep ? 5 : 7, cep ? 3 : 5), F.mat(((j + 0.5) / n - 0.5) * F.l, 9.625, 0.02), GRI); void uz; });

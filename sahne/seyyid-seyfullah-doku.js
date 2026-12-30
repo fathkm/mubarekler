@@ -9,7 +9,7 @@ import { tasYuz } from "./hazire-tas-ortak.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-  beyaz: renk("#f3ecdc"), derz: renk("#c9c2b4"), kopuk: renk("#a9a69c"), taban: renk("#38483f"), demir: renk("#1d3029"), yesil: renk("#376238"), yesilK: renk("#3b6640"), sahide: T_(["#c9c5b9", "#bcb7aa", "#d6d1c5", "#aaa598"]), parke: renk("#a5776f"), kup: renk("#a9a59b"), bordur: T_(["#a19e96", "#8f8c85"]), sari: renk("#e0ad25"), kirmizi: renk("#b3282d"), toprak: renk("#6c6a47"), ot: T_(["#5f8238", "#74963f", "#4e6f30"]), siva: renk("#dcd8ce"), altin: renk("#b8964a")
+  beyaz: renk("#f6efe0").map((v) => v * 1.14), derz: renk("#b3aa98"), kopuk: renk("#aeaa9e"), taban: renk("#38483f"), demir: renk("#1d3029"), yesil: renk("#2f5a33"), yesilK: renk("#3b6640"), sahide: T_(["#c9c5b9", "#bcb7aa", "#d6d1c5", "#aaa598"]), parke: renk("#a5776f"), kup: renk("#a9a59b"), bordur: T_(["#a19e96", "#8f8c85"]), sari: renk("#e0ad25"), kirmizi: renk("#b3282d"), toprak: renk("#6c6a47"), ot: T_(["#5f8238", "#74963f", "#4e6f30"]), siva: renk("#dcd8ce"), altin: renk("#b8964a")
 };
 const parke = () => { const n = 512, [c, x] = tuval(n), r = rasgele(1601); x.fillStyle = "#b9a7a0"; x.fillRect(0, 0, n, n); const w = n / 8, h = n / 16; for (let j = 0; j < 16; j++) for (let i = -1; i < 8; i++) { const k = 214 + r() * 40, X = (i + (j & 1) * 0.5) * w; x.fillStyle = `rgb(${k},${k - 5},${k - 8})`; for (const o of i < 0 ? [0, n] : [0]) x.fillRect(X + o + 1, j * h + 1, w - 2, h - 2); } return c; };
 // Yay biçiminde dizilen küçük küp taşlar (yaklaşık 3 m, döşenir)
