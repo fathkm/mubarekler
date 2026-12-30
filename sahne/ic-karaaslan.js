@@ -22,7 +22,7 @@ export function icKaraaslan(S) {
   const o = {
     A, C, g, P, W, uv, T: P, icte, merkez: C, yari: 4, on: n, tepe: A.TEP, vakit: "ogle", insanOto: 0, duz: [12, 26], hedefKay: [0, 0], dolu: [cok(A.AP)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6,
     alan: [["zemin", [[-14, 5], [-15.4, -5.5], [-24, -9], [-21, -21], [5, -24], [6.2, -8], [6.2, 10], [-12, 11]].map(([x, y]) => [C[0] + x, C[1] + y])]], agac: [["cinar", ...P(-9.5, 5.6), 0.5]],
-    bakis: { u: [n[0] + t[0] * 0.3, n[1] + t[1] * 0.3], e: 0.03, d: 20 }, yuru: [...P(0.4, -9), ...P(0, -5)], icMerkez: P(0, 0), icMalzeme: () => ikMalzeme(S.cep), icCanli: (K, sahne) => ikCanli(o, S, K, sahne), get icKat() { return kat; }, set icKat(k) { kat = k; }
+    yayDar: [-14, 1], bakis: { u: [n[0] + t[0] * 0.3, n[1] + t[1] * 0.3], e: 0.03, d: 20 }, yuru: [...P(0.4, -9), ...P(0, -5)], icMerkez: P(0, 0), icMalzeme: () => ikMalzeme(S.cep), icCanli: (K, sahne) => ikCanli(o, S, K, sahne), get icKat() { return kat; }, set icKat(k) { kat = k; }
   };
   o.serbest = (x, y) => { const [u, v] = uv(x, y); kat = g + A.F0; if (Math.abs(u) < 0.3 && v < 0 && v > -A.AP - 0.25) return true; if (icte(x, y, A.AI - 0.28)) return !(Math.abs(u) < 0.78 && v > -0.95 && v < 1.5) && !(u < -1.35 && v < -0.7 && v > -2); kat = g; return icte(x, y, A.AP + 0.35) ? false : undefined; };
   o.ziyaret = () => [

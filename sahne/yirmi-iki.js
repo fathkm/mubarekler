@@ -24,7 +24,7 @@ export function yirmiIki(S) {
     A, C, g, P, W, ab, uzak, eng, serbest, get icKat() { return kat; }, T: P, merkez: C, yari: 9, on: n, tepe: A.TEP, vakit: "ogle", duz: [14, 30], hedefKay: [0, 0], icMerkez: C, dolu: [oct(A.AP), Q(-A.TW, A.TW, 5, A.TB)], engeller: [], sil: (b) => /sultanlar/i.test(b.ad || ""),
     alan: [["cim", Q(-13, 6.5, -14, 15)], ["kaldirimZ", oct(A.AP + 1.3)], ["kaldirimZ", Q(-3, 3, 6, 10.6)], ["kaldirimZ", Q(-4.2, 4.2, 10.6, 14.5)], ["kaldirimZ", Q(-2, 2, 14.5, 22)]],
     agac: [["cam", ...P(-7.6, 10.6), 0.62], ["cinar", ...P(14.5, 5.5), 0.6], ["cinar", ...P(12.5, -2.5), 0.7], ["cinar", ...P(-3, -13), 0.6]],
-    bakis: { u: [Math.sin(AZ0 - 0.24), Math.cos(AZ0 - 0.24)], e: 0.02, d: 20 }, yuru: [...P(0.6, 17), ...P(0, 8.6)], icMalzeme: () => yiMalzeme(S.cep), icCanli: (K, sahne) => yiCanli(o, S, K, sahne)
+    yayDar: [-8, 3], bakis: { u: [Math.sin(AZ0 - 0.24), Math.cos(AZ0 - 0.24)], e: 0.02, d: 20 }, yuru: [...P(0.6, 17), ...P(0, 8.6)], icMalzeme: () => yiMalzeme(S.cep), icCanli: (K, sahne) => yiCanli(o, S, K, sahne)
   };
   o.ziyaret = () => [
     { yol: [W(4, 17.5, 3), W(1.5, 14.5, 2.2)], bak: W(0, 5, 4), ad: "Yirmi İki Sultanlar", yazi: "Bu türbe, Osmanlı hanedanının Manisa'da vefat eden çocukları için yapıldı. Kitabesi yoktur. II. Bayezid'in oğlu Şehinşah'ın 1490-1503 arasında yaptırdığı kabul edilir." },

@@ -21,7 +21,7 @@ export function evhaduddin(S) {
     P, W, T: P, merkez: C, yari: 4.6, on: n, tepe: A.TEP, vakit: "ogle", insanOto: 0, duz: [15, 30], hedefKay: [0, 0], dolu: [dk(-A.AX, A.AX, -A.AD, A.AD)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6,
     alan: [["zemin", dk(-X1 - 0.6, X1 + 0.7, -V1 - 7.2, V1 + 0.6)], ["kaldirimZ", [P(-6.9, -13), P(-4.9, -13), P(-4.75, 0), P(-4.9, 9), P(-7.1, 9), P(-6.8, 0)]]],
     agac: [["cam", ...P(-8.6, 8.2), 0.8], ["cam", ...P(7.6, 9.4), 0.95], ["cam", ...P(1.5, 12.5), 0.85], ["servi", ...P(-3.6, 13), 0.85], ["cam", ...P(-10.6, 1.5), 0.75], ["servi", ...P(12.4, 5.5), 0.8]],
-    bakis: { u: [n[0] - t[0] * 0.36, n[1] - t[1] * 0.36], e: 0.05, d: 13.5 }, yuru: [...P(-0.6, -11), ...P(0, -5.2)], icMalzeme: () => evMalzeme(S.cep)
+    yayDar: [-12, 7], bakis: { u: [n[0] - t[0] * 0.36, n[1] - t[1] * 0.36], e: 0.05, d: 13.5 }, yuru: [...P(-0.6, -11), ...P(0, -5.2)], icMalzeme: () => evMalzeme(S.cep)
   };
   o.serbest = (x, y) => { const [u, v] = uv(x, y); return Math.abs(u) < X1 + 0.35 && v > -V1 - (Math.abs(u) < NW ? ND : 0) - 0.35 && v < V1 + 0.35 ? false : undefined; };
   o.yer = (x, y, h) => { const [u, v] = uv(x, y), d = Math.hypot(Math.max(0, Math.abs(u) - 7), Math.max(0, Math.abs(v) - 10)), k = Math.min(1, d / 15); return g + (h - g) * k * k * (3 - 2 * k); };

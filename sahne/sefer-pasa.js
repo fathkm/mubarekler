@@ -23,7 +23,7 @@ export function seferPasa(S) {
     g, K, ab, w, r, P, serbest, yer, get icKat() { return kat; }, T: (a, b) => K(a, b), merkez: [0, 0], yari: 7, on: U, tepe: 13.8, vakit: "sabah", duz: [12, 26], icMerkez: K(0, 0), dolu: [dk(-A, A, -A, A)], engeller: [], sil: (b) => Math.hypot(...b.m) < 3.5,
     alan: [["kaldirimZ", dk(6.1, 10.6, -9, 10)], ["toprak", dk(Q.YA, 5.6, -7, Q.YB)], ["toprak", dk(Q.YA, -A, Q.YB, 4.8)], ["toprak", dk(-A, 5.6, A, 4.8)]],
     agac: [["cinar", -9.2, 2.8, 0.8], ["cinar", -8.4, 7.4, 0.95], ["cinar", 1.5, 9.4, 0.8], ["cinar", 3.6, -8.8, 0.7], ["servi", -4.6, 9.6, 0.95], ["servi", -2.6, 10.6, 1.05], ["cinar", -11.6, 8, 0.6]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
-    bakis: { u: [K(0.93, -0.36)[0], K(0.93, -0.36)[1]], e: 0.12, d: 18.6 }, yuru: [...K(8.6, -4), ...K(4, 0)], icMalzeme: () => spMalzeme(cep)
+    yayDar: [-14, 4], bakis: { u: [K(0.93, -0.36)[0], K(0.93, -0.36)[1]], e: 0.12, d: 18.6 }, yuru: [...K(8.6, -4), ...K(4, 0)], icMalzeme: () => spMalzeme(cep)
   };
   o.ziyaret = () => [
     { yol: [w(16.5, -7.6, 5), w(14.4, -5.6, 3.6)], bak: w(0.6, 0.2, 5.6), ad: "Sefer Paşa Türbesi", yazi: "Kitabesi olmadığı için burada kimin yattığı kesin bilinmez. Bitişiğindeki mescidin kitabesine dayanarak 1251-52'de Ebûbekir bin Lokman'ın yaptırdığı kabul edilir. Mescit günümüze ulaşmamıştır." },

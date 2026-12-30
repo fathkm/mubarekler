@@ -389,7 +389,7 @@ const HEPSI = {
   "hz-sit-makami": ["hz-sit-makami", "hzSitMakami"], "hz-lokman-makami": ["hz-sit-makami", "hzSitMakami"], "halife-memun": ["hz-sit-makami", "hzSitMakami"],
   "adi-bilinmeyen-turbe-akdeniz": ["adi-bilinmeyen-turbe-akdeniz", "adiBilinmeyenAkdeniz"],
   "hasan-gazi": ["hasan-gazi", "hasanGazi"],
-  
+  "ramazanoglu": ["ramazanoglu-turbesi", "ramazanogluTurbesi"],
   "arpaci-dede": ["arpaci-dede", "arpaciDede"],
   "hallac-i-mansur": ["hallac-i-mansur", "hallacMansur"],
   "serbetci-baba": ["serbetci-baba", "serbetciBaba"],
@@ -398,8 +398,8 @@ const HEPSI = {
   "eren-dede-marmaris": ["eren-dede-marmaris", "erenDedeMarmaris"],
   "seyh-sirvani": ["seyh-sirvani", "seyhSirvaniTurbesi"],
   "sih-muhammed-abbari": ["sih-muhammed-abbari", "sihMuhammedAbbari"],
-  
-  
+  "seyh-abdurrahman-celebi": ["seyh-abdurrahman-celebi", "seyhAbdurrahmanCelebi"],
+  "seyh-yunus-emre": ["seyh-yunus-emre", "seyhYunusEmre"],
   "yildiz-baba": ["yildiz-baba", "yildizBaba"],
   "hamza-baba-kirklareli": ["hamza-baba-kirklareli", "hamzaBabaKirklareli"],
   "nadir-baba": ["nadir-baba", "nadirBaba"],
@@ -408,18 +408,56 @@ const HEPSI = {
   "bekar-sultan": ["bekar-sultan", "bekarSultan"],
   "emir-cemaleddin-tanrivermis-kumbeti": ["tanrivermis-kumbeti", "tanrivermisKumbeti"],
   "hz-yusa-ve-pir-sefa": ["hz-yusa-ve-pir-sefa", "hzYusaVePirSefa"],
-  
+  "mehmet-zengi": ["mehmet-zengi", "mehmetZengi"],
   "haci-emin-efendi": ["haci-emin-efendi", "haciEminEfendi"],
   "revak-sultan": ["revak-sultan", "revakSultan"],
   "yedi-kizlar": ["yedi-kizlar", "yediKizlar"],
   "hz-hamza-makami": ["hz-hamza-makami", "hzHamzaMakami"],
   "dursun-fakih-geyve": ["dursun-fakih-geyve", "dursunFakihGeyve"],
+  "terzi-baba": ["terzi-baba", "terziBaba"],
+  "kusadali-ibrahim-halveti": ["kusadali-ibrahim-halveti", "kusadaliIbrahimHalveti"],
+  "emir-mehmed": ["emir-mehmed", "emirMehmed"],
+  "ummu-sultan": ["ummu-sultan", "ummuSultan"],
+  "cagaloglu-ali-pasa": ["cagaloglu-ali-pasa", "cagalogluAliPasa"],
+  "haki-baba-yunusemre": ["haki-baba-yunusemre", "hakiBaba"],
+  "germiyanoglu-suleyman-sah-kula": ["germiyanoglu-suleyman-sah-kula", "germiyanogluKula"],
+  "ilyas-bey": ["ilyas-bey", "ilyasBey"],
+  "emir-sultan-melikgazi": ["emir-sultan-melikgazi", "emirSultanMelikgazi"],
+  "seyh-ibrahim-tennuri": ["seyh-ibrahim-tennuri", "seyhIbrahimTennuri"],
+  "hizir-makami-samandag": ["hizir-makami-samandag", "hizirMakamiSamandag"],
+  "iskender-pasa": ["iskender-pasa", "iskenderPasa"],
+  "haci-abdullah-halife": ["haci-abdullah-halife", "haciAbdullahHalife"],
+  "ali-pasa-tokat": ["ali-pasa-tokat", "aliPasaTokat"],
+  "nizameddin-yagibasan": ["nizameddin-yagibasan", "nizameddinYagibasan"],
+  "alihan-dede": ["alihan-dede", "alihanDede"],
+  "hatice-ana": ["hatice-ana", "haticeAna"],
   
   
   
   
   
   
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  "ishak-celebi": ["ishak-celebi", "ishakCelebi"],
+  "ivaz-pasa": ["ivaz-pasa", "ivazPasa"],
+  "abdulkadir-erbili": ["abdulkadir-erbili", "abdulkadirErbili"],
+  "ana-sultan-kutahya": ["ana-sultan-kutahya", "anaSultan"],
+  "karamanoglu-mehmed-bey": ["karamanoglu-mehmed-bey", "karamanogluMehmedBey"],
+  "baba-sultan-ayvacik": ["baba-sultan-ayvacik", "babaSultanAyvacik"],
+  "yarim-kumbet": ["yarim-kumbet", "yarimKumbet"],
+  "mirza-muhammet-kumbeti": ["mirza-muhammet-kumbeti", "mirzaMuhammetKumbeti"],
+  "ahlat-anonim-kumbet": ["ahlat-anonim-kumbet", "ahlatAnonimKumbet"],
   
   
   

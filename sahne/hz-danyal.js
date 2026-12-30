@@ -19,7 +19,7 @@ export function hzDanyal(S) {
   const q0 = (a, b) => Math.hypot(Math.max(-26 - a, a - AR - 0.3, 0), Math.max(-0.6 - b, b - B1 - 0.3, 0)), cuk = (a, b) => a > sol(b) - 0.2 && a < AR && b > 0 && b < B1, Zd = (a, b) => { const [x, y] = P(a, b); return HZ - 0.03 + (S.ham(x, y) - g - HZ) * yum((q0(a, b) - 1) / 5); };
   X.yer = (x, y, h) => { const [a, b] = ab(x, y); if (cuk(a, b)) return g + (b > 7.4 ? -4.1 : -6.8); const q = q0(a, b); return q > 7 ? ham(x, y, h) : g + Zd(a, b) - 0.25 - (a > sol(b) - 6 ? 7 * (1 - yum((q - 2.2) / 2)) : 0); };
   const o = sahneO(S, X, {
-    merkez: P(5, 13), yari: 13, tepe: 6.4, vakit: "ogle", icKat: g - 0.4, icMalzeme: () => dnMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: 0.17, e: 0.35, d: 11.4, dik: { s: 0.17, e: 0.36, d: 11.6 } }, yayDar: [-1, 2], kamBos: (x, y) => { const [a, b] = ab(x, y); return a > sol(b) && a < AR && b > 0 && b < B1 ? g + (b > 24.2 ? 1.5 : 0.4) : undefined; },
+    merkez: P(5, 13), yari: 13, tepe: 6.4, vakit: "ogle", icKat: g - 0.4, icMalzeme: () => dnMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: 0.17, e: 0.35, d: 11.4, dik: { s: 0.17, e: 0.36, d: 11.6 } }, yayDar: [-1, 1], kamBos: (x, y) => { const [a, b] = ab(x, y); return a > sol(b) && a < AR && b > 0 && b < B1 ? g + (b > 24.2 ? 1.5 : 0.4) : undefined; },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (cuk(a, b)) return (a > 11.35 && a < 12) || (b < 0.85 && b > 0.3) || (b > 24.4) || (a < -2.7 && a > sol(b) + 0.4); return a > -27 && a < AR + 0.6 && b > -1.2 && b < B1 ? false : undefined; },
     dolu: [], sil: (k) => { const [a, b] = ab(...k.m); return a > -27 && a < AR + 1 && b > -2 && b < B1 + 8; }, alan: [], agac: [], yuru: [...P(6.5, 25.5), ...P(11.7, 14)]
   });

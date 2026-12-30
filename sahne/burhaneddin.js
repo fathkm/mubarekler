@@ -18,7 +18,7 @@ export function burhaneddin(S) {
   const o = {
     P, W, ab, g, T: P, merkez: P(0, 0), yari: 8.5, on: N, tepe: 11, vakit: "ogle", insanOto: 0, duz: [22, 40], hedefKay: [0, 0], dolu: [dk(-D.KX, D.KX, -D.KY, D.KY), dk(-D.OX, D.OX, 0, D.OB), dk(-D.GX, D.GX, D.AB, 0)], engeller: [],
     alan: [["tasZ", dk(-15, 15, 0, 20)], ["tasZ", dk(-14, -7.5, -9, 4)], ["tasZ", dk(7.5, 12, -6, 4)]], agac: [["cinar", ...P(10.2, 9.2), 0.78], ["cam", ...P(-9.5, -13), 1.1], ["cam", ...P(8.5, -11.5), 1.15], ["cinar", ...P(13.5, -4), 0.9], ["cam", ...P(3.5, -19.5), 1.2], ["cinar", ...P(-6, -19), 0.95], ["cinar", ...P(17, 4), 0.95]],
-    bakis: { u: [N[0] - A[0] * 0.62, N[1] - A[1] * 0.62], e: 0.07, d: 24 }, yuru: [...P(0.3, 15), ...P(0, 8)], icMerkez: P(0, 0), icMalzeme: () => buMalzeme(S.cep), icCanli: (K, sahne) => buCanli(o, S, K, sahne), get icKat() { return kat; }, set icKat(k) { kat = k; }
+    yayDar: [-12, 8], bakis: { u: [N[0] - A[0] * 0.62, N[1] - A[1] * 0.62], e: 0.07, d: 24 }, yuru: [...P(0.3, 15), ...P(0, 8)], icMerkez: P(0, 0), icMalzeme: () => buMalzeme(S.cep), icCanli: (K, sahne) => buCanli(o, S, K, sahne), get icKat() { return kat; }, set icKat(k) { kat = k; }
   };
   o.sil = (b) => { const [a, c] = ab(...b.m); return /burhanettin|burhaneddin/i.test(b.ad || "") || govdede(a, c, 0.5); };
   o.yer = (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 14), Math.max(0, b - 19, -16 - b)), k = Math.min(1, d / 16); return g + (h - g) * k * k * (3 - 2 * k); };

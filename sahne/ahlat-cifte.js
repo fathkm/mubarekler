@@ -27,7 +27,7 @@ export function ahlatCifte(S, dogu) {
   };
   const o = {
     merkez: [C[0] + 9.6, C[1] + 1.4], yari: 15, on: [0, 1], serbest, T: P, P, W, get icKat() { return kat; }, icMerkez: C, tepe: A.KOR + A.KUL - T.H0, vakit: "sabah", duz: [34, 62], hedefKay: [0, 0], dolu: [Q(-A.AA, A.AA, -A.AA, MT.b1), K.Q(-B.AA, B.AA, -B.AA, MK.b1)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7 || Math.hypot(b.m[0] - CB[0], b.m[1] - CB[1]) < 7,
-    alan: [["toprak", YD]], agac: [["cinar", 38, -8, 0.7], ["cinar", 34, 22, 0.75], ["cinar", 40, 6, 0.7]], bakis: { u: [Math.sin(24 * D), Math.cos(24 * D)], e: 0.08, d: 41 }, yuru: [...P(0, 22), ...P(0, 8)],
+    alan: [["toprak", YD]], agac: [["cinar", 38, -8, 0.7], ["cinar", 34, 22, 0.75], ["cinar", 40, 6, 0.7]], yayDar: [-20, 7], bakis: { u: [Math.sin(24 * D), Math.cos(24 * D)], e: 0.08, d: 41 }, yuru: [...P(0, 22), ...P(0, 8)],
     icMalzeme: () => ahlatMalzeme(cep, true), icCanli: (Z, sahne) => canli(Z, sahne)
   };
   const GK = K.G, WK = K.W;
@@ -41,7 +41,7 @@ export function ahlatCifte(S, dogu) {
     { yol: [[29.5, 13, yk + 3], [31, 1, yk + 3], [24.5, -9.5, yk + 3.4]], bak: GK(0, -4.4, 3.4), ad: "Güney yüzü", yazi: "Pencerelerin ve kapının nişleri mukarnaslıdır, çevrelerini geometrik geçmeler dolanır. Külahı kemer uçlu taş dilimler örter." }
   ];
   if (dogu) { // aynı yapı, doğudaki kümbet ortada
-    const hepsi = o.ziyaret; Object.assign(o, { merkez: CB, yari: 9, tepe: B.KOR + B.KUL - K.H0, bakis: { u: [Math.sin(-12 * D), Math.cos(-12 * D)], e: 0.08, d: 25 }, yuru: [...K.P(-1, 22), ...K.P(0, 8.6)] });
+    const hepsi = o.ziyaret; Object.assign(o, { merkez: CB, yari: 9, tepe: B.KOR + B.KUL - K.H0, yayDar: [-12, 16], bakis: { u: [Math.sin(-12 * D), Math.cos(-12 * D)], e: 0.08, d: 25 }, yuru: [...K.P(-1, 22), ...K.P(0, 8.6)] });
     o.ziyaret = () => { const h = hepsi(); return [h[0], h[5], h[6]]; };
   }
   o.insan = () => [[...P(2.6, 10.8), S.h(...P(2.6, 10.8)), P(0, 4), "dua", "hanim"], [...K.P(-3, 11), S.h(...K.P(-3, 11)), K.P(0, 4), "bagli", cep ? "ceketli" : "amca"]];

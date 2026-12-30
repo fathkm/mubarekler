@@ -24,7 +24,7 @@ export function ahlatEmirAli(S) {
   };
   const o = {
     merkez: C, yari: 6, on: [0, -1], serbest, T: P, P, W, get icKat() { return kat; }, icMerkez: C, tepe: E.D1 + E.KUL + 0.5, vakit: "ogle", duz: [22, 44], hedefKay: [0, 0], dolu: [Q(-E.Y, E.Y, -E.Y, E.Y), Q(-3.45, 3.45, AV.b2 - 0.3, -E.Y)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7,
-    alan: [["toprak", Q(-24, 22, -5.4, 30)], ["tasZ", Q(3.5, 5.6, -6.6, 3.4)]], agac: [["cam", ...P(-6.9, -3.2), 0.62], ["cam", ...P(7.6, -2.2), 0.66], ["cinar", ...P(-12, 8), 0.7], ["cinar", ...P(4, 15), 0.62], ["cinar", ...P(14, 8), 0.75], ["cinar", ...P(-7, 18), 0.7]], bakis: { u: [Math.sin(PI - 0.16), Math.cos(PI - 0.16)], e: 0.07, d: 18.5 }, yuru: [...P(5, -10), ...P(4.6, -4)], icMalzeme: () => ahlatMalzeme(cep)
+    alan: [["toprak", Q(-24, 22, -5.4, 30)], ["tasZ", Q(3.5, 5.6, -6.6, 3.4)]], agac: [["cam", ...P(-6.9, -3.2), 0.62], ["cam", ...P(7.6, -2.2), 0.66], ["cinar", ...P(-12, 8), 0.7], ["cinar", ...P(4, 15), 0.62], ["cinar", ...P(14, 8), 0.75], ["cinar", ...P(-7, 18), 0.7]], yayDar: [-5, 8], bakis: { u: [Math.sin(PI - 0.16), Math.cos(PI - 0.16)], e: 0.07, d: 18.5 }, yuru: [...P(5, -10), ...P(4.6, -4)], icMalzeme: () => ahlatMalzeme(cep)
   };
   o.ziyaret = () => [
     { yol: [W(3, -15, 3), W(1, -11.5, 2.5)], bak: W(0, 0, 4.2), ad: "Emir Ali Kümbeti", yazi: "Ahlat'ın yuvarlak kümbetlerinden ayrılır: gövdesi karedir ve güneyi geniş bir kemerle bütünüyle açıktır. Kitabesi yoktur; 14. yüzyıla tarihlenir." },

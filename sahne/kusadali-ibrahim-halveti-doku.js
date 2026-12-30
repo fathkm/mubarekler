@@ -1,0 +1,13 @@
+// Kuşadalı makamının dokuları: beyaz mermer kitabe ve küçük taş. Uzun kitabenin yalnız "Hüve'l-Bâkî" başlığı açıkça okunuyor;
+// öteki satırların cetvelleri konuldu, içleri boş bırakıldı. Küçük taşın yazısı fotoğraftaki gibidir.
+import { rasgele, tuval, doku } from "./dokular.js";
+import { Mt } from "./bursevi-hayrani-doku.js";
+import { aMalzeme } from "./bulut-a-ortak.js";
+import { kabukT } from "./bulut-a-hazire.js";
+const mermer = (x, W, H, t) => { const r = rasgele(t); x.fillStyle = "#dcdad2"; x.fillRect(0, 0, W, H); for (let i = 0; i < 260; i++) { x.fillStyle = r() < 0.5 ? "rgba(255,255,255,.10)" : "rgba(150,145,130,.05)"; x.beginPath(); x.ellipse(r() * W, r() * H, 10 + r() * 60, 6 + r() * 40, r() * 3, 0, 7); x.fill(); } };
+// 512 x 2160: 0,314 x 1,33 m
+const kitabeT = () => { const W = 512, H = 2160, [c, x] = tuval(W, H); mermer(x, W, H, 3); const cz = (y0, y1) => { for (const [d, k, l] of [[4, "rgba(110,105,92,.55)", 6], [-1, "rgba(255,255,255,.95)", 5]]) { x.strokeStyle = k; x.lineWidth = l; x.beginPath(); x.moveTo(18, y0 + d); x.lineTo(W - 18, y1 + d); x.stroke(); } }; for (const [d, k, l] of [[4, "rgba(110,105,92,.5)", 6], [0, "rgba(255,255,255,.9)", 5]]) { x.strokeStyle = k; x.lineWidth = l; x.beginPath(); x.moveTo(18 + d, 40); x.lineTo(18 + d, H - 40); x.moveTo(W - 18 + d, 40); x.lineTo(W - 18 + d, H - 40); x.stroke(); }
+  const n = 15; for (let i = 0; i <= n; i++) { const y = 210 + (i * (H - 330)) / n; cz(y, y); if (i < n) { x.fillStyle = "rgba(120,115,100,.05)"; x.fillRect(24, y + 14, W - 48, (H - 330) / n - 28); } }
+  x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "rtl"; x.font = "700 150px Amiri, serif"; for (const [d, k] of [[5, "rgba(95,90,78,.75)"], [0, "#f6f5f0"]]) { x.fillStyle = k; x.fillText("هو الباقى", W / 2 + d, 100 + d, 400); } return c; };
+const kucukT = () => { const W = 512, H = 660, [c, x] = tuval(W, H); mermer(x, W, H, 7); x.fillStyle = "#26282b"; x.textAlign = "center"; x.textBaseline = "middle"; for (const [s, y, p, w] of [["BAŞ TARAFI", 135, 46, 226], ["BURADA", 200, 46, 160], ["BALIKCI EVLİYA", 262, 46, 290], ["İBRAHİM", 360, 92, 278], ["EFENDİ", 468, 92, 236]]) { x.font = `700 ${p}px Arial, 'DejaVu Sans', sans-serif`; x.save(); x.translate(W / 2, y); x.scale(w / x.measureText(s).width, 1); x.fillText(s, 0, 0); x.restore(); } return c; };
+export const kuMalzeme = (cep) => { const T = (f) => Mt({ map: doku(f, { tekrar: false, tam: true }), roughness: 0.65 }); return aMalzeme("ku", cep, 1846, () => ({ kuYap: Mt({ roughness: 0.85, side: 2 }), kuKabuk: Mt({ map: doku(kabukT(), { tam: true }), roughness: 1 }), kuKitabe: T(kitabeT()), kuKucuk: T(kucukT()) })); };
