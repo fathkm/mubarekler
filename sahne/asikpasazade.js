@@ -25,7 +25,7 @@ export function asikpasazade(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, SOL - 1 - a, a - 17), Math.max(0, -16 - b, b - 7.5)); return g - 0.06 + (h - g + 0.06) * yum(0, 10, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > SOL - 0.5 && a < 17 && b > -17 && b < 1.0 ? false : undefined; },
     dolu: [Q(0, 9.5, -9, 0), Q(-2.5, 17, -16.4, -9)], sil: (b) => { const [a, c] = ab(...b.m); return /a[sş][iı]k pa[sş]a/i.test(b.ad || "") || (a > -20 && a < 9 && c > -22 && c < 26); }, // son satır: hazireyi örten ve bakışı kesen yanlış sınırlı yapılar
-    alan: [["kaldirimZ", Q(-16, 12, 0.6, 8)], ["toprak", Q(SOL, GC, -14, 0)]], agac: [["cinar", ...P(-11.4, -8.6), 0.8], ["cinar", ...P(-7.6, -11.2), 0.8], ["servi", ...P(-1.9, -8.6), 0.78]], yayDar: [-15, 15], bakis: { u: n, e: 0.34, d: 18 }, yuru: [...P(-7, 4), ...P(-3, 3.4)]
+    alan: [["kaldirimZ", Q(-16, 12, 0.6, 8)], ["toprak", Q(SOL, GC, -14, 0)]], agac: [["cinar", ...P(-11.4, -8.6), 0.8], ["cinar", ...P(-7.6, -11.2), 0.8], ["servi", ...P(-1.9, -8.6), 0.78]], yayDar: [-6, 9], bakis: { u: n, e: 0.34, d: 18 }, yuru: [...P(-7, 4), ...P(-3, 3.4)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ + ((dikey ? 4 : 8) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: dikey ? 0.5 : 0.46, d: dikey ? 20 : 14.5 }); }; o.bakisSec();
   o.ziyaret = () => [

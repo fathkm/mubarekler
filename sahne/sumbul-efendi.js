@@ -29,7 +29,7 @@ export function sumbulEfendi(S) {
     serbest: (x, y) => { const [u, v] = uv(x, y), so = Math.hypot(u - SM[0], v - SM[1]); if (so < OD - 0.35) return !(Math.abs(u - SM[0]) < 1.35 && Math.abs(v - SM[1]) < 2.2); if (u > 9.8 && u < 17.4 && v > -10.5 && v < -9.3) return true; if (u > 9.7 && u < 11.8 && v > -10 && v < -6.4 && so < 5.4) return true; if (u > -0.6 && u < 18.8 && v > -16.6 && v < 0) return false; if (Math.hypot(u + 1.2, v - 3.4) < 0.8) return false; return undefined; },
     dolu: [Q(0, 17, -15.8, 0)], sil: (b) => { const [u, v] = uv(...b.m), [x, y] = [b.m[0] + kay[0], b.m[1] + kay[1]]; return (u > 0 && u < 17 && v > -16 && v < 0) || Math.hypot(x - 22.3, y - 11.6) < 4 || Math.hypot(x - 12, y - 5.8) < 5 || Math.hypot(x - 14.5, y - 41.5) < 6 || Math.hypot(x - 59, y - 3.5) < 6; },
     alan: [["kaldirimZ", Q(-5, 20, -0.5, 13)], ["kaldirimZ", Q(17, 24, -20, 13)]], agac: [["servi", ...P(3.5, -18), 1.35], ["servi", ...P(10, -19.5), 1.2], ["servi", ...P(16.5, -21), 1.4]],
-    yayDar: [-20, 10], bakis: { u: m, e: 0.09, d: 19 }, yuru: [...P(9, 10), ...P(8, 5)]
+    yayDar: [-14, 5], bakis: { u: m, e: 0.09, d: 19 }, yuru: [...P(9, 10), ...P(8, 5)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 0.05 : -0.1, u = [m[0] + e[0] * s, m[1] + e[1] * s], l = Math.hypot(...u); Object.assign(o.bakis, { u: u.map((q) => q / l), e: dik ? 0.24 : 0.09, d: dik ? 31 : 20 }); }; o.bakisSec();
   const dikMi = () => globalThis.innerWidth < globalThis.innerHeight * 0.8; // dik ekranda pencere ve künye ortaya gelir

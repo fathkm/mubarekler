@@ -31,7 +31,7 @@ export function abdusselamCelebi(S) {
   const KEN = [[-15, -6.6], [-7.8, -5.9], [-1.2, -3.75], [1.55, -3.25], [6.4, 3.1], [9, 6.5]], ken = (b) => { let i = 1; while (i < KEN.length - 1 && KEN[i][0] < b) i++; const [b0, a0] = KEN[i - 1], [b1, a1] = KEN[i]; return a0 + ((a1 - a0) * (b - b0)) / (b1 - b0); };
   const zem = (a, b) => -0.17 + 0.15 * Math.max(0, Math.min(6, a + 1.5)) * yum(6.5, 0.8, b);
   const o = sahneO(S, X, {
-    yari: 7, tepe: 7.6, icMalzeme: () => acMalzeme(cep), icKat: g, merkez: P(-0.8, -3.2), hedefKay: [t0[0] * -0.5 + n0[0] * 0.8, t0[1] * -0.5 + n0[1] * 0.8], bakisAyar: { u: -0.34, e: 0.035, d: 15.5, dik: { s: -0.3, e: 0.06, d: 23 } }, yayDar: [-28, 30], vakit: "ogle",
+    yari: 7, tepe: 7.6, icMalzeme: () => acMalzeme(cep), icKat: g, merkez: P(-0.8, -3.2), hedefKay: [t0[0] * -0.5 + n0[0] * 0.8, t0[1] * -0.5 + n0[1] * 0.8], bakisAyar: { u: -0.34, e: 0.035, d: 15.5, dik: { s: -0.3, e: 0.06, d: 23 } }, yayDar: [-18, 5], vakit: "ogle",
     serbest: (x, y) => { const [a, b] = ab(x, y); if ((Math.abs(a) < W2 + 0.4 && b > -DJ && b < 0.95) || Math.hypot(a, b - OB) < KN + 0.4) return false; if (b > 0.9 && b < 14 && a > -10 && a < 9) return true; return undefined; },
     dolu: [Q(-W2, W2, -DJ, 0), Q(-3.6, 3.6, OB - 3.9, -DJ)], sil: (b) => { const [a, c] = ab(...b.m); return (Math.abs(a) < 5 && c < 1 && c > -13) || (b.tur === "cami" && Math.hypot(a, c) < 40); },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 14), Math.max(0, Math.abs(b) - 15)), k = Math.max(-15, Math.min(9, b)), z = g + (a > ken(k) + 3.4 && b < 6 ? zem(a, b) - 0.09 : -0.65); return z + (h - z) * yum(0, 12, d); },

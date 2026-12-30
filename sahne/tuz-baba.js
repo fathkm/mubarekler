@@ -25,7 +25,7 @@ export function tuzBaba(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -11 - a, a - 13.5), Math.max(0, -13 - b, b - 10.4)), z = g + yk(a) - 0.2; return z + (h - z) * yum(0, 13, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -7.4 && a < UC + 0.4 && b > -13 && b < 0.4) return false; if (Math.hypot(a - NX, b) < 1.2) return false; if (a < -4.6 && a > -7.2 && b < 1.6 && b > 0) return false; return undefined; },
     dolu: [Q(-6.9, UC, -12, 0)], sil: (b) => { const [a, c] = ab(...b.m); return /tuz baba/i.test(b.ad || "") || (a > -9 && a < 12 && c > -13 && c < 17) || (a > -20 && a < 14 && c > 7 && c < 20); }, // sokağın karşı yanındaki yapılar açılış bakışını kestiği için çizilmez
-    alan: [["kaldirimZ", Q(-10.5, 13, 0, 1.4)], ["tasZ", Q(-10.5, 13, 1.4, 10.4)]], agac: [], yayDar: [-14, 14], bakis: { u: n, e: 0.04, d: 13 }, yuru: [...P(4, 4.5), ...P(0, 4)]
+    alan: [["kaldirimZ", Q(-10.5, 13, 0, 1.4)], ["tasZ", Q(-10.5, 13, 1.4, 10.4)]], agac: [], yayDar: [-9, 9], bakis: { u: n, e: 0.04, d: 13 }, yuru: [...P(4, 4.5), ...P(0, 4)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ - ((dikey ? 6 : 14) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.03, d: dikey ? 17 : 12.5 }); }; o.bakisSec();
   o.ziyaret = () => [

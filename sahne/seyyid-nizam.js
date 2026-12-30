@@ -23,7 +23,7 @@ export function seyyidNizam(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > ODA[0] + 0.3 && a < ODA[1] - 0.3 && b > ODA[2] + 0.3 && b < ODA[3] - 0.3) return !(b < -11.4); if (a > HOL[0] + 0.3 && a < HOL[1] - 0.3 && b > ODA[3] - 0.4 && b < 0.3) return true; if (a > -0.3 && a < L + 0.3 && b > -DR - 0.3 && b < 0.3) return false; if (Math.abs(a + 0.35) < 0.45 && b > -1.5 && b < 13.5) return false; if (a < 3.4 && a > -0.3 && b > 4.6 && b < 13) return false; if (a > -0.2 && a < 1.8 && b > -0.2 && b < 1.6) return false; return undefined; },
     dolu: [Q(0, L, -DR, 0)], sil: (b) => { const [a, c] = ab(...b.m); return a > 0 && a < L && c > -DR && c < 0; },
     alan: [["tasDoseme", Q(-0.1, 17, -1.4, 13)], ["cim", Q(0, 3.2, 4.8, 13)], ["kaldirimZ", Q(-2.6, -0.5, -DR - 3, 14)]], agac: [["servi", ...P(L + 3.4, -DR - 1), 1.05], ["servi", ...P(L + 1.2, -DR - 3), 1.15], ["servi", ...P(L - 2, -DR - 3.6), 1.0], ["servi", ...P(L - 5, -DR - 3), 1.1]],
-    yayDar: [-15, 10], bakis: { u: n, e: 0.1, d: 16 }, yuru: [...P(7, 12), ...P(8, 7)]
+    yayDar: [-4, 9], bakis: { u: n, e: 0.1, d: 16 }, yuru: [...P(7, 12), ...P(8, 7)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = 0.6, u = [n[0] + t[0] * s, n[1] + t[1] * s], l = Math.hypot(...u); Object.assign(o.bakis, { u: u.map((v) => v / l), e: dik ? 0.27 : 0.1, d: dik ? 25 : 16 }); }; o.bakisSec();
   o.ziyaret = () => [

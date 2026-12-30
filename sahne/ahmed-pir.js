@@ -29,7 +29,7 @@ export function ahmedPir(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < A + 0.4 && b > -DP - 0.4 && b < 0.45) return false; if (a > SOL && a < SAG && b > -14 && b < 0.45) return false; return undefined; },
     dolu: [Q(-A, A, -DP, 0)], sil: (b) => { const [a, c] = ab(...b.m); return a > SOL && a < SAG && c > -14 && c < 6; },
     alan: [["tasZ", Q(SOL - 2, SAG + 2, 0, 8.5)], ["mezarlik", Q(SOL, SAG, -14, -0.6)]], agac: [["cinar", ...P(-6.6, -5.4), 0.9], ["servi", ...P(7.8, -6.6), 0.95], ["cinar", ...P(10.8, -8.4), 0.9], ["servi", ...P(5.6, -10.6), 0.9], ["cinar", ...P(-12.5, -8), 1.0]],
-    yayDar: [-20, 26], bakis: { u: n, e: 0.1, d: 13 }, yuru: [...P(5, 6), ...P(0, 5)]
+    yayDar: [-8, 10], bakis: { u: n, e: 0.1, d: 13 }, yuru: [...P(5, 6), ...P(0, 5)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ - ((dikey ? 26 : 32) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.08, d: dikey ? 21 : 14.5 }); }; o.bakisSec();
   o.ziyaret = () => [

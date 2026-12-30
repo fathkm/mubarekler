@@ -27,7 +27,7 @@ export function mehmedNasuhi(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > SOL - 0.6 && a < 19 && b > ARKA && b < 0.6) return false; if (Math.hypot(a - MN[0], b - MN[1]) < 1.7) return false; if (a > 8 && a < 17 && b < 1.9 && b > 0) return false; return undefined; },
     dolu: [Q(0, 18, -B, 0), Q(SOL, 0, ARKA, 0)], sil: (b) => /nasuhi/i.test(b.ad || "") || (([a, c]) => a > -18 && a < 17 && c > -17 && c < 5)(ab(...b.m)),
     alan: [["tasZ", Q(-22, 20, 0, 9)]], agac: [["servi", ...P(-7.2, -8.6), 1.05], ["servi", ...P(-4.3, -11.5), 1.0], ["servi", ...P(-5.6, -12.4), 1.1], ["cinar", ...P(-9.8, -7.4), 1.25]],
-    yayDar: [-14, 12], bakis: { u: n, e: 0.06, d: 15 }, yuru: [...P(-5, 6), ...P(3, 3)]
+    yayDar: [-3, 4], bakis: { u: n, e: 0.06, d: 15 }, yuru: [...P(-5, 6), ...P(3, 3)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ + ((dikey ? 50 : 50) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.06, d: dikey ? 21 : 18.5 }); }; o.bakisSec();
   o.ziyaret = () => [

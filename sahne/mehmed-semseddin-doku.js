@@ -1,0 +1,24 @@
+// Mehmed Şemseddin Efendi Türbesi (Fatih): renkler ve kaplamalar (tamamı çizim). Dayanak: Bjelica'nın Commons'taki fotoğrafı.
+import { T_, Mt } from "./bursevi-hayrani-doku.js";
+import { renk } from "./yapi.js";
+import { isle } from "./foto.js";
+import { doku, rasgele, tuval } from "./dokular.js";
+import { sekizMalzeme } from "./sekiz-ortak.js";
+import { kirM } from "./bulut-d-ortak.js";
+
+export const R = {
+  beyaz: renk("#e2e4e3"), beyazK: renk("#c2c4c3"), derz: renk("#33363a"), mese: renk("#956c4c"), meseA: renk("#b08a62"), meseK: renk("#664733"), demir: renk("#38604a"), demirA: renk("#4f785d"), demirK: renk("#203c33"), oluk: renk("#4b4f50"), olukA: renk("#6a6e6f"), boru: renk("#b9c1c6"), denizlik: renk("#c4bdb1"), denizlikK: renk("#9c9488"),
+  beton: renk("#ebe0cf"), betonK: renk("#9d988f"), bordur: renk("#94938c"), kar: T_(["#8a7570", "#826e6a", "#92807b", "#7b6865", "#877975"]), kirK: T_(["#8a625c", "#805a54", "#946c65"]), karD: renk("#6d5f5c"), yol: renk("#595b5e"), sari: renk("#e0b93a"), sariK: renk("#b8922c"), kagit: renk("#dfd6b2"), kiremit: T_(["#a5583f", "#b06247", "#985039"]),
+  tas: T_(["#cfc8b9", "#c5bdae", "#d8d2c5", "#bcb4a5"]), tasK: renk("#a29a8c"), tasKK: renk("#6f695f"), tunc: renk("#7d7050"), sac: renk("#dcd0a6"), sacK: renk("#b3a67d"), kirmizi: renk("#bd6c67"), kirmiziK: renk("#9c5450"), krem: renk("#d9d6cf"), siyah: renk("#26282a"), ot: T_(["#5d7f3a", "#6f9147", "#4c6d30"]), kuru: T_(["#a08a58", "#b39b66", "#8a7748"]), dal: renk("#5a4c3e")
+};
+// Meşe: boyuna damar, yer yer açılan kemer damar
+const damar = () => { const w = 512, h = 2048, [c, x] = tuval(w, h), r = rasgele(1761), D = x.createImageData(w, h), g = Array.from({ length: 7 }, () => [r() * w, r() * h, 60 + r() * 90, 260 + r() * 380]); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { let v = i * 0.11 + 2.2 * Math.sin(j * 0.0021 + 1) + 0.8 * Math.sin(j * 0.0063 + i * 0.01); for (const [a, b, p, q] of g) { const u = (i - a) / p, t = (j - b) / q; v += 7 * Math.exp(-u * u - t * t); } const s = Math.sin(v * 1.5), k = s > 0 ? s ** 2 : 0, n = r() * 10 + 6 * Math.sin(i * 1.9 + Math.sin(j * 0.01) * 2), l = 242 - 96 * k - n, m = (j * w + i) * 4; D.data[m] = l + 8; D.data[m + 1] = l - 3; D.data[m + 2] = l - 14; D.data[m + 3] = 255; } x.putImageData(D, 0, 0); return c; };
+// Boyası aşınmış ahşap kaplama: boyuna ince çatlaklar, açılmış lekeler
+const boya = () => { const w = 2048, h = 512, [c, x] = tuval(w, h), r = rasgele(1762); x.fillStyle = "#f6f7f7"; x.fillRect(0, 0, w, h); for (let i = 0; i < 1500; i++) { const y = r() * h, l = 30 + r() ** 2 * 420, k = r(); x.fillStyle = k < 0.7 ? `rgba(96,92,86,${0.03 + r() * 0.12})` : `rgba(255,255,255,${r() * 0.5})`; x.fillRect(r() * w, y, l, 0.7 + r() * 1.6); } for (let i = 0; i < 26; i++) { const X = r() * w, Y = r() * h, q = 6 + r() * 22; for (let j = 0; j < 30; j++) { x.fillStyle = `rgba(92,84,74,${0.05 + r() * 0.16})`; x.fillRect(X + (r() - 0.5) * q * 5, Y + (r() - 0.5) * q, 5 + r() * 32, 1 + r() * 2); } } return c; };
+// Serpme sıva ve asfalt: ince benek
+const benek = (t, k) => () => { const n = 1024, [c, x] = tuval(n), r = rasgele(t); x.fillStyle = "#e4e2de"; x.fillRect(0, 0, n, n); for (let i = 0; i < 26000; i++) { const v = r(); x.fillStyle = v < 0.55 ? `rgba(60,56,50,${r() * k})` : `rgba(255,255,252,${r() * k * 1.6})`; const q = 1 + r() ** 2 * 5; x.beginPath(); x.ellipse(r() * n, r() * n, q, q * (0.5 + r() * 0.5), r() * 3, 0, 7); x.fill(); } for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(${r() < 0.6 ? "110,104,94" : "255,252,246"},${r() * 0.07})`; x.beginPath(); x.ellipse(r() * n, r() * n, 40 + r() * 130, 30 + r() * 80, r() * 3, 0, 7); x.fill(); } return c; };
+export const smMalzeme = (cep) => sekizMalzeme("sm", cep, 1763, { guc: 0.9 }, () => ({
+  smBoyaA: Mt({ map: doku(boya()), roughness: 0.75 }), smMese: Mt({ map: doku(damar()), roughness: 0.6 }), smSiva: Mt({ map: doku(benek(1766, 0.55)()), roughness: 0.96 }), smDuzS: isle(Mt({ roughness: 0.95 }), "puruzlu", { uv: [1.2, 1.2], guc: 0.2, kabart: 0.35, doy: 0.03 }), smYer: isle(Mt({ roughness: 0.92 }), "puruzlu", { uv: [2, 2], guc: 0.6, kabart: 0.6, doy: 0.05 }), smAsf: Mt({ map: doku(benek(1767, 0.5)()), roughness: 0.92 }), smTasD: isle(Mt({ roughness: 0.95 }), "puruzlu", { uv: [1.2, 1.2], guc: 0.7, kabart: 0.7, doy: 0.05 }),
+  smBoya: Mt({ roughness: 0.55 }), smDemir: Mt({ roughness: 0.5, metalness: 0.15 }), smKara: Mt({ color: "#0f1212", roughness: 1 }), smCam: Mt({ color: "#2c3231", roughness: 0.1, metalness: 0.3 }), smCamA: Mt({ color: "#46505a", roughness: 0.12, metalness: 0.3 }), smKirM: Mt({ roughness: 0.9 }),
+  smKir: kirM(cep, 1764, { ust: 0.14, ustB: 0.1, akinti: 0.2, leke: 0, dip: 0.26, dipB: 0.1, renk: [92, 88, 80], yosun: [80, 80, 66] }), smKirS: kirM(cep, 1765, { ust: 0.4, ustB: 0.16, akinti: 0.45, leke: 0.05, dip: 0.3, dipB: 0.12, renk: [58, 54, 48], yosun: [70, 72, 54] })
+}));

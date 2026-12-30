@@ -234,6 +234,30 @@ const HEPSI = {
   "cabir-hazretleri": ["cabir-hazretleri", "cabirHazretleri"],
   "neccar-mehmed-efendi": ["neccar-mehmed", "neccarMehmed"],
   "serasker-riza-pasa": ["riza-pasa", "rizaPasa"],
+  "cabir-b-muhammed": ["cabir-b-muhammed", "cabirBMuhammed"],
+  "kemal-ahmed-dede": ["kemal-ahmed-dede", "kemalAhmedDede"],
+  "seyyid-mehmed-haydar-dede": ["seyyid-mehmed-haydar-dede", "seyyidMehmedHaydarDede"],
+  "abdullah-el-ensari": ["abdullah-el-ensari", "abdullahElEnsari"],
+  "baba-cafer": ["baba-cafer", "babaCafer"],
+  "guzel-ahmed-pasa": ["guzel-ahmed-pasa", "guzelAhmed"],
+  "kapi-agasi-huseyin-aga": ["kapi-agasi", "kapiAgasi"],
+  "yedi-sekiz-hasan-pasa": ["yedi-sekiz", "yediSekiz"],
+  "fatma-serife-hanim": ["fatma-serife", "fatmaSerife"],
+  "sofu-baba": ["sofu-baba", "sofuBaba"],
+  "sekbanbasi-abdurrahman-aga": ["sekbanbasi", "sekbanbasi"],
+  "mehmed-semseddin-efendi": ["mehmed-semseddin", "mehmedSemseddin"],
+  "seyh-abdulkadir-efendi": ["seyh-abdulkadir", "seyhAbdulkadir"],
+  "muhammed-hariri": ["hariri-mehmed", "haririMehmed"],
+  "kartal-baba": ["kartal-baba", "kartalBaba"],
+  "akseki-kemaleddin": ["akseki-kemaleddin", "aksekiKemaleddin"],
+  "akbaba-sultan": ["akbaba-sultan", "akbabaSultan"],
+  "vucudizade": ["vucudizade", "vucudizade"],
+  "abdullah-ve-ubeydullah-kasgari": ["kasgari", "kasgari"],
+  "hafiz-ahmed-pasa": ["hafiz-ahmed-pasa", "hafizAhmedPasa"],
+  
+  
+  
+  
   
   
   

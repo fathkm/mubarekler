@@ -22,7 +22,7 @@ const EGIM = (b) => -0.42 * yum(3, 11, b); // sokak karşı yana doğru hafifçe
 export function mustafaRakim(S) {
   const X = eksen(S, C0, AZ, [12, 12], 0.06), { P, ab, W, g, hat, pol, Q } = X, cep = !!S.cep, evP = EV;
   const o = sahneO(S, X, {
-    yari: 6, tepe: 7.7, vakit: "ogle", icMalzeme: () => mrMalzeme(S.cep), icKat: g, merkez: P(1.9, -1.2), hedefKay: [n0[0] * 1.7 + t0[0] * 0.35, n0[1] * 1.7 + t0[1] * 0.35], bakisAyar: { u: 0.13, e: 0.09, d: 11, dik: { s: 0.1, e: 0.12, d: 17 } }, yayDar: [-15, 10], yama: { m: P(2, 4), y: 16 },
+    yari: 6, tepe: 7.7, vakit: "ogle", icMalzeme: () => mrMalzeme(S.cep), icKat: g, merkez: P(1.9, -1.2), hedefKay: [n0[0] * 1.7 + t0[0] * 0.35, n0[1] * 1.7 + t0[1] * 0.35], bakisAyar: { u: 0.13, e: 0.09, d: 11, dik: { s: 0.1, e: 0.12, d: 17 } }, yayDar: [-5, 6], yama: { m: P(2, 4), y: 16 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -9 - a, a - 13), Math.max(0, -7 - b, b - 14)); const z = g - 0.04 + EGIM(b); return z + (h - z) * yum(0, 11, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b > -9 && b < BP + 0.35 && a > -14 && a < 0.35) return false; if (b > -9 && b < 0.4 && a >= 0.35 && a < 17) return false; if (a > -4 && a < 0 && b < 2.4 && b > 0) return false; if (a > 5.9 + b * 0.2 && b > 0.9 && b < 12 && a < 17) return false; if (a > -8 && a < 7 && b < 13) return true; return undefined; },
     dolu: [pol([[A0, BP], [0, BP], [0, 0], [A1, 0], [A1, BA], [A0, BA]]), Q(-14, A0, 0.4, 2.2), Q(A1, AK + 0.2, -2.3, -0.5), pol(evP)], sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(...b.m) < 6 || (a > 4 && a < 13 && c > -21 && c < -10 && b.A < 200) /* iki fotoğrafta da kubbenin ardında yüksek yapı yok */ || (a > 3 && a < 17 && c > 0 && c < 13); },

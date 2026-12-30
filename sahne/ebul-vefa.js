@@ -27,7 +27,7 @@ export function ebulVefa(S) {
     dolu: [Q(0, LA, -LB, 0)], sil: (b) => { const [a, c] = ab(...b.m), [u, d] = cm(...b.m); return (a > -0.5 && a < LA + 0.5 && c > -LB - 0.5 && c < 0.5) || (u > 4 && u < 22 && d < -3 && d > -15); },
     alan: [["cim", Q(DV + 0.7, 2.6, DB + 1, YOL[0])], ["cim", Q(DV + 0.7, 7.5, YOL[1], DS)], ["kaldirimZ", Q(-9.4, DV, DB - 1, DS)]],
     agac: [["servi", ...P(-4.6, -11.5), 1.7], ["servi", ...P(6.6, -11.6), 1.05], ["servi", ...P(12, -12.2), 1.15], ["servi", ...P(18, -13.5), 1.0]],
-    yayDar: [-15, 10], bakis: { u: n, e: 0.3, d: 21 }, yuru: [...P(6, 9), ...P(4.5, 6)]
+    yayDar: [-11, 7], bakis: { u: n, e: 0.3, d: 21 }, yuru: [...P(6, 9), ...P(4.5, 6)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = -1.1, u = [n[0] + t[0] * s, n[1] + t[1] * s], l = Math.hypot(...u); Object.assign(o.bakis, { u: u.map((v) => v / l), e: dik ? 0.42 : 0.33, d: dik ? 29 : 21 }); }; o.bakisSec();
   o.ziyaret = () => [

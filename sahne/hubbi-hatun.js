@@ -18,7 +18,7 @@ const yk = (a, b) => { const q = Math.max(Math.abs(a), Math.abs(b), (Math.abs(a)
 export function hubbiHatun(S) {
   const X = eksen(S, [0, 0], AZ, [14, 18], 0.05), { ab, W, P, g } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 5.4, tepe: 10, vakit: "ogle", icKat: g, icMalzeme: () => hhMalzeme(S.cep), yama: { m: P(0, 3), y: 18 }, hedefKay: P(0.2, 0.5), bakisAyar: { u: 0.36, e: 0.05, d: 16.6, dik: { s: 0.36, e: 0.1, d: 25 } }, yayDar: [-15, 15],
+    yari: 5.4, tepe: 10, vakit: "ogle", icKat: g, icMalzeme: () => hhMalzeme(S.cep), yama: { m: P(0, 3), y: 18 }, hedefKay: P(0.2, 0.5), bakisAyar: { u: 0.36, e: 0.05, d: 16.6, dik: { s: 0.36, e: 0.1, d: 25 } }, yayDar: [-10, 9],
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -11 - a, a - 10), Math.max(0, -6 - b, b - 17)); return g + KAL + (h - g - KAL) * yum(0, 12, d) - (Math.hypot(a, b) < 11 && b < B1 && a > SOL && a < SAG && b > ARK ? 0.75 : 0); },
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > SOL - 0.4 && a < SAG + 0.4 && b > ARK - 0.4 && b < B1 + 2.6 ? false : undefined; }, dolu: [X.pol([[SOL, ARK], [SAG, ARK], [SAG, B1], [SOL, B1]]), [[-27.1, -2.3], [-12.4, 3.3], [-6.4, 1.3], [-4, -5.2], [-24, -10.8]], [[-14, 19], [-10.6, 9.2], [4, 13.8], [1, 24]]],
     sil: (b) => { const [x, y] = b.m; return Math.hypot(x, y) < 5 || (x > -22 && x < -6 && y > -9 && y < 3) || (x > -12 && x < 1 && y > 11 && y < 21); },

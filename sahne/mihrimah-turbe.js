@@ -20,7 +20,7 @@ export function mihrimahTurbe(S) {
   const X = eksen(S, [0, 0], AZ, [18, 18], 0.1), { ab, W, P, g } = X, cep = !!S.cep, kutuM = (a0, a1, b0, b1) => X.pol([[a0, b0], [a1, b0], [a1, b1], [a0, b1]]);
   S.v = { ...S.v, minare: S.v.minare.filter(([x, y]) => { const [a, b] = ab(x, y); return !(a > -20 && a < 0 && b < -8 && b > -48); }) }; // caminin iki minaresi aşağıda çizilir
   const o = sahneO(S, X, {
-    yari: 7, tepe: 11, vakit: "aksam", icKat: g, icMalzeme: () => mtMalzeme(S.cep), yama: { m: P(1, 3), y: 18 }, hedefKay: P(0.2, 1.6), bakisAyar: { u: 1.32, e: 0.05, d: 16.5, dik: { s: 1.32, e: 0.1, d: 24 } }, yayDar: [-15, 15],
+    yari: 7, tepe: 11, vakit: "aksam", icKat: g, icMalzeme: () => mtMalzeme(S.cep), yama: { m: P(1, 3), y: 18 }, hedefKay: P(0.2, 1.6), bakisAyar: { u: 1.32, e: 0.05, d: 16.5, dik: { s: 1.32, e: 0.1, d: 24 } }, yayDar: [-10, 8],
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -38 - a, a - 15), Math.max(0, -53 - b, b - 15)); return g - 0.1 + (h - g + 0.1) * yum(0, 12, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > A0 - 0.3 && a < A1 + 0.3 && b > B0 && b < RB + 0.4 ? false : undefined; }, dolu: [kutuM(A0, A1, B0, B1), kutuM(A0, RA, B1, RB), kutuM(-12, A0, 6.7, 7.5), X.pol(CK), kutuM(-14, -6.8, -5, 5.5)], sil: (b) => { const [a, c] = ab(...b.m); return (a > -22 && a < -4 && c < -18 && c > -34) || (a > -13 && a < -8 && c > -4 && c < 4) || a > -4.5 && a < 4.4 && c > -5 && c < 8; },
     alan: [["tasZ", X.pol([[-13, 6], [16, 6], [16, 15], [-13, 15]])], ["tasZ", X.pol([[A1, -9], [16, -9], [16, 6], [A1, 6]])]], agac: [["servi", ...P(-5.6, 6.2), 1.4]], yuru: [...P(9, 2), ...P(9, 12)]

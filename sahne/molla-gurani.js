@@ -24,7 +24,7 @@ export function mollaGurani(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -1.7 && a < 12.5 && Math.abs(b) < 1.7) return false; return undefined; },
     dolu: [Q(-1.2, 1.2, -1.3, 1.3)], sil: (b) => { const [a, c] = ab(...b.m); return a > -6 && a < 17 && c > -8 && c < 12; },
     alan: [["cim", Q(-7, 19, -9, 10.8)], ["tasZ", Q(-7, 19, 11.2, 12.8)]], agac: [["cinar", ...P(-6.4, -11), 0.8], ["cinar", ...P(1.5, -14), 0.9], ["cinar", ...P(8, -13), 0.8], ["cinar", ...P(15, -10), 0.75]],
-    yayDar: [-15, 15], bakis: { u: n, e: 0.05, d: 13 }, yuru: [...P(4, 9.5), ...P(1, 3)]
+    yayDar: [-9, 9], bakis: { u: n, e: 0.05, d: 13 }, yuru: [...P(4, 9.5), ...P(1, 3)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ + ((dikey ? 6 : 4) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.055, d: dikey ? 17 : 11.5 }); }; o.bakisSec();
   o.ziyaret = () => [

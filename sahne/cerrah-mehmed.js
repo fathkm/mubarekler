@@ -20,7 +20,7 @@ export function cerrahMehmed(S) {
   const kp = [Math.sin(AZ), Math.cos(AZ)], ks = [-kp[1], kp[0]], KY = (s, z) => [C[0] + kp[0] * (A + z) + ks[0] * s, C[1] + kp[1] * (A + z) + ks[1] * s]; // kapı yüzü: s dışarıdan bakanın sağı, z dışa
   const S0 = KY(-2.5, 2.5), HD = [S0, [8.4, 5.9], [14.5, 7.6]], DV = [[0.4, 6.15], [31, 17.8]], alt = (x) => (x < 8.4 ? S0[1] + (x - S0[0]) * 0.79 : 5.9 + (x - 8.4) * 0.28) + 0.75, ust = (x) => 5.2 + (x - 0.4) * 0.38; // hazire önü duvarı, sokak duvarı
   const o = sahneO(S, X, {
-    yari: 9, tepe: 11.6, vakit: "ogle", icKat: g, icMalzeme: () => cmMalzeme(S.cep), yama: { m: [4, -3], y: 24 }, hedefKay: [0.9, -0.6], bakisAyar: { u: 0.02, e: 0.1, d: 15.5, dik: { s: 0, e: 0.14, d: 24 } }, yayDar: [-15, 15],
+    yari: 9, tepe: 11.6, vakit: "ogle", icKat: g, icMalzeme: () => cmMalzeme(S.cep), yama: { m: [4, -3], y: 24 }, hedefKay: [0.9, -0.6], bakisAyar: { u: 0.02, e: 0.1, d: 15.5, dik: { s: 0, e: 0.14, d: 24 } }, yayDar: [-3, 10],
     yer: (x, y, h) => { const d = Math.hypot(Math.max(0, -13 - x, x - 16), Math.max(0, -20 - y, y - 5.5)); return g - 0.04 + (h - g + 0.04) * yum(0, 12, d); },
     serbest: (x, y) => (Math.hypot(x - C[0], y - C[1]) < 6.2 || Math.hypot(x - SD[0], y - SD[1]) < 4.4 || (y > 3 && y < 16 && x > 1 && x < 32) ? false : undefined),
     dolu: [cokgenP(C, 5.4, 8), cokgenP(SD, 4.2, 8), [[-15, -2], [-13, -7], [-5, -4.6], [2.4, 4]], [[4.8, 2.7], [8.6, 5.6], [14.8, 7.3], [31, 16], [31, 18.4], [0.2, 6.4], [0.4, 3]]], sil: (b) => { const [x, y] = b.m; return x > -16 && x < 9 && y > -10 && y < 5; },

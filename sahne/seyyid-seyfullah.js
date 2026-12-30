@@ -27,7 +27,7 @@ export function seyyidSeyfullah(S) {
     serbest: (x, y) => (uz(x, y) < 0.9 ? false : undefined),
     dolu: [ccw(HAZ)], sil: (b) => uz(...b.m) < 4 || (b.p || []).some((q) => icinde(HAZ, q[0], q[1])) || (b.p || []).some((q, i, L) => { const k = L[(i + 1) % L.length]; for (let j = 0; j <= 10; j++) { const f = j / 10, X = q[0] + (k[0] - q[0]) * f, Y = q[1] + (k[1] - q[1]) * f; if (Y < -20 && Y > -22.5 && X > -14 && X < 6) return true; } return false; }),
     alan: [["cim", ccw(HAZ)]], agac: [["servi", 1.6, -4.2, 1.25], ["servi", 0.6, -5.4, 1.1], ["servi", 3.3, 5.6, 1.3], ["cinar", -6.3, -8.6, 1.35], ["cinar", 0.4, 2.2, 1.05], ["cinar", -5.5, 3.5, 1.1]],
-    yayDar: [-22, 22], bakis: { u: u0, e: 0.05, d: 16 }, yuru: [6, -19, 1, -13]
+    yayDar: [-6, 13], bakis: { u: u0, e: 0.05, d: 16 }, yuru: [6, -19, 1, -13]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, { u: u0, e: 0.055, d: dikey ? 20 : 15.5 }); }; o.bakisSec();
   o.ziyaret = () => [

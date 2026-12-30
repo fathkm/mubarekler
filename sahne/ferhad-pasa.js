@@ -20,7 +20,7 @@ export function ferhadPasa(S) {
   const X = eksen(S, [0, 0], 83.4, [28, 24], S.ham(13, -8) + 0.1 - S.ham(0, 0)), { ab, W, g } = X, cep = !!S.cep;
   const ic = (x, y) => { const L = [E0, KP, K1, K2, J2, [0, 0], [-1, -18.4]]; let v = false; for (let i = 0, j = L.length - 1; i < L.length; j = i++) if (L[i][1] > y !== L[j][1] > y && x < ((L[j][0] - L[i][0]) * (y - L[i][1])) / (L[j][1] - L[i][1]) + L[i][0]) v = !v; return v; };
   const o = sahneO(S, X, {
-    yari: 9, tepe: 16.5, vakit: "sabah", icKat: g, icMalzeme: () => fpMalzeme(S.cep), yama: { m: [9, -4], y: 24 }, hedefKay: [4, -1.2], bakisAyar: { u: -0.12, e: 0.12, d: 25, dik: { s: 0.1, e: 0.16, d: 37 } }, yayDar: [-17, 17],
+    yari: 9, tepe: 16.5, vakit: "sabah", icKat: g, icMalzeme: () => fpMalzeme(S.cep), yama: { m: [9, -4], y: 24 }, hedefKay: [4, -1.2], bakisAyar: { u: -0.12, e: 0.12, d: 25, dik: { s: 0.1, e: 0.16, d: 37 } }, yayDar: [-10, 5],
     yer: (x, y, h) => { const d = Math.hypot(Math.max(0, -9 - x, x - 34), Math.max(0, -40 - y, y - 24)); return g - 0.04 + (h - g + 0.04) * yum(0, 14, d); },
     serbest: (x, y) => { const d = Math.hypot(x, y); if (d < RK + 0.5) return false; if (ic(x, y)) return false; const [px, py] = [x, y]; if (px < 18.4 && px > 13 && py < -17 && py > -41) return false; return undefined; },
     dolu: [cokgenP([0, 0], 7, 16), [E0, KP, K1, K2, J2, [2, 6], [-1, -18.4]], [[13, -40], [18.6, -40], [16.6, -18], [13, -18]]], sil: (b) => { const [x, y] = b.m; return Math.hypot(x, y) < 5 || (x > -5 && x < 8 && y > -16 && y < -6) || (x > 2 && x < 26 && y < -33 && y > -45); },
