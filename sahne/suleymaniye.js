@@ -38,7 +38,7 @@ export function suleymaniye(S, odak) {
     dolu: [Array.from({ length: 8 }, (_, i) => ko(X, i, 9.8)), ccw([X(7, -4.9), X(14.5, -4.9), X(14.5, 4.9), X(7, 4.9)]), Array.from({ length: 8 }, (_, i) => ko(H, i, 6.6)), ccw([H(5, -2.9), H(9.1, -2.9), H(9.1, 2.9), H(5, 2.9)]), ccw(dkP), ccw(tbP), ccw([parP.F.at(parP.x - 3.1, 0.2), parP.F.at(parP.x + 2.6, 0.2), parP.F.at(parP.x + 2.6, 3.5), parP.F.at(parP.x - 3.1, 3.5)]), kt(-1.1, -0.2, -69.4, -13.6), kt(-1.1, -0.2, -10.4, 0), kt(65.6, 66.5, -69.4, -13.6), kt(65.6, 66.5, -10.4, 0), kt(-1, 29.5, -69.8, -68.9), kt(41, 66.4, -69.8, -68.9), ...camiDolu(W), ...mezarlar.filter((m) => m[2] < 0.5).map(([p, q]) => kt(p - 0.45, p + 0.45, q - 1, q + 1))],
     alan: [["cim", kt(-9, 74, -9, 117)], ["mermerZ2", kt(-1, 65.6, 60, 111)], ["mezarlik", kt(0, 65.5, -68.8, -14)], ["mezarlik", kt(1, 64.5, -10, -3)], ["mermerZ2", kt(0, 65.5, -13.6, -10.3)], ["mermerZ2", kt(43.4, 58.4, -57, -13.6)], ["mermerZ2", kt(-9, 0, -13.6, -10.3)], ["mermerZ2", kt(65.5, 74, -13.6, -10.3)], ["andezitZ", kt(-8, -2.6, -72, 116)], ["andezitZ", kt(67.4, 72, -72, 116)], ["cim", kt(-9, 74, -92, -74.4)], ["andezitZ", kt(-9, 74, -74.4, -70)], ["andezitZ", kt(27, 37.6, 113, 134)], ["andezitZ", kt(-9, 74, 116, 120)]],
     agac: [["servi", 28.8, -14.9, 1.2], ["servi", 25.6, -16.4, 1.05], ["servi", 20.5, -17, 1.15], ["servi", 14, -21, 1], ["servi", 9.5, -18, 1.1], ["servi", 61.8, -36, 1], ["cam", 15.5, -42, 0.95], ["servi", 24.5, -52, 1.2], ["servi", 27.5, -59, 1.1], ["servi", 21, -60, 1], ["cam", 43.6, -61.5, 1.05], ["cam", 46.5, -65, 0.85], ["servi", 12, -52, 1.15], ["servi", 7, -61, 1.05], ["servi", 6, -34, 1], ["cam", 5.5, -45, 0.8], ["cam", 61.5, -62, 0.8], ["cam", 60, -54, 0.7], ["cinar", -14, 20, 0.85], ["cinar", -15, 48, 0.8], ["cinar", 80, 14, 0.8], ["cinar", 81, 44, 0.75], ["cinar", 79, 88, 0.8], ["cinar", -14, 88, 0.8], ["cinar", 10, 128, 0.75], ["cinar", 55, 128, 0.75]].map(([t, p, q, s]) => [t, ...W(p, q), t === "servi" ? s * 1.5 : s]),
-    vakit: odak?.ic ? "ogle" : "sabah", bakis: odak?.bakis || { u: [-0.063, 0.995], e: 0.17, d: 28 }, hedefKay: [0, 0], yuru: odak ? odak.yuru(W, X, H, parP) : [...X(17.4, 9.5), ...X(12.5, 0.4)],
+    vakit: odak?.ic ? "ogle" : "sabah", yayDar: odak ? odak.yayDar : [-4, 4], bakis: odak?.bakis || { u: [-0.063, 0.995], e: 0.17, d: 28 }, hedefKay: [0, 0], yuru: odak ? odak.yuru(W, X, H, parP) : [...X(17.4, 9.5), ...X(12.5, 0.4)],
     cicek: { p: ccw([W(26.6, -14.1), W(41.4, -14.1), W(41.4, -15.6), W(26.6, -15.6)]), n: 420, renk: ["#e58fb4", "#d9709c", "#f0c3d6", "#c9a0d8", "#f3e4ea"] }
   };
   if (!odak || odak.ic) o.icCanli = (K, sahne) => { const L = [{ X, y0: g + KAT, r: 7.2, h: 9, guc: 1.25 }, { X: H, y0: g + KAT, r: 5.4, h: 7.4, guc: 0.95 }]; return slCanli(o, S, K, sahne, odak?.ic === "h" ? L.reverse() : L); };
@@ -162,9 +162,9 @@ export function suleymaniye(S, odak) {
   }
 }
 
-const YAN = { c: (W, X, H, P) => P.F.at(P.x, P.z), on: [EP[0] * 0.707 - EQ[0] * 0.707, EP[1] * 0.707 - EQ[1] * 0.707], yari: 4, tepe: 14, yayDar: [-4, 4], bakis: { u: EP, e: 0.2, d: 15 }, yuru: (W, X, H, P) => [...P.F.at(P.x + 1, 10), ...P.F.at(P.x, 4.6)] };
+const YAN = { c: (W, X, H, P) => P.F.at(P.x, P.z), on: [EP[0] * 0.707 - EQ[0] * 0.707, EP[1] * 0.707 - EQ[1] * 0.707], yari: 4, tepe: 5.5, yayDar: [-2, 2], bakis: { u: EP, e: 0.24, d: 11 }, yuru: (W, X, H, P) => [...P.F.at(P.x + 1, 10), ...P.F.at(P.x, 4.6)] };
 export const SULEY_ODAK = {
-  "hurrem-sultan": { ic: "h", c: (W, X, H) => H(0, 0), on: EQ, yari: 8, tepe: 16, bakis: { u: [-0.932, -0.371], e: 0.17, d: 25 }, yuru: (W, X, H) => [...H(16, 0), ...H(9.6, 0)] },
+  "hurrem-sultan": { ic: "h", c: (W, X, H) => H(0, 0), on: EQ, yari: 8, tepe: 16, yayDar: [-6, 6], bakis: { u: [-0.932, -0.371], e: 0.17, d: 25 }, yuru: (W, X, H) => [...H(16, 0), ...H(9.6, 0)] },
   "gumushanevi": { ...YAN, yazi: "Ahmed Ziyâeddin Gümüşhânevî'nin kabri, türbenin duvarına yakın demir parmaklığın içindedir. Yanında hanımı Havva Seher Hanım yatar." },
   "mehmed-zahid-kotku": { ...YAN, yazi: "Mehmed Zâhid Kotku, Süleymaniye haziresinde hocalarının yanına defnedildi. Kabrin hazire içindeki tam yeri burada yaklaşık gösterilmiştir." }
 };

@@ -25,7 +25,7 @@ export function akri(S) {
   const KABIR = [], ONCE = [[13.9, 1.45, 1.1]]; // elle konan ağaç: [t, o, ölçek]
   const o = {
     A, D, G, Z, T: G, merkez: GC, yari: 3.2, on: [0.811, -0.585], tepe: 7, vakit: "sabah", insanOto: 0, eskiMezar: true, hedefKay: [2.6, -1.2], icMalzeme: () => akMalzeme(S.cep),
-    bakis: { u: [0.93, -0.37], e: 0.3, d: 32 }, bakisSec() { this.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 38 : 32; }, yuru: [...G(5.6, 4.6), ...G(0, 0)], dolu: [SEB, HAZ, ccw([G(-1.9, -0.95), G(1.9, -0.95), G(1.9, 0.95), G(-1.9, 0.95)])],
+    yayDar: [-3, 5], bakis: { u: [0.93, -0.37], e: 0.3, d: 32 }, bakisSec() { this.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 38 : 32; }, yuru: [...G(5.6, 4.6), ...G(0, 0)], dolu: [SEB, HAZ, ccw([G(-1.9, -0.95), G(1.9, -0.95), G(1.9, 0.95), G(-1.9, 0.95)])],
     alan: [["mezarlik", HZR], ["kaldirimZ", ccw([A(-5, -2), A(26.6, -2), A(26.6, 0), A(9.6, 0.3), A(ST, 4), A(-4, 0.3)])]], engeller: [],
     agac: [["cinar", ...A(...ONCE[0]), ONCE[0][2]], ["servi", ...A(21.6, 9.4), 1.1], ["servi", ...D(4.2, 3.4), 0.95], ["servi", ...D(9.6, 9.8), 1.2], ["cam", ...A(19.4, 10.6), 0.85], ["servi", ...A(12.6, 12.6), 1]],
     sil: (b) => { const [t, y] = to(...b.m), [s, d] = sd(...b.m); return (t > -4 && t < 27 && y > -2 && y < 11 && b.A < 90) || (s > 0 && s < 28 && d > -1 && d < 8 && b.A < 160); },

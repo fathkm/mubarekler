@@ -28,7 +28,7 @@ export function rustemPasa(S) {
     C, merkez: C, yari: 8, on: u, P, T: P, ab, cok, G, Z, u, v, AP, engel, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 13.4, vakit: "sabah", insanOto: 0, eskiMezar: true, dolu: [D, REV, ...K.dolu],
     alan: [["tasZ", cok([[3.5, -9.5], [15.4, -9.5], [15.4, 5], [3.5, 5]])], ...K.alan, ["tasZ", cok([[3.5, -9.5], [15.4, -9.5], [15.4, 5], [3.5, 5]])]], agac: K.agac.filter(([, x, y]) => { const [a, b] = ab(x, y); return uzak(a, b) > AP + 1.8 && !(a > 4 && a < 17.5 && Math.abs(b) < 8); }), engeller: [], hedefKay: [0, 0],
     yer: (x, y, h) => { const t = 1 - yum(9, 18, uC(x, y)), k = K.yer(x, y, h); return k + (Z - k) * t; }, sil: (b) => K.sil(b) || uC(...b.m) < 9,
-    bakis: { u: [Math.cos(W0 - 0.3), Math.sin(W0 - 0.3)], e: 0.12, d: 13.6 }, yuru: [...P(12.4, -2.4), ...P(8.6, 0)], icMalzeme: () => rpMalzeme(S.cep), icCanli: (Q, sahne) => rpCanli(o, S, Q, sahne)
+    yayDar: [-6, 8], bakis: { u: [Math.cos(W0 - 0.3), Math.sin(W0 - 0.3)], e: 0.12, d: 13.6 }, yuru: [...P(12.4, -2.4), ...P(8.6, 0)], icMalzeme: () => rpMalzeme(S.cep), icCanli: (Q, sahne) => rpCanli(o, S, Q, sahne)
   };
   // Önündeki taş döşeli geçit: burada çevre modelinden gelen temsilî mezar ve parmaklık bırakılmaz
   o.sal = (a, b) => !(a > 11.5 && b < -4.6);

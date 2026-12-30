@@ -15,7 +15,7 @@ export function mahmudPasa(S) {
   const Z = S.ham(...C), DV = cokgen(8, AP), D = DV.map((q) => P(...q)), cok = (L) => ccw(L.map((q) => P(...q)));
   const o = {
     C, merkez: C, yari: 9, on: u, P, T: P, ab, uzak, Z, G: Z, u, v, cok, get cep() { return !!S.cep; }, tepe: 17, vakit: "ogle", insanOto: 0, eskiMezar: true, dolu: [D], alan: [], agac: [], engeller: [],
-    bakis: { u: [-0.95, 0.31], e: 0.1, d: 20.5 }, hedefKay: [-0.6, 0.6], yuru: [-13.2, 1.6, ...P(AP + 1.6, 0.4)], icMalzeme: () => mpMalzeme(S.cep)
+    yayDar: [-10, 2], bakis: { u: [-0.95, 0.31], e: 0.1, d: 20.5 }, hedefKay: [-0.6, 0.6], yuru: [-13.2, 1.6, ...P(AP + 1.6, 0.4)], icMalzeme: () => mpMalzeme(S.cep)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], D3 = (x, y, h) => [x + C[0], y + C[1], Z + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); Object.assign(o, { W, D3, Fy }); mpCevre.hazirla(S, o);
   o.ziyaret = () => [

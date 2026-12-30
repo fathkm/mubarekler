@@ -28,7 +28,7 @@ export function yavuz(S) {
     sil: (b) => /Yavuz Sultan Selim Türbesi/.test(b.ad || "") || (b.A < 170 && uz(b.m || [999, 999], C) < 9),
     alan: [["tasZ", ccw([P(-7, -9.5), P(15, -10), P(19, 11), P(3, 13), P(-9, 8.6)])], ["cim", ccw([P(-20, -14), P(-8.6, -14), P(-8.6, 6), P(-20, 4)])], ["cim", ccw([P(-7, -22), P(14, -22), P(14, -11), P(-7, -11)])]],
     agac: [["servi", ...P(4.5, 14.5), 1.35], ["servi", ...P(-11, -7), 1.6], ["servi", ...P(-10.5, 3), 1.45], ["servi", ...P(-6, -14), 1.5], ["servi", ...P(3, -15), 1.6], ["servi", ...P(12, -16), 1.4], ["servi", ...P(-16, -2), 1.6], ["cinar", ...P(9, -19), 0.9]],
-    vakit: "sabah", bakis: { u: [0.28, 0.96], e: 0.2, d: 20 }, yuru: [...P(13.4, 1.5), ...P(10.6, 0)], engeller: [], icMalzeme: ysMalzeme, icCanli: (K, sahne) => canli(o, S, K, sahne)
+    vakit: "sabah", yayDar: [-3, 8], bakis: { u: [0.28, 0.96], e: 0.2, d: 20 }, yuru: [...P(13.4, 1.5), ...P(10.6, 0)], engeller: [], icMalzeme: ysMalzeme, icCanli: (K, sahne) => canli(o, S, K, sahne)
   };
   const W = (q, h) => [...q, G + h];
   o.ziyaret = () => [

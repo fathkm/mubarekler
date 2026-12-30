@@ -28,7 +28,7 @@ export function fatih(S) {
     sil: (b) => b.A < 260 && uz(b.m || [999, 999], C) < 14,
     alan: [["mermerZ", ccw([P(-13, -11.5), P(24, -11.5), P(24, 12.5), P(-13, 12.5)])]],
     agac: [["servi", ...P(-3, -16), 1.6], ["servi", ...P(6, -19), 1.8], ["servi", ...P(27, -15.5), 1.5], ["servi", ...P(-9, -17.5), 1.7], ["servi", ...P(0, -25), 1.8], ["cinar", ...P(9, -26), 1.1], ["servi", ...P(17, -28), 1.6], ["servi", ...P(6, 14.5), 1.3], ["cinar", ...P(15, 15.5), 0.95], ["servi", ...P(-7, 14.6), 1.4]],
-    vakit: "ogle", bakis: { u: [0.98, 0.2], e: 0.19, d: 26 }, yuru: [...P(17, -5), ...P(12.5, 0)], engeller: [], icMalzeme: fmMalzeme, icCanli: (K, sahne) => canli(o, S, K, sahne)
+    vakit: "ogle", yayDar: [-3, 3], bakis: { u: [0.98, 0.2], e: 0.19, d: 26 }, yuru: [...P(17, -5), ...P(12.5, 0)], engeller: [], icMalzeme: fmMalzeme, icCanli: (K, sahne) => canli(o, S, K, sahne)
   };
   const W = (q, h) => [...q, G + h];
   o.ziyaret = () => [

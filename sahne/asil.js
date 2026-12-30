@@ -314,6 +314,33 @@ const HEPSI = {
   "uc-hanim-kizlar": ["uc-hanim-kizlar", "ucHanimKizlar"],
   "haci-ivaz-pasa": ["haci-ivaz-pasa", "haciIvazPasa"],
   "sari-bayezid": ["sari-bayezid", "sariBayezid"],
+  "molla-husrev": ["molla-husrev", "mollaHusrev"],
+  "devlet-hatun": ["devlet-hatun", "devletHatun"],
+  "zekai-dede": ["zekai-dede", "zekaiDede"],
+  "asik-yunus": ["asik-yunus", "asikYunus"],
+  "geyikli-baba": ["geyikli-baba", "geyikliBaba"],
+  "toklu-ibrahim-dede": ["toklu-dede", "tokluDede"],
+  "seyh-mehmed-emin-efendi": ["seyh-mehmed-emin-efendi", "seyhMehmedEmin"],
+  "seyh-muftu": ["seyh-muftu", "seyhMuftu"],
+  "seyyid-usul": ["seyyid-usul", "seyyidUsul"],
+  "abdullatif-kudsi": ["abdullatif-kudsi", "abdullatifKudsi"],
+  "coban-bey": ["coban-bey", "cobanBey"],
+  "eskici-baba": ["eskici-baba", "eskiciBaba"],
+  "ahmed-pasa": ["ahmed-pasa", "ahmedPasa"],
+  "ebu-ishak-kazeruni": ["ebu-ishak", "ebuIshak"],
+  "hamza-bey-mustafakemalpasa": ["hamza-bey-mkp", "hamzaBeyMkp"],
+  "molla-fenari": ["molla-fenari", "mollaFenari"],
+  "molla-arab": ["molla-arab", "mollaArab"],
+  "oruc-bey": ["oruc-bey", "orucBey"],
+  "seker-hoca": ["seker-hoca", "sekerHoca"],
+  
+  
+  "azeb-bey": ["azeb-bey", "azebBey"],
+  "candarli-ibrahim-pasa": ["candarli-ibrahim-pasa", "candarliIbrahimPasa"],
+  "karistiran-suleyman-bey": ["karistiran-suleyman", "karistiranSuleyman"],
+  "pertev-mehmed-pasa": ["pertev-mehmed", "pertevMehmedPasa"],
+  "okcu-baba": ["okcu-baba", "okcuBaba"],
+  "hayme-ana": ["hayme-ana", "haymeAna"],
   
   
   

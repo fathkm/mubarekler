@@ -15,7 +15,7 @@ export function fuadPasa(S) {
   const C = [0, 0], Z = S.ham(0, 0) + 0.05, DV = cokgen(8, AP, KAPI), D3 = (x, y, h) => [x, y, Z + h], yon = (a) => [Math.cos(a), Math.sin(a)], uzak = (x, y) => { let m = -1e9; for (let k = 0; k < 8; k++) m = Math.max(m, x * Math.cos(KAPI + (k * Math.PI) / 4) + y * Math.sin(KAPI + (k * Math.PI) / 4)); return m; }, n0 = yon(KAPI), t0 = [-n0[1], n0[0]], W = (a, b, h) => [n0[0] * a + t0[0] * b, n0[1] * a + t0[1] * b, Z + h];
   const o = {
     C, merkez: C, yari: 7.5, on: n0, T: (a, b) => [a, b], Z, G: Z, D3, W, uzak, tepe: 14.5, vakit: "ogle", insanOto: 0, eskiMezar: true, engeller: [], dolu: [DV], alan: [], agac: [], hedefKay: [1.8, -0.9],
-    bakis: { u: yon((205 * Math.PI) / 180), e: 0.02, d: 18.4 }, yuru: [...W(9, 1.2, 0).slice(0, 2), 0, 0], icMalzeme: () => fpMalzeme(S.cep)
+    yayDar: [-10, 1], bakis: { u: yon((205 * Math.PI) / 180), e: 0.02, d: 18.4 }, yuru: [...W(9, 1.2, 0).slice(0, 2), 0, 0], icMalzeme: () => fpMalzeme(S.cep)
   };
   fpCevre.hazirla(S, o); o.serbest = (x, y) => (uzak(x, y) < AP + 0.95 ? false : o.serbest2(x, y));
   o.ziyaret = () => [

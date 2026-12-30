@@ -9,7 +9,7 @@ export function devati(S) {
     merkez: [0, 0], yari: 6.2, on: [-0.61, -0.79], duz: [9, 24], sil: (b) => b.tur === "turbe" || /Devati/.test(b.ad || ""), tepe: 7,
     dolu: [p, ccw([[-1.5, -14.6], [11.4, -26.6], [22.3, -15], [15, -8.2], [20.7, -2.1], [15.2, 3.1]])], alan: [["mezarlik", hz], ["tasZ", ccw([[-8.5, -1], [1, -8], [-1.5, -14], [-5.5, -8.5]])], ["kaldirimZ", ccw([[-8.5, 0], [-1.6, 8], [8.5, 0.6], [15, 3.6], [8, -4], [-1.5, -14], [-6, -8]])]],
     agac: [["servi", -7.5, -22, 1.15], ["servi", 0, -28, 1.25], ["servi", 7, -34, 1.1], ["servi", 17, -30, 1.2], ["servi", 27, -26, 1.1], ["servi", 24, -20, 0.95], ["cinar", 3, -23.5, 1], ["cinar", 13, -34, 1.05], ["cinar", 29, -31, 0.95], ["servi", -9.5, -17, 0.9]],
-    vakit: "ogle", bakis: { u: [-0.982, 0.187], e: 0.28, d: 20 }, yuru: [-4.6, -12.5, 1, 1],
+    vakit: "ogle", yayDar: [-3, 3], bakis: { u: [-0.982, 0.187], e: 0.28, d: 20 }, yuru: [-4.6, -12.5, 1, 1],
     yap() {
       const g = S.h(0, 0) + 0.25, bz = "#efe9dc"; temel(S, "kesme", p, g); S.silme("kesme", p, g - 0.02, 0.3, 0.08);
       govde(S, "siva", p, g, 3.6, (i, L, a, b) => { const n = [(b[1] - a[1]) / L, -(b[0] - a[0]) / L], on = n[0] * -0.61 + n[1] * -0.79 > 0.9; const w = { w: 1.05, y: 0.95, h: 1.65, t: "duz", c: "#6b452b", cg: 0.11, iz: "lokma", denizlik: true }; return on ? [{ x: L / 2, w: 1.35, y: 0.05, h: 2.35, t: "basik", c: "#e9e2d3", cm: "mermer", cg: 0.2, iz: "kapi", kr: "#2f5c4b", kr2: "#3b7260" }, { x: L * 0.2, ...w }, { x: L * 0.8, ...w }] : dizi(L, 3, w, 0.8); }, { r: renk("#fbf5e8") });
@@ -63,7 +63,7 @@ export function yahya(S) {
     dolu: [dk(-9.7, 9.7, -7.3, 7.3), dk(-11, 10.8, -19.4, -7.3), dk(10.8, 19.2, -20, -10.5), ccw([[-32, -4.9], [-28.5, -11.1], [-20.9, -6.8], [-24.4, -0.6]])],
     alan: [["mezarlik", ccw([P(-13, 14.5), P(20, 14), P(26, 26), P(8, 40), P(-20, 34)])], ["mezarlik", dk(11.5, 24, -8.5, 10)], ["mezarlik", dk(-22, -12, -12, 0)], ["molozZ", serit(yol, 1.7)], ["tuglaZ", dk(-10, 9, -24.5, -20)]],
     agac: [["servi", ...P(-16, -6), 1.2], ["servi", ...P(16, 9), 1.2], ["servi", ...P(20, 2), 1], ["servi", ...P(-8, 19), 1.3], ["servi", ...P(3, 22), 1.35], ["servi", ...P(12, 18), 1.15], ["cinar", ...P(14, -3), 0.85], ["cinar", ...P(-18, 12), 0.95], ["cinar", ...P(8, 27), 1.05]],
-    vakit: "ogle", bakis: { u: [0.42, -0.9], e: 0.33, d: 50 }, yuru: [...P(-13.4, 8), 0, 0],
+    vakit: "ogle", yayDar: [-8, 8], bakis: { u: [0.42, -0.9], e: 0.33, d: 50 }, yuru: [...P(-13.4, 8), 0, 0],
     yap() {
       const g = S.h(0, 0) + 0.2, bey = renk("#f7f5ef"), O = { r: bey, uv: 0.5, kalin: 0.22 }, gri = renk("#9aa1a4"), L2 = (L, n, y, h, w = 1.05) => dizi(L, n, { w, y, h, t: "duz", ...pen, denizlik: true }, 0.6);
       // Türbe ve koridor kütlesi: beyaz ahşap kaplama, su yeşili doğramalar
@@ -93,7 +93,7 @@ export function yusa(S) {
     merkez: P(12.5, 0), yari: 12, on: v, duz: [34, 60], sil: (b) => b.d < 34, tepe: 6, dolu: [dk(-17, 0, -W, W), dk(-23, -17, -W, W), dk(3, U, W - 0.4, W), dk(0, U, -W, -W + 0.4), dk(U - 0.4, U, -W, W), dk(3.4, 21.6, -1.9, 1.9)],
     alan: [["kaldirimZ", dk(-26, 32, W, W + 8)], ["kaldirimZ", dk(0, U, -W, W)], ["kaldirimZ", dk(-32, -17, -9, 13)], ["cim", dk(-30, 34, W + 8, W + 15)]],
     agac: [["cinar", ...P(4.4, 0.6), 0.95], ["cinar", ...P(19.8, -0.4), 1], ["cinar", ...P(6, W + 11), 0.9], ["cam", ...P(-8, W + 11.5), 1.1], ["cam", ...P(20, W + 12), 1.05], ["servi", ...P(29, 3), 1], ["cam", ...P(12, -W - 4.5), 1.1], ["cinar", ...P(-2, -W - 5), 0.9]],
-    vakit: "sabah", bakis: { u: [0.93, -0.12], e: 0.62, d: 36 }, yuru: [...P(10.5, W + 6.6), ...P(1.4, W)], cicek: { p: dk(4, 21, -1.35, 1.35), n: 620, y: 0.72, renk: ["#8a3fa8", "#6f2f95", "#b06ac4", "#e9dff0", "#d9b23c"] },
+    vakit: "sabah", yayDar: [-14, 10], bakis: { u: [0.93, -0.12], e: 0.62, d: 36 }, yuru: [...P(10.5, W + 6.6), ...P(1.4, W)], cicek: { p: dk(4, 21, -1.35, 1.35), n: 620, y: 0.72, renk: ["#8a3fa8", "#6f2f95", "#b06ac4", "#e9dff0", "#d9b23c"] },
     yap() {
       const g = S.h(...P(4, 0)), kum = renk("#ead3a4"), bz = "#d9c79f", yes = "#2f7355", O2 = { r: kum, kalin: 0.45 }, dz = { t: "duz", c: bz, cm: "mermer", cg: 0.17, iz: "dokme", ir: "#23483b" };
       // Cami: sarımtırak kesme taş, sade dikdörtgen pencereler, kiremit çatı
@@ -125,7 +125,7 @@ export function yusa(S) {
 export function kirklar(S) {
   const p = ccw([[-17.5, 1.3], [-7.4, 6.1], [-1.1, -6.8], [-11.3, -11.7]]), u = [0.439, -0.898], n = [0.898, 0.439], on = [[-6.4, 6.5], [0.7, 9], [1.5, -5.2], [-0.2, -6.1]];
   return {
-    merkez: [-5.5, -1], yari: 8.6, on: n, duz: [16, 34], sil: (b) => b.d < 12, tepe: 7, dolu: [p], alan: [["kaldirimZ", ccw([[-8, 8.5], [3.5, 11], [4.5, -6.5], [-1, -9]])]], agac: [["cinar", 7, 12, 0.8], ["cinar", -13, 12, 0.9], ["cinar", 6, -10, 0.85], ["servi", -19, -4, 0.8]], vakit: "sabah", bakis: { u: [0.93, 0.36], e: 0.17, d: 27 }, yuru: [7.6, 3.6, -4.4, -0.4],
+    merkez: [-5.5, -1], yari: 8.6, on: n, duz: [16, 34], sil: (b) => b.d < 12, tepe: 7, dolu: [p], alan: [["kaldirimZ", ccw([[-8, 8.5], [3.5, 11], [4.5, -6.5], [-1, -9]])]], agac: [["cinar", 7, 12, 0.8], ["cinar", -13, 12, 0.9], ["cinar", 6, -10, 0.85], ["servi", -19, -4, 0.8]], vakit: "sabah", yayDar: [-12, 8], bakis: { u: [0.93, 0.36], e: 0.17, d: 27 }, yuru: [7.6, 3.6, -4.4, -0.4],
     yap() {
       const g = S.h(-4, 0) + 0.15, kh = "#5d3320", W = { w: 1.55, y: 0.85, h: 1.5, t: "duz", c: kh, cg: 0.08, iz: "lokma", ir: "#1c1c1c", ara: 0.24 }; temel(S, "moloz", p, g);
       // Doğal taş kaplama, üstte yeşil camlı basık kemerler, kahverengi doğrama
@@ -144,7 +144,7 @@ export function ziyad(S) {
   const hz = ccw([[8.2, 10.4], [19, 15.6], [14.6, 27.4], [1.4, 24], [2.6, 20.2]]);
   return {
     merkez: [10.2, 18.4], yari: 6.2, on: [0.45, -0.89], duz: [16, 34], sil: (b) => b.ad === "Bayezid-i Cedid Cami" || (b.d < 15 && b.A > 400), tepe: 8, dolu: [], alan: [["mezarlik", hz], ["kaldirimZ", ccw([[6.6, 9.6], [9.6, 10.8], [5.6, 19], [2.6, 19.4]])]], hepsi: true,
-    agac: [["servi", 17, 16.4, 0.95], ["servi", 14.8, 25.4, 1.1], ["cinar", 4.8, 23.6, 0.95], ["servi", 2.8, 22, 0.9], ["cinar", 19.4, 21, 0.8], ["cinar", -28.5, 16.8, 0.9]], vakit: "ogle", bakis: { u: [0.45, -0.89], e: 0.36, d: 40 }, hedefKay: [-7, -7], yuru: [17.6, -1.6, 0, 11], insanOto: 0,
+    agac: [["servi", 17, 16.4, 0.95], ["servi", 14.8, 25.4, 1.1], ["cinar", 4.8, 23.6, 0.95], ["servi", 2.8, 22, 0.9], ["cinar", 19.4, 21, 0.8], ["cinar", -28.5, 16.8, 0.9]], vakit: "ogle", yayDar: [-9, 5], bakis: { u: [0.45, -0.89], e: 0.36, d: 40 }, hedefKay: [-7, -7], yuru: [17.6, -1.6, 0, 11], insanOto: 0,
     insan: () => [[13.35, 11, "dua", "amca"], [14.5, 11.55, "bagli", "genc"], [7.1, 14.2, "dua", "hanim"], [7.75, 14.35, "dua", "kiz"], [6.3, 16, "dua", "carsafli"]].map(([x, y, d, k]) => [x, y, S.h(x, y), [10.2, 18.4], d, k]),
     yap() {
       const b = this.bina.p, g = S.h(-4, 3) + 0.1, koyu = renk("#5a4036"), kh = "#7a4a30"; temel(S, "moloz", b, g); const sokak = (a, c) => { const L = uz(a, c), n = [(c[1] - a[1]) / L, -(c[0] - a[0]) / L]; return n[0] * 0.45 + n[1] * -0.89 > 0.8; };

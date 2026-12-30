@@ -337,7 +337,7 @@ export class TurbeSahnesi {
     if (x >= 1) { this.gir = null; this.o.enabled = true; this.o.autoRotate = true; this.donHaber?.(true); }
   }
   /* ---- Etrafında dönüş: önü kapanan açılara girmeden ---- */
-  yorAlt(p) { const s = this.sehir; return Math.max(p.y, s.ham(p.x, -p.z) + 1.5 + (s.bina(p.x, -p.z) || 0)); } // kare() kamerayı bundan aşağı indirmez
+  yorAlt(p) { const s = this.sehir, kb = s.asil?.kamBos?.(p.x, -p.z); if (kb !== undefined) return Math.max(p.y, kb); return Math.max(p.y, s.ham(p.x, -p.z) + 1.5 + (s.bina(p.x, -p.z) || 0)); } // kare() kamerayı bundan aşağı indirmez
   yorungeKur(p, t) {
     const s = this.sehir; if (KENDI.has(s.t.id)) return; const o = this.o, v = p.clone(); v.y = this.yorAlt(v); v.sub(t); const R = Math.max(o.minDistance, Math.min(o.maxDistance, v.length())), f = Math.min(o.maxPolarAngle, Math.acos(v.y / v.length()));
     this.yorBirak(); this.yor = { t: t.clone(), a0: Math.atan2(v.x, v.z), b: 0, R, f, R0: R, f0: f, R1: R, f1: f, dik: this.k.aspect < 0.9, kap: [], n: 0, yon: 1, hiz: 0, aday: null, en: null, yay: null, kare: 0 };
@@ -437,7 +437,7 @@ export class TurbeSahnesi {
   kare() {
     const ham = this.saat.getDelta(), dt = Math.min(ham, 0.05); this.u.uT.value += dt; if (!this.kurulu) return;
     if (this.gir) this.girisAdim(dt); else if (this.kip === "yuru") this.yuruAdim(dt); else if (this.kip === "ziyaret") this.ziyaretAdim(dt);
-    else { this.donus(dt); this.o.update(dt); const s = this.sehir, p = this.k.position, z = s.ham(p.x, -p.z) + 1.5, b = s.bina(p.x, -p.z); if (p.y < z + (b || 0)) p.y = z + (b || 0); const T = this.o.target, d = Math.hypot(T.x, T.z); if (d > R * 0.7) { T.x *= (R * 0.7) / d; T.z *= (R * 0.7) / d; } }
+    else { this.donus(dt); this.o.update(dt); const s = this.sehir, p = this.k.position; p.y = this.yorAlt(p); const T = this.o.target, d = Math.hypot(T.x, T.z); if (d > R * 0.7) { T.x *= (R * 0.7) / d; T.z *= (R * 0.7) / d; } }
     this.icKontrol(dt); if (this.icBekle && !this.gir) this.icOrtam(); if (!this.icerde) this.bitkiler?.guncelle(this.k.position); this.canlandir(this.u.uT.value, dt); this.insan?.adim(dt, this.k.position); this.e.render(); const yo = this.yorCiz; this.yorCiz = this.yorOlc(ham);
     // Yavaş bilgisayarda çözünürlüğü kademeli düşür
     if (document.visibilityState === "visible" && ham < 0.5 && !yo) { const o = this.olc; o.n++; o.t += ham; if (o.t > 2.5) { const f = o.n / o.t; this.fps = f; if (f < 27 && this.cimenM?.count > 1800) this.cimenM.count >>= 1; else if (f < 27 && this.oran > 0.65) { this.oran = Math.max(0.65, this.oran * 0.8); this.boyut(); this.e.render(); } else if (f < 24 && this.sg.ao) this.sg.ao = false; else if (f < 24 && this.parla.enabled) this.parla.enabled = false; o.n = o.t = 0; } }
