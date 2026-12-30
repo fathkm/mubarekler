@@ -14,7 +14,7 @@ htCevre.hazirla = (S, o) => {
   o.dolu.push(ccw(CARSI.map((q) => Q(...q))), ccw([M(0, 0), M(CW, 0), M(CW, CH + 34), M(0, CH + 34)]), cok([[31.5, 0.5], [45.5, 0.5], [41, 17], [36, 17]]), dk(-39, -3, 18.5, 34));
   o.alan.push(["tasZ", dk(-27, 25.4, SOK + 0.4, 18.6)], ["cim", dk(14.6, 24.6, 3.2, 17.6)], ["mezarlik", dk(-26, 6.2, SOK + 0.8, -9.8)], ["cim", dk(8, 24.6, SOK + 0.8, -9.2)], ["kaldirimZ", dk(-3, 29, 19.6, 60)]);
   const h1 = [[-11, 36], [3, 28.4], [17, 36], [3, 43.6]]; o.havuz = h1; o.dolu.push(cok(h1)); o.alan.push(["cim", cok(h1.map(([a, b]) => [3 + (a - 3) * 1.35, 36 + (b - 36) * 1.35]))], ["kaldirimZ", cok(h1.map(([a, b]) => [3 + (a - 3) * 1.12, 36 + (b - 36) * 1.12]))]);
-  for (const [t, a, b, s] of [["cinar", 19.5, 9.5, 1.15], ["cinar", 20.5, -14.5, 1.05], ["cinar", -2.6, 17.6, 0.7], ["servi", -4, -17.6, 0.9], ["servi", -14, -17.4, 1], ["servi", -23, -14, 0.9], ["cinar", 12, -17, 0.8], ["cinar", 22, 44, 0.8], ["cinar", 24, 30, 0.75], ["cinar", -14, 47, 0.8], ["cinar", 30, 27, 0.7]]) o.agac.push([t, ...P(a, b), s]);
+  for (const [t, a, b, s] of [["cinar", 15.5, 16.6, 0.8], ["cinar", 16.5, -16.4, 0.75], ["cinar", -2.6, 17.6, 0.7], ["servi", -4, -17.6, 0.9], ["servi", -14, -17.4, 1], ["servi", -23, -14, 0.9], ["cinar", 12, -17, 0.8], ["cinar", 22, 44, 0.8], ["cinar", 24, 30, 0.75], ["cinar", -14, 47, 0.8], ["cinar", 30, 27, 0.7]]) o.agac.push([t, ...P(a, b), s]);
 };
 
 function kur(S, o) {
