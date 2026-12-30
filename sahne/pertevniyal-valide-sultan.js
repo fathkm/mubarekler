@@ -22,7 +22,7 @@ export function pertevniyal(S) {
   const f = (AZ * PI) / 180, C = [0.2 + Math.sin(f) * 4.6, 8.8 + Math.cos(f) * 4.6], X = eksen(S, C, AZ, [12, 14], 0.1), { P, ab, W, g, hat, Q, pol, n: n0, t: t0 } = X, cep = !!S.cep;
   const GOV = [[-KW, ARK], [KW, ARK], [KW, KB], [W2, KB], [W2, 0], [-W2, 0], [-W2, KB], [-KW, KB]];
   const o = sahneO(S, X, {
-    yari: 7, tepe: 8.2, icMalzeme: () => pvMalzeme(cep), icKat: g, merkez: P(0, -2.6), hedefKay: [n0[0] * 1.6, n0[1] * 1.6], bakisAyar: { u: 0.12, e: 0.03, d: 13.4, dik: { s: 0.08, e: 0.06, d: 21 } }, yayDar: [-11, 9], vakit: "sabah",
+    yari: 7, tepe: 8.2, icMalzeme: () => pvMalzeme(cep), icKat: g, merkez: P(0, -2.6), hedefKay: [n0[0] * 1.6, n0[1] * 1.6], bakisAyar: { u: 0.12, e: 0.03, d: 13.4, dik: { s: 0.08, e: 0.06, d: 21 } }, yayDar: [-8, 8], vakit: "sabah",
     serbest: (x, y) => { const [a, b] = ab(x, y); if ((Math.abs(a) < KW + 0.35 && b > ARK - 0.35 && b < KB + 0.35) || (Math.abs(a) < W2 + 0.35 && b <= 0.35 && b > KB)) return false; if (b > 0.35 && b < 14 && a > (b > 5.4 ? -1.6 : -4.4) && a < 2.3) return true; return undefined; },
     dolu: [Q(-KW, KW, ARK, KB), Q(-W2, W2, KB, 0)], sil: (b) => { const [a, c] = ab(...b.m); return b.tur === "no" || (b.A > 1500 && Math.hypot(a, c) < 90) || (Math.abs(a) < 13 && c > -12 && c < 18); },
     alan: [["cimen", Q(-12, 13, -13, 16)]], agac: [["cinar", ...P(-3.6, -13), 1.15], ["cinar", ...P(2.4, -14.5), 1.0], ["cinar", ...P(-9.6, -7), 0.7], ["cinar", ...P(-14, 9), 0.75]], yuru: [...P(0, 11), ...P(0, 2.4)]

@@ -31,7 +31,7 @@ export function casnigirOsmanAga(S) {
   const X = eksen(S, [2.7, 4.45], 247.5, [12, 12], 0.32), { P, ab, W: V, g, hat, pol, t } = X, cep = !!S.cep, Z0 = -0.27;
   const o = sahneO(S, X, {
     yari: 4.6, tepe: 7.45, vakit: "ogle", icMalzeme: () => aMalzeme("co", S.cep, 1600, () => ({ coKitabe: levhaM(kitabeT(), S.cep, { roughness: 0.8 }), coYaprak: Mt({ roughness: 0.75, side: 2 }), coKabuk: isle(Mt({ map: duzT(), roughness: 1 }), "ahsap", { uv: [2, 2], guc: 1, kabart: 1.6, doy: 0.1 }) })), icKat: g,
-    hedefKay: [X.n[0] * 2.2, X.n[1] * 2.2], bakisAyar: { u: 0.05, e: 0.045, d: 11.2, dik: { s: 0.05, e: 0.07, d: 13.5 } }, yayDar: [-7, 16], yama: { m: P(0, 3), y: 15 },
+    hedefKay: [X.n[0] * 2.2, X.n[1] * 2.2], bakisAyar: { u: 0.05, e: 0.045, d: 11.2, dik: { s: 0.05, e: 0.07, d: 13.5 } }, yayDar: [-1, 3], yama: { m: P(0, 3), y: 15 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 8), Math.max(0, -5 - b, b - 13)); return g + Z0 - 0.03 + (h - g - Z0 + 0.03) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < HY + 0.4 && b < HY + 0.4 && b > -HY - 0.4) return false; if (a < -3.6 && b > HY && b < 6.4) return false; if (Math.hypot(a + 4.0, b - 7.0) < 0.7) return false; return a > -4.4 && a < 6 && b < 13 && b > HY ? true : undefined; },
     dolu: [pol([[-HY, HY], [HY, HY], [HY, -HY], [-HY, -HY]]), pol(APT)], sil: (b) => Math.hypot(b.m[0] - 2.7, b.m[1] - 4.45) < 1.6 || Math.hypot(b.m[0] + 9.8, b.m[1] - 3.2) < 2, alan: [["toprak", pol([[-5.5, 13], [7, 13], [7, HY], [-5.5, HY]])]], agac: [], yuru: [...P(0.3, 11), ...P(0.2, 6.5)]

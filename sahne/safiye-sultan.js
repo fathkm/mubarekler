@@ -22,7 +22,7 @@ export function safiyeSultan(S) {
   // Revak ekseni: q kapı yüzünden dışa, t kapıya bakanın sağına
   const rv = (q, t) => [s2 * (A + q) + s2 * t, s2 * (A + q) - s2 * t], RP = (q, t) => P(...rv(q, t));
   const o = sahneO(S, X, {
-    yari: 7.2, tepe: 9.6, vakit: "sabah", icKat: g, icMalzeme: () => sfMalzeme(S.cep), hedefKay: P(1.5, 2.2), bakisAyar: { u: 0.0, e: 0.05, d: 15.5, dik: { s: 0.02, e: 0.09, d: 24 } }, yayDar: [-9, 12],
+    yari: 7.2, tepe: 9.6, vakit: "sabah", icKat: g, icMalzeme: () => sfMalzeme(S.cep), hedefKay: P(1.5, 2.2), bakisAyar: { u: 0.0, e: 0.05, d: 15.5, dik: { s: 0.02, e: 0.09, d: 24 } }, yayDar: [-8, 8],
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.max(Math.abs(a), Math.abs(b), (Math.abs(a) + Math.abs(b)) * s2) < A + 0.5) return false; const q = (a + b) * s2 - A, t = (a - b) * s2; return q > -1 && q < L1 + 0.6 && Math.abs(t) < RW + 0.5 ? false : undefined; }, dolu: [cokgen(8, A + 0.3, AZ), [[0, -RW], [L1, -RW], [L1, RW], [0, RW]].map((v) => RP(...v)), X.pol([[3, 6.8], [2.8, 7.5], [0, 9.1], [-3.8, 9.1], [-4.9, 3.8], [0, 3]])],
     sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(a, c) < 6 || Math.hypot(a - 9.7, c + 14.5) < 5; }, alan: [["andezitZ", X.pol([[-13, 8.9], [-3.7, 8.9], [0, 8.9], [2.7, 7.3], [4.4, 7.6], [8.2, 3.6], [13, 7], [13, 15], [-13, 15]])], ["tasZ", X.pol([[-13, 8.9], [-3.7, 8.9], [-4.8, 3.8], [-4.2, -5], [-13, -5]])]],
     agac: [["cinar", ...P(-9.5, -7.5), 0.9]], yuru: [...P(-11, 12.4), ...P(10.5, 12.0)]

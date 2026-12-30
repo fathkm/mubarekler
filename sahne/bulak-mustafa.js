@@ -21,7 +21,7 @@ export function bulakMustafa(S) {
   const kot = (a, b) => (b > DV - 0.4 ? SK : CK);
   const kos = (q) => Array.from({ length: 8 }, (_, i) => { const f = ((i - 0.5) * PI) / 4, k = q / Math.cos(PI / 8); return [k * Math.sin(f), k * Math.cos(f)]; });
   const o = sahneO(S, X, {
-    yari: 6, tepe: 6.2, vakit: "ogle", icMalzeme: () => bmMalzeme(S.cep), icKat: g + HD, merkez: X.C, hedefKay: [X.n[0] * 1.6, X.n[1] * 1.6], bakisAyar: { u: -0.16, e: 0.09, d: 12.6, dik: { s: -0.1, e: 0.07, d: 14 } }, yayDar: [-9, 20], yama: { m: P(0, 0), y: 14 },
+    yari: 6, tepe: 6.2, vakit: "ogle", icMalzeme: () => bmMalzeme(S.cep), icKat: g + HD, merkez: X.C, hedefKay: [X.n[0] * 1.6, X.n[1] * 1.6], bakisAyar: { u: -0.16, e: 0.09, d: 12.6, dik: { s: -0.1, e: 0.07, d: 14 } }, yayDar: [-4, 8], yama: { m: P(0, 0), y: 14 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 9), Math.max(0, -6 - b, b - 14)), z = g + kot(a, b) - 0.14; return z + (h - z) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < 9 && b < DV + 0.35 && b > -8) return false; if (Math.abs(a) < 9 && b < 14) return true; return undefined; },
     dolu: [pol(kos(A + 0.2)), Q(-9, 9, DV - 0.5, DV + 0.12), Q(-2.8, -2.2, 2, DV)], sil: (b) => { const [a, c] = ab(...b.m); return Math.abs(a) < 9 && c > -7 && c < 18; }, alan: [["tasZ", Q(-9, 9, DV, 14)]], agac: [], yuru: [...P(-3.4, 8.6), ...P(-0.6, 6.4)]

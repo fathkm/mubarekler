@@ -22,7 +22,7 @@ const BANT = [[1.14, 1.44], [2.45, 2.74], [3.74, 3.99], [5.05, 5.34]];
 export function sariGazi(S) {
   const X = eksen(S, [0, 0], AZ, [7, 7], 0.12), { ab, W, P, g } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 6, tepe: 11.2, vakit: "ogle", icKat: g, icMalzeme: () => sgMalzeme(S.cep), hedefKay: P(0, 0.4), bakisAyar: { u: 0.02, e: 0.06, d: 17, dik: { s: 0.02, e: 0.1, d: 26 } }, yayDar: [-14, 16],
+    yari: 6, tepe: 11.2, vakit: "ogle", icKat: g, icMalzeme: () => sgMalzeme(S.cep), hedefKay: P(0, 0.4), bakisAyar: { u: 0.02, e: 0.06, d: 17, dik: { s: 0.02, e: 0.1, d: 26 } }, yayDar: [-5, 8],
     serbest: (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < A + 0.4 && Math.abs(b) < B + 0.4 ? false : undefined; }, dolu: [X.pol([[-A, -B], [A, -B], [A, B], [-A, B]])],
     sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(a, c) < 3.5; }, alan: [["cim", X.pol([[-9, -8], [9.5, -8], [9.5, 11], [-9, 11]])], ["tasZ", X.pol([[9.5, -9], [13, -9], [13, 13], [9.5, 13]])]],
     agac: [["cam", ...P(-13.5, -13), 1.0]], yuru: [...P(-12, 9.5), ...P(9, 9.5)]

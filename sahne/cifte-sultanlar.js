@@ -30,7 +30,7 @@ export function cifteSultanlar(S) {
   const X0 = eksen(S, C0, AZ, [12, 12], so.g - S.ham(...C0)), g = X0.g, P = (a, b) => X0.P(a * K, b * K), V = (a, b, h) => X0.W(a * K, b * K, h * K), ab = (x, y) => X0.ab(x, y).map((v) => v / K), X = { ...X0 }, Q = (a0, a1, b0, b1) => X0.Q(a0 * K, a1 * K, b0 * K, b1 * K);
   const hat = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), d = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], M = (u, h, z = 0) => V(p[0] + d[0] * u - d[1] * z, p[1] + d[1] * u + d[0] * z, h); M.l = l; return M; };
   const o = sahneO(S, X, {
-    merkez: OR, yari: 5.5, tepe: 6.9, vakit: "aksam", icMalzeme: () => ({ ...smbMalzeme(cep), ...csMalzeme(cep) }), icKat: g, hedefKay: [0, 0], bakisAyar: { u: 0.34, e: 0.06, d: 11.4, dik: { s: 0.22, e: 0.1, d: 16 } }, yayDar: [-14, 14], yama: { m: P(-3, 3), y: 26 },
+    merkez: OR, yari: 5.5, tepe: 6.9, vakit: "aksam", icMalzeme: () => ({ ...smbMalzeme(cep), ...csMalzeme(cep) }), icKat: g, hedefKay: [0, 0], bakisAyar: { u: 0.34, e: 0.06, d: 11.4, dik: { s: 0.22, e: 0.1, d: 16 } }, yayDar: [-8, 8], yama: { m: P(-3, 3), y: 26 },
     yer: (x, y, h) => { const X1 = x - 21.6, Y1 = y - 29.8, u = X1 * 0.475 - Y1 * 0.88, v = -X1 * 0.88 - Y1 * 0.475, d = Math.hypot(Math.max(0, -5 - u, u - 26), Math.max(0, -18 - v, v - 24)), z = g - 0.06; return z + (h - z) * yum(0, 10, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < 2.9 && Math.abs(b + BB) < 2.9 && Math.abs(a) + Math.abs(b + BB) < 4.4) return false; const s = so.serbest(x, y); if (s === false) return false; if (Math.abs(a) < 12 && b < 14 && b > -8) return true; return undefined; },
     dolu: [...so.dolu, Q(-2.7, 2.7, -4.55, 0.85)], sil: (b) => so.sil(b) || Math.hypot(b.m[0] - OR[0], b.m[1] - OR[1]) < 7,

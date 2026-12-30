@@ -25,7 +25,7 @@ const mnMalzeme = (cep) => bcMalzeme("mn", cep, 1883, { mermer: { koyu: 0.17, eg
 export function mahmudNedim(S) {
   const X = eksen(S, C0, AZ, [13, 14], 0.06), { P, ab, W, g, hat, pol, Q } = X, cep = !!S.cep, V = (a, b, h) => W(a, b, h);
   const o = sahneO(S, X, {
-    yari: 5, tepe: 9, vakit: "sabah", icMalzeme: () => mnMalzeme(cep), icKat: g, merkez: P(0, -3.2), hedefKay: [n0[0] * 1.6, n0[1] * 1.6], bakisAyar: { u: -0.2, e: 0.08, d: 13.5, dik: { s: -0.12, e: 0.1, d: 19 } }, yayDar: [-14, 14], yama: { m: P(0, 5), y: 18 },
+    yari: 5, tepe: 9, vakit: "sabah", icMalzeme: () => mnMalzeme(cep), icKat: g, merkez: P(0, -3.2), hedefKay: [n0[0] * 1.6, n0[1] * 1.6], bakisAyar: { u: -0.2, e: 0.08, d: 13.5, dik: { s: -0.12, e: 0.1, d: 19 } }, yayDar: [-5, 8], yama: { m: P(0, 5), y: 18 },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < 3.5 && b < 0.6 && b > -7.4) return false; if (b < 0.4 && b > -13 && (a < -5 || a > 7)) return false; if (b < -10.5 && b > -16) return false; if (Math.abs(a) < 14 && b < 20 && b > -10) return true; return undefined; },
     dolu: [Q(-3, 3, -6.6, 0.25), Q(-16, -5.4, -14, -0.6), Q(7.7, 18, -14, 5), Q(-6, 9, -18, -11.6)], sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(...b.m) < 7 || (Math.abs(a) < 22 && c > -34 && c < 6); },
     alan: [["tasZ", Q(-13, 13, -12, 14)]], agac: [], yuru: [...P(-2, 9), ...P(0, 2)]

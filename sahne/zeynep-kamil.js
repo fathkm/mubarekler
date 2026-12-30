@@ -27,7 +27,7 @@ export function zeynepKamil(S) {
   const yer = (x, y, h) => { const d = Math.max(0, Math.hypot(x - C[0], y - C[1]) - 13), t = Math.min(1, d / 7); return g - 0.03 + (h - g + 0.03) * t * t * (3 - 2 * t); };
   const ic = (x, y) => { const d = [x - C[0], y - C[1]]; return [d[0] * ea[0] + d[1] * ea[1], d[0] * eb[0] + d[1] * eb[1]]; };
   const o = {
-    C, g, W: (x, y, h) => [x, y, g + h], F, T: (x, y) => [x, y], merkez: C, yari: 5, on: yonV(AZ + 14), tepe: 8.6, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + F, icMerkez: C, icMalzeme: () => zykMalzeme(S.cep), icCanli: (K, s) => zykCanli(o, S, K, s), yama: { m: C, y: 15 }, yayDar: [-12, 10], yer,
+    C, g, W: (x, y, h) => [x, y, g + h], F, T: (x, y) => [x, y], merkez: C, yari: 5, on: yonV(AZ + 14), tepe: 8.6, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + F, icMerkez: C, icMalzeme: () => zykMalzeme(S.cep), icCanli: (K, s) => zykCanli(o, S, K, s), yama: { m: C, y: 15 }, yayDar: [-7, 9], yer,
     serbest: (x, y) => { const [a, b] = ic(x, y), m = Math.max(Math.abs(a), Math.abs(b), (Math.abs(a) + Math.abs(b)) * 0.7071); if (m < 2.4) return !(b < 0.95 && Math.abs(a) < 1.9); if (b > 2.4 && b < 5 && Math.abs(a) < 0.4) return true; if (Math.max(Math.abs(a), Math.abs(b)) < 3.5) return false; return undefined; },
     dolu: [POL], sil: (b) => { const [a, q] = ic(...b.m); return Math.hypot(a, q) < 6 || b.p.some(([x, y]) => { const [u, v] = ic(x, y); return Math.abs(u) < 4 && Math.abs(v) < 4; }); },
     alan: [["cim", [Q(5.4, -14), Q(14, -14), Q(14, 14), Q(5.4, 14)]], ["cim", [Q(-14, -14), Q(3, -14), Q(3, -6.6), Q(-14, -6.6)]], ["tasZ", [Q(-6, -6.4), Q(5.2, -6.4), Q(5.2, 7), Q(-6, 7)]]],

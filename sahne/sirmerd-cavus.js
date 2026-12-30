@@ -27,7 +27,7 @@ export function sirmerdCavus(S) {
   const X = eksen(S, [0, 0], 332, [13, 13], 0.06), { P, ab, W: V, g, hat, pol, t } = X, cep = !!S.cep, CAMI = [[-10.5, 3.1], [-19, 4.5], [-22, -9.5], [-34, 4], [-6.6, 24.8]];
   const o = sahneO(S, X, {
     yari: 2.6, tepe: 6.6, vakit: "ogle", icMalzeme: () => aMalzeme("sc", S.cep, 1520, (Y) => ({ ...tasYuz("sc", S.cep), ...surgunM("sc"), scBeton: isle(Mt({ map: doku(Y(taneT(1541, "#b7b1a7", ["rgba(70,64,58,.35)", "rgba(240,234,222,.4)", "rgba(120,104,88,.35)"])), { tam: true }), roughness: 0.97 }), "puruzlu", { uv: [4, 4], guc: 0.3, kabart: 0.6, doy: 0.04 }) })), icKat: g,
-    hedefKay: [0, 0], bakisAyar: { u: -0.6, e: 0.03, d: 10.6, dik: { s: -0.6, e: 0.06, d: 15 } }, yayDar: [-28, 30], yama: { m: P(0, 1), y: 18 },
+    hedefKay: [0, 0], bakisAyar: { u: -0.6, e: 0.03, d: 10.6, dik: { s: -0.6, e: 0.06, d: 15 } }, yayDar: [-5, 6], yama: { m: P(0, 1), y: 18 },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.max(Math.abs(a), Math.abs(b)) < 2.35) { const p = Math.abs(a), q = Math.abs(b); return !(p > IC - 0.3 && q > IC - 0.3) && !(p < 1.35 && q > 0.25 && q < 1.65); } if (b < -1.4 - Math.max(0, 3.4 - a) * 1.55 || (a > 3.3 && b < 0)) return false; return a > -10 && a < 9 && b < 15 ? true : undefined; },
     dolu: [pol([[-HY, HY], [HY, HY], [HY, -HY], [-HY, -HY]])], alan: [["tasZ", pol([[-9, 14], [9, 14], [9, -1], [3.4, -1.8], [-0.4, -8], [-9, -9.6]])]], agac: [], yuru: [...P(-2, 9), ...P(-3, 4)]
   });

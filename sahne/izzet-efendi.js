@@ -20,7 +20,7 @@ const ustH = (d) => 4.95 + 0.18 * Math.min(0, d + 0.1); // yan duvarların arkay
 export function izzetEfendi(S) {
   const X = eksen(S, C0, AZ, [14, 14], 0.5), { P, ab, W, g, Q, hat } = X, cep = !!S.cep, gz = g + IZ_H, V = (u, d, h) => W(IZ_A + u, d, h + IZ_H);
   const o = sahneO(S, X, {
-    yari: 5, tepe: 5.9, vakit: "sabah", icMalzeme: () => hhMalzeme(S.cep), icKat: gz, merkez: P(IZ_A, -1.5), hedefKay: [X.n[0] * 1.5, X.n[1] * 1.5], bakisAyar: { u: -0.2, e: 0.1, d: 8.6, dik: { s: -0.12, e: 0.12, d: 13 } }, yayDar: [-22, 6], yama: { m: P(IZ_A - 3, 1), y: 19 },
+    yari: 5, tepe: 5.9, vakit: "sabah", icMalzeme: () => hhMalzeme(S.cep), icKat: gz, merkez: P(IZ_A, -1.5), hedefKay: [X.n[0] * 1.5, X.n[1] * 1.5], bakisAyar: { u: -0.2, e: 0.1, d: 8.6, dik: { s: -0.12, e: 0.12, d: 13 } }, yayDar: [-8, 6], yama: { m: P(IZ_A - 3, 1), y: 19 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -10 - a, a - 27), Math.max(0, -13 - b, b - 9)), z = g + kaldKot(a) - 0.16; return z + (h - z) * yum(0, 12, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y), u = a - IZ_A; if (u > -0.5 && u < 1.15 && b < -1.0 && b > -1.6) return true; if (a > -10 && a < 27 && b < (Math.abs(u) < 0.85 ? 0.95 : 0.6) && b > -18) return false; if (a > -10 && a < 27 && b < 6.2) return true; if (a > -10 && a < 27 && b < 12) return false; return undefined; },
     dolu: [Q(IZ_A - 2.3, IZ_A + 2.3, -7, 0), Q(-6.6, 6.6, -4.7, 0), Q(-15, -6.6, -14, 0.3), Q(IZ_A + 2.3, 27, -14, 0.1)], sil: (b) => { const [a, c] = ab(...b.m); return a > -16 && a < 48 && c > -14 && c < 26; }, alan: [["tasZ", Q(-16, 27, -0.2, 8)]], agac: [], yuru: [...P(IZ_A - 5, 4.6), ...P(IZ_A - 0.4, 2.2)]

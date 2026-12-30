@@ -19,7 +19,7 @@ const W0 = 2.55, B1 = -0.99, B0 = -6.09, HD = 4.78, PW = 1.433; // duvarÄ±n yarÄ
 export function ahmedCevad(S) {
   const X = eksen(S, C0, AZ, [9, 11], 0.06), { P, ab, W, g, hat, Q } = X, cep = !!S.cep, V = (a, b, h) => W(a, b, h);
   const o = sahneO(S, X, {
-    yari: 5, tepe: 6.6, vakit: "aksam", icMalzeme: () => acMalzeme(cep), icKat: g + F, icMerkez: P(0, OB), icCanli: (K, s) => acCanli(o, S, K, s), merkez: P(0, -2.4), hedefKay: [n0[0] * 1.6, n0[1] * 1.6], bakisAyar: { u: 0.1, e: 0.09, d: 9.6, dik: { s: 0.05, e: 0.1, d: 13 } }, yayDar: [-14, 14], yama: { m: P(0, 3), y: 16 },
+    yari: 5, tepe: 6.6, vakit: "aksam", icMalzeme: () => acMalzeme(cep), icKat: g + F, icMerkez: P(0, OB), icCanli: (K, s) => acCanli(o, S, K, s), merkez: P(0, -2.4), hedefKay: [n0[0] * 1.6, n0[1] * 1.6], bakisAyar: { u: 0.1, e: 0.09, d: 9.6, dik: { s: 0.05, e: 0.1, d: 13 } }, yayDar: [-8, 8], yama: { m: P(0, 3), y: 16 },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < 1.7 && b > -0.9 && b < 0.5) return false; if (Math.abs(a) < 2.9 && b <= -0.8 && b > -6.5) return false; if (a < -3.8 && b < 4 && b > -20) return false; if (a > 2.6 && b < -1.2 && b > -20 && a < 14) return false; if (Math.abs(a) < 9 && b < 12 && b > -8) return true; return undefined; },
     dolu: [Q(-W0, W0, B0, B1), Q(-1.5, 1.5, -1, 0.05), Q(-14, -5.8, -17, -2.5), Q(-0.4, 14, -19, -9)], sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(...b.m) < 7 || (a > -15 && a < 17 && c > -21 && c < 11); },
     alan: [["tasZ", Q(-8, 10, -9, 9.5)]], agac: [], yuru: [...P(0.6, 6), ...P(0, 1.2)]

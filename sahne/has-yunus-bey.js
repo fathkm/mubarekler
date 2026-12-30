@@ -25,7 +25,7 @@ const hyMalzeme = (cep) => eMalzeme("hyb", cep, 1952, (Y) => ({ hybYarik: saydam
 export function hasYunusBey(S) {
   const X = eksen(S, [2.4, 2.0], AZ, [10, 9], 0.06), { P, ab, W, g, hat, Q, n: n0, t: t0 } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 4.5, tepe: 5.2, icMalzeme: () => hyMalzeme(cep), icKat: g, merkez: P(2.1, -0.6), hedefKay: [n0[0] * 0.6, n0[1] * 0.6], bakisAyar: { u: -0.12, e: 0.02, d: 8.4, dik: { s: -0.05, e: 0.04, d: 11.5 } }, yayDar: [-22, 14], vakit: "ogle",
+    yari: 4.5, tepe: 5.2, icMalzeme: () => hyMalzeme(cep), icKat: g, merkez: P(2.1, -0.6), hedefKay: [n0[0] * 0.6, n0[1] * 0.6], bakisAyar: { u: -0.12, e: 0.02, d: 8.4, dik: { s: -0.05, e: 0.04, d: 11.5 } }, yayDar: [-8, 8], vakit: "ogle",
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b < 1.75 && b > -8 && a > -5 && a < 8) return a > 3.25 && a < 4.1 && b > 0.35; if (b >= 1.75 && b < 11 && a > -7 && a < 9) return true; return undefined; },
     dolu: [Q(-0.6, L, -5.5, 0), Q(-0.6, 2.95, 1.5, 1.8)], sil: (b) => { const [a, c] = ab(...b.m); return a > -5 && a < 8.5 && c > -6 && c < 2; },
     alan: [["tasZ", Q(-7, 9, 0, 9)]], yuru: [...P(0.5, 6), ...P(3.5, 2.6)]

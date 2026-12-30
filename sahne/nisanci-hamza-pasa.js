@@ -22,7 +22,7 @@ export function nisanciHamzaPasa(S) {
   const X = eksen(S, [0, 0], 250, [11, 11], 0.14), { P, ab, W: V, g, hat, pol, t } = X, cep = !!S.cep, alti = (q) => Array.from({ length: 6 }, (_, k) => kose(q, k));
   const o = sahneO(S, X, {
     yari: 2.2, tepe: 4.5, vakit: "ogle", icMalzeme: () => aMalzeme("nh", S.cep, 1606, (Y, m) => ({ nhGranit: m(taneT(1607, "#f1eee9", ["rgba(96,86,82,.13)", "rgba(255,255,255,.3)", "rgba(150,118,110,.12)"], 90000, 1.5), 0.2, "puruzlu", 0.85), nhYaprak: Mt({ roughness: 0.75, side: 2 }), nhToprak: isle(Mt({ roughness: 1 }), "toprak", { uv: [2, 2], guc: 0.7, kabart: 1, doy: 0.1 }) })), icKat: g,
-    hedefKay: [0, 0], bakisAyar: { u: 0.16, e: 0.04, d: 7.9, dik: { s: 0.16, e: 0.05, d: 9.6 } }, yayDar: [-38, 38], yama: { m: P(0, 1), y: 11 },
+    hedefKay: [0, 0], bakisAyar: { u: 0.16, e: 0.04, d: 7.9, dik: { s: 0.16, e: 0.05, d: 9.6 } }, yayDar: [-7, 7], yama: { m: P(0, 1), y: 11 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.max(0, Math.hypot(a, b - 1) - 8); return g + Z0 - 0.04 + (h - g - Z0 + 0.04) * yum(0, 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.hypot(a, b) < 2.35) return false; return b > 2.3 && b < 9 && Math.abs(a) < 5 ? true : b > -9 && Math.abs(a) < 8 && b < 2.3 ? false : undefined; },
     dolu: [pol(alti(RG))], sil: (b) => Math.hypot(...b.m) < 5, alan: [["toprak", pol([[-9, 0.7], [9, 0.7], [9, -9], [-9, -9]])], ["tasZ", pol([[-4.7, 10], [4.7, 10], [4.7, 0.7], [-4.7, 0.7]])]], agac: [], yuru: [...P(1.5, 7), ...P(0.6, 4.5)]

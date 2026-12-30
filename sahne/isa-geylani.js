@@ -34,7 +34,7 @@ const igMalzeme = (cep) => bcMalzeme("ig", cep, 1209, { mermer: { koyu: 0.12, eg
 export function isaGeylani(S) {
   const X = eksen(S, C0, AZ, [10, 11], 1.0), { P, ab, W, g, hat, Q } = X, cep = !!S.cep, V = (a, b, h) => W(a, b, h);
   const o = sahneO(S, X, {
-    yari: 5.5, tepe: 6.4, vakit: "ogle", icMalzeme: () => igMalzeme(cep), icKat: g, merkez: P(0.1, -2), hedefKay: [n0[0] * 1.5, n0[1] * 1.5], bakisAyar: { u: 0.26, e: 0.06, d: 10.2, dik: { s: 0.22, e: 0.08, d: 13.5 } }, yayDar: [-14, 14], yama: { m: P(0, 2), y: 17 },
+    yari: 5.5, tepe: 6.4, vakit: "ogle", icMalzeme: () => igMalzeme(cep), icKat: g, merkez: P(0.1, -2), hedefKay: [n0[0] * 1.5, n0[1] * 1.5], bakisAyar: { u: 0.26, e: 0.06, d: 10.2, dik: { s: 0.22, e: 0.08, d: 13.5 } }, yayDar: [-8, 4], yama: { m: P(0, 2), y: 17 },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -2.8 && a < 3.1 && b < 1.8 && b > -7) return false; if (a > 2.9 && b < 1.7) return false; if (a < -2.5 && b < 0.5) return false; if (Math.abs(a) < 10 && b < 13 && b > -8) return true; return undefined; },
     dolu: [Q(AL, AR, BA, 0), Q(-1.3, 2.9, 0, 1.6)], sil: (b) => { const [a, c] = ab(...b.m); return a > -3.2 && a < 3.4 && c > -7.5 && c < 2; },
     alan: [["tasZ", Q(-9, 8, 1.4, 12)], ["toprak", Q(-12, -2.9, -9, 0)], ["toprak", Q(3, 11, -9, 1.4)]], agac: [["cinar", ...P(-6.2, -4.6), 0.42], ["cinar", ...P(-9.5, -2.8), 0.4], ["cinar", ...P(4.9, -6.6), 0.8], ["cinar", ...P(-4.6, -9.5), 0.5]], yuru: [...P(1.6, 6.5), ...P(-3, 2.6)]

@@ -24,7 +24,7 @@ const nmMalzeme = (cep) => eMalzeme("nm", cep, 1592, (Y) => ({ nmYarik: saydam(a
 export function nalinciMimi(S) {
   const X = eksen(S, [6.1, 2.3], AZ, [13, 11], 0.05), { P, ab, W, g, hat, pol, Q, n: n0, t: t0 } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 5, tepe: 7.4, icMalzeme: () => nmMalzeme(S.cep), icKat: g, merkez: P(2.6, -2.4), hedefKay: [t0[0] * 0.7 + n0[0] * 2.2, t0[1] * 0.7 + n0[1] * 2.2], bakisAyar: { u: 0.2, e: 0.02, d: 9.2, dik: { s: 0.1, e: 0.05, d: 14 } }, yayDar: [-14, 18], vakit: "sabah",
+    yari: 5, tepe: 7.4, icMalzeme: () => nmMalzeme(S.cep), icKat: g, merkez: P(2.6, -2.4), hedefKay: [t0[0] * 0.7 + n0[0] * 2.2, t0[1] * 0.7 + n0[1] * 2.2], bakisAyar: { u: 0.2, e: 0.02, d: 9.2, dik: { s: 0.1, e: 0.05, d: 14 } }, yayDar: [-8, 8], vakit: "sabah",
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b > -7 && b < 0.4 && a > -13 && a < 14) return false; if (b >= 0.4 && b < 9 && a > -9 && a < 11) return true; return undefined; },
     dolu: [Q(0, EN, BOY, 0), Q(EN, KS, -0.4, 0), Q(-9, 0, -0.5, 0)], sil: (b) => { const [a, c] = ab(...b.m); return (a > -2 && a < 18 && c > -9 && c < 2) || (a < -4 && a > -15 && c < 0 && c > -14 && Math.hypot(b.m[0] - 11.6, b.m[1] + 12) < 3); },
     alan: [["tasZ", Q(-10, 11, 0, 8)]], yuru: [...P(4.5, 7), ...P(2.6, 0.9)]

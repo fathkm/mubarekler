@@ -34,7 +34,7 @@ const hsMalzeme = (cep) => eMalzeme("hsd", cep, 667, (Y) => {
 export function huseyinSadik(S) {
   const X = eksen(S, [1.34, 0.69], AZ, [9, 8], 0.05), { P, ab, W, g, hat, Q, n: n0, t: t0 } = X;
   const o = sahneO(S, X, {
-    yari: 5, tepe: 5.4, icMalzeme: () => hsMalzeme(S.cep), icKat: g, merkez: P(2.7, -1.2), hedefKay: [t0[0] * -0.4 + n0[0] * 0.7, t0[1] * -0.4 + n0[1] * 0.7], bakisAyar: { u: -1.5, e: 0.03, d: 9.2, dik: { s: -1.7, e: 0.05, d: 10 } }, yayDar: [-14, 12], vakit: "sabah",
+    yari: 5, tepe: 5.4, icMalzeme: () => hsMalzeme(S.cep), icKat: g, merkez: P(2.7, -1.2), hedefKay: [t0[0] * -0.4 + n0[0] * 0.7, t0[1] * -0.4 + n0[1] * 0.7], bakisAyar: { u: -1.5, e: 0.03, d: 9.2, dik: { s: -1.7, e: 0.05, d: 10 } }, yayDar: [-8, 8], vakit: "sabah",
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.6 && a < 7 && b > -4.2 && b < 1.6) return false; if (a > 4.3 && a < 6.8 && b > 1.2 && b < 2.6) return false; if ((a > -9 && a <= -0.6 && b > -5 && b < 5.2) || (a > -0.7 && a < 6.4 && b > 1.6 && b < 4.7)) return true; return undefined; },
     dolu: [Q(0, L, -EN, 0), Q(4.45, 6.6, 1.45, 2.35)], sil: () => false, alan: [["tasZ", Q(-5, 9, -4, 5)]], yuru: [...P(-4.5, 3), ...P(3.6, 2.2), ...P(5.2, 0.8)]
   });

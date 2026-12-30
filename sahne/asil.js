@@ -182,6 +182,52 @@ const HEPSI = {
   "mirimiran-mehmed-aga": ["mirimiran", "mirimiran"],
   "zeynep-hanim-ve-yusuf-kamil-pasa": ["zeynep-kamil", "zeynepKamil"],
   "cifte-sultanlar": ["cifte-sultanlar", "cifteSultanlar"],
+  "halet-efendi": ["halet-efendi", "haletEfendi"],
+  "boyali-mehmed-pasa": ["boyali-mehmed", "boyaliMehmed"],
+  "ibrahim-edhem-pasa": ["ibrahim-edhem", "ibrahimEdhem"],
+  "kefce-dede": ["kefce-dede", "kefceDede"],
+  "lutfi-bey": ["lutfi-bey", "lutfiBey"],
+  "ayas-mehmed-pasa": ["ayas-mehmed-pasa", "ayasMehmedPasa"],
+  "turabi-baba": ["turabi-baba", "turabiBaba"],
+  "hasan-dede": ["hasan-dede", "hasanDede"],
+  "ali-riza-efendi": ["ali-riza-efendi", "aliRizaEfendi"],
+  "abdurrahman-es-sami": ["abdurrahman-es-sami", "abdurrahmanEsSami"],
+  "haki-baba": ["haki-baba", "hakiBaba"],
+  "akbaba-beyoglu": ["akbaba-beyoglu", "akbabaBeyoglu"],
+  "gul-baba-karagumruk": ["gul-baba-karagumruk", "gulBabaKaragumruk"],
+  "habesi-mehmed-aga": ["habesi-mehmed", "habesiMehmed"],
+  "neccarzade-mustafa-riza-efendi": ["neccarzade", "neccarzade"],
+  "hancerli-sultan": ["hancerli-sultan", "hancerliSultan"],
+  "buhurizade-itri": ["buhurizade-itri", "buhurizadeItri"],
+  "sair-semi-semullah-efendi": ["sair-semi", "sairSemi"],
+  "semsi-ahmed-pasa": ["semsi-ahmed", "semsiAhmed"],
+  "ahmed-buhari-unkapani": ["ahmed-buhari", "ahmedBuhari"],
+  "gul-baba-tomtom": ["gul-baba", "gulBaba"],
+  "karabas-tophane": ["karabas", "karabas"],
+  "sirkeci-dede": ["sirkeci-dede", "sirkeciDede"],
+  "nakkas-baba": ["nakkas-baba", "nakkasBaba"],
+  "cemaleddin-ishak-karamani": ["ishak-karamani", "ishakKaramani"],
+  "sacli-kasim-efendi": ["sacli-kasim", "sacliKasim"],
+  "zeytin-baba": ["zeytin-baba", "zeytinBaba"],
+  "seyh-abdurrauf-samedani": ["abdurrauf-samedani", "abdurraufSamedani"],
+  "uyku-dede": ["uyku-dede", "uykuDede"],
+  "ekmek-yemez-tekkesi": ["ekmek-yemez", "ekmekYemez"],
+  "evranos-dede": ["evranos-dede", "evranosDede"],
+  "oglan-seyh-ibrahim-efendi": ["oglan-seyh", "oglanSeyh"],
+  "mehmed-murad-naksibendi": ["mehmed-murad", "mehmedMurad"],
+  "kasap-ilyas": ["kasap-ilyas", "kasapIlyas"],
+  "koca-ragib-pasa": ["koca-ragib", "kocaRagib"],
+  "mehmed-izzi-bedreddin-efendi": ["izzi-bedreddin", "izziBedreddin"],
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   

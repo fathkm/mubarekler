@@ -114,7 +114,7 @@ export function hhGovde(S, o, A) { const { W, hat } = o, { Y, pano, yanlar, tel,
 export function hasanHusnu(S) {
   const X = eksen(S, C0, AZ, [14, 14], 0.5), { P, ab, W, g, pol, Q, hat } = X, cep = !!S.cep, V = W;
   const o = sahneO(S, X, {
-    yari: 9, tepe: 7.6, vakit: "sabah", icMalzeme: () => hhMalzeme(S.cep), icKat: g - 0.35, merkez: P(0, -1.5), hedefKay: [X.n[0] * 1.6 - X.t[0] * 0.1, X.n[1] * 1.6 - X.t[1] * 0.1], bakisAyar: { u: -0.42, e: 0.07, d: 12.5, dik: { s: -0.35, e: 0.1, d: 21 } }, yayDar: [-14, 12], yama: { m: P(2, 1), y: 19 },
+    yari: 9, tepe: 7.6, vakit: "sabah", icMalzeme: () => hhMalzeme(S.cep), icKat: g - 0.35, merkez: P(0, -1.5), hedefKay: [X.n[0] * 1.6 - X.t[0] * 0.1, X.n[1] * 1.6 - X.t[1] * 0.1], bakisAyar: { u: -0.42, e: 0.07, d: 12.5, dik: { s: -0.35, e: 0.1, d: 21 } }, yayDar: [-7, 8], yama: { m: P(2, 1), y: 19 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -15 - a, a - 21), Math.max(0, -13 - b, b - 9)), z = g + kaldKot(a) - 0.16; return z + (h - z) * yum(0, 12, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -15 && a < 24 && b < 0.62 && b > -18) return false; if (a > -15 && a < 24 && b < 6.2) return true; if (a > -15 && a < 24 && b < 12) return false; return undefined; },
     dolu: [Q(-6.6, 6.6, BD, 0), Q(-15, -6.6, -14, 0.3), Q(6.6, IZ_A + 2.4, -14, 0.3)], sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(b.m[0], b.m[1]) < 11 || (a > -16 && a < 48 && c > -12 && c < 26); }, alan: [["tasZ", Q(-16, 26, -0.2, 8)]], agac: [], yuru: [...P(-6.6, 5.0), ...P(-0.6, 2.2)]
