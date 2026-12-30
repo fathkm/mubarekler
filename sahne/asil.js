@@ -283,15 +283,29 @@ const HEPSI = {
   "ali-kuscu": ["ali-kuscu", "aliKuscu"],
   "izmirli-ali-pasa": ["izmirli-ali-pasa", "izmirliAli"],
   "gulfem-hatun": ["gulfem-hatun", "gulfemHatun"],
+  "omer-nasuhi-bilmen": ["omer-nasuhi-bilmen", "omerNasuhi"],
+  "mehmed-vusuli-efendi": ["mehmed-vusuli-efendi", "mehmedVusuliEfendi"],
+  "bahai-mehmed-efendi": ["bahai", "bahai"],
+  "hattat-sami-efendi": ["hattat-sami", "hattatSami"],
+  "haci-osman-akfirat": ["haci-osman-akfirat", "haciOsmanAkfirat"],
+  "kaptan-i-derya-sinan-pasa": ["kaptan-i-derya-sinan-pasa", "kaptanSinanPasa"],
+  "seyh-hamdullah": ["seyh-hamdullah", "seyhHamdullah"],
+  "durmus-dede": ["durmus-dede", "durmusDede"],
+  "esrar-dede": ["esrar-dede", "esrarDede"],
+  "hayreddin-cavus": ["hayreddin-cavus", "hayreddinCavus"],
+  "alemdar-ahmed-baba": ["alemdar-ahmed-baba", "alemdarAhmedBaba"],
+  "laleli-baba": ["laleli-baba", "laleliBaba"],
+  "yusuf-sinecak": ["yusuf-sinecak", "yusufSinecak"],
+  "mahir-iz": ["mahir-iz", "mahirIz"],
+  "mehmed-emin-tokadi": ["mehmed-emin-tokadi", "mehmedEminTokadi"],
+  "seyyid-baba": ["seyyid-baba", "seyyidBaba"],
+  "elmalili-hamdi-yazir": ["elmalili-hamdi-yazir", "elmaliliHamdiYazir"],
+  "emin-baba": ["emin-baba", "eminBaba"],
   
   
-  
-  
-  
-  
-  
-  
-  
+  "piyale-pasa": ["piyale-pasa", "piyalePasa"],
+  "kovaci-dede": ["kovaci-dede", "kovaciDede"],
+  "balaban-tekkesi": ["balaban-tekkesi", "balabanTekkesi"],
   
   
   

@@ -46,13 +46,14 @@ export function eyup(S) {
   // Dik telefon ekranında caminin revak çatısı görüşü kapatmasın: daha yüksekten ve uzaktan bakılır
   o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) { Object.assign(o.bakis, { u: [-0.166, -0.986], e: 0.6, d: 30 }); o.hedefKay = [1.8, -4.4]; } }; o.bakisSec();
   // Yatay ekranda avlunun batı ucundan, revak sütunlarının, sebilin ve büyük çınarın önünden bakılır: çinili duvar ve kubbe bütün görünür.
-  // "Etrafında dön" tam turun sonunda avludaki büyük çınarın arkasına giriyordu. Çınarın yeri gerçektir: kamera açılıştan 246 derece döner, yavaşlar, aynı yoldan geri gelir.
-  const sal = { t: 0, y: 1, a: null }, A0D = -0.02, A1D = 4.29, tur = Math.PI * 2;
+  // "Etrafında dön" bu yüzden dar bir salınımdır: iki yanda revak çatısı ve büyük çınar görüşü kapatır, çinili duvar hep önde kalır. Dik ekranda yukarıdan bakılır, salınım daha geniştir.
+  let A1D = 0.08; const sal = { t: 0, y: 1, a: null }, A0D = -0.02, tur = Math.PI * 2;
   function salin(sahne) {
     const T = sahne.u.uT.value, dt = Math.max(0, Math.min(0.05, T - sal.t)), k = sahne.k.position, h = sahne.o.target; sal.t = T;
     if (sahne.kip !== "kus" || sahne.gir || !sahne.o.autoRotate) { sal.a = null; return; }
+    A1D = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 0.16 : 0.045;
     const x = k.x - h.x, z = k.z - h.z, m = Math.atan2(o.bakis.u[0], -o.bakis.u[1]), R0 = Math.hypot(x, z);
-    if (sal.a === null) { let a = (((m - Math.atan2(x, z)) % tur) + tur) % tur; if (a > tur - 0.03) a = 0; if (a > A1D) return; sal.a = a; sal.y = 1; sal.R = R0; sal.h = k.y; sal.yat = a < 0.1 && globalThis.innerWidth >= globalThis.innerHeight * 0.8 ? 1 : 0; } // çınarın önündeyse kendi dönüşü çıkarır
+    if (sal.a === null) { let a = (((m - Math.atan2(x, z)) % tur) + tur) % tur; if (a > tur - 0.03) a = 0; if (a > A1D) return; sal.a = a; sal.y = 1; sal.R = R0; sal.h = k.y; sal.yat = 0; } // çınarın önündeyse kendi dönüşü çıkarır
     const u = sal.y > 0 ? A1D - sal.a : sal.a - A0D, v = 0.044 * Math.min(1, 0.06 + u / 0.25); sal.a += sal.y * v * dt; if (sal.a >= A1D - 0.004) sal.y = -1; else if (sal.a <= 0) sal.y = 1;
     const q = Math.max(0, Math.min(1, sal.a / 0.4)), ac = sal.yat * q * q * (3 - 2 * q), R1 = sal.R * (1 + 0.42 * ac); // yatayda alçak açılıştan uzaklaşıp yükselir: çatılar ve serviler önü kapatmaz
     k.x = h.x + R1 * Math.sin(m - sal.a); k.z = h.z + R1 * Math.cos(m - sal.a); k.y = sal.h + 10 * ac; sahne.k.lookAt(h);
