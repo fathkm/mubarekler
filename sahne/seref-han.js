@@ -23,10 +23,10 @@ export function serefHan(S) {
     alan: [["tasZ", kare(-20.4, 7, 0.1, 17.4)], ["tasZ", kare(0.7, 6.9, -18, -7.1)]], agac: [], yama: { m: P(1, 3), y: 23 }, yayDar: [-2, 1], bakis: { u: [Math.cos(172 * D2), Math.sin(172 * D2)], e: 0.19, d: 22 }, yuru: [...P(-11, 9.5), ...P(-1.6, 4.45)], icMalzeme: mdMalzeme
   };
   o.insanOto = 0; o.insan = () => [[...P(-2.3, 5.3), S.h(...P(-2.3, 5.3)), P(1, 4.4), "dua", "amca"], [...P(-3.4, 8.2), S.h(...P(-3.4, 8.2)), P(1, 5), "dua", "hanim"]];
-  o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 30 : 22; }; // dar telefon ekranında yapının tamamı sığsın
+  o.bakisSec = () => { const dar = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis.d = dar ? 27 : 22; o.bakis.e = dar ? 0.34 : 0.19; }; // dar telefon ekranında yapının tamamı sığsın
   o.ziyaret = () => [
     { yol: [w(-14, 13, 4.5), w(-9.8, 9.6, 1.9)], bak: w(1, 4, 4.6), ad: "Şerefiye avlusu", yazi: "Şeref Han, 1529'da Bitlis'te cami, medrese, imaret, hamam ve türbeden oluşan Şerefiye Külliyesi'ni yaptırdı. Türbe avlunun doğu ucundadır." },
-    { yol: [w(-7, 6.4, 1.8), w(-5.2, 4.0, 1.7)], bak: w(0, 4.45, 2.7), ad: "Taç kapı", yazi: "Kapı, geçmeli taş bezemeyle çevrili sivri kemerli bir nişin içindedir. Üstündeki kitabe aşınmıştır ve fotoğraflardan güvenle okunamadı, modelde yerine kıvrık dal bezemesi kondu. İçeriden fotoğraf bulunmadığı için kapı kapalıdır. Burada ayakta, sessizce Fâtiha okunur." },
+    { yol: [w(-7, 6.4, 1.8), w(-5.2, 4.0, 1.7)], bak: w(0, 4.45, 2.7), ad: "Taç kapı", yazi: "Kapı, geçmeli taş bezemeyle çevrili sivri kemerli bir nişin içindedir. Üstündeki kitabe aşınmıştır ve fotoğraflardan güvenle okunamadı, modelde yüzeyi sade bırakıldı. İçeriden fotoğraf bulunmadığı için kapı kapalıdır. Burada ayakta, sessizce Fâtiha okunur." },
     { yol: [w(-1.5, 14, 2.2), w(-0.8, 12.4, 1.8)], bak: w(3, 5.5, 4.6), ad: "Kareden sekizgene", yazi: "Gövde altta karedir. Köşeler ters üçgen yüzeylerle kesilir ve sekizgene döner. Üstünü sekiz dilimli taş külah örter." },
     { yol: [w(22, 20, 7), w(20.5, 14.5, 5)], bak: w(4.4, 2.4, 3.6), ad: "Dere cephesi", yazi: "Türbenin doğu yüzü dereye bakar. Taş şebekeli penceresi bu cephededir. Soldaki yüksek duvar avluya geçilen taç kapının yan yüzüdür." },
     { yol: [w(-3, 17, 3), w(-7, 13.5, 2.0)], bak: w(-9, 0, 4.2), ad: "Son cemaat yeri", yazi: "Caminin önünde yuvarlak sütunlara oturan beş sivri kemerli son cemaat yeri uzanır. Arkada caminin taş külahlı büyük kubbesi yükselir." },

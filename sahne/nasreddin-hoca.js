@@ -7,8 +7,9 @@ import { renk, B } from "./yapi.js";
 import { doku, rasgele } from "./dokular.js";
 import { isle, unutulacak } from "./foto.js";
 import { cubuk } from "./hudayi.js";
-import { yuz, sekilN, dortN, blok, cokTorna, icKubbe, yaz, gul, sarma } from "./bursa-ortak.js";
+import { yuz, sekilN, dortN, blok, cokTorna, icKubbe, yaz } from "./bursa-ortak.js";
 import { ciz, lekele } from "./fatih.js";
+import { kitabeBas } from "./nasreddin-yazi.js";
 
 const PI = Math.PI, DR = PI / 180, BETA = 25.5 * DR, RD = 4.2, RI = 1.8, F0 = -0.4, KAPI = 4;
 const TAS = renk("#e9dcc4"), TAS2 = renk("#dccbad"), SIVA = renk("#f3f1ec"), KIRIS = renk("#5a231d"), DMR = renk("#4a2a26"), KURS = renk("#7f868b"), KURA = renk("#9aa1a6"), MERM = renk("#e2ded4");
@@ -82,7 +83,7 @@ export function nasreddinHoca(S) {
   }
   /* ================= Altı sütunlu çekirdek ================= */
   function cekirdek() {
-    const Y0 = 2.2, W = 0.69, yk = (n = 18) => [[-W, Y0], ...Array.from({ length: n + 1 }, (_, i) => { const a = PI * (1 - i / n); return [W * Math.cos(a), 2.56 + 0.76 * Math.sin(a) ** 0.96]; }), [W, Y0]];
+    const Y0 = 2.2, W = 0.69, yk = (n = 18) => [[-W, Y0], ...Array.from({ length: n + 1 }, (_, i) => { const a = PI * (1 - i / n); return [W * Math.cos(a), 2.66 + 0.66 * Math.sin(a) ** 0.96]; }), [W, Y0]];
     for (let i = 0; i < 6; i++) {
       const q = G(i * 60, RI), F = yuz(S, G(i * 60, RI), G(i * 60 + 60, RI), g), h = F.l / 2;
       S.kutu("nhTas", q, u, g + F0 - 0.1, 0.62, 0.62, 0.2, TAS2); S.torna("nhGovde", q, [[0.262, g + F0 + 0.1], [0.262, g + F0 + 0.17], [0.243, g + F0 + 0.2], [0.24, g + 0.7], [0.232, g + 1.85]], 28, TAS, 1, 0.3); S.torna("nhGovde", q, [[0.24, g + 1.84], [0.252, g + 1.855], [0.24, g + 1.87]], 28, TAS2);
@@ -91,7 +92,7 @@ export function nasreddinHoca(S) {
       S.torna("nhSiva", q, [[0.235, g + 2.2], [0.235, g + 4.15]], 16, SIVA);
       F.sek("nhSiva", sekilN([[-h, Y0], ...yk(), [h, Y0], [h, 4.15], [-h, 4.15]]), -0.21, 0.42, SIVA); F.kutu("nhAhsap", 0, Y0 - 0.03, 0, 2 * W + 0.14, 0.1, 0.17, KIRIS);
       if (i === 2) { // yenileme kitabesi: girişe bakan kemerin içinde
-        const ust = (x) => 2.56 + 0.76 * Math.sin(Math.acos(Math.max(-1, Math.min(1, x / W)))) ** 0.96, H = 2.9, k = [[-W, 2.27], [W, 2.27]]; for (let j = 0; j <= 12; j++) { const x = W * (1 - j / 6); k.push([x, Math.min(H, ust(x))]); } F.sek("nhTas", sekilN(k), 0.06, 0.12, TAS); F.pano("nhKitabe", sekilN(k), 0.186);
+        const ust = (x) => 2.66 + 0.66 * Math.sin(Math.acos(Math.max(-1, Math.min(1, x / W)))) ** 0.96, H = 2.9, k = [[-W, 2.27], [W, 2.27]]; for (let j = 0; j <= 40; j++) { const x = W * Math.cos((j / 40) * PI); k.push([x, Math.min(H, ust(x))]); } F.sek("nhTas", sekilN(k), 0.06, 0.12, TAS); F.pano("nhKitabe", sekilN(k), 0.186);
       }
     }
     // pandantif ve küçük kubbe
@@ -109,8 +110,8 @@ export function nasreddinHoca(S) {
     // baş taşı: yukarı daralan ayak, kare gövde, dilimli kavuk
     const ab = -1.16, hy = y0 + 0.5, P0 = [[-1.44, -0.34], [-0.98, -0.34], [-0.98, 0.34], [-1.44, 0.34]], P1 = [[ab - 0.085, -0.085], [ab + 0.085, -0.085], [ab + 0.085, 0.085], [ab - 0.085, 0.085]]; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; D("nhMermer", [[...P0[i], y0], [...P0[j], y0], [...P1[j], hy], [...P1[i], hy]], [0, 0, 0.3, 0, 0.2, 0.25, 0.1, 0.25], renk("#ece2cc")); }
     S.kutu("nhMermer", T(ab, 0), u, g + hy - 0.01, 0.165, 0.165, 0.2, renk("#e8e2d5"), 1); D("nhLevhaYazi", [[-1.448, 0.15, y0 + 0.03], [-1.448, -0.15, y0 + 0.03], [-1.332, -0.11, y0 + 0.31], [-1.332, 0.11, y0 + 0.31]].map(([a, b, h]) => [a - 0.012, b, h]), [0, 0, 1, 0, 0.9, 1, 0.1, 1], B);
-    { const nU = 132, nV = 20, dil = 22, k0 = hy + 0.17, H = 0.35, pos = [], uv = [], ix = []; for (let j = 0; j <= nV; j++) { const e = j / nV, a = -PI / 2 + PI * e, rr = 0.305 * Math.max(0.17, Math.cos(a * 0.985) ** 0.62) * (e > 0.5 ? 1 : 1.0), z = k0 + H * (0.5 + 0.5 * Math.sin(a)); for (let i = 0; i <= nU; i++) { const f = (i / nU) * 2 * PI, q = Math.abs(Math.cos((f * dil) / 2)), r = rr * (1 - 0.1 * (1 - q ** 0.55)); const [X, Z] = T(ab + r * Math.cos(f), r * Math.sin(f)); pos.push(X, g + z, -Z); uv.push((i / nU) * 2, e); } }
-      for (let j = 0; j < nV; j++) for (let i = 0; i < nU; i++) { const p = j * (nU + 1) + i, q = p + nU + 1; ix.push(p, p + 1, q + 1, p, q + 1, q); } const ge = new THREE.BufferGeometry(); ge.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); ge.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); ge.setIndex(ix); ge.computeVertexNormals(); S.b("nhMermer").geo(ge, new THREE.Matrix4(), renk("#e9e0cd"), 0.5); S.torna("nhMermer", T(ab, 0), [[0.075, g + k0 + H - 0.03], [0.06, g + k0 + H + 0.05], [0.05, g + k0 + H + 0.07], [0.005, g + k0 + H + 0.08]], 14, renk("#ddd4c2")); }
+    { const nU = 132, nV = 20, dil = 22, k0 = hy + 0.17, H = 0.35, pos = [], uv = [], ix = []; for (let j = 0; j <= nV; j++) { const e = j / nV, a = -PI / 2 + PI * e, rr = 0.305 * Math.max(0.17, Math.cos(a * 0.985) ** 0.62) * (e > 0.5 ? 1 : 1.0), z = k0 + H * (0.5 + 0.5 * Math.sin(a)); for (let i = 0; i <= nU; i++) { const f = (i / nU) * 2 * PI, q = Math.abs(Math.cos((f * dil) / 2)), r = rr * (1 - 0.15 * (1 - q ** 0.55)); const [X, Z] = T(ab + r * Math.cos(f), r * Math.sin(f)); pos.push(X, g + z, -Z); uv.push((i / nU) * 2, e); } }
+      for (let j = 0; j < nV; j++) for (let i = 0; i < nU; i++) { const p = j * (nU + 1) + i, q = p + nU + 1; ix.push(p, p + 1, q + 1, p, q + 1, q); } const ge = new THREE.BufferGeometry(); ge.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); ge.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); ge.setIndex(ix); ge.computeVertexNormals(); S.b("nhMermer").geo(ge, new THREE.Matrix4(), renk("#f4e8cf"), 0.5); S.torna("nhMermer", T(ab, 0), [[0.105, g + k0 + H - 0.03], [0.075, g + k0 + H + 0.03], [0.06, g + k0 + H + 0.065], [0.005, g + k0 + H + 0.08]], 14, renk("#ddd4c2")); }
     // halkadaki yazısı seçilmeyen eski mezar taşları
     const tas = (q, r, en, H, d, egri) => { const F = yuz(S, G(q + d, r), G(q - d, r), g + F0), L = [[-en, 0], [en, 0], [en * 0.92, H * 0.62], ...(egri ? [[en * 1.05, H * 0.72], [en * 0.6, H * 0.88], [0, H]] : [[en * 0.8, H * 0.9], [0, H]])]; F.sek("nhMermer", sekilN([...L, ...L.slice(2, -1).reverse().map(([a, b]) => [-a, b])]), -0.05, 0.1, renk("#d6cdbb")); };
     tas(-52, 3.72, 0.17, 1.05, 3, 1); tas(-88, 3.7, 0.15, 0.85, 3, 0); tas(-112, 3.72, 0.19, 1.35, 3, 0); tas(28, 3.72, 0.16, 0.8, 3, 1);
@@ -124,35 +125,36 @@ export function nasreddinHoca(S) {
 }
 
 /* ================= Dokular ================= */
-/** Girişteki kitabe: fotoğraftan satır satır okunan Osmanlıca metin (12 Recep 1324) */
-const KIT = ["رونق افزاى مقام معلاى خلافت مقدسۀ اسلاميه و شرفبخشاى اريكۀ سلطنت معظمۀ عثمانيه", ["السلطان ابن السلطان السلطان الغازى", "عبد الحميد", "خان ثانى افندمز حضرتلرينك"], "آثار متبركۀ لا تحصاى شاهانه لرينه علاوةً خواجه نصر الدين مرحومك اشبو تربه لرى دخى قونيه واليسى", "عطوفتلو فائق بك افندى حضرتلرينك زمان مأموريتنده بالتبرك تجديداً انشا اولنمشدر"];
-const kitabeC = () => ciz(1400, 640, "#cdb48c", (x, w, h) => {
-  lekele(x, w, h, 811, 0.22); const mr = "#2c2219", sat = 132, y0 = 52; x.strokeStyle = "rgba(96,70,42,.8)"; x.lineWidth = 5; x.strokeRect(22, 22, w - 44, h - 44);
-  for (let j = 0; j < 4; j++) { const Y = y0 + j * (sat + 4); x.lineWidth = 3.5; x.strokeStyle = "rgba(96,70,42,.75)"; x.strokeRect(44, Y, w - 88, sat - 4); const o = Y + sat * 0.5; if (j === 1) { yaz(x, KIT[1][0], w - 370, o, 600, 74, mr); yaz(x, KIT[1][1], 660, o, 170, 66, mr); x.beginPath(); x.ellipse(660, o, 104, 58, 0, 0, 7); x.stroke(); yaz(x, KIT[1][2], 300, o, 480, 74, mr); } else if (j === 3) { yaz(x, KIT[3], 805, o, 1060, 72, mr); yaz(x, "سنه ١٣٢٤", 148, o - 27, 170, 46, mr); yaz(x, "١٢ رجب", 148, o + 28, 150, 46, mr); } else yaz(x, KIT[j], w / 2, o, w - (j ? 130 : 290), 72, mr); }
+/** Girişteki kitabe: Osmanlıca metin fotoğraftan izlendi (nasreddin-yazi.js); burada taş, satır çerçeveleri ve padişah adının yuvarlağı */
+const kitabeC = () => ciz(1680, 768, "#c3ad8c", (x, w, h, r) => {
+  lekele(x, w, h, 811, 0.24); const q = w / 1900, cz = "rgba(74,54,34,.72)", L = (P) => { x.beginPath(); P.forEach(([a, b], i) => (i ? x.lineTo(a * q, b * q) : x.moveTo(a * q, b * q))); x.stroke(); }; for (let i = 0; i < 700; i++) { x.fillStyle = `rgba(${r() < 0.6 ? "110,84,54" : "240,228,204"},${0.05 + r() * 0.12})`; x.fillRect(r() * w, r() * h, 1 + r() * 4, 1 + r() * 3); }
+  x.strokeStyle = cz; x.lineWidth = 2.6; const c = 16; L([[37, 214], [37, 150], [62, 80], [122, 31], [1730, 33], [1800, 66], [1852, 150], [1858, 216], [37, 214]]);
+  for (const [a, b] of [[234, 418], [437, 624], [638, 822]]) for (const [m, n] of a === 234 ? [[37, 704], [928, 1862]] : [[37, 1864]]) L([[m + c, a], [n - c, a], [n - c, a + c], [n, a + c], [n, b - c], [n - c, b - c], [n - c, b], [m + c, b], [m + c, b - c], [m, b - c], [m, a + c], [m + c, a + c], [m + c, a]]);
+  x.beginPath(); x.ellipse(815 * q, 326 * q, 122 * q, 96 * q, 0, 0, 7); x.stroke();
+  x.save(); x.translate(1.4, 1.8); kitabeBas(x, w, "rgba(250,238,212,.45)"); x.restore(); kitabeBas(x, w, "#2a2018");
 });
-const ortuC = (yazili) => ciz(1536, 460, "#0d7a4c", (x, w, h, r) => {
-  for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(${r() < 0.5 ? "0,40,22" : "90,210,150"},${0.03 + r() * 0.05})`; x.fillRect(0, r() * h, w, 1 + r() * 2); } const sr = "#e5cf6a", kus = (X, Y, L, dik) => { x.save(); x.translate(X, Y); if (dik) x.rotate(PI / 2); x.strokeStyle = sr; x.lineWidth = 3; for (const e of [-15, 15]) { x.beginPath(); x.moveTo(0, e); x.lineTo(L, e); x.stroke(); } for (let q = 10; q < L - 6; q += 20) { x.lineWidth = 3.4; x.beginPath(); x.ellipse(q, 0, 6.5, 9, 0, 0, 7); x.stroke(); } x.restore(); };
-  kus(40, h - 92, w - 80); kus(58, 10, h - 110, 1); kus(w - 58, 10, h - 110, 1); x.fillStyle = "#e0c65a"; for (let q = 0; q < w; q += 7) x.fillRect(q, h - 26, 4, 24); x.fillRect(0, h - 30, w, 5);
-  if (yazili) { yaz(x, "كل نفس ذائقة الموت", 620, 118, 560, 104, sr); yaz(x, "ثم إلينا ترجعون", 620, 246, 460, 100, sr); yaz(x, "الله", w - 190, 236, 110, 92, sr); x.strokeStyle = sr; x.lineWidth = 4; x.beginPath(); x.ellipse(w - 190, 236, 74, 84, 0, 0, 7); x.stroke(); }
-  for (const [X, Y, R] of yazili ? [[205, 170, 46], [1080, 170, 50], [w - 190, 80, 24]] : [[300, 170, 50], [620, 170, 56], [940, 170, 56], [1240, 170, 50]]) { gul(x, X, Y, R, [sr, "#d3b84e", "#0d7a4c"]); for (let i = 0; i < 8; i++) { const a = ((i + 0.5) / 8) * 2 * PI; x.fillStyle = sr; x.beginPath(); x.ellipse(X + Math.cos(a) * R * 1.45, Y + Math.sin(a) * R * 1.45, R * 0.3, R * 0.12, a, 0, 7); x.fill(); } }
+const ortuC = (yazili) => ciz(1536, 460, "#0b8a50", (x, w, h, r) => {
+  for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(${r() < 0.5 ? "0,50,26" : "90,220,150"},${0.03 + r() * 0.05})`; x.fillRect(0, r() * h, w, 1 + r() * 2); } const sr = "#ecd97c", kus = (X, Y, L, dik) => { x.save(); x.translate(X, Y); if (dik) x.rotate(PI / 2); x.strokeStyle = sr; x.lineWidth = 3.2; for (const e of [-16, 16]) { x.beginPath(); x.moveTo(0, e); x.lineTo(L, e); x.stroke(); } for (let q = 8; q < L - 6; q += 15) { x.fillStyle = q % 2 ? "#e0c65a" : sr; x.fillRect(q, -11, 9, 9); x.fillRect(q, 2, 9, 9); } x.restore(); };
+  kus(64, h - 104, w - 158); kus(80, 8, h - 114, 1); kus(w - 112, 8, h - 114, 1); x.fillStyle = "#dcc25c"; for (let q = 0; q < w; q += 5) x.fillRect(q, h - 30 - r() * 5, 3, 34); x.fillRect(0, h - 32, w, 5); x.fillRect(w - 5, 0, 5, h); x.fillRect(0, 0, 3, h);
+  if (yazili) { x.save(); x.translate(600, 160); x.scale(1.24, 1); yaz(x, "كل نفس ذائقة الموت ثم إلينا ترجعون", 0, 0, 660, 132, sr); x.restore(); x.save(); x.translate(w - 204, 262); x.scale(1.24, 1); yaz(x, "الله", 0, 0, 74, 74, sr); x.restore(); x.strokeStyle = sr; x.lineWidth = 4; x.beginPath(); x.ellipse(w - 204, 262, 56, 66, 0, 0, 7); x.stroke(); }
 });
 const sutunC = () => ciz(512, 1024, "#e6d9bf", (x, w, h, r) => { lekele(x, w, h, 821, 0.34); for (let i = 0; i < 90; i++) { const X = r() * w, Y = r() * h, l = 60 + r() * 260; x.strokeStyle = `rgba(${r() < 0.6 ? "146,104,58" : "250,240,220"},${0.06 + r() * 0.16})`; x.lineWidth = 1 + r() * 7; for (const o of [0, w, -w]) { x.beginPath(); x.moveTo(X + o, Y); x.bezierCurveTo(X + o + (r() - 0.5) * 30, Y + l * 0.3, X + o + (r() - 0.5) * 60, Y + l * 0.7, X + o + (r() - 0.5) * 50, Y + l); x.stroke(); } } for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(190,120,50,${0.05 + r() * 0.12})`; x.beginPath(); x.ellipse(r() * w, r() * h, 20 + r() * 60, 30 + r() * 110, r(), 0, 7); x.fill(); } });
 const damarC = (t, k) => ciz(512, 512, t, (x, w, h, r) => { for (let i = 0; i < 70; i++) { x.strokeStyle = `rgba(${r() < 0.7 ? k : "255,255,255"},${0.04 + r() * 0.12})`; x.lineWidth = 1 + r() * r() * 8; const a = r() * w * 1.4 - w * 0.4, d = 150 + r() * 260; x.beginPath(); x.moveTo(a, -10); x.bezierCurveTo(a + d * 0.3, h * 0.3, a + d * 0.6, h * 0.65, a + d, h + 10); x.stroke(); } lekele(x, w, h, 823, 0.12); });
 const parkeC = () => ciz(512, 512, "#8d8279", (x, w, h, r) => { const s = 64; for (let j = 0; j < 16; j++) for (let i = 0; i < 9; i++) { x.fillStyle = ["#d8cbc0", "#cfc0b4", "#e0d4ca", "#c8b8ac"][(r() * 4) | 0]; x.fillRect(i * s - (j % 2) * 32 + 1.5, j * 32 + 1.5, s - 3, 29); } lekele(x, w, h, 825, 0.14); });
-const levhaC = () => ciz(256, 340, "#8d9090", (x, w, h, r) => { lekele(x, w, h, 827, 0.3); x.strokeStyle = "rgba(40,42,44,.8)"; x.lineWidth = 7; x.strokeRect(16, 16, w - 32, h - 32); sarma(x, w / 2, h / 2, 82, 1, { dal: "rgba(52,54,56,.75)", yaprak: ["rgba(58,60,62,.75)", "rgba(200,202,202,.5)"], cicek: ["#b4b6b6", "#6a6c6c", "#454848"], kalin: 4 }); }); // yazısı okunamadığından bezeme
+const levhaC = () => ciz(256, 340, "#a9acac", (x, w, h, r) => { lekele(x, w, h, 827, 0.3); x.strokeStyle = "rgba(40,42,44,.7)"; x.lineWidth = 5; x.strokeRect(16, 16, w - 32, h - 32); x.lineWidth = 1.5; x.strokeStyle = "rgba(48,50,52,.45)"; for (let j = 1; j < 9; j++) { x.beginPath(); x.moveTo(30, 16 + j * 34.2); x.lineTo(w - 30, 16 + j * 34.2); x.stroke(); } }); // yazısı okunamadığından yalnız satır çizgileri
 
 let onb = null; unutulacak(() => (onb = null));
 export function nhMalzeme() {
   if (onb) return onb; const D = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.86, ...o }), tk = (c) => doku(c, { tekrar: false });
   onb = {
     nhTas: isle(D({ map: doku(blok(801, ["#e2d2b4", "#d6c4a3", "#ebdfc8", "#cdb994", "#e6dccb"], { sira: 9, w0: 0.5, w1: 0.95, derz: "#8d7d62", dg: 3, yas: 0.26, damar: 5 })), roughness: 0.82 }), "puruzlu", { uv: [4, 4], guc: 0.35, kabart: 0.6, doy: 0.2 }),
-    nhMermer: isle(D({ map: doku(damarC("#ece5d6", "148,130,102")), roughness: 0.66 }), "puruzlu", { uv: [2, 2], guc: 0.28, kabart: 0.4, doy: 0.1 }), nhLevha: D({ map: doku(blok(803, ["#e8e6e2", "#dcdedf", "#f0ece2", "#d5d9dc"], { sira: 4, w0: 0.55, w1: 0.9, derz: "#a9a69e", dg: 2, yas: 0.12, damar: 7 })), roughness: 0.42 }),
+    nhMermer: isle(D({ map: doku(damarC("#ece5d6", "148,130,102")), roughness: 0.66 }), "puruzlu", { uv: [2, 2], guc: 0.28, kabart: 0.4, doy: 0.1 }), nhLevha: D({ map: doku(blok(803, ["#e8e6e2", "#dcdedf", "#f0ece2", "#d5d9dc"], { sira: 4, w0: 0.55, w1: 0.9, derz: "#a9a69e", dg: 2, yas: 0.12, damar: 7 })), roughness: 0.74 }),
     nhSutun: isle(D({ map: doku(sutunC()), roughness: 0.7 }), "puruzlu", { uv: [2, 4], guc: 0.4, kabart: 0.6, doy: 0.2 }), nhGovde: isle(D({ map: doku(sutunC()), color: "#e8dcc4", roughness: 0.62 }), "puruzlu", { uv: [1.5, 3], guc: 0.5, kabart: 0.7, doy: 0.3 }),
     nhSiva: isle(D({ map: doku(ciz(256, 256, "#ffffff", (x, w, h) => lekele(x, w, h, 805, 0.07))), roughness: 0.94 }), "siva", { uv: [4, 4], guc: 0.3, kabart: 0.5, doy: 0 }), nhAhsap: isle(D({ map: doku(ciz(256, 256, "#ffffff", (x, w, h, r) => { for (let i = 0; i < 100; i++) { x.fillStyle = `rgba(40,18,10,${0.03 + r() * 0.1})`; x.fillRect(0, r() * h, w, 1 + r() * 3); } })), roughness: 0.62 }), "ahsap", { uv: [2, 2], guc: 0.3, kabart: 0.4, doy: 0.2 }),
     nhKursun: isle(D({ map: doku(ciz(256, 256, "#ffffff", (x, w, h, r) => { lekele(x, w, h, 807, 0.2); for (let i = 0; i < 50; i++) { x.fillStyle = `rgba(${r() < 0.5 ? "40,46,52" : "214,220,226"},${0.05 + r() * 0.09})`; x.fillRect(r() * w, r() * h, 2 + r() * 5, 20 + r() * 70); } })), roughness: 0.56, metalness: 0.3 }), "puruzlu", { uv: [4, 4], guc: 0.22, kabart: 0.3, doy: 0 }),
     nhParke: isle(D({ map: doku(parkeC()), roughness: 0.92 }), "puruzlu", { uv: [2.5, 2.5], guc: 0.35, kabart: 0.5, doy: 0.2, dik: false }), nhDoseme: D({ map: doku(blok(809, ["#dedbd3", "#d3d0c8", "#e6e2d8"], { sira: 5, w0: 0.6, w1: 1.0, derz: "#9c978c", dg: 3, yas: 0.16, damar: 4 })), roughness: 0.55 }), nhDuz: D({ roughness: 0.9 }),
     nhDemir: D({ roughness: 0.5, metalness: 0.35 }), nhPirinc: D({ color: "#d8b56a", roughness: 0.34, metalness: 0.85 }), nhCelik: D({ color: "#b9bec2", roughness: 0.3, metalness: 0.9 }), nhKoyu: D({ color: "#100e0c", roughness: 1 }),
-    nhKitabe: D({ map: tk(kitabeC()), roughness: 0.7 }), nhOrtu: D({ map: tk(ortuC(1)), roughness: 0.78 }), nhOrtu2: D({ map: tk(ortuC(0)), roughness: 0.78 }), nhYesil: D({ color: "#0d7a4c", roughness: 0.78 }), nhLevhaYazi: D({ map: tk(levhaC()), roughness: 0.6 })
+    nhKitabe: D({ map: tk(kitabeC()), roughness: 0.7 }), nhOrtu: D({ map: tk(ortuC(1)), roughness: 0.78 }), nhOrtu2: D({ map: tk(ortuC(0)), roughness: 0.78 }), nhYesil: D({ color: "#0d7a4c", roughness: 0.78 }), nhLevhaYazi: D({ map: tk(levhaC()), roughness: 0.92 })
   };
   return onb;
 }
