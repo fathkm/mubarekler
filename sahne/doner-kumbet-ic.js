@@ -8,7 +8,7 @@ import { PI2, yon, duzM, silM, tasDuvar, profil, ag } from "./uc-kumbetler-orgu.
 import { gozler, goz, kusakYol } from "./hudavend-hatun-oyma.js";
 import { sutun, baslik } from "./hudavend-hatun.js";
 import { cubuk } from "./hudayi.js";
-import { DK, DI, KD, TAS } from "./doner-kumbet.js";
+import { DK, DI, KD, IT as TAS } from "./doner-kumbet.js";
 
 const DR = Math.PI / 180, kar = (c, k) => c.map((v) => v * k);
 export function dkIcMalzeme(dr, gz) {

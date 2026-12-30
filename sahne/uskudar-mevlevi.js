@@ -9,7 +9,7 @@ import { ot } from "./uc-kumbetler-orgu.js";
 import { umMalzeme, AP, BP, DP, KP, FI, TA, FU, HE, HS, FEX, UEX } from "./uskudar-mevlevi-doku.js";
 import { umIc, umCanli } from "./uskudar-mevlevi-ic.js";
 
-const PI = Math.PI, BEYAZ = renk("#efeeea"), KIRIK = renk("#e2ded3"), OLUK = renk("#3f4549"), MER = renk("#dcdad4"), TASR = renk("#c9c1b2");
+const PI = Math.PI, BEYAZ = renk("#efeeea"), KIRIK = renk("#ece0cb"), OLUK = renk("#3f4549"), MER = renk("#dcdad4"), TASR = renk("#c9c1b2"), KREM = renk("#efe5d2"); // saçak silmesi sıcak krem
 // Açıklık biçimleri; g kadar genişletilmiş dış çizgi
 export const acik = (t, x, y, w, h, g = 0) => {
   const W = w / 2 + g, a = y - g, l = x - W, r = x + W, dip = [[l, a], [r, a]];
@@ -36,8 +36,8 @@ export function uskudarMevlevi(S) {
     merkez: T(-8.5, 16), yari: 11, on: FE.n, serbest, icKat: G + FI, tepe: 11, icMerkez: FE.at(0.5, -4.4), dolu: [A, Bb, D, Kk, HZ], T, G, E, W_, FE, FN, FW, FS, IA, SAN, DOR, dA, r,
     yer: (x, y, h) => { const t = Math.min(1, uzakP(AV, x, y) / 14); return G + (h - G) * t * t * (3 - 2 * t); }, sil: (b) => { const [x, y] = [b.m[0] - K0[0], b.m[1] - K0[1]]; return icinde([[-28, 8], [-8, -6], [-1, 18], [-8, 40], [-13, 60], [-25, 62], [-29, 26]], x, y); },
     alan: [["tasZ", pp([[-15.3, 10.2], [-7.3, 22.4], [-1.6, 18.2], [3.4, 31.5], [-4, 42], [-12, 41], [-18.6, 41], [-26, 30], [-21, 13]])], ["cim", pp([[-4, 42], [3.4, 31.5], [6, 39], [-1, 55], [-12, 58], [-16.5, 42]])], ["cim", pp([[-27, 27], [-19.8, 37.8], [-20, 41], [-26, 42.6], [-34, 38], [-34, 20]])], ["kaldirimZ", [FE.at(-7.4, 0), FE.at(-7.4, 2.4), FE.at(7.4, 2.4), FE.at(7.4, 0)]]],
-    agac: [["cinar", ...BN.at(4.6, 5.6), 0.72], ["cinar", ...FE.at(5.9, 1.7), 0.36], ["cinar", ...T(-1, 44), 0.7], ["cinar", ...T(-6, 52), 0.8], ["cinar", ...T(-30, 30), 0.75], ["servi", ...T(-29, 19), 0.6], ["cinar", ...W_(12, 14, 0).slice(0, 2), 0.7]],
-    vakit: "sabah", yayDar: [-8, 0], bakis: { u: [0.985, 0.17], e: 0.09, d: 20 }, yuru: [...T(1, 9.5), ...T(-3, 13)], engeller: [], icMalzeme: umMalzeme, icCanli: (K, sahne) => umCanli(o, S, K, sahne)
+    agac: [["cinar", ...BN.at(4.6, 5.6), 0.72], ["cinar", ...FE.at(8.1, 1.8), 0.36], ["cinar", ...T(-1, 44), 0.7], ["cinar", ...T(-6, 52), 0.8], ["cinar", ...T(-30, 30), 0.75], ["servi", ...T(-29, 19), 0.6], ["cinar", ...W_(12, 14, 0).slice(0, 2), 0.7]],
+    vakit: "ogle", yayDar: [-8, 0], bakis: { u: [0.985, 0.17], e: 0.09, d: 20 }, yuru: [...T(1, 9.5), ...T(-3, 13)], engeller: [], icMalzeme: umMalzeme, icCanli: (K, sahne) => umCanli(o, S, K, sahne)
   };
   o.ziyaret = () => [
     { yol: [E(-5.5, 9.5, 1.9), E(-1.5, 9.2, 1.8)], bak: E(-0.6, 0, 4.2), ad: "Üsküdar Mevlevîhânesi", yazi: "Sultanzâde Halil Nûman Dede burayı 1792-93’te, yolculuk eden dervişler için kurdu. Bugünkü yapı 1872’den kalmadır. Üst katta, mihrabın üzerine gelen yerde sıvadan yapılmış bir Mevlevî tacı kabartması görülür." },
@@ -55,7 +55,7 @@ export function uskudarMevlevi(S) {
   const cizgi = (F, ad, p, z, q, c, m = 5) => { for (let i = 1; i < p.length; i++) cubuk(S, ad, F.V(...p[i - 1], z), F.V(...p[i], z), q, c, m); };
   // Beyaz doğrama: çerçeve, dikme, kayıtlar, camın yüzü
   function dogra(F, t, x, y, w, h, z, { kat = [0.32, 0.64], orta = 1, sus = 0 } = {}) {
-    F.sek("umBoya", sekilN(acik(t, x, y, w, h, 0.01), [acik(t, x, y, w, h, -0.075)]), z - 0.05, 0.07, BEYAZ); F.yuzey("umCam", sekilN(acik(t, x, y, w, h)), z - 0.045, 1); const ys = y + h - (t === "yuv" ? w / 2 : t === "sepet" ? w * 0.4 : t === "ucgen" ? w * 0.36 : 0), H = ys - y; if (orta) F.kutu("umBoya", x, y, z, orta > 1 ? 0.07 : 0.09, t === "duz" || t === "basik" ? h : H, 0.05, BEYAZ); if (orta > 1) for (const s of [-1, 1]) F.kutu("umBoya", x + s * w * 0.25, y, z, 0.05, H, 0.05, BEYAZ);
+    F.sek("umBoya", sekilN(acik(t, x, y, w, h, 0.01), [acik(t, x, y, w, h, -0.075)]), z - 0.05, 0.07, BEYAZ); F.yuzey("umCam", sekilN(acik(t, x, y, w, h)), z - 0.045, 1); void KREM; const ys = y + h - (t === "yuv" ? w / 2 : t === "sepet" ? w * 0.4 : t === "ucgen" ? w * 0.36 : 0), H = ys - y; if (orta) F.kutu("umBoya", x, y, z, orta > 1 ? 0.07 : 0.09, t === "duz" || t === "basik" ? h : H, 0.05, BEYAZ); if (orta > 1) for (const s of [-1, 1]) F.kutu("umBoya", x + s * w * 0.25, y, z, 0.05, H, 0.05, BEYAZ);
     for (const k of kat) F.kutu("umBoya", x, y + k * H - 0.03, z, w, 0.07, 0.05, BEYAZ); if (ys < y + h - 0.05 && t !== "basik") F.kutu("umBoya", x, ys - 0.04, z + 0.01, w, 0.09, 0.06, BEYAZ);
     // Kemer içindeki kesişen kavisli çıtalar
     if (sus) { const R = w / 2, L = (s, k) => Array.from({ length: 9 }, (_, i) => { const f = (i / 8) * 1.25, q = R * 1.05; return [x + s * (R * k - q + q * Math.cos(f)), ys + q * Math.sin(f)]; }).filter(([X, Y]) => t === "ucgen" ? Y < y + h - Math.abs(X - x) * 0.72 - 0.05 : ((X - x) / R) ** 2 + ((Y - ys) / (y + h - ys)) ** 2 < 0.97); for (const s of [-1, 1]) for (const k of [0.95, 0.36]) cizgi(F, "umBoya", L(s, k), z + 0.005, 0.016, BEYAZ, 4); }
@@ -85,10 +85,10 @@ export function uskudarMevlevi(S) {
     cep(FN, [{ t: "sepet", x: 0.2, y: 0.85, w: 1.1, h: 2.3 }, { t: "yuv", x: 0, y: FU, w: 0.95, h: 2.35, kapi: 1 }]); cep(FS, []);
     cep(FW, [alt(-5.2), { t: "sepet", x: DOR, y: FI, w: 1.3, h: 2.55, kapi: 1 }, alt(0.95), us(-5.1), us(-1.8), us(0.75, "duz"), us(2.95, "duz"), { t: "yuv", x: 5.6, y: FU, w: 1.05, h: 2.4, kapi: 1 }]);
     // Kat silmesi, büyük kademeli saçak silmesi, çatı
-    silmeler(A, [[3.98, 0.1, 0.05], [4.08, 0.05, 0.075]], renk("#e3c3a8")); silmeler(A, [[HE, 0.1, 0.05], [HE + 0.12, 0.05, 0.08], [HE + 0.17, 0.26, 0.05], [HE + 0.43, 0.07, 0.12], [HE + 0.5, 0.1, 0.19], [HE + 0.6, 0.08, 0.27]], BEYAZ); cati(A, G + HS, 0.34, 0.42);
+    silmeler(A, [[3.98, 0.1, 0.05], [4.08, 0.05, 0.075]], renk("#f0d6b8")); silmeler(A, [[HE, 0.1, 0.05], [HE + 0.12, 0.05, 0.08], [HE + 0.17, 0.26, 0.05], [HE + 0.43, 0.07, 0.12], [HE + 0.5, 0.1, 0.19], [HE + 0.6, 0.08, 0.27]], KREM); { const k = cati(A, G + HS, 0.34, 0.2); void k; } { const m = FE.at(-6.1, -1.6); kt("umSiva", m, FE.d, G + HS, 1.15, 0.6, 1.0, KREM); kt("umBoya", m, FE.d, G + HS + 1.0, 1.3, 0.75, 0.09, KREM); } // çatı caddeden görünmeyecek kadar yatık; solda baca
     const q = ofset(A, 0.42); boru(FE.at(-7.05, 0.09), G - 0.3, G + HS, FE.at(-7.05, 0.42)); boru(FE.at(7.05, 0.09), G - 0.6, G + HS, FE.at(7.05, 0.42)); boru(FW.at(-7.0, 0.09), G - 0.2, G + HS, FW.at(-7.0, 0.42)); void q; void kose;
     // Sıvadan Mevlevî tacı kabartması: ayaklı sehpa üstünde sikke
-    { const x = -1.33, y = 6.55, c = renk("#a06a58"), p = [[x - 0.13, y + 0.16], [x + 0.13, y + 0.16], [x + 0.15, y + 0.24], [x + 0.115, y + 0.26], [x + 0.095, y + 0.56], [x + 0.05, y + 0.6], [x - 0.05, y + 0.6], [x - 0.095, y + 0.56], [x - 0.115, y + 0.26], [x - 0.15, y + 0.24]]; FE.sek("umDuz", sekilN(p), 0, 0.07, c); FE.kutu("umDuz", x, y + 0.1, 0.03, 0.34, 0.07, 0.08, renk("#7a4c3f")); for (const s of [-1, 1]) cizgi(FE, "umDuz", [[x + s * 0.13, y + 0.11], [x + s * 0.1, y + 0.03], [x + s * 0.15, y - 0.05], [x + s * 0.2, y - 0.09]], 0.035, 0.024, renk("#7a4c3f"), 6); }
+    { const x = -1.33, y = 6.55, c = renk("#8a5a47"), p = [[x - 0.13, y + 0.16], [x + 0.13, y + 0.16], [x + 0.15, y + 0.24], [x + 0.115, y + 0.26], [x + 0.095, y + 0.56], [x + 0.05, y + 0.6], [x - 0.05, y + 0.6], [x - 0.095, y + 0.56], [x - 0.115, y + 0.26], [x - 0.15, y + 0.24]]; FE.sek("umDuz", sekilN(p), 0, 0.07, c); FE.kutu("umDuz", x, y + 0.1, 0.03, 0.34, 0.07, 0.08, renk("#6b4336")); for (const s of [-1, 1]) cizgi(FE, "umDuz", [[x + s * 0.13, y + 0.11], [x + s * 0.1, y + 0.03], [x + s * 0.15, y - 0.05], [x + s * 0.2, y - 0.09]], 0.035, 0.024, renk("#6b4336"), 6); }
     for (const x of [-6.35, -1.33]) FE.kutu("umDuz", x, 4.28, 0.1, 0.34, 0.07, 0.16, renk("#8c8672")); { const F = FE; S.levha("ÜSKÜDAR MEVLEVÎHÂNESİ", F.at(-4.2, 0.03), F.n, G + 1.55, 0.3, 0.2, "#e8e6de", "#4a3a28"); }
     sundurma(); mukebbire();
   }
@@ -187,8 +187,9 @@ export function uskudarMevlevi(S) {
   }
   // Güneydeki bitişik komşu: beyaz ahşap kaplamalı ev, altı dükkân
   function komsu() {
-    const H = 7.3; Kk.forEach((a, i) => { const b = Kk[(i + 1) % 5], F = yuz(S, a, b, G), l = F.l / 2; if (i === 3) return; F.yuzey("umSiva", sekilN(dortN(-l, l, -1.4, 3.7)), 0, 0.25, renk("#c9a595")); F.yuzey("umLambri", sekilN(dortN(-l, l, 3.7, H)), 0.06, 1 / 2.4); F.kutu("umBoya", 0, 3.6, 0.06, F.l + 0.1, 0.2, 0.16, BEYAZ); for (const s of [-1, 1]) F.kutu("umBoya", s * (l - 0.09), 3.7, 0.08, 0.18, H - 3.7, 0.06, BEYAZ); const n = Math.max(1, Math.round(F.l / 2.4)); for (let k = 0; k < n; k++) { const x = -l + ((k + 0.5) * F.l) / n; F.sek("umBoya", sekilN(acik("duz", x, 4.7, 0.95, 1.75, 0.11), [acik("duz", x, 4.7, 0.95, 1.75)]), 0.06, 0.05, BEYAZ); dogra(F, "duz", x, 4.7, 0.95, 1.75, 0.11, { kat: [0.5] }); if (i < 3) { F.kutu("umCam", x, 0.35, 0.03, F.l / n - 0.5, 2.3, 0.06); F.kutu("umDuz", x, 2.65, 0.05, F.l / n - 0.4, 0.5, 0.1, renk("#2f4a3f")); for (const s of [-1, 0, 1]) F.kutu("umBoya", x + s * (F.l / n - 0.5) * 0.5, 0.35, 0.07, 0.07, 2.3, 0.05, KIRIK); } } });
-    cati([Kk[0], Kk[1], T(-5.4, 1.6), Kk[4]], G + H, 0.45, 0.4);
+    const H = 7.3; Kk.forEach((a, i) => { const b = Kk[(i + 1) % 5], F = yuz(S, a, b, G), l = F.l / 2; if (i === 3) return; F.yuzey("umSiva", sekilN(dortN(-l, l, -1.4, 3.7)), 0, 0.25, renk("#b58a76")); F.yuzey("umLambri", sekilN(dortN(-l, l, 3.7, H)), 0.06, 1 / 2.4); F.kutu("umBoya", 0, 3.6, 0.06, F.l + 0.1, 0.2, 0.16, BEYAZ); for (const s of [-1, 1]) F.kutu("umBoya", s * (l - 0.09), 3.7, 0.08, 0.18, H - 3.7, 0.06, BEYAZ); const n = Math.max(1, Math.round(F.l / 2.4)); for (let k = 0; k < n; k++) { const x = -l + ((k + 0.5) * F.l) / n; F.sek("umBoya", sekilN(acik("duz", x, 4.7, 0.95, 1.75, 0.11), [acik("duz", x, 4.7, 0.95, 1.75)]), 0.06, 0.05, BEYAZ); dogra(F, "duz", x, 4.7, 0.95, 1.75, 0.11, { kat: [0.5] }); if (i < 3) { F.kutu("umCam", x, 0.35, 0.03, F.l / n - 0.5, 2.3, 0.06); F.kutu("umDuz", x, 2.72, 0.05, F.l / n + 0.02, 0.86, 0.16, renk("#1f4a38")); F.kutu("umBoya", x, 2.62, 0.05, F.l / n + 0.02, 0.07, 0.62, BEYAZ); for (const s of [-1, 1]) F.kutu("umDuz", x + s * (F.l / n / 2 - 0.24), 0.1, 0.05, 0.4, 2.5, 0.09, renk("#1f4a38")); for (const s of [-1, 0, 1]) F.kutu("umBoya", x + s * (F.l / n - 0.5) * 0.5, 0.35, 0.07, 0.07, 2.3, 0.05, KIRIK); } } });
+    Kk.forEach((a, i) => { if (i === 3) return; const F = yuz(S, a, Kk[(i + 1) % 5], G), l = F.l / 2, m = Math.max(2, Math.round(F.l / 1.1)); F.kutu("umBoya", 0, H - 0.42, 0.06, F.l, 0.1, 0.1, BEYAZ); for (let k = 0; k < m; k++) { const x = -l + ((k + 0.5) * F.l) / m; F.kutu("umBoya", x, H - 0.34, 0.06, 0.09, 0.3, 0.16, BEYAZ); F.kutu("umBoya", x, H - 0.16, 0.06, 0.09, 0.12, 0.32, BEYAZ); } });
+    cati([Kk[0], Kk[1], T(-5.4, 1.6), Kk[4]], G + H, 0.45, 0.25);
   }
   return o;
 }

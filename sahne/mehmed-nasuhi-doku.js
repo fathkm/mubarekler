@@ -8,8 +8,8 @@ import { tasYuz } from "./hazire-tas-ortak.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-  siva: renk("#dedacd"), sivaB: renk("#ddd3c0"), pembe: renk("#c9aba0"), pembeK: renk("#b5968b"), tas: T_(["#625d57", "#6d675f", "#58534d", "#76706a", "#685e53", "#6b5d50", "#7d776e"]), harc: renk("#b8967a"), tugla: T_(["#6a3a31", "#754238", "#5d332b", "#7f493e"]), tuglaK: renk("#55342d"),
-  sahide: T_(["#aaa598", "#9d988c", "#b8b2a4", "#8f8a80"]), sari: renk("#b39d78"), koyu: T_(["#77736a", "#6a665f"]), oluk: renk("#4b4e50"), boru: renk("#8d9294"), yesil: renk("#26332d"), demir: renk("#2a211d"), minare: renk("#dcdad4"), minareK: renk("#a9a294"), kulah: renk("#8f8a78"), kiremit: T_(["#6f4a3d", "#7c5546", "#624136", "#875f4f"]),
+  siva: renk("#e4e0d4"), sivaB: renk("#ddd3c0"), pembe: renk("#d3b0a1"), pembeK: renk("#b5968b"), tas: T_(["#625d57", "#6d675f", "#58534d", "#76706a", "#5e4a3e", "#6b5344", "#85807a", "#4b4643", "#8b867e"]), harc: renk("#b88f6c"), tugla: T_(["#6a3a31", "#754238", "#5d332b", "#7f493e"]), tuglaK: renk("#55342d"),
+  sahide: T_(["#c4bdad", "#b6af9f", "#cfc8b8", "#a9a293"]), sari: renk("#b3a184"), koyu: T_(["#77736a", "#6a665f"]), oluk: renk("#303132"), boru: renk("#a19f96"), yesil: renk("#26332d"), demir: renk("#2a211d"), minare: renk("#dcdad4"), minareK: renk("#a9a294"), kulah: renk("#8a8371"), kiremit: T_(["#6f4a3d", "#7c5546", "#624136", "#875f4f"]),
   parke: renk("#8b7d78"), sarilik: renk("#d9b566"), mermer: renk("#c9c6bd"), ot: T_(["#5f7a3a", "#72843f", "#4f6a33"]), toprak: renk("#6b5f4b"), ahsap: renk("#6a3a2a")
 };
 // Yeşil kitâbe levhası: yazısı fotoğrafta tam okunmuyor, iki satır kıvrık dal kondu
