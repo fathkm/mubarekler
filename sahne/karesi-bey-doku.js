@@ -2,14 +2,15 @@
 import { doku } from "./dokular.js";
 import { isle, unutulacak } from "./foto.js";
 import { yaz } from "./bursa-ortak.js";
+import { ayetYaz } from "./karesi-bey-yazi.js";
 import { gozenek } from "./uc-kumbetler-orgu.js";
 import { cz, olcek } from "./barok-ortak.js";
 import { Mt, Ic, T_, sivaD } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-  tas: T_(["#ddcbb7", "#d8c5b1", "#e0cfbc", "#d4c2b0", "#decab6"]), derz: renk("#a8988c"), is: renk("#2b2926"), silme: renk("#d8c6b3"), demir: renk("#d8d0bd"), ahsap: renk("#7d4b2a"), kapi: renk("#4a1f17"), oluk: renk("#8d979d"),
-  kiremit: T_(["#a85d48", "#9a5241", "#b56c54", "#8c4c3e", "#7f5348"]), ic: renk("#f6f5f2"), zemin: renk("#95878a"), mermer: renk("#ecebe7"), altin: renk("#6f5f33"), kavuk: renk("#1e4a31"), siyah: [0.025, 0.025, 0.028]
+  tas: T_(["#d4c9bc", "#cfc3b6", "#d8cdc0", "#ccc0b5", "#d5c8bb"]), derz: renk("#a8988c"), is: renk("#2b2926"), silme: renk("#d2c7ba"), demir: renk("#d8d0bd"), ahsap: renk("#7d4b2a"), kapi: renk("#4a1f17"), oluk: renk("#8d979d"),
+  kiremit: T_(["#a85d48", "#9a5241", "#b56c54", "#8c4c3e", "#7f5348"]), ic: renk("#f6f5f2"), zemin: renk("#8b8486"), mermer: renk("#ecebe7"), altin: renk("#6f5f33"), kavuk: renk("#1e4a31"), siyah: [0.025, 0.025, 0.028]
 };
 // Düz kûfî "Lâ ilâhe illallah Muhammed resûlullah": çubuklar fotoğraftaki kabartmadan ölçüldü (1500 x 520 birim, y aşağı)
 export const KUFI = [
@@ -18,11 +19,17 @@ export const KUFI = [
   [418, 207, 450, 494], [418, 207, 522, 248], [418, 288, 520, 328], [418, 374, 522, 413], [490, 374, 522, 494], [418, 454, 663, 494], [555, 207, 590, 328], [555, 207, 663, 250], [555, 290, 663, 328], [627, 207, 663, 494], [555, 374, 663, 413],
   [50, 40, 77, 245], [105, 40, 133, 245], [50, 40, 133, 83], [50, 204, 252, 245], [165, 40, 192, 245], [225, 40, 252, 245], [287, 40, 319, 248], [350, 40, 382, 328], [167, 285, 382, 328], [53, 283, 80, 405], [108, 283, 136, 487], [53, 283, 136, 324], [53, 366, 318, 407], [58, 443, 136, 487], [353, 370, 383, 488], [167, 447, 383, 488]
 ];
-const AL = "#c9ad62";
+const AL = "#cdb878";
 // Sırma işlemeli yeşil örtü (bir yan yüz): A'râf 34, besmele, dilimli çiçek kuşağı, saçak
-const ortu = () => cz(1536, 560, null, (x, w, h, r) => { x.fillStyle = "#12472c"; x.fillRect(0, 0, w, h); for (let i = 0; i < 5200; i++) { x.fillStyle = r() < 0.5 ? "rgba(0,14,6,.2)" : "rgba(120,190,140,.07)"; x.fillRect(r() * w, r() * h, 2, 6); } for (let i = 0; i < 26; i++) { const X = r() * w; x.strokeStyle = `rgba(${r() < 0.5 ? "4,30,16" : "70,140,95"},.16)`; x.lineWidth = 6 + r() * 16; x.beginPath(); x.moveTo(X, 0); x.quadraticCurveTo(X - 40 + r() * 80, h / 2, X - 120, h); x.stroke(); }
-  yaz(x, "فاذا جاء اجلهم", 1140, 150, 560, 120, AL); yaz(x, "لا يستأخرون ساعة ولا يستقدمون", 1090, 285, 660, 112, AL); x.save(); x.translate(560, 215); x.rotate(-Math.PI / 2); yaz(x, "بسم الله الرحمن الرحيم", 0, 0, 360, 100, AL); x.restore(); for (const [X, Y, q] of [[330, 215, 60], [150, 250, 40]]) for (let k = 0; k < 7; k++) { const t = -Math.PI / 2 + (k - 3) * 0.42; x.strokeStyle = AL; x.lineWidth = 6; x.beginPath(); x.ellipse(X + Math.cos(t) * q * 0.55, Y + Math.sin(t) * q * 0.55, q * 0.5, q * 0.16, t, 0, 7); x.stroke(); }
-  x.strokeStyle = AL; x.lineWidth = 4; for (const y of [410, 500]) { x.beginPath(); for (let u = 0; u <= w; u += 6) x.lineTo(u, y + 4 * Math.sin(u / 17)); x.stroke(); } for (let i = 0; i < 16; i++) { const X = 48 + i * 96, s = i % 2 ? 1 : -1; for (let k = 0; k < 7; k++) { const t = (k / 6) * Math.PI + (s > 0 ? Math.PI : 0); x.beginPath(); x.ellipse(X + Math.cos(t) * 24, 455 - s * 14 + Math.sin(t) * 24, 14, 6, t, 0, 7); x.stroke(); } x.fillStyle = AL; x.beginPath(); x.arc(X, 455 - s * 14, 7, 0, 7); x.fill(); }
+const ortu = () => cz(1536, 560, null, (x, w, h, r) => { x.fillStyle = "#0b3522"; x.fillRect(0, 0, w, h); for (let i = 0; i < 5200; i++) { x.fillStyle = r() < 0.5 ? "rgba(0,14,6,.2)" : "rgba(120,190,140,.07)"; x.fillRect(r() * w, r() * h, 2, 6); } for (let i = 0; i < 26; i++) { const X = r() * w; x.strokeStyle = `rgba(${r() < 0.5 ? "4,30,16" : "70,140,95"},.16)`; x.lineWidth = 6 + r() * 16; x.beginPath(); x.moveTo(X, 0); x.quadraticCurveTo(X - 40 + r() * 80, h / 2, X - 120, h); x.stroke(); }
+  // sağda âyet, solda ortadan eteğe inen iki dikey satır (kelime-i tevhidin sonu ve besmele), uçta küçük çiçek
+  ayetYaz(x, 706, 4, 0.838, 1.2, AL);
+  for (const [X, s, L] of [[606, "محمد رسول الله", 330], [446, "بسم الله الرحمن الرحيم", 345]]) { x.save(); x.translate(X, 8 + L / 2); x.scale(0.631, 1); x.rotate(-Math.PI / 2); yaz(x, s, 0, 0, L, 118, AL); x.restore(); }
+  x.lineCap = "round"; x.strokeStyle = AL; const damla = (X, Y, t, l, w) => { x.save(); x.translate(X, Y); x.scale(0.631, 1); x.rotate(t); x.beginPath(); x.ellipse(l * 0.62, 0, l * 0.38, w, 0, 0, 7); x.stroke(); x.restore(); };
+  x.lineWidth = 5; for (let k = 0; k < 6; k++) damla(262, 250, -Math.PI / 2 + (k - 2.5) * 0.5, 62, 9); x.beginPath(); x.moveTo(262, 250); x.quadraticCurveTo(255, 285, 236, 300); x.stroke();
+  // etek kuşağı: dalgalı üst çizgi, yelpaze çiçekler, aralarında "C" kıvrımları
+  x.lineWidth = 4; for (const y of [402, 414]) { x.beginPath(); for (let u = 0; u <= w; u += 4) x.lineTo(u, y + 6 * Math.abs(Math.sin(u / 22))); x.stroke(); }
+  for (let i = 0; i < 13; i++) { const X = 60 + i * 118; x.lineWidth = 4; for (let k = 0; k < 7; k++) damla(X, 422, Math.PI / 2 + (k - 3) * 0.44, 78 - Math.abs(k - 3) * 6, 9); for (let k = 0; k < 9; k++) { const t = Math.PI / 2 + (k - 4) * 0.36; x.fillStyle = AL; x.beginPath(); x.ellipse(X + Math.cos(t) * 88 * 0.631, 422 + Math.sin(t) * 88, 3.4, 5, 0, 0, 7); x.fill(); } x.beginPath(); for (let k = 0; k <= 40; k++) { const t = 0.3 + k * 0.2, q = 34 * (1 - k / 52); x.lineTo(X + 59 + Math.cos(t) * q * 0.631, 462 + Math.sin(t) * q); } x.stroke(); }
   x.fillStyle = "#7a6a35"; x.fillRect(0, h - 34, w, 34); for (let i = 0; i < 700; i++) { x.strokeStyle = r() < 0.5 ? "rgba(214,190,110,.7)" : "rgba(60,46,20,.6)"; x.lineWidth = 2; const X = r() * w; x.beginPath(); x.moveTo(X, h - 34); x.lineTo(X + (r() - 0.5) * 8, h); x.stroke(); } });
 // Çıtalı ahşap tavan (1 m) ve boyalı tavan kuşağı (0,5 x 0,5 m)
 const tavan = () => cz(512, 512, "#c9b28a", (x, w, h, r) => { for (let i = 0; i < 260; i++) { x.strokeStyle = `rgba(96,62,30,${r() * 0.16})`; x.lineWidth = 1 + r() * 2; const y = r() * h; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(w / 3, y + 5, w * 0.66, y - 5, w, y); x.stroke(); } for (let i = 0; i <= 2; i++) for (const v of [0, 1]) { x.fillStyle = "#6d3f22"; const p = i * 256 - 9; x.fillRect(v ? 0 : p, v ? p : 0, v ? w : 18, v ? 18 : h); x.fillStyle = "#94603a"; x.fillRect(v ? 0 : p + 4, v ? p + 4 : 0, v ? w : 7, v ? 7 : h); } for (const X of [128, 384]) for (const Y of [128, 384]) { x.strokeStyle = "#7a4526"; x.lineWidth = 8; x.strokeRect(X - 84, Y - 84, 168, 168); x.fillStyle = "#8b3d2a"; for (let k = 0; k < 8; k++) { const t = (k * Math.PI) / 4; x.beginPath(); x.ellipse(X + 30 * Math.cos(t), Y + 30 * Math.sin(t), 26, 9, t, 0, 7); x.fill(); } x.fillStyle = "#d8b866"; x.beginPath(); x.arc(X, Y, 13, 0, 7); x.fill(); } });

@@ -6,6 +6,7 @@ import { yum, dortN, kemerN } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { ot } from "./uc-kumbetler-orgu.js";
 import { kaMalzeme } from "./kara-ahmed-doku.js";
+import { kirYay } from "./kara-ahmed-kir.js";
 import { kaCevre } from "./kara-ahmed-cevre.js";
 import { UV, KUR, KURK, kar, ters, kemerY, yayY, cokgen, cerceve, boru, izgara, sove, kursunKubbe, cubuk, yuz, sekilN, ag, ofset, renk, B } from "./barok-ortak.js";
 
@@ -29,7 +30,7 @@ export function karaAhmed(S) {
     { yol: [D3(12.6, 5.0, 3.0), D3(8.0, 8.0, 2.1), W(9.8, 0.9, 1.7)], bak: W(AP, 0, 2.9), ad: "Kapı ve kelime-i tevhid", yazi: "Kapının basık kemeri kırmızı ve beyaz taşlarla örülmüştür. Üstündeki mermer levhada kelime-i tevhid yazılıdır." },
     { yol: [W(8.6, 0.4, 1.65), W(7.8, 0, 1.65)], bak: W(AP, 0, 2.0), ad: "Kapı önünde dua", yazi: "İçinin serbest lisanslı fotoğrafı bulunmadığı için ziyaret kapının önünde, bir Fâtiha ile tamamlanır." }
   ];
-  o.insan = () => [[...W(6.3, 1.55, 0), W(AP, 0, 0).slice(0, 2), "dua", "amca"], [...D3(-7.6, -7.0, 0), T([0, 0]), "bagli", "hanim"]];
+  o.insan = () => [[...W(6.3, 1.55, 0), W(AP, 0, 0).slice(0, 2), "dua", "amca"], [...D3(-10.6, -5.4, 0), T([0, 0]), "bagli", "hanim"]];
   o.yap = () => { cep = o.cep = !!S.cep; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => Math.hypot(x, y) > 17 && !(x > 16 && x < 122 && y > -30 && y < 62)); govde(); cati(); D.forEach((c, i) => kule(c, i)); kaCevre(S, o); };
   let cep = !!S.cep; const r = rasgele(1555);
 
@@ -38,6 +39,8 @@ export function karaAhmed(S) {
     DV.forEach((p, i) => {
       const F = yuz(S, D[i], D[(i + 1) % 6], Z), l = F.l / 2, kapi = i === KAPI, U = kemerY(0, 1.06, 5.5, 1.92, 0.66, 18), OW = 1.12, OY = 0.68, OH = 1.94, del = [ters(U)]; del.push(kapi ? ters(yayY(0, 1.02, 0.08, 2.3, 0.17)) : ters(dortN(-OW / 2, OW / 2, OY, OY + OH)));
       F.sek("kaTas", sekilN(dortN(-l, l, -0.2, H), del), -0.6, 0.6, kar(TAS, 0.97 + 0.05 * Math.sin(i * 3.1)));
+      kirYay(S, F, -l + 0.25, l - 0.25, 0.32, H - 0.3, [[-0.72, 0.72, 5.3, 8.1], kapi ? [-0.82, 0.82, 0, 3.75] : [-0.8, 0.8, 0.4, 3.9], [-0.82, 0.82, 4.1, 4.84]], i * 0.29);
+      for (const [a, b, h, L] of [[-0.8, 0.8, 5.28, 1.0], [-0.72, 0.72, 4.12, 0.42], [-1.26, 1.26, 8.02, 0.5]]) kirYay(S, F, a, b, h - L, h, [], 0.17 + i * 0.41 + h, "kaKir", 0.032, 0.6);
       // Üst pencere: delikli dışlık, taş kemer, iç çerçeve
       sove(S, "kaDuz", F, U, 0.02, -0.42, GRI); F.pano("blGolge", sekilN(U), -0.4, renk("#39403f")); F.pano("kaPetek", sekilN(U), -0.17); F.sek("kaDuz", sekilN(kemerY(0, 1.46, 5.46, 2.22, 0.62, 18), [ters(kemerY(0, 1.06, 5.501, 1.92, 0.66, 18))]), 0, 0.028, TAS); boru(S, "kaDuz", F, kemerY(0, 1.48, 5.42, 2.28, 0.62, 18).slice(1, -1), 0.012, 0.022, KOY, false, 5);
       cerceve(F, -0.94, 0.94, 5.3, 7.98, [[0, 0.05, 0.045], [0.05, 0.03, 0.02]], "kaDuz", GRI);
@@ -64,13 +67,13 @@ export function karaAhmed(S) {
   }
   // Köşe kulesi: duvara gömülü yuvarlak gövde, halka, başlık ve taş alem; kasnağa payandayla bağlanır
   function kule(c, i) {
-    const n = [(c[0] - C[0]) / R6, (c[1] - C[1]) / R6], q = [c[0] - n[0] * 0.06, c[1] - n[1] * 0.06], N = 26; S.torna("kaDuz", q, [[0.4, Z - 0.6], [0.4, Z + 0.34], [0.33, Z + 0.42]], 20, GRI); for (let k = 0; k < N; k++) { const y0 = sag(0.4, 10.05, k / N), y1 = sag(0.4, 10.05, (k + 1) / N); S.torna("kaDuz", q, [[0.291, Z + y0], [0.295, Z + y0 + 0.012], [0.295, Z + y1 - 0.012], [0.291, Z + y1]], 18, kar(TAS, 0.84 + 0.16 * r()), 1, 0.5); }
+    const n = [(c[0] - C[0]) / R6, (c[1] - C[1]) / R6], q = [c[0] - n[0] * 0.06, c[1] - n[1] * 0.06], N = 26; S.torna("kaDuz", q, [[0.4, Z - 0.6], [0.4, Z + 0.34], [0.33, Z + 0.42]], 20, GRI); for (let k = 0; k < N; k++) { const y0 = sag(0.4, 10.05, k / N), y1 = sag(0.4, 10.05, (k + 1) / N); S.torna("kaDuz", q, [[0.291, Z + y0], [0.295, Z + y0 + 0.012], [0.295, Z + y1 - 0.012], [0.291, Z + y1]], 18, kar(TAS, (0.84 + 0.14 * r()) * (k > N - 4 ? 0.8 : 1)), 1, 0.5); }
     S.torna("kaDuz", q, [[0.29, Z + 10.04], [0.34, Z + 10.09], [0.36, Z + 10.17], [0.35, Z + 10.24], [0.31, Z + 10.27], [0.3, Z + 10.36], [0.2, Z + 10.50], [0.09, Z + 10.57]], 20, kar(GRI, 0.92)); const boy = i % 2 ? 1 : 0; S.torna("kaDuz", q, boy ? [[0.08, Z + 10.55], [0.05, Z + 10.61], [0.13, Z + 10.70], [0.13, Z + 10.74], [0.05, Z + 10.82], [0.105, Z + 10.90], [0.05, Z + 10.98], [0.085, Z + 11.06], [0.03, Z + 11.14], [0.01, Z + 11.24]] : [[0.08, Z + 10.55], [0.06, Z + 10.62], [0.14, Z + 10.71], [0.15, Z + 10.78], [0.09, Z + 10.86], [0.01, Z + 10.88]], 12, KOY);
     S.kutu("kaTas", [q[0] - n[0] * 0.5, q[1] - n[1] * 0.5], n, Z + H - 0.05, 0.9, 0.34, 0.92, GRI); S.kutu("kursun", [q[0] - n[0] * 0.5, q[1] - n[1] * 0.5], n, Z + H + 0.87, 0.95, 0.42, 0.05, KURK);
   }
   function cati() {
     const K = cokgen(12, AK, F0).map(T); S.b("kursun").duz(ofset(D, 0.05), null, Z + H + 0.03, renk("#6d7170")); // etek
-    S.duvar("kaTas", K, Z + H - 0.1, Z + HK, { genis: 4, aralik: 1, kat: 1, katYuk: 4, duzAd: "kaTas", r: kar(TAS, 0.96) }); for (const [y, h, d] of [[HK - 0.2, 0.07, 0.05], [HK - 0.13, 0.13, 0.12]]) S.silme("kaDuz", K, Z + y, h, d, kar(GRI, 0.84)); S.silme("kursun", K, Z + HK, 0.05, 0.19, renk("#4c5053"));
+    S.duvar("kaTas", K, Z + H - 0.1, Z + HK, { genis: 4, aralik: 1, kat: 1, katYuk: 4, duzAd: "kaTas", r: kar(TAS, 0.9) }); K.forEach((p, i) => { const F = yuz(S, p, K[(i + 1) % 12], Z); kirYay(S, F, -F.l / 2, F.l / 2, H + 0.05, HK - 0.18, [], i * 0.23, "kaKirD", 0.012, 0.5); }); for (const [y, h, d] of [[HK - 0.2, 0.07, 0.05], [HK - 0.13, 0.13, 0.12]]) S.silme("kaDuz", K, Z + y, h, d, kar(GRI, 0.84)); S.silme("kursun", K, Z + HK, 0.05, 0.19, renk("#4c5053"));
     const n = 72; ag(S.b("kursun"), (i, j) => { const t = (i / n) * P2, c = Math.cos(t), s = Math.sin(t); let m = 1e9; for (let k = 0; k < 12; k++) { const e = Math.cos(t - F0 - (k * Math.PI) / 6); if (e > 0.1) m = Math.min(m, (AK + 0.17) / e); } const q = m + (AK - 0.02 - m) * j; return [C[0] + c * q, C[1] + s * q, Z + HK + 0.05 + 0.2 * j]; }, n, 1, KURK, (i, j) => [i / 6, j / 3]);
     kursunKubbe(S, C, Z + HK + 0.22, AK, 4.0, { nk: cep ? 28 : 36, n: 72, al: 0, r: [0.6, 0.54, 0.47], kal: 0.028 }); for (const e of [0.36, 0.78]) { const R = (AK + 0.014) * Math.cos(e), y = Z + HK + 0.22 + 4.014 * Math.sin(e); S.torna("kursun", C, [[R + 0.012, y - 0.03], [R + 0.014, y + 0.012], [R - 0.02, y + 0.03]], 72, KURK); }
     const y = Z + HK + 4.19; S.torna("kursun", C, [[0.34, y - 0.02], [0.2, y + 0.16], [0.09, y + 0.4]], 16, KUR); S.alem(C, y + 0.36, 0.42);

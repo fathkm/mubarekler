@@ -1,4 +1,6 @@
 // Kara Ahmed Paşa Türbesi'nin kaplamaları: yatay izli küfeki, yuvarlak delikli petek, kelime-i tevhid levhası, mermer tanıtım levhası, yeşil demir kapı
+import { kirM } from "./bulut-d-ortak.js";
+import { levhaYer } from "./pasa-ortak.js";
 import { doku } from "./dokular.js";
 import { isle, unutulacak } from "./foto.js";
 import { blok, yaz } from "./bursa-ortak.js";
@@ -12,10 +14,13 @@ const levha = () => cz(1024, 512, "#f0f1f0", (x, w, h) => { leke(x, w, h, 8, 0.0
 const kapi = () => cz(512, 1024, "#1f4d3c", (x, w, h, r) => { for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(${r() < 0.5 ? "8,26,20" : "80,134,110"},${r() * 0.12})`; x.fillRect(r() * w, r() * h, 2 + r() * 5, 40 + r() * 200); } for (const s of [0, 1]) for (const [y, H] of [[60, 440], [540, 440]]) { x.strokeStyle = "#0f2a20"; x.lineWidth = 9; x.strokeRect(s * 256 + 26, y, 204, H); x.strokeStyle = "#3c7a61"; x.lineWidth = 4; x.strokeRect(s * 256 + 33, y + 7, 190, H - 14); } x.fillStyle = "#0b1f17"; x.fillRect(w / 2 - 4, 0, 8, h); x.fillStyle = "#2c614b"; x.fillRect(w / 2 + 6, 0, 16, h); });
 
 let onb = null; unutulacak(() => (onb = null));
+const griye = (c) => { const x = c.getContext("2d"); x.globalCompositeOperation = "saturation"; x.globalAlpha = 0.85; x.fillStyle = "#808080"; x.fillRect(0, 0, c.width, c.height); x.globalAlpha = 1; x.globalCompositeOperation = "source-over"; return c; };
 export function kaMalzeme(cep) {
   if (onb) return onb; const { Y, tek, M } = malzemeler(cep, { tas: { renk: ["#c2bba9", "#b7b09e", "#cbc4b3", "#ada693"] } }); olcek(cep); const n = cep ? 512 : 1024, pur = (m, uv, g = 0.42) => isle(Y(m), "puruzlu", { uv, guc: g, kabart: 0.5, doy: 0.06 });
-  return (onb = { ...M,
-    kaTas: pur({ map: doku(tabaka(blok(1558, ["#bdb7aa", "#b2ac9f", "#c7c1b4", "#a8a295", "#b9b1a1", "#c2bdb2"], { sira: 11, w0: 0.6, w1: 1.5, derz: "#8b8579", dg: 1.6, yas: 0.13, n, damar: 2 }), 1.7)), roughness: 0.92 }, [4, 4], 0.24),
+  // Yağmur akıntısı, saçak altı karartı ve dip nemi: saydam örtüler; kaldırım: gri taş levha
+  const kir = { kaKir: kirM(cep, 1571, { ust: 0.85, ustB: 0.09, akinti: 0.5, leke: 0.24, dip: 0.4, dipB: 0.06, renk: [58, 52, 44], yosun: [78, 74, 60] }), kaKirD: kirM(cep, 1572, { ust: 0.6, ustB: 0.16, akinti: 0.55, leke: 0.42, dip: 0.6, dipB: 0.2, renk: [70, 64, 55], yosun: [84, 80, 62] }), kaDos: Y({ map: doku(griye(levhaYer(1573, [138, 135, 129], { en: 5, boy: 9, fark: 0.12 }))), roughness: 0.93 }) };
+  return (onb = { ...M, ...kir,
+    kaTas: pur({ map: doku(tabaka(blok(1558, ["#bdb7aa", "#b6b0a3", "#c3bdb0", "#b0aa9d", "#b9b1a1", "#bfb9ad"], { sira: 11, w0: 0.6, w1: 1.5, derz: "#8b8579", dg: 1.6, yas: 0.13, n, damar: 2 }), 1.7)), roughness: 0.92 }, [4, 4], 0.24),
     kaDuz: pur({ map: doku(tabaka(cz(512, 512, "#b9b3a6", (x, w, h) => leke(x, w, h, 4, 0.16)), 0.6)), roughness: 0.92 }, [2, 2], 0.24),
     kaMoloz: pur({ map: doku(tabaka(blok(77, ["#a99d86", "#98896f", "#b9ae98", "#8d8069", "#b3a285"], { sira: 15, w0: 0.22, w1: 0.62, derz: "#6d6454", dg: 6, yas: 0.4, n }), 0.6)), roughness: 0.96 }, [3, 3], 0.6),
     kaPetek: Y({ map: tek(petek()), alphaTest: 0.5, roughness: 0.85 }), kaKitabe: Y({ map: tek(kitabe(), true), roughness: 0.6 }), kaLevha: Y({ map: tek(levha(), true), roughness: 0.4 }), kaKapi: Y({ map: tek(kapi()), roughness: 0.5 }),

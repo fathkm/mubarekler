@@ -8,7 +8,7 @@ import { P2, kar, boru, cubuk, yuz, sekilN, ag, cokgen, kursunKubbe, ofset, renk
 export const WT = 4.75, SB = [6.5, 4.45], SR = 2.15, OD = [3.95, 9.0, 1.2, WT]; // duvar yüzü, sebil ortası, yarıçapı, oda (s0, s1, t0, t1)
 export const kare = (s0, s1, t0, t1) => ccw([T(s0, t0), T(s1, t0), T(s1, t1), T(s0, t1)]);
 export const MUV = [-6.95, -0.5]; // muvakkithane ortası (s, t)
-const KURS = renk("#8d989d"), KURK = renk("#5c666a"), YES = renk("#2c5344");
+const KURS = renk("#bcc4c6").map((t) => t * 1.3), KURK = renk("#8f999c"), YES = renk("#2c5344");
 
 export function lokmaPen(S, F, q, r = GRI, sv = 0.17, der = 0.3, tas = "glTas") { F.icYan(tas, q, 0, -der, kar(r, 0.85)); F.dolgu("glLokma", q, -0.1, B, [0, 0, Math.max(1, Math.round(q.w / 0.75)), Math.max(1, Math.round(q.h / 0.75))]); if (sv) F.cerc(tas, cevre(q, 4), [[0, 0], [0, 0.05], [0.05, 0.07], [sv, 0.07], [sv, 0]], kar(r, 1.05), true); }
 export const dik = (x, w, y, h) => ({ x, w, y, h, dik: 0.001, p: 40 }), yay = (x, w, y, h) => ({ x, w, y, h, dik: w / 2, p: 2 }), svr = (x, w, y, h, d = 0.55) => ({ x, w, y, h, dik: w * d, p: 1.65 });

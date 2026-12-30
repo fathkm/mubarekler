@@ -10,7 +10,7 @@ import { P2, kar, cubuk, cokgen, kursunKubbe, minareYap, ofset, renk, B } from "
 
 const MA = [0.7, -0.714], MB = [0.714, 0.7], MC = [-27.9, -4.3], G = (a, b) => [MC[0] + a * MA[0] + b * MB[0], MC[1] + a * MA[1] + b * MB[1]]; // cami ekseni: a kıbleye, b kuzeydoğuya
 const M1 = [-51.4, -9.7], M2 = [-24.2, 15.55], CAMI = ccw([[-69.5, 16.7], [-29.8, -23.6], [-8.4, -2.6], [-48.2, 37.7]]), ICAV = ccw([[-61.8, 16.7], [-48.2, 29.9], [-33.5, 15], [-47, 1.7]]);
-const DE = [[1.45, -0.9], [4.4, -37.4]], KURS = renk("#8d989d"), KURK = renk("#5c666a"), KAS = [-3.6, 3.4, -10.2, -5.0], EK = 9.0; // kasır (s0, s1, t0, t1); demirli geçidin s'i
+const DE = [[1.45, -0.9], [4.4, -37.4]], KURS = renk("#bcc4c6").map((t) => t * 1.3), KURK = renk("#8f999c"), KAS = [-3.6, 3.4, -10.2, -5.0], EK = 9.0; // kasır (s0, s1, t0, t1); demirli geçidin s'i
 const YES = [renk("#3f6330"), renk("#5b8040"), renk("#2f5025")];
 
 glCevre.hazirla = (S, o) => {

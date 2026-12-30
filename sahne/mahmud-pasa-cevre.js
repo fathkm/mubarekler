@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { ccw, icinde } from "./yapi.js";
 import { yum, dortN, kemerN } from "./bursa-ortak.js";
+import { cali } from "./bursevi-hayrani-doku.js";
 import { rasgele } from "./dokular.js";
 import { ot } from "./uc-kumbetler-orgu.js";
 import { P2, UV, KUR, DEM, kar, ters, kemerY, yayY, cerceve, boru, izgara, kursunKubbe, minareYap, cubuk, yuz, sekilN, ofset, renk, B } from "./barok-ortak.js";
@@ -56,8 +57,10 @@ function kur(S, o) {
   function kabir(p, d, k) { const n = [-d[1], d[0]], q = T(p); if (k % 3 !== 2) { S.kutu("mpDuzTas", q, n, Z - 0.1, 1.85, 0.66, 0.36, kar(KOY, 0.86)); S.b("toprakK").dort(...[[-0.8, -0.22], [0.8, -0.22], [0.8, 0.22], [-0.8, 0.22]].map(([a, b]) => [q[0] + n[0] * a + d[0] * b, q[1] + n[1] * a + d[1] * b, Z + 0.27]), UV); } const H = 1.15 + r() * 0.75, tur = [0, 2, 1, 3, 1, 2, 0][k % 7]; sahide([p[0] - n[0] * 0.95, p[1] - n[1] * 0.95], d, H, tur, (r() - 0.5) * 0.12); sahide([p[0] + n[0] * 0.95, p[1] + n[1] * 0.95], d, H * 0.82, k % 2 ? 0 : 1, (r() - 0.5) * 0.12); }
   function hazireler() {
     const d = E1; let k = 0; for (const [x, y] of [[-6.4, 9.4], [-5.2, 9.9], [-4.0, 10.1], [-2.8, 10.5], [-1.6, 10.8], [-0.4, 11.1], [-7.0, 11.2], [-3.6, 12.4], [-1.2, 13.0]]) kabir([x, y], d, k++); const c = T([-6.6, 8.9]); S.torna("mpSahide", c, [[0.3, Z - 0.1], [0.27, Z + 2.35], [0.24, Z + 2.6], [0.14, Z + 2.66], [0.01, Z + 2.64]], 14, B, 2, 0.4); sahide([-6.0, 8.75], [0.8, -0.6], 1.3, 1);
-    for (let i = 0; i < 26; i++) { const x = -23.6 + (i % 7) * 2.25 + r() * 0.5, y = -6.6 + ((i / 7) | 0) * 2.5 + r() * 0.5; if (i % 9 === 4 || !icinde(BH, x, y - 1.05) || !icinde(BH, x, y + 1.05)) continue; kabir([x, y], [0.98, 0.2], i + 2); } sahide([-10.2, -1.2], [0.28, -0.96], 1.75, 4, 0.03); sahide([-10.4, 0.7], [0.28, -0.96], 1.65, 1, -0.05);
+    for (let i = 0; i < 26; i++) { const x = -23.6 + (i % 7) * 2.25 + r() * 0.5, y = -6.6 + ((i / 7) | 0) * 2.5 + r() * 0.5; if (i % 9 === 4 || !icinde(BH, x, y - 1.05) || !icinde(BH, x, y + 1.05)) continue; kabir([x, y], [0.98, 0.2], i + 2); } sahide([-12.9, -3.7], [0.22, -0.975], 1.95, 0, 0.02); sahide([-11.9, -2.0], [0.22, -0.975], 1.8, 1, -0.05); sahide([-10.2, -1.2], [0.28, -0.96], 1.75, 4, 0.03); sahide([-10.4, 0.7], [0.28, -0.96], 1.65, 1, -0.05);
     const Y = S.b("blDuz"); for (const [L, n] of [[HZ, cep ? 130 : 260], [BH, cep ? 330 : 700]]) for (let i = 0; i < n; i++) { const xs = L.map((q) => q[0]), ys = L.map((q) => q[1]), x = Math.min(...xs) + r() * (Math.max(...xs) - Math.min(...xs)), y = Math.min(...ys) + r() * (Math.max(...ys) - Math.min(...ys)); if (!icinde(L, x, y) || Math.hypot(x, y) < 6.2) continue; ot(Y, [...T([x, y]), Z], (L === BH ? 0.42 : 0.24) * (0.5 + r()), r, YES, 5); }
+    // Fotoğraftaki gür, geniş yapraklı otlar: şahidelerin dibinde öbek öbek
+    for (const [x, y, R, h] of [[-7.6, 10.4, 0.55, 0.7], [-6.0, 10.4, 0.5, 0.55], [-4.6, 11.4, 0.6, 0.75], [-2.4, 11.8, 0.6, 0.7], [-0.6, 12.2, 0.55, 0.8], [-2.0, 13.2, 0.5, 0.6], [-5.8, 12.2, 0.55, 0.65], [0.1, 13.8, 0.45, 0.6], [-0.2, 10.4, 0.4, 0.45], [-3.4, 9.5, 0.4, 0.42], [-14.0, -3.4, 0.85, 1.05], [-13.9, -1.9, 0.9, 0.95], [-14.2, -0.5, 0.8, 1.0], [-12.4, -1.2, 0.8, 0.9], [-12.2, -4.6, 0.8, 0.9], [-10.8, -2.6, 0.8, 0.85], [-15.4, -4.6, 0.8, 1.0], [-15.6, 0.4, 0.8, 0.9], [-21, -4.4, 0.7, 0.8], [-16.4, -5.4, 0.7, 0.75], [-12.6, -3.4, 0.6, 0.7], [-18.2, -1.4, 0.7, 0.8], [-13.6, 0.2, 0.6, 0.65]]) cali(S, "blDuz", T([x, y]), Z - 0.1, R * 1.1, h * 1.28, 400, YES, r);
   }
 
   /* ---- Mahmud Paşa Camii ---- */

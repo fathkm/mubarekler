@@ -22,7 +22,7 @@ export function kilicAliPasa(S) {
     C, g, P, W, serbest, T: P, merkez: C, yari: 8, on: n, tepe: TEP, vakit: "sabah", duz: [15, 36], dolu: [sekiz(A + 0.15), cm], engeller: [], insanOto: 0,
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6 || icinde(...b.m, cm) || Math.hypot(b.m[0] + kay[0] + 4, b.m[1] + kay[1] - 56.4) < 8,
     alan: [["tasZ", CESME_ALAN.map((p) => hm(...p))], ["cim", dk(-9.5, 14.5, -11, 12.4)], ["tasZ", sekiz(A + 2.3)], ["tasZ", dk(-1.6, 1.6, 6.5, 11)], ["tasZ", dk(-9.5, 14.5, 9.6, 11.6)]],
-    agac: [["servi", ...P(-8.4, 4.6), 1.05], ["cam", ...P(-10.2, 0.2), 1.25], ["servi", ...P(-9.6, 8.6), 0.8], ["cam", ...P(10.4, -4.6), 1.3], ["servi", ...P(9.2, -8.2), 1.1], ["servi", ...P(-8.2, -7.4), 1.1]],
+    agac: [["servi", ...P(-7.8, 9.6), 0.95], ["cam", ...P(-10.4, -4.2), 1.2], ["servi", ...P(-9.8, 11.2), 0.75], ["cam", ...P(10.4, -4.6), 1.3], ["servi", ...P(9.2, -8.2), 1.1], ["servi", ...P(-8.2, -7.4), 1.1]],
     yayDar: [-12, 3], bakis: { u: n, e: 0.27, d: 26 }, hedefKay: [0, 0], yuru: [...P(0.4, 12), ...P(0.1, 8.4)], icMalzeme: () => klMalzeme(S.cep)
   };
   o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) Object.assign(o.bakis, { e: 0.27, d: 36 }); }; o.bakisSec();
@@ -30,7 +30,7 @@ export function kilicAliPasa(S) {
     { yol: [W(5, 12, 4), W(3.2, 12.2, 3.4)], bak: W(0.1, 3, 4), ad: "Kılıç Ali Paşa Türbesi", yazi: "Türbe, Mimar Sinan’ın Tophane’de kurduğu külliyenin haziresindedir. Gövdesi sekiz kenarlıdır, bütünüyle kesme küfeki taşındandır. Üstünü basık bir kurşun kubbe örter." },
     { yol: [W(2.2, 10.6, 3.4), W(1, 10, 3.6)], bak: W(0, A, 4.9), ad: "Kapı yüzü", yazi: "Yüzü geniş bir sivri kemer kuşatır. İçindeki üç pencerenin alçı şebekelerinde petek gibi yuvarlak gözler vardır. Altındaki mermer kitabenin yazısı fotoğraflardan okunamadığı için burada yerine bezeme çizildi." },
     { yol: [W(7.4, 8.4, 2.6), W(9.6, 2.4, 2.8)], bak: W(2.6, -1.6, 3.7), ad: "Yan yüzler", yazi: "Altta beyaz mermer söveli, demir lokmalı pencereler; üstte ince silmelerle çerçevelenmiş petekli pencereler dizilir. Sinan gösterişi değil, ölçüyü ve taşın kendisini öne çıkarır." },
-    { yol: [W(11.8, 5.6, 2.3), W(11, 5.2, 1.9)], bak: W(9.8, 1.4, 1.35), ad: "Denizcilerin haziresi", yazi: "Türbenin çevresinde denizciler ve topçular yatar. Şu mermer mezarda kırık bir direk, sarılı yelken ve halat görülür: burası kaptanların mezarlığıdır." },
+    { yol: [W(11.6, 9.4, 2.3), W(10.2, 8.3, 1.95)], bak: W(9.3, 3.4, 1.3), ad: "Denizcilerin haziresi", yazi: "Türbenin çevresinde denizciler ve topçular yatar. Öndeki taşlarda kıvrık dallar, burmalı kavuk ve yelpaze biçimli tepelik işlenmiştir. Arkadaki mermer mezarda kırık bir direk, sarılı yelken ve halat görülür: burası kaptanların mezarlığıdır." },
     { yol: [W(2, 13, 9.5), W(-6, 14, 13)], bak: [...hm(-24, 17), g + 11], ad: "Sinan’ın camisi", yazi: "Batıdaki cami, orta kubbesi ve iki yarım kubbesiyle küçük bir Ayasofya’yı andırır. Caddenin karşısında, 1732’de yapılan Tophane Çeşmesi durur." },
     { yol: [W(0.9, 9.4, 1.75), W(0.2, 7.9, 1.65)], bak: W(0, 3.5, 1.7), ad: "Kapının önünde", yazi: "Türbenin içini gösteren serbest bir fotoğraf bulamadık; içeriyi uydurmamak için ziyaret kapıda biter. Burada sessizce Fâtiha okunur." }
   ];
@@ -43,10 +43,10 @@ export function kilicAliPasa(S) {
   const halka8 = (ad, L, c, q = 1) => { for (let k = 0; k < 8; k++) for (let j = 1; j < L.length; j++) { const [a0, h0] = L[j - 1], [a1, h1, f = 1] = L[j], e0 = a0 * Math.tan(PI / 8), e1 = a1 * Math.tan(PI / 8), M0 = yuz(k, a0), M1 = yuz(k, a1), l = Math.hypot(a1 - a0, h1 - h0) / 4, m = 3; for (let i = 0; i < m; i++) { const s0 = -1 + (2 * i) / m, s1 = -1 + (2 * (i + 1)) / m, o0 = r(); Y(ad).dort(M0(s0 * e0, h0), M0(s1 * e0, h0), M1(s1 * e1, h1), M1(s0 * e1, h1), [o0 + (s0 * e0) / 4, j * 0.07, o0 + (s1 * e0) / 4, j * 0.07, o0 + (s1 * e1) / 4, j * 0.07 + l, o0 + (s0 * e1) / 4, j * 0.07 + l], kar(c, f * (0.96 + q * r() * 0.07))); } } };
 
   // Petekli alçı pencere: gerçek yuvarlak gözler
-  function petek(M, x, w, y0, y1, hh, d, siv = 0.35, e = 0.066) {
+  function petek(M, x, w, y0, y1, hh, d, siv = 0.35, e = 0.071) {
     const f = yayF(w, hh, y1, siv, x), dis = [[x - w, y0], [x + w, y0], ...yayN(w, hh, y1, siv, 18, x).reverse()], D = [], p = e * 2.4, m = cep ? 7 : 12;
     for (let j = 0; ; j++) { const h = y0 + e + 0.05 + j * p * 0.87; if (h > y1 + hh) break; for (let i = -9; i <= 9; i++) { const u = x + (i + (j % 2) * 0.5) * p; if (Math.abs(u - x) + e > w - 0.02 || h + e + 0.02 > f(Math.min(x + w, Math.max(x - w, x + Math.abs(u - x) + e * 0.7)))) continue; D.push(Array.from({ length: m }, (_, k) => [u + e * Math.cos((k / m) * 2 * PI), h + e * Math.sin((k / m) * 2 * PI)])); } }
-    pano("klDuz", M, dis, d, R.petek, undefined, D); pano("klCam", M, dis, d - 0.09, renk("#aab2b4")); if (!cep) for (const q of D) yanlar("klDuz", M, [...q, q[0]], d, d - 0.05, kar(R.petek, 0.6));
+    pano("klDuz", M, dis, d, R.petek, undefined, D); pano("klDuz", M, dis, d - 0.09, renk("#5d6062")); if (!cep) for (const q of D) yanlar("klDuz", M, [...q, q[0]], d, d - 0.05, kar(R.petek, 0.6));
   }
   const ustDelik = (x, w, y0, y1, hh, siv = 0.35) => ({ u0: x - w, u1: x + w, alt: y0, ust: yayF(w, hh, y1, siv, x) });
   // Üst pencere: silmeli çerçeve, sivri taş kemer, içinde petek
@@ -65,7 +65,7 @@ export function kilicAliPasa(S) {
   function govde() {
     const alt = (x, w) => ({ u0: x - w, u1: x + w, alt: 0.8, ust: () => 2.5 });
     for (let k = 1; k < 8; k++) { const M = yuz(k), cift = k % 2 === 0, L = cift ? [[-0.93, 0.44], [0.93, 0.44]] : [[0, 0.42]], uw = cift ? 0.36 : 0.35; orgu(M, 0.3, H, () => [-E, E], L.flatMap(([x, w]) => [alt(x, w), ustDelik(x, uw, 4.2, 5.75, 0.55)]));
-      for (const [x, w] of L) { altPencere(M, x, w); ustPencere(M, x, uw, { cw: cift ? 0.72 : 0.78 }); } if (cift || k === 1) cer(M, -E + 0.24, E - 0.24, 0.44, 7.2, 0.18, 0.045); }
+      for (const [x, w] of L) { altPencere(M, x, w); ustPencere(M, x, uw, { cw: cift ? 0.72 : 0.78 }); } if (cift || k === 1 || k === 7) cer(M, -E + 0.24, E - 0.24, 0.44, 7.2, 0.18, 0.045); }
     // Taban: koyulaşmış taş; saçak silmesi, kurşun kenar, ikinci kademe
     halka8("Tas", [[A + 0.16, -0.5], [A + 0.16, 0.1, 0.8], [A + 0.12, 0.16, 1.05], [A + 0.05, 0.26, 0.9], [A, 0.31, 1]], R.koyu);
     halka8("Duz", [[A, H - 0.02], [A + 0.05, H + 0.02, 0.75], [A + 0.05, H + 0.1, 1], [A + 0.1, H + 0.13, 0.7], [A + 0.2, H + 0.27, 0.95], [A + 0.24, H + 0.29, 0.7], [A + 0.24, H + 0.37, 1]], R.silme); halka8("Kursun", [[A + 0.24, H + 0.37], [A + 0.33, H + 0.37, 0.7], [A + 0.33, H + 0.44, 1], [K2, H + 0.66, 1.25]], R.sac);
@@ -76,9 +76,9 @@ export function kilicAliPasa(S) {
   }
   function kapi() {
     const M = yuz(0), D = 1.5, N = duzM(C, AZ, A - D, g), ka = yayF(0.52, 0.42, 1.78, 0.2), bx = 1.8, LB = 3.1;
-    orgu(M, 0.3, H, () => [-E, E], [{ u0: -bx, u1: bx, alt: -1, ust: () => LB }, ustDelik(0, 0.4, 4.25, 5.35, 0.42, 0.06), ustDelik(-1.08, 0.33, 4.25, 4.95, 0.42, 0.4), ustDelik(1.08, 0.33, 4.25, 4.95, 0.42, 0.4)]);
-    for (const [x, w, y1, hh, sv] of [[0, 0.4, 5.35, 0.42, 0.06], [-1.08, 0.33, 4.95, 0.42, 0.4], [1.08, 0.33, 4.95, 0.42, 0.4]]) { const p = yayN(w, hh, y1, sv, 26, x), q = yayN(w + 0.1, hh + 0.1, y1, sv, 26, x); yanlar("klDuz", M, [[x - w, 4.25], ...p, [x + w, 4.25], [x - w, 4.25]], 0.01, -0.2, kar(R.tas[0], 0.8)); kemerTas(Y("Tas"), M, p, q, 5, 0.012, () => kar(sec(R.tas), 0.92 + r() * 0.05), { dd: 0.008, bos: 0.003, derz: R.derz }); petek(M, x, w, 4.25, y1, hh, -0.12, sv); }
-    { const p = yayN(1.62, 1.62, 4.5, 0.3, 48), q = yayN(1.94, 1.92, 4.5, 0.3, 48); kemerTas(Y("Tas"), M, p, q, 19, 0.045, () => kar(sec(R.tas), 0.8 + r() * 0.08), { dd: 0.012, bos: 0.004, derz: R.derz }); for (const [L, d1] of [[q, -0.004], [p, -0.004]]) yanlar("klDuz", M, L === p ? p : q.slice().reverse(), 0.045, d1, kar(R.tas[1], 0.55)); profil(Y("Duz"), M, q, [[0, 0.03, 0.7], [0.015, 0.075, 1.05], [0.06, 0.075, 1], [0.08, 0, 0.5]], R.silme); for (const s of [-1, 1]) for (const [a, h] of [[4.18, 0.32]]) kutu("klTas", M, s * 1.78, a, 0.32, h, -0.02, 0.03, kar(sec(R.tas), 0.92)); }
+    orgu(M, 0.3, H, () => [-E, E], [{ u0: -bx, u1: bx, alt: -1, ust: () => LB }, ustDelik(0, 0.4, 4.4, 5.6, 0.34, 0.04), ustDelik(-1.08, 0.33, 4.4, 5.06, 0.46, 0.35), ustDelik(1.08, 0.33, 4.4, 5.06, 0.46, 0.35)]);
+    for (const [x, w, y1, hh, sv] of [[0, 0.4, 5.6, 0.34, 0.04], [-1.08, 0.33, 5.06, 0.46, 0.35], [1.08, 0.33, 5.06, 0.46, 0.35]]) { const p = yayN(w, hh, y1, sv, 26, x), q = yayN(w + 0.1, hh + 0.1, y1, sv, 26, x); yanlar("klDuz", M, [[x - w, 4.4], ...p, [x + w, 4.4], [x - w, 4.4]], 0.01, -0.2, kar(R.tas[0], 0.8)); kemerTas(Y("Tas"), M, p, q, 5, 0.012, () => kar(sec(R.tas), 0.92 + r() * 0.05), { dd: 0.008, bos: 0.003, derz: R.derz }); petek(M, x, w, 4.4, y1, hh, -0.12, sv); }
+    { const p = yayN(1.62, 1.78, 4.62, 0.3, 48), q = yayN(1.94, 2.08, 4.62, 0.3, 48); kemerTas(Y("Tas"), M, p, q, 19, 0.045, () => kar(sec(R.tas), 0.8 + r() * 0.08), { dd: 0.012, bos: 0.004, derz: R.derz }); for (const [L, d1] of [[q, -0.004], [p, -0.004]]) yanlar("klDuz", M, L === p ? p : q.slice().reverse(), 0.045, d1, kar(R.tas[1], 0.55)); profil(Y("Duz"), M, q, [[0, 0.03, 0.7], [0.015, 0.075, 1.05], [0.06, 0.075, 1], [0.08, 0, 0.5]], R.silme); for (const s of [-1, 1]) for (const [a, h] of [[4.3, 0.32]]) kutu("klTas", M, s * 1.78, a, 0.32, h, -0.02, 0.03, kar(sec(R.tas), 0.92)); }
     // Kitabe levhası: yazısı okunamadığı için bezeme
     pano("klBezeme", M, D4(-0.95, 0.95, 3.68, 4.03), 0.045, R.mermer[2], (u, h) => [(u + 0.95) / 1.9, (h - 3.68) / 0.35]); yanlar("klDuz", M, [[-0.95, 3.68], [-0.95, 4.03], [0.95, 4.03], [0.95, 3.68], [-0.95, 3.68]], 0.045, -0.01, kar(R.mermer[0], 0.7));
     // Mermer hatıl: geçmeli taşlar

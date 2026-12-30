@@ -7,7 +7,7 @@ import { mpMalzeme, MP } from "./mahmud-pasa-doku.js";
 import { mpCevre } from "./mahmud-pasa-cevre.js";
 import { UV, KUR, KURK, kar, ters, kemerY, yayY, cokgen, cerceve, boru, izgara, sove, kursunKubbe, kasa, cubuk, yuz, sekilN, ag, ofset, renk, B } from "./barok-ortak.js";
 
-const AP = 4.86, H = 10.05, KO = 0.44, W0 = 1.7209, TAS = renk("#e6dfd3"), GRI = renk("#cfc7ba"), KOY = renk("#9b9284"), MER = renk("#dfe2e6"), DEMR = renk("#1e3a3c");
+const AP = 4.86, H = 10.05, KO = 0.44, W0 = 1.7209, TAS = renk("#e6dfd3"), GRI = renk("#cfc7ba"), KOY = renk("#9b9284"), MER = renk("#dfe2e6"), DEMR = renk("#1e3a3c"), KRS = [1.02, 0.95, 0.86]; // KRS: güneşte ağarmış kurşun
 const { X0, X1, Y0, Y1, XP, YP, PW, PY, PH } = MP, uzak = (a, b) => { let m = -1e9; for (let k = 0; k < 8; k++) m = Math.max(m, a * Math.cos((k * Math.PI) / 4) + b * Math.sin((k * Math.PI) / 4)); return m; };
 
 export function mahmudPasa(S) {
@@ -23,7 +23,7 @@ export function mahmudPasa(S) {
     { yol: [D3(-13.4, 5.2, 1.75), D3(-11.2, 5.4, 1.7), D3(-9.4, 5.6, 1.7)], bak: D3(-3.4, 3.4, 6.9), ad: "Çini kakmalı yüzler", yazi: "Taş yüz oyulmuş, içine firuze ve lacivert çiniler yerleştirilmiştir. Geniş kuşakta beş kollu yıldızlar, alttaki panoda altı kollu yıldızlar dizilir." },
     { yol: [D3(-8.6, 4.0, 1.7), D3(-7.6, 2.5, 1.7)], bak: D3(-4.4, 0.3, 5.8), ad: "Yer değiştiren renkler", yazi: "Komşu yüzlerde renkler yer değiştirir. Birinde yıldızlar firuzedir, ötekinde lacivert. Alt bölüm sade küfeki taşıdır." },
     { yol: [D3(-10.6, 4.2, 1.8), D3(-13.6, 4.6, 2.0)], bak: D3(-3.6, 12.6, 3.4), ad: "Mahmud Paşa Camii ve hazire", yazi: "Cami 1463'te tamamlandı; mihrap ekseninde iki büyük kubbesi vardır. Cami ile türbe arasındaki hazirede saray mensupları ve devlet adamları yatar." },
-    { yol: [D3(-7.6, 5.0, 1.7), D3(-4.6, 6.2, 1.8), W(AP + 2.9, 0.2, 1.95)], bak: W(AP, 0, 3.0), ad: "Kapı ve kitabe", yazi: "Kapı kemerinde beyaz mermerle yeşil taş birbirine dişlenir. Üstündeki üç satırlık Arapça kitabe h. 878 tarihini taşır; metni kesin okunamadığı için burada bezemeyle gösterildi." },
+    { yol: [D3(-7.6, 5.0, 1.7), D3(-4.6, 6.2, 1.8), W(AP + 2.9, 0.2, 1.95)], bak: W(AP, 0, 3.0), ad: "Kapı ve kitabe", yazi: "Kapı kemerinde beyaz mermerle yeşil taş birbirine dişlenir. Üstündeki üç satırlık Arapça kitabe h. 878 tarihini taşır; ilk beyti paşayı “hayırlar sahibi, huyları övülmüş” diye anar, ikincisi “mazlum olarak Naîm yurduna gitti” der. Okunamayan bölümler bezemeyle gösterildi." },
     { yol: [W(AP + 1.8, 0.1, 1.95), W(AP + 1.45, 0, 1.95)], bak: W(AP, 0, 1.95), ad: "Kapı önünde dua", yazi: "İçeride Mahmud Paşa ile oğlunun sandukaları vardır. İçinin serbest lisanslı fotoğrafı bulunmadığı için ziyaret burada, bir Fâtiha ile tamamlanır." }
   ];
   o.insan = () => [[...W(AP + 1.9, 0.9, KO), P(AP, 0), "dua", "amca"], [...D3(-9.6, 4.2, 0), P(0, 0), "bagli", "hanim"]];
@@ -64,9 +64,9 @@ export function mahmudPasa(S) {
     const V = (a, b, h) => W(a, b, h); kasa(S, "mpMermer", V, AP - 0.4, AP + 2.5, -1.75, 1.75, -0.6, KO, GRI); kasa(S, "mpMermer", V, AP + 2.4, AP + 2.8, -1.75, 1.75, -0.6, KO / 2, GRI); kasa(S, "mpMermer", V, AP, AP + 2.5, 1.7, 2.05, -0.6, KO / 2, GRI);
   }
   function cati() {
-    const y = Z + H + 0.01, R = 4.02, n = 64; ag(S.b("kursun"), (i, j) => { const t = (i / n) * 6.283185 + W0, c = Math.cos(t), s = Math.sin(t); let m = 1e9; for (let k = 0; k < 8; k++) { const e = c * Math.cos(W0 + (k * Math.PI) / 4) + s * Math.sin(W0 + (k * Math.PI) / 4); if (e > 0.1) m = Math.min(m, (AP + 0.36) / e); } const q = m + (R - m) * j; return [C[0] + c * q, C[1] + s * q, y + 0.24 * j]; }, n, 1, KUR, (i, j) => [i / 6, j / 3]);
+    const y = Z + H + 0.01, R = 4.4, n = 64; ag(S.b("kursun"), (i, j) => { const t = (i / n) * 6.283185 + W0, c = Math.cos(t), s = Math.sin(t); let m = 1e9; for (let k = 0; k < 8; k++) { const e = c * Math.cos(W0 + (k * Math.PI) / 4) + s * Math.sin(W0 + (k * Math.PI) / 4); if (e > 0.1) m = Math.min(m, (AP + 0.36) / e); } const q = m + (R - m) * j; return [C[0] + c * q, C[1] + s * q, y + 0.24 * j]; }, n, 1, KRS, (i, j) => [i / 6, j / 3]);
     for (let i = 0; i < 32; i++) { const t = W0 + ((i + 0.5) / 32) * 6.283185, c = Math.cos(t), s = Math.sin(t); let m = 1e9; for (let k = 0; k < 8; k++) { const e = c * Math.cos(W0 + (k * Math.PI) / 4) + s * Math.sin(W0 + (k * Math.PI) / 4); if (e > 0.1) m = Math.min(m, (AP + 0.34) / e); } cubuk(S, "kursun", [C[0] + c * m, C[1] + s * m, y + 0.02], [C[0] + c * R, C[1] + s * R, y + 0.25], 0.022, KURK, 4); }
-    kursunKubbe(S, C, y + 0.22, R, 2.95, { nk: 32, n: 64, al: 0.34, kal: 0.026 });
+    kursunKubbe(S, C, y + 0.22, R, 3.7, { nk: 32, n: 64, al: 0, kal: 0.026, r: KRS }); S.torna("kursun", C, [[0.16, y + 3.9], [0.1, y + 3.95], [0.04, y + 3.99], [0.06, y + 4.05], [0.03, y + 4.11], [0.012, y + 4.21], [0.003, y + 4.35]], 10, KURK);
   }
   return o;
 }

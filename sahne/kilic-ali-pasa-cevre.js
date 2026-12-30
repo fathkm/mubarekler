@@ -7,6 +7,7 @@ import { sirala, dikis } from "./tahir-zuhre-orgu.js";
 import { harpusta } from "./istanbul-dort-ortak.js";
 import { dikTas } from "./fatma-hanim-ortak.js";
 import { PI, kar, yayN, yayF, kemerTas } from "./cimcime-ortak.js";
+import { mezarlar } from "./kilic-ali-pasa-mezar.js";
 import { R } from "./kilic-ali-pasa-doku.js";
 
 // Ham koordinatlar (kayıttaki kay düşülmeden)
@@ -72,7 +73,7 @@ export function cevreKur(S, o, { T, r, hm, P, W }) {
   // Hazire: taşların yerleri temsilî dizildi, biçimleri fotoğraflardan
   function hazire() {
     const u = o.on, v = [-u[1], u[0]], tas = (a, b, o1 = {}) => { const c = R.mezar[(r() * 4) | 0], p = P(a, b), H = 1.1 + r() * 0.7, tip = ["kavuk", "sekiz", "levha", "dort", "levha", "kavuk"][(r() * 6) | 0]; S.kutu("klDuz", P(a, b - 0.8), v, g - 0.2, 0.75, 2.1, 0.32, kar(c, 0.85)); dikTas(S, "klDuz", p, g + 0.1, u, { tip, H, w: tip === "levha" ? 0.17 : 0.13, c, r, cep, ...o1 }); dikTas(S, "klDuz", P(a, b - 1.65), g + 0.1, u, { tip: "dort", H: H * 0.75, w: 0.11, c, r, cep }); if (!cep) for (let i = 0; i < 5; i++) ot(Y("Ot"), W(a + (r() - 0.5) * 1.2, b - 0.8 + (r() - 0.5) * 2.4, 0.02), 0.12, r, OTL, 5); };
-    for (const [a, b] of [[8.9, -1.4], [8.7, 4.2], [10.3, 4.9], [8.4, 6.9], [13.4, -0.4], [12.2, -3], [8.8, -5.6], [7, -7.6], [-8.4, 1.9], [-8.9, -1.2], [-10.4, 3], [-8.3, 7.4], [-10.2, 6.6], [-8.6, -4.4], [13.2, 8.6], [11.4, 8.8]]) tas(a, b);
+    for (const [a, b] of [[8.9, -1.4], [-9.8, 9.4], [13.4, -0.4], [12.2, -3], [8.8, -5.6], [7, -7.6], [-8.4, 1.9], [-8.9, -1.2], [-10.4, 3], [-8.3, 7.4], [-10.2, 6.6], [-8.6, -4.4], [13.2, 8.6], [13.3, 6.2]]) tas(a, b);
     // Yelkenli, direkli denizci lahdi
     const c = P(10.6, 1.3), K = (a, b, L, En, h0, h1, k, ad = "klDuz") => S.kutu(ad, P(10.6 + a, 1.3 + b), v, g + h0, L, En, h1 - h0, k, 0.85), m = R.mezar; K(0, 0, 3.1, 2.1, -0.3, 0.16, m[0]); K(0, 0, 2.6, 1.6, 0.16, 0.34, m[2]); K(0, 0, 2.15, 1.12, 0.34, 0.46, m[0]); K(0, 0, 1.95, 0.95, 0.46, 1.1, m[2]); K(0, 0, 2.2, 1.18, 1.1, 1.24, m[0]); { const M = duzM(c, Math.atan2(u[0], u[1]), 0.475, g); profilK(M, -0.82, 0.82, 0.54, 1.02, m[3]); pano("klBezeme", M, D4(-0.7, 0.7, 0.64, 0.92), 0.012, m[2], (x, h) => [(x + 0.7) / 1.4, (h - 0.64) / 0.28]); }
     const hal = []; for (let i = 0; i <= 28; i++) { const t = (i / 28) * 2 * PI, e = 0.9, q = (z) => Math.sign(z) * Math.abs(z) ** 0.35; hal.push([...P(10.6 + 1.08 * q(Math.cos(t)), 1.3 + 0.57 * q(Math.sin(t))), g + 1.29 + 0.025 * Math.sin(i * 1.7) * e]); } for (let i = 1; i < hal.length; i++) cubuk(S, "klDuz", hal[i - 1], hal[i], 0.045, m[1], 6);
@@ -85,5 +86,5 @@ export function cevreKur(S, o, { T, r, hm, P, W }) {
   }
   const OTL = ["#7f8548", "#9a9258", "#6c7a3c", "#5e6d34", "#a89c66"].map((c) => renk(c));
   const profilK = (M, a, b, h0, h1, c) => { for (const [x, h, w, k] of [[(a + b) / 2, h0, b - a, 0.05], [(a + b) / 2, h1 - 0.05, b - a, 0.05], [a + 0.025, h0, 0.05, h1 - h0], [b - 0.025, h0, 0.05, h1 - h0]]) kutu("klDuz", M, x, h, w, k, 0, 0.03, c); };
-  cami(); cesme(); duvar(); hazire();
+  cami(); cesme(); duvar(); hazire(); mezarlar(S, o, { T, P, W, r });
 }
