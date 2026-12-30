@@ -13,7 +13,7 @@ import { PI, kar, yayN, aralikAc } from "./cimcime-ortak.js";
 import { snMalzeme, R } from "./seyyid-nizam-doku.js";
 import { icKur, snCanli, ODA, HOL } from "./seyyid-nizam-ic.js";
 
-const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], L = 11.12, DR = 15.9, GR = 1.4, KU = 2.0, H = 4.84, HS = 5.04, SC = 0.92, GP = [3.5, 7.25, 10.1, 12.05, 14.05]; // GR soldaki bölümün geri çekilmesi, KU onun eni, SC saçak, GP güney pencereleri
+const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], L = 11.12, DR = 15.9, GR = 1.4, KU = 2.0, H = 4.98, HS = 5.18, SC = 0.92, GP = [3.5, 7.25, 10.1, 12.05, 14.05]; // GR soldaki bölümün geri çekilmesi, KU onun eni, SC saçak, GP güney pencereleri
 export function seyyidNizam(S) {
   const kay = S.t?.kay || [0, 0], A0 = [6.37 - kay[0], -2.88 - kay[1]], t = [-0.1412, 0.99], n = [0.99, 0.1412], P = (a, b) => [A0[0] + t[0] * a + n[0] * b, A0[1] + t[1] * a + n[1] * b], ab = (x, y) => { const X = x - A0[0], Y = y - A0[1]; return [X * t[0] + Y * t[1], X * n[0] + Y * n[1]]; };
   const C = P(6, -4), g = S.ham(...P(6, 2)) + 0.25, W = (a, b, h) => [...P(a, b), g + h], r = rasgele(1550), cep = !!S.cep, Q = (a0, a1, b0, b1) => [P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)], AL = -1.3, SK = -0.85; // SK sokak kaldırımının kotu
@@ -22,7 +22,7 @@ export function seyyidNizam(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -3 - a, a - 17), Math.max(0, -DR - 3 - b, b - 13)), z = g + (a < (b < -0.6 ? 2.4 : -0.2) ? SK - 0.06 : -0.06); return z + (h - z) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > ODA[0] + 0.3 && a < ODA[1] - 0.3 && b > ODA[2] + 0.3 && b < ODA[3] - 0.3) return !(b < -11.4); if (a > HOL[0] + 0.3 && a < HOL[1] - 0.3 && b > ODA[3] - 0.4 && b < 0.3) return true; if (a > -0.3 && a < L + 0.3 && b > -DR - 0.3 && b < 0.3) return false; if (Math.abs(a + 0.35) < 0.45 && b > -1.5 && b < 13.5) return false; if (a < 3.4 && a > -0.3 && b > 4.6 && b < 13) return false; if (a > -0.2 && a < 1.8 && b > -0.2 && b < 1.6) return false; return undefined; },
     dolu: [Q(0, L, -DR, 0)], sil: (b) => { const [a, c] = ab(...b.m); return a > 0 && a < L && c > -DR && c < 0; },
-    alan: [["tasDoseme", Q(-0.1, 17, -1.4, 13)], ["cim", Q(0, 3.2, 4.8, 13)], ["kaldirimZ", Q(-2.6, -0.5, -DR - 3, 14)]], agac: [["servi", ...P(L + 3.4, -DR - 1), 1.05], ["servi", ...P(L + 1.2, -DR - 3), 1.15], ["servi", ...P(L - 2, -DR - 3.6), 1.0], ["servi", ...P(L - 5, -DR - 3), 1.1]],
+    alan: [["tasDoseme", Q(-0.1, 17, -1.4, 13)], ["cim", Q(0, 3.2, 4.8, 13)], ["kaldirimZ", Q(-2.6, -0.5, -DR - 3, 14)]], agac: [["servi", ...P(-0.7, -DR - 4), 1.23], ["servi", ...P(0.7, -DR - 4.6), 1.32], ["servi", ...P(3.4, -DR - 4.4), 1.27], ["servi", ...P(6.0, -DR - 4), 1.47], ["servi", ...P(7.2, -DR - 3.4), 1.42], ["servi", ...P(L + 2.6, -DR - 2.6), 1.26]],
     yayDar: [-4, 9], bakis: { u: n, e: 0.1, d: 16 }, yuru: [...P(7, 12), ...P(8, 7)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = 0.6, u = [n[0] + t[0] * s, n[1] + t[1] * s], l = Math.hypot(...u); Object.assign(o.bakis, { u: u.map((v) => v / l), e: dik ? 0.27 : 0.1, d: dik ? 25 : 16 }); }; o.bakisSec();
@@ -48,7 +48,7 @@ export function seyyidNizam(S) {
   const el = (x, h, a, b, m = 24) => Array.from({ length: m }, (_, i) => [x + a * Math.cos((i / m) * 2 * PI), h + b * Math.sin((i / m) * 2 * PI)]);
   function duvarlar() {
     const kn = [[2.56, 2.72], [2.56, 3.0], [2.62, 3.14], [2.77, 3.22], [2.92, 3.14], [2.98, 3.0], [2.98, 2.72]], ov = el(4.38, 1.15, 0.23, 0.31), kp = kem(9.46, 0.82, 0.17, 2.62, 0.3), kt = D4(0.5, 1.12, 2.76, 3.34), pe = [3.48, 5.32, 7.18];
-    pano("snSiva", ON, D4(KU, L, 0.02, H + 0.1), 0, c2(), undefined, [...pe.map(pk), kn, ov, kp]); pano("snSiva", GE, D4(0, KU, 0.02, H + 0.1), 0, c2(0.98), undefined, [pk(1.42), kt]); pano("snSiva", ARA, D4(0, GR, 0.02, H + 0.1), 0, c2(0.9)); pano("snSiva", GU, D4(0, DR - GR, AL, H + 0.1), 0, c2(0.98), undefined, GP.map((q) => pk(DR - q))); pano("snSiva", KZ, D4(0, DR, -0.6, H + 0.1), 0, c2(0.96)); pano("snSiva", AR, D4(0, L, AL, H + 0.1), 0, c2(0.95));
+    pano("snSiva", ON, D4(KU, L, 0.02, H + 0.1), 0, c2(), undefined, [...pe.map(pk), kn, ov, kp]); pano("snSiva", GE, D4(0, KU, 0.02, H + 0.1), 0, c2(0.98), undefined, [pk(1.42), kt]); pano("snSiva", ARA, D4(0, GR, 0.02, H + 0.1), 0, c2(0.9)); pano("snSiva", GU, D4(0, DR - GR, AL, H + 0.1), 0, c2(0.62), undefined, GP.map((q) => pk(DR - q))); pano("snSiva", KZ, D4(0, DR, -0.6, H + 0.1), 0, c2(0.96)); pano("snSiva", AR, D4(0, L, AL, H + 0.1), 0, c2(0.95));
     for (const x of pe) pencere(ON, x); pencere(GE, 1.42); for (const q of GP) pencere(GU, DR - q); lev(ON, "snNis", kn, 2.56, 2.98, 2.72, 3.22); lev(ON, "snOval", ov, 4.15, 4.61, 0.84, 1.46); lev(GE, "snKitabe", kt, 0.5, 1.12, 2.76, 3.34);
     // Traverten süpürgelik
     for (const [M, a, b] of [[ON, KU, L], [GE, 0, KU], [ARA, 0, GR], [KZ, 0, DR]]) for (let u = a, i = 0; u < b - 0.01; i++) { const l = Math.min(1.1 + (i % 3) * 0.12, b - u); kutu("snTas", M, u + l / 2, -0.35, l - 0.006, 0.5, -0.05, 0.03, sec(R.traverten)); u += l; }
@@ -75,7 +75,7 @@ export function seyyidNizam(S) {
     for (const [d0, h0, d1, h1, k] of [[0, H - 0.1, 0.07, H - 0.08, 0.7], [0.07, H - 0.08, 0.08, H + 0.0, 1], [0.08, H, 0.14, H + 0.04, 0.8], [0.14, H + 0.04, e, H + 0.02, 0.78], [e, H + 0.02, e, H + 0.24, 1.1]]) sr(of(d0), h0, of(d1), h1, "Ahsap", kar(ah, k)); if (!cep) for (const d of [0.32, 0.5, 0.68]) sr(of(d), H + 0.034, of(d + 0.012), H + 0.034, "Boya", kar(ah, 0.35));
     const oh = H + 0.24; for (const [d0, h0, d1, h1, k] of [[e, oh, e + 0.06, oh - 0.02, 0.8], [e + 0.06, oh - 0.02, e + 0.12, oh + 0.03, 0.9], [e + 0.12, oh + 0.03, e + 0.13, oh + 0.1, 1.1], [e + 0.13, oh + 0.1, e + 0.03, oh + 0.1, 0.7]]) sr(of(d0), h0, of(d1), h1, "Boya", kar(R.oluk, k));
     const kir = (a0, a1, b0, b1, z, tp) => { const h = oh + 0.06, y = (a1 - a0) / 2, m = (a0 + a1) / 2, k = [W(a0, b1, h), W(a1, b1, h), W(a1, b0, h), W(a0, b0, h)], t0 = W(m, b1 - y, h + tp), t1 = W(m, b0 + y, h + tp), or = t0.map((v, i) => (v + t1[i]) / 2), bw = (b1 - b0 - 2 * y) / 2; for (const [a, b, q, w1, on] of [[k[0], k[1], t0, 0, 1], [k[1], k[2], or, bw, 1], [k[2], k[3], t1, 0, z], [k[3], k[0], or, bw, 1]]) { if (!on) continue; const E = egik(a, b, q); kiremit(Y("Kiremit"), E, E.L, (s) => E.l / 2 + ((w1 - E.l / 2) * s) / E.L, r, KRn, { en: 0.25, boy: 0.44, k: cep ? 3 : 4 }); } for (const [a, b, on] of [[k[0], t0, 1], [k[1], t0, 1], [k[2], t1, z], [k[3], t1, z], [t0, t1, z]]) if (on) mahya(S, "snKiremit", a, b, r, KRn, 0.09); };
-    const f = e + 0.1; kir(-f, L + f, -DR - f, -GR + f, 1, 1.75); kir(KU - f, L + f, -GR + f - (L - KU + 2 * f) + 0.2, f, 0, 1.75 * ((L - KU + 2 * f) / (L + 2 * f)));
+    const f = e + 0.1; kir(-f, L + f, -DR - f, -GR + f, 1, 1.12); kir(KU - f, L + f, -GR + f - (L - KU + 2 * f) + 0.2, f, 0, 1.12 * ((L - KU + 2 * f) / (L + 2 * f)));
   }
   // Sokak tarafı: taş set, başlıklı babalar, yeşil demir parmaklık; ortada mermer kapı
   function cit() {

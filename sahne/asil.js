@@ -498,12 +498,12 @@ const HEPSI = {
   "hamdullah-dede": ["hamdullah-dede", "hamdullahDede"],
   "seyh-sucaeddin": ["seyh-sucaeddin", "seyhSucaeddin"],
   "soylemez": ["soylemez", "soylemez"],
-  
-  
-  
-  
-  
-  
+  "hz-hidir": ["hz-hidir", "hzHidir"],
+  "seyyid-fehim-i-arvasi": ["seyyid-fehim-i-arvasi", "seyyidFehimIArvasi"],
+  "seyh-fethullah-efendi": ["seyh-fethullah-efendi", "seyhFethullahEfendi"],
+  "karakurt": ["karakurt", "karakurt"],
+  "kesikbaslar": ["kesikbaslar", "kesikbaslar"],
+  "havariler": ["havariler", "havariler"],
   "haci-ahmed-pasa": ["haci-ahmed-pasa", "haciAhmedPasa"], "hubbi-hatun": ["hubbi-hatun", "hubbiHatun"], "mihrimah-sultan-camii-turbesi-uskudar": ["mihrimah-turbe", "mihrimahTurbe"], "sehzadeler-turbesi-ayasofya": ["sehzadeler-ayasofya", "sehzadelerAyasofya"]
 };
 const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"], "ishak-pasa-meram": ["sems", "semsKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler

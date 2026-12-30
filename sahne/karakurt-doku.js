@@ -1,0 +1,11 @@
+// Karakurt Türbesi (Karalar, Kırşehir): renkler ve kaplamalar (tamamı çizim). Renkler Buzancar'ın gölgeli fotoğrafından ölçüldü, ışığa göre açıldı.
+import { renk } from "./yapi.js";
+import { sekizMalzeme } from "./sekiz-ortak.js";
+import { M, kuruotT, ortakM, siraT } from "./bulut-d-ahlat-doku.js";
+
+const G_ = (h, k = 1) => renk(h).map((v) => v * k);
+const KT = ["#9b7a50", "#93724a", "#a28258", "#8c6b46", "#987550", "#90704c", "#a6865c"]; export const ILK = -1.5, SON = 5.1; const BLOK = Array.from({ length: 22 }, (_, i) => [SON - (i + 1) * 0.3, SON - i * 0.3, KT.map((q) => [0, 1, q])]);
+export const R = { tas: [1, 1, 1], koyu: [0.72, 0.68, 0.62], kursun: G_("#54504a"), demir: G_("#26241f"), kara: G_("#0e0c0a"), direk: G_("#5a5147"), beyaz: G_("#b9b7ae"), kulube: G_("#a89478"), ot: ["#7d8a4c", "#8f9a5a", "#6a7a40", "#a39a62", "#5c6c3a"].map((h) => G_(h)), kuru: ["#b9a670", "#a8935c", "#c7b684"].map((h) => G_(h)) };
+export const kqMalzeme = (cep) => sekizMalzeme("kq", cep, 4100, { guc: 0.6 }, () => ({
+  kqYan: M(siraT(BLOK, 1.78, ILK, SON, 4101, 1.0, "#c4ab80")), kqCim: M(kuruotT(4103, "#8b8a56", ["#a39a62", "#7d8a4c", "#6a7a40", "#b9a670", "#8f8a58"])), kqToprak: M(kuruotT(4104, "#a57a58", ["#b98c68", "#8f6a4a", "#a39a62", "#c09a76", "#7d8050"])), ...ortakM("kq", cep, 4110, "#a08458", { ust: 0.5, akinti: 0.45, leke: 0.35, dip: 0.3, renk: [44, 36, 28], yosun: [64, 60, 40] })
+}));
