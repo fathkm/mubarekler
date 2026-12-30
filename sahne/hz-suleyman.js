@@ -41,7 +41,7 @@ export function hzSuleyman(S) {
     g, K, ab, w, P, serbest, yer, get icKat() { return kat; }, T: (a, b) => K(a, b), merkez: K(20, 5), yari: 20, on: [-1, 0], tepe: 26, vakit: "ogle", duz: [60, 90], hedefKay: [1, 0.5], icMerkez: K(19.6, 3),
     dolu: [dk(a0, a1, b0, b1), dk(24.7, 39.5, -4.9, 21.5), dk(-1.4, 1.6, 14.4, 19.4), dk(0.9, 1.5, 3.2, 14.4), dk(1.2, 14.5, 18.4, 20.2), dk(1.2, 11.2, 2.4, 3.2), dk(-8.5, 2.5, 19.6, 30.6), dk(12, 24, 18.4, 28)], engeller: [], sil: (b) => { const [a, q] = ab(...b.m); return a > -10 && a < 44 && q > -8 && q < 33; },
     alan: [["tasZ", dk(1.4, 24.5, 2.6, 18.6)], ["tasZ", dk(-9, 1, 2, 19)], ["cim", dk(3, 40, 24, 34)]], agac: [["cam", ...K(-11.5, 20.5), 1.1], ["cinar", ...K(10.5, 27.5), 0.6], ["cinar", ...K(46.5, 5), 0.7], ["servi", ...K(-12.5, 26), 0.8]],
-    bakis: { u: [-0.8, -0.6], e: 0.2, d: 46 }, yuru: [...K(8, 11), ...K(11.6, 7)],
+    yayDar: [-18, 5], bakis: { u: [-0.8, -0.6], e: 0.2, d: 46 }, yuru: [...K(8, 11), ...K(11.6, 7)],
     icMalzeme: () => { const M = dzMalzeme(cep); return Object.assign(M, (lv ||= { hsLevha: levhaDoku(1024, 680, levhaCiz) })); }, icCanli: (Z, sahne) => hsCanli(o, S, Z, sahne)
   };
   const wi = (a, b, h) => w(a, b, kt + h);

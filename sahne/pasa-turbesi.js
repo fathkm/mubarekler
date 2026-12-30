@@ -1,0 +1,71 @@
+// PAŞA TÜRBESİ (Mersin, Erdemli, Ayaş): badanalı kesme ve kaba yontu taştan, köşeleri üstte pahlanan, sekiz yüzlü taş külahlı türbe.
+// Dayanak: Commons'taki tek dış fotoğraf (kapı yüzü). Kamera saçak, kapı çerçevesi ve külah çizgileriyle çözüldü (kalıntı 0-4 piksel); en ve boy haritadaki izden.
+// Yön: ön yüzün eni izin geniş kenarıyla, tepeden gelen güneş de güneydoğu yüzüyle uyuşur; kesin değildir.
+// Tahmin: öteki üç yüz (sade bırakıldı), sağda ağacın örttüğü yarı (soldakinin eşi sayıldı). İçinin fotoğrafı yoktur.
+// Yerel eksen: b kapının baktığı yön (güneydoğu), a kapıya bakarken sağ; h kapı önündeki döşemeden yukarı.
+import { yum } from "./bursa-ortak.js";
+import { kar, PI, aralikAc } from "./cimcime-ortak.js";
+import { eksen, sahneO, bosalt, takimla, D4 } from "./sahabe-ortak.js";
+import { duvarSil } from "./vezir-ortak.js";
+import { T_, Mt } from "./bursevi-hayrani-doku.js";
+import { renk } from "./yapi.js";
+import { cimen } from "./bulut-a-hazire.js";
+import { aMalzeme, agacEkle } from "./bulut-a-ortak.js";
+import { orgu, dik } from "./surici-orgu.js";
+import { arac, u4 } from "./bulut-a-ege.js";
+
+const R = {
+  bad: T_(["#d6d3cb", "#cdcac1", "#deDBd3", "#c6c2b8"]), har: renk("#e4e1d9"), duz: renk("#dcd8ce"), kul: T_(["#c2ad9b", "#b5a191", "#cbb8a6", "#ad9a8b", "#c4b09e"]), kulH: renk("#a08d7b"), yes: renk("#156744"), yesK: renk("#0f4c32"), ic: renk("#141312"), alem: renk("#d9d2c6"),
+  dos: T_(["#cbb49a", "#c0a98f", "#d3bea6"]), dosK: renk("#a08a72"), top: renk("#a67d55"), ot: T_(["#c2a467", "#b0905a", "#cdb47a", "#9c8f55"]), yap: T_(["#b58a5a", "#9a6b45", "#c9a877", "#86583b"]), cic: T_(["#e0562c", "#e8893a"]), tas: T_(["#a9a196", "#989085"])
+};
+const W0 = -3.3, W1 = 3.5, D = 2.82, CX = 0.1, HE = 5.24, HA = 8.98, KX = 0.17, A0 = -10, A1 = 10, B0 = -8, B1 = 14, ZT = -0.04;
+
+export function pasaTurbesi(S) {
+  const X = eksen(S, [-0.35, -23.85], 145.1, [3.4, D], 0.12), { P, ab, W: V, g, hat, pol } = X, cep = !!S.cep, K = [[W0, D], [W1, D], [W1, -D], [W0, -D]], alan = (a, b, k = 0) => a > A0 - k && a < A1 + k && b > B0 - k && b < B1 + k, yapi = (a, b, k = 0) => a > W0 - k && a < W1 + k && Math.abs(b) < D + k, doseme = (a, b) => Math.abs(b) < 4.94 && a > W0 - 2 && a < W1 + 2, zz = (a, b) => (doseme(a, b) ? 0 : ZT + 0.03 * Math.sin(a) * Math.cos(b * 0.8));
+  const o = sahneO(S, X, {
+    merkez: P(CX, 0), yari: 4.4, tepe: 10, alttan: 1, vakit: "ogle", icMalzeme: () => aMalzeme("pt", S.cep, 920, () => ({ ptYap: Mt({ roughness: 0.85, side: 2 }), ptKabuk: Mt({ roughness: 0.96 }), ptDal: Mt({ roughness: 0.96 }) })), hedefKay: [0, 0], bakisAyar: { u: -0.14, e: 0.02, d: 14.6, dik: { s: -0.12, e: 0.03, d: 15 } }, yayDar: [-3, 1], yama: { m: P(0, 3), y: 30 },
+    yer: (x, y, h) => { const [a, b] = ab(x, y), a2 = Math.max(A0, Math.min(A1, a)), b2 = Math.max(B0, Math.min(B1, b)), d = Math.hypot(a - a2, b - b2), z = g + zz(a2, b2) - (d ? 0.03 : 0.4); return z + (h - z) * yum(0, 10, d); },
+    serbest: (x, y) => { const [a, b] = ab(x, y); if (yapi(a, b, 0.35)) return false; return alan(a, b) ? true : undefined; },
+    dolu: [pol(K)], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b) < 3; }, alan: [["zemin", pol([[A0, B1], [A1, B1], [A1, B0], [A0, B0]])]], agac: [], yuru: [...P(-2.4, 4.2), ...P(2.2, 4.2)]
+  });
+  o.ziyaret = () => [
+    { yol: [V(-1.4, 11.5, 1.7), V(-0.8, 9.6, 1.7)], bak: V(0.1, 1, 4.2), ad: "Paşa Türbesi", yazi: "Erdemli-Silifke yolu üzerinde, Ayaş mahallesindeyiz. Türbe içten kubbe, dıştan piramit taş külahla örtülüdür. Duvarları badanalı, saçağı ve kapı çerçevesi yeşil boyalıdır." },
+    { yol: [V(-0.5, 7.4, 1.65), V(0, 5.9, 1.65)], bak: V(0.17, 2.8, 2.4), ad: "Kapı ve kitâbe", yazi: "Kaynağa göre kitâbesi hicrî 920 (1514) tarihlidir ve Sinan Bey bin Aktaş adını taşır. Bu kişinin kim olduğu, burada yatan mı yoksa yaptıran mı olduğu kesin değildir. Yazı fotoğrafta okunmadığı için taş boş bırakıldı." },
+    { yol: [V(-2.6, 7.6, 1.7), V(-3.8, 6.8, 1.7)], bak: V(-1.8, 2.2, 4.6), ad: "Taş külah", yazi: "Dört köşe gövde, üstte köşeleri kesilerek sekiz yüzlü taş külaha geçer. Külah ve taş araları onarım görmüştür. Yalnız kapı yüzünün fotoğrafı vardır; öteki yüzler sade bırakıldı, içi çizilmedi." },
+    { yol: [V(-1.6, 8.8, 1.7), V(0.2, 8.4, 1.7)], bak: V(0.1, 2.5, 3.4), ad: "Dua", yazi: "Yörede anlatılana göre burada yatan zat Ermenilerle savaşırken şehid düşmüştür; Tahtacılar onu Orta Asya’dan gelen erenlerden sayar. Ruhuna bir Fâtiha okuyalım." }
+  ];
+  o.insan = () => [];
+  takimla(S, "pt", o, R.bad, R.har, 920); const { r, T_: T } = o, { Y, sec, pano, yanlar } = T, Q = arac(S, "pt", X, [-0.35, -23.85], r, T), { kut, cb } = Q, yerel = (M, u, h, d) => { const p = M(u, h, d), k = ab(p[0], p[1]); return [k[0], k[1], p[2] - g]; };
+  const sek = (k) => [[-2.42 - k * 0.6, D + k], [2.62 + k * 0.6, D + k], [W1 + k, 2.14 + k * 0.6], [W1 + k, -2.14 - k * 0.6], [2.62 + k * 0.6, -D - k], [-2.42 - k * 0.6, -D - k], [W0 - k, -2.14 - k * 0.6], [W0 - k, 2.14 + k * 0.6]];
+  function govde() {
+    const HP = 4.42, HS = HE - 0.2, U = sek(0), ust = [[U[0], U[1]], [U[2], U[3]], [U[4], U[5]], [U[6], U[7]]], ton = (u, h) => 0.97 + 0.05 * Math.sin(u * 2.1 + h) - (h < 0.7 ? 0.05 : 0);
+    for (let i = 0; i < 4; i++) { const p = K[i], q = K[(i + 1) % 4], M = hat(p, q), l = M.l, ka = KX - W0, dl = i ? [] : [dik(ka, 1.365, 0, 4.13)], or = { boy: [0.24, 0.43], en: [0.4, 1.0], g: 0.02, kose: 0.05, oyn: 0.02, kal: [0.006, 0.03], dip: 0, K: R.bad, harc: R.har, ton, r, ara: 0.08 };
+      orgu(Y("Tas"), Y("Harc"), M, { ...or, u0: 0, u1: l, h0: 0.2, h1: HP, delik: dl }); const [p2, q2] = ust[i], e0 = Math.hypot(p2[0] - p[0], p2[1] - p[1]), e1 = l - Math.hypot(q2[0] - q[0], q2[1] - q[1]); pano("ptHarc", M, [[0, HP], [l, HP], [e1, HS], [e0, HS]], 0, R.har); orgu(Y("Tas"), Y("Harc"), M, { ...or, u0: e0 * 0.55, u1: l - (l - e1) * 0.55, h0: HP, h1: HS - 0.29, boy: [0.3, 0.36] }); orgu(Y("Tas"), Y("Harc"), M, { ...or, u0: e0, u1: e1, h0: HS - 0.29, h1: HS, boy: [0.29, 0.29], en: [0.5, 0.75], g: 0.012, kose: 0.03, kal: [0.02, 0.026] });
+      // Köşe pahı
+      const s = ust[(i + 1) % 4][0], N = V(...q, HP), a = V(...q2, HS), b = V(...s, HS); Y("Tas").dort(N, b, a, a, [0, 0, 0.5, 0.6, -0.5, 0.6, -0.5, 0.6], kar(R.bad[1], 0.95));
+      // Yeşil etek
+      const pl = (u0, u1) => { if (u1 - u0 < 0.05) return; kut("Boya", M, u0, u1, -0.1, 0.2, 0.07, R.yes, 0); Y("Boya").dort(M(u0, 0.2, 0.07), M(u1, 0.2, 0.07), M(u1, 0.27, 0), M(u0, 0.27, 0), u4, kar(R.yes, 1.12)); }; if (i) pl(-0.07, l + 0.07); else { pl(-0.07, ka - 1.38); pl(ka + 1.38, l + 0.07); } }
+    // Saçak silmesi: yeşil
+    { let q; for (const [d, z, c] of [[0, HS, R.yesK], [0.05, HS + 0.01, R.yes], [0.06, HE - 0.03, R.yes], [0.03, HE, R.yes], [-0.1, HE + 0.01, R.yes]]) { const s = sek(d); if (q) for (let i = 0; i < 8; i++) { const j = (i + 1) % 8; Y("Boya").dort(V(...q[0][i], q[1]), V(...q[0][j], q[1]), V(...s[j], z), V(...s[i], z), [0, 0, 1.5, 0, 1.5, 0.12, 0, 0.12], c); } q = [s, z]; } }
+    // Külah: her yüzü sıra sıra taş
+    { const B = sek(0.0), n = 15, tepe = [CX, 0], F = (i, t, u) => { const j = (i + 1) % 8, s = 1 - t, q = [0, 1].map((k) => tepe[k] + (B[i][k] + (B[j][k] - B[i][k]) * u - tepe[k]) * (s + 0.05 * Math.sin(PI * t))); return V(q[0], q[1], HE + (HA - HE) * t); }; for (let i = 0; i < 8; i++) { const j = (i + 1) % 8, L = Math.hypot(B[j][0] - B[i][0], B[j][1] - B[i][1]); for (let k = 0; k < n; k++) { const t0 = k / n, t1 = (k + 1) / n, l = L * (1 - t0) + 0.02; Y("Harc").dort(F(i, t0, 0), F(i, t0, 1), F(i, t1, 1), F(i, t1, 0), [0, 0, l, 0, l, 0.3, 0, 0.3], R.kulH); let u = 0, e = r() * 0.3 + 0.25; const up = (p) => { const m = V(...tepe, HE), v = [p[0] - m[0], p[1] - m[1]], z = Math.hypot(...v) || 1; return [p[0] + (v[0] / z) * 0.014, p[1] + (v[1] / z) * 0.014, p[2] + 0.014]; }; while (u < 1 - 1e-4) { let w = e / l; if (1 - u - w < 0.28 / l) w = 1 - u; const g0 = Math.min(0.01 / l, w * 0.2), m = 0.03, s0 = t0 + m / n, s1 = t1 - m / n; const u0 = u ? u + g0 : 0, u1 = u + w < 1 - 1e-4 ? u + w - g0 : 1; Y("Tas").dort(up(F(i, s0, u0)), up(F(i, s0, u1)), up(F(i, s1, u1)), up(F(i, s1, u0)), [u0 * l + k * 0.3, t0 * 4, u1 * l + k * 0.3, t0 * 4, u1 * l + k * 0.3, t1 * 4, u0 * l + k * 0.3, t1 * 4], kar(sec(R.kul), 0.92 + r() * 0.14)); u += w; e = 0.4 + r() * 0.3; } } }
+      S.torna("ptTas", P(...tepe), [[0.24, g + HA - 0.22], [0.2, g + HA - 0.02], [0.13, g + HA + 0.02], [0.14, g + HA + 0.08], [0.12, g + HA + 0.2], [0.07, g + HA + 0.28], [0.001, g + HA + 0.31]], 14, R.alem); }
+    // Kapı: yeşil silmeli çerçeve, badanalı iç yüz, boş kitâbe taşı
+    const M0 = hat(K[0], K[1]), M = (u, h, d) => M0(u + KX - W0, h, d), dn = -0.12, ko = (() => { const f = (u) => 2.12 + 0.24 * Math.sqrt(Math.max(0, 1 - (u / 0.6) ** 2)); return [[-0.6, 0.16], [0.6, 0.16], ...Array.from({ length: 19 }, (_, k) => { const u = 0.6 * Math.cos((k / 18) * PI); return [u, f(u)]; })]; })();
+    const cer = (g0, g1, d0, d1, c) => { const d = [[-1.365 + g0, 0.29 + g0, 4.13 - g0], [-1.365 + g1, 0.29 + g1, 4.13 - g1]], [A, B] = d.map(([a, z0, z1]) => [[-a, z0], [-a, z1], [a, z1], [a, z0], [-a, z0]].map(([u, h]) => [-u, h])); for (let i = 0; i < 4; i++) { const [p, q, s, t] = [A[i], A[i + 1], B[i + 1], B[i]], V4 = [M(...p, d0), M(...q, d0), M(...s, d1), M(...t, d1)], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (i < 3) Y("Yap").dort(...V4, [0, 0, l, 0, l, 0.2, 0, 0.2], c); else for (const e of [-1, 1]) Y("Yap").dort(M(e * Math.abs(p[0]), p[1], d0), M(e * 0.6, p[1], d0), M(e * 0.6, s[1], d1), M(e * Math.abs(s[0]), s[1], d1), [0, 0, l / 3, 0, l / 3, 0.2, 0, 0.2], c); } };
+    cer(0, 0.001, 0, 0.06, R.yesK); cer(0, 0.13, 0.06, 0.055, R.yes); cer(0.13, 0.145, 0.055, 0.015, R.yesK); cer(0.145, 0.165, 0.015, 0.05, R.yesK); cer(0.165, 0.2, 0.05, 0.06, kar(R.yes, 1.1)); cer(0.2, 0.25, 0.06, 0.02, R.yes); cer(0.25, 0.42, 0.02, dn, R.yes);
+    pano("ptBoya", M, [[-0.95, 0.7], [-0.6, 0.7], ...ko.slice(2).reverse(), [0.6, 0.7], [0.95, 0.7], [0.95, 3.72], [-0.95, 3.72]], dn, R.duz); for (const e of [-1, 1]) Y("Yap").dort(M(e * 0.6, 0.29, 0.05), M(e * 0.6, 0.72, dn), M(e * 0.6, 0.72, -0.7), M(e * 0.6, 0.1, -0.7), u4, kar(R.duz, 0.8)); for (const h of [1.25, 1.95, 3.42]) for (const s of [-1, 1]) cb("Harc", yerel(M, s * 0.62, h, dn + 0.001), yerel(M, s * 0.94, h, dn + 0.001), 0.005, kar(R.duz, 0.7), 4); { const L = Array.from({ length: 21 }, (_, i) => { const u = -0.92 + (1.84 * i) / 20; return yerel(M, u, 2.72 + 0.2 * Math.sqrt(Math.max(0, 1 - (u / 0.93) ** 2)), dn + 0.004); }); for (let i = 1; i < L.length; i++) cb("Harc", L[i - 1], L[i], 0.01, kar(R.duz, 0.82), 5); }
+    kut("Boya", M, -0.3, 0.3, 3.1, 3.53, dn + 0.02, R.yes, dn); for (const [a, b] of [[[-0.28, 3.12], [0.28, 3.12]], [[0.28, 3.12], [0.28, 3.51]], [[0.28, 3.51], [-0.28, 3.51]], [[-0.28, 3.51], [-0.28, 3.12]]]) cb("Boya", yerel(M, ...a, dn + 0.022), yerel(M, ...b, dn + 0.022), 0.01, R.yesK, 5);
+    yanlar("ptBoya", M, [...ko, ko[0]].reverse(), dn, -0.7, kar(R.duz, 0.8)); pano("ptCam", M, ko, -0.65, R.ic); // kapı ağzı: arkası karanlık
+    kut("Boya", M, -1.365, -0.6, -0.1, 0.29, 0.05, R.yesK, 0); kut("Boya", M, 0.6, 1.365, -0.1, 0.29, 0.05, R.yesK, 0); { const F = (u, h, d) => V(u + KX, D + d, h); kut("Tas", F, -0.62, 0.7, -0.05, 0.16, 0.32, R.yes, -0.1); Y("Tas").dort(V(KX - 0.62, D - 0.7, 0.163), V(KX + 0.7, D - 0.7, 0.163), V(KX + 0.7, D + 0.32, 0.163), V(KX - 0.62, D + 0.32, 0.163), u4, R.dos[0]); for (const s of [-1, 1]) Y("Yap").dort(F(s < 0 ? -0.62 : 0.7, -0.05, 0), F(s < 0 ? -0.62 : 0.7, -0.05, 0.32), F(s < 0 ? -0.62 : 0.7, 0.16, 0.32), F(s < 0 ? -0.62 : 0.7, 0.16, 0), u4, R.yesK); }
+  }
+  function cevre() {
+    for (let a = W0 - 2; a < W1 + 1.99; a += 0.55) for (let b = -4.94; b < 4.9; b += 0.549) { if (yapi(a + 0.27, b + 0.27, -0.3)) continue; Y("Mermer").dort(V(a + 0.004, b + 0.004, 0), V(a + 0.546, b + 0.004, 0), V(a + 0.546, b + 0.545, 0), V(a + 0.004, b + 0.545, 0), [a, b, a + 0.55, b, a + 0.55, b + 0.55, a, b + 0.55], kar(sec(R.dos), 0.93 + r() * 0.12)); } for (const [p, q] of [[[W0 - 2, 4.94], [W1 + 2, 4.94]], [[W1 + 2, 4.94], [W1 + 2, -4.94]], [[W0 - 2, -4.94], [W0 - 2, 4.94]], [[W1 + 2, -4.94], [W0 - 2, -4.94]]]) { const M = hat(p, q); kut("Tas", M, 0, M.l, -0.3, 0.005, 0.02, R.dosK, -0.1); }
+    // Alçak bahçe bordürü
+    const bor = (L, w, h0) => { for (let i = 1; i < L.length; i++) { const M = hat(L[i - 1], L[i]), N = hat(L[i], L[i - 1]), n = Math.max(1, Math.round(M.l / 0.6)); for (let k = 0; k < n; k++) { const u0 = (M.l * k) / n + 0.01, u1 = (M.l * (k + 1)) / n - 0.01, c = kar(sec(R.tas), 0.9 + r() * 0.2), z = h0 + r() * 0.03; Y("Tas").dort(M(u0, z, w), M(u1, z, w), M(u1, z, -w), M(u0, z, -w), u4, c); for (const [F, a, b] of [[M, u0, u1], [N, M.l - u1, M.l - u0]]) kut("Tas", F, a, b, -0.3, z, w, kar(c, 0.85), 0); } } }; bor([[-3.6, 5.0], [-3.6, 9]], 0.13, 0.22); bor([[0.8, 5.6], [2.6, 8.4]], 0.07, 0.08); kut("Tas", hat([-3.85, 5.1], [-3.4, 5.1]), 0, 0.45, -0.2, 0.5, 0, R.tas[0], -0.4); Y("Tas").dort(V(-3.88, 5.13, 0.5), V(-3.37, 5.13, 0.5), V(-3.37, 4.67, 0.5), V(-3.88, 4.67, 0.5), u4, R.tas[1]);
+    const F = (k) => { const a = A0 + k() * (A1 - A0), b = B0 + k() * (B1 - B0); return doseme(a, b) ? null : [a, b]; }; Q.ortu("Harc", A0, A1, B0, B1, 0.4, (a, b, u) => (u || !doseme(a, b) ? [Math.min(zz(a, b), ZT + 0.03), kar(R.top, 0.93 + 0.13 * Math.sin(a * 1.3 + b) * Math.sin(b * 0.9))] : null), 2); cimen(S, "ptYap", V, cep ? 9000 : 42000, F, r, R.ot, [0.02, 0.07], (a, b) => zz(a, b)); for (let i = 0; i < (cep ? 900 : 3600); i++) { const q = F(r); if (!q) continue; const t = r() * 6.3, s = 0.02 + r() * 0.03, z = zz(...q) + 0.015 + r() * 0.02, e = (x, y, h) => V(q[0] + x * Math.cos(t) - y * Math.sin(t), q[1] + x * Math.sin(t) + y * Math.cos(t), z + h); Y("Yap").dort(e(-s, 0, 0), e(0, -s * 0.5, 0.012), e(s, 0, 0), e(0, s * 0.5, 0.008), u4, kar(sec(R.yap), 0.85 + r() * 0.3)); }
+    agacEkle(S, [["cinar", ...P(7.4, 4.2), 1.15, "zeytin"], ["cinar", ...P(6.6, -1.8), 1.05, "zeytin"], ["cinar", ...P(4.7, 5.6), 0.4, "zeytin"], ["cinar", ...P(-6.4, 4.6), 0.55, "badem"], ["servi", ...P(-7, -2.5), 1.15, "servi"], ["cinar", ...P(1.5, -7), 0.95, "mese"], ["cinar", ...P(-3, -7.2), 0.8, "mese"]]);
+  }
+  o.yap = () => { const ic = (x, y) => alan(...ab(x, y), 0.2); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); govde(); cevre(); };
+  return o;
+}

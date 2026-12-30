@@ -1,0 +1,23 @@
+// Habîb-i Neccâr Türbesi (Antakya): renkler ve kaplamalar (tamamı çizim). Renkler Ozlmktv'nin iç fotoğrafından; dış taş tahmin.
+import { Mt, Ic } from "./bursevi-hayrani-doku.js";
+import { renk } from "./yapi.js";
+import { doku, rasgele, tuval } from "./dokular.js";
+import { sekizMalzeme } from "./sekiz-ortak.js";
+import { M, ortakM, siraT } from "./bulut-d-ahlat-doku.js";
+
+const ISI = [2.55, 2.45, 2.25], G_ = (h, k = 1) => renk(h).map((v) => v * k), sic = (h, k = 1) => renk(h).map((v, i) => v * k * ISI[i]);
+export const R = { tas: [1, 1, 1], demir: G_("#33322f"), ic: { harc: sic("#dc9d6c"), tas: ["#80634a", "#6b5140", "#8c7256", "#5e4a3a", "#9a8064"].map((h) => sic(h)), siva: sic("#d2946c"), blok: sic("#c4956c"), zem: sic("#9a7a5c"), ortu: sic("#ffffff"), lev: sic("#ffffff"), cer: sic("#2c1a10"), kara: sic("#120d0a"), metal: sic("#8d8478"), isik: sic("#fff3d6", 1.6) } };
+const KT = ["#d2c6ae", "#c8bba2", "#dacfb9", "#bfb298", "#cfc2aa"]; export const ILK = -4.4, SON = 1.2; const BLOK = Array.from({ length: 14 }, (_, i) => [SON - (i + 1) * 0.4, SON - i * 0.4, KT.map((q) => [0, 1, q])]);
+// Gri tonlu pürüz: rengi köşe boyası verir
+const purT = (seed, az = 1) => () => { const n = 1024, [c, x] = tuval(n, n), r = rasgele(seed); x.fillStyle = "#dedad4"; x.fillRect(0, 0, n, n); for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(${r() < 0.5 ? "176,168,158" : "250,248,244"},${r() * 0.2 * az})`; x.beginPath(); x.ellipse(r() * n, r() * n, 14 + r() * 90, 8 + r() * 46, r() * 3, 0, 7); x.fill(); } for (let i = 0; i < 26000; i++) { x.fillStyle = `rgba(${r() < 0.55 ? "92,82,72" : "255,252,246"},${r() * 0.26 * az})`; x.fillRect(r() * n, r() * n, 1 + r() * 4, 1 + r() * 2.4); } for (let i = 0; i < 60 * az; i++) { x.strokeStyle = `rgba(255,250,242,${r() * 0.3})`; x.lineWidth = 0.8 + r(); const X = r() * n, Y = r() * n; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + (r() - 0.5) * 60, Y + (r() - 0.5) * 24); x.stroke(); } return c; };
+// Kapitone örtü: koyu kırmızı baklavalar, kenarları badem biçimli dikişler
+const ortuT = () => { const n = 512, [c, x] = tuval(n, n), r = rasgele(4021), s = 128; x.fillStyle = "#7a1619"; x.fillRect(0, 0, n, n); for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const g = x.createRadialGradient((i + 0.5) * s, (j + 0.5) * s, 4, (i + 0.5) * s, (j + 0.5) * s, s * 0.62); g.addColorStop(0, "rgba(132,30,32,.6)"); g.addColorStop(1, "rgba(104,16,20,.2)"); x.fillStyle = g; x.fillRect(i * s, j * s, s, s); } x.fillStyle = "#480a0d"; const yp = (X, Y, a) => { x.save(); x.translate(X, Y); x.rotate(a); x.beginPath(); x.moveTo(-s * 0.46, 0); x.quadraticCurveTo(0, -s * 0.15, s * 0.46, 0); x.quadraticCurveTo(0, s * 0.15, -s * 0.46, 0); x.fill(); x.restore(); }; for (let j = 0; j <= 4; j++) for (let i = 0; i <= 4; i++) { yp((i + 0.5) * s, j * s, 0); yp(i * s, (j + 0.5) * s, Math.PI / 2); } for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(${r() < 0.5 ? "50,4,8" : "150,44,44"},${r() * 0.16})`; x.fillRect(r() * n, r() * n, 2, 1); } return c; };
+// Levha: fotoğrafta açıkça okunan yazı
+const levT = () => { const [c, x] = tuval(760, 500), g = x.createLinearGradient(0, 0, 760, 500); g.addColorStop(0, "#c98a30"); g.addColorStop(0.6, "#d99c3c"); g.addColorStop(1, "#c88a34"); x.fillStyle = g; x.fillRect(0, 0, 760, 500); x.fillStyle = "#241c2c"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "900 90px Arial, 'Liberation Sans', sans-serif"; x.fillText("Habib-i Neccâr", 380, 206); x.fillText("Hazretleri", 380, 316); x.fillStyle = "#5a3c14"; for (const [X, Y] of [[26, 26], [734, 26], [26, 474], [734, 474]]) { x.beginPath(); x.arc(X, Y, 8, 0, 7); x.fill(); } return c; };
+const Im = (f, o = {}) => Ic({ map: doku(f()), roughness: 0.95, side: 2, ...o });
+// Avlu döşemesi: düz taş plaklar
+const dosT = () => { const n = 1024, [c, x] = tuval(n, n), r = rasgele(4030); x.fillStyle = "#a59b88"; x.fillRect(0, 0, n, n); for (let j = 0; j < 4; j++) for (let i = 0; i < 3; i++) { const w = n / 3, X = i * w + (j % 2 ? w / 2 : 0); for (const d of [0, -n]) { x.fillStyle = ["#cbbfa8", "#c2b69e", "#d3c8b3", "#bdb098"][(r() * 4) | 0]; x.fillRect(X + d + 3, j * 256 + 3, w - 6, 250); } } for (let i = 0; i < 16000; i++) { x.fillStyle = `rgba(${r() < 0.55 ? "92,82,66" : "240,232,214"},${r() * 0.2})`; x.fillRect(r() * n, r() * n, 1 + r() * 3, 1 + r() * 2); } return c; };
+export const hqMalzeme = (cep) => sekizMalzeme("hq", cep, 4000, { guc: 0.5 }, () => ({
+  hqYan: M(siraT(BLOK, 1.78, ILK, SON, 4001, 1.0, "#a89c86")), hqDos: M(dosT), ...ortakM("hq", cep, 4012, "#cfc3ac"),
+  icHqHarc: Im(purT(4002)), icHqTas: Im(purT(4003, 1.5)), icHqOrtu: Im(ortuT, { roughness: 0.85 }), icHqLev: Ic({ map: doku(levT(), { tekrar: false }), roughness: 0.4, side: 2 }), icHqDuz: Ic({ roughness: 0.6, side: 2 })
+}));

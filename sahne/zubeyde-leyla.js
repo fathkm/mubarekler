@@ -31,7 +31,7 @@ export function zubeydeLeyla(S) {
     dolu: [dk(-Q, Q, -Q, Q), dk(M0.a0, M0.a1, M0.b0, M0.b1), dk(MN.a - 1.8, MN.a + 1.8, MN.b - 1.8, MN.b + 1.8)], engeller: [], sil: (b) => { const [a, q] = ab(...b.m); return /neb/i.test(b.ad || "") || (a > -13 && a < 13 && q > -4 && q < 25); },
     alan: [["tasZ", dk(-14, 14, M0.b1, 34)], ["tasZ", dk(Q, 9, -4.2, Q)], ["tasZ", dk(M0.a1, 14, Q, M0.b1)], ["tasZ", dk(-Q - 1.6, Q, -4.3, -Q)], ["cim", dk(-13, -Q - 1.6, -4.2, Q)], ["cim", dk(9, 14.5, -4.2, 12)]],
     agac: [["cinar", ...K(-6.6, -0.4), 0.8], ["cinar", ...K(13.4, 5.2), 0.95], ["cinar", ...K(-10.5, 0.6), 0.7], ["cinar", ...K(13.6, 14.5), 0.8]],
-    bakis: { u: [0.97, -0.24], e: 0.16, d: 15.8 }, yuru: [...K(8.6, 3.2), ...K(4.4, 0.6)], icMalzeme: () => { const M = dzMalzeme(cep); return Object.assign(M, (lv ||= { zlLevha: levhaDoku(640, 256, pirinc), zlZincir: zincir() })); }
+    yayDar: [-4, 14], bakis: { u: [0.97, -0.24], e: 0.16, d: 15.8 }, yuru: [...K(8.6, 3.2), ...K(4.4, 0.6)], icMalzeme: () => { const M = dzMalzeme(cep); return Object.assign(M, (lv ||= { zlLevha: levhaDoku(640, 256, pirinc), zlZincir: zincir() })); }
   };
   const wi = (a, b, h) => w(a, b, KAT + h);
   o.ziyaret = () => [
