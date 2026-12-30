@@ -12,9 +12,11 @@ import { asilHazirla } from "./asil.js";
 import { simgeKur } from "./simge.js";
 export { asilHazirla };
 import { fotoYukle, foto, fotoOlcu, hepsiniUnut, isle, zeminBilgi } from "./foto.js";
-import { SahneGecisi } from "./golgeleme.js";
+import { SahneGecisi, renkKat } from "./golgeleme.js";
 import { Insanlar } from "./insanlar.js";
 import { Bitkiler } from "./bitki-tur.js";
+import { genelZiyaret } from "./ziyaret-genel.js";
+import { Ziyaret } from "./ziyaret.js";
 import { ARAZI, araziBilgi, iklim, iklimAdi } from "./arazi.js";
 import { cephe, cepheVar, hazirCepheler, dalga, ayrinti, doku, rasgele, tuval, derinligiAc, daralt } from "./dokular.js";
 
@@ -58,16 +60,6 @@ void main(){
 
 // Yürüyen kişi bahçe duvarlarından geçemesin
 function duvarda(s, x, z) { for (const p of s.duvarHat || []) for (let i = 1; i < p.length; i++) { const [a, b] = [p[i - 1], p[i]], ex = b[0] - a[0], ey = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[1]) * ey) / (ex * ex + ey * ey || 1))); if (Math.hypot(a[0] + ex * t - x, a[1] + ey * t - z) < 0.42) return true; } return false; }
-// Kendi durakları yazılmamış türbede rehberli ziyaret: uzaktan bakış, yaklaşma, kabrin önü ve çevre
-function genelZiyaret(s, b) {
-  const t = s.t, m = s.merkez, u = b.u, [x0, y0, x1, y1] = t.id === "yahya-efendi" ? [m[0] + u[0] * 30, m[1] + u[1] * 30, m[0] + (u[0] * 0.7 - u[1] * 0.72) * 12, m[1] + (u[0] * 0.72 + u[1] * 0.7) * 12] : s.asil.yuru, L = Math.hypot(x1 - x0, y1 - y0) || 1, g = t.id === "eyup-sultan" || t.id === "yahya-efendi" ? 0 : Math.max(0, Math.min(0.2, (L - 4) / L)), kis = (a, n = 300) => { a = String(a || ""); if (a.length <= n) return a; const k = a.slice(0, n), i = k.lastIndexOf(". "); return i > 80 ? k.slice(0, i + 1) : k.replace(/\s\S*$/, "…"); };
-  const hava = (a, d, e) => { const c = Math.cos(a), q = Math.sin(a); return [m[0] + (u[0] * c - u[1] * q) * d, m[1] + (u[0] * q + u[1] * c) * d, s.kh + Math.tan(e) * d]; }, yer = (k) => { const x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k; return [x, y, Math.max(s.h(x, y), s.asil.icKat ?? -1e9) + 1.7]; }, hedef = [x1, y1, Math.max(yer(g)[2] + 0.2, s.kh + 1.9)], tepe = [...m, s.kh + (s.tepe - s.kh) * 0.35];
-  return [
-    { yol: [hava(0.25, b.d, b.e), hava(0, b.d * 0.8, b.e)], bak: tepe, ad: t.ad, yazi: kis(t.ozet) },
-    { yol: [yer(0)], bak: [hedef[0], hedef[1], hedef[2] + 0.6], ad: "Türbenin önünde", yazi: kis(t.turbe?.[0] || t.adres) },
-    { yol: [yer(g)], bak: hedef, ad: "Huzurda", yazi: kis(t.hayat?.[0] || t.ozet) },
-    { yol: [yer(0), hava(0.06, b.d, b.e)], bak: tepe, ad: "Türbenin çevresi", yazi: kis(t.turbe?.[1] || t.hayat?.[1] || t.adres) }];
-}
 /* Dönüş yörüngesinin ölçümü: çember YN açıya bölünür; her açıdan YP×YP piksellik bir derinlik çizimi alınır */
 const YN = 72, YP = 64, YA = (Math.PI * 2) / YN, DON = 0.42, KENDI = new Set(["eyup-sultan", "osman-bey"]); // KENDI: dönüşünü model dosyası yönetir
 /* Kapalılık puanı; 1'in üstü kapalıdır. Türbenin önü (4'te 1; alem, direk, dal gibi yakın şeylerde 0,07), ekranın yakın bir yüzeyle dolması (0,3) ve kameraya değen yüzey (0,06) ayrı ayrı sayılır; her pikselin payı ayrı çizilir, ortalaması mipmap'in son düzeyidir; puan uS'yi aşmazsa sorgu pikseli çizilir */
@@ -80,7 +72,7 @@ const sar = (a) => a - Math.PI * 2 * Math.round(a / (Math.PI * 2));
 /** i'yi içeren açık yayın iki ucu (adım olarak); çember baştan başa açıksa "tam" */
 function acikYay(k, esik, i) { const ac = (n) => k[((n % YN) + YN) % YN] <= esik; let a = i, b = i; while (b - i < YN && ac(b + 1)) b++; if (b - i >= YN - 1) return "tam"; while (ac(a - 1)) a--; return [a, b]; }
 
-export class TurbeSahnesi {
+class Temel {
   constructor(kap, { hafif = false, cep = 0, koptu } = {}) { // cep: 1 telefon, 2 telefonda bir kez çöktüyse en hafif düzen
     this.cep = cep; hafif ||= !!cep; if (cep) fotoOlcu(cep > 1 ? 256 : 512); derinligiAc(!hafif); this.kap = kap; this.hafif = hafif; // hafif: ekran kartı belleği yetmeyen cihazlar için küçük doku ve gölge
     const g = (this.g = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" }));
@@ -105,7 +97,7 @@ export class TurbeSahnesi {
     this.dolgu = new THREE.HemisphereLight(0xffffff, 0x887766, 0.35); this.s.add(this.dolgu);
   }
   islem() {
-    const t = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false }); this.e = new EffectComposer(this.g, t); this.sg = new SahneGecisi(this.s, this.k); this.e.addPass(this.sg); this.parla = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.2, 0.55, 0.92); this.e.addPass(this.parla); this.e.addPass(new OutputPass());
+    const t = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false }); this.e = new EffectComposer(this.g, t); this.sg = new SahneGecisi(this.s, this.k); this.e.addPass(this.sg); this.parla = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.2, 0.55, 0.92); this.e.addPass(this.parla); { const c = new OutputPass(); renkKat(c); this.e.addPass(c); }
   }
   boyut() { const w = this.kap.clientWidth, h = this.kap.clientHeight; if (!w || !h) return; this.k.aspect = w / h; this.k.fov = w < h * 0.9 ? 58 : 46; this.k.updateProjectionMatrix(); this.g.setPixelRatio(this.oran); this.g.setSize(w, h); this.e.setPixelRatio(this.oran); this.e.setSize(w, h); }
 
@@ -147,7 +139,7 @@ export class TurbeSahnesi {
     await foy; if (no !== this.sira) return false;
     if (s.asil?.icMalzeme) { try { await document.fonts.load("700 64px Amiri", "\u0627"); } catch { /* yedek yazı tipi */ } } const IM = s.asil?.icMalzeme?.() || {}; this.icAg = [];
     for (const ad of [...Object.keys(s.y), "mermer"]) if (cepheVar(ad)) { cephe(ad); if (this.cep) daralt(this.cep > 1 ? 256 : 512); if (!(await ara("Dokular"))) return false; }
-    for (const [ad, y] of Object.entries(s.y)) { if (!y.i.length) continue; const m = new THREE.Mesh(y.kur(), M[ad] || IM[ad] || (cepheVar(ad) ? cephe(ad) : (console.warn("malzeme yok: " + ad), M.duz))); m.castShadow = !/^(isikCam|yesilCam|camI|v[MKY]|sacakCam|icKristal|icAlev|icKure)/.test(ad); m.receiveShadow = true; if (ad.startsWith("ic")) this.icAg.push(m); K.add(m); } s.y = {};
+    for (const [ad, y] of Object.entries(s.y)) { if (!y.i.length) continue; const m = new THREE.Mesh(y.kur(), M[ad] || IM[ad] || (cepheVar(ad) ? cephe(ad) : (console.warn("malzeme yok: " + ad), M.duz))); m.name = ad; m.castShadow = !/^(isikCam|yesilCam|camI|v[MKY]|sacakCam|icKristal|icAlev|icKure)/.test(ad); m.receiveShadow = true; if (ad.startsWith("ic")) this.icAg.push(m); K.add(m); } s.y = {};
     if (!(await ara("Zemin"))) return false; this.zeminKur(s, K); if (!(await ara("Ağaçlar"))) return false;
     const b = s.bakisBul(), d = ((s.cimenSay = this.cep > 1 ? 1500 : this.cep ? 4500 : this.hafif ? 9000 : 15000), (this.dag = s.serpistir([b.u[0], b.u[1], b.d]))); this.bitki(s, K, d); if (!(await ara("Sokak"))) return false; this.sokak(s, K, d);
     this.levhaKur(s, K); this.ic = null; if (s.asil?.icCanli) { if (!(await ara("Türbenin içi"))) return false; const n = K.children.length; this.ic = s.asil.icCanli(K, this, mergeGeometries); this.icAg.push(...K.children.slice(n).filter((q) => !q.isLight)); }
@@ -166,7 +158,7 @@ export class TurbeSahnesi {
       const gonder = async () => { for (const n of grup) { n.visible = true; n._k = n.frustumCulled; n.frustumCulled = false; } this.g.setRenderTarget(kucuk); this.g.render(this.s, this.k); this.g.setRenderTarget(null); gl.flush(); for (const n of grup) { n.visible = false; n.frustumCulled = n._k; } grup = []; yuk = 0; return ara("Işık"); };
       let tamam = true; for (const n of ag) { grup.push(n); yuk += (n.geometry.attributes.position?.count || 0) + 2e4; if (yuk > 2.5e5 && !(tamam = await gonder())) break; } if (tamam && grup.length) tamam = await gonder(); for (const n of ag) n.visible = true; kucuk.dispose(); if (!tamam) return false; }
     this.kurulu = true; if (this.an !== vakit) this.zaman(this.an); this.golge(); this.ic?.yak(false);
-    this.bakis = b; if (s.asil && !s.asil.ziyaret) s.asil.ziyaret = () => genelZiyaret(s, b); this.ziyaretVar = !!s.asil?.ziyaret; this.ziyaretHaber?.(null); this.canlandir(this.u.uT.value, 0); this.giris(b); this.basla(); if (this.cep < 2) this.insanKur(s, K, no); return true;
+    this.bakis = b; if (s.asil && !s.asil.ziyaret) s.asil.ziyaret = () => genelZiyaret(s, b); this.ziyaretVar = !!s.asil?.ziyaret; this.ziyaretHaber?.(null); this.canlandir(this.u.uT.value, 0); this.giris(b); this.basla(); if (this.cep < 2) this.insanKur(s, K, no); setTimeout(() => no === this.sira && this.gecitKur(), 7500); return true;
   }
   /** Ziyaretçiler sahne açıldıktan sonra gelir; yüklenemezse türbe insansız gezilir */
   async insanKur(s, K, no) {
@@ -317,11 +309,11 @@ export class TurbeSahnesi {
   /* ---- Kamera ---- */
   denetim() {
     const o = (this.o = new OrbitControls(this.k, this.g.domElement)); o.enableDamping = true; o.dampingFactor = 0.06; o.minDistance = 9; o.maxDistance = 420; o.maxPolarAngle = 1.52; o.autoRotateSpeed = 0.42; o.zoomSpeed = 0.8;
-    const e = this.g.domElement, dur = () => { if (this.gir) { this.gir = null; this.o.enabled = this.kip === "kus"; } if (o.autoRotate) { o.autoRotate = false; this.donHaber?.(false); } }; e.addEventListener("pointerdown", dur); e.addEventListener("wheel", dur, { passive: true });
+    const e = this.g.domElement, dur = () => { if (this.gir) { this.gir = null; this.o.enabled = this.kip === "kus"; } if (o.autoRotate) { o.autoRotate = false; this.donHaber?.(false); } }; e.addEventListener("pointerdown", dur, true); e.addEventListener("wheel", dur, { passive: true, capture: true }); // iniş sürerken yapılan ilk sürükleme de işlesin
     this.tus = {}; const T = { KeyW: "i", ArrowUp: "i", KeyS: "g", ArrowDown: "g", KeyA: "l", KeyD: "r", ArrowLeft: "d", ArrowRight: "e" };
-    this.tusI = (v) => (q) => { if (this.kip !== "yuru" || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return; if (T[q.code]) { this.tus[T[q.code]] = v; q.preventDefault(); } if (q.code.startsWith("Shift")) this.tus.kos = v; };
+    this.tusI = (v) => (q) => { if ((this.kip !== "yuru" && this.kip !== "ziyaret") || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return; if (T[q.code]) { this.tus[T[q.code]] = v; q.preventDefault(); } if (q.code.startsWith("Shift")) this.tus.kos = v; };
     addEventListener("keydown", this.tusI(1)); addEventListener("keyup", this.tusI(0)); addEventListener("blur", () => (this.tus = {}));
-    let b = null; e.addEventListener("pointerdown", (q) => { if (this.kip === "yuru") { b = [q.clientX, q.clientY]; e.setPointerCapture(q.pointerId); e.focus({ preventScroll: true }); } }); e.addEventListener("pointermove", (q) => { if (!b || this.kip !== "yuru") return; this.yaw += (q.clientX - b[0]) * 0.0042; this.pitch = Math.max(-1.1, Math.min(1.25, this.pitch + (q.clientY - b[1]) * 0.0036)); b = [q.clientX, q.clientY]; }); e.addEventListener("pointerup", () => (b = null)); e.addEventListener("pointercancel", () => (b = null));
+    let b = null; e.addEventListener("pointerdown", (q) => { if (this.kip === "yuru" || this.kip === "ziyaret") { if (this.kip === "ziyaret" && this.zS) this.zS.tut = 1; b = [q.clientX, q.clientY]; e.setPointerCapture(q.pointerId); e.focus({ preventScroll: true }); } }); e.addEventListener("pointermove", (q) => { if (!b) return; if (this.kip === "ziyaret") { const S = this.zS; if (S) { S.y += (q.clientX - b[0]) * 0.0042; S.p = Math.max(-1.3, Math.min(1.3, S.p + (q.clientY - b[1]) * 0.0036)); S.son = 0; this.zMesgul(); } b = [q.clientX, q.clientY]; return; } if (this.kip !== "yuru") return; this.yaw += (q.clientX - b[0]) * 0.0042; this.pitch = Math.max(-1.1, Math.min(1.25, this.pitch + (q.clientY - b[1]) * 0.0036)); b = [q.clientX, q.clientY]; }); for (const u of ["pointerup", "pointercancel"]) e.addEventListener(u, () => { b = null; if (this.zS) this.zS.tut = 0; });
   }
   /** Açılış yeri. Dar sokakta karşı binanın içine düşerse kamera çatıya çıkmaz, sokakta kalacak kadar türbeye yaklaşır */
   hedef(b) {
@@ -402,13 +394,15 @@ export class TurbeSahnesi {
     this.kip = "yuru"; this.golge(); this.o.enabled = false; this.o.autoRotate = false; this.donHaber?.(false); let en = null; const t0 = Math.atan2(s.on[1], s.on[0]);
     for (const q of [15, 18, 21, 12, 25]) for (const e of [0, 0.3, -0.3, 0.6, -0.6, 1, -1, 1.6, -1.6, 2.3, -2.3, 3.1]) { const x = m[0] + Math.cos(t0 + e) * (s.yari + q), y = m[1] + Math.sin(t0 + e) * (s.yari + q); if (s.bina(x, y)) continue; let ka = 0; for (let i = 1; i < q; i++) if (s.bina(m[0] + Math.cos(t0 + e) * (s.yari + i), m[1] + Math.sin(t0 + e) * (s.yari + i))) ka++; const p = -ka - Math.abs(e) * 2 - Math.abs(q - 20) * 0.15; if (!en || p > en.p) en = { p, x, y }; }
     if (s.asil) { const y = s.asil.yuru; en = { x: y[0], y: y[1] }; m[0] = y[2]; m[1] = y[3]; }
-    en ||= { x: m[0] + s.on[0] * 14, y: m[1] + s.on[1] * 14 }; this.yer = [en.x, en.y]; this.yaw = Math.atan2(-(m[0] - en.x), m[1] - en.y); this.pitch = 0.13; this.goz = s.h(en.x, en.y) + 1.7; this.g.domElement.focus({ preventScroll: true }); this.kipHaber?.("yuru");
+    en ||= { x: m[0] + s.on[0] * 14, y: m[1] + s.on[1] * 14 }; this.yer = [en.x, en.y]; this.yaw = Math.atan2(-(m[0] - en.x), m[1] - en.y); this.pitch = 0.13; this.goz = s.h(en.x, en.y) + 1.7; this.yerF = undefined; this.gecitKur(); this.g.domElement.focus({ preventScroll: true }); this.kipHaber?.("yuru");
   }
   yuruAdim(dt) {
     const T = this.tus, s = this.sehir, v = (T.kos ? 7.5 : 3.4) * dt; if (T.d) this.yaw += 1.5 * dt; if (T.e) this.yaw -= 1.5 * dt; const i = (T.i || 0) - (T.g || 0), y = (T.r || 0) - (T.l || 0), f = [-Math.sin(this.yaw), Math.cos(this.yaw)], n = [f[1], -f[0]], dx = (f[0] * i + n[0] * y) * v, dy = (f[1] * i + n[1] * y) * v;
     const ok = (x, z) => { const sb = s.asil?.serbest?.(x, z); if (sb !== undefined) return sb; if (duvarda(s, x, z)) return false; if (Math.max(Math.abs(x), Math.abs(z)) > R - 12 || s.suda(x, z)) return false; for (const [a, b] of [[0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6]]) if (s.bina(x + a, z + b)) return false; return true; };
-    const icerde = !ok(...this.yer); if (icerde || ok(this.yer[0] + dx, this.yer[1])) this.yer[0] += dx; if (icerde || ok(this.yer[0], this.yer[1] + dy)) this.yer[1] += dy; if (i || y) this.adim = (this.adim || 0) + v * 2.1;
-    this.goz += ((s.asil?.serbest?.(...this.yer) !== undefined ? s.asil.icKat : s.h(...this.yer)) + 1.7 - this.goz) * Math.min(1, dt * 8); this.k.position.set(this.yer[0], this.goz + Math.sin(this.adim || 0) * 0.035, -this.yer[1]); this.k.rotation.set(this.pitch, this.yaw, 0, "YXZ");
+    const G = this.gecit; if (G?.icinde(this.yer[0], this.yer[1], 1)) { const f0 = this.yerF ?? s.h(...this.yer), b = G.adim(this.yer[0], this.yer[1], dx, dy, f0); if (i || y) { this.adim = (this.adim || 0) + v * 2.1; } this.yer = [b[0], b[1]]; this.yerF = b[2]; }
+    else { this.yerF = undefined;
+    const icerde = !ok(...this.yer); if (icerde || ok(this.yer[0] + dx, this.yer[1])) this.yer[0] += dx; if (icerde || ok(this.yer[0], this.yer[1] + dy)) this.yer[1] += dy; if (i || y) this.adim = (this.adim || 0) + v * 2.1; }
+    this.goz += ((this.yerF !== undefined ? this.yerF : s.asil?.serbest?.(...this.yer) !== undefined ? s.asil.icKat : s.h(...this.yer)) + 1.7 - this.goz) * Math.min(1, dt * 8); this.k.position.set(this.yer[0], this.goz + Math.sin(this.adim || 0) * 0.035, -this.yer[1]); this.k.rotation.set(this.pitch, this.yaw, 0, "YXZ");
     if (Math.hypot(this.yer[0] - this.gh.x, -this.yer[1] - this.gh.z) > (this.icerde ? 3 : 32)) { this.gh.set(this.yer[0], this.goz, -this.yer[1]); this.golge(); }
   }
   /* ---- İçeri girince: göz alışması, avize, keskin gölge ---- */
@@ -420,23 +414,6 @@ export class TurbeSahnesi {
     if (v !== !!this.icerde) { this.icerde = v; if (v) this.gh.set(...(([x, y]) => [x, p.y, -y])(this.sehir.asil.icMerkez || this.sehir.asil.T(9, 4.3))); else this.gh.set(p.x, p.y, p.z); this.k.near = v ? 0.07 : 0.25; this.k.updateProjectionMatrix(); this.golge(); }
     const as = this.sehir.asil, X = p.x - as.T(0, 0)[0], Y = -p.z - as.T(0, 0)[1]; this.ic.yak(!!v, v && !!as.s && X * as.s[0] + Y * as.s[1] < 7.1); const h = this.pozH * (v ? this.icPoz() : 1); this.g.toneMappingExposure += (h - this.g.toneMappingExposure) * Math.min(1, dt * 1.6); if (this.parla) { const q = ZAMAN[this.an].parla * (v ? 0.2 : 1); this.parla.strength += (q - this.parla.strength) * Math.min(1, dt * 1.6); }
   }
-  /* ---- Rehberli ziyaret ---- */
-  ziyaret() {
-    if (!this.ziyaretVar) return; this.gir = null; this.o.enabled = false; this.o.autoRotate = false; this.donHaber?.(false); if (this.kip === "yuru") this.kipHaber?.("kus"); this.kip = "ziyaret"; this.tus = {}; this.dur = this.sehir.asil.ziyaret(); this.zOto = true; this.golge(); this.durak(0, true);
-  }
-  durak(i, ilk) {
-    if (i < 0 || i >= this.dur.length) return this.ziyaretBitir(true); const d = this.dur[i], v = ([x, y, h]) => new THREE.Vector3(x, h, -y), son = this.k.position.clone(), yon = this.k.getWorldDirection(new THREE.Vector3()), geri = this.zi !== undefined && i < this.zi && !ilk;
-    const yol = geri ? [v(d.yol.at(-1))] : d.yol.map(v), nok = ilk || geri ? [yol.at(-1)] : [son, ...yol]; if (ilk) nok.unshift(v(d.yol[0]));
-    const e = nok.length > 1 ? new THREE.CatmullRomCurve3(nok, false, "centripetal") : null; this.zi = i; this.zz = { e, t: 0, sure: e ? Math.max(3.2, e.getLength() / 1.55) : 0.01, b0: ilk || geri ? v(d.bak) : son.clone().addScaledVector(yon, 4), b1: v(d.bak), nok, bek: 3 + d.yazi.length / 15, vardi: false }; if (ilk || geri) this.k.position.copy(nok[0]); this.ziyaretHaber?.({ i, n: this.dur.length, ad: d.ad, yazi: d.yazi, oto: this.zOto });
-  }
-  ziyaretAdim(dt) {
-    const z = this.zz; if (!z) return; z.t = Math.min(1, z.t + dt / z.sure); const x = z.t, q = x * x * (3 - 2 * x), p = this.k.position; if (z.e) z.e.getPointAt(q, p);
-    const b = (this.zb ||= new THREE.Vector3()), k = Math.min(1, x * 1.25), w = k * k * (3 - 2 * k); b.copy(z.b0).lerp(z.b1, w); if (z.e && z.e.getLength() > 5 && x < 0.86) { const i = z.e.getPointAt(Math.min(1, q + 2.2 / z.e.getLength())); i.y -= 0.12; const s = Math.sin(Math.min(1, x / 0.86) * Math.PI) * 0.85; b.lerp(i, s); }
-    { const c = this.k, w = this.kap.clientWidth, h = this.kap.clientHeight, dar = w < 700; if (!c.view?.enabled || c.view.fullWidth !== w || c.view.fullHeight !== h) c.setViewOffset(w, h, dar ? 0 : -w * 0.13, dar ? h * 0.16 : h * 0.03, w, h); } // yazı kartı konuyu örtmesin
-    if (x >= 1) { const t = (z.s = (z.s || 0) + dt); p.y += Math.sin(t * 0.55) * 0.0006; b.x += Math.sin(t * 0.21) * 0.1; b.y += Math.sin(t * 0.17) * 0.05; if (this.zOto && t > z.bek) return this.durak(this.zi + 1); } this.k.lookAt(b);
-    if (!this.icerde && Math.hypot(p.x - this.gh.x, p.z - this.gh.z) > 30) { this.gh.copy(p); this.golge(); }
-  }
-  ziyaretBitir(kus) { this.k.clearViewOffset(); this.zz = null; this.zi = undefined; this.kip = "kus"; this.ziyaretHaber?.(null); if (kus) { const h = this.hedef(this.bakis); this.k.position.copy(h.c); this.o.target.copy(h.t); this.o.enabled = true; this.o.update(); this.gh.set(this.sehir.merkez[0], this.sehir.kh, -this.sehir.merkez[1]); this.icerde = false; this.golge(); } }
   basla() { if (this.calisiyor) return; this.calisiyor = true; this.saat.getDelta(); this.olc = { n: 0, t: 0 }; this.g.setAnimationLoop(() => this.kare()); }
   kare() {
     const ham = this.saat.getDelta(), dt = Math.min(ham, 0.05); this.u.uT.value += dt; if (!this.kurulu) return;
@@ -449,7 +426,8 @@ export class TurbeSahnesi {
   /** Ekran kartı bağlantısı koptuğunda her şeyi bırak; yerine yeni bir sahne kurulur */
   yokEt() { this.bitti = true; for (const h of this.bitkiler?.pis || []) h.dispose(); hepsiniUnut(); try { this.kapat(); } catch { /* bağlam zaten yok */ } this.boy.disconnect(); this.g.setAnimationLoop(null); this.g.dispose(); this.g.domElement.remove(); }
   kapat() {
-    this.yor = null; this.yorBirak(); this.k.clearViewOffset(); this.cimenM = null; this.zz = null; this.ic = null; this.icBekle = false; this.icerde = false; this.k.near = 0.25; this.sira = (this.sira || 0) + 1; this.g.setAnimationLoop(null); this.calisiyor = false; this.kurulu = false; this.gir = null; this.tus = {}; if (this.insan) { this.insan.g.traverse((n) => { if (n.isSkinnedMesh) n.skeleton.dispose(); }); this.insan.g.removeFromParent(); this.insan = null; } if (!this.kok) return;
+    this.gecit = this.gecitS = this.zY = null; this.zBekle = this.karar = false; this.bakYon = this.zS = null; this.zYer = undefined; this.yor = null; this.yorBirak(); this.k.clearViewOffset(); this.cimenM = null; this.zz = null; this.ic = null; this.icBekle = false; this.icerde = false; this.k.near = 0.25; this.sira = (this.sira || 0) + 1; this.g.setAnimationLoop(null); this.calisiyor = false; this.kurulu = false; this.gir = null; this.tus = {}; if (this.insan) { this.insan.g.traverse((n) => { if (n.isSkinnedMesh) n.skeleton.dispose(); }); this.insan.g.removeFromParent(); this.insan = null; } if (!this.kok) return;
     const tut = new Set([...(this.bitkiler?.tut() || []), ...Object.values(this.sG || {}), this.kayaG, this.otG, this.cimG]); this.bitkiler?.birak(); this.kok.traverse((n) => { if (n.isInstancedMesh) n.dispose(); if (n.geometry && !tut.has(n.geometry)) n.geometry.dispose(); }); this.s.remove(this.kok); for (const t of this.atik || []) t.dispose(); this.kok = this.sehir = null;
   }
 }
+export const TurbeSahnesi = Ziyaret(Temel);

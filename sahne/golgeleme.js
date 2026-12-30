@@ -40,3 +40,12 @@ export class SahneGecisi extends Pass {
     this.uc.tA.value = this.a.texture; g.setRenderTarget(this.renderToScreen ? null : yaz); this.q3.render(g);
   }
 }
+
+/** Son renk: ton eğrisinden sonra koyular derinleşir, renkler canlanır. Soluk taş az, yeşil, gök ve çini daha çok doyar; parlaklar yanmaz */
+export const RENK = { uCan: { value: 1.5 }, uKoyu: { value: 0.85 } };
+export function renkKat(cikis) {
+  Object.assign(cikis.uniforms, RENK); const m = cikis.material; m.uniforms = cikis.uniforms; const son = "// color space"; if (!m.fragmentShader.includes(son)) { console.warn("renk katmanı eklenemedi"); return; }
+  m.fragmentShader = m.fragmentShader.replace("precision highp float;", "precision highp float;\n\t\tuniform float uCan,uKoyu;").replace(son, `{ vec3 c=pow(clamp(gl_FragColor.rgb,0.,1.),vec3(1./2.2)); float l=dot(c,vec3(.2126,.7152,.0722)), o=l+l*(1.-l)*(1.-l)*.42*uKoyu, h=mix(l,o,smoothstep(.12,.34,l)); h=mix(h,h*h/(h+.07)*1.07,uKoyu*smoothstep(.5,.0,l)); h=mix(h,h*h*(3.-2.*h),uKoyu*.3*smoothstep(.25,.6,l)); c*=h/max(l,1e-3);
+			float mx=max(c.r,max(c.g,c.b)), mn=min(c.r,min(c.g,c.b)), d=(mx-mn)/max(mx,1e-3), kz=smoothstep(.2,.5,c.r-max(c.g,c.b)); c=mix(vec3(h),c,mix(mix(1.+(uCan-1.)*.7,uCan,smoothstep(.05,.25,d))*(1.-.27*smoothstep(.5,.92,d)),.93,kz))*(1.-.2*kz); /* kırmızı halı ve örtü parlamaz, derinleşir */ float t=max(c.r,max(c.g,c.b)); if(t>1.) c=mix(c/t,vec3(1.),(1.-1./t)*.35); gl_FragColor.rgb=pow(max(c,0.),vec3(2.2)); }
+			// color space`);
+}

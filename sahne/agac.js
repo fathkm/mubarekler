@@ -71,7 +71,7 @@ function yayvan(t, r, G, Y, kab, duzey) {
   const bas = r() * 6.283;
   for (let i = 0; i < t.n[0]; i++) { const f = bas + (i / t.n[0]) * 6.283 + (r() - 0.5) * 0.5, son = i === t.n[0] - 1, a = son ? 0.1 : t.aci[0] + (t.aci[1] - t.aci[0]) * (1 - i / t.n[0]) * (0.8 + r() * 0.3), yer = B[3].clone().lerp(B[5], son ? 1 : 0.45 + (0.5 * i) / t.n[0]); buyu(yer, new V(Math.cos(f) * Math.sin(a), Math.cos(a), Math.sin(f) * Math.sin(a)), t.L[0] * (0.82 + r() * 0.36), t.R * 0.46, 0); }
   // Yapraklar: her dal ucunda birkaç kart; tacın içi ve altı gölgeli, üstü ve dışı açık
-  const M = new V(0, t.my, 0), a = new V(), b = new V(), c = new V(), o = new V(), say = orta ? 2 : duzey ? 2 : t.m, bk = orta ? 1.42 : duzey ? 1.4 : 1;
+  const M = new V(0, t.my, 0), a = new V(), b = new V(), c = new V(), o = new V(), say = orta ? 4 : duzey ? 3 : t.m, bk = orta ? 1.04 : duzey ? 1.12 : 1;
   for (const [p, d, son] of uc) {
     const ton = 0.82 + r() * 0.34, sari = (r() - 0.5) * 0.14; if (orta && !son) continue;
     for (let i = 0; i < say; i++) {

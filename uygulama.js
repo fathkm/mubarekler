@@ -476,7 +476,7 @@
       if (!sahne) {
         sahne = window.sahne = new m.TurbeSahnesi($("#tuval"), { hafif, cep: Math.min(cep, 2), koptu });
         sahne.donHaber = (v) => $("#don").setAttribute("aria-pressed", v);
-        sahne.kipHaber = (k) => { $("#yuru").textContent = k === "yuru" ? "Yukarıdan bak" : "Sokakta yürü"; $("#sahne").classList.toggle("yuruyor", k === "yuru"); };
+        sahne.kipHaber = (k) => { $("#yuru").textContent = k === "yuru" ? "Yukarıdan bak" : "Sokakta yürü"; $("#sahne").classList.toggle("yuruyor", k === "yuru"); if (k === "yuru") $("#yardim").textContent = "Yürümek için W A S D veya ok tuşları, bakmak için sürükleyin. Shift ile hızlanın."; };
         $("#zaman").innerHTML = Object.entries(m.ZAMAN).map(([k, z]) => `<button type="button" data-zaman="${k}" aria-pressed="${k === sahne.an}">${z.ad}</button>`).join("");
         $("#zaman").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; sahne.vakitSecildi = true; sahne.zaman(b.dataset.zaman); };
         sahne.zamanHaber = (ad) => document.querySelectorAll("#zaman button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.zaman === ad));
@@ -485,6 +485,7 @@
         $("#zDur").onclick = () => { sahne.zOto = !sahne.zOto; $("#zDur").textContent = sahne.zOto ? "Duraklat" : "Devam et"; };
         sahne.ziyaretHaber = (d) => { panoDurak(d);
           $("#sahne").classList.toggle("ziyarette", !!d); $("#durak").hidden = !d; $("#ziyaret").hidden = !sahne.ziyaretVar; if (!d) return;
+          $("#yardim").textContent = matchMedia("(hover: none)").matches ? "Etrafa bakmak için parmağınızı sürükleyin, yürümek için düğmelere basın." : "Etrafa bakmak için sürükleyin, yürümek için W A S D tuşlarını kullanın."; requestAnimationFrame(() => { const k = $("#durak").getBoundingClientRect(); $("#sahne").style.setProperty("--kartY", `${Math.round(innerHeight - k.top)}px`); });
           $("#durakNo").textContent = `${d.i + 1} / ${d.n}`; $("#durakAd").textContent = d.ad; $("#durakYazi").textContent = d.yazi; $("#zGeri").disabled = d.i === 0; { const s = d.i === d.n - 1; $("#zIleri").textContent = s ? "Ziyareti bitir" : "İleri"; $("#zBitir").style.display = s ? "none" : ""; } $("#zDur").textContent = d.oto ? "Duraklat" : "Devam et";
         };
         document.querySelectorAll("#yon button").forEach((b) => { const y = b.dataset.yon; b.onpointerdown = (e) => { e.preventDefault(); sahne.tus[y] = 1; }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => (sahne.tus[y] = 0); });

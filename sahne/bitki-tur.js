@@ -67,7 +67,7 @@ uniform float uGec; vec3 yGov;
 void RE_Direct_Yaprak(const in IncidentLight L,const in vec3 P,const in vec3 N,const in vec3 E,const in vec3 C,const in PhysicalMaterial m,inout ReflectedLight o){
   float nl=dot(N,L.direction), on=max(nl*.68+.3,0.), ar=max(.3-nl*.5,0.)*(.35+1.5*pow(max(dot(-E,L.direction),0.),4.))*uGec;
   o.directDiffuse+=L.color*RECIPROCAL_PI*m.diffuseColor*(on+ar*yGov); }
-void RE_Spec_Yaprak(const in vec3 R,const in vec3 I,const in vec3 K,const in vec3 P,const in vec3 N,const in vec3 E,const in vec3 C,const in PhysicalMaterial m,inout ReflectedLight o){ o.indirectDiffuse+=m.diffuseColor*I*RECIPROCAL_PI*1.3; }
+void RE_Spec_Yaprak(const in vec3 R,const in vec3 I,const in vec3 K,const in vec3 P,const in vec3 N,const in vec3 E,const in vec3 C,const in PhysicalMaterial m,inout ReflectedLight o){ o.indirectDiffuse+=m.diffuseColor*I*RECIPROCAL_PI*2.1; }
 #undef RE_Direct
 #define RE_Direct RE_Direct_Yaprak
 #undef RE_IndirectSpecular
@@ -92,14 +92,16 @@ vec3 kartYer(out vec2 kuv){
 export class Bitkiler {
   constructor(o) { // o: TurbeSahnesi
     this.o = o; this.g = o.g; const c = o.cep, h = o.hafif; this.N0 = c > 1 ? 0 : c ? 10 : h ? 18 : 56; this.N1 = c > 1 ? 60 : c ? 110 : h ? 120 : 300; this.D0 = c ? 38 : h ? 50 : 58; this.D1 = c ? 90 : h ? 105 : 130; this.gz = c ? 80 : h ? 144 : 192;
-    this.G = {}; this.piSet = new Set(); this.pis = null; this.uGun = { value: new THREE.Vector3(0, 1, 0) }; this.uGec = { value: 1 }; this.uKutu = { value: Array.from({ length: 16 }, () => new THREE.Vector4(1, 1, 1, 1)) };
+    this.G = {}; this.piSet = new Set(); this.pis = null; this.uGun = { value: new THREE.Vector3(0, 1, 0) }; this.uGec = { value: 1 }; this.uYak = { value: new THREE.Vector2(2, 12) }; this.uKutu = { value: Array.from({ length: 16 }, () => new THREE.Vector4(1, 1, 1, 1)) };
     this.doku = yaprakDokusu(c > 1 ? 192 : c ? 256 : h ? 320 : 512);
-    const W = this.doku.image.width, H = this.doku.image.height, u = o.u, yy = (h, ek = "") => { h.uniforms.uT = u.uT; h.uniforms.uGec = this.uGec; h.vertexShader = h.vertexShader.replace("#include <common>", "#include <common>\nuniform float uT;" + ek); };
+    const W = this.doku.image.width, H = this.doku.image.height, u = o.u, yy = (h, ek = "") => { h.uniforms.uT = u.uT; h.uniforms.uGec = this.uGec; h.uniforms.uYak = this.uYak; h.vertexShader = h.vertexShader.replace("#include <common>", "#include <common>\nuniform float uT;" + ek); };
     this.yap = new THREE.MeshStandardMaterial({ map: this.doku, alphaTest: 0.45, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 1, vertexColors: true }); this.yap.customProgramCacheKey = () => "yaprak" + W;
-    // Kameranın dibindeki yapraklar kademeli silinir: tacın içinden bakınca görüş kapanmaz, boşuna boyanmaz
-    const HARF = `{ float yk=dot(vViewPosition,vViewPosition); if(yk<30.&&yk<9.+21.*fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584))))) discard; }
-#include <map_fragment>\n{ vec2 kx=dFdx(vMapUv)*${W}.,ky=dFdy(vMapUv)*${H}.; if(vMapUv.x>1.5){ diffuseColor=vec4(diffuse,1.); yGov=vec3(0.); } else { diffuseColor.a*=1.+max(0.,.5*log2(max(max(dot(kx,kx),dot(ky,ky)),1e-6)))*.13; yGov=vec3(1.05,1.15,.4); } }`;
-    this.yap.onBeforeCompile = (h) => { yy(h); h.vertexShader = h.vertexShader.replace("#include <begin_vertex>", RUZGAR); h.fragmentShader = h.fragmentShader.replace("#include <normal_fragment_begin>", DUZN).replace("#include <map_fragment>", HARF).replace("#include <lights_physical_pars_fragment>", ISIK); };
+    // Kameranın dibindeki yapraklar nokta nokta değil, yaprak yaprak seyrelir (uYak: tümüyle silinen ve seyrelmenin bittiği uzaklığın karesi)
+    const HARF = `{ float yk=dot(vViewPosition,vViewPosition); if(yk<uYak.y&&vMapUv.x<1.5&&yk<uYak.x+(uYak.y-uYak.x)*fract(sin(dot(floor(vMapUv*vec2(68.,34.))+floor(vColor.r*97.),vec2(12.99,78.23)))*43758.5)) discard; }
+#include <map_fragment>\n{ vec2 kx=dFdx(vMapUv)*${W}.,ky=dFdy(vMapUv)*${H}.; if(vMapUv.x>1.5){ diffuseColor=vec4(diffuse,1.); yGov=vec3(0.); } else { float ld=.5*log2(max(max(dot(kx,kx),dot(ky,ky)),1e-6)); diffuseColor.a*=1.+max(0.,ld)*.13;
+  if(ld>.25){ float ob=floor(${Math.log2(W / 4).toFixed(2)}-ld-.4), n=exp2(max(2.,ob)); vec2 yi=floor(vMapUv*vec2(4.,2.)*n); float yh=fract(sin(dot(yi,vec2(12.99,78.23)))*43758.5), gu=min(1.,(ld-.25)*.9); diffuseColor.a+=(yh-.62)*gu*.85; diffuseColor.rgb*=1.+(yh-.5)*.5*gu; } // uzakta küçülen yapraklar tek parça levhaya dönüşmesin: kart yaprak öbeklerine bölünür
+  yGov=vec3(1.05,1.15,.4); } }`;
+    this.yap.onBeforeCompile = (h) => { yy(h); h.fragmentShader = "uniform vec2 uYak;\n" + h.fragmentShader; h.vertexShader = h.vertexShader.replace("#include <begin_vertex>", RUZGAR); h.fragmentShader = h.fragmentShader.replace("#include <normal_fragment_begin>", DUZN).replace("#include <map_fragment>", HARF).replace("#include <lights_physical_pars_fragment>", ISIK); };
     // Kart malzemesi ve gölgesi
     const D = { uKutu: this.uKutu, uGun: this.uGun }; this.kart = new THREE.MeshStandardMaterial({ alphaTest: 0.42, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 1 }); this.kart.customProgramCacheKey = () => "agacKart"; this.pn = { value: null };
     this.kart.onBeforeCompile = (h) => {
@@ -146,6 +148,7 @@ export class Bitkiler {
   }
   /** Kamera yer değiştirince ağaçların ayrıntı düzeyini yeniden dağıt */
   guncelle(k, zorla) {
+    if (this.o.kip === "yuru" || this.o.kip === "ziyaret") this.uYak.value.set(0.12, 0.8); else this.uYak.value.set(2, 12);
     const { v } = this; if (!v || !this.kartM) return; const A = k.y - (this.o.sehir?.kh ?? k.y); if (!zorla && this.son && this.son.distanceToSquared(k) < Math.max(25, A * A * 0.02)) return; (this.son ||= new THREE.Vector3()).copy(k);
     const { p, c, m, sp } = v, aday = this.sec, D2 = this.D1 ** 2; aday.length = 0; for (let i = 0; i < v.n; i++) { const a = p[i * 4] - k.x, b = p[i * 4 + 1] - k.y, d = p[i * 4 + 2] - k.z, q = a * a + b * b + d * d; if (q < D2) aday.push([sp[i] > 11 ? q * (this.o.cep ? 9 : 2.2) : q, i]); } aday.sort((a, b) => a[0] - b[0]);
     for (const a in this.ag) this.ag[a].n = 0; const O = (this.O ||= new THREE.Object3D()), al = (this.al ||= new Uint8Array(0)).length === v.n ? this.al.fill(0) : (this.al = new Uint8Array(v.n)); let n0 = 0, n1 = 0;
