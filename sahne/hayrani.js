@@ -9,14 +9,16 @@ import { yuz, yum, sekilN, dortN, kemerN } from "./bursa-ortak.js";
 import { tasDuvar, profil, ag, yayN } from "./uc-kumbetler-orgu.js";
 import { cokGur } from "./halime-hatun-doga.js";
 import { kar, T_ } from "./bursevi-hayrani-doku.js";
+import { takim } from "./tahir-zuhre-orgu.js";
 import { hyMalzeme } from "./hayrani-doku.js";
 import { hyIc, hyCanli } from "./hayrani-ic.js";
 
 const PI = Math.PI, U = [0.899, 0.438], V = [-0.438, 0.899];
 export const HX = 4.15, HY = 4.3, HD = 5.33, KAT = 0.5; // yarı en, yarı boy, kare gövdenin boyu, iç zemin
-const AP = 3.2, SN = AP * Math.tan(PI / 16), H0 = 5.4, HP = 7.45, HU = 8.2, HL = 8.36; // onaltıgenin apotemi, yarı kenarı, tabanı, panolar, üçgenler, dilimlerin başı
-const PR = [[3.05, HL], [3.06, 9.9], [3.0, 10.45], [2.86, 10.85], [2.62, 11.3], [2.3, 11.9], [1.98, 12.45], [1.63, 13.1], [1.2, 13.95], [0.83, 14.72], [0.42, 15.5], [0.09, 16.05]];
-const TUG = T_(["#d49a78", "#cc9070", "#dba686", "#c68868", "#d29776", "#deac8e"]), HARC = renk("#e2c8b0"), KUL = T_(["#c98f6e", "#be8465", "#d09a79", "#b67b5d", "#c58c6c"]), HARK = renk("#b38f77"), SIVA = T_(["#e2c39c", "#dab990", "#e8cba6"]);
+const AP = 3.2, SN = AP * Math.tan(PI / 16), H0 = 5.4, HP = 7.55, HU = 8.34, HL = 8.5; // onaltıgenin apotemi, yarı kenarı, tabanı, panolar, üçgenler, dilimlerin başı
+const PR = [[3.12, HL], [3.08, 9.4], [3.02, 10.3], [2.97, 10.75], [2.82, 11.08], [2.56, 11.5], [2.22, 12.35], [1.87, 13.15], [1.5, 13.88], [1.14, 14.5], [0.78, 15.08], [0.38, 15.62], [0.09, 15.95]]; // fotoğraftaki siluetten
+const TUG = T_(["#d49a78", "#cc9070", "#dba686", "#c68868", "#d29776", "#deac8e"]), HARC = renk("#e2c8b0"), KUL = T_(["#c78468", "#bb7a5f", "#cd8e73", "#b27257", "#c28166"]), HARK = renk("#b38f77"), KSER = renk("#d2ad92"), SIVA = T_(["#e2c39c", "#dab990", "#e8cba6"]);
+const MOL = T_(["#b8947a", "#ab8870", "#c2a48a", "#9b7a66", "#b58f74", "#c9ae92", "#a88068", "#8f766a", "#bb9a7a", "#a47860"]), MHARC = renk("#a98e76");
 const FIR = T_(["#86bab0", "#6aa9a8", "#a3c9bd"]), LAC = T_(["#1f2236", "#24202c", "#1b2138"]), AK = T_(["#d2cfbf", "#c5c4b4"]);
 const AHS = renk("#5e3c28"), MER = renk("#dcd4c2"), DEV = T_(["#8f8b84", "#b8a88c", "#c9bda6", "#9a8468"]);
 
@@ -38,8 +40,8 @@ export function hayrani(S) {
   o.ziyaret = () => [
     { yol: [w(24, -13, 5.2), w(17.5, -9.5, 2.6)], bak: w(0, 0, 7.4), ad: "Seyyid Mahmud Hayrânî Türbesi", yazi: "Seyyid Mahmud Hayrânî 13. yüzyılda Akşehir'de yaşadı ve hicrî 667'de (1268-69) vefat etti. Türbenin altı kare taş gövde, üstü on altı dilimli tuğla gövde ve külahtır." },
     { yol: [w(13, -5, 7.2), w(9.6, -2.6, 8)], bak: w(0, 0, 9.3), ad: "Dilimli gövde ve çiniler", yazi: "Dilimlerin arası dar şeritlerle, üstü firuze ve lacivert sırlı tuğla kuşaklarla süslüdür. Panolardaki çini parçalarının Akşehir Sarayı'nın yıkıntılarından toplandığı düşünülür." },
-    { yol: [w(9, 0.6, 1.9), w(7.4, 0.2, 1.75)], bak: w(4.1, 0.1, 2.35), ad: "Kapı ve onarım kitabesi", yazi: "Kapı doğudadır. Üstündeki kitabe türbenin 812'de (1409-10) torunları tarafından yenilendiğini bildirir. Modelde yazının yerine bezeme çizildi. Özgün ahşap kapı kanadı müzededir." },
-    { yol: [w(5.4, 0.1, 1.9), wi(3.6, 0, 1.62), wi(2.35, 0.55, 1.62)], bak: wi(-1.6, -0.5, 1.2), ad: "İçeride", yazi: "Köşelerdeki ayaklara oturan dört geniş kemer tuğla kubbeyi taşır. Üç duvarda birer pencere vardır; zemine halılar serilmiştir." },
+    { yol: [w(9, 0.6, 1.9), w(7.4, 0.2, 1.75)], bak: w(4.1, 0.1, 2.35), ad: "Kapı ve onarım kitabesi", yazi: "Kapı doğudadır. Üstündeki kitabe türbenin 812'de (1409-10) torunları tarafından yenilendiğini bildirir. Yazı fotoğraflarda okunmadığı için modelde levha boş bırakıldı. Özgün ahşap kapı kanadı müzededir." },
+    { yol: [w(5.4, 0.1, 1.9), wi(3.6, 0, 1.62), wi(2.35, 0.55, 1.62)], bak: wi(-1.6, -0.5, 1.2), ad: "İçeride", yazi: "Köşelerdeki ayaklara oturan dört geniş kemer tuğla kubbeyi taşır. Üç duvarda birer pencere vardır; zemine halılar serilmiştir. Güney penceresinin içinde yazılı bir mezar taşı durur." },
     { yol: [wi(1.5, 1.5, 1.66), wi(0.4, 1.75, 1.7)], bak: wi(-0.75, -0.4, 0.75), ad: "Sandukalar", yazi: "Seyyid Mahmud Hayrânî burada kardeşi Ahmed ve torunlarından Seyyid Ali ile birlikte yatar. Yeşil örtülü üç sanduka sonradan yapılmıştır. Burada ayakta, sessizce Fâtiha okunur." },
     { yol: [wi(1.2, 1.6, 1.6), wi(1.7, 1.2, 1.5)], bak: wi(-0.7, -0.6, 4.7), ad: "Tuğla kubbe", yazi: "Kubbe ve ona geçişi sağlayan köşe üçgenleri tuğladandır. Oymalı özgün ahşap sandukalar 20. yüzyıl başında çalınmış, sonra ele geçirilmiştir; bugün Türk ve İslâm Eserleri Müzesi'ndedir." },
     { yol: [wi(2.1, 0.5, 1.62), wi(3.6, 0, 1.7), w(6.4, 0.3, 2), w(10, 5, 5), w(13, 9, 10)], bak: w(0, 0, 8), ad: "Meydandan bakış", yazi: "Türbe bir zamanlar zâviye, mescid, hamam ve çeşmeyle birlikteydi. Bunlardan yalnız Ferruh Şah Mescidi günümüze ulaştı." }
@@ -51,12 +53,15 @@ export function hayrani(S) {
   function kare() {
     const PW = 0.52, py0 = 0.86, py1 = 2.2;
     for (const [ad, F] of Object.entries(F4)) {
-      const h2 = F.l / 2, kapi = ad === "d", e = ad === "d" || ad === "b" ? 0 : 0.012, d = kapi ? dortN(-0.58, 0.58, KAT, KAT + 2.0) : dortN(-PW, PW, py0, py1); F.sek("hyMoloz", sekilN(dortN(-h2 + e, h2 - e, -1, HD), [d]), -0.5, 0.5);
+      const h2 = F.l / 2, kapi = ad === "d", e = ad === "d" || ad === "b" ? 0 : 0.012, d = kapi ? dortN(-0.58, 0.58, KAT, KAT + 2.0) : dortN(-PW, PW, py0, py1); F.sek("hyHarc", sekilN(dortN(-h2 + e, h2 - e, -1, HD), [d]), -0.5, 0.5, MHARC);
+      // Devşirme taşlar: fotoğraftaki yerlerinde
+      const DT = { d: [[1.835, 0.73, 0.24, 0.92, 2], [3.78, 1.7, 0.8, 0.46, 3], [-2.65, 2.33, 1.3, 0.22, 1], [-3.48, 0.8, 0.44, 0.23, 2], [3.0, 2.42, 1.8, 0.07, 2], [0.95, 0.95, 0.5, 0.12, 2], [-4.12, 0.75, 0.16, 1.7, 2], [4.12, 1.1, 0.18, 0.9, 2], [-3.72, 4.25, 0.5, 0.36, 1]], g: [[3.55, 4.1, 0.78, 0.66, 0], [2.35, 4.05, 0.72, 0.4, 2], [3.75, 3.05, 0.5, 0.42, 1], [3.78, 2.2, 0.46, 0.46, 1], [3.7, 0.7, 0.6, 0.9, 1], [1.6, 2.6, 0.9, 0.18, 1], [-1.9, 1.9, 1.0, 0.2, 2]], b: [[-2.35, 2.42 - 0.85, 0.72, 0.8, 1], [-2.1, 0.75, 0.8, 0.5, 2], [2.35, 1.3, 1.05, 0.88, 0], [2.35, 0.6, 1.0, 0.62, 2], [-1.6, 1.5, 0.35, 0.62, 3]], k: [[2.6, 1.3, 0.8, 0.5, 1], [-2.9, 0.9, 0.7, 0.8, 2], [-3.6, 3.2, 0.7, 0.4, 0]] }[ad];
+      // Tek tek moloz taşlar: açıklığın iki yanı, altı ve üstü ayrı örülür; devşirme taşların yeri boş kalır
+      { const TK = takim(S, "hy", { r, L: TUG, dz: HARC }), pw = kapi ? 0.67 : PW + 0.01, ya = kapi ? 2.7 : 2.34, u = h2 - 0.02, bos = (x, z) => DT.some(([X, Y0, W, H]) => Math.abs(x - X) < W / 2 + 0.03 && z > Y0 - 0.03 && z < Y0 + H + 0.03) || (kapi && x > -0.16 && x < 0.52 && z > 2.7 && z < 3.5), M = (a, b, c = 0) => F.V(a, b, c + 0.006), op = { boy: [0.1, 0.24], en: [0.16, 0.5], bos, ad: "Tas" };
+        const or = (z0, z1, a, b) => TK.moloz(M, z0, z1, a, b, MOL, MHARC, { ...op, harcsiz: 1 }); or(-0.12, ya, -u, -pw); or(-0.12, ya, pw, u); if (!kapi) or(-0.12, py0 - 0.02, -pw, pw); or(ya, HD - 0.03, -u, u); }
       // Atkı taşı gibi uzanan ahşap hatıllar
       F.kutu("hyAhsap", kapi ? 0.08 : 0, kapi ? 2.52 : 2.2, -0.05, kapi ? 3.13 : 2.0, kapi ? 0.17 : 0.13, 0.22, AHS); if (!kapi) { for (const s of [-1, 1]) for (const [y, L] of [[1.0, 0.4], [1.45, 0.3], [1.85, 0.35]]) if (ad !== "k" || s > 0 || y < 1.2) F.kutu("hyAhsap", s * (PW + L / 2 + 0.03), y, -0.03, L, 0.07, 0.1, AHS);
         for (const s of [-1, 1]) F.kutu("hyAhsap", s * (PW - 0.045), py0, -0.16, 0.09, py1 - py0, 0.12, AHS); for (const [y, h] of [[py0, 0.09], [py1 - 0.09, 0.09], [1.72, 0.06]]) F.kutu("hyAhsap", 0, y, -0.16, 2 * PW, h, 0.1, AHS); F.kutu("hyAhsap", 0, py0, -0.16, 0.08, py1 - py0, 0.09, AHS); F.yuzey("isikCam", sekilN(d), -0.22, 1); for (let i = 1; i < 7; i++) cubuk(S, "hyDemir", F.V(-PW + i * 0.149, py0, -0.07), F.V(-PW + i * 0.149, py1, -0.07), 0.009, renk("#2a2523"), 5); for (let i = 1; i < 9; i++) cubuk(S, "hyDemir", F.V(-PW, py0 + i * 0.149, -0.07), F.V(PW, py0 + i * 0.149, -0.07), 0.009, renk("#2a2523"), 5); }
-      // Devşirme taşlar: fotoğraftaki yerlerinde
-      const DT = { d: [[1.835, 0.73, 0.24, 0.92, 2], [3.78, 1.7, 0.8, 0.46, 3], [-2.65, 2.33, 1.3, 0.22, 1], [-3.48, 0.8, 0.44, 0.23, 2], [3.0, 2.42, 1.8, 0.07, 2], [0.95, 0.95, 0.5, 0.12, 2], [-4.12, 0.75, 0.16, 1.7, 2], [4.12, 1.1, 0.18, 0.9, 2], [-3.72, 4.25, 0.5, 0.36, 1]], g: [[3.55, 4.1, 0.78, 0.66, 0], [2.35, 4.05, 0.72, 0.4, 2], [3.75, 3.05, 0.5, 0.42, 1], [3.78, 2.2, 0.46, 0.46, 1], [3.7, 0.7, 0.6, 0.9, 1], [1.6, 2.6, 0.9, 0.18, 1], [-1.9, 1.9, 1.0, 0.2, 2]], b: [[-2.35, 2.42 - 0.85, 0.72, 0.8, 1], [-2.1, 0.75, 0.8, 0.5, 2], [2.35, 1.3, 1.05, 0.88, 0], [2.35, 0.6, 1.0, 0.62, 2], [-1.6, 1.5, 0.35, 0.62, 3]], k: [[2.6, 1.3, 0.8, 0.5, 1], [-2.9, 0.9, 0.7, 0.8, 2], [-3.6, 3.2, 0.7, 0.4, 0]] }[ad];
       for (const [x, y, W, H, c] of DT) { const n = 10, p = []; for (let i = 0; i < 4; i++) { const [a, b] = [[-1, -1], [1, -1], [1, 1], [-1, 1]][i], [s, t] = [[-1, -1], [1, -1], [1, 1], [-1, 1]][(i + 1) % 4]; for (let k = 0; k < n / 2; k++) { const q = k / (n / 2), m = 0.985 + r() * 0.03; p.push([x + ((a + (s - a) * q) * W * m) / 2, y + H / 2 + ((b + (t - b) * q) * H * m) / 2]); } } F.sek("hyTas", sekilN(p), -0.02, 0.034 + r() * 0.012, kar(DEV[c], 0.94 + r() * 0.1)); }
     }
     { const F = F4.d; // kapı: ahşap kasa, içe açık iki kanat, basamaklar
@@ -113,17 +118,17 @@ export function hayrani(S) {
     for (let i = 0; i < 16; i++) {
       ag(Y("hyTugla"), (a, j) => nokta(i, -1 + a / 6, (BOY * j) / 34, -0.014), 12, 34, (a, j) => kar((BOY * j) / 34 > 2.6 ? HARK : HARC, 0.62 + 0.38 * Math.sqrt(Math.max(0, 1 - ((a - 6) / 6) ** 2))), (a, j) => [a * 0.03, j * 0.06]);
       for (let j = 0; j < sira; j++) {
-        const s0 = j * ds + 0.012, s1 = (j + 1) * ds - 0.015, sm = (s0 + s1) / 2, [R, h] = kes(sm), yay = ((R * PI) / 8) * 1.22, n = Math.max(1, Math.round(yay / 0.225)), kay = n > 1 && j % 2 ? 0.5 : 0, kul = h > 10.95, band = h > 9.8 && h < 9.985;
+        const s0 = j * ds + 0.012, s1 = (j + 1) * ds - 0.015, sm = (s0 + s1) / 2, [R, h] = kes(sm), yay = ((R * PI) / 8) * 1.22, n = Math.max(1, Math.round(yay / 0.225)), kay = n > 1 && j % 2 ? 0.5 : 0, kul = h > 11.3, band = h > 10.16 && h < 10.345;
         for (let c = 0; c < n + (kay ? 1 : 0); c++) {
           let t0 = -0.9 + (1.8 * (c - kay)) / n, t1 = t0 + 1.8 / n; t0 = Math.max(-0.9, t0) + 0.035 / n; t1 = Math.min(0.9, t1) - 0.035 / n; if (t1 - t0 < 0.02) continue;
-          const tm = (t0 + t1) / 2, gr = cokGur(tm * 1.7 + i * 5.3, h * 1.9, 3), siv = h > 10.12 && h < 11.05 + (gr - 0.5) * 0.7 && gr + (h > 10.4 ? 0.14 : 0) > 0.42; let col, ad = "hyTugla", d = (r() - 0.5) * 0.012 + (kul ? 0.006 : 0);
+          const tm = (t0 + t1) / 2, gr = cokGur(tm * 1.7 + i * 5.3, h * 1.9, 3), siv = h > 10.45 && h < 11.4 + (gr - 0.5) * 0.7 && gr + (h > 10.4 ? 0.14 : 0) > 0.42; let col, ad = "hyTugla", d = (r() - 0.5) * 0.012 + (kul ? 0.006 : 0);
           if (band && !(i === 2 ? r() < 0.75 : r() < 0.08)) { col = kar(sec(i % 2 ? (r() < 0.55 ? FIR : AK) : LAC), 0.9 + r() * 0.2); ad = "hySir"; d = 0.008; } else if (siv) { col = kar(sec(SIVA), 0.97 + r() * 0.05); d = 0.012; t0 -= 0.05 / n; t1 += 0.05 / n; }
           else { col = kar(sec(kul ? KUL : TUG), (0.92 + r() * 0.14) * (i > 3 && i < 11 && !kul ? 1.08 : 1) * (0.9 + 0.2 * gr)); }
           const bol = cep ? 1 : Math.max(1, Math.round((t1 - t0) / 0.24)); for (let b = 0; b < bol; b++) { const a = t0 + ((t1 - t0) * b) / bol, e = t0 + ((t1 - t0) * (b + 1)) / bol, sA = siv ? s0 - 0.01 : s0, sB = siv ? s1 + 0.012 : s1, p = [nokta(i, a, sA, d), nokta(i, e, sA, d), nokta(i, e, sB, d), nokta(i, a, sB, d)], uv = [tm + a * 0.1, sm * 0.25, tm + e * 0.1, sm * 0.25, tm + e * 0.1, sm * 0.25 + 0.016, tm + a * 0.1, sm * 0.25 + 0.016]; Y(ad).dort(...p, uv, col); if (!cep) { const q = [nokta(i, a, s0, -0.014), nokta(i, e, s0, -0.014), nokta(i, e, s1, -0.014), nokta(i, a, s1, -0.014)], kk = kar(col, 0.55); Y("hyTugla").dort(q[0], q[1], p[1], p[0], uv, kk); Y("hyTugla").dort(p[3], p[2], q[2], q[3], uv, kar(col, 0.8)); } }
         }
-        if (!kul && h < 9.78) for (const [t, L, e] of desen(i, j)) if (Math.abs(t) < 0.88 && r() > 0.12) Y("hySir").dort(nokta(i, t - e / 2, s0, 0.012), nokta(i, t + e / 2, s0, 0.012), nokta(i, t + e / 2, s1, 0.012), nokta(i, t - e / 2, s1, 0.012), [0, 0, 1, 0, 1, 1, 0, 1], kar(sec(L), 0.85 + r() * 0.25));
+        if (!kul && h < 10.1) for (const [t, L, e] of desen(i, j)) if (Math.abs(t) < 0.88 && r() > 0.12) Y("hySir").dort(nokta(i, t - e / 2, s0, 0.012), nokta(i, t + e / 2, s0, 0.012), nokta(i, t + e / 2, s1, 0.012), nokta(i, t - e / 2, s1, 0.012), [0, 0, 1, 0, 1, 1, 0, 1], kar(sec(L), 0.85 + r() * 0.25));
         // Dilimler arasındaki sırlı şerit
-        { const i2 = (i + 1) % 16, tur = i % 2, yok = kul ? r() < 0.78 : r() < 0.14, col = yok ? kar(kul ? HARK : HARC, 0.8) : kar(tur ? (j % 2 ? sec(FIR) : sec(AK)) : j % 2 ? sec(LAC) : sec(TUG), 0.85 + r() * 0.2); if (R > 0.25) { const p = (x, s, d) => nokta(x > 0 ? i : i2, x, s, d); Y(yok ? "hyTugla" : "hySir").dort(p(0.905, s0, 0.004), p(-0.905, s0, 0.004), p(-0.905, s1, 0.004), p(0.905, s1, 0.004), [0, sm / 4, 0.03, sm / 4, 0.03, sm / 4 + 0.016, 0, sm / 4 + 0.016], col); } }
+        { const i2 = (i + 1) % 16, tur = i % 2, yok = kul ? r() < 0.78 : r() < 0.14, col = yok ? kar(kul ? KSER : HARC, kul ? 1 : 0.8) : kar(tur ? (j % 2 ? sec(FIR) : sec(AK)) : j % 2 ? sec(LAC) : sec(TUG), 0.85 + r() * 0.2); if (R > 0.25) { const p = (x, s, d) => nokta(x > 0 ? i : i2, x, s, d); Y(yok ? "hyTugla" : "hySir").dort(p(0.905, s0, 0.004), p(-0.905, s0, 0.004), p(-0.905, s1, 0.004), p(0.905, s1, 0.004), [0, sm / 4, 0.03, sm / 4, 0.03, sm / 4 + 0.016, 0, sm / 4 + 0.016], col); } }
       }
     }
     const T = [0, 0], y = g + PR.at(-1)[1]; S.torna("hyDemir", T, [[0.17, y - 0.16], [0.1, y + 0.02], [0.03, y + 0.1]], 14, renk("#4a4744")); S.torna("altin", T, [[0.02, y + 0.08], [0.07, y + 0.16], [0.075, y + 0.21], [0.02, y + 0.28], [0.045, y + 0.34], [0.045, y + 0.37], [0.012, y + 0.42], [0.01, y + 0.5]], 12); S.b("altin").geo(new THREE.TorusGeometry(0.055, 0.011, 6, 18, 4.7), new THREE.Matrix4().makeTranslation(0, y + 0.56, 0).multiply(new THREE.Matrix4().makeRotationY(0.45)).multiply(new THREE.Matrix4().makeRotationZ(PI / 2 + 0.78)));

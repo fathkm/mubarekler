@@ -1,5 +1,5 @@
 // SEYYİD MAHMUD HAYRÂNÎ TÜRBESİ, İÇ MEKÂN: beyaz sıvalı ayaklar ve kemerler, tuğla köşe üçgenleri ve kubbe, yeşil örtülü üç sanduka, halılar, cam lambalı askı
-// Dayanak: Nabbegat'ın Commons'taki iç fotoğrafları (2025, CC BY-SA 4.0). Örtülerdeki, mezar taşındaki ve esmâ levhasındaki yazıların yerine bezeme kondu.
+// Dayanak: Nabbegat'ın Commons'taki iç fotoğrafları (2025, CC BY-SA 4.0). Mezar taşının yazısı fotoğraftan izlendi; örtülerde ve esmâ levhasında okunmayan yazının yeri düz bırakıldı.
 import * as THREE from "three";
 import { renk, B } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -8,14 +8,15 @@ import { yuz, sekilN, dortN, kemerN } from "./bursa-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
 import { kar, T_ } from "./bursevi-hayrani-doku.js";
 import { hyMalzeme } from "./hayrani-doku.js";
+import { TAS_KENAR } from "./hayrani-yazi.js";
 
 const Q = 2.75, NW = 1.55, NI = 1.25, HA = 2.66, HK = 3.0, KW = 1.6, KH = 1.42, KI = 1.24, KIH = 1.06, KR = 2.32, KY = 4.72, KB = 1.95; // ayak düzlemi, niş, hatıl, kemer, kubbe
-const AH = renk("#7a3b22"), BY = renk("#f1ede4"), YS = renk("#0c7048"), PRN = renk("#a98448");
+const AH = renk("#7a3b22"), BY = renk("#f1ede4"), YS = renk("#0a6a4c"), PRN = renk("#a98448");
 
 export function hyIc(S, o) {
   const { P, K, eng } = o, w = (x, y, h) => [...K(x, y), P + h], r = rasgele(812), PI = Math.PI, d2 = (h, W, y) => (u) => { const s = Math.min(1, Math.abs(u) / W); return y + h * (0.66 * Math.sqrt(Math.max(0, 1 - s ** 2.6)) + 0.34 * (1 - s)); }, dis = d2(KH, KW, HK);
   const YON = { d: [[Q, Q], [Q, -Q], 0.55], g: [[Q, -Q], [-Q, -Q], 0.65], b: [[-Q, -Q], [-Q, Q], 0.55], k: [[-Q, Q], [Q, Q], 0.65] };
-  S.b("icBoya").duz([[-3.4, -3.45], [3.4, -3.45], [3.4, 3.45], [-3.4, 3.45]].map((q) => K(...q)), null, P + 0.002, renk("#b9ad99"));
+  S.b("icBoya").duz([[-3.4, -3.45], [3.4, -3.45], [3.4, 3.45], [-3.4, 3.45]].map((q) => K(...q)), null, P + 0.002, renk("#8f7565"));
   for (const [ad, [a, b, dp]] of Object.entries(YON)) {
     const F = yuz(S, K(...a), K(...b), P), kapi = ad === "d", D = (x0, y0, z0, x1, y1, z1, c = BY) => S.b("icSiva").dort(F.V(x0, y0, z0), F.V(x1, y0, z1), F.V(x1, y1, z1), F.V(x0, y1, z0), [x0 / 4 + z0 / 4, y0 / 4, x1 / 4 + z1 / 4, y0 / 4, x1 / 4 + z1 / 4, y1 / 4, x0 / 4 + z0 / 4, y1 / 4], c);
     // Ayaklar, iki kademeli niş, üstte beyaz hatıl
@@ -30,7 +31,7 @@ export function hyIc(S, o) {
     else { // pencere: derin ahşap kaplamalı söve, sekiz camlı kanat, dışta demir ağ
       const z1 = -dp - 0.42, q = (x, y, L, H, z = z1 + 0.05, d = 0.07) => F.kutu("icAhsap", x, y, z, L, H, d, AH); for (const s of [-1, 1]) { S.b("icSiva").dort(F.V(s * PW, y0, -dp), F.V(s * PW, y0, z1), F.V(s * PW, y1, z1), F.V(s * PW, y1, -dp), [0, 0, 0.1, 0, 0.1, 0.3, 0, 0.3], BY); q(s * (PW + 0.02), y0 - 0.05, 0.07, y1 - y0 + 0.1, -dp + 0.015, 0.05); q(s * (PW - 0.04), y0, 0.08, y1 - y0); q(s * 0.045, y0, 0.07, y1 - y0); }
       for (const [y, d] of [[y0, 0.42], [y1 - 0.02, 0.42]]) F.kutu("icAhsap", 0, y - 0.02, -dp - 0.2, 2 * PW, 0.03, d, kar(AH, 1.1)); for (const y of [y0 - 0.05, y1]) q(0, y, 2 * PW + 0.11, 0.06, -dp + 0.015, 0.05); for (const y of [y0, y0 + 0.31, y0 + 0.65, y0 + 0.98, y1 - 0.08]) q(0, y, 2 * PW, y === y0 + 0.65 ? 0.09 : 0.05); F.yuzey("icGun", sekilN(dortN(-PW, PW, y0, y1)), z1 - 0.03, 1); for (let i = 1; i < 9; i++) cubuk(S, "icMetal", F.V(-PW + i * 0.116, y0, z1 + 0.0), F.V(-PW + i * 0.116, y1, z1), 0.006, renk("#4a4a48"), 4); for (let i = 1; i < 11; i++) cubuk(S, "icMetal", F.V(-PW, y0 + i * 0.122, z1), F.V(PW, y0 + i * 0.122, z1), 0.006, renk("#4a4a48"), 4);
-      if (ad === "g") { const m = F.at(-0.1, -dp - 0.2), e = P + y0 + 0.02, u = F.d; S.kutu("icTas", m, u, e, 0.66, 0.34, 0.09, renk("#c2baa8")); S.b("icTasK").dort([...F.at(-0.4, -dp - 0.05), e + 0.095], [...F.at(0.06, -dp - 0.05), e + 0.095], [...F.at(0.06, -dp - 0.35), e + 0.095], [...F.at(-0.4, -dp - 0.35), e + 0.095], [0, 0, 1, 0, 1, 1, 0, 1]); F.kutu("icAhsap", 0.9, 1.33, -dp + 0.015, 0.64, 0.28, 0.03, renk("#3a3128")); F.pano("icBesmele", sekilN(dortN(0.6, 1.2, 1.35, 1.59)), -dp + 0.034); }
+      if (ad === "g") { const e = P + y0 + 0.02; const tk = 0.085, kx = (X, Y) => F.at(-0.41 + (X / 450) * 0.35, -dp - 0.345 + (Y / 520) * 0.38), T = TAS_KENAR.map(([X, Y]) => kx(X, Y)), TR = renk("#b3aa97"); S.b("icTasK").dort([...kx(0, 520), e + tk], [...kx(450, 520), e + tk], [...kx(450, 0), e + tk], [...kx(0, 0), e + tk], [0, 0, 1, 0, 1, 1, 0, 1]); T.forEach((p, i) => { const q = T[(i + 1) % T.length]; S.b("icTas").dort([...p, e], [...q, e], [...q, e + tk], [...p, e + tk], [0, 0, 0.1, 0, 0.1, 0.03, 0, 0.03], TR); }); F.kutu("icAhsap", 0.9, 1.33, -dp + 0.015, 0.64, 0.28, 0.03, renk("#3a3128")); F.pano("icBesmele", sekilN(dortN(0.6, 1.2, 1.35, 1.59)), -dp + 0.034); }
       if (ad === "b") rahle(F.at(0, -dp - 0.2), P + y0 + 0.02, F.d, F.n);
       if (ad === "k") { F.kutu("icVarak", -2.12, 1.72, 0.012, 0.44, 0.31, 0.02); F.pano("icEsma", sekilN(dortN(-2.33, -1.91, 1.73, 2.02)), 0.025); for (const x of [-2.23, -2.02]) { F.kutu("icBoya", x, 1.56, 0.008, 0.17, 0.11, 0.01, renk("#cfcdc6")); F.kutu("icBoya", x, 1.585, 0.014, 0.13, 0.04, 0.004, renk("#4d4b47")); } S.torna("icH4", F.at(1.36, -0.16), [[0.1, P], [0.1, P + 2.05], [0.01, P + 2.06]], 14, renk("#8d8a80"), 2, 0.4); }
     }

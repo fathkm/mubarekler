@@ -1,0 +1,15 @@
+// Yıpranmış küfeki: yatay yataklanma, boyuna uzamış gözenek ve oyuklar, istenirse kara liken lekesi ve kılcal çatlak.
+import { rasgele, tuval } from "./dokular.js";
+
+export const kufekiE = (tohum, { zemin = "#efece5", goz = 1, liken = 0, catlak = 0, bant = 1 } = {}) => {
+  const n = 2048, [c, x] = tuval(n), r = rasgele(tohum), don = (F) => { for (const o of [0, n, -n]) for (const u of [0, n, -n]) F(o, u); };
+  x.fillStyle = zemin; x.fillRect(0, 0, n, n);
+  for (let i = 0; i < 900 * bant; i++) { const X = r() * n, Y = r() * n, w = 60 + r() * 420, h = 3 + r() * 26; x.fillStyle = r() < 0.5 ? `rgba(128,120,104,${0.03 + r() * 0.12})` : `rgba(255,254,250,${0.05 + r() * 0.16})`; for (const o of [0, n, -n]) { x.beginPath(); x.ellipse(X + o, Y, w, h, (r() - 0.5) * 0.02, 0, 7); x.fill(); } }
+  for (let k = 0; k < 330 * goz; k++) { const X0 = r() * n, Y0 = r() * n, W0 = 40 + r() * 260, m = 5 + r() * 26; for (let i = 0; i < m; i++) { const X = (X0 + (r() - 0.5) * W0 * 2 + n) % n, Y = (Y0 + (r() - 0.5) * 14 + n) % n, w = 2 + r() * r() * 26, h = 1 + r() * 3.4, g = 58 + r() * 46; x.fillStyle = `rgba(${g + 6},${g},${g - 12},${0.18 + r() * 0.42})`; x.beginPath(); x.ellipse(X, Y, w, h, (r() - 0.5) * 0.12, 0, 7); x.fill(); x.fillStyle = "rgba(255,253,247,.35)"; x.fillRect(X - w * 0.7, Y + h, w * 1.4, 1.4); } }
+  for (let k = 0; k < 60 * goz; k++) { let X = r() * n, Y = r() * n; const m = 6 + r() * 22; x.strokeStyle = `rgba(74,68,58,${0.25 + r() * 0.35})`; for (let i = 0; i < m; i++) { const X1 = X + 14 + r() * 26, Y1 = Y + (r() - 0.5) * 9; x.lineWidth = 0.8 + r() * r() * 5; x.beginPath(); x.moveTo(X, Y); x.lineTo(X1, Y1); if (r() < 0.8) x.stroke(); X = X1; Y = Y1; } }
+  // liken: iri bulutların içinde kümelenmiş küçük kara benekler
+  for (let k = 0; k < 70 * liken; k++) { const X = r() * n, Y = r() * n, R0 = 60 + r() * 230, m = 50 + R0 * 1.1; don((o, u) => { if (X + o + R0 < 0 || X + o - R0 > n || Y + u + R0 < 0 || Y + u - R0 > n) return; const g = x.createRadialGradient(X + o, Y + u, 0, X + o, Y + u, R0); g.addColorStop(0, "rgba(66,62,54,.17)"); g.addColorStop(1, "rgba(66,62,54,0)"); x.fillStyle = g; x.fillRect(X + o - R0, Y + u - R0, 2 * R0, 2 * R0); }); for (let i = 0; i < m; i++) { const f = r() * 6.28, q = R0 * Math.sqrt(r()), s = 1 + r() * r() * r() * 9; x.fillStyle = `rgba(${44 + r() * 24},${42 + r() * 22},${36 + r() * 18},${0.08 + r() * 0.3})`; x.beginPath(); x.ellipse((X + Math.cos(f) * q + n) % n, (Y + Math.sin(f) * q * 0.7 + n) % n, s * 1.5, s, r() * 3, 0, 7); x.fill(); } }
+  for (let k = 0; k < 26 * catlak; k++) { let X = 100 + r() * (n - 200), Y = 100 + r() * (n - 200), f = r() < 0.5 ? r() * 0.6 : 1.2 + r() * 0.8; x.strokeStyle = `rgba(48,42,34,${0.35 + r() * 0.4})`; x.lineWidth = 1.2 + r() * 2.6; x.beginPath(); x.moveTo(X, Y); for (let i = 0; i < 9 + r() * 14; i++) { f += (r() - 0.5) * 0.9; X += Math.cos(f) * 24; Y += Math.sin(f) * 24; x.lineTo(X, Y); } x.stroke(); }
+  for (let i = 0; i < 9000; i++) { x.fillStyle = r() < 0.6 ? `rgba(80,72,58,${r() * 0.3})` : `rgba(255,255,250,${r() * 0.35})`; x.fillRect(r() * n, r() * n, 1 + r() * 5, 1 + r() * 2); }
+  return c;
+};

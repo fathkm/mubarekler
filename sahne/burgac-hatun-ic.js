@@ -1,5 +1,6 @@
 // Burgaç Hatun Türbesi'nin içi. Dayanak: Dosseman'ın Commons'taki 2029 ve 2030 numaralı fotoğrafları. Yeşil örtünün yazılı bölümünün yerine sade çiçek dalı işlendi.
 import { renk } from "./yapi.js";
+import { cubuk } from "./hudayi.js";
 import { ag } from "./uc-kumbetler-orgu.js";
 import { canliYap } from "./barok-ortak.js";
 import { PI, kar, yayN, yayF, profil } from "./cimcime-ortak.js";
@@ -18,7 +19,9 @@ export function icKur(S, o, T, r) {
     // Kubbeye geçiş üçgenleri
     { const n = 24, m = 7; ag(Y("Duz"), (i, j) => { const u = -E + (2 * E * i) / n, h0 = kf(Math.max(-E + 1e-3, Math.min(E - 1e-3, u))), p = M(u, 0, 0), x = p[0] - C[0], y = p[1] - C[1], q = Math.hypot(x, y), t = (j / m) * (PI / 2), R1 = q - (q - KR) * (1 - Math.cos(t)), h = h0 + (KH - h0) * Math.sin(t); return w((x / q) * R1, (y / q) * R1, h); }, n, m, (i, j) => kar(R.siva, 0.9 + 0.06 * (j / m))); }
     // Ahşap kirişler: yüzlerin önünde, bir atlayarak
-    if (k % 2 === 0) kutu("icBzAhsap", M, 0, 2.42, 2 * E - 0.1, 0.15, 0.12, 0.27, sec(R.ahsap)); }
+    if (k % 2 === 0) kutu("icBzAhsap", M, 0, 2.42, 2 * E - 0.1, 0.15, 0.12, 0.27, sec(R.ahsap));
+    // Kapı üstündeki kirişin ucunda küçük aydınlatma ve kablosu
+    if (k === 0) { const kd = renk("#23272a"); kutu("icBzDuz", M, -1.08, 2.61, 0.24, 0.17, 0.12, 0.2, kd); kutu("icBzDuz", M, -1.08, 2.63, 0.2, 0.13, 0.2, 0.205, renk("#7d8488")); kutu("icBzDuz", M, -1.08, 2.565, 0.06, 0.06, 0.14, 0.2, kd); const Q = [[-1.2, 2.66, 0.14], [-1.27, 2.6, 0.08], [-1.32, 2.68, 0.03], [-1.35, 2.78, 0.01]]; for (let i = 1; i < 4; i++) cubuk(S, "icBzDuz", M(...Q[i - 1]), M(...Q[i]), 0.006, kd, 4); } }
   // Mihrap nişi: yarım yuvarlak, gri ve yıpranmış
   { const M = yz(3), f = yayF(0.24, 0.34, 1.3, 0.8), n = 12, m = 14; ag(Y("Siva"), (i, j) => { const a = PI - (PI * i) / n, u = 0.24 * Math.cos(a), top = f(Math.max(-0.239, Math.min(0.239, u))), h = 0.05 + ((top - 0.05) * j) / m; return M(u, h, -0.2 * Math.sin(a) * (j === m ? 0.2 : 1)); }, n, m, (i, j) => kar(R.siva, 0.5 + 0.25 * (j / m)), (i, j) => [0.4 + i * 0.01, (j / m) * 0.35]); }
   // Kapı: ahşap çerçeve, oymalı tepelik, içe açık iki kanat
@@ -34,8 +37,8 @@ export function icKur(S, o, T, r) {
     const K = [[-0.53, 0.25], [-0.5, 0.5], [-0.455, 0.72], [-0.44, 0.76], [-0.22, 0.88], [0, 1], [0.22, 0.88], [0.44, 0.76], [0.455, 0.72], [0.5, 0.5], [0.53, 0.25]], nx = cep ? 26 : 60, F = (t, j, e = 0) => { const [b, h] = K[j], yan = j < 2 || j > 8 ? 1 : j === 2 || j === 8 ? 0.4 : 0, a = -L - 0.03 + t * (2 * L + 0.06), dal = Math.sin(t * 47 + j * 0.3) * 0.5 + Math.sin(t * 21 + 1.3) * 0.5; return x(a, b * (1 + yan * 0.07 * dal) * (1 + e * 0.02), h + (j === 0 || j === 10 ? 0.045 * Math.sin(t * 9 + (j ? 2 : 0)) - 0.09 * Math.exp(-(1 - t) * 14) : 0) + e * 0.01); };
     ag(Y("Saten"), (i, j) => F(i / nx, j), nx, 10, (i, j) => kar(R.fistik, 0.88 + 0.18 * Math.sin((i / nx) * 47 + j * 0.3) * (j < 3 || j > 7 ? 1 : 0.1)));
     for (const s of [-1, 1]) { const n = 16; ag(Y("Saten"), (i, j) => { const t = i / n, b = -0.5 + t, ust = 1 - Math.abs(b) * 0.545, et = 0.3 + 0.05 * Math.sin(t * 16) - 0.08 * Math.abs(b), h = j ? et + (ust - et) * (j / 5) : et; return x(s * (L + 0.03 + (1 - j / 5) * (0.05 + 0.03 * Math.sin(t * 22))), b * (0.92 + (1 - j / 5) * 0.14) * (s > 0 ? 1 : -1), h); }, n, 5, (i) => kar(R.fistik, 0.84 + 0.16 * Math.sin((i / n) * 22))); }
-    const kap = (ad, a0, a1, d, j0, j1, U, c = [1, 1, 1]) => { const n = 12, J = j1 - j0; ag(Y(ad), (i, j) => { const [b, h] = K[j0 + j]; return x(a0 + ((a1 - a0) * i) / n, b * (1 + d * 0.6), h + d); }, n, J, c, (i, j) => U(i / n, j / J)); };
-    kap("Duz", -0.12, 1.07, 0.007, 2, 8, () => [0, 0], renk("#c9c04a")); kap("Ortu", -0.08, 1.04, 0.013, 3, 7, (u, v) => [1 - u, v]); kap("Seccade", -0.74, -0.06, 0.02, 1, 7, (u, v) => [u, v]); kap("Duz", -1.0, -0.7, 0.026, 3, 6, () => [0, 0], renk("#eef0f2")); { const q = x(-0.55, -0.08, 1.0); S.kutu("icBzDuz", [q[0], q[1]], [0.9, 0.43], q[2], 0.18, 0.13, 0.03, renk("#d9a9ad")); } }
+    const kap = (ad, a0, a1, d, j0, j1, U, c = [1, 1, 1]) => { const n = 12, J = j1 - j0; ag(Y(ad), (i, j) => { const [b, h] = K[j0 + j]; return x(a0 + ((a1 - a0) * i) / n, b * (1 + d * 0.6 + (j0 + j < 2 || j0 + j > 8 ? 0.09 : 0)), h + d); }, n, J, c, (i, j) => U(i / n, j / J)); };
+    kap("Duz", -0.12, 1.07, 0.007, 2, 8, () => [0, 0], renk("#c9c04a")); kap("Ortu", -0.1, 1.04, 0.013, 3, 7, (u, v) => [1 - u, v]); kap("Seccade", -0.74, -0.06, 0.02, 1, 7, (u, v) => [u, v]); kap("Duz", -1.0, -0.7, 0.026, 3, 6, () => [0, 0], renk("#eef0f2")); { const q = x(-0.55, -0.08, 1.0); S.kutu("icBzDuz", [q[0], q[1]], [0.9, 0.43], q[2], 0.18, 0.13, 0.03, renk("#d9a9ad")); } }
 }
 export function bzCanli(o, S, K, sahne) {
   const at = (a, b, h) => { const q = o.W(a, b, h + Z); return [q[0], q[2], -q[1]]; };

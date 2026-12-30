@@ -26,7 +26,7 @@ export function tahirZuhre(S) {
   const o = {
     P, ab, G, W, WI, dk, AV, r, serbest, yer, get icKat() { return kat; }, T: P, merkez: P(-4.2, 3.6), yari: 8, on: e, C: P(-4.2, 3.6), tepe: 9.2, yama: { m: P(-2.4, 5.6), y: 17 }, vakit: "sabah", icMerkez: P(-5, 4.2), duz: [16, 30],
     dolu: [dk(-O.L, 0, 0, O.MB), dk(O.KS, 0, O.MB, O.B)], engeller: [], sil: (b) => /tahir/i.test(b.ad || "") || Math.hypot(b.m[0], b.m[1]) < 6,
-    alan: [["kaldirimZ", dk(0, AV.a1, 0, AV.b1 + 3)], ["kaldirimZ", dk(-O.L, 0, O.MB, 11.2)], ["cim", dk(AV.a0, -0.6, 11.2, AV.b1)], ["kaldirimZ", dk(-O.L - 1.7, AV.a1, -1.7, 0)], ["kaldirimZ", dk(-O.L - 1.7, -O.L, -1.7, AV.b1)]],
+    alan: [["mermerZ", dk(0, AV.a1, 0, AV.b1 + 3)], ["kaldirimZ", dk(-O.L, 0, O.MB, 11.2)], ["cim", dk(AV.a0, -0.6, 11.2, AV.b1)], ["kaldirimZ", dk(-O.L - 1.7, AV.a1, -1.7, 0)], ["kaldirimZ", dk(-O.L - 1.7, -O.L, -1.7, AV.b1)]],
     agac: [["cam", ...P(4.9, 12.6), 0.78], ["cam", ...P(-7.6, 13.2), 0.92], ["cam", ...P(-3.2, 13.6), 0.7], ["cinar", ...P(4.7, 3.1), 0.3], ["cinar", ...P(4.8, 8.8), 0.28]],
     bakis: { u: [P(0.6, -0.8)[0] - C0[0], P(0.6, -0.8)[1] - C0[1]], e: 0.3, d: 15.5 }, yuru: [...P(3.4, 6.2), ...P(0, 6.2)], icMalzeme: () => tzMalzeme(S.cep), icCanli: (Q, sahne) => tzCanli(o, S, Q, sahne)
   };
@@ -59,7 +59,7 @@ export function tahirZuhre(S) {
   function dogu() {
     const PX = 2.01, g0 = 3.7, g1 = 7.3, gt = 4.95, gd = -0.13, KX = 5.45, KW = 1.6, KY = 3.05, KH = 1.45, pen = DK(1.4, 2.63, 1.72, 3.64), goz = DK(g0, g1, -1, gt);
     tugla(ME, O.HAT + 0.1, O.H, () => [0, O.B], { delik: [pen, goz], ton: is(1) });
-    kesme(ME, [-0.3, 0.42, 0.9, 1.42, 1.88, O.HAT], () => [0, g0], R.kes, { delik: [DK(1.4, 2.63, 1.72, 9), DK(1.62, 2.42, -1, 1.44)], ton: (u, h) => 1 - 0.3 * Math.exp(-Math.max(0, h) / 0.35), derz: R.kesDz }); kesme(ME, [-0.3, 0.45, 0.98, 1.46, 1.92, O.HAT], () => [g1, O.B], R.kes, { derz: R.kesDz });
+    kesme(ME, [-0.3, 0.55, 1.44, 1.9, O.HAT], () => [0, g0], R.kes, { en: [0.6, 1.25], delik: [DK(1.4, 2.63, 1.72, 9), DK(1.62, 2.42, -1, 1.44)], ton: (u, h) => 1 - 0.3 * Math.exp(-Math.max(0, h) / 0.35), derz: R.kesDz }); kesme(ME, [-0.3, 0.6, 1.2, 1.8, O.HAT], () => [g1, O.B], R.kes, { en: [0.6, 1.1], derz: R.kesDz });
     hatil(ME, 0, 1.4); hatil(ME, 2.63, g0); hatil(ME, g1, O.B); { const y = [[g0, -0.2], [g0, gt], [g1, gt], [g1, -0.2]]; yanlar("tzDuz", ME, y, 0, gd, kar(R.dz, 0.85)); }
     // pencere: tuğla kemer, çinili köşelik, beyaz doğrama ve levha
     { const d = -0.07, w = 0.9, y = 2.28, H = 0.58; tugla(ME, 1.72, 2.6, () => [1.4, 2.63], { delik: [KM(PX, w + 0.3, 1.6, H + 0.15, y)], ton: () => 0.94 }); const Md = (u, h, z = 0) => ME(u, h, z + d); pano("tzDuz", Md, [[1.4, 1.72], [2.63, 1.72], [2.63, 3.64], [1.4, 3.64]], -0.012, R.dz, undefined, [[[PX - w / 2, 1.73], [PX + w / 2, 1.73], ...kemerN(w / 2, H, y, 20, PX).reverse()]]); kemer(Md, PX, w / 2, H, y, 0.16, { d: 0.012, boy: 0.55 }); yanlar("tzDuz", ME, [[1.4, 1.72], [1.4, 3.64], [2.63, 3.64], [2.63, 1.72], [1.4, 1.72]], 0, d, kar(R.dz, 0.8)); yanlar("tzDuz", Md, kemerYol(PX, w, 1.72, H, y), 0, -0.12, kar(R.dz, 0.9)); gozlu(Md, PX, w, 1.72, H, y, 4, 5, -0.05, renk("#cfcabe"));
@@ -69,7 +69,7 @@ export function tahirZuhre(S) {
     kutu("tzTas", ME, PX, 1.44, 1.3, 0.28, -0.2, 0.03, R.kes[3]); yanlar("tzTas", ME, [[1.62, 0], [1.62, 1.44], [2.42, 1.44], [2.42, 0]], 0, -0.2, kar(R.kes[1], 0.7)); kutu("tzAhsap", ME, PX + 0.01, 0, 0.8, 1.44, -0.22, -0.16, R.kapi); for (let i = -1; i <= 1; i++) for (const [h, b] of [[0.1, 0.5], [0.72, 0.62]]) kutu("tzAhsap", ME, PX + i * 0.24 + 0.01, h, 0.18, b, -0.16, -0.14, kar(R.kapi, 1.2));
     // girinti: kemer ve demir gözlü camekân
     const Mg = (u, h, d = 0) => ME(u, h, gd + d); tugla(Mg, 1.15, gt, () => [g0, g1], { delik: [KM(KX, KW * 2, KY, KH, KY), DK(4.87, g1 + 0.1, -1, 3.05)], ton: is(2) }); kesme(Mg, [-0.3, 0.4, 0.8, 1.15], () => [g0, 4.87], R.kes, { derz: R.kesDz }); kemer(Mg, KX, KW, KH, KY, 0.24, { d: 0.02 }); yanlar("tzDuz", Mg, kemerYol(KX, KW * 2, KY, KH, KY), 0.01, -0.42, kar(R.dz, 0.8));
-    gozlu(Mg, KX, KW * 2, KY, KH, KY, 8, 5, -0.3, renk("#3c474e"), { cr: [0.42, 0.5, 0.56], kal: 0.05, cita: 0.045, ad: "tzBoya" }); 
+    gozlu(Mg, KX, KW * 2, KY, KH, KY, 8, 5, -0.3, renk("#3c474e"), { cr: [0.34, 0.36, 0.37], kal: 0.05, cita: 0.045, ad: "tzBoya" }); 
     kapi(); sundurma();
     // çörten, bilgi levhası, asma saksılar
     { const p = ME(0.95, 0, 0.12); S.kutu("tzKiremit", [p[0], p[1]], e, G + 5.2, 0.42, 0.12, 0.1, renk("#6f5f52")); } kutu("tzBoya", Mg, 4.54, 1.32, 0.52, 0.7, 0, 0.03, renk("#3a8092")); pano("tzBilgi", Mg, [[4.29, 1.33], [4.79, 1.33], [4.79, 2.01], [4.29, 2.01]], 0.034, B, kutuUv(4.29, 4.79, 1.33, 2.01));
@@ -87,7 +87,7 @@ export function tahirZuhre(S) {
     const w = 0.53, y = 1.45, KHH = 0.67, W2 = 0.735, H2 = 0.86, ust = 2.33, kn = [[-w, 0], [w, 0], ...kemerN(w, KHH, y, 28).reverse()];
     pano("tzDuz", M, [[-0.78, 0], [0.78, 0], [0.78, H], [-0.78, H]], 0, sv, undefined, [kn.map(([a, b]) => [a, b + (b === 0 ? 0.001 : 0)])]); yanlar("tzSove", M, [[w, 0], ...kemerN(w, KHH, y, 28).reverse(), [-w, 0]], 0.0, -0.36, B, (p, q) => [0, p / 0.9, 0, q / 0.9, 1, q / 0.9, 1, p / 0.9]);
     for (const s of [-1, 1]) { const L = kemerN(W2, H2, y, 40).filter(([u]) => u * s >= -1e-6).sort((p, q) => (q[0] - p[0]) * s), p = [[s * 0.765, ust], [0, ust], ...L.slice().reverse(), [s * 0.765, y]]; pano("tzKapiKose", M, p, 0.008, B, (u, h) => [Math.abs(0.77 - Math.abs(u)) / 0.8, (h - 1.53) / 0.8]);
-      const sr = (q) => Y("Serit").dort(...q.map(([u, h]) => M(u, h, 0.014)), [0, 0, 0.12, 0, 0.12, 1, 0, 1], B); for (let i = 1; i < L.length; i++) { const k = 1.055, a = L[i - 1], b = L[i], c = (v) => [v[0] * k, y + (v[1] - y) * k]; sr([a, b, c(b), c(a)]); } sr([[s * 0.735, y - 0.16], [s * 0.77, y - 0.16], [s * 0.77, ust], [s * 0.735, ust]]); sr([[0, ust - 0.035], [s * 0.77, ust - 0.035], [s * 0.77, ust], [0, ust]]); }
+      const sr = (q) => Y("Serit").dort(...q.map(([u, h]) => M(u, h, 0.014)), [0, 0, 0.12, 0, 0.12, 1, 0, 1], [0.5, 0.62, 0.72]); for (let i = 1; i < L.length; i++) { const k = 1.055, a = L[i - 1], b = L[i], c = (v) => [v[0] * k, y + (v[1] - y) * k]; sr([a, b, c(b), c(a)]); } sr([[s * 0.735, y - 0.16], [s * 0.77, y - 0.16], [s * 0.77, ust], [s * 0.735, ust]]); sr([[0, ust - 0.035], [s * 0.77, ust - 0.035], [s * 0.77, ust], [0, ust]]); }
     // kapı kanadı: üçe dört tablalı
     const kd = -0.34, f = kf(w, KHH, y); pano("tzAhsap", M, kn, kd, R.kapi, (u, h) => [u, h]); for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) { const u = -0.33 + i * 0.33, h0 = 0.1 + j * 0.5, t = Math.min(h0 + 0.42, f(u + 0.13) - 0.05, f(u - 0.13) - 0.05); if (t - h0 < 0.1) continue; kutu("tzAhsap", M, u, h0, 0.27, t - h0, kd, kd + 0.02, kar(R.kapi, 0.86)); kutu("tzAhsap", M, u, h0 + 0.05, 0.18, t - h0 - 0.1, kd, kd + 0.035, kar(R.kapi, 1.22)); } { const p = M(-0.42, 1.0, kd + 0.03), q = M(-0.42, 1.0, kd + 0.08), z = M(-0.31, 1.0, kd + 0.08); cubuk(S, "tzDemir", p, q, 0.011, renk("#b9a574"), 6); cubuk(S, "tzDemir", q, z, 0.011, renk("#b9a574"), 6); }
     // eşik levhası, demir ızgaralı basamak
@@ -101,10 +101,10 @@ export function tahirZuhre(S) {
   const n_ = n;
 
   /* ================= Güney, batı, kuzey ================= */
-  function kemerliMoloz(M, u0, u1, z0, bos, k) { moloz(M, z0, O.HAT, u0, u1, R.molS, R.molHarc, { ton: is(k), bos }); hatil(M, u0, u1, 0.0); moloz(M, O.HAT + 0.1, 3.0, u0, u1, R.molS, R.molHarc, { bos, ton: is(k + 1), boy: [0.17, 0.26] }); }
+  function kemerliMoloz(M, u0, u1, z0, bos, k, u2 = u1) { moloz(M, z0, O.HAT, u0, u1, R.molS, R.molHarc, { ton: is(k), bos, boy: [0.15, 0.27], en: [0.18, 0.5] }); hatil(M, u0, u1, 0.0); if (u2 < u1) tugla(M, O.HAT + 0.1, 3.0, () => [u2, u1], { ton: is(4) }); moloz(M, O.HAT + 0.1, 3.0, u0, u2, R.molS, R.molHarc, { bos, ton: is(k + 1), boy: [0.17, 0.26] }); }
   function guney() {
     const kx = -6.8, kw = 0.98, kh = 0.4, y = O.HAT + 0.1, f = kf(kw + 0.24, kh + 0.24, y, kx), bos = (u, h, w, b) => h > O.HAT && Math.abs(u - kx) < kw + 0.24 + w * 0.6 && h - b < f(Math.max(kx - kw - 0.2, Math.min(kx + kw + 0.2, u))) - 0.03;
-    kemerliMoloz(MS, -O.L, 0, 0.2, bos, 3); kemer(MS, kx, kw, kh, y, 0.22, { d: 0.01 }); { const F = kf(kw, kh, y, kx); tugla(MS, y, y + kh, (h) => { let q = kw; while (q > 0.05 && F(kx + q) < h) q -= 0.02; return [kx - q, kx + q]; }); }
+    kemerliMoloz(MS, -O.L, 0, 0.2, bos, 3, -4.1); kemer(MS, kx, kw, kh, y, 0.22, { d: 0.01 }); { const F = kf(kw, kh, y, kx); tugla(MS, y, y + kh, (h) => { let q = kw; while (q > 0.05 && F(kx + q) < h) q -= 0.02; return [kx - q, kx + q]; }); }
     kutu("tzDuz", MS, -O.L / 2, -0.6, O.L, 1.65, -0.05, 0.035, R.siva); tugla(MS, 3.0, O.H, () => [-O.L, 0], { ton: is(4) }); for (const [h, w] of [[1.1, 0.72], [1.55, 0.5], [2.0, 0.66]]) kutu("tzTas", MS, -w / 2, h, w, 0.42, -0.1, 0.03, R.kes[2]);
     kemer(MS, -1.88, 1.25, 1.2, 3.02, 0.2, { d: 0.022 }); // duvar yüzünde kabaran kemer izi
   }

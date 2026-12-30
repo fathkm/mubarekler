@@ -10,11 +10,11 @@ import { yuz, yum, sekilN, dortN, kemerN, sarma, gul, dalliZemin, cokTorna, eski
 import { ufIc, ufIcMalzeme, ufCanli } from "./uftade-ic.js";
 
 export const UA = 6.79, UB = 6.24, KAT = 0.36, DV = 0.6; // yarı en, yarı boy, iç zemin, duvar kalınlığı
-export const PW = 1.08, PY = 0.92, PH = 2.18, KW = 1.36, KH = 2.62; // pencere eni, eşiği, boyu; kapı eni, boyu
-const ACI = Math.atan2(4.39, 12.85), H = 5.86;
+export const PW = 1.08, PY = 1, PH = 2.4, KW = 1.36, KH = 3.2; // pencere eni, eşiği, boyu; kapı eni, boyu
+const ACI = Math.atan2(4.39, 12.85), H = 6.85;
 // Basık kemerli açıklık
 export const basikN = (x, w, y, h, k = 0.2) => { const s = w * k, p = [[x - w / 2, y], [x + w / 2, y]]; for (let i = 0; i <= 10; i++) { const t = 1 - i / 5; p.push([x + (t * w) / 2, y + h - s * t * t]); } return p; };
-const SIV = renk("#e9deca"), SILM = renk("#d6cab6"), YES = renk("#17342e"), KARA = renk("#17191a"), MER = renk("#d9d9d4"), AHS = renk("#7b4426"), ACA = renk("#a8693a");
+const SIV = renk("#e6dccd"), SILM = renk("#d2c7b6"), YES = renk("#17342e"), KARA = renk("#17191a"), MER = renk("#d9d9d4"), AHS = renk("#7b4426"), ACA = renk("#a8693a");
 const T_ = (L) => L.map((c) => renk(c)), YAP = T_(["#1f3d22", "#2a4c2a", "#183219", "#345a31"]), SAK = T_(["#4e7a34", "#608c40", "#3f682b", "#719a4a"]), CIC = T_(["#c8362f", "#d8564a", "#b52a35"]);
 
 const cz = (x, p, r, w, kapa) => { x.strokeStyle = r; x.lineWidth = w; x.beginPath(); p.forEach((q) => x.lineTo(...q)); if (kapa) x.closePath(); x.stroke(); };
@@ -51,18 +51,18 @@ export function uftade(S) {
   // Düz avlu: türbe ve cami çevresi; ötesi yamaca karışır
   const AVLU = kp([[-13.5, 24], [-13.5, 11.2], [-12.5, 8.4], [-3.6, -13], [-1.5, -13.4], [8.6, -9.4], [8.6, 5.6], [13.2, 12.4], [13.2, 24]]), kut = (a, b) => Math.hypot(Math.max(0, -30 - a, a - 13.4), Math.max(0, -15 - b, b - 25));
   const yer = (x, y, h) => { if (Math.abs(x) > 90 || Math.abs(y) > 90) return h; const d = kut(...ab(x, y)); return d > 16 ? h : g + (h - g) * yum(0, 16, d); };
-  const YP = kp([[-9.4, 12.6], [-2.2, 12.6], [-1.2, 13.6], [-1.2, 19.2], [-2.2, 20.2], [-9.4, 20.2], [-10.4, 19.2], [-10.4, 13.6]]), SED = K(-4.6, 15.2); // sedir tarhı
+  const YP = kp([[-7.6, 13], [-0.6, 13], [0.4, 14], [0.4, 19.2], [-0.6, 20.2], [-7.6, 20.2], [-8.6, 19.2], [-8.6, 14]]), SED = K(-3.4, 17); // sedir tarhı
   const serbest = (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) > UA + 0.3 || Math.abs(b) > UB + 1.2) return; if (Math.abs(a) < KW / 2 - 0.18 && b > UB - DV - 0.4 && b < UB + 0.95) return true; if (Math.abs(a) < UA - DV - 0.35 && Math.abs(b) < UB - DV - 0.35) return !eng.some(([p, q, z, t]) => a > p - 0.25 && a < q + 0.25 && b > z - 0.25 && b < t + 0.25); if (Math.abs(a) < UA + 0.3 && Math.abs(b) < UB + 0.3) return false; };
   const o = {
-    merkez: [0, 0], yari: 9.2, on: v, yer, serbest, icKat: P, P, g, K, ab, u, v, eng, T: (a, b) => K(a, b), icMerkez: [0, 0], C: [0, 0], tepe: 8.2, vakit: "ogle", hedefKay: K(-1.5, 2),
+    merkez: [0, 0], yari: 9.2, on: v, yer, serbest, icKat: P, P, g, K, ab, u, v, eng, T: (a, b) => K(a, b), icMerkez: [0, 0], C: [0, 0], tepe: 9.2, vakit: "ogle", hedefKay: K(-1.5, 2),
     sil: (b) => /[uü]ftade/i.test(b.ad || "") || Math.hypot(...b.m) < 9 || Math.hypot(b.m[0] + 19.9, b.m[1] + 4.5) < 7, dolu: [gov, CAM, YP],
     alan: [["andezitZ", AVLU], ["tuglaZ", ccw(ofset(gov, 0.95))], ["cim", dk(13.6, 19, -8, 24)], ["cim", dk(-1, 13, -22, -14)], ["cim", YP]],
     agac: [["servi", ...K(-8.6, -17.6), 1.25], ["servi", ...K(-5.8, -18.6), 1.0], ["cam", ...K(-13.2, -18.4), 1.1], ["cam", ...K(16.6, 9.5), 0.62], ["servi", ...K(15.4, 1), 0.7], ["cinar", ...K(1.5, -20), 0.9], ["cinar", ...K(18, -6), 0.8]],
-    bakis: { u: [K(-0.73, 1)[0], K(-0.73, 1)[1]], e: 0.1, d: 19 }, yuru: [...K(-5.5, 11.2), ...K(0, 7)], icMalzeme: malzeme, icCanli: (Q, sahne) => ufCanli(o, S, Q, sahne)
+    bakis: { u: [K(-0.73, 1)[0], K(-0.73, 1)[1]], e: 0.14, d: 19 }, yuru: [...K(-2.2, 10.6), ...K(0, 7)], icMalzeme: malzeme, icCanli: (Q, sahne) => ufCanli(o, S, Q, sahne)
   };
   o.ziyaret = () => [
-    { yol: [w(-13, 17.5, 4.4), w(-11.4, 13.2, 2.5)], bak: w(-1.2, 4, 3), ad: "Üftâde Hazretleri Türbesi", yazi: "Asıl adı Mehmed Muhyiddin'dir. Bursa'da doğdu, Uludağ'ın eteğinde cami ve tekke kurdu ve 1580'de burada vefat etti. Aziz Mahmud Hüdâyî Hazretleri onun talebesidir." },
-    { yol: [w(-1.2, 11.2, 1.8), w(-0.3, 9.9, 1.7)], bak: w(0, 6.2, 2.75), ad: "Kapı ve kitabeler", yazi: "Kapının üstündeki levhada “Mehmed Muhyiddin Hz. Üftade” yazar. Daha yukarıda, cephe boyunca beş kitabe sıralanır. Modelde bu kitabelerin yerine bezeme çizilmiştir." },
+    { yol: [w(-13, 17.5, 4.4), w(-11.4, 13.2, 2.5)], bak: w(-1.2, 4, 3.4), ad: "Üftâde Hazretleri Türbesi", yazi: "Asıl adı Mehmed Muhyiddin'dir. Bursa'da doğdu, Uludağ'ın eteğinde cami ve tekke kurdu ve 1580'de burada vefat etti. Aziz Mahmud Hüdâyî Hazretleri onun talebesidir." },
+    { yol: [w(-1.2, 11.2, 1.8), w(-0.3, 9.9, 1.7)], bak: w(0, 6.2, 3.3), ad: "Kapı ve kitabeler", yazi: "Kapının üstündeki levhada “Mehmed Muhyiddin Hz. Üftade” yazar. Daha yukarıda, cephe boyunca beş kitabe sıralanır. Modelde bu kitabelerin yerine bezeme çizilmiştir." },
     { yol: [w(0, 7.9, 1.75), wi(0, 6, 1.65), wi(-0.6, 4.3, 1.65)], bak: wi(-1.6, -4.4, 2.1), ad: "İçeride", yazi: "İçerisi tek ve geniş bir odadır. Dört yanda perdeli pencereler, üstte çıtalı ahşap tavan vardır. Turkuaz sandukalar başları batıya gelecek biçimde sıralanır." },
     { yol: [wi(-3.4, 4.2, 1.65), wi(-5.35, 2.6, 1.65), wi(-5.75, -0.95, 1.72)], bak: wi(-3.65, -2.75, 1.72), ad: "Üftâde Hazretleri'nin sandukası", yazi: "Ahşap parmaklığın içindeki yüksek sanduka Üftâde Hazretleri'nindir. Önündeki levhada doğumu Hicrî 895, vefatı Hicrî 988 diye yazılıdır. Burada ayakta, sessizce Fâtiha okunur." },
     { yol: [wi(-5.6, 1.4, 1.66), wi(-5.7, 3.7, 1.72)], bak: wi(-3.4, 1.1, 0.95), ad: "Yolunu sürdürenler", yazi: "Yanındaki sandukaların levhalarında Şeyh Mehmed, Şeyh Mustafa ve Şeyh Hayreddin efendilerin adları okunur. Şeyh Mehmed ile Şeyh Mustafa için “bin Üftade”, yani onun oğlu yazılmıştır." },
@@ -82,7 +82,7 @@ export function uftade(S) {
     const h = PH, y = PY, z = -0.3, M = "ufAhsap", q = (X, Y, W, Hh, d = 0.07, zz = z) => F.kutu(M, X, Y, zz, W, Hh, d, AHS); for (const s of [-1, 1]) { q(x + s * (PW / 2 - 0.045), y, 0.09, h - 0.12); q(x + s * PW / 4, y + h - 0.3, 0.42, 0.1); } q(x, y, PW, 0.1); q(x, y, 0.1, h); q(x, y + h * 0.62, PW, 0.1); for (const s of [-1, 1]) for (const k of [0.31]) q(x + s * PW / 4, y + h * k, PW / 2 - 0.1, 0.035, 0.04); q(x, y + h - 0.14, PW * 0.7, 0.14);
     F.yuzey("isikCam", sekilN(basikN(x, PW, y, h)), z - 0.03, 1); F.kutu("mermer", x, y - 0.07, 0.03, PW + 0.12, 0.07, 0.24, renk("#e6e4de"));
     const D = 0.012; for (let i = 1; i < 6; i++) { const X = x - PW / 2 + (i * PW) / 6, t = Math.abs(X - x) / (PW / 2); cubuk(S, "ufKara", F.V(X, y, -0.06), F.V(X, y + h - 0.2 * PW * t * t, -0.06), D, KARA, 5); }
-    for (let j = 0; j < 7; j++) { const Y = y + 0.17 + j * 0.29; cubuk(S, "ufKara", F.V(x - PW / 2 - 0.02, Y, -0.03), F.V(x + PW / 2 + 0.02, Y, -0.03), D, KARA, 5); if (j % 1 === 0) for (const s of [-1, 1]) { cubuk(S, "ufKara", F.V(x + s * (PW / 2 + 0.07), Y, 0), F.V(x + s * (PW / 2 + 0.07), Y, 0.035), 0.034, KARA, 8); cubuk(S, "ufKara", F.V(x + s * (PW / 2 - 0.02), Y, -0.03), F.V(x + s * (PW / 2 + 0.07), Y, 0.025), D, KARA, 5); } }
+    for (let j = 0; j < 6; j++) { const Y = y + 0.2 + j * 0.375; cubuk(S, "ufKara", F.V(x - PW / 2 - 0.02, Y, -0.03), F.V(x + PW / 2 + 0.02, Y, -0.03), D, KARA, 5); if (j % 1 === 0) for (const s of [-1, 1]) { cubuk(S, "ufKara", F.V(x + s * (PW / 2 + 0.07), Y, 0), F.V(x + s * (PW / 2 + 0.07), Y, 0.035), 0.034, KARA, 8); cubuk(S, "ufKara", F.V(x + s * (PW / 2 - 0.02), Y, -0.03), F.V(x + s * (PW / 2 + 0.07), Y, 0.025), D, KARA, 5); } }
   }
   function dis() {
     const X5 = (L) => [-2, -1, 0, 1, 2].map((i) => i * L), yuzler = [[K(UA, UB), K(-UA, UB), 1, [-4.75, -2.45, 2.45, 4.75]], [K(-UA, UB), K(-UA, -UB), 2, X5(2.18)], [K(-UA, -UB), K(UA, -UB), 3, X5(2.3)], [K(UA, -UB), K(UA, UB), 4, X5(2.18)]]; o.yuzler = yuzler;
@@ -90,21 +90,21 @@ export function uftade(S) {
       const F = yuz(S, a, b, g), h2 = F.l / 2, e = no % 2 ? 0 : 0.01, del = P5.map((x) => basikN(x, PW, PY, PH)), kap = no === 1, kapD = kap ? [dortN(-KW / 2, KW / 2, KAT, KAT + KH)] : [];
       F.sek("ufSiva", sekilN(dortN(-h2 + e, h2 - e, -0.3, H - 0.1), [...del, ...kapD]), -0.45, 0.45, SIV); for (const x of P5) pencere(F, x);
       // koyu yeşil boyalı kaide
-      const par = kap ? [[-h2 - 0.03, -1.02], [1.02, h2 + 0.03]] : [[-h2 - 0.03, h2 + 0.03]]; for (const [p, q] of par) F.kutu("ufSiva", (p + q) / 2, -0.4, 0.015, q - p, 1.16, 0.05, YES);
-      if (no === 2) { F.kutu("ufSiva", 0.4, 4.16, 0.02, 1.3, 0.05, 0.05, SILM); F.pano("ufKitabe", sekilN(dortN(-0.2, 1, 4.22, 4.52)), 0.012); }
+      const par = kap ? [[-h2 - 0.03, -1.02], [1.02, h2 + 0.03]] : [[-h2 - 0.03, h2 + 0.03]]; for (const [p, q] of par) F.kutu("ufSiva", (p + q) / 2, -0.4, 0.015, q - p, 1.34, 0.05, YES);
+      if (no === 2) { F.kutu("ufSiva", 0.4, 5.02, 0.02, 1.3, 0.05, 0.05, SILM); F.pano("ufKitabe", sekilN(dortN(-0.2, 1, 5.08, 5.42)), 0.012); }
     }
     // kademeli sıva saçağı ve siyah oluk
-    let h = g + 5.06; for (const [q, d, c] of [[0.1, 0.07, SILM], [0.2, 0.05, SIV], [0.07, 0.14, SILM], [0.1, 0.2, SIV], [0.1, 0.28, SIV], [0.08, 0.38, SILM], [0.1, 0.44, SIV]]) { S.silme("ufSiva", gov, h, q, d, c); h += q; }
+    let h = g + 6.2; for (const [q, d, c] of [[0.09, 0.08, SILM], [0.19, 0.045, SIV], [0.06, 0.11, SILM], [0.045, 0.13, SIV], [0.045, 0.16, SIV], [0.045, 0.2, SIV], [0.04, 0.25, SIV], [0.035, 0.31, SIV], [0.03, 0.37, SIV], [0.07, 0.44, SILM]]) { S.silme("ufSiva", gov, h, q, d, c); h += q; }
     S.silme("ufKara", gov, h, 0.13, 0.6, KARA); for (const e of [0.5]) S.b("ufSiva").duz(ccw(ofset(gov, e)), null, h + 0.02, SILM);
     S.kirma({ m: [0, 0], u, L: UA * 2, W: UB * 2 }, h + 0.24, { tasma: 0.56, egim: 0.36, alt: false, baca: false });
     // yağmur boruları
-    for (const [a, b] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const p = (e, y) => [...K(a * (UA + e), b * (UB - 0.12 * (1 - e))), g + y]; cubuk(S, "ufKara", p(0.55, h - g + 0.02), p(0.52, 5.62), 0.05, KARA, 8); cubuk(S, "ufKara", p(0.52, 5.62), p(0.1, 5.02), 0.05, KARA, 8); cubuk(S, "ufKara", p(0.1, 5.02), p(0.1, 0.12), 0.05, KARA, 8); for (const y of [1.2, 3, 4.6]) cubuk(S, "ufKara", p(0.1, y), p(0.1, y + 0.06), 0.062, KARA, 8); }
+    for (const [a, b] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const p = (e, y) => [...K(a * (UA + e), b * (UB - 0.12 * (1 - e))), g + y]; cubuk(S, "ufKara", p(0.55, h - g + 0.02), p(0.52, 6.72), 0.05, KARA, 8); cubuk(S, "ufKara", p(0.52, 6.72), p(0.1, 6.14), 0.05, KARA, 8); cubuk(S, "ufKara", p(0.1, 6.14), p(0.1, 0.12), 0.05, KARA, 8); for (const y of [1.3, 3.4, 5.5]) cubuk(S, "ufKara", p(0.1, y), p(0.1, y + 0.06), 0.062, KARA, 8); }
     onCephe();
   }
   function onCephe() {
     const F = yuz(S, K(UA, UB), K(-UA, UB), g), M = "mermer", kx = KW / 2;
     // beş kitabe: silmeli çerçeve, ortasında yeşil levha, iki yanında gri mermer
-    for (const x of [-4.72, -2.4, 0, 2.4, 4.72]) { const W = x ? 1.02 : 1.08, y0 = 4.06, y1 = 4.86; for (const [d, z, c] of [[0, 0.05, SILM], [0.07, 0.025, SIV]]) F.sek("ufSiva", sekilN(dortN(x - W + d, x + W - d, y0 + d, y1 - d), [dortN(x - W + d + 0.08, x + W - d - 0.08, y0 + d + 0.08, y1 - d - 0.08)]), 0, z, c); if (x) F.yuzey(M, sekilN(dortN(x - W + 0.12, x + W - 0.12, y0 + 0.12, y1 - 0.12)), 0.008, 0.6, renk("#b9bec2")); const k = x ? 0.5 : W - 0.13; F.sek("ufVarak", sekilN(dortN(x - k - 0.02, x + k + 0.02, y0 + 0.12, y1 - 0.12)), 0.004, 0.018); if (x) F.pano("ufKitabe", sekilN(dortN(x - k, x + k, y0 + 0.14, y1 - 0.14)), 0.026); else for (const s of [-1, 1]) F.pano("ufKitabe", sekilN(dortN(s < 0 ? -k : 0.015, s < 0 ? -0.015 : k, y0 + 0.14, y1 - 0.14)), 0.026); }
+    for (const x of [-4.72, -2.4, 0, 2.4, 4.72]) { const W = x ? 1.02 : 1.08, y0 = 4.92, y1 = 5.67; for (const [d, z, c] of [[0, 0.05, SILM], [0.07, 0.025, SIV]]) F.sek("ufSiva", sekilN(dortN(x - W + d, x + W - d, y0 + d, y1 - d), [dortN(x - W + d + 0.08, x + W - d - 0.08, y0 + d + 0.08, y1 - d - 0.08)]), 0, z, c); if (x) F.yuzey(M, sekilN(dortN(x - W + 0.12, x + W - 0.12, y0 + 0.12, y1 - 0.12)), 0.008, 0.6, renk("#b9bec2")); const k = x ? 0.5 : W - 0.13; F.sek("ufVarak", sekilN(dortN(x - k - 0.02, x + k + 0.02, y0 + 0.12, y1 - 0.12)), 0.004, 0.018); if (x) F.pano("ufKitabe", sekilN(dortN(x - k, x + k, y0 + 0.14, y1 - 0.14)), 0.026); else for (const s of [-1, 1]) F.pano("ufKitabe", sekilN(dortN(s < 0 ? -k : 0.015, s < 0 ? -0.015 : k, y0 + 0.14, y1 - 0.14)), 0.026); }
     // mermer söveler, basamaklar
     const y1 = KAT + KH; for (const s of [-1, 1]) { for (const [e, W, z] of [[0.16, 0.32, 0.1], [0.23, 0.14, 0.16], [0.045, 0.09, 0.13]]) F.kutu(M, s * (kx + e), KAT - 0.02, z / 2, W, KH + 0.02, z, MER); F.kutu(M, s * (kx + 0.16), KAT - 0.3, 0.1, 0.38, 0.5, 0.22, MER); F.kutu(M, s * (kx + 0.02), KAT, -0.24, 0.05, KH, 0.44, MER); }
     F.kutu(M, 0, y1 - 0.03, -0.24, KW, 0.04, 0.44, MER); for (const [y, h, z] of [[0, 0.08, 0.13], [0.08, 0.07, 0.17], [0.15, 0.1, 0.14]]) F.kutu(M, 0, y1 + y, z / 2, KW + 0.66, h, z, renk("#c4c5c0"));
@@ -112,14 +112,14 @@ export function uftade(S) {
     for (const s of [-1, 1]) { // altın yaldızlı kıvrımlı destekler ve rozetler
       F.pano("ufRozet", sekilN(dortN(s * 0.87 - 0.13, s * 0.87 + 0.13, y1 - 0.02, y1 + 0.24)), 0.185); F.kutu("ufVarak", s * 0.87, y1 - 0.02, 0.09, 0.26, 0.26, 0.18); const X = s * 1.13, yl = [[0.3, 0.49], [0.31, 0.4], [0.26, 0.3], [0.17, 0.2], [0.13, 0.08], [0.17, -0.04], [0.15, -0.12]]; for (let i = 1; i < yl.length; i++) for (const e of [-0.06, 0, 0.06]) cubuk(S, "ufVarak", F.V(X + e, y2 + yl[i - 1][1], yl[i - 1][0] - Math.abs(e) * 0.4), F.V(X + e, y2 + yl[i][1], yl[i][0] - Math.abs(e) * 0.4), 0.042, B, 8); for (const [z, y, q] of [[0.21, 0.4, 0.1], [0.13, -0.08, 0.075]]) cubuk(S, "ufVarak", F.V(X - 0.1, y2 + y, z), F.V(X + 0.1, y2 + y, z), q, B, 14); F.kutu(M, X, y2 - 0.14, 0.05, 0.2, 0.64, 0.1, GR);
       // duvar fenerleri
-      const L = s * 1.5, yf = 2.62; cubuk(S, "ufKara", F.V(L, yf - 0.1, 0), F.V(L, yf - 0.1, 0.05), 0.07, KARA, 10); cubuk(S, "ufKara", F.V(L, yf - 0.1, 0.05), F.V(L, yf - 0.16, 0.2), 0.016, KARA); cubuk(S, "ufKara", F.V(L, yf - 0.16, 0.2), F.V(L, yf, 0.22), 0.016, KARA); const q = F.at(L, 0.22); S.torna("fener", q, [[0.055, g + yf + 0.02], [0.095, g + yf + 0.26]], 6); S.torna("ufKara", q, [[0.13, g + yf + 0.26], [0.09, g + yf + 0.32], [0.02, g + yf + 0.4], [0.005, g + yf + 0.47]], 6, KARA); S.torna("ufKara", q, [[0.02, g + yf - 0.03], [0.065, g + yf], [0.06, g + yf + 0.03]], 6, KARA); if (s > 0) S.lambaNok.push([...q, g + yf]);
+      const L = s * 1.5, yf = 3.12; cubuk(S, "ufKara", F.V(L, yf - 0.1, 0), F.V(L, yf - 0.1, 0.05), 0.07, KARA, 10); cubuk(S, "ufKara", F.V(L, yf - 0.1, 0.05), F.V(L, yf - 0.16, 0.2), 0.016, KARA); cubuk(S, "ufKara", F.V(L, yf - 0.16, 0.2), F.V(L, yf, 0.22), 0.016, KARA); const q = F.at(L, 0.22); S.torna("fener", q, [[0.055, g + yf + 0.02], [0.095, g + yf + 0.26]], 6); S.torna("ufKara", q, [[0.13, g + yf + 0.26], [0.09, g + yf + 0.32], [0.02, g + yf + 0.4], [0.005, g + yf + 0.47]], 6, KARA); S.torna("ufKara", q, [[0.02, g + yf - 0.03], [0.065, g + yf], [0.06, g + yf + 0.03]], 6, KARA); if (s > 0) S.lambaNok.push([...q, g + yf]);
     }
     F.kutu(M, 0, -0.1, 0.42, 2.5, 0.28, 0.84, MER); F.kutu(M, 0, 0.1, 0.24, 2.1, 0.25, 0.48, MER); F.kutu(M, 0, KAT - 0.06, -0.26, KW, 0.06, 0.62, MER);
     // iki kanat: biri aralık, öteki açık (fotoğraftaki gibi)
-    const kanat = (s, aci) => { const L = KW / 2 - 0.03, m0 = F.at(s * (kx - 0.03), -0.42), d = [F.d[0] * -s * Math.cos(aci) - F.n[0] * Math.sin(aci), F.d[1] * -s * Math.cos(aci) - F.n[1] * Math.sin(aci)], G = yuz(S, m0, [m0[0] + d[0] * L, m0[1] + d[1] * L], g); G.kutu("ufAhsap", 0, KAT + 0.015, 0, L, KH - 0.06, 0.055, ACA); for (const z of [-1, 1]) { for (const [y, h] of [[0.18, 0.62], [0.95, 0.9], [2, 0.42]]) { G.sek("ufAhsap", sekilN(dortN(-L / 2 + 0.09, L / 2 - 0.09, KAT + y, KAT + y + h), [dortN(-L / 2 + 0.14, L / 2 - 0.14, KAT + y + 0.05, KAT + y + h - 0.05)]), z > 0 ? 0.027 : -0.047, 0.02, renk("#8d5228")); G.kutu("ufAhsap", 0, KAT + y + 0.1, z * 0.03, L - 0.36, h - 0.2, 0.02, renk("#b27443")); } cubuk(S, "ufVarak", G.V(L / 2 - 0.06, KAT + 1.02, z * 0.07), G.V(L / 2 - 0.06, KAT + 1.24, z * 0.07), 0.014, B, 8); } }; kanat(-1, 1.5); kanat(1, 1.42);
+    const kanat = (s, aci) => { const L = KW / 2 - 0.03, m0 = F.at(s * (kx - 0.03), -0.42), d = [F.d[0] * -s * Math.cos(aci) - F.n[0] * Math.sin(aci), F.d[1] * -s * Math.cos(aci) - F.n[1] * Math.sin(aci)], G = yuz(S, m0, [m0[0] + d[0] * L, m0[1] + d[1] * L], g); G.kutu("ufAhsap", 0, KAT + 0.015, 0, L, KH - 0.06, 0.055, ACA); for (const z of [-1, 1]) { for (const [y, h] of [[0.18, 0.75], [1.12, 1.15], [2.46, 0.52]]) { G.sek("ufAhsap", sekilN(dortN(-L / 2 + 0.09, L / 2 - 0.09, KAT + y, KAT + y + h), [dortN(-L / 2 + 0.14, L / 2 - 0.14, KAT + y + 0.05, KAT + y + h - 0.05)]), z > 0 ? 0.027 : -0.047, 0.02, renk("#8d5228")); G.kutu("ufAhsap", 0, KAT + y + 0.1, z * 0.03, L - 0.36, h - 0.2, 0.02, renk("#b27443")); } cubuk(S, "ufVarak", G.V(L / 2 - 0.06, KAT + 1.02, z * 0.07), G.V(L / 2 - 0.06, KAT + 1.24, z * 0.07), 0.014, B, 8); } }; kanat(-1, 1.5); kanat(1, 1.42);
     // pirinç bilgi levhaları, köşedeki cam levha
-    for (const [x, W, y, h] of [[-1.52, 0.42, 1.18, 0.72], [1.52, 0.42, 1.18, 0.72]]) { F.kutu("ufVarak", x, y, 0.02, W, h, 0.03); F.pano("ufLevha", sekilN(dortN(x - W / 2 + 0.02, x + W / 2 - 0.02, y + 0.02, y + h - 0.02)), 0.037); }
-    F.kutu("ufCamL", 5.95, 2.02, 0.05, 0.72, 0.5, 0.015); for (const s of [-1, 1]) for (const y of [2.07, 2.47]) cubuk(S, "altin", F.V(5.95 + s * 0.31, y, 0), F.V(5.95 + s * 0.31, y, 0.075), 0.016, B, 8); for (let i = 0; i < 3; i++) F.kutu("ufVarak", 5.95, 2.36 - i * 0.1, 0.061, 0.5 - i * 0.08, 0.035, 0.006); F.kutu("mermer", 6.18, 1.62, 0.02, 0.3, 0.28, 0.02, renk("#b8bcbc"));
+    for (const [x, W, y, h] of [[-1.52, 0.42, 1.3, 0.85], [1.52, 0.42, 1.3, 0.85]]) { F.kutu("ufVarak", x, y, 0.02, W, h, 0.03); F.pano("ufLevha", sekilN(dortN(x - W / 2 + 0.02, x + W / 2 - 0.02, y + 0.02, y + h - 0.02)), 0.037); }
+    F.kutu("ufCamL", 5.95, 2.27, 0.05, 0.72, 0.5, 0.015); for (const s of [-1, 1]) for (const y of [2.32, 2.72]) cubuk(S, "altin", F.V(5.95 + s * 0.31, y, 0), F.V(5.95 + s * 0.31, y, 0.075), 0.016, B, 8); for (let i = 0; i < 3; i++) F.kutu("ufVarak", 5.95, 2.61 - i * 0.1, 0.061, 0.5 - i * 0.08, 0.035, 0.006); F.kutu("mermer", 6.18, 1.9, 0.02, 0.3, 0.28, 0.02, renk("#b8bcbc"));
   }
 
   /* ================= Avlu ================= */
@@ -132,7 +132,7 @@ export function uftade(S) {
     const c0 = [-7.4, -10.6], c1 = [-16.9, 9], cn = [0.9, 0.436]; S.b("ufBant").dort([...c0, g + 0.05], [c0[0] + cn[0], c0[1] + cn[1], g + 0.05], [c1[0] + cn[0], c1[1] + cn[1], g + 0.05], [...c1, g + 0.05], [0, 0, 1, 0, 1, 22, 0, 22]); bant(dk(2.6, 3.05, UB + 0.9, 22)); bant(dk(-13.2, -UA, 6.7, 7.15)); bant(ccw(ofset(YP, 0.9)), 0.045);
     // tuğla tarh, dökme demir parmaklık ve sedir
     const ic = ofset(YP, -0.3); YP.forEach((a, i) => { const b = YP[(i + 1) % 8], L = uz(a, b), d = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n = [d[1], -d[0]], m = [(a[0] + b[0]) / 2 - n[0] * 0.15, (a[1] + b[1]) / 2 - n[1] * 0.15]; S.b("ufBant").dort([...a, g - 0.2], [...b, g - 0.2], [...b, g + 0.72], [...a, g + 0.72], [0, 0, L, 0, L, 0.92, 0, 0.92], renk("#d8b8a4")); S.b("ufBant").dort([...b, g + 0.72], [...ic[(i + 1) % 8], g + 0.72], [...ic[i], g + 0.72], [...a, g + 0.72], [0, L, 0.3, L, 0.3, 0, 0, 0], renk("#cfae9b")); parmak([a[0] - n[0] * 0.15, a[1] - n[1] * 0.15], [b[0] - n[0] * 0.15, b[1] - n[1] * 0.15], g + 0.72, 0.85); void m; });
-    S.b("cimen").duz(ic, null, g + 0.66); for (let i = 0; i < 16; i++) { const p = K(-10 + r() * 8.4, 13 + r() * 6.8); cali(p, g + 0.6, 0.35 + r() * 0.3, 0.6, 60, SAK, i % 3 ? null : CIC); } sedir(SED, g + 0.6);
+    S.b("cimen").duz(ic, null, g + 0.66); for (let i = 0; i < 16; i++) { const p = K(-8.2 + r() * 8.2, 13.5 + r() * 6.3); cali(p, g + 0.6, 0.35 + r() * 0.3, 0.6, 60, SAK, i % 3 ? null : CIC); } sedir(SED, g + 0.6);
     // mazgal ve rögar
     S.kutu("ufKara", K(-3.4, 10.3), u, g + 0.02, 2, 0.24, 0.04, KARA); for (let i = 0; i < 20; i++) S.kutu("ufKara", K(-4.35 + i * 0.1, 10.3), u, g + 0.055, 0.03, 0.22, 0.02, renk("#3c3f40"));
     // doğu kenarı: parmaklık, çiçekli çalılar, banklar
@@ -150,7 +150,7 @@ export function uftade(S) {
   // Atlas sediri: yatay katlar hâlinde yayılan koyu dallar
   function sedir(p, y) {
     const G = renk("#4a4038"), Y = S.b("ufYap"), N = cep ? 26 : 34, Hs = 11.5; for (let i = 0; i < 6; i++) cubuk(S, "ufAhsap", [p[0] + i * 0.04, p[1], y - 0.4 + (i * Hs) / 6], [p[0] + (i + 1) * 0.04, p[1], y - 0.4 + ((i + 1) * Hs) / 6], 0.27 - i * 0.04, G, 9);
-    for (let i = 0; i < N; i++) { const t = i / N, z = y + 2.5 + t * (Hs - 2.6), R = 4.9 * Math.pow(1 - t, 0.72) * (0.75 + r() * 0.35) + 0.4, a = i * 2.4 + r() * 0.5, d = [Math.cos(a), Math.sin(a)], pt = (q) => [p[0] + d[0] * R * q, p[1] + d[1] * R * q, z + 0.32 * Math.sin(q * 2.4) * R * 0.25 - q * q * R * 0.1]; let e = pt(0.02); for (let j = 1; j <= 4; j++) { const f = pt(j / 4); cubuk(S, "ufAhsap", e, f, 0.075 * (1 - j / 5) * (1.2 - t), G, 5); e = f; }
+    for (let i = 0; i < N; i++) { const t = i / N, z = y + 2.5 + t * (Hs - 2.6), R = 4.1 * Math.pow(1 - t, 0.72) * (0.75 + r() * 0.35) + 0.4, a = i * 2.4 + r() * 0.5, d = [Math.cos(a), Math.sin(a)], pt = (q) => [p[0] + d[0] * R * q, p[1] + d[1] * R * q, z + 0.32 * Math.sin(q * 2.4) * R * 0.25 - q * q * R * 0.1]; let e = pt(0.02); for (let j = 1; j <= 4; j++) { const f = pt(j / 4); cubuk(S, "ufAhsap", e, f, 0.075 * (1 - j / 5) * (1.2 - t), G, 5); e = f; }
       for (let j = 0, m = Math.round((cep ? 60 : 250) * (R / 4.9 + 0.22)); j < m; j++) { const q = 0.16 + 0.86 * Math.sqrt(r()), c = pt(q), yn = (r() - 0.5) * R * 0.62 * (1.15 - q * 0.72); yaprak(Y, [c[0] - d[1] * yn, c[1] + d[0] * yn, c[2] + (r() - 0.6) * 0.26 - Math.abs(yn) * 0.13], (cep ? 0.25 : 0.125) + r() * 0.07, YAP[(r() * 4) | 0].map((k) => k * (0.8 + 0.5 * r()))); } }
   }
 

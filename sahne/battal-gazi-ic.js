@@ -72,7 +72,7 @@ export function battalIc(S, o) {
     const W = 1.12, T = 5.35, nw = 0.47, y0 = 2.35, z = 0.3, n = 8, dh = 0.2, st = [[nw, 0.1]]; for (let j = 0; j < n; j++) { const a = nw * (1 - j / n), b = nw * (1 - (j + 1) / n); st.push([a, y0 + j * dh], [Math.max(0.03, b), y0 + j * dh]); } st.push([0.03, y0 + n * dh]); const L = [...st, ...st.slice().reverse().map(([a, b]) => [-a, b])]; F.sek("icGSiva", sekilN(dortN(-W, W, 0, T), [L]), 0, z); F.yuzey("icGSiva", sekilN(L), 0.02, 0.25, renk("#d9d9d5"));
     for (const [k, r] of [[0.06, 0.045], [0.18, 0.028], [0.3, 0.04], [0.42, 0.02]]) { const q = [[-W + k, 0.1], [-W + k, T - k], [W - k, T - k], [W - k, 0.1]]; for (let i = 1; i < 4; i++) cubuk(S, "icGSiva", F.V(...q[i - 1], z), F.V(...q[i], z), r, AK, 6); }
     for (let j = 0; j < n; j++) { const m = n - j, a = nw * (1 - j / n); for (let k = 0; k < m; k++) { const x = -a + ((k + 0.5) * 2 * a) / m, c = F.at(x, 0.05 + j * 0.028); S.torna("icGSiva", c, [[0.004, P + y0 + j * dh + 0.02], [a / m, P + y0 + (j + 0.75) * dh], [a / m, P + y0 + (j + 1) * dh]], 8, renk(j % 2 ? "#efefec" : "#fbfbf9")); } }
-    F.kutu("icGSiva", 0, T, 0.18, 2 * W + 0.12, 0.09, 0.42); for (const s of [-1, 1]) { const q = kemerN(0.36, 0.3, 0, 10).map(([a, b]) => F.V(s * 0.45 + a, T + 0.85 - b, 0.06)); for (let i = 1; i < q.length; i++) cubuk(S, "icGMetal", q[i - 1], q[i], 0.008, B, 4); } }
+    F.kutu("icGSiva", 0, T, 0.18, 2 * W + 0.12, 0.09, 0.42); }
 
   /* ---- Uzun sanduka ---- */
   const PR = [[-0.42, 0.3], [-0.42, 0.68], [0, 1.0], [0.42, 0.68], [0.42, 0.3]], ST = renk("#efede6");
