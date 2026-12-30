@@ -20,7 +20,7 @@ export function serefHan(S) {
   const govdeler = [kare(-20.5, 0.6, -18, 0), kare(0.6, 6.7, -7, 0.6), kare(TA - HB, TA + HB, TB - HB, TB + HB), kare(-22.7, -7.1, 17.5, 31), kare(-5.7, -1.9, 20.1, 23.9)];
   const o = {
     merkez: C, yari: 5, on: [-ce, -se], tepe: HG + HK, vakit: "ogle", yer, dolu: govdeler, sil: (b) => { const [a, c] = ab(...b.m); return a > -26 && a < 8 && c > -20 && c < 36; },
-    alan: [["tasZ", kare(-20.4, 7, 0.1, 17.4)], ["tasZ", kare(0.7, 6.9, -18, -7.1)]], agac: [], yama: { m: P(1, 3), y: 23 }, bakis: { u: [Math.cos(172 * D2), Math.sin(172 * D2)], e: 0.19, d: 22 }, yuru: [...P(-11, 9.5), ...P(-1.6, 4.45)], icMalzeme: mdMalzeme
+    alan: [["tasZ", kare(-20.4, 7, 0.1, 17.4)], ["tasZ", kare(0.7, 6.9, -18, -7.1)]], agac: [], yama: { m: P(1, 3), y: 23 }, yayDar: [-2, 1], bakis: { u: [Math.cos(172 * D2), Math.sin(172 * D2)], e: 0.19, d: 22 }, yuru: [...P(-11, 9.5), ...P(-1.6, 4.45)], icMalzeme: mdMalzeme
   };
   o.insanOto = 0; o.insan = () => [[...P(-2.3, 5.3), S.h(...P(-2.3, 5.3)), P(1, 4.4), "dua", "amca"], [...P(-3.4, 8.2), S.h(...P(-3.4, 8.2)), P(1, 5), "dua", "hanim"]];
   o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 30 : 22; }; // dar telefon ekranında yapının tamamı sığsın

@@ -25,7 +25,7 @@ export function seyyidVelayet(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < A + 0.3 && Math.abs(b) < A + 0.4) return a + b > 2 * A - PH + 0.3 ? undefined : false; if (a > A && a < 15.5 && b > 3.8 && b < 4.9) return false; return undefined; },
     dolu: [Q(-A, A, -A, A)], sil: (b) => { const [a, c] = ab(...b.m), z = Math.abs(a) < 6 && Math.abs(c) < 6; return z || (a > 1 && a < 20 && c > 7 && c < 20) || (a > 5 && a < 16 && c > -6 && c < 4); }, // karşı köşedeki yapı açılış bakışını kestiği için çizilmez
     alan: [["tasZ", Q(-9, 18, 5.2, 13)], ["toprak", Q(5.6, 15, -5, 4.4)]], agac: [["servi", ...P(-9.5, -1.5), 1.1], ["servi", ...P(-10.5, 1.2), 0.9], ["cinar", ...P(13.2, -0.6), 0.95]],
-    bakis: { u: v, e: 0.1, d: 18 }, yuru: [...P(11, 8), ...P(-3, 8)]
+    yayDar: [-5, 2], bakis: { u: v, e: 0.1, d: 18 }, yuru: [...P(11, 8), ...P(-3, 8)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ + ((dikey ? 58 : 50) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.12, d: dikey ? 27 : 19.5 }); }; o.bakisSec();
   o.ziyaret = () => [

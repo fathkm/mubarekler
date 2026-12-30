@@ -28,7 +28,7 @@ export function memiDede(S) {
 
   const o = {
     merkez: C, yari: 5.2, on: [Math.cos(T0), Math.sin(T0)], tepe: HG + HK, vakit: "ogle", yer, dolu: [P12, ccw(MES), ccw([Q(-5, 3.8), Q(2.4, 3.8), Q(2.4, 6.9), Q(-5, 6.9)])], sil: (b) => Math.hypot(b.m[0], b.m[1]) < 4 || uz(b.m, Q(-0.8, 10.3)) < 4,
-    alan: [["andezitZ", ccw([[-7.5, 6.4], [-4.6, 3.6], [-2.4, 4.6], [0.8, 5.2], [3.2, 4.4], Q(6.4, 6.6), Q(9, 6.6), Q(10.6, 1.5), [-5.2, 10.4]])], ["cim", ccw([[-27, -1.5], [-19, -5.4], [-9.5, -10.6], [-3.9, -8.2], [-4.9, 0], [-5.6, 3.4], [-9.6, 6.4], [-24, 4.5]])]], agac: [], yama: { m: [-5, -4], y: 30 }, bakis: { u: [Math.cos(218 * D2), Math.sin(218 * D2)], e: 0.24, d: 27 }, yuru: [-3.5, 11, 2.6, 6.8], icMalzeme: mdMalzeme
+    alan: [["andezitZ", ccw([[-7.5, 6.4], [-4.6, 3.6], [-2.4, 4.6], [0.8, 5.2], [3.2, 4.4], Q(6.4, 6.6), Q(9, 6.6), Q(10.6, 1.5), [-5.2, 10.4]])], ["cim", ccw([[-27, -1.5], [-19, -5.4], [-9.5, -10.6], [-3.9, -8.2], [-4.9, 0], [-5.6, 3.4], [-9.6, 6.4], [-24, 4.5]])]], agac: [], yama: { m: [-5, -4], y: 30 }, yayDar: [-16, 10], bakis: { u: [Math.cos(218 * D2), Math.sin(218 * D2)], e: 0.24, d: 27 }, yuru: [-3.5, 11, 2.6, 6.8], icMalzeme: mdMalzeme
   };
 o.insanOto = 0; o.insan = () => [[2.7, 6.9, S.h(2.7, 6.9), [0.8, 2.2], "dua", "amca"]];
   o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 37 : 27; }; // dar telefon ekranında yapının tamamı sığsın

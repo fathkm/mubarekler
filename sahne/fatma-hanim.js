@@ -22,7 +22,7 @@ export function fatmaHanim(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); kat = S.h(x, y); if (Math.abs(a - 3.45) < 0.4 && b > -9 && b < 14) return false; if (plat(a, b)) { kat = g; for (const p of [-A, 0, A]) if (Math.abs(a - p) < 0.45 && Math.abs(Math.abs(b) - C) < 0.45) return false; return !(Math.abs(a) < 1.35 && Math.abs(b) < 0.65); } },
     get icKat() { return kat; }, dolu: [dk(...PA, -PB, PB)], sil: (b) => Math.hypot(b.m[0] - O[0], b.m[1] - O[1]) < 4, alan: [["mezarlik", dk(-11, 3.3, -9, 9)], ["kaldirimZ", dk(3.6, 5.7, -16, 18)]], engeller: [],
     agac: [["cam", -5.3, 3.2, 0.62], ["cam", -2.4, 5.6, 0.75], ["cam", 0.9, 6.6, 0.8], ["cam", 2.1, 11.5, 0.85], ["cam", -9.5, -1.4, 0.72], ["cam", -8.6, 6.5, 0.8], ["cinar", -13, 2, 0.6]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
-    bakis: { u: [K(0.56, -0.83)[0] - O[0], K(0.56, -0.83)[1] - O[1]], e: 0.1, d: 11.5 }, hedefKay: [0, 0], yuru: [...K(1.2, -7), ...K(0, 0)], icMalzeme: () => fhMalzeme(cep)
+    yayDar: [-10, 10], bakis: { u: [K(0.56, -0.83)[0] - O[0], K(0.56, -0.83)[1] - O[1]], e: 0.1, d: 11.5 }, hedefKay: [0, 0], yuru: [...K(1.2, -7), ...K(0, 0)], icMalzeme: () => fhMalzeme(cep)
   };
   o.ziyaret = () => [
     { yol: [w(6.6, -9.5, 2.1), w(4.3, -7.0, 1.35)], bak: w(-0.1, 0, 1.75), ad: "Fatma Hanım Türbesi", yazi: "Türbe Hacılar Ezanı Mezarlığı'nın yol kıyısındadır. Kitabesine göre burada Mimar Sinan'ın torunu Fatma Hanım yatar; vefatı 1573-74 yıllarına tarihlenir." },

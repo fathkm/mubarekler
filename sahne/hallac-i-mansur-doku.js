@@ -1,0 +1,17 @@
+// Hallâc-ı Mansûr makamının dokuları: petek pencere, işlemeli siyah örtü, kapı üstündeki kelime-i tevhid, duvardaki beyaz daire.
+// İşlemeli örtünün ve çerçevenin yazıları seçilemediği için yerlerine dal bezemesi kondu.
+import { rasgele, tuval, doku } from "./dokular.js";
+import { dal } from "./barok-ortak.js";
+import { Mt } from "./bursevi-hayrani-doku.js";
+import { aMalzeme } from "./bulut-a-ortak.js";
+import { kabukT } from "./bulut-a-hazire.js";
+const PI = Math.PI;
+export const ortuT = () => { const [c, x] = tuval(1024, 1024), S1 = "#a9a698", S2 = "#c0a35c"; x.fillStyle = "#0e0e10"; x.fillRect(0, 0, 1024, 1024); for (const [d, k, l] of [[20, S2, 7], [40, S1, 3], [150, S1, 3], [168, S2, 5], [330, S1, 3]]) { x.strokeStyle = k; x.lineWidth = l; x.strokeRect(d, d, 1024 - 2 * d, 1024 - 2 * d); } const sira = (d, n, R) => { for (let s = 0; s < 4; s++) { x.save(); x.translate(512, 512); x.rotate((s * PI) / 2); for (let i = 0; i < n; i++) dal(x, -512 + d + ((i + 0.5) * (1024 - 2 * d)) / n, -512 + d, R, i % 2 ? 1 : -1, i % 2 ? 0.4 : PI, S1, 4, 5); x.restore(); } }; sira(95, 12, 36); sira(248, 7, 50); for (let i = 0; i < 9; i++) dal(x, 400 + (i % 3) * 112, 400 + ((i / 3) | 0) * 112, 44, i % 2 ? 1 : -1, i, S1, 5, 5); return c; };
+export const tevhidT = () => { const [c, x] = tuval(1200, 180); x.fillStyle = "#8d887c"; x.fillRect(0, 0, 1200, 180); x.strokeStyle = "#75705f"; x.lineWidth = 6; x.strokeRect(6, 6, 1188, 168); x.fillStyle = "#17150f"; x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "rtl"; x.font = "700 126px Amiri, serif"; x.fillText("لا إله إلا الله محمد رسول الله", 600, 92, 1130); return c; };
+export const daireT = () => { const [c, x] = tuval(256, 256); x.fillStyle = "#e9e9e6"; x.fillRect(0, 0, 256, 256); x.strokeStyle = "#c4c4c0"; x.lineWidth = 4; x.beginPath(); x.arc(128, 128, 116, 0, 7); x.stroke(); x.fillStyle = "#2c2c2e"; x.textAlign = "center"; x.font = "600 38px sans-serif"; x.fillText("YA ALLAH", 128, 126); x.fillText("(CC)", 128, 172); return c; };
+export const cerceveT = () => { const [c, x] = tuval(512, 384); x.fillStyle = "#d9d3b4"; x.fillRect(0, 0, 512, 384); x.strokeStyle = "#8f8658"; x.lineWidth = 8; x.strokeRect(26, 26, 460, 332); for (let i = 0; i < 6; i++) dal(x, 130 + (i % 3) * 126, 135 + ((i / 3) | 0) * 116, 46, i % 2 ? 1 : -1, i % 2 ? 0.4 : PI, "#4d4a34", 6, 5); return c; };
+export const kadifeT = () => { const [c, x] = tuval(512, 512), r = rasgele(5); x.fillStyle = "#c4c4c4"; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 1500; i++) { x.fillStyle = r() < 0.5 ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.12)"; x.beginPath(); x.ellipse(r() * 512, r() * 512, 3 + r() * 16, 2 + r() * 6, r() * 3, 0, 7); x.fill(); } return c; };
+export const hmMalzeme = (cep) => ({
+  ...aMalzeme("hm", cep, 922, () => ({ hmYap: Mt({ roughness: 0.85, side: 2 }), hmKabuk: Mt({ map: doku(kabukT(), { tam: true }), roughness: 1 }), hmTevhid: Mt({ map: doku(tevhidT(), { tekrar: false, tam: true }), roughness: 0.8 }) })),
+  ...aMalzeme("icHm", cep, 923, () => { const D = (f, o = {}) => Mt({ map: doku(f(), { tekrar: false, tam: true }), ...o }); return { icHmOrtu: D(ortuT, { roughness: 0.8 }), icHmDaire: D(daireT, { roughness: 0.4 }), icHmCerceve: D(cerceveT, { roughness: 0.5 }), icHmKadife: Mt({ map: doku(kadifeT(), { tam: true }), roughness: 0.7 }), icHmKumas: Mt({ roughness: 0.85, side: 2 }), icHmGun: Mt({ emissive: "#f2f6fb", emissiveIntensity: 1.0, roughness: 1 }), icHmBillur: Mt({ roughness: 0.12, metalness: 0.1, side: 2, transparent: true, opacity: 0.62 }) }; })
+});

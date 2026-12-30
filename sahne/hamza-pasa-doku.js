@@ -1,0 +1,15 @@
+// Hamza Paşa Türbesi'nin kaplamaları (tamamı çizim): koyu bazalt örgü, açık-koyu sıra taşı, sıvalı kubbe, hazire taşları
+import { Mt, T_ } from "./bursevi-hayrani-doku.js";
+import { duzT } from "./vezir-ortak.js";
+import { doku } from "./dokular.js";
+import { cz, leke } from "./barok-ortak.js";
+import { genelM, kabartM } from "./bulut-b-ortak.js";
+import { kesmeOrgu } from "./kesme-orgu-ortak.js";
+import { tasYuz } from "./hazire-tas-ortak.js";
+
+export const R = { tas: T_(["#77726b"]), derz: [0.3, 0.28, 0.25], koyu: [0.72, 0.67, 0.62], kaide: [0.8, 0.75, 0.66], acik: [[0.86, 0.79, 0.6], [0.78, 0.74, 0.6], [0.88, 0.7, 0.4], [0.8, 0.76, 0.64], [0.86, 0.75, 0.5]], siyah: [[0.31, 0.29, 0.275], [0.37, 0.34, 0.32], [0.27, 0.255, 0.245], [0.4, 0.35, 0.31]], baslik: [0.72, 0.62, 0.45], kubbe: [0.235, 0.225, 0.215], ic: [0.36, 0.34, 0.31], demir: [0.05, 0.05, 0.052], gergi: [0.55, 0.55, 0.5], toprak: [0.36, 0.26, 0.18], yer: [0.2, 0.25, 0.08], mezar: [[0.56, 0.55, 0.5], [0.47, 0.46, 0.43], [0.64, 0.62, 0.55], [0.4, 0.395, 0.38]], kabuk: [0.4, 0.35, 0.29], kabukG: [0.55, 0.52, 0.46], sarmasik: [[0.13, 0.23, 0.05], [0.19, 0.31, 0.07], [0.1, 0.18, 0.045]], koyuY: [[0.07, 0.12, 0.035], [0.1, 0.17, 0.045], [0.13, 0.2, 0.055], [0.07, 0.1, 0.035]], ot: [[0.36, 0.27, 0.14], [0.15, 0.36, 0.03], [0.21, 0.45, 0.045], [0.27, 0.5, 0.07], [0.12, 0.28, 0.03], [0.34, 0.42, 0.1]] };
+export const DV = [2.7, 2.0];
+const govT = () => kesmeOrgu(...DV, 260, 16011, { K: ["#8f8a88", "#a19a95", "#837d7b", "#aea49b", "#95867f", "#8a8583"], harc: "#6b6460", sira: 0.25, boy: [0.3, 0.62], der: 0.008, asin: 0.012, goz: 0.22, kir: 0.3, ton: 0.16, tane: 34, leke: [["42,38,36", 0.3], ["176,150,124", 0.16], ["50,48,46", 0.3]], n: 50 });
+const kubT = () => cz(1024, 1024, "#b9b4ad", (x, w, h, r) => { for (let i = 0; i < 5200; i++) { x.fillStyle = r() < 0.55 ? `rgba(236,232,220,${0.08 + r() * 0.2})` : `rgba(30,28,26,${0.08 + r() * 0.2})`; const q = 0.6 + r() * 1.8; x.fillRect(r() * w, r() * h, q, q); } for (let i = 0; i < 60; i++) { const X = r() * w, Y = r() * h, b = 60 + r() * 300, g = x.createLinearGradient(0, Y, 0, Y + b); g.addColorStop(0, "rgba(40,37,34,.16)"); g.addColorStop(1, "rgba(40,37,34,0)"); x.fillStyle = g; x.fillRect(X, Y, 4 + r() * 22, b); } });
+const kabT = () => cz(512, 1024, "#c4bcae", (x, w, h, r) => { for (let i = 0; i < 1900; i++) { const X = r() * w, Y = r() * h, b = 60 + r() * 260; x.strokeStyle = r() < 0.6 ? `rgba(62,52,42,${0.1 + r() * 0.2})` : `rgba(244,238,224,${0.1 + r() * 0.22})`; x.lineWidth = 0.8 + r() * 2.4; x.beginPath(); x.moveTo(X, Y); x.bezierCurveTo(X + (r() - 0.5) * 22, Y + b * 0.3, X + (r() - 0.5) * 22, Y + b * 0.6, X + (r() - 0.5) * 16, Y + b); x.stroke(); } });
+export const hmpMalzeme = (cep) => genelM("hmp", cep, 16001, (Y) => ({ hmpDuz: Mt({ map: duzT(), roughness: 0.94 }), hmpDuzM: Mt({ map: duzT(), roughness: 0.5 }), hmpYaprak: Mt({ roughness: 0.75 }), hmpGovde: kabartM(govT().map(Y), cep, {}, 3), hmpKubbe: Mt({ map: doku(Y(kubT()), { tam: true }), roughness: 0.95 }), hmpKabuk: Mt({ map: doku(Y(kabT()), { tam: true }), roughness: 0.97 }), ...tasYuz("hmp", cep) }), { goz: 1.0, iz: 0.8, nem: 0.9 });

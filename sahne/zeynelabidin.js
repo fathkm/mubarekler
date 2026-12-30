@@ -23,7 +23,7 @@ export function zeynelabidin(S) {
   const o = {
     merkez: P(0, 0), yari: 11, on: P(0.6, -0.8).map((v, i) => v - C[i]), T: P, tepe: 18.6, vakit: "ogle", insanOto: 0, dolu: [dk(-A, A, -A, A), DN.map((q) => P(...q))], engeller: [], alan: [["tasZ", dk(-22, 22, -24, 26)]], yama: { m: C, y: 34 }, icMerkez: P(0, 0), icMalzeme: () => zaMalzeme(S.cep),
     agac: [["cam", ...P(2.6, 13.6), 1.0], ["cam", ...P(-1.9, 10.4), 0.95], ["cam", ...P(-2.4, 15.2), 1.05], ["cinar", ...P(-10.4, -4.4), 1.15], ["cinar", ...P(-13.5, 1.5), 1.0], ["cinar", ...P(-13, -10), 0.95]],
-    bakis: { u: [0, 0], e: 0.1, d: 27 }, yuru: [...P(7, 14), ...P(0.4, 8.6)],
+    yayDar: [-14, 6], bakis: { u: [0, 0], e: 0.1, d: 27 }, yuru: [...P(7, 14), ...P(0.4, 8.6)],
     sil: (b) => { const [a, c] = ab(...b.m); return (Math.abs(a) < 7 && Math.abs(c) < 7) || (a > -13 && a < -4.5 && c > 14 && c < 21); },
     yer(x, y, h) { const [a, b] = ab(x, y), e = Math.max(Math.abs(a) - 20, Math.abs(b) - 22, 0), k = yum(0, 14, e); return (Math.abs(a) < A - 0.3 && Math.abs(b) < A - 0.3 ? g - 0.4 : g + zem(b) - 0.03) * (1 - k) + h * k; }
   };

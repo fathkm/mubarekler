@@ -1,0 +1,11 @@
+// Onuncu turdaki yedi yerin ortak parçaları: tuğla kemer halkası, yatay yüz, düzensiz kenarlı zemin
+import { kar, PI } from "./cimcime-ortak.js";
+
+const uv0 = [0, 0, 0.1, 0, 0.1, 0.1, 0, 0.1];
+const yol = (L) => { const s = [0]; for (let i = 1; i < L.length; i++) s.push(s[i - 1] + Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1])); return (t) => { const e = t * s[s.length - 1]; let i = 0; while (i < s.length - 2 && s[i + 1] < e) i++; const f = (e - s[i]) / (s[i + 1] - s[i]); return [L[i][0] + (L[i + 1][0] - L[i][0]) * f, L[i][1] + (L[i + 1][1] - L[i][1]) * f]; }; };
+// ic, dis: soldan sağa yay noktaları; n tuğla; renk(i); alt yüz der kadar içeri döner
+export function kemerTugla(Y, F, ic, dis, n, renk, harc, { z = 0.012, der = 0.1, dolu = 0.78 } = {}) { const a = yol(ic), b = yol(dis); for (let i = 0; i < n; i++) { const p0 = i / n, p1 = (i + dolu) / n, p2 = (i + 1) / n, c = renk(i); Y.dort(F(...a(p0), z), F(...a(p1), z), F(...b(p1), z), F(...b(p0), z), uv0, c); Y.dort(F(...a(p1), z - 0.004), F(...a(p2), z - 0.004), F(...b(p2), z - 0.004), F(...b(p1), z - 0.004), uv0, harc); if (der) { Y.dort(F(...a(p0), -der), F(...a(p1), -der), F(...a(p1), z), F(...a(p0), z), uv0, kar(c, 0.7)); Y.dort(F(...a(p1), -der), F(...a(p2), -der), F(...a(p2), z / 2), F(...a(p1), z / 2), uv0, kar(harc, 0.7)); } } }
+// Yatay çokgen: P [u, d] köşeleri; h sayı ya da (u, d) => kot
+export const yatay = (T, I) => (ad, P, h, c, k = 2, alt = false) => { const p = P.map(([u, d]) => [u, -d]), A = p.reduce((s, [x, y], i) => { const [e, f] = p[(i + 1) % p.length]; return s + x * f - e * y; }, 0); T.pano(ad, (u, y, z = 0) => I(u, -y, (typeof h === "function" ? h(u, -y) : h) + (alt ? -z : z)), A < 0 ? p.slice().reverse() : p, 0, c, (u, y) => [u / k, y / k]); };
+// Düzensiz kenarlı serme (toprak, çakıl)
+export function serme(Y, I, u0, d0, a, b, h, c, { n = 40, k = 2, dal = 0.08 } = {}) { const P = Array.from({ length: n }, (_, i) => { const f = (i / n) * PI * 2, q = 1 + dal * Math.sin(f * 5) + dal * 0.75 * Math.sin(f * 9 + 1); return [u0 + Math.cos(f) * a * q, d0 + Math.sin(f) * b * q]; }); for (let i = 0; i < n; i++) { const p = P[i], q = P[(i + 1) % n], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; Y.dort(I(u0, d0, h), I(...q, h), I(...m, h), I(...p, h), [u0 / k, d0 / k, q[0] / k, q[1] / k, m[0] / k, m[1] / k, p[0] / k, p[1] / k], c); } }

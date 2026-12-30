@@ -32,7 +32,7 @@ const M_ = (cep) => malzeme("skb", cep, () => {
 export function kabMalik(S) {
   const X = eksen(S, [0, 0], 240, [10, 9]), { P, ab, W, yuzler, Q } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 6.4, tepe: 5.0, bakisAyar: { u: -0.86, e: 0.17, d: 12.6, dik: { s: -0.75, e: 0.27, d: 18.5 } }, icMalzeme: () => M_(S.cep), yuru: [...P(1.5, 12), ...P(3.4, 6.2)],
+    yari: 6.4, tepe: 5.0, yayDar: [-7, 6], bakisAyar: { u: -0.86, e: 0.17, d: 12.6, dik: { s: -0.75, e: 0.27, d: 18.5 } }, icMalzeme: () => M_(S.cep), yuru: [...P(1.5, 12), ...P(3.4, 6.2)],
     dolu: [Q(-A, A, -BB, BB)], alan: [["tasZ", Q(-8, 8.6, -5.4, 6.6)]], sil: (b) => { const [a, c] = ab(...b.m); return !!b.ek && Math.hypot(a, c) < 24; },
     agac: [["cam", ...P(-9.2, -9), 0.95], ["servi", ...P(-4, -10.5), 0.85], ["cam", ...P(2.5, -9.5), 0.9], ["servi", ...P(9.5, -8.4), 0.8], ["cinar", ...P(13, -3), 0.8], ["cinar", ...P(15.5, 7), 0.7]],
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < A + 0.35 && Math.abs(b) < BB + 0.35) return false; if (a > 0.6 && a < 6.6 && b > 6.0 && b < 7.6) return false; return undefined; }

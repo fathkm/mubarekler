@@ -37,7 +37,7 @@ const M_ = (cep) => malzeme("sas", cep, () => { const Y = yarim(cep); return {
 export function abdussadik(S) {
   const X = eksen(S, [0, 0], 225, [7, 6]), { P, W, ab, hat, yuzler, Q } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 3.4, tepe: 3.4, bakisAyar: { u: 0.62, e: 0.14, d: 8.8, dik: { s: 0.5, e: 0.24, d: 11.5 } }, icMalzeme: () => M_(S.cep), yuru: [...P(1.6, 7.6), ...P(1.0, 4.4)],
+    yari: 3.4, tepe: 3.4, yayDar: [-12, 7], bakisAyar: { u: 0.62, e: 0.14, d: 8.8, dik: { s: 0.5, e: 0.24, d: 11.5 } }, icMalzeme: () => M_(S.cep), yuru: [...P(1.6, 7.6), ...P(1.0, 4.4)],
     dolu: [Q(-A, A, -BB, BB)], alan: [["mezarlik", Q(-12, 9, -13, 1.2)], ["kaldirimZ", Q(-2.2, 5.6, -5.2, 6.4)]], agac: [["servi", ...P(-4.6, 0.6), 0.75], ["cinar", ...P(-6.4, -5.5), 0.75], ["cam", ...P(-1.5, -9.5), 0.8], ["cinar", ...P(5.6, -9.4), 0.7], ["servi", ...P(9.4, -7), 0.8]],
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < A + 0.35 && Math.abs(b) < BB + 0.35) return false; if (a < -A && a > -8 && Math.abs(b - 1.9) < 0.5) return false; return undefined; }
   });

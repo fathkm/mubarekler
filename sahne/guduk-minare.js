@@ -41,7 +41,7 @@ export function gudukMinare(S) {
   const o = {
     A, C, g, P, W, serbest, yer, get icKat() { return kat; }, T: P, merkez: C, yari: 8, on: [-0.7, -0.7], tepe: TEP, vakit: "ogle", dolu: [dk(X0, X1, Y0, Y1)], engeller: [], insanOto: 0, yama: { m: C, y: 14 },
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7, alan: [["kaldirimZ", dk(X0 - 2.4, X1 + 1.4, Y0 - 2.6, Y1 + 1.8)]], agac: [["cam", ...P(-10, 4.2), 0.62], ["cam", ...P(-10.2, 2.2), 0.55], ["cinar", ...P(4, 11.6), 0.5]],
-    bakis: { u: [-0.66, -0.751], e: 0.15, d: 32 }, hedefKay: [0, 0], yuru: [...P(-7, -13), ...P(0, 0)], icMalzeme: () => mlz(S.cep)
+    yayDar: [-7, 0], bakis: { u: [-0.66, -0.751], e: 0.15, d: 32 }, hedefKay: [0, 0], yuru: [...P(-7, -13), ...P(0, 0)], icMalzeme: () => mlz(S.cep)
   };
   o.bakisSec = () => { const dar = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, { e: dar ? 0.26 : 0.15, d: 32 }); }; o.bakisSec();
   const w2 = (a, b, h) => W(a, b, h);

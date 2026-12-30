@@ -353,8 +353,8 @@ const HEPSI = {
   "sagrici-sungur": ["sagrici-sungur", "sagriciSungur"],
   "katip-sinan": ["katip-sinan", "katipSinan"],
   "sirkeci-muslihiddin-efendi": ["sirkeci-muslihiddin", "sirkeciMuslihiddin"],
-  
-  
+  "koyun-baba": ["koyun-baba", "koyunBaba"],
+  "aksebe-sultan": ["aksebe-sultan", "aksebeSultan"],
   "kuba-camii-izmir": ["kuba-camii-izmir", "kubaCamii"],
   "sehabeddin-sivasi": ["sehabeddin-sivasi", "sehabeddinSivasi"],
   "adi-bilinmeyen-turbe-selcuk": ["adi-bilinmeyen-turbe-selcuk", "adiBilinmeyenSelcuk"],
@@ -367,21 +367,50 @@ const HEPSI = {
   "kesis-kumbeti": ["kesis-kumbeti", "kesisKumbeti"],
   "yorguc-pasa": ["yorguc-pasa", "yorgucPasa"],
   "sehzade-osman-celebi": ["sehzade-osman-celebi", "sehzadeOsmanCelebi"],
-  
+  "mehmet-pasa": ["mehmet-pasa", "mehmetPasa"],
   "alamadan-dede": ["alamadan-dede", "alamadanDede"],
   "aydinoglu-mehmed-bey": ["aydinoglu-mehmed-bey", "aydinogluMehmedBey"],
   "alemsah-sivrihisar": ["alemsah-sivrihisar", "alemsahSivrihisar"],
   "coban-baba-seyitgazi": ["coban-baba-seyitgazi", "cobanBaba"],
   "ummuhan-hatun": ["ummuhan-hatun", "ummuhanHatun"],
   "ahi-emir-ahmed": ["ahi-emir-ahmed", "ahiEmirAhmed"],
+  "nureddin-salih-kumbeti": ["nureddin-salih", "nureddinSalih"],
+  "seyh-garip": ["seyh-garip", "seyhGarip"],
+  "melik-danismend-ahmed-gazi": ["melik-danismend-ahmed-gazi", "melikDanismend"],
+  "akbas-baba": ["akbas-baba", "akbasBaba"],
+  "saruhan-bey": ["saruhan-bey", "saruhanBey"],
+  "bayrakli-baba": ["bayrakli-baba", "bayrakliBaba"],
+  "ahi-yusuf-muratpasa": ["ahi-yusuf-muratpasa", "ahiYusufMuratpasa"],
+  "nigar-hatun": ["nigar-hatun", "nigarHatun"],
+  "hamza-pasa": ["hamza-pasa", "hamzaPasa"],
+  "semseddin-sivasi": ["semseddin-sivasi", "semseddinSivasiTurbesi"],
+  "hz-danyal": ["hz-danyal", "hzDanyal"],
+  "mikdad-dede": ["mikdad-dede", "mikdadDede"],
+  
+  
+  
+  
+  
+  "hallac-i-mansur": ["hallac-i-mansur", "hallacMansur"],
+  "serbetci-baba": ["serbetci-baba", "serbetciBaba"],
+  "candarogullari-turbesi": ["candarogullari-turbesi", "candarogullariTurbesi"],
   
   
   
   
   
   
+  "yildiz-baba": ["yildiz-baba", "yildizBaba"],
+  "hamza-baba-kirklareli": ["hamza-baba-kirklareli", "hamzaBabaKirklareli"],
+  "nadir-baba": ["nadir-baba", "nadirBaba"],
+  "gundogdu": ["gundogdu", "gundogduKumbeti"],
   
   
+  
+  
+  
+  "haci-emin-efendi": ["haci-emin-efendi", "haciEminEfendi"],
+  "revak-sultan": ["revak-sultan", "revakSultan"],
   
   
   

@@ -1,0 +1,19 @@
+// Revak Sultan Türbesi'nin kaplamaları (tamamı çizim): kızıl harçlı iri taş örgü, tuğla çerçeveli üst örgü, badana, yeşil kapı
+import { Mt, T_ } from "./bursevi-hayrani-doku.js";
+import { doku } from "./dokular.js";
+import { duzT } from "./vezir-ortak.js";
+import { genelM, kabartM } from "./bulut-b-ortak.js";
+import { icMalz } from "./pasa-ic.js";
+import { cz, leke } from "./barok-ortak.js";
+import { kesmeOrgu } from "./kesme-orgu-ortak.js";
+
+export const R = { tas: T_(["#b79c7a"]), derz: [0.36, 0.2, 0.12], alt: [0.66, 0.73, 0.78], ust: [0.8, 0.85, 0.84], tugla: T_(["#8c6d5c", "#967764", "#826353", "#987d6b"]), harc: [0.42, 0.24, 0.15], ak: [0.68, 0.72, 0.76], kapi: [0.055, 0.32, 0.2], kulah: [0.33, 0.31, 0.27], tas1: [0.55, 0.47, 0.36], sacak: [0.23, 0.15, 0.1], toprak: [0.27, 0.24, 0.19], demir: [0.05, 0.05, 0.05] };
+export const ALT = [4.2, 3.6], UST = [3.6, 2.0];
+const alt = () => kesmeOrgu(...ALT, 220, 21011, { K: ["#c2b297", "#b5a488", "#cbbda3", "#a99a7e", "#bfae90"], harc: "#86604a", sira: [0.5, 0.2, 0.36, 0.56, 0.24, 0.3, 0.52, 0.18, 0.46, 0.28], boy: [0.22, 0.85], der: 0.06, asin: 0.05, goz: 0.2, kir: 0.6, ton: 0.16, tane: 40, leke: [["112,78,58", 0.5], ["214,200,172", 0.24]], n: 90 });
+const ust = () => kesmeOrgu(...UST, 230, 21021, { K: ["#cdb48c", "#c2a87f", "#d6bf98", "#b99e76"], harc: "#94684f", sira: [0.33, 0.34, 0.33, 0.34, 0.33, 0.33], boy: [0.34, 0.52], der: 0.07, asin: 0.05, goz: 0.16, kir: 0.2, ton: 0.14, tane: 34, leke: [["150,100,66", 0.24], ["226,206,168", 0.22]], n: 60 });
+const badanaT = () => cz(1024, 1024, "#ffffff", (x, w, h, r) => { leke(x, w, h, 21031, 0.2, "255,255,255", "190,186,172"); for (let j = 0; j < 30; j++) for (let i = 0; i < 14; i++) { const X = i * 73 + (j % 2) * 36, Y = j * 34; if (r() < 0.55) { x.strokeStyle = `rgba(126,120,104,${0.06 + r() * 0.16})`; x.lineWidth = 1.5 + r() * 2; x.beginPath(); x.moveTo(X, Y); x.quadraticCurveTo(X + 34, Y + (r() - 0.5) * 6, X + 70, Y + (r() - 0.5) * 4); x.stroke(); } } for (let i = 0; i < 5000; i++) { x.fillStyle = r() < 0.5 ? "rgba(120,110,90,.1)" : "rgba(255,255,255,.2)"; x.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2); } for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(150,136,110,${0.1 + r() * 0.2})`; x.beginPath(); x.ellipse(r() * w, h - r() * h * 0.22, 8 + r() * 46, 4 + r() * 16, 0, 0, 7); x.fill(); } });
+// Dar dikey oluklu boyalı kapı
+const kapiT = () => cz(512, 1024, "#ffffff", (x, w, h, r) => { for (let i = 0; i < 16; i++) { const X = (i * w) / 16, g = x.createLinearGradient(X, 0, X + w / 16, 0); g.addColorStop(0, "rgba(0,0,0,.5)"); g.addColorStop(0.2, "rgba(255,255,255,0)"); g.addColorStop(0.8, "rgba(255,255,255,.2)"); g.addColorStop(1, "rgba(0,0,0,.3)"); x.fillStyle = g; x.fillRect(X, 0, w / 16, h); } leke(x, w, h, 21041, 0.12, "255,255,255", "150,170,160"); });
+// Külahın küçük, yıpranmış kaplaması
+const kulahT = () => cz(1024, 1024, "#a8937a", (x, w, h, r) => { const m = 22, s = h / m; for (let j = 0; j < m; j++) for (let i = -1; i < 17; i++) { const X = i * 64 + (j % 2) * 32, t = 0.7 + r() * 0.5; x.fillStyle = `rgb(${168 * t},${142 * t},${112 * t})`; x.beginPath(); x.moveTo(X + 1, j * s); x.lineTo(X + 63, j * s); x.lineTo(X + 63, j * s + s * 0.7); x.quadraticCurveTo(X + 32, j * s + s * 1.1, X + 1, j * s + s * 0.7); x.fill(); x.strokeStyle = "rgba(50,36,24,.6)"; x.lineWidth = 3; x.stroke(); } leke(x, w, h, 21051, 0.3, "190,180,150", "70,64,44"); });
+export const rvkMalzeme = (cep) => genelM("rvk", cep, 21001, (Y) => { const D = (T, o = {}) => Mt({ map: doku(Y(T()), { tam: true }), roughness: 0.92, ...o }); return { ...icMalz("Rvk", cep, Y), rvkDuz: Mt({ map: duzT(), roughness: 0.92 }), rvkAlt: kabartM(alt().map(Y), cep, {}, 4), rvkUst: kabartM(ust().map(Y), cep, {}, 3), rvkBadana: D(badanaT), rvkKapi: D(kapiT, { roughness: 0.5 }), rvkKulah: D(kulahT) }; }, { goz: 0.7, iz: 0.5, nem: 0.7 });

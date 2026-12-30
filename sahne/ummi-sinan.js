@@ -24,7 +24,7 @@ export function ummiSinan(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b < 0.3 && b > -21 && a > -12 && a < 23.5) return false; if (a > 4 && a < 23.5 && b < 1.6 && b > -21) return false; return undefined; },
     dolu: [ccw(Q(-A, A, -D, 0)), ccw(Q(A, 22.7, -12.6, 1.2)), ccw(Q(12.8, 23.2, -20.7, -12.6))], sil: (b) => { const [a, c] = ab(...b.m); return a > -5 && a < 24 && c > -21 && c < 2; },
     alan: [["tasZ", ccw(Q(-11, 23, 1, 9))], ["cim", ccw(Q(-13, -A, -14, 0))]], agac: [["servi", ...P(-0.4, -15.2), 1.25], ["servi", ...P(1.7, -16), 1.35], ["cinar", ...P(-9.2, -5.5), 0.75]],
-    bakis: { u: n, e: 0.08, d: 14 }, yuru: [...P(-5, 5), ...P(3, 4)]
+    yayDar: [-3, 0], bakis: { u: n, e: 0.08, d: 14 }, yuru: [...P(-5, 5), ...P(3, 4)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ + ((dikey ? 4 : 8) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.08, d: dikey ? 21 : 14 }); }; o.bakisSec();
   o.ziyaret = () => [

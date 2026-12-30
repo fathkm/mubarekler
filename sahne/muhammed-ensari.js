@@ -28,7 +28,7 @@ const M_ = (cep) => malzeme("sme", cep, () => { const Y = yarim(cep); return {
 export function muhammedEnsari(S) {
   const X = eksen(S, [-0.03, 0], 36.5, [12, 9]), { P, ab, W, hat, yuzler, Q } = X, cep = !!S.cep, F = (u, b, h) => W(u - A, b, h);
   const o = sahneO(S, X, {
-    yari: 7.6, vakit: "sabah", tepe: 7.4, hedefKay: X.n.map((v) => v * 3.4), bakisAyar: { u: 0.1, e: 0.08, d: 13.2, dik: { s: 0.1, e: 0.2, d: 25 } }, icMalzeme: () => M_(S.cep), yuru: [...P(1.8, 11), ...P(0.4, 6.6)],
+    yari: 7.6, vakit: "sabah", tepe: 7.4, yayDar: [-9, 8], hedefKay: X.n.map((v) => v * 3.4), bakisAyar: { u: 0.1, e: 0.08, d: 13.2, dik: { s: 0.1, e: 0.2, d: 25 } }, icMalzeme: () => M_(S.cep), yuru: [...P(1.8, 11), ...P(0.4, 6.6)],
     dolu: [Q(-A, A, -BB, BB), Q(-A - 3.6, -A - 0.1, 1.2, BB - 0.3)], alan: [["kaldirimZ", Q(-A - 5, A + 6, BB, BB + 1.7)]], sil: (b) => /Muhammed El-Ensari/.test(b.ad || "") || (!!b.ek && Math.hypot(...ab(...b.m)) < 16), agac: [],
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < A + 0.35 && Math.abs(b) < BB + 0.35) return false; if (a < -A && a > -A - 4.4 && b < BB + 0.1 && b > 0) return false; if (a > A && a < A + 6 && Math.abs(b - 4.4) < 0.7) return false; return undefined; }
   });

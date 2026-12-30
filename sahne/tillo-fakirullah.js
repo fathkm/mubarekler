@@ -32,7 +32,7 @@ export function tilloFakirullah(S) {
     if (icKap(a, b, 0.3)) return false; return undefined;
   }
   const o = {
-    merkez: K(6, -2), C: K(6, -2), yari: 11, on: [-v[0], -v[1]], yer, serbest, get icKat() { return kat; }, g, K, ab, u, v, w, eng, OD, T: (a, b) => K(a, b), icMerkez: K(0, 0), tepe: 12.4, vakit: "ogle", eskiMezar: true, insanOto: 0, hedefKay: [0, 0], engeller: [], yama: { m: K(6, -3), y: 15 },
+    merkez: K(6, -2), C: K(6, -2), yari: 11, on: [-v[0], -v[1]], yer, serbest, get icKat() { return kat; }, g, K, ab, u, v, w, eng, OD, T: (a, b) => K(a, b), icMerkez: K(0, 0), tepe: 12.4, yayDar: [-9, 3], vakit: "ogle", eskiMezar: true, insanOto: 0, hedefKay: [0, 0], engeller: [], yama: { m: K(6, -3), y: 15 },
     sil: (b) => { const x = b.m[0] + kay[0], y = b.m[1] + kay[1]; return /Fakirullah/i.test(b.ad || "") || Math.hypot(x + 1, y + 2) < 13; }, dolu: TOP.map((p) => ccw(kp(p))),
     alan: [["mezarlik", ccw(kp([[-34, -30], [30, -34], [34, 10], [20, 14], [-34, 18]]))], ["tuglaZ", kp([[-30, -15.6], [-4, -14.2], [10, -15.6], [27, -17], [27, -15.2], [10, -13.9], [-4, -12.5], [-30, -13.9]])], ["kaldirimZ", kp([[9.9, -13.9], [11.6, -14], [11.7, -9.6], [11.6, -2.4], [9.3, -2.4], [9.8, -5.6]])], ["kaldirimZ", kp([[11.6, -12.2], [19.2, -12.2], [19.2, 5.4], [6, 5.4], [6, 3.9], [17.7, 3.9], [17.7, -10.8], [11.6, -10.8]])]],
     agac: [["cinar", ...K(-13, -9.5), 0.62], ["cinar", ...K(-13.5, 6.4), 0.62], ["cam", ...K(-6.4, 6.2), 0.42], ["cinar", ...K(-10, -21), 0.85], ["cinar", ...K(-20, -11), 0.95], ["cinar", ...K(-22, 8), 0.9], ["cinar", ...K(23, -10), 0.72], ["cinar", ...K(25, 7), 0.85], ["servi", ...K(33, -9), 1.35], ["cinar", ...K(1.5, 13), 0.8], ["cinar", ...K(-9, 13), 0.85], ["cinar", ...K(12, 13.5), 0.75], ["cinar", ...K(28, -24), 0.95]],

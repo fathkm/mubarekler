@@ -25,7 +25,7 @@ export function umurBey(S) {
     merkez: T0, yari: 2.7, on: [-ex, -ey], tepe: 5.7, vakit: "ogle", yer, dolu: [kare(HY), camP], sil: (b) => /umurbey camii/i.test(b.ad || ""),
     alan: [["cim", ccw(AVLU)], ["kaldirimZ", yol1], ["kaldirimZ", yol2], ["kaldirimZ", ccw([M(-2, 16), M(20, 16), M(18, 23), M(-6, 23)])]],
     agac: [["servi", -10.6, 1.6, 1.35], ["servi", -8.2, -1.6, 1.5], ["servi", -5.4, -2.2, 1.4], ["servi", 4.4, -3.4, 1.35], ["cinar", ...K(6.6, -3.6), 0.95], ["cinar", ...K(9.5, 1.4), 1.25], ["servi", ...K(5.4, -5.6), 1.35], ["cinar", ...K(3.4, -8.8), 1.0], ["cinar", ...M(-6.2, 13), 1.15], ["servi", ...M(-5, 19), 1.2]],
-    yama: { m: [4.5, 9], y: 24 }, bakis: { u: [Math.cos(207 * D2), Math.sin(207 * D2)], e: 0.12, d: 12.5 }, yuru: [...K(-9.5, 1.2), ...K(0, 0)], icMalzeme: ubMalzeme
+    yama: { m: [4.5, 9], y: 24 }, yayDar: [-17, 3], bakis: { u: [Math.cos(207 * D2), Math.sin(207 * D2)], e: 0.12, d: 12.5 }, yuru: [...K(-9.5, 1.2), ...K(0, 0)], icMalzeme: ubMalzeme
   };
   o.insanOto = 0; o.insan = () => [[...K(-2.75, 1.35), S.h(...K(-2.75, 1.35)), K(0, 0), "dua", "amca"], [...K(-2.6, 3.3), S.h(...K(-2.6, 3.3)), K(0, 0), "dua", "hanim"]];
   o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 15.5 : 12.5; }; // dar telefon ekranında yapının tamamı sığsın

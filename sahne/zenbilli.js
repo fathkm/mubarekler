@@ -24,7 +24,7 @@ export function zenbilliAliEfendi(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -5 && a < U1 + 0.3 && b > -5 && b < 5) return false; if (a > -0.2 && a < U1 + 0.3 && b > 0 && b < 5.9) return false; return undefined; },
     dolu: [Q(-A, U1, -A, A)], sil: (b) => { const [a, c] = ab(...b.m); return a > -4.6 && a < 11 && c > -6 && c < 6; },
     alan: [["asfalt", Q(-6, 11.5, 5.2, 11)], ["tasZ", Q(10.3, 15, -9, 9)], ["cim", Q(-6, 10.3, 4.6, 6.6)], ["cim", Q(-5, 10, -12, -4.6)]], agac: [["servi", ...P(8.6, -9.6), 0.95], ["servi", ...P(11, -11), 1.05], ["servi", ...P(6.4, -10.8), 0.85]],
-    bakis: { u: n, e: 0.1, d: 17 }, yuru: [...P(14, 8), ...P(3, 9)]
+    yayDar: [-14, 5], bakis: { u: n, e: 0.1, d: 17 }, yuru: [...P(14, 8), ...P(3, 9)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = (110 * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.12, d: dikey ? 26 : 18.5 }); }; o.bakisSec();
   o.ziyaret = () => [

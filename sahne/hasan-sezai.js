@@ -26,7 +26,7 @@ export function hasanSezai(S) {
     dolu: [dk(-W, W, 0, D), dk(-13.2, -8.04, -0.1, 4.4), dk(3.63, 7.2, 2.4, 6.5)], engeller: [], sil: (b) => { const [a, c] = ab(...b.m); return (a > -14 && a < 17 && c > -7 && c < 31) || (a > 2 && a < 26 && c < 0 && c > -19); },
     alan: [["kaldirimZ", dk(-20, 38, -1.75, 2.3)], ["kaldirimZ", dk(-14, 3.7, 0, 24)], ["cim", dk(7.6, 36, 3, 30)]],
     agac: [["servi", -13.2, 9.5, 1.25], ["servi", -14.6, 10.6, 1.05], ["cinar", 9.2, 8.6, 1.05], ["cinar", 17.5, 7.0, 0.9], ["cinar", 24, 9, 0.95], ["cam", 27, 16, 0.9], ["cinar", -17, 17, 0.8]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
-    bakis: { u: yk(-0.3, -0.954), e: 0.1, d: 17.5 }, hedefKay: d2(K(-2.4, 1.5), M0), yuru: [...K(-5, -9), ...K(-3, 0)], icMalzeme: () => hsMalzeme(cep), icCanli: (Kk, sahne) => hsCanli(o, S, Kk, sahne)
+    yayDar: [-12, 4], bakis: { u: yk(-0.3, -0.954), e: 0.1, d: 17.5 }, hedefKay: d2(K(-2.4, 1.5), M0), yuru: [...K(-5, -9), ...K(-3, 0)], icMalzeme: () => hsMalzeme(cep), icCanli: (Kk, sahne) => hsCanli(o, S, Kk, sahne)
   };
   o.ziyaret = () => [
     { yol: [w(-8.5, -13.5, 3.2), w(-5, -10.5, 2.2)], bak: w(-1.8, 0, 3.1), ad: "Hasan Sezâî Türbesi", yazi: "Halvetî-Gülşenî şeyhi Hasan Sezâî 1738'de Edirne'de vefat etti. Vasiyetiyle gömüldüğü yer bir dükkândı; sonradan bu kubbeli türbeye çevrildi." },

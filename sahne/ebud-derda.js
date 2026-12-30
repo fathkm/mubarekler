@@ -26,7 +26,7 @@ const M_ = (cep) => malzeme("sed", cep, () => { const Y = yarim(cep); return {
 export function ebudDerda(S) {
   const X = eksen(S, [-3.5, 2.66], 257.6, [9, 7]), { P, ab, W, hat, yuzler, Q } = X, cep = !!S.cep, F = (u, b, h) => W(u - A, b, h);
   const o = sahneO(S, X, {
-    yari: 5.4, tepe: 4.6, bakisAyar: { u: 0.36, e: 0.1, d: 11.4, dik: { s: 0.3, e: 0.3, d: 16.5 } }, icMalzeme: () => M_(S.cep), yuru: [...P(3.2, 9.5), ...P(2.9, 5.2)],
+    yari: 5.4, tepe: 4.6, yayDar: [-7, 7], bakisAyar: { u: 0.36, e: 0.1, d: 11.4, dik: { s: 0.3, e: 0.3, d: 16.5 } }, icMalzeme: () => M_(S.cep), yuru: [...P(3.2, 9.5), ...P(2.9, 5.2)],
     dolu: [Q(-A, A, -BB, BB)], alan: [["kaldirimZ", Q(-A - 5, A + 4.6, BB, BB + 4.4)], ["otopark", Q(A, A + 4.4, -BB, BB)]], sil: (b) => { const [a, c] = ab(...b.m); return !!b.ek && Math.hypot(a, c) < 26; }, agac: [["cinar", ...P(-0.5, -7.4), 1.0]],
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < A + 0.35 && Math.abs(b) < BB + 0.35) return false; if (a < -A && a > -A - 4 && Math.abs(b - 2.8) < 0.5) return false; return undefined; }
   });

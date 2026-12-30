@@ -28,7 +28,7 @@ export function cifteKumbet(S) {
   const o = {
     C, g, P, ab, W, dk, r, AZN, serbest, yer, get icKat() { return kat; }, T: P, merkez: C, icMerkez: C, yari: 9, on: [-0.7, -0.7], tepe: TEP, vakit: "ogle", dolu: [cok(7.3), dk(-5, 5, 4, 21), dk(-17.5, 17.5, 20.6, 66.4)], engeller: [], insanOto: 0, yama: { m: C, y: 13 },
     sil: (b) => { const [a, q] = ab(...b.m); return Math.hypot(a, q) < 9 || (Math.abs(a) < 19 && q > -21 && q < 67); }, alan: [["kaldirimZ", dk(-19, 19, 65, 84)], ["cim", dk(-17, 15, -13, 20)]], agac: [["cam", ...P(16, 4), 0.5], ["cam", ...P(18, 9), 0.6]],
-    bakis: { u: [0.9, -0.43], e: 0.25, d: 47 }, hedefKay: [2.8, 7], yuru: [...P(-9, -13), ...P(-2, -5)], icMalzeme: () => ckMalzeme(S.cep), icCanli: (K, sahne) => ckCanli(o, S, K, sahne)
+    yayDar: [-6, 2], bakis: { u: [0.9, -0.43], e: 0.25, d: 47 }, hedefKay: [2.8, 7], yuru: [...P(-9, -13), ...P(-2, -5)], icMalzeme: () => ckMalzeme(S.cep), icCanli: (K, sahne) => ckCanli(o, S, K, sahne)
   };
   o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) { Object.assign(o.bakis, { u: [0.9, -0.43], e: 0.3, d: 50 }); o.hedefKay = [1, 2]; } }; o.bakisSec();
   o.ziyaret = () => [
