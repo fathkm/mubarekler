@@ -42,7 +42,7 @@ export function huseyinSadik(S) {
     { yol: [W(-5, 4.6, 1.7), W(-3.6, 4.1, 1.65)], bak: W(1.6, -0.8, 2.3), ad: "Hüseyin Sâdık Türbesi", yazi: "Balat’ın dar sokakları arasında, dışı yeşil fayansla kaplı küçük bir yapıdır. Dar yüzü sokağa, uzun yüzü ile kapısı yandaki açıklığa bakar. Üç fotoğraftan ölçülerek çizildi." },
     { yol: [W(-4.6, 1, 1.65), W(-3.5, -1.95, 1.65)], bak: W(0, -2, 2.95), ad: "Sokak yüzü", yazi: "Ahşap kafesli iki pencerenin üstünde türbedeki zatın adı yazılı levha, daha yukarıda besmele vardır. Yanlardaki fayanslarda “Allah” ve “Muhammed” yazar. Levhaların metni fotoğraftaki gibidir, hattı birebir değildir." },
     { yol: [W(-1.4, 3.8, 1.65), W(1.9, 3.6, 1.65)], bak: W(2.2, 0, 1.9), ad: "Yan pencere", yazi: "Halk arasında sahâbe olarak anılır; bakılan kaynaklarda bu doğrulanamamıştır, anlatılanlar yerel rivayettir. Kabrinin fetihten sonra mânevî keşifle bulunduğuna inanılır." },
-    { yol: [W(3.7, 2.9, 1.65), W(2.75, 2.05, 1.6)], bak: W(5.2, -0.3, 1.4), ad: "Kapı", yazi: "Kapının önünde yeşil direkli bir sundurma ve fayans kaplı bir masa durur. Kayda göre içeride sade bir sanduka vardır. İçinin serbest lisanslı fotoğrafı bulunamadığı için ziyaret kapıda biter. Burada bir Fâtiha okunur." }
+    { yol: [W(3.7, 2.9, 1.65), W(2.75, 2.05, 1.6)], bak: W(5.2, -0.3, 1.4), ad: "Kapı", yazi: "Kapının önünde yeşil direkli bir sundurma ve fayans kaplı bir masa durur. Kaynağa göre içeride sade bir sanduka vardır. İçinin serbest lisanslı fotoğrafı bulunamadığı için ziyaret kapıda biter. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   takimla(S, "hsd", o, T_(["#dddddd"]), renk("#a9b597"), 667); const { r, T_: T } = o, { Y, sec, pano, kutu, cep } = T;

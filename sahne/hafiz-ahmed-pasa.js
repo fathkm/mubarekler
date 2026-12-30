@@ -32,12 +32,12 @@ export function hafizAhmedPasa(S) {
   const kotY = (d) => tz * Math.min(1, Math.max(0, (-d - 8) / 22));
   const yer = (x, y, h) => { const [u, d] = M.ters(x, y), e = Math.hypot(Math.max(0, UB - 4 - u, u - 14), Math.max(0, -36 - d, d - 5)), q = Math.min(1, e / 6), z = g - 0.05 + kotY(d); return z + (h - z) * q * q * (3 - 2 * q); };
   const o = {
-    C: Q(3.6, -31.5), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(-0.4, -7), yari: 12, on: yonV(24), tepe: 7, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, icMalzeme: () => malz(cep), yama: { m: Q(4, -14), y: 34 }, yayDar: [-6, 0], yer,
+    C: Q(3.6, -31.5), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(-0.4, -7), yari: 12, on: yonV(24), tepe: 7, vakit: "ogle", hedefKay: Q(-0.4, -4).map((v, i) => v - Q(-0.4, -7)[i]), engeller: [], insanOto: 0, icKat: g, icMalzeme: () => malz(cep), yama: { m: Q(4, -14), y: 34 }, yayDar: [-4, 4], yer,
     serbest: (x, y) => { const [u, d] = M.ters(x, y); if (u > -0.6 && u < 32.6 && d < 0.4 && d > DB) return false; if (u > UB - 0.3 && u < 32.6 && d <= DB + 0.3 && d > DS - 0.3) return false; return u > TR[0] - 0.4 && u < 13.8 && d > TR[2] - 0.4 && d <= DS ? false : undefined; },
     dolu: [[Q(0, 0), Q(0, DB), Q(UB, DB), Q(UB, DS), Q(TR[0], DS), Q(TR[0], TR[2]), Q(13.5, TR[2]), Q(13.5, DS), Q(32.4, DS), Q(32.4, 0)]], alan: [], agac: [],
     sil: (b) => { const [u, d] = M.ters(...b.m); return u > -3 && u < 32 && d < -0.4 && d > -34; }, yuru: [...Q(-6, -20), ...Q(-5, -33)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(24), e: k ? 0.16 : 0.13, d: 20.5 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(357), e: k ? 0.16 : 0.13, d: 11.5 }; }; o.bakisSec();
   const V = (u, d, h) => M(u, h + kotY(d), d);
   o.ziyaret = () => [
     { yol: [V(-6.4, 9, 1.8), V(-4.6, 7.9, 1.65)], bak: M(0.2, 2.9, -2.5), ad: "Medrese köşesi", yazi: "Hâfız Ahmed Paşa Mısır, Yemen, Bosna ve Budin beylerbeyiydi. Fatih’teki bu külliyeyi o kurdu; kitabesi 1004 (1595-1596) yılını verir. Kesme taş medrese, bacaları ve minare fotoğrafa göre çizildi." },

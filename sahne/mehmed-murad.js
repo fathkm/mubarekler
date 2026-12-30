@@ -35,7 +35,7 @@ export function mehmedMurad(S) {
     { yol: [W(1.6, 7.4, 1.65), W(1.2, 6.6, 1.65)], bak: M(0.55, 2.05), ad: "Mesnevîhâne kapısı", yazi: "Mehmed Murad Nakşibendî, 1848’de vefat eden mesnevîhan ve müelliftir. Kabri, kendi yaptırdığı Mesnevîhâne’nin avlusundaki türbededir. Türbenin dış fotoğrafı bulunmadığından burada avlu kapısı çizildi." },
     { yol: [W(0.5, 4.4, 1.62), W(0.15, 3.3, 1.62)], bak: M(0, 2.35), ad: "Mermer kapı", yazi: "Kapının üstünde yeşil mermer çerçeveli, yaldızlı bir kitabe vardır. Yazısı fotoğraftan harf harf doğrulanamadığı için yerine kıvrık dal kondu. Sokak levhası binanın 1844’te yapıldığını yazar." },
     { yol: [W(3.6, 4.4, 1.35), W(4.6, 3.2, 1.25)], bak: N(3.6, 1.35), ad: "Sokak duvarı", yazi: "Duvar krem taş ve pembe tuğla sıralarıyla örülüdür. Arkasında küçük bir kurşun kubbe ile minare görünür. Cami gövdesi ve avlunun içi yaklaşık çizildi." },
-    { yol: [W(0.6, 2.7, 1.62), W(0.42, 1.7, 1.62)], bak: M(0.5, 1.45, -3), ad: "Avlu girişi", yazi: "Kayda göre türbe dikdörtgen planlı, tuğla duvarlı ve kırma çatılıdır; içinde ahşap bir sanduka bulunur. İçinin fotoğrafı olmadığından ziyaret kapıda biter. Burada bir Fâtiha okunur." }
+    { yol: [W(0.6, 2.7, 1.62), W(0.42, 1.7, 1.62)], bak: M(0.5, 1.45, -3), ad: "Avlu girişi", yazi: "Kaynağa göre türbe dikdörtgen planlı, tuğla duvarlı ve kırma çatılıdır; içinde ahşap bir sanduka bulunur. İçinin fotoğrafı olmadığından ziyaret kapıda biter. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   const T = takim(S, "mmn", { r, L: R.pembe, dz: R.pembeA }), { Y, sec, pano, kutu } = T, uv = (u, h) => [u / 4, h / 4];

@@ -33,7 +33,7 @@ export function evranosDede(S) {
   o.ziyaret = () => [
     { yol: [W(1.4, 6.4, 1.75), W(0.9, 5.6, 1.72)], bak: M(0, 1.75), ad: "Evranos Dede", yazi: "Karagümrük’te, sokak üzerindeki küçük bir ziyaret yeridir. Evranos Dede’nin İstanbul’un fethi için gelen dervişlerden olduğu kabul edilir; vefat yılı olarak 1495 gösterilir." },
     { yol: [W(2.6, 3.0, 1.75), W(2.1, 2.5, 1.75)], bak: M(1.2, 1.8, -0.1), ad: "Kemerli pencere", yazi: "Duvar maviye boyalı kaba sıvadır. Kapının iki yanında, küçük camlı ve koyu yeşil çerçeveli birer kemerli pencere bulunur." },
-    { yol: [W(0.3, 2.9, 1.78), W(-0.05, 2.1, 1.78)], bak: M(-0.1, 1.72, -0.2), ad: "Kapı", yazi: "Kayda göre içerisi üstü açık küçük bir haziredir. Solda Evranos Dede, ortada Hüsameddin Efendi, sağda Şeyh Şücâ Efendi yatar. İçinin fotoğrafı bulunmadığı için ziyaret kapıda biter; kabirler yaklaşık çizildi. Burada bir Fâtiha okunur." }
+    { yol: [W(0.3, 2.9, 1.78), W(-0.05, 2.1, 1.78)], bak: M(-0.1, 1.72, -0.2), ad: "Kapı", yazi: "Kaynağa göre içerisi üstü açık küçük bir haziredir. Solda Evranos Dede, ortada Hüsameddin Efendi, sağda Şeyh Şücâ Efendi yatar. İçinin fotoğrafı bulunmadığı için ziyaret kapıda biter; kabirler yaklaşık çizildi. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   const T = takim(S, "evr", { r, L: R.tas, dz: R.harc }), { Y, sec, pano, kutu } = T;

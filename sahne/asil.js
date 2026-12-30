@@ -254,6 +254,15 @@ const HEPSI = {
   "vucudizade": ["vucudizade", "vucudizade"],
   "abdullah-ve-ubeydullah-kasgari": ["kasgari", "kasgari"],
   "hafiz-ahmed-pasa": ["hafiz-ahmed-pasa", "hafizAhmedPasa"],
+  "kostendilli-ali-alaeddin-efendi": ["kostendilli-ali-alaeddin-efendi", "kostendilliAliAlaeddin"],
+  "iskender-baba": ["iskender-baba", "iskenderBaba"],
+  "uzun-evliya": ["uzun-evliya", "uzunEvliya"],
+  "yavuz-er-sinan": ["yavuz-er-sinan", "yavuzErSinan"],
+  "mustafa-halveti": ["halveti", "halveti"],
+  "sari-dede": ["sari-dede", "sariDede"],
+  "hafir-hazretleri": ["hafir-hazretleri", "hafirHazretleri"],
+  "kasap-demirhan": ["kasap-demirhan", "kasapDemirhan"],
+  
   
   
   
