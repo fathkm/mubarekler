@@ -4,26 +4,17 @@ import { doku, tuval, rasgele } from "./dokular.js";
 import { isle, unutulacak } from "./foto.js";
 import { ciz, lekele } from "./fatih.js";
 import { gozenekDoku } from "./uc-kumbetler-orgu.js";
-import { oyma, bant, hat, kirp, dolu, palmet, dal } from "./hudavend-hatun-oyma.js";
+import { ALIN, LENTO, izCiz } from "./lala-sahin-iz.js";
+import { oyma, bant, hat, kirp, dolu, palmet } from "./hudavend-hatun-oyma.js";
 
 /* Mermer oyma levhası, üstten alta: 0-590 kapı alınlığı, 600-720 lento dalı, 730-850 yaprak dizisi, 860-1010 pencere altı bezemesi */
 export const OY = { panel: [0, 590], dal: [600, 720], yaprak: [730, 850], esik: [860, 1010] };
 export const oyV = (y) => 1 - y / 1024;
 const levha = () => oyma(1024, 1024, (x) => {
-  kirp(x, 0, 0, 1024, 590, () => {
-    dolu(x, 0, 0, 1024, 590, 95); const m = 512, w = 300, taban = 590, H = 436;
-    const e = (k, s) => { const t = k * Math.PI * 0.5; return [m + s * w * (1 + 0) * Math.cos(t) ** 0.8, taban - H * (0.66 * Math.sin(t) + 0.34 * (k))]; };
-    // kemeri izleyen yelpaze yapraklar
-    for (const s of [-1, 1]) for (let i = 0; i < 11; i++) { const k = 0.04 + (i / 11) * 0.95, p = e(k, s), q = e(Math.min(1, k + 0.02), s), a = Math.atan2(q[1] - p[1], q[0] - p[0]) + (s > 0 ? 1.57 : -1.57); palmet(x, p[0] + Math.cos(a) * 14, p[1] + Math.sin(a) * 14, a, 74, 7); }
-    for (const s of [-1, 1]) { const L = []; for (let i = 0; i <= 30; i++) { const [a, b] = e(i / 30, s); L.push([m + (a - m) * 1.3 + s * 12, taban - (taban - b) * 1.2]); } bant(x, L, 9); const J = []; for (let i = 0; i <= 30; i++) J.push(e(i / 30, s)); bant(x, J, 17);
-      // köşelerde ince dal, sarmal uçlu yapraklar
-      const u = (a, b) => [m + s * a, b]; bant(x, [u(488, 580), u(462, 470), u(470, 380), u(430, 270), u(350, 170), u(250, 90)], 8); dal(x, ...u(424, 105), 62, s > 0 ? 2.6 : 0.5, s, 9, { tur: 7, n: 5 }); dal(x, ...u(470, 330), 34, 1, -s, 7, { tur: 6, n: 3 }); for (const [a, b, t, q] of [[462, 470, -0.9, 72], [470, 400, -2.2, 66], [440, 290, -0.4, 70], [390, 215, -1.3, 78], [330, 160, -2.5, 74], [260, 95, -2.9, 70], [488, 560, -1.9, 60]]) palmet(x, ...u(a, b), s > 0 ? t : Math.PI - t, q, 3); }
-    hat(x, [[8, 8], [1016, 8], [1016, 582], [8, 582]], 14, 235, true);
-  });
-  kirp(x, 0, 600, 1024, 120, () => { dolu(x, 0, 600, 1024, 120, 70); const L = []; for (let i = 0; i <= 128; i++) L.push([i * 8, 660 + Math.sin((i / 128) * Math.PI * 14) * 26]); bant(x, L, 9); for (let k = 0; k < 14; k++) { const X = (k + 0.5) * 73, s = k % 2 ? 1 : -1; dal(x, X, 660 + s * 4, 26, k, s, 7, { tur: 5, n: 3 }); } hat(x, [[0, 605], [1024, 605]], 12, 235); hat(x, [[0, 715], [1024, 715]], 10, 225); });
+  izCiz(x, ALIN, 0, 0, 1024, 590, 1024, 590); izCiz(x, LENTO, 0, 600, 1024, 120, 1024, 110);
   kirp(x, 0, 730, 1024, 120, () => { dolu(x, 0, 730, 1024, 120, 62); for (let k = 0; k < 16; k++) { palmet(x, k * 64 + 32, 842, -Math.PI / 2, 98, 5); hat(x, [[k * 64, 846], [k * 64, 772]], 7, 215); } hat(x, [[0, 737], [1024, 737]], 14, 235); });
   kirp(x, 0, 860, 1024, 150, () => { dolu(x, 0, 860, 1024, 150, 190); dolu(x, 60, 900, 900, 66, 130); for (let k = 0; k < 22; k++) { const X = 78 + k * 40; bant(x, [[X, 955], [X, 912], [X + 24, 912], [X + 24, 940], [X + 12, 940], [X + 12, 926]], 6); } });
-}, { zemin: 90, tohum: 1348, dip: 0.5, isik: 1.15, ton: [252, 247, 238] });
+}, { zemin: 90, tohum: 1348, dip: 0.56, isik: 0.8, ton: [252, 249, 244] });
 
 const levhaYazi = () => ciz(400, 292, "#f6f6f4", (x, w, h) => { // penceredeki uyarı levhası, fotoğraftaki metinle
   x.textAlign = "center"; x.fillStyle = "#c22626"; x.font = "600 31px Arial"; ["Bu alanda", "Mum Dikmek,", "Çaput Bağlamak,", "İçeriye Para ve Çöp Atmak"].forEach((t, i) => x.fillText(t, w / 2, 42 + i * 40, w - 20)); x.font = "800 52px Arial"; x.fillText("YASAKTIR", w / 2, 222); x.fillStyle = "#1c8a45"; x.fillRect(0, 238, w, 54); x.fillStyle = "#fff"; x.font = "600 27px Arial"; x.fillText("Lütfen Çevresini Temiz Tutalım", w / 2, 274, w - 20);
