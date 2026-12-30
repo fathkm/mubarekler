@@ -151,12 +151,14 @@ export class TurbeSahnesi {
     this.levhaKur(s, K); this.ic = null; if (s.asil?.icCanli) { if (!(await ara("Türbenin içi"))) return false; const n = K.children.length; this.ic = s.asil.icCanli(K, this, mergeGeometries); this.icAg.push(...K.children.slice(n).filter((q) => !q.isLight)); }
     if (s.simge.length) { await simgeKur(THREE, s, K, this); if (no !== this.sira) return false; }
     this.s.add(K); const kucult = () => daralt(this.cep > 1 ? 256 : this.cep ? 512 : Infinity); if (!(await ara("Işık"))) return false; this.gh = new THREE.Vector3(s.merkez[0], s.kh, -s.merkez[1]); this.ortamAc = true; this.zaman(vakit); { // gölgelendiricileri sahnenin çizileceği hedefe göre ve koşut derle
-      const h = this.g.getRenderTarget(); this.g.setRenderTarget(this.sg.h); const d = this.g.compileAsync(this.s, this.k); this.g.setRenderTarget(h);
+      if (!(await ara("Işık"))) return false; const cizilen = [], bekle = []; this.s.traverse((n) => { if (n.isMesh || n.isPoints || n.isLine || n.isSprite) cizilen.push(n); });
+      while (cizilen.length) { const bas = performance.now(); while (cizilen.length && performance.now() - bas < 40) { const p = cizilen.splice(0, 6), h = this.g.getRenderTarget(); this.g.setRenderTarget(this.sg.h); bekle.push(this.g.compileAsync({ traverse: (f) => p.forEach(f), traverseVisible() {} }, this.k, this.s)); this.g.setRenderTarget(h); } if (!(await ara("Işık"))) return false; }
+      const d = Promise.all(bekle);
       // Derleme arkada sürerken zemin resimleri çizilir, dokular karta azar azar gönderilir
-      for (const ciz of this.zeminIs.splice(0)) { this.g.initTexture(ciz()); this.g.getContext().flush(); if (!(await ara("Işık"))) return false; } kucult();
+      const zemin = []; for (const ciz of this.zeminIs.splice(0)) { zemin.push(ciz()); if (!(await ara("Işık"))) return false; } await Promise.race([d, new Promise((r) => setTimeout(r, 10000))]); if (no !== this.sira) return false; // kart derlemeyle uğraşırken doku göndermek sayfayı kilitliyor
+      for (const t of zemin) { this.g.initTexture(t); this.g.getContext().flush(); if (!(await ara("Işık"))) return false; } kucult();
       const D = new Set(); K.traverse((n) => { for (const m of n.material ? [n.material].flat() : []) for (const q of [m, this.g.properties.get(m).uniforms || {}]) for (const k in q) { const t = q[k]?.isTexture ? q[k] : q[k]?.value; if (t?.isTexture && t.version && !t.isRenderTargetTexture && t.image) D.add(t); } }); let b = performance.now();
       for (const t of D) { this.g.initTexture(t); if (performance.now() - b > 14) { this.g.getContext().flush(); await new Promise((r) => setTimeout(r, 0)); if (no !== this.sira) return false; b = performance.now(); } }
-      await Promise.race([d, new Promise((r) => setTimeout(r, 10000))]); if (no !== this.sira) return false;
       // Köşe noktalarını ve dokuları karta azar azar gönder; tek karede yüklemek zayıf kartlarda bağlantıyı koparıyor
       const ag = []; K.traverse((n) => { if (n.isMesh && n.visible) ag.push(n); }); for (const n of ag) n.visible = false; const kucuk = new THREE.WebGLRenderTarget(8, 8, { type: THREE.HalfFloatType }), gl = this.g.getContext(); let yuk = 0, grup = [];
       const gonder = async () => { for (const n of grup) { n.visible = true; n._k = n.frustumCulled; n.frustumCulled = false; } this.g.setRenderTarget(kucuk); this.g.render(this.s, this.k); this.g.setRenderTarget(null); gl.flush(); for (const n of grup) { n.visible = false; n.frustumCulled = n._k; } grup = []; yuk = 0; return ara("Işık"); };
@@ -317,7 +319,13 @@ export class TurbeSahnesi {
     addEventListener("keydown", this.tusI(1)); addEventListener("keyup", this.tusI(0)); addEventListener("blur", () => (this.tus = {}));
     let b = null; e.addEventListener("pointerdown", (q) => { if (this.kip === "yuru") { b = [q.clientX, q.clientY]; e.setPointerCapture(q.pointerId); e.focus({ preventScroll: true }); } }); e.addEventListener("pointermove", (q) => { if (!b || this.kip !== "yuru") return; this.yaw += (q.clientX - b[0]) * 0.0042; this.pitch = Math.max(-1.1, Math.min(1.25, this.pitch + (q.clientY - b[1]) * 0.0036)); b = [q.clientX, q.clientY]; }); e.addEventListener("pointerup", () => (b = null)); e.addEventListener("pointercancel", () => (b = null));
   }
-  hedef(b) { const s = this.sehir, kay = s.asil?.hedefKay || [0, 0], m = [s.merkez[0] + kay[0], s.merkez[1] + kay[1]], H = s.tepe - s.kh; return { c: new THREE.Vector3(m[0] + b.u[0] * b.d * Math.cos(b.e), s.kh + 1.6 + b.d * Math.sin(b.e), -(m[1] + b.u[1] * b.d * Math.cos(b.e))), t: new THREE.Vector3(m[0], s.kh + H * 0.4, -m[1]) }; }
+  /** Açılış yeri. Dar sokakta karşı binanın içine düşerse kamera çatıya çıkmaz, sokakta kalacak kadar türbeye yaklaşır */
+  hedef(b) {
+    const s = this.sehir, kay = s.asil?.hedefKay || [0, 0], m = [s.merkez[0] + kay[0], s.merkez[1] + kay[1]], H = s.tepe - s.kh, yer = (d) => new THREE.Vector3(m[0] + b.u[0] * d * Math.cos(b.e), s.kh + 1.6 + d * Math.sin(b.e), -(m[1] + b.u[1] * d * Math.cos(b.e)));
+    const kapali = (c) => s.bina(c.x, -c.z) && this.yorAlt(c) - c.y > 0.15; let c = yer(b.d);
+    if (s.asil?.yayDar && kapali(c)) { let q = 0.4; while (q < 1 && !kapali(yer(b.d * (q + 0.03)))) q += 0.03; if (q > 0.44) c = yer(b.d * (q - 0.02)); }
+    const t = new THREE.Vector3(m[0], s.kh + H * 0.4, -m[1]); this.o.minDistance = Math.min(9, c.distanceTo(t) * 0.92); this.o.maxPolarAngle = s.asil?.alttan ? Math.max(1.52, Math.acos((c.y - t.y) / c.distanceTo(t)) + 0.02) : 1.52; return { c, t }; // yakın tasarlanan açılış geriye, karşı binanın içine itilmesin
+  }
   giris(b) { // uzaktan süzülerek iniş
     this.kip = "kus"; const h = this.hedef(b), a = Math.atan2(-b.u[1], b.u[0]); this.o.target.copy(h.t); this.o.enabled = false;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { this.k.position.copy(h.c); this.o.enabled = true; this.o.update(); return; }
@@ -369,7 +377,7 @@ export class TurbeSahnesi {
     const yay = k0[(i0 + YN) % YN] <= es ? acikYay(k0, es, i0) : null, gen = yay === "tam" ? YN : yay ? yay[1] - yay[0] : 0; (Y.den ||= []).push([Y.aday, gen * (360 / YN), k0]);
     if (!Y.en || gen > Y.en.gen + 2) Y.en = { gen, yay, aday: Y.aday }; const L = [[1, 0.2], [1, 0.42], [0.78, 0.2]], sira = Y.den.length - 1;
     if (Y.en.gen < (sira ? 12 : 8) && sira < L.length && !this.sehir.asil?.yayDar) { Y.aday = L[sira]; Y.kap = []; Y.n = 0; if (!sira) Y.gec = yay || [0, 0]; return; } // yay 40 dereceden darsa daha yüksek ya da yakın yörünge denenir
-    const e = Y.en; if (e.aday) { Y.R1 = Math.max(this.o.minDistance, Y.R0 * e.aday[0]); Y.f1 = Math.max(Math.min(0.35, Y.f0), Y.f0 - e.aday[1]); } Y.yay = e.yay === "tam" ? "tam" : (([a, b]) => (b - a < 3 ? [Math.min(a, -1), Math.max(b, 1)] : [a, b]))(e.yay || [0, 0]); const dar = this.sehir.asil?.yayDar; if (dar) { const y = Y.yay === "tam" ? [-YN, YN] : Y.yay; Y.yay = [Math.max(y[0], dar[0]), Math.min(y[1], dar[1])]; } this.yorBirak();
+    const e = Y.en; if (e.aday) { Y.R1 = Math.max(this.o.minDistance, Y.R0 * e.aday[0]); Y.f1 = Math.max(Math.min(0.35, Y.f0), Y.f0 - e.aday[1]); } Y.yay = e.yay === "tam" ? "tam" : (([a, b]) => (b - a < 3 ? [Math.min(a, -1), Math.max(b, 1)] : [a, b]))(e.yay || [0, 0]); const dar = this.sehir.asil?.yayDar; if (dar) { const y0 = Y.yay === "tam" ? [-YN, YN] : Y.yay, y = y0[0] <= 0 && y0[1] >= 0 ? y0 : [-1, 1]; Y.yay = [Math.max(y[0], dar[0]), Math.min(y[1], dar[1])]; } this.yorBirak();
   }
   /** OrbitControls'un kendi dönüşünün hızını ayarlar: açık yayda gidip gelir, uçlarda yavaşlar */
   donus(dt) {

@@ -14,7 +14,7 @@ export function ebussuud(S) {
   const YV = P(1.6, 0), MOKP = dk(MOK.a0, MOK.a1, MOK.b0, MOK.b1);
   const o = {
     P, ab, Q, Z, T: P, merkez: YV, yari: 3, on: f, tepe: 2.9, vakit: "ogle", insanOto: 0, eskiMezar: true,
-    yayDar: [-9, 2], bakis: { u: [0.36 * e[0] + 0.93 * f[0], 0.36 * e[1] + 0.93 * f[1]], e: 0.15, d: 7.4 }, yuru: [...P(4.2, 6.8), ...P(2.2, 2.3)], dolu: [MOKP, dk(-0.2, 3.4, -0.7, 0.7)], alan: [["kaldirimZ", dk(HZ.a0 - 4, HZ.a1, HZ.b0, HZ.b1 + 2)]], engeller: [], icMalzeme: () => ebMalzeme(S.cep),
+    yayDar: [-5, 2], bakis: { u: [0.36 * e[0] + 0.93 * f[0], 0.36 * e[1] + 0.93 * f[1]], e: 0.15, d: 7.4 }, yuru: [...P(4.2, 6.8), ...P(2.2, 2.3)], dolu: [MOKP, dk(-0.2, 3.4, -0.7, 0.7)], alan: [["kaldirimZ", dk(HZ.a0 - 4, HZ.a1, HZ.b0, HZ.b1 + 2)]], engeller: [], icMalzeme: () => ebMalzeme(S.cep),
     agac: [["cinar", 6.1, -2.7, 0.62], ["cinar", 7.4, 3.6, 0.5], ["cam", -4.2, -8.2, 0.42], ["servi", 2.2, -9.3, 0.95], ["servi", -6.4, -9.6, 1.1], ["servi", 7.9, -8.2, 1.2], ["cinar", -0.6, -9.6, 0.42]].map(([t, a, b, k]) => [t, ...P(a, b), k]),
     sil: (b) => { const [a, y] = ab(...b.m); return a > HZ.a0 && a < HZ.a1 && y > HZ.b0 && y < HZ.b1; },
     yer(x, y, h) { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, HZ.a0 - a, a - HZ.a1), Math.max(0, HZ.b0 - b, b - HZ.b1)); return (d ? 0 : -0.04) + Z + (h - Z) * YUM(d / 10); }, yama: { m: YV, y: 18 }
