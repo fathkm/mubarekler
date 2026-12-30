@@ -24,7 +24,11 @@ export class Yigin {
   dort(a, b, c, d, uv, r = BEYAZ, koyu = 1) {
     const e = [b[0] - a[0], b[2] - a[2], -(b[1] - a[1])], f = [d[0] - a[0], d[2] - a[2], -(d[1] - a[1])];
     if (Math.abs(f[0]) + Math.abs(f[1]) + Math.abs(f[2]) < 1e-6) { f[0] = c[0] - a[0]; f[1] = c[2] - a[2]; f[2] = -(c[1] - a[1]); }
-    let n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; const l = Math.hypot(...n) || 1; n = n.map((x) => x / l);
+    let n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; let l = Math.hypot(...n);
+    if (l < 1e-10) { // ilk iki nokta çakışık: yön köşegenlerden (sıfır yön ekranda kırıntı yapar)
+      const g = [c[0] - a[0], c[2] - a[2], a[1] - c[1]], k = [d[0] - b[0], d[2] - b[2], b[1] - d[1]]; n = [g[1] * k[2] - g[2] * k[1], g[2] * k[0] - g[0] * k[2], g[0] * k[1] - g[1] * k[0]]; l = Math.hypot(...n); if (l < 1e-12) { n = [0, 1, 0]; l = 1; }
+    }
+    n = n.map((x) => x / l);
     const i = this.v(...a, n, uv[0], uv[1], r, koyu); this.v(...b, n, uv[2], uv[3], r, koyu); this.v(...c, n, uv[4], uv[5], r); this.v(...d, n, uv[6], uv[7], r);
     this.i.push(i, i + 1, i + 2, i, i + 2, i + 3);
   }

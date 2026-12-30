@@ -7,30 +7,30 @@ import { renk } from "./yapi.js";
 import { blok } from "./bursa-ortak.js";
 import { gozenekDoku } from "./uc-kumbetler-orgu.js";
 import { dogaMalzeme } from "./halime-hatun-doga.js";
-import { oyma, bant, palmet, dal, dallar, kirp, dolu, cerceve, SERIT, daire } from "./hudavend-hatun-oyma.js";
+import { oyma, bant, palmet, dal, kirp, dolu, cerceve, SERIT, daire } from "./hudavend-hatun-oyma.js";
 
 export const kar = (c, k) => c.map((v) => v * k), T_ = (L) => L.map((c) => renk(c)), PI2 = Math.PI * 2;
 // h: gövdenin bastığı alçak setten metre. az: kapının baktığı yön (doğu; fotoğraftaki güneş ve Pirahmet Camii'nin görünüşünden)
 export const A = { az: (78 * Math.PI) / 180, S: 2.01, AP: 3.75, E: 1.65, K1: 3.45, K2: 5.37, Y0: 6.13, Y1: 6.42, SAC: 7.02, TEP: 12.0, SET: 0.3 };
 export const R = {
-  tas: T_(["#d6c39f", "#cdb892", "#dccaa8", "#c5af89", "#d1bd98", "#d9c6a3", "#c9b58f", "#c0aa85"]), kir: T_(["#a8967a", "#9c8a70", "#b3a183"]), oyma: renk("#f0dfbd"), derz: renk("#8f7d62"),
-  duvar: T_(["#ddd0b2", "#cfc1a2", "#e4d9bf", "#c3b391", "#d6c8a8", "#b8a888", "#e0d4b8"]), harc: renk("#9f937c"), moloz: T_(["#cbbfa7", "#b9ac94", "#d8cdb6", "#a89b84", "#c1ab92", "#b89f88"]),
+  tas: T_(["#d3c09c", "#ccb893", "#d7c5a2", "#c8b38d", "#d0bc97", "#d5c29e", "#cbb791", "#c5b08a"]), kir: T_(["#b39f7e", "#aa9677", "#baa786"]), oyma: renk("#f0dfbd"), derz: renk("#8f7d62"),
+  duvar: T_(["#ddd0b2", "#cfc1a2", "#e4d9bf", "#c3b391", "#d6c8a8", "#b8a888", "#e0d4b8"]), harc: renk("#9f937c"), moloz: T_(["#b4ac9b", "#a09a8a", "#c0b8a5", "#8f897a", "#aaa08d", "#a3917f", "#87806f"]),
   basamak: T_(["#c9b894", "#bba987", "#d3c4a2"]), celik: renk("#2a211d"), halat: renk("#5a463a"), kapi: renk("#80492b")
 };
 export const SR = { yazi: 0, rumi: 1, burma: 2, kum: 3 }, KS = 4;
 // Dış çerçeve ve üst kuşak: aslında celî yazıdır, okunamadığından aynı sıklıkta kıvrık dallı bezeme
-const sik = (x, X, W, H) => { const p = H / 10, m = X + W / 2; for (let k = 0; k < 20; k++) { const s = k % 2 ? -1 : 1, Y = (k + 0.5) * p * 0.5; dal(x, m + s * W * 0.2, Y, W * 0.2, s > 0 ? 2.4 : 0.7, s, W * 0.055, { tur: 4.4, n: 4 }); dal(x, m - s * W * 0.29, Y, W * 0.14, s > 0 ? 0.7 : 2.4, -s, W * 0.045, { tur: 4, n: 3, yap: false }); } const L = []; for (let i = 0; i <= 140; i++) L.push([m + W * 0.09 * Math.sin((i / 140) * 10 * PI2), (i / 140) * H]); bant(x, L, W * 0.06, { oluk: 0.2 }); };
+const bos = (x, X, W, H) => { for (const q of [0.34, 0.66]) { x.fillStyle = "rgb(120,120,120)"; x.fillRect(X + W * q - 3, 0, 6, H); } }; // okunamayan yazı kuşağı: boş zemin, ince satır çizgileri
 // İç çerçeve: halka halka dolanan ince dal örgüsü ve küçük yapraklar
 const halkali = (x, X, W, H) => { const p = H / 6, m = X + W / 2; for (let k = 0; k < 6; k++) { const Y = (k + 0.5) * p; for (const s of [-1, 1]) { palmet(x, m + s * W * 0.36, Y, s > 0 ? 0 : Math.PI, W * 0.13, 3); palmet(x, m, Y + s * p * 0.2, (s * Math.PI) / 2, W * 0.17, 3); } } for (const f of [0, 0.5]) for (const s of [-1, 1]) { const L = []; for (let i = 0; i <= 150; i++) L.push([m + s * W * 0.31 * Math.cos((i / 150) * 6 * Math.PI + f * Math.PI), (i / 150) * H]); bant(x, L, W * 0.058); } };
-const seritler = () => oyma(1024, 1024, (x) => { [sik, halkali, SERIT.burma, null].forEach((f, i) => kirp(x, i * 256, 0, 256, 1024, () => { dolu(x, i * 256, 0, 256, 1024, f ? 62 : 190); f?.(x, i * 256, 256, 1024); if (i < 2) cerceve(x, i * 256, 256, 1024, 12); })); }, { tohum: 6101, zemin: 62, dip: 0.5, leke: 0.12 });
-// Panolar (2 x 3 göz): Muhammed ve Allah adları (fotoğraftan harf harf okundu, KÜRE Ansiklopedi de böyle yazar), çarkıfelek, küçük palmet, orta pano, kapı üstü ve pencere üstü bezeme
+const seritler = () => oyma(1024, 1024, (x) => { [bos, halkali, SERIT.burma, null].forEach((f, i) => kirp(x, i * 256, 0, 256, 1024, () => { dolu(x, i * 256, 0, 256, 1024, f === bos ? 160 : f ? 62 : 190); f?.(x, i * 256, 256, 1024); if (i < 2) cerceve(x, i * 256, 256, 1024, 12); })); }, { tohum: 6101, zemin: 62, dip: 0.5, leke: 0.12 });
+// Panolar (2 x 3 göz): Muhammed ve Allah adları (fotoğraftan harf harf okundu, KÜRE Ansiklopedi de böyle yazar), yuvarlak kabara, küçük palmet, orta pano, kapı üstü ve pencere üstü bezeme
 const pano = () => oyma(1024, 1536, (x) => {
   const ad = (X, t) => { x.save(); x.fillStyle = "rgb(245,245,245)"; x.strokeStyle = "rgb(245,245,245)"; x.lineWidth = 7; x.lineJoin = "round"; x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "rtl"; x.font = "700 270px Amiri, serif"; const g = x.measureText(t), w = Math.min(1.25, 420 / g.width); x.translate(X + 256, 262); x.scale(w, 1.28); x.fillText(t, 0, 0); x.strokeText(t, 0, 0); x.restore(); };
   for (const X of [0, 512]) dolu(x, X + 8, 8, 496, 496, 74); ad(0, "محمد"); ad(512, "الله");
-  // çarkıfelek
-  dolu(x, 8, 520, 496, 496, 176); { const c = [256, 768]; daire(x, ...c, 190, 235); daire(x, ...c, 172, 110); for (let i = 0; i < 8; i++) { const t = (i / 8) * PI2; x.fillStyle = "rgb(228,228,228)"; x.beginPath(); x.moveTo(...c); for (let j = 0; j <= 14; j++) { const q = (j / 14) * 168, u = t + (j / 14) * 1.1; x.lineTo(c[0] + q * Math.cos(u), c[1] + q * Math.sin(u)); } for (let j = 14; j >= 0; j--) { const q = (j / 14) * 168, u = t + (j / 14) * 1.1 + 0.5 * Math.sqrt(j / 14); x.lineTo(c[0] + q * Math.cos(u), c[1] + q * Math.sin(u)); } x.fill(); } daire(x, ...c, 24, 250); }
+  // yuvarlak kabara: içi fotoğrafta seçilmiyor, sekiz yapraklı çiçek kondu
+  dolu(x, 8, 520, 496, 496, 176); { const c = [256, 768]; daire(x, ...c, 190, 235); daire(x, ...c, 172, 110); for (let i = 0; i < 8; i++) { const t = (i / 8) * PI2; x.save(); x.translate(...c); x.rotate(t); x.fillStyle = "rgb(222,222,222)"; x.beginPath(); x.ellipse(98, 0, 62, 34, 0, 0, 7); x.fill(); x.fillStyle = "rgb(150,150,150)"; x.beginPath(); x.ellipse(102, 0, 38, 14, 0, 0, 7); x.fill(); x.restore(); } daire(x, ...c, 36, 245); }
   // orta pano: aslı iki satır yazı, okunamadı
-  kirp(x, 516, 520, 504, 496, () => { dolu(x, 516, 520, 504, 496, 66); dallar(x, 526, 536, 484, 464, 96, 17, rasgele(6103)); });
+  kirp(x, 516, 520, 504, 496, () => { dolu(x, 516, 520, 504, 496, 160); for (const q of [0.34, 0.66]) { x.fillStyle = "rgb(120,120,120)"; x.fillRect(548, 520 + 496 * q - 3, 440, 6); } x.lineWidth = 16; x.strokeStyle = "rgb(225,225,225)"; x.strokeRect(530, 534, 476, 468); });
   // kapı üstü: iç içe dallı uzun palmet
   kirp(x, 8, 1032, 496, 496, () => { dolu(x, 8, 1032, 496, 496, 84); for (let j = 0; j < 3; j++) for (const s of [-1, 1]) dal(x, 256 + s * 112, 1110 + j * 165, 104, s > 0 ? 0.4 : 2.7, s, 15, { n: 3 }); for (let j = 0; j < 4; j++) palmet(x, 256, 1070 + j * 140, Math.PI / 2, 76, 5); });
   // pencere üstü: iri rumiler

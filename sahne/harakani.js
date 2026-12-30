@@ -8,7 +8,7 @@ import { duz, cevre } from "./mihrisah-ortak.js";
 import { P2, UV, kar, kasa, cubuk, ag, cokgen, kursunKubbe, kavuk, renk, B } from "./barok-ortak.js";
 
 export const W = 19.3, D = 19.3, HC = 9.3, TC = [6.1, 16.3], TQ = 5.9, IQ = 5.1, HT = 6.8, KT = 0.6, PR = { a0: 0, a1: 9.7, b0: 6.4, b1: 10.4, h: 4.9 }, KM = [{ x: 1.75, w: 2.6, y: 1.5, h: 2.65, dik: 1.3, p: 2 }, { x: 3.92, w: 1.1, y: 1.5, h: 1.95, dik: 0.55, p: 2 }, { x: 7.1, w: 3.7, y: 0.6, h: 3.75, dik: 1.85, p: 2 }], KAPI = 7.1, GEC = { w: 2.3, h: 2.9 };
-const TAS = renk("#f4ebdc"), KOY = renk("#d9cfc0"), KUR = renk("#a9b0b6"), OLK = renk("#ffffff"), MIN = [1.3, 26.4], DUZ = { w: 0, h: 0 }, YUM = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+const TAS = renk("#f4ebdc"), KOY = renk("#d9cfc0"), KUR = renk("#a8a9a9"), OLK = renk("#ffffff"), MIN = [1.3, 26.4], DUZ = { w: 0, h: 0 }, YUM = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 
 const SAC = [[0, 0], [0.08, 0.03], [0.1, 0.12], [0.2, 0.2], [0.24, 0.32], [0.24, 0.42]];
 export function harakani(S) {

@@ -12,7 +12,7 @@ import { rhCami } from "./ramazanoglu-cami.js";
 import { rhMalzeme, R, DS } from "./ramazanoglu-doku.js";
 
 const PI = Math.PI, kar = (c, k) => c.map((v) => v * k);
-export const O = { D: 3.9, B: -3.7, G: -3.9, K: 7.1, H: 7.0, F: 0.35, AV: 4.5, T0: 15.2, T1: 19.7, KZ: 26.5, HB: -24.7, KR: 9.15, RK: 3.05 };
+export const O = { D: 3.9, B: -3.7, G: -3.9, K: 7.1, H: 7.0, F: 0.35, AV: 4.5, T0: 15.2, T1: 19.7, KZ: 26.5, HB: -24.7, KR: 10.0, RK: 2.82 };
 export function ramazanoglu(S) {
   const kay = S.t?.kay || [6, 0], C = [-kay[0] - 1.3, 1.3], g = S.ham(...C) + 0.12, r = rasgele(1510), cep = !!S.cep, L = (a, b) => [C[0] + a, C[1] + b], P = (a, b, h) => [...L(a, b), g + h], ab = (x, y) => [x - C[0], y - C[1]], dik = (a0, a1, b0, b1) => [L(a0, b0), L(a1, b0), L(a1, b1), L(a0, b1)]; let kat = g;
   // p'den q'ya giden yüz: dışarıdan bakana göre soldan sağa
@@ -56,7 +56,7 @@ export function ramazanoglu(S) {
     if (mk) { const n = 5, e = W / n; for (const [j, h0, h1, a0, b0] of [[0, ust - 0.75, ust - 0.38, -0.2, -0.1], [1, ust - 0.4, ust, -0.1, 0]]) for (let i = 0; i < n + (j ? 0 : 0); i++) goz(ag, Y("Duz"), M, x - W / 2 + e * i, x - W / 2 + e * (i + 1), h0, h1, a0, b0, kar(R.tas[2], 0.86 + ((i * 3) % 4) * 0.05), { n: cep ? 6 : 10, m: cep ? 5 : 8, ek: 0.05, w: 0.92, dilim: j ? 3 : 0 }); }
     if (sut) for (const s of [-1, 1]) { const X = x + s * (W / 2 + 0.02), c = kar(R.tas[5], 1.04), z = d + 0.24; const boru = (u0, h0, u1, h1, q) => cubuk(S, "rhDuz", M(u0, h0, z), M(u1, h1, z), q, c, cep ? 6 : 10); const a0 = y0 + 0.12, a1 = y + h + 0.4, m0 = y + h * 0.42, m1 = y + h * 0.82; for (const k of [-0.045, 0.045]) { boru(X + k, a0, X + k, m0, 0.05); boru(X + k, m1, X + k, a1, 0.05); } // düğüm: iki kol sarmalanır
         const N = cep ? 12 : 26; for (const f of [0, PI]) { let p = null; for (let i = 0; i <= N; i++) { const t = i / N, q = [X + 0.075 * Math.cos(f + t * PI * 5), m0 + (m1 - m0) * t], zz = z + 0.03 * Math.sin(f + t * PI * 5); const v = M(...q, zz); if (p) cubuk(S, "rhDuz", p, v, 0.045, c, 6); p = v; } } kutu("rhDuz", M, X, a0 - 0.12, 0.24, 0.14, -0.05, 0.16, c); kutu("rhDuz", M, X, a1, 0.24, 0.08, -0.05, 0.13, c); kutu("rhDuz", M, X, a1 + 0.08, 0.28, 0.14, -0.05, 0.17, c); }
-    if (kus) for (const s of [-1, 1]) for (const [q, en] of [[W / 2 + 0.3, 0.2], [W / 2 + 0.58, 0.14]]) { const u0 = x + s * q - en / 2, u1 = u0 + en, v = 1 - (DS.oyma + 0.5) / 4; Y("Serit").dort(M(u1, y0 + 0.1, 0.012), M(u1, y + h + 0.7, 0.012), M(u0, y + h + 0.7, 0.012), M(u0, y0 + 0.1, 0.012), [0, v - 0.12, 2, v - 0.12, 2, v + 0.12, 0, v + 0.12], kar(R.tas[5], 1.25)); }
+    if (kus) for (const s of [-1, 1]) for (const [q, en] of [[W / 2 + 0.3, 0.2], [W / 2 + 0.58, 0.14]]) { const u0 = x + s * q - en / 2, u1 = u0 + en, v = 1 - (DS.oyma + 0.5) / 4; Y("Serit").dort(M(u1, y0 + 0.1, 0.012), M(u1, y + h + 0.7, 0.012), M(u0, y + h + 0.7, 0.012), M(u0, y0 + 0.1, 0.012), [0, v - 0.12, 2, v - 0.12, 2, v + 0.12, 0, v + 0.12], kar(R.tas[5], 1.02)); }
     void girinti; };
   o.pencereDelik = (x, { y = 1.5, W = 1.8, ust = 5.95 } = {}) => ({ u0: x - W / 2, u1: x + W / 2, alt: y - 0.36, ust: () => ust });
 
@@ -64,7 +64,7 @@ export function ramazanoglu(S) {
   /* ================= Türbe kütlesi ================= */
   const lk = (u, h) => (1 - 0.12 * Math.exp(-h / 0.5)) * (1 - 0.16 * yum(5.6, 7, h) * (0.5 + 0.5 * Math.sin(u * 1.7))) * (0.97 + 0.05 * Math.sin(u * 0.9 + h * 1.3));
   function turbe() {
-    const MD = yuz([O.D, O.G], [O.D, O.K]), uy = (b) => b - O.G, W1 = uy(0), W2 = uy(5), H1 = O.H; for (const [x] of [[W1], [W2]]) o.pencere(MD, x); o.kesme(MD, 0.42, H1, 0, MD.l, [W1, W2].map((x) => o.pencereDelik(x)), R.tas, lk);
+    const MD = yuz([O.D, O.G], [O.D, O.K]), uy = (b) => b - O.G, PN = { y: 1.1, h: 1.8, ust: 6.5 }, W1 = uy(0), W2 = uy(5), H1 = O.H; for (const [x] of [[W1], [W2]]) o.pencere(MD, x, PN); o.kesme(MD, 0.42, H1, 0, MD.l, [W1, W2].map((x) => o.pencereDelik(x, PN)), R.tas, lk);
     tasDuvar(Y("Tas"), (u, h, d = 0) => MD(u, h, d + 0.03), [-0.6, 0.0, 0.42], () => [-0.03, MD.l], { r, en: [0.5, 1.0], g: 0.005, dd: 0.012, derz: kar(R.siyah[0], 0.6), renk: (j, z) => kar(sec(R.siyah, z), 1.15 + z() * 0.5) }); kutu("rhTas", MD, MD.l / 2, 0.41, MD.l, 0.03, -0.05, 0.035, R.kir[1]);
     // güney yüz, türbe bölümü: düz söveli pencere
     const MG = yuz([O.B, O.G], [O.D, O.G]), xs = -O.B; o.kesme(MG, -0.6, H1, 0, MG.l, [{ u0: xs - 0.5, u1: xs + 0.5, alt: 1.05, ust: () => 2.55 }, { u0: xs - 0.36, u1: xs + 0.36, alt: 3.5, ust: kf(0.36, 0.4, 4.3, xs) }], R.kir.concat(R.tas), lk); o.pencereSade(MG, xs, 1.05, 1.0, 1.5); o.petekPencere(MG, xs, 3.5, 0.72, 0.8, 0.4);
@@ -95,7 +95,7 @@ export function ramazanoglu(S) {
   // Çokgen kasnak: n yüz, her yüzde petekli pencere; bant: iki renkli sıralar
   o.kasnak = (c, y0, y1, ap, n, { ablak = null, alt = 0, py = 0.35, pw = 0.62, ph = 0.8, pH = 0.36, faz = 0, sac = 0.16 } = {}) => { const yr = ap * Math.tan(PI / n); for (let k = 0; k < n; k++) { const t = faz + (k / n) * PI * 2, nn = [Math.sin(t), Math.cos(t)], q = ab(...c), M0 = yuz([q[0] + nn[0] * ap + nn[1] * yr, q[1] + nn[1] * ap - nn[0] * yr], [q[0] + nn[0] * ap - nn[1] * yr, q[1] + nn[1] * ap + nn[0] * yr]), M = M0, l = 2 * yr, p = y0 + alt + py, D = [{ u0: yr - pw / 2, u1: yr + pw / 2, alt: p, ust: kf(pw / 2, pH, p + ph, yr) }], s = 0.3;
       tasDuvar(Y("Tas"), M, sirala(y0, y1 - 0.2, ablak ? s : 0.33), () => [0, l], { r, en: [0.4, 0.7], g: 0.003, dd: 0.008, derz: R.harc, delik: D, renk: (j, z, u, h) => (ablak && h > y0 + alt ? kar(sec(Math.round((h - y0) / s) % 2 ? R.siyah : R.beyaz, z), 0.95 + z() * 0.1) : kar(sec(ablak ? R.kir : R.minare, z), 0.92 + z() * 0.12)) }); o.petekPencere(M, yr, p, pw, ph, pH, -0.06); kutu("rhDuz", M, yr, y1 - 0.2, l + 0.06, 0.1, -0.1, 0.05, R.tas[2]); kutu("rhDuz", M, yr, y1 - 0.1, l + sac * 0.55, 0.12, -0.1, sac, R.kir[1]); } };
-  function kubbe() { const c = L(0, 0); o.kasnak(c, O.H - 0.4, O.KR, O.RK, 12, { alt: 0.6, py: 0.45, pw: 0.5, ph: 0.55, pH: 0.3 }); o.kursun(c, g + O.KR + 0.02, O.RK + 0.08, 2.95, cep ? 14 : 24); }
+  function kubbe() { const c = L(0, 0); o.kasnak(c, O.H - 0.4, O.KR, O.RK, 12, { alt: 0.95, py: 0.95, pw: 0.5, ph: 0.55, pH: 0.3 }); o.kursun(c, g + O.KR + 0.02, O.RK + 0.05, 2.35, cep ? 14 : 24); }
   /* ================= Sundurma: mermer sütunlar, sivri kemerler, kırma çatı ================= */
   function sundurma() {
     const y0 = 0.22, a0 = -1.9, a1 = O.AV - 0.3, b0 = O.K, b1 = 11.05, hs = 2.45, H = 4.15; S.b("rhMermer").duz(dik(a0 - 0.12, a1, b0, b1 + 0.12), null, g + y0 - 0.01, R.mermer); S.b("rhHali").duz(dik(a0 + 0.35, a1, b0, b1 - 0.35), null, g + y0 + 0.004, [1, 1, 1]);

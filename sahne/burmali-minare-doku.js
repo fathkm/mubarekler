@@ -5,6 +5,7 @@ import { isle, unutulacak } from "./foto.js";
 import { ciz, lekele } from "./fatih.js";
 import { blok, sarma, dalliZemin, gul, dortN, yaz } from "./bursa-ortak.js";
 import { gozenekDoku } from "./uc-kumbetler-orgu.js";
+import { tufDoku } from "./bulut-d-ortak.js";
 import { petekTuval } from "./barok-ortak.js";
 import { oyma, bant, dal, palmet, daire, dolu, kirp, SERIT, cerceve } from "./hudavend-hatun-oyma.js";
 import { Mt, Ic, cz, moloz, tuglaO, sivaD, cift, tek } from "./bursevi-hayrani-doku.js";
@@ -12,13 +13,13 @@ import { renk } from "./yapi.js";
 import { T_, PI2 } from "./burmali-minare-ortak.js";
 
 /* K(a, b): a kümbet yönü (doğu), b giriş yönü (kuzey); h avludan metre */
-export const GA = 8.35, GB = 12.5, HY = 6.5, HC = 7.25, KAT = 0.36; // yarım en, yarım boy, yan duvar, cephe, iç zemin
-export const KB = { a: 6.35, b: 15.25, A: 2.85, e: 2.12, H: 6.35, T: 11.4 }; // kümbet
+export const GA = 8.35, GB = 12.5, HY = 6.5, HC = 7.5, KAT = 0.36; // yarım en, yarım boy, yan duvar, cephe, iç zemin
+export const KB = { a: 6.35, b: 15.25, A: 2.85, e: 2.12, H: 5.95, T: 10.35 }; // kümbet
 export const MN = { a: -6.6, b: 14.45, q: 1.95 }; // minare
 // iç: gözlerin yarı açıklığı, ayak ölçüleri, gözlerin b eksenleri
 export const Q = 3.25, PA = 1.3, PB = 1.4, IA = 7.25, IB = 11.15, GOZ = [-7.9, 0, 7.9], SP = 2.95, KH = 2.6;
 export const R = {
-  tas: T_(["#bfac8f", "#baa689", "#c3b094", "#b7a286", "#bea98c", "#b9a588", "#c1ad90", "#bca88c"]), koyu: T_(["#ac977b", "#a49074", "#b19c7f"]), yeni: T_(["#c0b3a0", "#b8aa95", "#c5b9a6"]), kaide: T_(["#b19b7d", "#a48e70", "#b9a486", "#9c8569", "#ac9779"]), derz: renk("#a99579"),
+  tas: T_(["#b3a087", "#ab9880", "#b8a68d", "#a6927a", "#b09b82", "#a9957c", "#b5a289", "#ad997f"]), koyu: T_(["#998771", "#8f7e69", "#a18e77"]), yeni: T_(["#c0b3a0", "#b8aa95", "#c5b9a6"]), kaide: T_(["#a39079", "#97846d", "#ac9a82", "#8c7a64", "#9f8c74"]), kulah: T_(["#968c7a", "#8b8272", "#a19785", "#7f7768", "#928774"]), derz: renk("#a99579"),
   metal: renk("#6d7175"), demir: renk("#1c1c1d"), ahsap: renk("#9a6231"), beyaz: renk("#ece9e2")
 };
 export const LV = { rozet: 0, papatya: 1, ag: 2, dallar: 3 }, SR = { gecme: 0, rumi: 1, yildiz: 2, burma: 3 };
@@ -56,11 +57,11 @@ const kadife = () => ciz(256, 512, "#c79a45", (x, w, h) => { cz(x, dortN(10, w -
 let onb = null; unutulacak(() => (onb = null));
 export function bmMalzeme(cep) {
   if (onb) return onb; const kc = (c, k) => { if (k === 1) return c; const [y, x] = tuval(Math.round(c.width * k), Math.round(c.height * k)); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, y.width, y.height); return y; }, yr = cep ? 0.5 : 1, D = (c, o) => doku(kc(c, yr), o), gz = gozenekDoku(), [sc, sk] = seritler(), [lc, lk] = levhalar();
-  const MT = { tohum: 1250, tas: ["#c2b29b", "#b3a28b", "#cdbea8", "#a59480", "#bba98f", "#97866f"], harc: "#beae97", oran: 0, h0: 0.16, h1: 0.3, yatay: 1.05, ara: 5, kose: 1, n: cep ? 512 : 1024 }, KR = { tohum: 1252, tas: ["#b99a74", "#a98a66", "#c6a985"], tug: ["#b06a45", "#a25d3c", "#bd7a53"], harc: "#dccfb8", oran: 0.42, h0: 0.12, h1: 0.24, n: 512 }, TG = { tohum: 1254, L: ["#b8704a", "#ab623f", "#c37f58", "#a65a3a", "#c98b64"], harc: "#d8c4ab", s: 22, m: 8 };
+  const MT = { tohum: 1250, tas: ["#ae9c86", "#9f8d78", "#b9a893", "#8f7e6b", "#a69480", "#83735f"], harc: "#b5a48f", oran: 0, h0: 0.16, h1: 0.3, yatay: 1.05, ara: 5, kose: 1, n: cep ? 512 : 1024 }, KR = { tohum: 1252, tas: ["#b99a74", "#a98a66", "#c6a985"], tug: ["#b06a45", "#a25d3c", "#bd7a53"], harc: "#dccfb8", oran: 0.42, h0: 0.12, h1: 0.24, n: 512 }, TG = { tohum: 1254, L: ["#b8704a", "#ab623f", "#c37f58", "#a65a3a", "#c98b64"], harc: "#d8c4ab", s: 22, m: 8 };
   const blk = (t, L, o) => doku(kc(blok(t, L, o), yr));
   return (onb = {
-    bmTas: isle(Mt({ map: gz }), "tas", { uv: [4, 4], guc: 0.16, kabart: 1, doy: 0.04, buyut: 0.6 }), bmSilme: isle(Mt({ map: gz }), "puruzlu", { uv: [4, 4], guc: 0.4, kabart: 0.5, doy: 0.08 }), bmMoloz: isle(cift((k) => { const c = moloz(k, MT); if (!k) { const x = c.getContext("2d"); x.fillStyle = "rgba(196,178,150,.4)"; x.fillRect(0, 0, c.width, c.height); } return c; }, 5), "puruzlu", { uv: [4, 4], guc: 0.4, kabart: 0.8, doy: 0.1, dik: false }),
-    bmBurma: isle(Mt({ map: blk(1255, ["#b5a084", "#a99378", "#bda98d", "#a08a6f"], { sira: 11, w0: 0.5, w1: 0.9, derz: "#85745c", dg: 2, yas: 0.18 }) }), "puruzlu", { uv: [4, 4], guc: 0.4, kabart: 0.6, doy: 0.08, dik: false }),
+    bmTas: isle(Mt({ map: tufDoku(0.7, 1261) }), "tas", { uv: [4, 4], guc: 0.16, kabart: 1.6, doy: 0.04, buyut: 0.6 }), bmSilme: isle(Mt({ map: gz }), "puruzlu", { uv: [4, 4], guc: 0.4, kabart: 0.5, doy: 0.08 }), bmMoloz: isle(cift((k) => { const c = moloz(k, MT); if (!k) { const x = c.getContext("2d"); x.fillStyle = "rgba(180,162,138,.32)"; x.fillRect(0, 0, c.width, c.height); } return c; }, 5), "puruzlu", { uv: [4, 4], guc: 0.4, kabart: 0.8, doy: 0.1, dik: false }),
+    bmBurma: isle(Mt({ map: blk(1255, ["#ac9a82", "#a6947c", "#b09e86", "#a08e77"], { sira: 11, w0: 0.5, w1: 0.9, derz: "#85745c", dg: 2, yas: 0.18 }) }), "puruzlu", { uv: [4, 4], guc: 0.4, kabart: 0.6, doy: 0.08, dik: false }),
     bmOyma: Mt({ map: D(sc, { tam: true }), bumpMap: D(sk, { renk: false }), bumpScale: 3 }), bmLevha: Mt({ map: D(lc, { tekrar: false }), bumpMap: D(lk, { renk: false, tekrar: false }), bumpScale: 3 }),
     bmMetal: Mt({ map: D(metal()), roughness: 0.55, metalness: 0.4 }), bmKapi: isle(Mt({ map: D(kapi()), roughness: 0.55 }), "ahsap", { uv: [4, 4], guc: 0.3, kabart: 0.3, doy: 0.1 }), bmDemir: Mt({ roughness: 0.5, metalness: 0.45 }), bmKara: Mt({ color: "#0e0d0c", roughness: 0.6 }), bmCam: Mt({ color: "#2e3a40", roughness: 0.08, metalness: 0.35 }), bmPetek: Mt({ map: doku(petekTuval(4, 7, "#e6e2d8"), { tekrar: false }), alphaTest: 0.5 }),
     bmTabela: tek(tabela(), { roughness: 0.5 }), bmPano: tek(pano(), { roughness: 0.5 }), bmDoseme: isle(Mt({ map: blk(1256, ["#cfc5b4", "#c3b8a5", "#d9d0c0", "#bbae9a", "#cabfac"], { sira: 11, w0: 0.5, w1: 1.1, derz: "#9b907e", dg: 2, yas: 0.14 }), roughness: 0.85 }), "puruzlu", { uv: [4, 4], guc: 0.25, kabart: 0.3, doy: 0.05, dik: false }), bmParke: Mt({ map: D(parke()) }), bmCim: Mt({ map: D(cim()) }), bmBitki: Mt({ roughness: 1 }), bmBoya: Mt({ roughness: 0.6 }), bmAltin: Mt({ color: "#cfa03a", metalness: 0.85, roughness: 0.3 }), bmHali: Mt({ color: "#7c1226", roughness: 1 }),

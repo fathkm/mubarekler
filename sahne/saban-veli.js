@@ -16,6 +16,15 @@ import { sabanCevre, sabanCevreMalzeme } from "./saban-veli-cevre.js";
 const PI = Math.PI;
 export const SV = { Y: 6.05, IA: 5.15, KAT: 0.1, HS: 3.8, KAPI: 4.37 }; // dış/iç yarım kenar, iç zemin, saçak, kapının kuzeye uzaklığı
 
+/* Külliyede yatan kişinin kendi açılışı: ziyaret onun kabrinin yanından başlar, sonra türbenin öteki duraklarına geçer.
+   Ömer Fuâdî: kaynaklara göre kabri türbenin içinde, kütüphaneye bitişik (güney) duvarın yanındadır. Hangi sandukanın onun olduğu bilinmiyor; metin bunu söyler. */
+export const ODAK = {
+  "omer-fuadi": (o, w, hm) => { const [turbe, kapi, huzur, kubbe, ...dis] = o.ziyaret(), K = SV.KAPI; return {
+    ziyaret: () => [
+      { yol: [w(-7.6, K, 1.7), w(-5.4, K, 1.6), w(-3.4, K, 1.75), w(1.6, 4.35, 1.75), w(3.9, 3.4, 1.8), w(4.45, -0.6, 1.85), w(4.35, -2.7, 1.8)], bak: w(0.4, -4.15, 0.75), ad: "Ömer Fuâdî", yazi: "Dergâhın beşinci şeyhi ve Şaban-ı Veli’nin menkıbelerini yazan Ömer Fuâdî 1636’da vefat etti. Kaynaklara göre kabri, kütüphaneye bitişik güney duvarının yanında, şeyhi Muhyiddin Efendi’nin yakınındadır. Buradaki sandukalardan hangisinin ona ait olduğu bilinmiyor. Burada bir Fâtiha okunur." },
+      { ...huzur, yol: [w(4.4, -1.7, 1.82), w(4.45, -0.6, 1.85)] }, kubbe, ...dis, { ...kapi, yol: [hm(-9.4, 8.6), hm(-9.3, 4.6)] }, { ...turbe, yol: [hm(-11.6, 7.6), hm(-14.2, 10.2)] }
+    ], insan: ((L) => () => L().filter((q, i) => i !== 3))(o.insan) }; }
+};
 export function sabanVeli(S) {
   const e = [0.9977, 0.067], n = [-0.067, 0.9977], C = [0, 0], T = (a, b) => [e[0] * a + n[0] * b, e[1] * a + n[1] * b], ab = (x, y) => [x * e[0] + y * e[1], x * n[0] + y * n[1]], g = S.ham(0, 0) - 0.1, w = (a, b, h) => [...T(a, b), g + h], Y = SV.Y, dk = (a0, a1, b0, b1) => ccw([[a0, b0], [a1, b0], [a1, b1], [a0, b1]].map((q) => T(...q))), eng = [];
   const CAMI = [[-48.5, 17], [-43.3, -9.6], [-28.8, -6.7], [-31.1, 5], [-26.1, 6], [-27.6, 13.6], [-32.7, 12.6], [-34.1, 19.8]], KA = [[-9.7, 23], [3.6, 25.1], [1.4, 39.7], [-11.6, 37.8]], KB = [[-32.2, 19.2], [-18.7, 20.9], [-20.6, 35.8], [-34.7, 34.1]], ORTA = [[-20.2, 32.9], [-11.3, 33.9], [-12.6, 42.2], [-22.3, 39.6]], AVLU = [[-23.5, -9], [15.5, -9.5], [15.5, 24], [4, 25.6], [-9.7, 23.6], [-18.7, 21.4], [-24, 19.8]], SET = [[-49.5, 18], [-44.4, -10.8], [-25.2, -7], [-25, 7], [-26.6, 14.4], [-31, 20.6]], HAZ = [[-15.5, -8.8], [14.6, -9.4], [14.6, -13.6], [-15.5, -12.6]];
@@ -84,6 +93,7 @@ export function sabanVeli(S) {
     kursunKubbe(S, C, g + 6.4, 4.82, 4.4, 20, { kal: 0.022, alem: 0, N: 72 }); for (const t of [0.24, 0.47, 0.7]) { const q = (t * PI) / 2, r = 4.82 * Math.cos(q) + 0.012, y = g + 6.4 + 4.4 * Math.sin(q), m = 60; for (let i = 0; i < m; i++) { const a = (i / m) * 2 * PI, b = ((i + 1) / m) * 2 * PI; cubuk(S, "bgKursun", [r * Math.cos(a), r * Math.sin(a), y], [r * Math.cos(b), r * Math.sin(b), y], 0.018, KURA, 4); } }
     const y = g + 10.78, AM = renk("#3f4a50"); S.torna("svAlem", C, [[0.34, y - 0.04], [0.22, y + 0.08], [0.09, y + 0.16], [0.08, y + 0.3], [0.2, y + 0.42], [0.2, y + 0.52], [0.07, y + 0.66], [0.06, y + 0.82], [0.13, y + 0.92], [0.05, y + 1.04], [0.03, y + 1.34]], 14, AM); S.b("svAlem").geo(new THREE.TorusGeometry(0.13, 0.022, 7, 18, 4.9), new THREE.Matrix4().makeTranslation(0, y + 1.48, 0).multiply(new THREE.Matrix4().makeRotationZ(PI / 2 + 0.7)), AM);
   }
+  const od = ODAK[S.t?.id]; if (od) Object.assign(o, od(o, w, hm));
   return o;
 }
 export function hazireListe() { const r = rasgele(1611), L = []; for (let i = 0; i < 11; i++) L.push([-13.6 + i * 2.6 + (r() - 0.5) * 0.4, -10.1 - (i % 2) * 1.75 + (r() - 0.5) * 0.3, i % 4, 0.9 + r() * 0.3]); return L.filter(([x, y]) => !(x > 9 && x < 11.8 && y < -11)); }
