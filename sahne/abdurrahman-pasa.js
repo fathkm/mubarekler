@@ -12,19 +12,22 @@ import { ayikla } from "./fatma-hanim-ortak.js";
 import { T_, Mt } from "./bursevi-hayrani-doku.js";
 import { PI, kar, profil, aralikAc, levhaM } from "./cimcime-ortak.js";
 import { orgu, dik, kemB, eskime, silmeCok, kubbe, soMalzeme } from "./surici-orgu.js";
-import { cerceve, altPencere, kasF, kasN, cevre, silK, kufekiT, kufekiM, mermerM, yerM } from "./pasa-ortak.js";
+import { cerceve, altPencere, silK, kufekiT, kufekiM, mermerM, yerM } from "./pasa-ortak.js";
 import { cali } from "./vezir-ortak.js";
 import { yuvarPetek, kapaF } from "./pasa-petek-ortak.js";
 import { hazireTas, tasYuz } from "./hazire-tas-ortak.js";
 import { kupTasT, sacPerde, mezarlar, yonV } from "./dort-turbe-ortak.js";
 
-const RK = 5.45, A = RK * Math.cos(PI / 8), HB = A * Math.tan(PI / 8), H = 7.55, AZ = 83.5; // köşe yarıçapı, yüz uzaklığı, yarım yüz, duvarın üstü, doğu yüzünün yönü
+const RK = 5.45, A = RK * Math.cos(PI / 8), HB = A * Math.tan(PI / 8), H = 7.8, AZ = 83.5; // köşe yarıçapı, yüz uzaklığı, yarım yüz, duvarın üstü, doğu yüzünün yönü
 const R = {
-  tas: T_(["#e7dfcd", "#e4dbc8", "#eae2d1", "#e1d7c3", "#e6ddcb", "#ded4c0"]), harc: renk("#d0c5b1"), silme: renk("#e2dacb"), sove: T_(["#e2e3de", "#dcddd8", "#e6e6e2"]), petek: renk("#f8f6f1"), kursun: renk("#aeb4c0"), kursunK: renk("#5c5d64"), demir: renk("#2b2a28"), ahsap: renk("#8c3a28"),
+  tas: T_(["#dfdace", "#dcd6c9", "#e2ddd2", "#dad3c5", "#ded9cd", "#d8d1c3"]), harc: renk("#c9c1b2"), silme: renk("#dcd6ca"), sove: T_(["#e2e3de", "#dcddd8", "#e6e6e2"]), petek: renk("#f8f6f1"), kursun: renk("#aeb4c0"), kursunK: renk("#4c4d53"), demir: renk("#2b2a28"), ahsap: renk("#8c3a28"),
   sac: renk("#a9adb3"), direk: T_(["#a39c92", "#b0a99f", "#97908a"]), yesil: renk("#3f5146"), topuz: renk("#a9aaa6"), alem: renk("#4a4d4c"), beyaz: renk("#e9e9e6"), mezar: T_(["#c9c8c4", "#bcbbb6", "#d5d4d0", "#aaa9a3"]), ot: T_(["#5f8a34", "#7a9c44", "#4d7328", "#8aa850"]), cali: T_(["#4f7a2c", "#658f38", "#41661f"]), duvar: T_(["#a49d92", "#b0a99e", "#989186"])
 };
+// Omuzları yuvarlak, tepesi düz çizgilerle sivrilen kemer
+const sivF = (W, H, y = 0, x = 0) => (u) => { const s = Math.min(1, Math.abs(u - x) / W); return y + H * (0.64 * Math.sqrt(Math.max(0, 1 - s ** 2.6)) + 0.36 * (1 - s)); };
+const sivN = (W, H, y = 0, n = 24, x = 0) => { const f = sivF(W, H, y, x), m = n >> 1; return Array.from({ length: n + 1 }, (_, i) => { const t = (i - m) / m, s = Math.sign(t) * Math.sin((Math.abs(t) * PI) / 2) * W; return [x + s, f(x + s)]; }); };
 const levhaT = () => { const [c, x] = tuval(256, 320); x.fillStyle = "#ececea"; x.fillRect(0, 0, 256, 320); x.strokeStyle = "#9b9b98"; x.lineWidth = 4; x.strokeRect(5, 5, 246, 310); x.fillStyle = "#2c2c2b"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "700 25px Arial, sans-serif"; x.fillText("ABDURRAHMAN PAŞA", 128, 120, 226); x.fillText("TÜRBESİ", 128, 160, 226); return c; };
-export const apsMalzeme = (cep) => soMalzeme("aps", cep, 1653, (Y) => { const m = doku(Y(kufekiT(1654)), { tam: true }); return { ...tasYuz("aps", cep), apsTas: kufekiM(m), apsDuz: kufekiM(m), apsMermer: mermerM(Y, 1655, "#f2f1ee", 0.9), apsYol: yerM(Y, kupTasT(1656, [170, 163, 150], { sira: 32, en: [26, 52], renkO: 4 })), apsSac: Mt({ roughness: 0.42, metalness: 0.35 }), apsLevha: levhaM(levhaT(), cep, { roughness: 0.4 }) }; });
+export const apsMalzeme = (cep) => soMalzeme("aps", cep, 1653, (Y) => { const m = doku(Y(kufekiT(1654)), { tam: true }); return { ...tasYuz("aps", cep), apsTas: kufekiM(m), apsDuz: kufekiM(m), apsMermer: mermerM(Y, 1655, "#f2f1ee", 0.9), apsYol: yerM(Y, kupTasT(1656, [128, 123, 114], { sira: 34, en: [24, 50], renkO: 4 })), apsSac: Mt({ roughness: 0.42, metalness: 0.35 }), apsLevha: levhaM(levhaT(), cep, { roughness: 0.4 }) }; });
 
 export function abdurrahmanPasa(S) {
   const C = [0, 0], g = S.ham(6, -5) + 0.03, W = (x, y, h) => [x, y, g + h], r = rasgele(1653), cep = !!S.cep, KZ = ((90 - AZ + 22.5) * PI) / 180, GOV = cokgenP(C, RK, 8, KZ);
@@ -50,22 +53,22 @@ export function abdurrahmanPasa(S) {
   const T = takim(S, "aps", { r, L: R.tas, dz: R.harc }), { Y, sec, pano, yanlar, kutu } = T, BO = cep ? { boy: [0.38, 0.52], en: [0.7, 1.5] } : { boy: [0.26, 0.42], en: [0.45, 1.25] };
   const sv = 0.21, pw = 0.59, p0 = 0.52, p1 = 2.54, uw = 0.57, u0 = 3.63, uy = 5.8, uH = 0.58;
   function yuzCiz(k) {
-    const M = duzM(C, ((AZ + 45 * k) * PI) / 180, A, g), on = k < 3 || k === 7, f = kasF(uw, uH, uy), ton = eskime(r, { H, ak: 0.2, nem: 0.62, leke: 0.09, nemH: 1.0, akH: 1.9 });
-    orgu(Y("Tas"), Y("Harc"), M, { u0: -HB, u1: HB, h0: -0.5, h1: H, g: 0.0014, kose: 0.006, oyn: 0.0015, pah: 0.004, kal: [-0.001, 0.004], dip: -0.007, K: R.tas, harc: R.harc, ara: 0.03, r, ton, delik: [dik(0, pw + sv, p0 - sv * 0.95, p1 + sv), kemB(0, uw, u0, uy, uH, kasF(uw, uH), uw)], ...BO, ...(on || cep ? {} : { boy: [0.36, 0.48], en: [0.7, 1.4] }) });
+    const M = duzM(C, ((AZ + 45 * k) * PI) / 180, A, g), on = k < 3 || k === 7, f = sivF(uw, uH, uy), ton = eskime(r, { H, ak: 0.3, nem: 0.95, leke: 0.1, nemH: 0.8, akH: 1.6 });
+    orgu(Y("Tas"), Y("Harc"), M, { u0: -HB, u1: HB, h0: -0.5, h1: H, g: 0.0014, kose: 0.006, oyn: 0.0015, pah: 0.004, kal: [-0.001, 0.004], dip: -0.007, K: R.tas, harc: R.harc, ara: 0.03, r, ton, delik: [dik(0, pw + sv, p0 - sv * 0.95, p1 + sv), kemB(0, uw, u0, uy, uH, sivF(uw, uH), uw)], ...BO, ...(on || cep ? {} : { boy: [0.36, 0.48], en: [0.7, 1.4] }) });
     // Yüzü çeviren çift çizgili ince silme
-    for (const [e, q, d] of [[0, 0.06, 0.03], [0.1, 0.035, 0.016]]) cerceve(Y("Duz"), M, -1.42 + e, 1.42 - e, 0.16 + e, 7.36 - e, q, d, R.silme, true);
+    for (const [e, q, d] of [[0, 0.06, 0.03], [0.1, 0.035, 0.016]]) cerceve(Y("Duz"), M, -1.42 + e, 1.42 - e, 0.16 + e, 7.56 - e, q, d, R.silme, true);
     altPencere(S, T, "aps", M, 0, pw, p0, p1, { sv, cs: R.sove, demir: R.demir, ahsap: R.ahsap, d: 0.03, silme: 0.025, a: cep ? 0.24 : 0.15 });
-    const N = kasN(uw, uH, uy), F = kapaF(N, u0); yanlar("apsDuz", M, [...F, F[0]], 0.0, -0.3, kar(R.silme, 0.86)); yuvarPetek(T, "aps", M, F, f, 0, uw, u0, uy + uH, -0.17, R.petek, { p: 0.228, q: 0.262, a: 0.074, b: 0.074, cam: [3.2, 3.2, 3.2] });
+    const N = sivN(uw, uH, uy), F = kapaF(N, u0); yanlar("apsDuz", M, [...F, F[0]], 0.0, -0.3, kar(R.silme, 0.86)); yuvarPetek(T, "aps", M, F, f, 0, uw, u0, uy + uH, -0.17, R.petek, { p: 0.228, q: 0.262, a: 0.074, b: 0.074, cam: [3.2, 3.2, 3.2] });
     if (!cep) for (let j = 0, h = u0 + 0.118; h < uy + uH - 0.1; h += 0.131, j++) for (let i = -3; i <= 3; i++) { const u = (i + (j % 2) / 2) * 0.228; if (Math.abs(u) > uw - 0.1 || h + 0.075 > f(u) - 0.018) continue; pano("apsBoya", M, Array.from({ length: 8 }, (_, q) => [u + 0.034 * Math.cos((q * PI) / 4), h + 0.034 * Math.sin((q * PI) / 4)]), -0.265, R.kursunK); }
     pano("apsDuz", M, N.concat([[uw, uy + uH + 0.02], [-uw, uy + uH + 0.02]]), -0.004, kar(R.silme, 0.98)); kutu("apsKursun", M, 0, u0 - 0.09, 2 * uw + 0.14, 0.08, -0.16, 0.05, kar(R.kursunK, 1.1));
-    profil(Y("Duz"), M, kasN(0.98, 1.0, 5.72, 28), [[0, 0, 0.8], [0.012, 0.014, 0.95], [0.04, 0.014, 1.02], [0.052, 0, 0.78]], R.silme); // kemerin üstündeki ikinci çizgi
+    profil(Y("Duz"), M, sivN(0.98, 1.0, 5.72, 28), [[0, 0, 0.8], [0.012, 0.014, 0.95], [0.04, 0.014, 1.02], [0.052, 0, 0.78]], R.silme); // kemerin üstündeki ikinci çizgi
   }
   function govde() {
     for (let k = 0; k < 8; k++) yuzCiz(k); const p = GOV, c = R.silme;
     silmeCok(Y("Duz"), p, g + H - 0.02, [[0, 0, 0.8], [0.05, 0.02, 0.82], [0.06, 0.1, 1.0], [0.1, 0.12, 0.78], [0.17, 0.2, 0.92], [0.2, 0.27, 1.0], [0.22, 0.28, 0.7], [0.25, 0.3, 0.85]], c);
-    silmeCok(Y("Kursun"), p, g + H + 0.26, [[0.27, 0, 0.55], [0.31, 0.0, 0.5], [0.33, 0.24, 0.62], [0.31, 0.27, 0.85], [-1.2, 0.66, 1.25]], R.kursunK.map((v, i) => v * 0.55 + R.kursun[i] * 0.3)); Y("Kursun").duz(p.map(([x, y]) => [x * 0.8, y * 0.8]), null, g + H + 0.9, kar(R.kursun, 0.8), 4);
-    for (let i = 0; i < 8; i++) { const a = p[i], b = p[(i + 1) % 8]; for (let q = 0; q < 7; q++) { const t = (q + 0.5) / 7, e = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], n = Math.hypot(...e); cubuk(S, "apsKursun", W(e[0] * (1 + 0.325 / n), e[1] * (1 + 0.325 / n), H + 0.27), W(e[0] * (1 + 0.325 / n), e[1] * (1 + 0.325 / n), H + 0.52), 0.012, kar(R.kursunK, 0.7), 4); cubuk(S, "apsKursun", W(e[0] * (1 + 0.31 / n), e[1] * (1 + 0.31 / n), H + 0.54), W(e[0] * (1 - 1.15 / n), e[1] * (1 - 1.15 / n), H + 0.92), 0.018, kar(R.kursun, 0.8), 4); } }
-    const z = g + 8.34; kubbe(S, "apsKursun", C, z, 3.5, 2.74, 24, R.kursun); S.torna("apsKursun", C, [[3.26, z + 0.98], [3.28, z + 1.005], [3.24, z + 1.03]], cep ? 32 : 60, kar(R.kursun, 0.9)); S.torna("apsKursun", C, [[0.2, z + 2.7], [0.13, z + 2.78], [0.1, z + 2.9], [0.17, z + 2.98], [0.24, z + 3.1], [0.22, z + 3.22], [0.1, z + 3.32], [0.12, z + 3.38], [0.06, z + 3.44], [0.004, z + 3.5]], 16, R.alem);
+    silmeCok(Y("Kursun"), p, g + H + 0.26, [[0.27, 0, 0.55], [0.31, 0.0, 0.5], [0.33, 0.14, 0.62], [0.31, 0.17, 0.85], [-1.2, 0.6, 1.25]], R.kursunK.map((v, i) => v * 0.55 + R.kursun[i] * 0.3)); Y("Kursun").duz(p.map(([x, y]) => [x * 0.8, y * 0.8]), null, g + H + 0.84, kar(R.kursun, 0.8), 4);
+    for (let i = 0; i < 8; i++) { const a = p[i], b = p[(i + 1) % 8]; for (let q = 0; q < 7; q++) { const t = (q + 0.5) / 7, e = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], n = Math.hypot(...e); cubuk(S, "apsKursun", W(e[0] * (1 + 0.325 / n), e[1] * (1 + 0.325 / n), H + 0.27), W(e[0] * (1 + 0.325 / n), e[1] * (1 + 0.325 / n), H + 0.41), 0.012, kar(R.kursunK, 0.7), 4); cubuk(S, "apsKursun", W(e[0] * (1 + 0.31 / n), e[1] * (1 + 0.31 / n), H + 0.44), W(e[0] * (1 - 1.15 / n), e[1] * (1 - 1.15 / n), H + 0.86), 0.018, kar(R.kursun, 0.8), 4); } }
+    const z = g + 8.55; kubbe(S, "apsKursun", C, z, 3.5, 2.74, 24, R.kursun); S.torna("apsKursun", C, [[3.26, z + 0.98], [3.28, z + 1.005], [3.24, z + 1.03]], cep ? 32 : 60, kar(R.kursun, 0.9)); S.torna("apsKursun", C, [[0.2, z + 2.7], [0.13, z + 2.78], [0.1, z + 2.9], [0.17, z + 2.98], [0.24, z + 3.1], [0.22, z + 3.22], [0.1, z + 3.32], [0.12, z + 3.38], [0.06, z + 3.44], [0.004, z + 3.5]], 16, R.alem);
   }
   const D0 = (x, y) => g + (yer(x, y, S.ham(x, y)) - g);
   function perde() {
@@ -87,8 +90,9 @@ export function abdurrahmanPasa(S) {
     for (const [a, b] of [[[13.0, 0.5], [9.9, 13]]]) { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = [-t[1], t[0]], M = (u, h, d = 0) => [a[0] + t[0] * u + n[0] * d, a[1] + t[1] * u + n[1] * d, D0(a[0] + t[0] * u, a[1] + t[1] * u) + h], Mi = (u, h, d = 0) => M(l - u, h, d); orgu(Y("Tas"), Y("Harc"), Mi, { u0: 0, u1: l, h0: -0.3, h1: 0.95, g: 0.006, kose: 0.02, oyn: 0.008, kal: [0, 0.012], K: R.duvar, harc: kar(R.harc, 0.8), ara: 0.16, r, boy: [0.28, 0.4], en: [0.4, 0.95] }); for (let u = 0; u < l - 0.1; u += 1.1) { const q = Math.min(1.1, l - u), c = M(u + q / 2, 0, -0.14); S.kutu("apsTas", [c[0], c[1]], t, c[2] + 0.95, q - 0.01, 0.42, 0.12, kar(sec(R.duvar), 1.08), 0.8); } for (const h of [1.2, 1.75]) cubuk(S, "apsBoya", M(0, h, -0.14), M(l, h, -0.14), 0.018, R.yesil, 5); for (let u = 0.1; u < l; u += cep ? 0.3 : 0.16) cubuk(S, "apsBoya", M(u, 1.05, -0.14), M(u, 1.85, -0.14), 0.011, R.yesil, 4); const s = M(0, 0, -0.14); S.kutu("apsTas", [s[0], s[1]], t, s[2] - 0.3, 0.44, 0.46, 2.3, R.direk[1], 0.8); }
     // Türbe dibindeki ve yol aralarındaki otlar
     for (let i = 0; i < (cep ? 260 : 2000); i++) { const f = (60 + r() * 185) * (PI / 180), e = A / Math.max(0.924, Math.cos((((f * 180) / PI - AZ + 22.5 + 360) % 45 - 22.5) * (PI / 180))) + 0.06 + r() ** 2 * 0.42; if (Math.sin(f * 3.1) + r() * 1.5 < 0.05) continue; ot(Y("Ot"), W(Math.sin(f) * e, Math.cos(f) * e, 0), 0.04 + r() ** 2 * 0.12, r, R.ot, 6); }
-    for (const [f, q, h] of [[106, 0.24, 0.42], [112, 0.18, 0.24], [139, 0.28, 0.46], [146, 0.2, 0.3], [153, 0.22, 0.34], [160, 0.2, 0.3], [178, 0.24, 0.36], [188, 0.2, 0.3], [84, 0.18, 0.26]]) { const e = A / Math.cos((((f - AZ + 22.5 + 360) % 45) - 22.5) * (PI / 180)) + q * 0.75, a = (f * PI) / 180; cali(S, "aps", [Math.sin(a) * e, Math.cos(a) * e], g - 0.05, { R: q, H: h, n: cep ? 60 : 190, L: R.cali, r, boy: 0.07 }); }
-    for (let i = 0; i < (cep ? 60 : 320); i++) { const t = r(), x = 13.5 - t * 14 + (r() - 0.5) * 0.4, y = -4.4 - t * 6.4 + Math.sin(t * 9) * 0.2 + (r() - 0.5) * 0.3; if (Math.sin(t * 40) + r() < 0.4) continue; ot(Y("Ot"), W(x, y, 0), 0.03 + r() ** 2 * 0.1, r, R.ot, 4); }
+    for (const [f, q, h] of [[106, 0.2, 0.38], [139, 0.24, 0.42], [152, 0.16, 0.24], [160, 0.15, 0.22], [178, 0.17, 0.26]]) { const e = A / Math.cos((((f - AZ + 22.5 + 360) % 45) - 22.5) * (PI / 180)) + q * 0.75, a = (f * PI) / 180; cali(S, "aps", [Math.sin(a) * e, Math.cos(a) * e], g - 0.05, { R: q, H: h, n: cep ? 50 : 150, L: R.cali, r, boy: 0.055 }); }
+    { const a = [13.4, -1.9], t = [-0.909, -0.416], n = [0.416, -0.909]; for (let s = 0; s < 9; s++) for (let u = 2 - r() * 0.6; u < 18;) { const bor = s < 2, q = bor ? 0.45 + r() * 0.5 : 0.95, w = bor ? 0.3 : 0.62, d = bor ? s * 0.32 + 0.15 : 0.98 + (s - 2) * 0.64, m = u + q / 2, k = 0.86 + r() * 0.2, x = a[0] + t[0] * m + n[0] * d, y = a[1] + t[1] * m + n[1] * d; u += q; if (Math.hypot(x, y) < 6.6 || y < -16.6) continue; S.kutu("apsTas", [x, y], t, g - 0.12, q - 0.02, w, 0.135, (bor ? [0.27, 0.25, 0.22] : [0.3, 0.3, 0.31]).map((v) => v * k), 0.9); } } // yolun taş bordürü ve ötesindeki plaka döşeme
+    for (let i = 0; i < (cep ? 60 : 320); i++) { const t = r(), x = 11.3 - t * 14.5 + (r() - 0.5) * 0.4, y = -3.0 - t * 6.6 + Math.sin(t * 9) * 0.2 + (r() - 0.5) * 0.3; if (Math.sin(t * 40) + r() < 0.4) continue; ot(Y("Ot"), W(x, y, 0), 0.03 + r() ** 2 * 0.1, r, R.ot, 4); }
   }
   o.yap = () => { const bos = (x, y) => (x > -14 && x < 15 && y > -18 && y < 13) || (hazir(x, y) && x > -22 && y < 20); aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); govde(); perde(); cevre2(); };
   return o;

@@ -1,4 +1,5 @@
 // Bitlis, İhlâsiye Medresesi bahçesi: renkler ve kaplamalar (tamamı çizim). Renk dayanağı: Dosseman'ın Commons'taki serbest lisanslı fotoğrafları.
+import { yaslandir } from "./kumbet-yas.js";
 import * as THREE from "three";
 import { doku, rasgele, tuval } from "./dokular.js";
 import { isle, unutulacak } from "./foto.js";
@@ -13,7 +14,7 @@ export const kar = (c, k) => c.map((v) => v * k), T_ = (L) => L.map((c) => renk(
 export const R = {
   tas: T_(["#8d7a69", "#827060", "#97836f", "#7b6b5d", "#907c6a", "#877564", "#937a67", "#7f6f61"]), kizil: T_(["#977562", "#8d6c5a", "#9e7c68"]), koyu: T_(["#6e6053", "#65584d", "#776759"]),
   sicak: T_(["#967c69", "#8c7463", "#9d826e", "#856e5e", "#9b7a66", "#917968"]), med: T_(["#b9a287", "#ad967d", "#c4ad91", "#a48e77", "#b59b80", "#bfa78b", "#a8937c", "#b79a80"]), medK: T_(["#9a8773", "#8f7d6a", "#a5917c"]), pembe: T_(["#c39a80", "#b98f76", "#caa189"]),
-  kulah: T_(["#7b6259", "#725b53", "#846a60", "#6d5750"]), beyaz: T_(["#d8ccb4", "#cbbea6", "#e0d5c0"]), ic: T_(["#96897b", "#8a7d70", "#a19485", "#7f7368", "#998a7a"]), sari: T_(["#b79f77", "#ac946d", "#c1a982", "#a38b67", "#b59a70"]), pas: T_(["#867664", "#7a6a59", "#8f7e6a", "#80705c"]),
+  kulah: T_(["#7b6259", "#725b53", "#846a60", "#6d5750"]), beyaz: T_(["#d8ccb4", "#cbbea6", "#e0d5c0"]), ic: T_(["#8f897a", "#837d6f", "#9a9484", "#787266", "#928b7b"]), sari: T_(["#b79f77", "#ac946d", "#c1a982", "#a38b67", "#b59a70"]), pas: T_(["#867664", "#7a6a59", "#8f7e6a", "#80705c"]),
   metal: renk("#5c5f64"), doseme: renk("#cfccc7")
 };
 export const ADLAR = ["yildiz", "gecme", "rumi", "ag"], KS = 4;
@@ -33,7 +34,7 @@ export function biMalzeme(cep) {
   if (onb) return onb; const Y = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.94, ...o }), gz = gozenekDoku(), kc = (c, k = cep ? 0.5 : 1) => { if (k === 1) return c; const [y, x] = tuval(c.width * k, c.height * k); x.drawImage(c, 0, 0, y.width, y.height); return y; };
   const [oc, ok] = seritTuval(ADLAR), tas = (o) => isle(Y({ map: gz }), "tas", { uv: [4, 4], guc: 0.75, kabart: 1.1, doy: 0.14, buyut: 0.6, ...o }), silme = () => isle(Y({ map: gz }), "puruzlu", { uv: [4, 4], guc: 0.45, kabart: 0.6, doy: 0.08 });
   return (onb = { ...dogaMalzeme(),
-    biTas: tas(), biSilme: silme(), icBiTas: tas({ kabart: 1.2 }), icBiSilme: silme(), biOyma: Y({ map: doku(kc(oc, 0.75), { tam: true }), bumpMap: doku(kc(ok, 0.75), { renk: false }), bumpScale: 3 }),
+    biTas: yaslandir(tas(), { keskin: 0.6, tane: 0.6, liken: 0.2, iz: 0.36, lk: [0.36, 0.35, 0.31] }), biSilme: yaslandir(silme(), { keskin: 0.6, tane: 0.5, liken: 0.2, iz: 0.2, lk: [0.38, 0.37, 0.33] }), icBiTas: yaslandir(tas({ kabart: 1.2 }), { keskin: 0.45, tane: 0.6, liken: 0.22, iz: 0.4, ton: [0.9, 0.98, 1.02], lk: [0.27, 0.27, 0.24] }), icBiSilme: yaslandir(silme(), { keskin: 0.45, tane: 0.45, liken: 0.18, iz: 0.2, lk: [0.3, 0.28, 0.24] }), biOyma: Y({ map: doku(kc(oc, 0.75), { tam: true }), bumpMap: doku(kc(ok, 0.75), { renk: false }), bumpScale: 3 }),
     biMoloz: isle(Y({ map: doku(kc(moloz())) }), "puruzlu", { uv: [3, 3], guc: 0.5, kabart: 1, doy: 0.1 }), biDoseme: isle(Y({ map: doku(kc(blok(5110, ["#9c9b9a", "#929191", "#a6a4a2", "#8a898a"], { sira: 14, w0: 0.7, w1: 1.1, derz: "#65635f", dg: 3, yas: 0.16 }))), roughness: 0.8 }), "puruzlu", { uv: [4, 4], guc: 0.3, kabart: 0.35, doy: 0.05, dik: false }),
     biCakil: Y({ map: doku(cakil()) }), icBiCakil: Y({ map: doku(cakil()) }), icBiToprak: Y({ map: doku(toprak()) }), biToprak: Y({ map: doku(toprak()) }), icBiOrtu: Y({ map: doku(kc(ortu()), { tekrar: false }), roughness: 0.95 }),
     biCim: Y({ map: doku(cim()) }), biKoyuCam: Y({ color: "#2c343b", roughness: 0.25, metalness: 0.2 }), biKara: Y({ color: "#0d0c0b", roughness: 0.6 }), biDemir: Y({ color: "#2a2624", roughness: 0.55, metalness: 0.4 }), biMetal: Y({ roughness: 0.55, metalness: 0.35 }), biDuz: Y({ roughness: 0.75 }), icBiGun: Y({ color: "#8f98a3", emissive: "#c9d6e6", emissiveIntensity: 0.35 }),

@@ -27,13 +27,13 @@ export function zincirkiran(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y), q = sek(a, b); if (q < 3.3) return !(q > -1 && a > -2.3 && a < 1.9 && b < 2 && b > -3); if (q < A + 0.4) return Math.abs(a) < 0.4 && b > 0; if (icte(mev, x, y) || icte(burc, x, y) || icte(med, x, y) || icte(nig, x, y)) return false; if (b > B0 - 0.3 && b < B0 + 0.4 && a > SB) return false; if (a > SB - 0.2 && a < SB + 0.7 && b > B0 && b < B1) return false; if (a > 7 && a < 7.7 && b < B0) return false; if (Math.abs(b + 6.6) < 0.4 && a < 7.6 && a > -5) return false; return undefined; },
     dolu: [mev, burc, med, nig], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 5 || [mev, burc, med, nig].some((p) => icte(p, ...b.m)),
     alan: [["cim", Q(-5, 12, -12, 14)], ["tasZ", Q(-5, 7.4, -6.6, B0)], ["kaldirimZ", Q(-26, 26, -17, -6.7)], ["tasZ", Q(SA, SB, B1, B1 + 3)]],
-    agac: [["cam", ...P(13, 2.6), 0.9], ["servi", ...P(10.4, -2.4), 0.7], ["cinar", ...P(7.6, 11.4), 0.6], ["servi", ...P(3, -13), 0.8]],
+    agac: [["cam", ...P(13, 2.6), 0.9], ["servi", ...P(10.4, -2.4), 0.7], ["cinar", ...P(7.6, 11.4), 0.6], ["cinar", ...P(-3.4, -8.1), 0.34]],
     bakis: { u: n, e: 0.16, d: 21 }, yuru: [...P(-1.6, 13), ...P(-0.6, 6)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? -0.02 : 0.1; Object.assign(o.bakis, { u: [n[0] + t[0] * s, n[1] + t[1] * s], e: dik ? 0.22 : 0.16, d: dik ? 30 : 24 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(-1.8, 15.5, 0.6), W(-1.7, 13.4, 0.3)], bak: W(0.1, 0, 5.6), ad: "Zincirkıran Mehmed Bey Türbesi", yazi: "Türbe, Yivli Minare’nin üst yanında, eski mevlevîhanenin bitişiğindedir. Kitabesine göre 1377’de yapılmıştır. Sekiz kenarlı gövdesi de piramit külahı da kesme taştandır." },
-    { yol: [W(-1.6, 9, 0.8), W(-0.5, 6.4, 1.8)], bak: W(0, A, 2.9), ad: "Taçkapı", yazi: "Kapıyı geniş, oluklu bir taş çerçeve kuşatır. Kitabenin yazısı doğrulanamadığı için yerine dal bezemesi çizildi. Altında iki gülçe, kapı kemerinde birbirine kırık çizgilerle geçen taşlar vardır." },
+    { yol: [W(-1.6, 9, 0.8), W(-0.5, 6.4, 1.8)], bak: W(0, A, 2.9), ad: "Taçkapı", yazi: "Kapıyı geniş, oluklu bir taş çerçeve kuşatır. İki satırlık Arapça kitabe fotoğraftan iz sürülerek çizildi. Altında iki gülçe, kapı kemerinde birbirine kırık çizgilerle geçen taşlar vardır." },
     { yol: [W(3.6, 6.1, 1.9), W(7.0, 6.1, 1.7)], bak: W(3.1, 2.9, 2.4), ad: "Pencereler ve yüzler", yazi: "Kapı dışındaki yedi yüzde, yere yakın birer demir parmaklıklı pencere bulunur. Duvarların üst kısmına küçük geometrik kabartmalar işlenmiştir." },
     { yol: [W(8.6, -9.5, 3.2), W(5.2, -11.6, 3.4)], bak: W(0, 0, 7.4), ad: "Taş külah", yazi: "Selçuklu kümbetlerini andıran külah, saçak silmesinden başlar ve sekiz yüz hâlinde tepede birleşir. Kuzeyde, caddenin karşı ucunda surların Kalekapısı burcu durur." },
     { yol: [W(0, 6.2, 1.75), W(0.05, 4.5, 1.7), W(1.0, 2.95, 2.0)], bak: W(-1.0, -1.3, 0.95), ad: "Türbenin içi", yazi: "Dıştan sekizgen olan yapının içi tek kubbeyle örtülüdür. Duvarlar sıvalı, zemin kare tuğladır. Alçak setlerin üstünde, yeşil örtülü üç sanduka yan yana durur." },
@@ -41,14 +41,14 @@ export function zincirkiran(S) {
   ];
   o.insan = () => [[...P(2.3, 6.0), g, P(0, 3), "dua", cep ? "ceketli" : "amca", 1]];
   const T = takim(S, "zk", { r, L: R.tas, dz: R.derz }), { Y, sec, pano, yanlar, kutu, moloz } = T, yuz = (k, a = A) => duzM(C, AZ + (k * PI) / 4, a, g);
-  const nem = (u, h) => (1 - 0.2 * Math.exp(-Math.max(0, h) / 0.45)) * (0.97 + 0.05 * Math.sin(u * 1.9 + h) * Math.sin(h * 1.6 - u)) * (0.9 + 0.1 * Math.min(1, Math.max(0, (HS - h) / 0.6))), tk = (z = r, k = 1) => { const q = z(); return kar(q < 0.09 ? sec(R.gri, z) : q < 0.115 ? sec(R.sicak, z) : sec(R.tas, z), (0.95 + z() * 0.08) * k); };
-  const org = (M, H, U, delik = [], k = 1) => tasDuvar(Y("Tas"), M, H, U, { r, en: [0.42, 0.95], g: 0.0026, gu: 0.0024, dd: 0.007, delik, derz: R.derz, kal: () => (r() - 0.5) * 0.007, renk: (_, z, u, h) => tk(z, k * nem(u, h)) });
+  const nem = (u, h) => (1 - 0.2 * Math.exp(-Math.max(0, h) / 0.45)) * (0.97 + 0.05 * Math.sin(u * 1.9 + h) * Math.sin(h * 1.6 - u)) * (0.86 + 0.14 * Math.min(1, Math.max(0, (HS - h) / 0.7))) * (0.95 + 0.06 * Math.sin(u * 0.9 + 2) * Math.sin(h * 0.8 + u * 0.4)), tk = (z = r, k = 1) => { const q = z(); return kar(q < 0.1 ? sec(R.gri, z) : q < 0.15 ? sec(R.sicak, z) : sec(R.tas, z), (0.88 + z() * 0.17) * k); };
+  const org = (M, H, U, delik = [], k = 1) => tasDuvar(Y("Tas"), M, H, U, { r, en: [0.34, 0.9], g: 0.0036, gu: 0.0033, dd: 0.009, delik, derz: R.derz, kal: () => (r() - 0.5) * 0.012, renk: (_, z, u, h) => tk(z, k * nem(u, h)) });
   const halka8 = (L, c) => { for (let k = 0; k < 8; k++) for (let j = 1; j < L.length; j++) { const [a0, h0] = L[j - 1], [a1, h1, f = 1] = L[j], M0 = yuz(k, a0), M1 = yuz(k, a1), m = 4; for (let i = 0; i < m; i++) { const s = -1 + (2 * i) / m, q = -1 + (2 * (i + 1)) / m, e0 = a0 * T8, e1 = a1 * T8, z = r(); Y("Duz").dort(M0(s * e0, h0), M0(q * e0, h0), M1(q * e1, h1), M1(s * e1, h1), [z, j * 0.05, z + 0.24, j * 0.05, z + 0.24, j * 0.05 + 0.03, z, j * 0.05 + 0.03], kar(c, f * (0.96 + r() * 0.06))); } } };
 
   function govde() {
     const wx = 0.4, y0 = 0.28, y1 = 1.86;
     halka8([[A + 0.14, -0.7], [A + 0.14, 0.02, 0.72], [A, 0.05, 0.95]], R.taban[0]);
-    for (let k = 0; k < 8; k++) { const M = yuz(k), kd = k === 0; org(M, sirala(0.02, HS, cep ? 0.4 : 0.3), () => [-E, E], kd ? [{ u0: -1.45, u1: 1.45, alt: -1, ust: () => 4.55 }] : [{ u0: -wx, u1: wx, alt: y0, ust: () => y1 }, { u0: -0.78, u1: 0.78, alt: y1, ust: () => y1 + 0.3 }]);
+    for (let k = 0; k < 8; k++) { const M = yuz(k), kd = k === 0; org(M, sirala(0.02, HS, cep ? 0.4 : 0.27), () => [-E, E], kd ? [{ u0: -1.45, u1: 1.45, alt: -1, ust: () => 4.55 }] : [{ u0: -wx, u1: wx, alt: y0, ust: () => y1 }, { u0: -0.78, u1: 0.78, alt: y1, ust: () => y1 + 0.3 }]);
       if (kd) { kapi(M); boss(M); continue; }
       // Pencere: tek parça lento, derin yan yüzler, lokmalı demir
       kutu("zkTas", M, 0, y1 + 0.003, 1.55, 0.294, -0.05, 0.004, tk(r, 0.97)); const p = [[-wx, y0], [-wx, y1], [wx, y1], [wx, y0], [-wx, y0]]; yanlar("zkDuz", M, p, 0, -0.42, kar(R.silme, 0.78)); pano("zkCam", M, D4(-wx, wx, y0, y1), -0.4);
@@ -58,7 +58,7 @@ export function zincirkiran(S) {
     halka8([[A, HS - 0.01], [A + 0.05, HS + 0.01, 0.7], [A + 0.08, HS + 0.06, 1], [A + 0.05, HS + 0.11, 0.8], [A + 0.05, HS + 0.13, 0.55], [A + 0.12, HS + 0.16, 0.8], [A + 0.16, HS + 0.23, 1.02], [A + 0.12, HS + 0.29, 0.85], [A + 0.14, HS + 0.31, 0.55], [A + 0.24, HS + 0.34, 0.75], [KA, HS + 0.39, 0.9], [KA, HT, 1.04]], R.silme);
     // Külah: sekiz üçgen yüz, taş taş
     const L = Math.hypot(KA, HP - HT), sx = KA / L, sy = (HP - HT) / L, KT = R.tas.map((c) => kar(c, 0.97)); for (let k = 0; k < 8; k++) { const f = AZ + (k * PI) / 4, d = [Math.sin(f), Math.cos(f)], e = [-d[1], d[0]], M = (u, s, z = 0) => { const q = KA - s * sx + z * sy; return [C[0] + d[0] * q + e[0] * u, C[1] + d[1] * q + e[1] * u, g + HT + s * sy + z * sx]; }, fz = r() * 6;
-      tasDuvar(Y("Tas"), M, sirala(0, L - 0.12, cep ? 0.42 : 0.31), (s) => { const w = (KA - s * sx) * T8; return [-w, w]; }, { r, en: [0.4, 0.95], g: 0.0026, gu: 0.0024, dd: 0.007, derz: kar(R.derz, 1.05), kal: () => (r() - 0.5) * 0.012, renk: (_, z, u, s) => { const p = 0.5 + 0.5 * Math.sin(u * 1.5 + fz) * Math.sin(s * 0.9 + fz * 2); return kar(z() < 0.05 + 0.2 * p ? sec(R.gri, z) : sec(KT, z), 0.95 + z() * 0.09); } });
+      tasDuvar(Y("Tas"), M, sirala(0, L - 0.12, cep ? 0.42 : 0.31), (s) => { const w = (KA - s * sx) * T8; return [-w, w]; }, { r, en: [0.4, 0.95], g: 0.0026, gu: 0.0024, dd: 0.007, derz: kar(R.derz, 1.05), kal: () => (r() - 0.5) * 0.012, renk: (_, z, u, s) => { const p = 0.5 + 0.5 * Math.sin(u * 1.5 + fz) * Math.sin(s * 0.9 + fz * 2); return kar(z() < 0.05 + 0.2 * p ? sec(R.gri, z) : sec(KT, z), 0.87 + z() * 0.18); } });
       if (!cep) for (let i = 0; i < 4; i++) { const s = 0.4 + r() * 6, u = (r() - 0.5) * 1.7 * (KA - s * sx) * T8; ot(Y("Ot"), M(u, s, 0.01), 0.06 + r() * 0.1, r, R.ot, 4); } }
     S.torna("zkDuz", C, [[0.13, g + HP - 0.2], [0.1, g + HP - 0.04], [0.05, g + HP + 0.04], [0.004, g + HP + 0.06]], 8, R.silme);
   }
@@ -82,8 +82,9 @@ export function zincirkiran(S) {
     // Ahşap kapı, önünde demir kafes
     yanlar("zkDuz", N, ic, 0.002, -0.3, kar(R.silme, 0.72)); pano("zkAhsap", N, ic, -0.28, R.ahsap); const tp = yayF(wk, ar, ya, -0.12), c = kar(R.ahsap, 0.45), a = 0.125; for (let i = -4; i <= 4; i++) cubuk(S, "zkDemir", N(i * a, 0.13, -0.24), N(i * a, tp(i * a) - 0.02, -0.24), 0.011, c, 5); for (let j = 1; j < 18; j++) { const h = 0.12 + j * a; let q = 0.58; while (q > 0.05 && tp(q) < h + 0.02) q -= 0.02; if (tp(0) > h + 0.03) cubuk(S, "zkDemir", N(-q, h, -0.235), N(q, h, -0.235), 0.011, c, 5); } kutu("zkAhsap", N, 0, 0.12, 0.06, 2.3, -0.28, -0.22, kar(R.ahsap, 0.8)); kutu("zkDemir", N, 0.06, 1.12, 0.03, 0.16, -0.22, -0.18, [0.6, 0.56, 0.48]);
     kutu("zkDuz", M, 0, -0.1, 2.3, 0.23, -0.5, 0.16, kar(R.basamak[2], 0.95)); kutu("zkTas", M, 0, -0.4, 3.2, 0.42, -0.1, 0.5, R.taban[1]);
+    if (!cep) for (const [u, h, k] of [[-0.94, 4.56, 7], [0.02, 4.42, 8], [1.36, 3.98, 6], [-1.02, 3.32, 9], [-0.98, 3.16, 6]]) for (let i = 0; i < k; i++) ot(Y("Ot"), M(u + (r() - 0.5) * 0.14, h + (r() - 0.5) * 0.08, 0.05), 0.07 + r() * 0.1, r, R.ot, 4); // derzlerde biten otlar
     // Tanıtım levhası: başlığı fotoğraftaki gibi
-    { const Z = duzM(P(-2.55, A + 0.55), AZ, 0, g); for (const s of [-1, 1]) cubuk(S, "zkDemir", Z(s * 0.36, -0.1), Z(s * 0.36, 1.86), 0.03, R.levha, 7); cubuk(S, "zkDemir", Z(-0.36, 1.86), Z(0.36, 1.86), 0.03, R.levha, 7); pano("zkLevha", Z, D4(-0.31, 0.31, 1.16, 1.76), 0.012, [1, 1, 1], (u, h) => [(u + 0.31) / 0.62, (h - 1.16) / 0.6]); kutu("zkDemir", Z, 0, 1.15, 0.64, 0.62, -0.02, 0.008, R.levha); }
+    { const Z = duzM(P(-2.55, A + 0.55), AZ, 0, g); for (const s of [-1, 1]) cubuk(S, "zkDemir", Z(s * 0.25, -0.1), Z(s * 0.25, 1.86), 0.022, R.levha, 7); cubuk(S, "zkDemir", Z(-0.25, 1.86), Z(0.25, 1.86), 0.022, R.levha, 7); pano("zkLevha", Z, D4(-0.215, 0.215, 1.36, 1.775), 0.012, [0.72, 0.72, 0.74], (u, h) => [(u + 0.215) / 0.43, (h - 1.36) / 0.415]); kutu("zkDemir", Z, 0, 1.35, 0.45, 0.435, -0.02, 0.008, R.levha); }
   }
   const korkuluk = (p, q, z, H = 1.05) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), at = (s, h) => [p[0] + ((q[0] - p[0]) * s) / l, p[1] + ((q[1] - p[1]) * s) / l, z + h], n1 = Math.round(l / (cep ? 0.3 : 0.15)); for (const h of [0.14, H - 0.12]) cubuk(S, "zkDemir", at(0, h), at(l, h), 0.016, R.beyazDemir, 5); for (let i = 0; i <= n1; i++) { const d = i % 14 === 0; cubuk(S, "zkDemir", at((i * l) / n1, 0), at((i * l) / n1, d ? H + 0.06 : H), d ? 0.026 : 0.0085, R.beyazDemir, d ? 6 : 4); } };
   function cevre() {
@@ -97,7 +98,7 @@ export function zincirkiran(S) {
     mol(dz(B0 + 0.2, 1), AS - 0.4, 0.04, SB + 0.4, 7.5); S.kutu("zkDuz", P((SB + 7.9) / 2, B0), t, g + 0.0, 7.5 - SB, 0.5, 0.12, R.basamak[1]); korkuluk(P(SB + 0.5, B0), P(7.4, B0), g + 0.12);
     mol(dy(7.45, 1), AS - 0.6, 0.04, -B0, 6.7); mol(dy(7.35, -1), -0.1, CD * 0.7 + 0.1, -6.6, 0.5); S.kutu("zkDuz", P(7.4, -3), n, g + CD * 0.7 - 0.02, 7.2, 0.42, 0.12, R.basamak[0]); S.kutu("zkDuz", P(7.4, 3.5), n, g, 6, 0.42, 0.12, R.basamak[0]); korkuluk(P(7.4, -6.6), P(7.4, 0.6), g + CD * 0.7 + 0.1); korkuluk(P(7.4, 0.6), P(7.4, B0), g + 0.12);
     mol(dz(-6.55, 1), -0.1, CD + 0.04, -5.2, 7.4); S.kutu("zkDuz", P(1.1, -6.72), t, g + CD - 0.02, 12.8, 0.42, 0.12, R.basamak[2]); korkuluk(P(-5.2, -6.72), P(7.4, -6.72), g + CD + 0.1);
-    for (let i = 0; i < (cep ? 20 : 90); i++) { const a = 1.8 + r() * 5.4, b = B0 + 0.6 + r() * 5; ot(Y("Ot"), W(a, b, AS), 0.1 + r() * 0.2, r, R.ot, 5); } if (!cep) for (const [a, b] of [[-1.9, 5.5], [2.0, 5.5], [2.5, 5.2], [-3.2, 4.9], [3.2, 4.8]]) for (let i = 0; i < 5; i++) ot(Y("Ot"), W(a + r() * 0.4, b + r() * 0.3, 0), 0.24 + r() * 0.3, r, R.ot, 5);
+    for (let i = 0; i < (cep ? 20 : 90); i++) { const a = 1.8 + r() * 5.4, b = B0 + 0.6 + r() * 5; ot(Y("Ot"), W(a, b, AS), 0.1 + r() * 0.2, r, R.ot, 5); } if (!cep) for (const [a, b] of [[-1.9, 5.5], [2.0, 5.5], [2.5, 5.2], [-3.2, 4.9], [3.2, 4.8], [-2.9, 5.2], [-1.6, 5.3], [2.9, 5.0]]) for (let i = 0; i < 9; i++) ot(Y("Ot"), W(a + r() * 0.5, b + r() * 0.3, 0), 0.24 + r() * 0.5, r, R.ot, 6);
   }
   // Mevlevîhane: beyaz badanalı kütle, alaturka kiremit; Kalekapısı burcu: kaba kesme taş
   function komsu() {

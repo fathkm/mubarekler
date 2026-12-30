@@ -159,7 +159,7 @@ export function bitlisIhlasiye(S, odak) {
   o.nok = { s_, z_, b_, v_ };
   const medDur = { yol: [W(-3, 21, 2.0), W(-1.5, 22.5, 1.8)], bak: W(3.2, 31, 3.6), ad: "İhlâsiye Medresesi", yazi: "Tabelasında 1216'da Selçuklular eliyle kurulduğu, 1589'da Bitlis hâkimi V. Şerefhan'ın onarttığı yazar. Taç kapısı, yuvarlak köşe kuleleri ve külahlı ayaklarıyla bahçenin kuzeyini kapatır." };
   o.ziyaret = () => [
-    { yol: [W(-1.5, -5.6, 3.2), W(-3.6, -3.4, 1.9)], bak: s_(0, 0, 3.6), ad: "II. Şerefhan Türbesi", yazi: "Bitlis'i yöneten Şerefhanlar ailesinden II. Şerefhan'a verilir. Tabelasında vefatı 1421 diye geçer. Kitabesi yoktur; yapının 15. yüzyılın ikinci yarısında kurulduğu söylenir." },
+    { yol: [W(-9.4, -4.9, 3.0), W(-10.4, -4.3, 1.9)], bak: s_(0, 0, 3.4), ad: "II. Şerefhan Türbesi", yazi: "Bitlis'i yöneten Şerefhanlar ailesinden II. Şerefhan'a verilir. Tabelasında vefatı 1421 diye geçer. Kitabesi yoktur; yapının 15. yüzyılın ikinci yarısında kurulduğu söylenir." },
     { yol: [s_(4.6, -4.6, 1.5), s_(4.9, -3.2, 1.3)], bak: s_(2.3, -2.3, 0.8), ad: "Köşe piramitleri", yazi: "Dıştan sekizgendir. Kare tabanın köşeleri küçük taş piramitlerle sekizgene bağlanır. Üstünü iri kesme taştan sivri bir külah örter." },
     { yol: [s_(4.4, 0.3, 0.95), s_(3.2, 0.28, 0.72), s_(2.2, 0.26, 0.85), s_(1.35, 0.1, 1.3)], bak: s_(-1.6, 0.15, 0.55), ad: "Türbenin içi", yazi: "Dört geniş sivri kemerin taşıdığı küçük, kubbeli bir oda. Çakıl serili zeminde taş bir çerçevenin içinde alçak mezar taşları sıralanır." },
     { yol: [s_(1.1, -0.9, 1.15), s_(0.9, -1.0, 0.95)], bak: s_(-0.3, 0.35, 3.9), ad: "Kubbe", yazi: "Halka halka örülmüş taş kubbe eski islerle kararmıştır. Dibini yuvarlak bir silme dolanır." }, medDur
@@ -188,7 +188,7 @@ export const BI_ODAK = {
       { yol: [w(-3, 21, 2.0), w(-1.5, 22.5, 1.8)], bak: w(3.2, 31, 3.6), ad: "İhlâsiye Medresesi", yazi: "Türbenin hemen kuzeyindeki medrese. Tabelasına göre 1216'da kuruldu, 1589'da V. Şerefhan onarttı." }
     ] }; },
   "veli-semseddin-han": (o) => { const { v_ } = o.nok, { P, MV } = o; return {
-    odakta: "veli", merkez: P(...MV.at(1.5, -3)), yari: 8, on: MV.n, tepe: VEL.H, T: (a, b) => P(...MV.at(a, -b)), bakis: { u: [0.38, -0.92], e: 0.12, d: 17 }, yuru: [...P(-24, 22), ...P(-28.5, 31)], icMerkez: P(...MV.at(2.5, -3)),
+    odakta: "veli", merkez: P(...MV.at(1.5, -3)), yari: 8, on: MV.n, tepe: VEL.H, T: (a, b) => P(...MV.at(a, -b)), yayDar: [-3, 5], bakis: { u: [0.883, -0.46], e: 0.12, d: 17 }, yuru: [...P(-24, 22), ...P(-28.5, 31)], icMerkez: P(...MV.at(2.5, -3)),
     ziyaret: () => [
       { yol: [v_(11, 9.5, 3.4), v_(8.0, 7.5, 1.9)], bak: v_(2.4, -1, 3.0), ad: "Veli Şemseddin Türbesi", yazi: "Medresenin batısında, büyük kemeriyle bahçeye açılan bir eyvan. Tabelasında 1421 tarihi yazar." },
       { yol: [v_(3.6, 4.6, 2.1), v_(2.9, 1.6, 2.6), v_(2.6, -0.6, 2.95)], bak: v_(2.4, -4.0, 1.9), ad: "Eyvanın içi", yazi: "Yükseltilmiş taş zeminde, içleri toprak dolu üç açık mezar vardır. Üstünü sivri bir beşik tonoz örter." },

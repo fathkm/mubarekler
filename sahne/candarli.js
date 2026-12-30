@@ -5,7 +5,7 @@ import { renk, ccw } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { yuz } from "./bursa-ortak.js";
-import { ag } from "./uc-kumbetler-orgu.js";
+import { ag, tasDuvar } from "./uc-kumbetler-orgu.js";
 import { cokGur } from "./halime-hatun-doga.js";
 import { orgu } from "./lala-sahin.js";
 import { cnMalzeme } from "./candarli-doku.js";
@@ -13,7 +13,7 @@ import { cnIc, cnCanli } from "./candarli-ic.js";
 import { cnCevre } from "./candarli-cevre.js";
 
 const PI = Math.PI, T_ = (L) => L.map((c) => renk(c)), kar = (c, k) => c.map((v) => v * k);
-export const TAS = T_(["#b89c78", "#c6aa84", "#a98f6e", "#c2a37a", "#b0946e", "#cfb691", "#9b8d74", "#bd9468"]), TUG = T_(["#b07562", "#a26552", "#bd8671", "#985a49", "#c4937d", "#a96e5a"]), HARC = renk("#dcc09e"), KIR = T_(["#6b2f2b", "#592a2a", "#7a3a31", "#47302f", "#3d3435", "#86463a", "#643034"]), AHS = renk("#6d655b"), MER = renk("#d9d4c8");
+export const TAS = T_(["#a28a72", "#b49c82", "#8e7c69", "#a8906f", "#877a6c", "#bfa88c", "#78706a", "#a98a68"]), TUG = T_(["#b28572", "#a47463", "#bd9480", "#996757", "#c4a08c", "#ab7c69"]), HARC = renk("#d6c2a9"), KIR = T_(["#5f4646", "#4f4346", "#6e4b47", "#453e43", "#574a4d", "#7d4f49", "#50484d"]), AHS = renk("#6d655b"), MER = renk("#d9d4c8");
 // B: batı odası, D: doğu odası; iç yüzler IB, ID. Kapı KP, odalar arası geçit GC
 export const CN = { B: [-7.4, 1.8, -4.4, 4.8], D: [1.8, 8.2, -4.1, 2.3], IB: [-6.45, 0.85, -3.45, 3.85], ID: [2.65, 7.35, -3.25, 1.45], KP: [-0.6, 0.45, 1.95], GC: [-1.2, 0.42, 1.8], HB: 5.4, HD: 5.0, PEN: [-4.35, 0.5, 0.7, 2.25], KIC: 0.05 };
 const c2 = (L) => [(L[0] + L[1]) / 2, (L[2] + L[3]) / 2];
@@ -44,7 +44,9 @@ export function candarli(S) {
 
   /* ================= Örgü araçları ================= */
   const r = rasgele(1387), sec = (L, k = 1) => kar(L[(r() * L.length) | 0], k * (0.86 + r() * 0.26)), sira = (tohum, h0, h1) => { const q = rasgele(tohum), L = []; let h = h0; while (h < h1) { const t = 0.165 * (0.85 + q() * 0.4); L.push([h, h + t, 1]); h += t; const n = q() < 0.2 ? 3 : q() < 0.7 ? 2 : 1; for (let i = 0; i < n; i++) { L.push([h, h + 0.055, 0]); h += 0.055; } } return L; };
-  const LB = sira(3, -0.5, 8.5), LD = sira(8, -0.5, 7), Fk = (x0, y0, x1, y1) => { const F = yuz(S, [x0, y0], [x1, y1], G); F.M = (u, h, d = 0) => F.V(u, h, d); F.K = (z) => (u, h, d = 0) => F.V(u, h, d + z); return F; }, org = (M, L, h0, h1, U, delik = [], ton = 1) => orgu(S, M, L, h0, h1, U, { delik, r, ton, tas: TAS, tugla: TUG, en: [0.15, 0.4], kir: 0.3, ad: "cnTas" });
+  const LB = sira(3, -0.5, 8.5), LD = sira(8, -0.5, 7), Fk = (x0, y0, x1, y1) => { const F = yuz(S, [x0, y0], [x1, y1], G); F.M = (u, h, d = 0) => F.V(u, h, d); F.K = (z) => (u, h, d = 0) => F.V(u, h, d + z); return F; }, orgD = (M, L, h0, h1, U, delik = [], ton = 1) => orgu(S, M, L, h0, h1, U, { delik, r, ton, tas: TAS, tugla: TUG, en: [0.15, 0.4], kir: 0.3, ad: "cnTas" });
+  // Moloz duvar: taşlar dokuda, yüzey 0,5 m'lik düz şeritler; kasnaklar tek tek taşlı düzgün örgü (orgD)
+  const org = (M, L, h0, h1, U, delik = [], ton = 1) => { const H = [h0]; for (let h = Math.ceil((h0 + 0.05) * 2) / 2; h < h1 - 0.02; h += 0.5) H.push(h); H.push(h1); tasDuvar(S.b("cnDuvar"), M, H, U, { delik, r: () => 0, en: [0.8, 0.8], g: 0, gu: 0, dd: 0.03, renk: (j, z, u, h) => kar([1, 1, 1], ton * (1 - 0.2 * Math.max(0, 1 - (h + 0.3) / 1.1))) }); };
   // Hafif sivri kemer: k = yükseklik / yarı genişlik
   const kemer = (x, y, a, k) => { const c = (a * (k * k - 1)) / 2, R = a + c, tepe = Math.acos(c / R); return { x, y, a, c, R, tepe, ust: (u) => y + Math.sqrt(Math.max(0, R * R - (Math.abs(u - x) + c) ** 2)), nok: (s, t, e = 0) => [x + s * ((R + e) * Math.cos(t) - c), y + (R + e) * Math.sin(t)], delik: (alt = -9) => ({ u0: x - a, u1: x + a, alt, ust: (u) => y + Math.sqrt(Math.max(0, R * R - (Math.abs(u - x) + c) ** 2)) }) }; };
   // Kemer halkası: iri taş bloklar, aralarında ikişer üçer tuğla
@@ -66,7 +68,7 @@ export function candarli(S) {
   const cokg = (c, n, ap, faz) => Array.from({ length: n }, (_, i) => { const t = faz + (i * 2 * PI) / n, R = ap / Math.cos(PI / n); return [c[0] + R * Math.cos(t), c[1] + R * Math.sin(t)]; });
   o.arac = { sec, kemer, r };
   // Ahşap lentolu, iç yüzü sıvalı dikdörtgen açıklık
-  function pencere(F, x, a, y0, y1, dip, z = 0) { const c = renk("#d3bda2"), q = 0.1; for (const [p, s] of [[[x - a, y0], [x - a, y1]], [[x + a, y0], [x + a, y1]], [[x - a, y1], [x + a, y1]], [[x - a, y0], [x + a, y0]]]) { const e = (t) => [t[0] + Math.sign(t[0] - x) * q, t[1]]; S.b("cnDuz").dort(F.V(...p, z), F.V(...s, z), F.V(...e(s), -dip), F.V(...e(p), -dip), [0, 0, 1, 0, 1, 1, 0, 1], kar(c, p[1] === y1 && s[1] === y1 ? 0.75 : 1)); } F.kutu("cnAhsap", x + 0.05, y1, z - 0.07, 2 * a + 1.25, 0.1, 0.2, AHS); F.kutu("cnAhsap", x, y1 + 0.004, z - 0.3, 2 * a + 0.5, 0.09, 0.3, kar(AHS, 0.7)); }
+  function pencere(F, x, a, y0, y1, dip, z = 0) { const c = renk("#dcc7a4"), q = 0.1; for (const [p, s] of [[[x - a, y0], [x - a, y1]], [[x + a, y0], [x + a, y1]], [[x - a, y1], [x + a, y1]], [[x - a, y0], [x + a, y0]]]) { const e = (t) => [t[0] + Math.sign(t[0] - x) * q, t[1]]; S.b("cnDuz").dort(F.V(...p, z), F.V(...s, z), F.V(...e(s), -dip), F.V(...e(p), -dip), [0, 0, 1, 0, 1, 1, 0, 1], kar(c, p[1] === y1 && s[1] === y1 ? 0.75 : 1)); } F.kutu("cnAhsap", x + 0.05, y1, z - 0.07, 2 * a + 1.25, 0.1, 0.2, AHS); F.kutu("cnAhsap", x, y1 + 0.004, z - 0.3, 2 * a + 0.5, 0.09, 0.3, kar(AHS, 0.7)); }
 
   /* ================= Batı odası ================= */
   function bati() {
@@ -89,16 +91,18 @@ export function candarli(S) {
     // Saçak, kiremit etek, kasnak ve kubbe
     const Q = [[B[0], B[2] - z], [B[1], B[2] - z], [B[1], B[3]], [B[0], B[3]]]; let t = 0; Q.forEach((a, i) => { const b = Q[(i + 1) % 4], F = Fk(...a, ...b); t = kirpi(F, HB); }); const y1 = HB + 0.4, y2 = HB + 0.86, AP = 3.85, K = cokg(MB, 8, AP, PI / 8);
     Q.forEach((a, i) => { const b = Q[(i + 1) % 4], n = [(b[1] - a[1]) / Math.hypot(b[0] - a[0], b[1] - a[1]), -(b[0] - a[0]) / Math.hypot(b[0] - a[0], b[1] - a[1])], d = [-n[1], n[0]], e = t + 0.05, A = [a[0] + (n[0] - d[0]) * e, a[1] + (n[1] - d[1]) * e, G + y1], C = [b[0] + (n[0] + d[0]) * e, b[1] + (n[1] + d[1]) * e, G + y1], ic = 1.15, A2 = [A[0] - (n[0] - d[0]) * ic, A[1] - (n[1] - d[1]) * ic, G + y2], C2 = [C[0] - (n[0] + d[0]) * ic, C[1] - (n[1] + d[1]) * ic, G + y2], l2 = Math.hypot(C[0] - A[0], C[1] - A[1]); kiremit(duzP(A, C, C2, A2), () => l2, 1.24); S.b("cnTas").dort(A, C, C2, A2, [0, 0, 2, 0, 2, 0.3, 0, 0.3], kar(KIR[3], 0.7)); });
-    S.b("cnKiremit").duz(Q.map(([x, y]) => [MB[0] + (x - MB[0]) * 0.86, MB[1] + (y - MB[1]) * 0.86]), null, G + y2 - 0.02, KIR[3]); const HK = y2 + 0.95; K.forEach((a, i) => { const b = K[(i + 1) % 8], F = Fk(...a, ...b), pen = i % 2 === 1 && i !== 5, q = kemer(0, y2 + 0.42, 0.2, 1.25); org(F.M, LB, y2 - 0.2, HK, () => [-F.l / 2, F.l / 2], pen ? [q.delik(y2 + 0.12)] : []); if (pen) { karin(F, q, y2 + 0.12, -0.6, 0, 0.8, "cnDuz", renk("#cdb79c")); halka(F, q, 0.14, 0, 0.012); } kirpi(F, HK, 0.42, 2); }); o.kas = { y0: y2 + 0.12, y1: y2 + 0.42 };
+    // Etek ile kasnak arasını kapatan köşeler (içerinin üstü açık kalır)
+    { const a = 3.98, b = 1.5, d = (L) => S.b("cnKiremit").duz(ccw(L.map(([p, q]) => [MB[0] + p, MB[1] + q])), null, G + y2 - 0.02, KIR[3]); for (const p of [-1, 1]) { for (const q of [-1, 1]) d([[p * a, q * a], [p * a, q * b], [p * b, q * a]]); d([[p * 3.78, -b], [p * a, -b], [p * a, b], [p * 3.78, b]]); d([[-b, p * 3.78], [-b, p * a], [b, p * a], [b, p * 3.78]]); } }
+    const HK = y2 + 0.95; K.forEach((a, i) => { const b = K[(i + 1) % 8], F = Fk(...a, ...b), pen = i % 2 === 1 && i !== 5, q = kemer(0, y2 + 0.42, 0.2, 1.25); orgD(F.M, LB, y2 - 0.2, HK, () => [-F.l / 2, F.l / 2], pen ? [q.delik(y2 + 0.12)] : []); if (pen) { karin(F, q, y2 + 0.12, -0.6, 0, 0.8, "cnDuz", renk("#cdb79c")); halka(F, q, 0.14, 0, 0.012); } kirpi(F, HK, 0.42, 2); }); o.kas = { y0: y2 + 0.12, y1: y2 + 0.42 };
     kubbe(MB, HK + 0.36, AP + 0.52, 2.2); S.torna("cnKiremit", MB, [[0.02, G + HK + 2.62], [0.12, G + HK + 2.6], [0.2, G + HK + 2.5]], 12, KIR[0]); o.tepeB = HK + 2.6;
   }
 
   /* ================= Doğu odası ================= */
   function dogu() {
-    const A = (D[1] - D[0]) / 2, YP = 2.75, YT = 4.05, m = 0.268 * A, K = cokg(MD, 12, A, -PI / 12), W = (h) => (h < YP ? A : h < YT ? A + ((m - A) * (h - YP)) / (YT - YP) : m), pn = { x: 0.7, a: 0.48, y0: 0.5, y1: 2.0 };
+    const A = (D[1] - D[0]) / 2, YP = 2.75, YT = 4.05, m = 0.268 * A, K = cokg(MD, 12, A, -PI / 12), W = (h) => (h < YP ? A : h < YT ? A + ((m - A) * (h - YP)) / (YT - YP) : m), pn = { x: 0.62, a: 0.48, y0: 0.5, y1: 2.0 };
     const yzl = [[Fk(D[1], D[2], D[1], D[3]), 1], [Fk(D[0], D[2], D[1], D[2]), 1], [Fk(D[1], D[3], D[0], D[3]), 0], [Fk(D[0], D[3], D[0], D[2]), 2]];
     for (const [F, p] of yzl) { if (p === 2) { org(F.M, LD, 3.9, HD, (h) => [-W(h), W(h)]); continue; } org(F.M, LD, -0.4, HD, (h) => [-W(h), W(h)], p ? [{ u0: pn.x - pn.a, u1: pn.x + pn.a, alt: pn.y0, ust: () => pn.y1 }] : []); if (p) { pencere(F, pn.x, pn.a, pn.y0, pn.y1, 0.85); halka(F, kemer(pn.x, pn.y1 + 0.13, 0.42, 1.0), 0.24, 0, 0.022); } }
-    for (let i = 0; i < 12; i++) { if (i % 3 === 0) { kirpi(Fk(...K[i], ...K[(i + 1) % 12]), HD, 0.27, 2); continue; } const F = Fk(...K[i], ...K[(i + 1) % 12]); org(F.M, LD, YT - 0.2, HD, () => [-F.l / 2, F.l / 2]); kirpi(F, HD, 0.27, 2); }
+    for (let i = 0; i < 12; i++) { if (i % 3 === 0) { kirpi(Fk(...K[i], ...K[(i + 1) % 12]), HD, 0.27, 2); continue; } const F = Fk(...K[i], ...K[(i + 1) % 12]); orgD(F.M, LD, YT - 0.2, HD, () => [-F.l / 2, F.l / 2]); kirpi(F, HD, 0.27, 2); }
     // Köşe pahları: kiremit kaplı üçgen eğimler
     for (const [sx, sy] of [[1, -1], [1, 1], [-1, -1], [-1, 1]]) { const p = (a, b, h) => [MD[0] + sx * a, MD[1] + sy * b, G + h], C = p(A + 0.1, A + 0.1, YP - 0.02), E1 = p(A + 0.1, m, YT), E2 = p(m, A + 0.1, YT), O = p(0.732 * A, 0.732 * A, YT + 0.22); for (const [e, y] of [[E1, 0], [E2, 1]]) { const P = (u, v, d) => { const a = C.map((c, i) => c + (e[i] - c) * v), b = C.map((c, i) => c + (O[i] - c) * v), q = y ? 1 - u : u; return a.map((c, i) => c + (b[i] - c) * q + (i === 2 ? d : 0)); }, L = Math.hypot(e[0] - C[0], e[1] - C[1], e[2] - C[2]), gen = Math.hypot(e[0] - O[0], e[1] - O[1]); kiremit(P, (v) => Math.max(0.12, gen * v), L); S.b("cnTas").dort(C, e, O, O, [0, 0, 0.3, 0, 0.3, 0.3, 0, 0.3], kar(KIR[3], 0.7)); }
       for (const [e, n] of [[E1, [sx, 0]], [E2, [0, sy]]]) { const q = [n[0] * 0.02, n[1] * 0.02]; for (let i = 0; i < 9; i++) { const f = (t) => [C[0] + (e[0] - C[0]) * t + q[0], C[1] + (e[1] - C[1]) * t + q[1], C[2] + (e[2] - C[2]) * t - 0.05]; cubuk(S, "cnTas", f(i / 9 + 0.01), f((i + 1) / 9 - 0.01), 0.045, sec(TUG, 0.85), 4); } } }
