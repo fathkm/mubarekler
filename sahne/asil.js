@@ -158,6 +158,36 @@ const HEPSI = {
   "guzelce-ali-pasa": ["guzelce-ali", "guzelceAliPasa"], "ferhad-pasa": ["ferhad-pasa", "ferhadPasa"], "cerrah-mehmed-pasa": ["cerrah-mehmed", "cerrahMehmed"], "koca-sinan-pasa": ["koca-sinan", "kocaSinan"],
   "sehzade-mahmud": ["sehzade-mahmud", "sehzadeMahmud"], "rum-mehmed-pasa": ["rum-mehmed", "rumMehmed"], "halil-pasa": ["halil-pasa", "halilPasa"], "bayram-pasa": ["bayram-pasa", "bayramPasa"],
   "hattat-mustafa-rakim-efendi": ["mustafa-rakim", "mustafaRakim"],
+  "sirmerd-cavus": ["sirmerd-cavus", "sirmerdCavus"],
+  "casnigir-osman-aga": ["casnigir-osman-aga", "casnigirOsmanAga"],
+  "lala-mustafa-pasa": ["lala-mustafa-pasa", "lalaMustafaPasa"],
+  "hasan-husnu-pasa": ["hasan-husnu", "hasanHusnu"],
+  "izzet-efendi": ["izzet-efendi", "izzetEfendi"],
+  "mahmud-nedim-pasa": ["mahmud-nedim", "mahmudNedim"],
+  "ahmed-cevad-pasa": ["ahmed-cevad", "ahmedCevad"],
+  "sari-gazi": ["sari-gazi", "sariGazi"],
+  "seyhulislam-sunullah-efendi": ["sunullah-efendi", "sunullahEfendi"],
+  "safiye-sultan-kocamustafapasa": ["safiye-sultan", "safiyeSultan"],
+  "nalinci-mimi-dede": ["nalinci-mimi", "nalinciMimi"],
+  "huseyin-sadik": ["huseyin-sadik", "huseyinSadik"],
+  "abdusselam-celebi": ["abdusselam-celebi", "abdusselamCelebi"],
+  "nisanci-hamza-pasa": ["nisanci-hamza-pasa", "nisanciHamzaPasa"],
+  "bulak-mustafa-pasa": ["bulak-mustafa", "bulakMustafa"],
+  "seyh-isa-geylani": ["isa-geylani", "isaGeylani"],
+  "uryanizade-ahmed-esad-efendi": ["uryanizade", "uryanizade"],
+  "has-yunus-bey": ["has-yunus-bey", "hasYunusBey"],
+  "pertevniyal-valide-sultan": ["pertevniyal-valide-sultan", "pertevniyal"],
+  "abdurrahman-pasa": ["abdurrahman-pasa", "abdurrahmanPasa"],
+  "cenderecizade-muhyiddin-celebi": ["cenderecizade", "cenderecizade"],
+  "mirimiran-mehmed-aga": ["mirimiran", "mirimiran"],
+  "zeynep-hanim-ve-yusuf-kamil-pasa": ["zeynep-kamil", "zeynepKamil"],
+  "cifte-sultanlar": ["cifte-sultanlar", "cifteSultanlar"],
+  
+  
+  
+  
+  
+  
   "haci-ahmed-pasa": ["haci-ahmed-pasa", "haciAhmedPasa"], "hubbi-hatun": ["hubbi-hatun", "hubbiHatun"], "mihrimah-sultan-camii-turbesi-uskudar": ["mihrimah-turbe", "mihrimahTurbe"], "sehzadeler-turbesi-ayasofya": ["sehzadeler-ayasofya", "sehzadelerAyasofya"]
 };
 const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"], "ishak-pasa-meram": ["sems", "semsKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler

@@ -151,12 +151,14 @@ export class TurbeSahnesi {
     this.levhaKur(s, K); this.ic = null; if (s.asil?.icCanli) { if (!(await ara("Türbenin içi"))) return false; const n = K.children.length; this.ic = s.asil.icCanli(K, this, mergeGeometries); this.icAg.push(...K.children.slice(n).filter((q) => !q.isLight)); }
     if (s.simge.length) { await simgeKur(THREE, s, K, this); if (no !== this.sira) return false; }
     this.s.add(K); const kucult = () => daralt(this.cep > 1 ? 256 : this.cep ? 512 : Infinity); if (!(await ara("Işık"))) return false; this.gh = new THREE.Vector3(s.merkez[0], s.kh, -s.merkez[1]); this.ortamAc = true; this.zaman(vakit); { // gölgelendiricileri sahnenin çizileceği hedefe göre ve koşut derle
-      const h = this.g.getRenderTarget(); this.g.setRenderTarget(this.sg.h); const d = this.g.compileAsync(this.s, this.k); this.g.setRenderTarget(h);
+      if (!(await ara("Işık"))) return false; const cizilen = [], bekle = []; this.s.traverse((n) => { if (n.isMesh || n.isPoints || n.isLine || n.isSprite) cizilen.push(n); });
+      while (cizilen.length) { const bas = performance.now(); while (cizilen.length && performance.now() - bas < 40) { const p = cizilen.splice(0, 6), h = this.g.getRenderTarget(); this.g.setRenderTarget(this.sg.h); bekle.push(this.g.compileAsync({ traverse: (f) => p.forEach(f), traverseVisible() {} }, this.k, this.s)); this.g.setRenderTarget(h); } if (!(await ara("Işık"))) return false; }
+      const d = Promise.all(bekle);
       // Derleme arkada sürerken zemin resimleri çizilir, dokular karta azar azar gönderilir
-      for (const ciz of this.zeminIs.splice(0)) { this.g.initTexture(ciz()); this.g.getContext().flush(); if (!(await ara("Işık"))) return false; } kucult();
+      const zemin = []; for (const ciz of this.zeminIs.splice(0)) { zemin.push(ciz()); if (!(await ara("Işık"))) return false; } await Promise.race([d, new Promise((r) => setTimeout(r, 10000))]); if (no !== this.sira) return false; // kart derlemeyle uğraşırken doku göndermek sayfayı kilitliyor
+      for (const t of zemin) { this.g.initTexture(t); this.g.getContext().flush(); if (!(await ara("Işık"))) return false; } kucult();
       const D = new Set(); K.traverse((n) => { for (const m of n.material ? [n.material].flat() : []) for (const q of [m, this.g.properties.get(m).uniforms || {}]) for (const k in q) { const t = q[k]?.isTexture ? q[k] : q[k]?.value; if (t?.isTexture && t.version && !t.isRenderTargetTexture && t.image) D.add(t); } }); let b = performance.now();
       for (const t of D) { this.g.initTexture(t); if (performance.now() - b > 14) { this.g.getContext().flush(); await new Promise((r) => setTimeout(r, 0)); if (no !== this.sira) return false; b = performance.now(); } }
-      await Promise.race([d, new Promise((r) => setTimeout(r, 10000))]); if (no !== this.sira) return false;
       // Köşe noktalarını ve dokuları karta azar azar gönder; tek karede yüklemek zayıf kartlarda bağlantıyı koparıyor
       const ag = []; K.traverse((n) => { if (n.isMesh && n.visible) ag.push(n); }); for (const n of ag) n.visible = false; const kucuk = new THREE.WebGLRenderTarget(8, 8, { type: THREE.HalfFloatType }), gl = this.g.getContext(); let yuk = 0, grup = [];
       const gonder = async () => { for (const n of grup) { n.visible = true; n._k = n.frustumCulled; n.frustumCulled = false; } this.g.setRenderTarget(kucuk); this.g.render(this.s, this.k); this.g.setRenderTarget(null); gl.flush(); for (const n of grup) { n.visible = false; n.frustumCulled = n._k; } grup = []; yuk = 0; return ara("Işık"); };
