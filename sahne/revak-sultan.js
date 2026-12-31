@@ -16,7 +16,7 @@ const AZ = 314.5, E = 4.2, DR = 9.0, A = 2.25, C = E - A, H0 = 3.7, H1 = 5.15, H
 export function revakSultan(S) {
   const X = eksen(S, [-3.2, 3.15], AZ, [9, 9], 0.15), { P: PP, ab, W: I, g, hat } = X, cep = !!S.cep, icte = (a, b, k = 0) => Math.abs(a) < E + k && b < k && b > -DR - k;
   const o = sahneO(S, X, {
-    yari: 5, tepe: 10, vakit: "aksam", icMalzeme: () => rvkMalzeme(S.cep), icKat: g, merkez: PP(0, -DR / 2), hedefKay: [0, 0], bakisAyar: { u: -0.24, e: 0.1, d: 17.5, dik: { s: -0.2, e: 0.12, d: 24 } }, alttan: 1, yayDar: [-3, 5], yama: { m: PP(0, 3), y: 26 },
+    yari: 5, tepe: 10, vakit: "ogle", icMalzeme: () => rvkMalzeme(S.cep), icKat: g, merkez: PP(0, -DR / 2), hedefKay: [0, 0], bakisAyar: { u: -0.24, e: 0.1, d: 17.5, dik: { s: -0.2, e: 0.12, d: 24 } }, alttan: 1, yayDar: [-3, 5], yama: { m: PP(0, 3), y: 26 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - E - 0.6), Math.max(0, b - 1.2, -b - DR - 0.6)); return g - 0.03 + (h - g + 0.03) * yum(0, 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (icte(a, b)) return false; if (b > -0.2 && Math.hypot(a / 6.6, (b - 3.4) / 3.9) < 1) return false; return a > -5 && a < 10 && b > -2 && b < 18 ? true : undefined; }, dolu: [X.Q(-E, E, -DR, 0)], sil: (q) => { const [a, b] = ab(...q.m); return Math.abs(a) < E && b < 0 && b > -DR; }, alan: [], agac: [], yuru: [...PP(-2, 5), ...PP(3, 7)]
   });

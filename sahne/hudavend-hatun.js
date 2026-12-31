@@ -14,7 +14,7 @@ import { hhIcMalzeme, hhIc, hhCanli } from "./hudavend-hatun-ic.js";
 const DR = Math.PI / 180, T_ = (L) => L.map((c) => renk(c)), T8 = Math.tan(22.5 * DR), T16 = Math.tan(11.25 * DR);
 export const HH = { C: [1.35, 5.4], A0: 104 * DR, R: 5.1, AP: 5.1 * Math.cos(22.5 * DR), A16: 4.97 * Math.cos(11.25 * DR), AK: 5.12, IC: 3.72, ZEM: -0.3, KAIDE: 1.15 };
 const { C, A0, R, AP, A16, AK } = HH, W8 = AP * T8, W16 = A16 * T16;
-export const SARI = T_(["#bd9c60", "#c4a467", "#b3935a", "#c8aa70", "#ae8e56", "#bc9d66", "#b99860"]), KAPI = T_(["#a58d6c", "#9c8565", "#ad9573"]), GRIP = T_(["#bfa88b", "#b19b7f", "#c9b496"]), MER = T_(["#e9e6df", "#dfdcd4", "#f0ede7"]), KAL = T_(["#a98d5c", "#9d8153", "#b59a68"]);
+export const SARI = T_(["#b19d7b", "#b8a582", "#a79473", "#bdab89", "#a28f6f", "#b09e7e", "#ad9a79"]), KAPI = T_(["#9c8e7b", "#948674", "#a49683"]), GRIP = T_(["#bfa88b", "#b19b7f", "#c9b496"]), MER = T_(["#e9e6df", "#dfdcd4", "#f0ede7"]), KAL = T_(["#9f8e72", "#938268", "#ab9b7e"]);
 const SER = ["yildiz", "orgu", "gecme", "palmetli", "ag", "rumi", "burma", "kafes"], K8 = SER.length, PX = 512, PY = 320;
 export const SK = Object.fromEntries(SER.map((s, i) => [s, i]));
 const kar = (c, k) => c.map((v) => v * k);

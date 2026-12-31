@@ -18,7 +18,7 @@ import { almasik, yuzN, kemBos, dikBos, sivri } from "./bulut-k-almasik.js";
 
 const AZ = 238, O = [2.45, 2.29], UL = -6.5, UR = 7.72, DB = -11.3, HS = 6.72, HM = 6.12, MC = [-2.68, 0.3], KC = [2.3, -5.65]; // yön, yer; yapının sol, sağ ve arka sınırı; saçak altı (yan, orta); minare ve kubbe merkezi
 const isit = (Q, k) => Q.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
-const R = { tas: isit(T_(["#99846c", "#88745c", "#a89379", "#796652", "#907b63", "#b19c81"]), 0.98), tugla: isit(T_(["#785743", "#684938", "#84634e"]), 0.98), harc: isit(T_(["#a58a66"]), 0.95)[0], minT: isit(T_(["#846d58", "#77614e", "#8f7762", "#6e5947"]), 1), minH: isit(T_(["#9c8468"]), 0.9)[0], mer: isit(T_(["#d6cdba", "#c9bfab"]), 1.1), ak: T_(["#dcdad2"])[0], bet: isit(T_(["#a9a79f"]), 1.08)[0], kur: isit(T_(["#9aa3a8"]), 1.12)[0], koyu: T_(["#3a3533"])[0], demir: isit(T_(["#6f9088"]), 1)[0], kulah: isit(T_(["#6a6457"]), 1.05)[0] };
+const R = { tas: isit(T_(["#8a7a67", "#7b6b58", "#988873", "#6d5e4f", "#82725f", "#a0907b"]), 0.98), tugla: isit(T_(["#785743", "#684938", "#84634e"]), 0.98), harc: isit(T_(["#a58a66"]), 0.95)[0], minT: isit(T_(["#846d58", "#77614e", "#8f7762", "#6e5947"]), 1), minH: isit(T_(["#9c8468"]), 0.9)[0], mer: isit(T_(["#d6cdba", "#c9bfab"]), 1.1), ak: T_(["#dcdad2"])[0], bet: isit(T_(["#a9a79f"]), 1.08)[0], kur: isit(T_(["#9aa3a8"]), 1.12)[0], koyu: T_(["#3a3533"])[0], demir: isit(T_(["#6f9088"]), 1)[0], kulah: isit(T_(["#6a6457"]), 1.05)[0] };
 const malz = (cep) => soMalzeme("alp", cep, 1450, (Y) => ({ alpMermer: kufekiM(doku(Y(kufekiT(1451, 0.7)), { tam: true })), alpTas: kufekiM(doku(Y(kufekiT(1452, 1.9)), { tam: true })), alpDemir: Mt({ roughness: 0.5, metalness: 0.3 }) }));
 
 export function altiparmakYeri(S) {

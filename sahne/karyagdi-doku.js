@@ -11,8 +11,8 @@ import { kitabeBas } from "./karyagdi-yazi.js";
 // h: çukurdaki mermer zeminden metre. AP: gövdenin iç teğet yarıçapı, SAC: saçak altı, DIP: meydanın mermer zeminden yüksekliği
 export const A = { AP: 3.85, S: 3.19, SAC: 5.9, KUB: 8.86, DIP: 0.85, IC: 3.12, ICZ: 0.14 };
 export const R = {
-  tas: T_(["#756354", "#66574b", "#7f6a5b", "#856b5a", "#5b4f46", "#705e52", "#8b7665", "#6c5b4e"]), kara: T_(["#55504e", "#605955", "#4c4846"]), tug: T_(["#80594a", "#734f41", "#8a614f", "#69493d", "#835f4f", "#7a6154"]), harc: renk("#877a6f"),
-  sove: T_(["#b98468", "#c08c70", "#ad7a60"]), yesil: renk("#1f5d42"), demir: renk("#1c1f21"), kursun: renk("#7f858f"), alem: renk("#a88a52"), mermer: renk("#e6e2da"), beyaz: renk("#e9e7e0")
+  tas: T_(["#6c6159", "#5e564f", "#756960", "#796a60", "#554e48", "#675d56", "#80746a", "#645a52"]), kara: T_(["#55504e", "#605955", "#4c4846"]), tug: T_(["#715a51", "#655048", "#7a6258", "#5d4a43", "#756056", "#6f6059"]), harc: renk("#877a6f"),
+  sove: T_(["#a48575", "#ab8d7c", "#997b6c"]), yesil: renk("#1f5d42"), demir: renk("#1c1f21"), kursun: renk("#7f858f"), alem: renk("#a88a52"), mermer: renk("#e6e2da"), beyaz: renk("#e9e7e0")
 };
 const kitabe = (kab) => { const w = 1200, h = 480, [c, x] = tuval(w, h); x.fillStyle = kab ? "#a0a0a0" : "#cdc3a9"; x.fillRect(0, 0, w, h); if (!kab) lekele(x, w, h, 7101, 0.26); kitabeBas(x, w, h, kab ? ["#8c8c8c", "#686868", "#4c4c4c"] : ["#a59c84", "#6f6856", "#33332c"]); return c; };
 const levha = () => { const w = 1024, h = 688, [c, x] = tuval(w, h); x.clearRect(0, 0, w, h); x.fillStyle = "#e8e4da"; x.beginPath(); x.roundRect(4, 4, w - 8, h - 8, 60); x.fill(); x.save(); x.clip(); lekele(x, w, h, 7103, 0.12); x.restore(); const m = "#23231f"; yaz(x, "بسم الله الرحمن الرحيم", 560, 60, 260, 62, m); x.fillStyle = m; x.textBaseline = "alphabetic"; x.font = "700 78px Arial Narrow, Arial, sans-serif"; x.fillText("KAR", 140, 166, 110); x.fillText("YAĞDI", 354, 166, 180); x.fillText("TÜRBESİ", 640, 166, 270);

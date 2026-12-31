@@ -24,7 +24,7 @@ export function hhIcMalzeme(oy, yz, gz) {
 }
 
 export function hhIc(S, o) {
-  const { G, P } = o, { C, A0, IC, ZEM } = HH, Y = (a) => S.b(a), r = rasgele(732), TAS = T_(["#d8c7a6", "#cfbd9a", "#decdae", "#c8b48f", "#d5c29e"]), MIH = T_(["#d6c8b0", "#cdbda2"]), MER = T_(["#e8e4dc", "#dedad1", "#efece5"]), GA = AP(), t = (z) => kar(TAS[(z() * 5) | 0], 0.92 + z() * 0.13);
+  const { G, P } = o, { C, A0, IC, ZEM } = HH, Y = (a) => S.b(a), r = rasgele(732), TAS = T_(["#d4c7af", "#cbbda3", "#dacdb6", "#c3b499", "#d1c2a7"]), MIH = T_(["#d6c8b0", "#cdbda2"]), MER = T_(["#e8e4dc", "#dedad1", "#efece5"]), GA = AP(), t = (z) => kar(TAS[(z() * 5) | 0], 0.92 + z() * 0.13);
   function AP() { return HH.AP - IC; }
   const H = [ZEM, 0.12, 0.5, 0.86, 1.22, 1.58, 1.94, 2.3, 2.66, 3.02, 3.38, 3.74, 4.1], w = IC * T8;
   for (let i = 0; i < 8; i++) {

@@ -20,7 +20,7 @@ export const P = (a, b) => [K0[0] + EA[0] * a + EB[0] * b, K0[1] + EA[1] * a + E
 export const SS = { c1: [26.5, -22], c2: [11.6, -19], A1: 52 * DR, AP: 5.61, IC: 4.3, A2: 36 * DR, AP2: 5.59, POD: 1.15, KP: 22.6, ES: -2.1, TR: -3.6, ZEM: 1.95 };
 export const C1 = P(...SS.c1), C2 = P(...SS.c2), T18 = Math.tan(18 * DR), WD = SS.AP * T18;
 export const DIS = [[-12.5, -49.8], [28.9, -56.5], [73, -57.6], [69, -28.7], [58.5, 0], [37.6, 0], [7.4, 0], [7.4, 1.6], [-0.9, 1.6], [-0.9, -1]]; // yapı topluluğunun dış sınırı
-export const KUM = T_(["#c2a680", "#b99b74", "#cbb18b", "#b39470", "#c6a983", "#bd9f7a", "#ae906c"]), ACIK = T_(["#d3c5aa", "#ccbc9e", "#d9ccb3", "#c8b695"]), KOYU = T_(["#8b7762", "#7c6a58", "#978370", "#6f5f50", "#a08b74"]), MOR = T_(["#927267", "#85675d", "#9b7a6e"]), GUL = T_(["#c69684", "#cda08e", "#bb8875"]), BOZ = T_(["#7a706a", "#6c635e", "#857b74", "#5f5753"]), MER = T_(["#d6d0c4", "#c8c2b6", "#ded9ce", "#beb8ac"]);
+export const KUM = T_(["#b3a38c", "#aa9881", "#bdad96", "#a4927c", "#b7a68f", "#ae9c86", "#a08e78"]), ACIK = T_(["#c8c0af", "#c1b7a5", "#cec6b7", "#bcb19d"]), KOYU = T_(["#817568", "#73685d", "#8d8175", "#675d54", "#95887a"]), MOR = T_(["#927267", "#85675d", "#9b7a6e"]), GUL = T_(["#b3968b", "#bb9f95", "#a7897d"]), BOZ = T_(["#7a706a", "#6c635e", "#857b74", "#5f5753"]), MER = T_(["#d6d0c4", "#c8c2b6", "#ded9ce", "#beb8ac"]);
 
 export function selcukluSultanlari(S) {
   const G = S.ham(...C1) + 2.3, AP = SS.AP, n0 = yon(SS.A1), t0 = [-n0[1], n0[0]], Q = (u, d) => [C1[0] + n0[0] * d + t0[0] * u, C1[1] + n0[1] * d + t0[1] * u], ud = (x, y) => { const X = x - C1[0], Z = y - C1[1]; return [X * t0[0] + Z * t0[1], X * n0[0] + Z * n0[1]]; };
@@ -40,7 +40,7 @@ export function selcukluSultanlari(S) {
   const LAWN = [[-4, 5.2], [57, 5.2], [58, 20], [30, 34], [-2, 34]].map((q) => P(...q));
   const o = {
     merkez: C1, yari: 6.5, on: n0, serbest, get icKat() { return G + sonKat; }, tepe: 22.8, icMerkez: C1, G, Q, ud, T: Q, teras, dolu: [DIS.map((q) => P(...q)), [[-1.4, 0], [43.2, 0], [43.2, 4.7], [-1.4, 4.7]].map((q) => P(...q))], yer,
-    sil: (b) => /Al[aâ]e?addin|Alaeddin|Alâeddin/i.test(b.ad || "") || Math.hypot(b.m[0] - 26.5, b.m[1] - 98) < 22 || (icinde(DIS, ...ab(...b.m))), alan: [["cim", LAWN]], agac: [], vakit: "sabah", bakis: { u: yon(50 * DR), e: 0.3, d: 36 }, yuru: [...P(33, -8.5), ...C1], engeller: [], icMalzeme: () => { const q = ssMalzeme(); q.ssTasKapi ||= q.ssTas; q.icSsTasKapi ||= q.icSsTas; return q; }, icCanli: (K, sahne) => ssCanli(o, S, K, sahne)
+    sil: (b) => /Al[aâ]e?addin|Alaeddin|Alâeddin/i.test(b.ad || "") || Math.hypot(b.m[0] - 26.5, b.m[1] - 98) < 22 || (icinde(DIS, ...ab(...b.m))), alan: [["cim", LAWN]], agac: [], vakit: "sabah", bakis: { u: yon(50 * DR), e: 0.27, d: 31 }, yuru: [...P(33, -8.5), ...C1], engeller: [], icMalzeme: () => { const q = ssMalzeme(); q.ssTasKapi ||= q.ssTas; q.icSsTasKapi ||= q.icSsTas; return q; }, icCanli: (K, sahne) => ssCanli(o, S, K, sahne)
   };
   const Wz = (a, b, h) => [...P(a, b), G + h], Wq = (u, d, h) => [...Q(u, d), G + h];
   o.ziyaret = () => [

@@ -8,7 +8,7 @@ import { Mt, Ic, T_, sivaD } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-  pembe: renk("#bf8780"), pembe2: renk("#b67f78"), beyaz: renk("#e4e0da"), ahsap: renk("#a65a30"), dograma: renk("#93481f"), koyuAhsap: renk("#6f3518"), oluk: renk("#5d646a"), kursun: renk("#4c545d"), siyah: [0.02, 0.02, 0.022], beton: renk("#a29e97"),
+  pembe: renk("#ad827c"), pembe2: renk("#a57a74"), beyaz: renk("#e4e0da"), ahsap: renk("#a65a30"), dograma: renk("#93481f"), koyuAhsap: renk("#6f3518"), oluk: renk("#5d646a"), kursun: renk("#4c545d"), siyah: [0.02, 0.02, 0.022], beton: renk("#a29e97"),
   kiremit: T_(["#94604c", "#875644", "#a06a54", "#7b4f40", "#6f4d42", "#655048", "#916050"]), mozaik: renk("#a19e98"), ic: renk("#e9e6de"), lamba: renk("#fff3dc")
 };
 const AL = ["#f0d98a", "#c9a552", "#7d6126"], P2 = Math.PI * 2;

@@ -39,7 +39,7 @@ export function karamanAlaeddin(S) {
     { yol: [W(0.5, -10.6, 2.4), W(8, -9, 2), W(11.4, 0.2, 1.8)], bak: W(4.6, -1, 3.2), ad: "Yıkılan caminin duvarı", yazi: "Yandaki kalın duvar, türbeye bitişik caminin kalıntısıdır. Caminin ne zaman yıkıldığı bilinmiyor. Çelik kuşaklar gövdeyi bir arada tutmak için sonradan takılmıştır." },
     { yol: [W(10, 9, 2.2), W(1.8, 11.4, 1.7), W(0.2, 7.2, 1.7)], bak: W(0, 3.7, 2.6), ad: "Kapının önünde", yazi: "Alâeddin Bey 1398 dolaylarında vefat etti. Kapı kapalıdır, içerinin fotoğrafını bulamadığımız için ziyaret burada biter. Burada sessizce Fâtiha okunur." }
   ];
-  o.insan = () => [[...P(-1.9, 7.3), S.h(...P(-1.9, 7.3)), P(0, 3), "dua", cep ? "ceketli" : "amca", 1], [...P(2.7, 7.1), S.h(...P(2.7, 7.1)), P(0, 3), "dua", "hanim"]];
+  o.insan = () => [[...P(-1.9, 7.3), S.h(...P(-1.9, 7.3)), P(0, 3), "dua", cep ? "ceketli" : "amca", 1], [...P(4.6, 6.2), S.h(...P(4.6, 6.2)), P(0, 3), "dua", "hanim"]];
   o.yap = () => { govde(); for (let k = 0; k < 3; k++) kusakCelik([A.K1, A.K2, A.SAC][k]); kulah(); kapi(); pencere(); basamak(); duvar(); cevre(); };
 
   const sirala = (h0, h1, q) => { const m = Math.max(1, Math.round((h1 - h0) / q)); return Array.from({ length: m + 1 }, (_, i) => h0 + ((h1 - h0) * i) / m); }, YZ = (k) => duzM(C, A.az + (k * PI) / 6, A.AP, g);

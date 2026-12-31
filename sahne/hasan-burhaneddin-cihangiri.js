@@ -14,7 +14,7 @@ const AZ = 138, G = 9.7, C = -G, HK = 11.1, RK = 7.2, PI2 = PI * 2, ALT = -5;
 export function hasanBurhaneddin(S) {
   const X = eksen(S, [4.0, -17.9], AZ, [9, 9], 0), { P: PP, ab, W, g, Q } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 24, tepe: 38, vakit: "aksam", icMalzeme: () => hbMalzeme(S.cep), icKat: g, merkez: PP(0, C), hedefKay: [PP(0, C)[0] - PP(0, 0)[0], PP(0, C)[1] - PP(0, 0)[1]], bakisAyar: { u: -0.46, e: 0.4, d: 52, dik: { s: -0.46, e: 0.4, d: 60 } }, yayDar: [-3, 3], yama: { m: PP(0, -6), y: 60 },
+    yari: 24, tepe: 38, vakit: "ogle", icMalzeme: () => hbMalzeme(S.cep), icKat: g, merkez: PP(0, C), hedefKay: [PP(0, C)[0] - PP(0, 0)[0], PP(0, C)[1] - PP(0, 0)[1]], bakisAyar: { u: -0.46, e: 0.4, d: 52, dik: { s: -0.46, e: 0.4, d: 60 } }, yayDar: [-3, 3], yama: { m: PP(0, -6), y: 60 },
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > -G - 0.4 && a < G + 0.4 && b > -31 && b < 0.4 ? false : undefined; },
     dolu: [Q(-G, G, -31, 0)], sil: (q) => { const [a, b] = ab(...q.m); return Math.abs(a) < 6 && b > -24 && b < -6; }, alan: [], agac: [], yuru: [...PP(-3, 6), ...PP(-13, 5)]
   });

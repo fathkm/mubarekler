@@ -9,12 +9,12 @@ import { kesmeOrgu } from "./kesme-orgu-ortak.js";
 import { icMalz } from "./pasa-ic.js";
 
 const isik = (L, k = [1.2, 1.18, 1.14]) => L.map((c) => c.map((v, i) => Math.min(1.05, v * k[i]))), bir = (c, k) => isik([renk(c)], k)[0], PI2 = Math.PI * 2;
-export const R = { tas: isik(T_(["#cdb999"])), derz: renk("#a5937a"), silme: bir("#c9b697"), kapi: renk("#4a3626"), kapiA: renk("#6a4e37"), demir: renk("#2b2622"), kursun: renk("#4b555c"), altin: renk("#a98a4a"), cim: T_(["#3f5f2a", "#54752f", "#6a8a3a", "#7f9a48", "#35502a"]), sac: bir("#8d9092"), kizil: renk("#7a3a30"), ahsap: renk("#4a3a2e"), yesil: renk("#2f9a5e"), dolap: renk("#c98e52") };
-const GOV = { K: ["#e3d2b8", "#dfccb0", "#e6d7c0", "#dbc7a8", "#e0cba8", "#e4d5bf", "#d8c6aa"], harc: "#bda98a" };
+export const R = { tas: isik(T_(["#c8baa3"])), derz: renk("#a5937a"), silme: bir("#c4b7a1"), kapi: renk("#4a3626"), kapiA: renk("#6a4e37"), demir: renk("#2b2622"), kursun: renk("#4b555c"), altin: renk("#a98a4a"), cim: T_(["#3f5f2a", "#54752f", "#6a8a3a", "#7f9a48", "#35502a"]), sac: bir("#8d9092"), kizil: renk("#7a3a30"), ahsap: renk("#4a3a2e"), yesil: renk("#438e64"), dolap: renk("#c98e52") };
+const GOV = { K: ["#ded3c2", "#d9cdbb", "#e1d8c9", "#d5c8b4", "#daccb5", "#dfd6c7", "#d3c7b5"], harc: "#b7aa96" };
 export const DU = [6.8, 6.6];
 const tasT = (t) => kesmeOrgu(...DU, 150, t, { ...GOV, sira: 0.412, boy: [0.42, 0.95], goz: 0.05, kir: 0.07, leke: [["196,160,108", 0.16], ["236,224,204", 0.18], ["150,128,100", 0.1]], n: 50 });
 export const KU = [13.4, 8.6];
-const kulahT = () => { const h = Array.from({ length: 26 }, () => 8.6 / 26); return kesmeOrgu(...KU, 80, 9721, { K: ["#e2d5b2", "#dccba2", "#e9dfc6", "#d6c59a", "#e5d9ba", "#dbca9c"], harc: "#b5a47c", sira: h, boy: [0.35, 0.8], goz: 0.08, kir: 0.1, leke: [["176,146,84", 0.24], ["240,232,212", 0.22], ["120,106,70", 0.14]], n: 150 }); };
+const kulahT = () => { const h = Array.from({ length: 26 }, () => 8.6 / 26); return kesmeOrgu(...KU, 80, 9721, { K: ["#dfd5bb", "#d8cbac", "#e7dfcc", "#d2c5a5", "#e2d9c2", "#d7caa8"], harc: "#b1a486", sira: h, boy: [0.35, 0.8], goz: 0.08, kir: 0.1, leke: [["176,146,84", 0.24], ["240,232,212", 0.22], ["120,106,70", 0.14]], n: 150 }); };
 export const KA = [6, 3];
 const kaideT = () => kesmeOrgu(...KA, 160, 9731, { K: ["#e6decf", "#ddd3c1", "#ebe4d7", "#d8ccb8", "#e2d8c6"], harc: "#a79a86", sira: 0.375, boy: [0.7, 1.7], goz: 1, kir: 0.14, leke: [["110,98,80", 0.1], ["238,232,220", 0.14]], n: 60 });
 // İç duvar: boz eski taş ile yenilenen açık taş kümeler hâlinde karışır (fotoğraftaki gibi)
@@ -35,6 +35,6 @@ const orT = () => { const n = 512, [c, x] = tuval(n), r = rasgele(9781); x.fillS
 const doseT = () => kesmeOrgu(6, 6, 100, 9791, { K: ["#eee4d5", "#e8dccb", "#f1e8db", "#e4d8c6"], harc: "#c9bca8", sira: 0.5, boy: [0.6, 1.1], goz: 0.05, kir: 0.05, leke: [["150,136,116", 0.12], ["232,224,210", 0.14]], n: 70 });
 export const esMalzeme = (cep) => genelM("es", cep, 9701, (Y) => { const a = icMalz("Es", cep, Y), tek = (c, o = {}) => Ic({ map: doku(Y(c), { tekrar: false, tam: true }), roughness: 0.9, ...o }), kab = (L, q) => { const m = kabartM(L.map(Y), cep, {}, q); return Object.assign(Ic({ map: m.map, bumpMap: m.bumpMap, bumpScale: m.bumpScale, roughness: 0.95 }), {}); }; return {
   ...a, esDuz: Mt({ map: duzT(), roughness: 0.92 }), esDuzM: Mt({ map: duzT(), roughness: 0.55 }), esYaprak: Mt({ roughness: 0.75 }), icEsZifir2: Ic({ color: "#0b0a09", roughness: 1 }), esTas: kabartM(tasT(9711).map(Y), cep, {}, 1.4), esTas2: kabartM(tasT(9715).map(Y), cep, {}, 1.4), esKulah: kabartM(kulahT().map(Y), cep, {}, 1.8), esKaide: kabartM(kaideT().map(Y), cep, {}, 2.6), esDose: kabartM(doseT().map(Y), cep, {}, 1),
-  esMoloz: kabartM(molozT(1024, 1024, 9717, { K: ["#a8987f", "#b7a88c", "#95866f", "#c2b498", "#8a7c67", "#9f8f74"], harc: "#a5947b", q: 86, tugla: ["#9a6a52"], tg: 0.01, bos: 0.04, derz: 7, kir: 0.3 }).map(Y), cep, {}, 4),
+  esMoloz: kabartM(molozT(1024, 1024, 9717, { K: ["#a2998a", "#b2a998", "#908779", "#bdb4a4", "#857d70", "#999080"], harc: "#9f9586", q: 86, tugla: ["#9a6a52"], tg: 0.01, bos: 0.04, derz: 7, kir: 0.3 }).map(Y), cep, {}, 4),
   icEsTas: kab(icT(), 1.6), icEsKor: kab(koridorT(), 2.2), icEsCini: Ic({ map: doku(Y(ciniT()), { tam: true }), roughness: 0.4 }), icEsHal1: tek(halT(), { roughness: 1 }), icEsHal2: tek(hal2T(), { roughness: 1 }), icEsOrtu: Ic({ map: doku(Y(orT()), { tam: true }), roughness: 0.75 }),
   icEsLev0: tek(levT(["EŞREFOĞLU", "SEYFEDDİN", "SÜLEYMAN BEY"])), icEsLev1: tek(levT(["SEYFEDDİN", "SÜLEYMAN BEY'İN", "EŞİ"])), icEsLev2: tek(levT(["SEYFEDDİN SÜLEYMAN", "BEY'İN OĞLU", "MUBARİZÜDDİN BEY"])) }; }, { goz: 0.8, iz: 1.1, nem: 1.2 });

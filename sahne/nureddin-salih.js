@@ -37,7 +37,7 @@ export function nureddinSalih(S) {
     { yol: [V(5.4, 5.6, 1.65), V(4.8, 4.8, 1.65)], bak: V(0.6, 0.6, 2.7), ad: "Külah ve avlu", yazi: "Gövdeyi kademeli taş bir silme bitirir, üstünü sıra sıra kesme taşla örülmüş sekizgen külah kapatır. Kümbet alçak bir taş sekinin üstünde durur. Sokak tarafındaki korkuluk duvarı ve taş döşeli avlu fotoğraftaki yerlerindedir." }
   ];
   o.insan = () => [];
-  const F = 3.4, ORT = renk("#85775f"), RN = (h, k = 1) => { const c = renk(h).map((v, i) => v ** 0.8 * ORT[i] ** 0.2); return [c[0] * F * k * 1.12, c[1] * F * k * 1.02, c[2] * F * k * 0.84]; }, HR = RN("#8b7f6c"), KL = ["#918d85", "#888379", "#989287", "#7d7874", "#969189"], tKL = KL.map((h) => RN(h, 0.98)), DU = ["#897f71", "#908777", "#837967", "#8b8173", "#948a7f"];
+  const F = 3.4, ORT = renk("#85775f"), RN = (h, k = 1) => { const c = renk(h).map((v, i) => v ** 0.8 * ORT[i] ** 0.2); return [c[0] * F * k * 1.05, c[1] * F * k * 1.01, c[2] * F * k * 0.93]; }, HR = RN("#8b7f6c"), KL = ["#908d87", "#87837c", "#96928a", "#7c7876", "#95918c"], tKL = KL.map((h) => RN(h, 0.98)), DU = ["#867f76", "#8e877c", "#80796d", "#888178", "#928b83"];
   takimla(S, "ns", o, T_(DU), HR, 1820); const { r, T_: T } = o, { sec, pano, kutu, yanlar } = T, ton = (c, k = 0.05) => kar(c, 1 - k + r() * 2 * k), kose = (i, q = ap) => { const f = -PI / 8 + (i * PI) / 4, R = q / KS; return [R * Math.sin(f), R * Math.cos(f)]; }, yuzM = (k, q = ap) => { const M0 = hat(kose(k, q), kose(k + 1, q)); return (u, h, d = 0) => M0(u + q * Math.tan(PI / 8), h, d); }, uvt = (z) => (u, h) => [u + z, h + z * 0.7];
 
   function tas(M, u0, u1, a, b, d, kes, ad, c) {
@@ -63,7 +63,7 @@ export function nureddinSalih(S) {
     S.torna("nsDuz", P(0, 0), [[0.05, g + UC - 0.02], [0.055, g + UC], [0.03, g + UC + 0.02], [0.035, g + UC + 0.03], [0.055, g + UC + 0.055], [0.055, g + UC + 0.08], [0.035, g + UC + 0.105], [0.001, g + UC + 0.115]], 12, tKL[2]);
   }
   function kapi() {
-    const M0 = yuzM(0), M = (u, h, d = 0) => M0(u + KO, h, d), Z = -0.378, PN = ["#958a7e", "#9d9386", "#908575", "#998e81"].map((h) => RN(h, 1.02)), MK = ["#93794f", "#8a6242", "#8d744c"].map((h) => RN(h, 1.05)), IC = ["#6b5030", "#7a6040", "#5f4a34", "#836a48"].map((h) => RN(h, 1.05)), n = cep ? 10 : 26, D1 = kemer(0.61, 2.73, 3.25), D2 = kemer(0.46, 2.73, 3.12);
+    const M0 = yuzM(0), M = (u, h, d = 0) => M0(u + KO, h, d), Z = -0.378, PN = ["#928b82", "#9a938a", "#8d857a", "#968f85"].map((h) => RN(h, 1.02)), MK = ["#93794f", "#8a6242", "#8d744c"].map((h) => RN(h, 1.05)), IC = ["#6b5030", "#7a6040", "#5f4a34", "#836a48"].map((h) => RN(h, 1.05)), n = cep ? 10 : 26, D1 = kemer(0.61, 2.73, 3.25), D2 = kemer(0.46, 2.73, 3.12);
     const nis = (h) => (h < 0.66 ? 0 : h < 2.02 ? 0.475 : ag(h)), PS = [0.66, 0.95, 1.2, 1.5, 1.8, 2.05, 2.3, 2.52, 2.73, 2.95, 3.12];
     for (let i = 1; i < PS.length; i++) for (const s of [-1, 1]) { const e = (h) => (h < 2.73 ? 0.505 : D2(h)), c = ton(sec(PN)), m = 5; for (let q = 0; q < m; q++) { const h0 = PS[i - 1] + ((PS[i] - PS[i - 1]) * q) / m, h1 = PS[i - 1] + ((PS[i] - PS[i - 1]) * (q + 1)) / m, a = nis(h0 + 1e-4), b = nis(h1 - 1e-4), x = Math.max(a, e(h0 + 1e-4)), y = Math.max(b, e(h1 - 1e-4)), Q = [[a, h0], [x, h0], [y, h1], [b, h1]].map(([u, h]) => [s * u, h]); pano("nsDuz", M, s > 0 ? Q : [Q[1], Q[0], Q[3], Q[2]], 0.002, c, uvt(i)); } }
     // Kuşak: dikeyde dilimli şerit, üstte sivri kemer; üstünde yaprak dilimleri

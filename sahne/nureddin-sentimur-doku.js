@@ -8,7 +8,7 @@ import { oyma, bant, dal, dallar, palmet, dolu, seritTuval } from "./hudavend-ha
 import { renk } from "./yapi.js";
 import { tufDoku } from "./bulut-d-ortak.js";
 
-export const R = { tas: T_(["#c5b69b", "#b8a78a", "#cbbea5", "#b09f83", "#c6b393"]), derz: renk("#7d725f"), tugla: T_(["#8a4a3a", "#7c4236", "#965443", "#733e35", "#84503f"]), harc: renk("#a08877"), kirmizi: renk("#9c4a3c"), oyma: renk("#c8bda8"), is: renk("#1d1a18"), kapi: renk("#6b3219"), demir: [0.05, 0.05, 0.055], bordur: renk("#bdb7ac"), gri: renk("#8f8a84"), moloz: T_(["#a3785f", "#b5a48e", "#8d8478", "#c0a688", "#93624e"]) };
+export const R = { tas: T_(["#c5b69b", "#b8a78a", "#cbbea5", "#b09f83", "#c6b393"]), derz: renk("#7d725f"), tugla: T_(["#7c4c3e", "#6d4337", "#875a48", "#643c32", "#8a6752"]), harc: renk("#a08877"), kirmizi: renk("#9c4a3c"), oyma: renk("#c8bda8"), is: renk("#1d1a18"), kapi: renk("#6b3219"), demir: [0.05, 0.05, 0.055], bordur: renk("#bdb7ac"), gri: renk("#8f8a84"), moloz: T_(["#a3785f", "#b5a48e", "#8d8478", "#c0a688", "#93624e"]) };
 export const SR = { rumi: 0, palmet: 1, burma: 2, dal: 3 }, KS = 4;
 // Pencere üstündeki boyalı pişmiş toprak levha (1,15 x 0,65): kemer kuşağında dallar, ortada dilimli palmet ve kıvrımlar. Kuşaktaki yazı okunamadığından yerinde kıvrık dal var
 const LV = (tohum) => oyma(1024, 580, (x, w, h, r) => {

@@ -21,7 +21,7 @@ export function ulasBaba(S) {
   const DU = [[7.6, 9.9], [-10.6, 5.2], [-9.1, -7.9], [7.2, -9.0]], CEV = [DU[0], DU[1], DU[2], DU[3]]; // haritadaki alçak duvar
   const o = {
     A, C, g, P, W, uv, T: P, merkez: C, yari: 5, yayDar: [-8, 8], on: n, tepe: A.TEP, vakit: "sabah", insanOto: 0, duz: [16, 30], hedefKay: [0, 0], dolu: [cok(A.AP)], engeller: [], sil: (b) => Math.hypot(...b.m) < 6,
-    alan: [["kaldirimZ", CEV]], agac: [["cam", -14.5, 11.5, 0.7]], bakis: { u: [n[0] - t[0] * 0.62, n[1] - t[1] * 0.62], e: 0.03, d: 25 }, yuru: [...P(0.6, -11), ...P(0, -7)], icMalzeme: () => ubMalzeme()
+    alan: [["kaldirimZ", CEV]], agac: [["cam", -14.5, 11.5, 0.7]], bakis: { u: [n[0] - t[0] * 0.62, n[1] - t[1] * 0.62], e: 0.03, d: 20 }, yuru: [...P(0.6, -11), ...P(0, -7)], icMalzeme: () => ubMalzeme()
   };
   o.serbest = (x, y) => { const q = uv(x, y); if (Math.max(Math.abs(q[0]), Math.abs(q[1])) < kare + 0.35 || (Math.abs(q[0]) < 1.6 && q[1] < 0 && q[1] > -A.AP - 1.5)) return false; for (let i = 1; i < DU.length; i++) { const a = DU[i - 1], b = DU[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), s = ((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / l / l; if (s > 0 && s < 1 && Math.hypot(a[0] + (b[0] - a[0]) * s - x, a[1] + (b[1] - a[1]) * s - y) < 0.45) return false; } };
   o.ziyaret = () => [

@@ -17,7 +17,7 @@ const AZ = 164, W = 6.41, LB = -6.1, CX = 3.71, CY = -7.75, A = 3.49, HC = 3.42,
 const SR = [-0.3, 0.05, 0.4, 0.79, 1.22, 1.5, 1.85, 2.22, 2.63, 3.02, HC];
 const malzeme = (cep) => bcMalzeme("se", cep, 1282, { mermer: {}, ek: (Y) => { const P = (c, uv, g, k, o = {}) => isle(Mt({ map: doku(Y(c), { tam: true }), roughness: 0.95, ...o }), "puruzlu", { uv, guc: g, kabart: k, doy: 0.02, dik: false }); return {
   seDuz: P(tasT(1283, 0), [1.3, 1.3], 0.35, 0.8), seOyuk: P(tasT(1284, 1), [1, 1], 0.6, 1.3), seKal: P(plakaT(1285, [[176, 164, 142], [168, 156, 134], [184, 172, 150]], { m: 2.4, sira: 0.4, en: [0.4, 0.8], derz: "#867a66", oyn: 0.1 }), [2.4, 2.4], 0.5, 1), seYap: Mt({ roughness: 0.9, side: 2 }), seMet: Mt({ roughness: 0.6, metalness: 0.3 }) }; } });
-const TS = T_(["#b29465", "#ae9061", "#b7996b", "#b09366", "#a88a5b", "#ba9d71"]), KZ = T_(["#aa8b62", "#a5865d", "#af9068"]), AC = T_(["#c6a673", "#caab79", "#c1a06d"]), KY = T_(["#9b7d52", "#95784e"]), PE = T_(["#cbb39d", "#c7ae97", "#cfb8a3", "#c4ab93"]), BY = T_(["#cfc2b0", "#c9bba8", "#d4c8b8"]), OT = T_(["#6b7f3a", "#7a8c46", "#5c6f33"]);
+const TS = T_(["#ad956e", "#a9916a", "#b29a74", "#ab946f", "#a38b64", "#b59e7a"]), KZ = T_(["#a58c6a", "#a08765", "#aa9170"]), AC = T_(["#c1a77d", "#c5ac83", "#bca177"]), KY = T_(["#967e5b", "#917956"]), PE = T_(["#cbb39d", "#c7ae97", "#cfb8a3", "#c4ab93"]), BY = T_(["#cfc2b0", "#c9bba8", "#d4c8b8"]), OT = T_(["#6b7f3a", "#7a8c46", "#5c6f33"]);
 
 export function serifAli(S) {
   const X = eksen(S, [-1.918, -6.375], AZ, [13, 17], 0.12), { P, ab, W: V, g, hat } = X, cep = !!S.cep, lr = (a, b, t) => a + (b - a) * t, TR = [CX - 3.62, CX + 3.62, CY - 3.62, LB];

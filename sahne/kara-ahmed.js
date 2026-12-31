@@ -22,7 +22,7 @@ export function karaAhmed(S) {
   };
   kaCevre.hazirla(S, o); o.serbest = (x, y) => (uzak(x, y) < AP + 0.55 ? false : o.serbest2(x, y));
   o.ziyaret = () => [
-    { yol: [D3(-20.5, -14.4, 3.4), D3(-16.5, -12.4, 2.4), D3(-13.4, -10.6, 1.8)], bak: D3(0, 0, 6.6), ad: "Kara Ahmed Paşa Türbesi", yazi: "Kanûnî'nin sadrazamı Kara Ahmed Paşa 1555'te vefat etti. Türbesi Mimar Sinan'ın eseridir; bir kaynağa göre eşi Fatma Sultan yaptırdı. Yapı kesme küfeki taşındandır, dışı altıgendir." },
+    { yol: [D3(-20.5, -14.4, 3.4), D3(-16.5, -12.4, 2.4), D3(-13.4, -10.6, 1.8)], bak: D3(0, 0, 6.6), ad: "Kara Ahmed Paşa Türbesi", yazi: "Kanûnî'nin sadrazamı Kara Ahmed Paşa 1555'te vefat etti. Türbesi Mimar Sinan'ın eseridir; eşi Fatma Sultan'ın yaptırdığı aktarılır. Yapı kesme küfeki taşındandır, dışı altıgendir." },
     { yol: [D3(-10.6, -8.2, 1.7), D3(-7.6, -8.4, 1.7)], bak: D3(-2.2, -3.9, 7.4), ad: "Köşe kuleleri ve kubbe", yazi: "Altı köşede saçağı aşan ince, yuvarlak kuleler yükselir. Dar kasnağın üstünü kurşun kaplı kubbe örter; Sinan burada çift kubbe kullanmıştır." },
     { yol: [D3(-6.0, -8.6, 1.65), D3(-4.4, -7.6, 1.65)], bak: D3(-2.1, -3.8, 2.9), ad: "Altlı üstlü pencereler", yazi: "Alt pencereler yeşil parmaklıklı ve sivri kemerli alınlıklıdır. Üst pencerelerin dışlığı petek gibi yuvarlak deliklidir. Türbenin içi dıştan farklı olarak on iki kenarlıdır." },
     { yol: [D3(-2.8, -9.4, 1.65), D3(-1.6, -11.4, 1.65)], bak: D3(3.6, -7.0, 2.4), ad: "Muvakkithane", yazi: "Türbeye bitişik küçük yapı eskiden muvakkithaneydi; namaz vakitleri burada belirlenirdi. Fatma Sultan'ın kabrini kimi kaynaklar bunun yanında, kimileri türbenin içinde gösterir." },

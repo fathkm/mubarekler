@@ -25,7 +25,7 @@ export function mahperiHunat(S) {
   const icte = (a, b) => (Math.max(...Array.from({ length: 8 }, (_, i) => a * Math.cos(i * 45 * DR) + b * Math.sin(i * 45 * DR))) < 2.7 ? 1 : Math.abs(a) < 0.42 && b > 2.4 && b < 15.9 ? 2 : b > 15.2 && b < 16 && a > -8.2 && a < 0.42 ? 3 : 0), basamak = (b) => (b < 7.5 ? GH + MH.ZEM : b > 14.6 ? 0.04 : 0.04 + ((14.6 - b) / 7.1) * (GH + MH.ZEM - 0.04));
   const serbest = (x, y) => { const [a, b] = ab(x, y), k = icte(a, b); if (!k) { kat = Z0; return undefined; } if (k === 1 && b < -0.6 && Math.abs(a) < 2.0 && b > -2.35) return false; kat = Z0 + (k === 1 ? GH + MH.ZEM : k === 2 ? basamak(b) : 0.04); return true; };
   const o = {
-    merkez: C, yari: 4.7, on: yon(A0), P, ab, w, G, Z0, r, e, n, tepe: GH + MH.HT + 0.2, vakit: "ogle", serbest, get icKat() { return kat; }, icMerkez: C, T: P, basamak,
+    merkez: C, yari: 11, on: yon(A0), P, ab, w, G, Z0, r, e, n, tepe: GH + MH.HT + 0.2, vakit: "ogle", serbest, get icKat() { return kat; }, icMerkez: C, T: P, basamak,
     // Külliye düz bir alanda durur
     yer: (x, y, h) => Z0 + (h - Z0) * yum(62, 105, Math.hypot(x - C[0], y - C[1])), duz: [62, 105],
     sil: (b) => /Hunat/.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7,

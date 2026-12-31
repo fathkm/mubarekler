@@ -15,9 +15,9 @@ export const T_ = (L) => L.map((c) => renk(c));
 export const O = { L: 10.7, B: 8.3, MB: 7.45, KS: -4, H: 5.9, HAT: 2.35, KAT: 0.15, SOK: 0.75, SOKB: 0.35,
   mes: { a0: -9.7, a1: -3.8, b0: 0.78, b1: 6.68 }, met: { a0: -3.1, a1: -0.75, b0: 3.6, b1: 7.3 }, tur: { a0: -3.1, a1: -0.75, b0: 0.78, b1: 3.05 }, CC: [-6.75, 3.73], KP: 6.2, KB: 5.6, ZON: 2.75, HAL: 4.6 };
 export const R = {
-  tug: T_(["#bda084", "#b3967a", "#c4a78a", "#ab8e73", "#bb9d80", "#c0a386", "#b0937a", "#ba9e83"]), dz: renk("#a39078"),
-  molS: T_(["#c4b095", "#baa388", "#cfbda2", "#b09a80", "#c8b49a", "#d5c4aa", "#bca68c"]), molHarc: renk("#d2c3a9"),
-  kes: T_(["#beb19b", "#b2a38c", "#a5947d", "#c6baa4", "#9a8973", "#ab9b85"]), kesK: T_(["#75655a", "#83736a", "#6a5b51", "#8d7f74", "#7b6a5c"]), kesDz: renk("#b8a995"),
+  tug: T_(["#ae9d8d", "#a59483", "#b5a493", "#9d8c7c", "#ac9b8a", "#b1a08f", "#a29182", "#ac9b8c"]), dz: renk("#a39078"),
+  molS: T_(["#b8ac9c", "#ada090", "#c3b8a9", "#a49788", "#bbb0a1", "#c9bfb0", "#afa293"]), molHarc: renk("#d2c3a9"),
+  kes: T_(["#b4ac9f", "#a89f91", "#9a9183", "#bcb5a8", "#908679", "#a1978a"]), kesK: T_(["#6d635d", "#7a716c", "#625a54", "#847c76", "#726860"]), kesDz: renk("#b8a995"),
   hatil: renk("#5b4a3a"), sac: renk("#6f7274"), kursun: renk("#8e979f"), siva: renk("#c9bfae"), mermer: renk("#dcd8ce"), sundurma: renk("#949b9f"), direk: renk("#a9682f"),
   pembe: renk("#dcb9a6"), toprak: renk("#b87a58"), kapi: renk("#a5652c"), demir: renk("#1e1c1b"), saksi: renk("#a5432b"), firuze: renk("#2f9fb8")
 };

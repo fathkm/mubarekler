@@ -33,7 +33,7 @@ export function nakkasBaba(S) {
   const X = eksen(S, C0, AZ, [4, 6], 0.55), { P, ab, W: V, g, hat, Q } = X, cep = !!S.cep, bol = (a, b) => a > -5 && a < 8.4 && b > -8.4 && b < 5.2;
   const zem = (a, b) => (b > 0.35 ? ON : b > -W - 0.35 && a > -0.35 && a < L + 0.35 ? -0.2 : b > -W - 0.35 ? ON + (ARD - ON) * Math.min(1, (0.35 - b) / 1.2) : b > -3 ? ARD : ARD + Math.min(1.6, (-3 - b) * 0.26)); // yerel zemin yüksekliği
   const o = sahneO(S, X, {
-    yari: 4.4, tepe: 3, vakit: "ogle", icMalzeme: () => nbMalzeme(cep), icKat: g, merkez: P(L / 2, -W / 2), hedefKay: [0, 0.62], bakisAyar: { u: -0.1, e: 0.16, d: 5.3, dik: { s: -0.05, e: 0.16, d: 7.1 } }, yayDar: [-6, 6], yama: { m: P(1.6, -1.5), y: 20 },
+    yari: 4.4, tepe: 3, vakit: "ogle", icMalzeme: () => nbMalzeme(cep), icKat: g, merkez: P(L / 2, -W / 2), hedefKay: [0, 0.62], bakisAyar: { u: -0.1, e: 0.14, d: 4.5, dik: { s: -0.05, e: 0.16, d: 7.1 } }, yayDar: [-6, 6], yama: { m: P(1.6, -1.5), y: 20 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -5 - a, a - 8.4), Math.max(0, b - 5.2, -8.4 - b)), t = Math.min(1, d / 7), k = b > -W - 0.6 && a > -0.8 && a < L + 0.8 ? ON : zem(a, b); return g + k - 0.4 + (h - g - k + 0.4) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.5 && a < L + 0.5 && b < 0.4 && b > -W - 0.4) return false; if (b < -2.6 && b > -8.4 && a > -5 && a < 8.4) return false; return bol(a, b) ? true : undefined; },
     dolu: [[P(-0.3, 0.2), P(L + 0.3, 0.2), P(L + 0.3, -W - 0.2), P(-0.3, -W - 0.2)]], sil: (q) => { const [a, b] = ab(...q.m); return a > -3 && a < 6 && b < 3 && b > -5; },

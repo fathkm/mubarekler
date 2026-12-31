@@ -20,7 +20,7 @@ export function ebuSaidElHudri(S) {
   const X = eksen(S, C0, AZ, [8, 9], 0.02), { P: PP, ab, W, g, Q, hat } = X, cep = !!S.cep, K = KRY.map((p) => ab(X.C[0] + p[0] - C0[0], X.C[1] + p[1] - C0[1]));
   const hd = G(0.8, 0.6), kariye = (a, b) => icinde(K, a, b);
   const o = sahneO(S, X, {
-    yari: 6.5, tepe: 3.3, vakit: "ogle", icMalzeme: () => seMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.t[0] * hd[0] + X.n[0] * hd[1], X.t[1] * hd[0] + X.n[1] * hd[1]], bakisAyar: { u: -0.42, e: 0.05, d: 4.9, dik: { s: -0.3, e: 0.06, d: 5.4 } }, yayDar: [-1, 1], yama: { m: PP(0.5, 3), y: 14 },
+    yari: 6.5, tepe: 3.3, vakit: "ogle", icMalzeme: () => seMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.t[0] * hd[0] + X.n[0] * hd[1], X.t[1] * hd[0] + X.n[1] * hd[1]], bakisAyar: { u: -0.66, e: 0.05, d: 4.8, dik: { s: -0.3, e: 0.06, d: 5.4 } }, yayDar: [-1, 1], yama: { m: PP(0.5, 3), y: 14 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 5.8), Math.max(0, Math.abs(b - 3) - 4.6)), z = g - 0.05; return z + (h - z) * yum(0, 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (kariye(a, b)) return false; if (a > -5.2 && a < 5.6 && b > 0.2 && b < 6.3) return true; return a > -1.4 && a < 1.9 && b > 6 && b < 9.5 ? true : undefined; },
     dolu: [[G(-0.1, -0.1), G(GW + 0.1, -0.1), G(GW + 0.1, 4.2), G(-0.1, 4.2)].map((q) => PP(...q)), Q(-5.8, 6, -0.5, 0.05), Q(2.6, 6, 6.3, 6.95), Q(-5.8, -1.6, 6.3, 6.95), Q(-6, -5.4, 0, 6.9)], sil: (q) => { const [a, b] = ab(...q.m); return kariye(a, b) || (a > -5.5 && a < 6 && b > -1 && b < 7); }, alan: [], agac: [], yuru: [...PP(0.3, 5.2), ...PP(-1.4, 3)]

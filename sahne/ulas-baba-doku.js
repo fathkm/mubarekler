@@ -10,8 +10,8 @@ const T_ = (L) => L.map((c) => renk(c));
 /* AP: iç yarıçap, TAS: taş gövdenin üstü, KS: kasnak altı, SAC: saçak, TEP: külah ucu, KB: kare kaidenin üstü */
 export const A = { AP: 4.35, TAS: 5.65, KS: 5.96, SAC: 6.8, TEP: 15.6, KB: 0.55, KU: 1.2, ES: 0.42 };
 export const R = {
-  sille: T_(["#93796a", "#8b7265", "#9a8071", "#846c60", "#9d8474", "#8f7668", "#877166"]), sillKoyu: T_(["#886d60", "#92786a", "#987c6b"]), trav: T_(["#c4b18e", "#b9a583", "#cebc98", "#b09f7f", "#c2b193", "#b69b73"]), harc: renk("#8d7c6a"), silme: T_(["#8a6f5c", "#7f6655", "#94786a"]),
-  tug: T_(["#b99062", "#aa8258", "#c49b6c", "#a47c53", "#be9469"]), kul: T_(["#b08b60", "#a07b53", "#bc986c", "#93704b", "#aa875e", "#c2a07a"]), tugHarc: renk("#7a644c"), mermer: T_(["#cfd4d2", "#c3cacb", "#d6d8d3"]), beton: T_(["#c9bea6", "#c0b49c", "#d0c6b0"]), demir: renk("#1d1c1c"), pas: renk("#4a3430"), ahsap: renk("#b56f31")
+  sille: T_(["#8f7e74", "#87766e", "#96857b", "#807068", "#99897e", "#8b7a71", "#84756e"]), sillKoyu: T_(["#837269", "#8e7d73", "#938176"]), trav: T_(["#c0b196", "#b5a58b", "#cabca0", "#ad9f86", "#bfb19a", "#b19c7d"]), harc: renk("#8d7c6a"), silme: T_(["#8a6f5c", "#7f6655", "#94786a"]),
+  tug: T_(["#9d8d7b", "#8f806f", "#a79785", "#897a6a", "#a19180"]), kul: T_(["#968777", "#877869", "#a29483", "#7b6e60", "#918374", "#a89b8d"]), tugHarc: renk("#746556"), mermer: T_(["#cfd4d2", "#c3cacb", "#d6d8d3"]), beton: T_(["#c9bea6", "#c0b49c", "#d0c6b0"]), demir: renk("#1d1c1c"), pas: renk("#4a3430"), ahsap: renk("#b56f31")
 };
 /* Mermer kapı levhası: taş araları, su akıntısı lekeleri. Tuval 1,74 x 3,70 m'yi kaplar */
 export const PU = (u) => (u + 0.87) / 1.74, PV = (h) => h / 3.7;

@@ -13,8 +13,8 @@ export const kar = (c, k) => c.map((v) => v * k), T_ = (L) => L.map((c) => renk(
 // h: gövdenin bastığı alçak setten metre. az: kapının baktığı yön (doğu; fotoğraftaki güneş ve Pirahmet Camii'nin görünüşünden)
 export const A = { az: (78 * Math.PI) / 180, S: 2.01, AP: 3.75, E: 1.65, K1: 3.45, K2: 5.37, Y0: 6.13, Y1: 6.42, SAC: 7.02, TEP: 12.0, SET: 0.3 };
 export const R = {
-  tas: T_(["#d3c09c", "#ccb893", "#d7c5a2", "#c8b38d", "#d0bc97", "#d5c29e", "#cbb791", "#c5b08a"]), kir: T_(["#b39f7e", "#aa9677", "#baa786"]), oyma: renk("#f0dfbd"), derz: renk("#8f7d62"),
-  duvar: T_(["#ddd0b2", "#cfc1a2", "#e4d9bf", "#c3b391", "#d6c8a8", "#b8a888", "#e0d4b8"]), harc: renk("#9f937c"), moloz: T_(["#b4ac9b", "#a09a8a", "#c0b8a5", "#8f897a", "#aaa08d", "#a3917f", "#87806f"]),
+  tas: T_(["#cdc1a9", "#c6b9a1", "#d1c6af", "#c1b49b", "#cabda5", "#cfc3ab", "#c5b89f", "#beb198"]), kir: T_(["#ada08a", "#a49783", "#b4a892"]), oyma: renk("#f0dfbd"), derz: renk("#8f7d62"),
+  duvar: T_(["#d9d0bd", "#cac1ad", "#e0d9c8", "#beb39d", "#d1c8b3", "#b3a894", "#dcd4c2"]), harc: renk("#9f937c"), moloz: T_(["#b4ac9b", "#a09a8a", "#c0b8a5", "#8f897a", "#aaa08d", "#a3917f", "#87806f"]),
   basamak: T_(["#c9b894", "#bba987", "#d3c4a2"]), celik: renk("#2a211d"), halat: renk("#5a463a"), kapi: renk("#80492b")
 };
 export const SR = { yazi: 0, rumi: 1, burma: 2, kum: 3 }, KS = 4;

@@ -22,8 +22,8 @@ export const BAY = (i) => SC.a0 + 2.285 + i * 4.57;
 export const KAPIN = { a: -7.6, w: 1.1, h: 2.15 }; // son cemaatten harime geçiş
 
 export const R = {
-  tas: T_(["#d3bf98", "#ccb78f", "#d8c49e", "#c6b189", "#d0bb93", "#d5c09a", "#c9b48c", "#ceb991"]), koyu: T_(["#bca680", "#b29d78", "#c2ac86"]), silme: renk("#bfa67b"), derz: renk("#94805f"),
-  kub: T_(["#cdbb98", "#c2b08d", "#d6c5a3"]), tug: T_(["#b79470", "#ab8863", "#c19f7b", "#a5815d", "#b48f69"]), kursun: renk("#6a7079"), beyaz: renk("#e9e5da"), pvc: renk("#eceade"), kat: T_(["#e4dccb", "#d5cbb6", "#cfc3ab", "#eee7d8"]),
+  tas: T_(["#ccc0a7", "#c5b89f", "#d1c5ad", "#bfb299", "#c9bca3", "#cec1a9", "#c2b59c", "#c7baa1"]), koyu: T_(["#b5a78f", "#ab9e87", "#bbad95"]), silme: renk("#bfa67b"), derz: renk("#94805f"),
+  kub: T_(["#c7bca6", "#bcb19b", "#d0c6b0"]), tug: T_(["#ac9680", "#a08a74", "#b6a18b", "#9a846d", "#a9927a"]), kursun: renk("#6a7079"), beyaz: renk("#e9e5da"), pvc: renk("#eceade"), kat: T_(["#e4dccb", "#d5cbb6", "#cfc3ab", "#eee7d8"]),
   ahsap: renk("#8a5528"), demir: renk("#23211f"), park: T_(["#8f8a83", "#857f78", "#9a958d"])
 };
 

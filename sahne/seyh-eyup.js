@@ -21,7 +21,7 @@ export function seyhEyup(S) {
   });
   o.ziyaret = () => [
     { yol: [W(6.6, 4.4, 1.75), W(5.6, 3.3, 1.7)], bak: W(0.2, -1.6, 1.9), ad: "Şeyh Eyüp Türbesi", yazi: "Akşehir’de Yağlı Dede diye de anılır. Kaynağa göre 1328’de vefat etmiştir. Duvarlar moloz taş, külah yeşil boyalı çinko kaplıdır. Haritada binanın izi olmadığı için bahçedeki yeri yaklaşıktır; külahın ucu ve bahçenin sınırı da tahminle çizildi." },
-    { yol: [W(-1.4, 4.6, 1.6), W(-0.4, 3.4, 1.5)], bak: W(0.1, 0, 0.9), ad: "Batı yüzü", yazi: "Dar bir yarık içeriye ışık verir. Üstünde duvar boyunca uzanan yıpranmış ahşap hatıl görülür." },
+    { yol: [W(-1.6, 4.8, 1.65), W(-1.55, 3.6, 1.65)], bak: W(-0.35, 0, 1.0), ad: "Batı yüzü", yazi: "Dar bir yarık içeriye ışık verir. Üstünde duvar boyunca uzanan yıpranmış ahşap hatıl görülür." },
     { yol: [W(-3.9, 1.5, 1.75), W(-3.75, 0.5, 1.6)], bak: W(-B, -2.2, 0.2), ad: "Kapı", yazi: "Kapı kuzeyde, bahçeden alçakta kalan yola açılır. Yanlarına eski yapılardan alınmış büyük mermer levhalar örülmüştür. İçini gösteren fotoğraf olmadığı için içi çizilmedi. Kaynağa göre ahşap sandukası Akşehir Müzesi’nde korunmaktadır." }
   ];
   o.insan = () => []; takimla(S, "se", o, R.tas, R.derz, 9903); const T = arac(S, o, "se"), { r, pano, yanlar, kutu, tel } = T, HT = hazireTas(S, "se", T, r), K = kabirB(S, "se", W, T, HT), { M2, duzey, kutuW, boru } = K, dz = "seDuz", by = "seBoya", wh = [1.22, 1.15, 1.03];

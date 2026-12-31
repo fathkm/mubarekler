@@ -20,7 +20,7 @@ export function ahiEmir(S) {
   const cit = (a) => (a < -1.2 ? 4.95 : 4.95 + (a + 1.2) * 0.758), cadde = (b) => (b > -0.5 ? 4.9 + (9.5 - b) * 0.38 : 8.7 - (b + 0.5) * 0.08); // cit: kuzeydeki alçak duvar; cadde: batıdaki duvar
   const batiZ = (b) => (b > 3 ? -1.3 : b > 0.5 ? -1.65 : AV), duzey = (a, b) => { const v = a < 4.6 ? 0 : 1, ic = a > -4 && b > 0 ? batiZ(b) : AV, dis = Math.max(a > -5.3 && b > -1 ? yum(cit(a) + 0.2, cit(a) + 1.7, b) : 0, a < -5.3 ? yum(KD + 0.1, KD + 1.6, b) : 0, v * yum(cadde(b) + 0.2, cadde(b) + 1.6, a)); return ic + (KZ - ic) * dis; };
   const o = {
-    C, g, P, W, T: P, merkez: C, yari: 6.5, on: n, tepe: 8.2, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => aeznMalzeme(S.cep), yama: { m: P(-1, 2), y: 19 },
+    C, g, P, W, T: P, merkez: C, yari: 6.5, on: n, tepe: 9.6, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => aeznMalzeme(S.cep), yama: { m: P(-1, 2), y: 19 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -11 - a, a - 9.5), Math.max(0, -9 - b, b - 15)), L = g + duzey(a, b) - 0.03; return L + (h - L) * yum(0, 15, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < KA + 0.5 && Math.abs(b) < KA + 0.5) return false; if (Math.abs(a - DU) < 0.6 && b > GU - 0.5 && b < KD + 0.5) return false; if (Math.abs(b - KD) < 0.6 && a > DU && a < -4.8) return false; if (Math.abs(a + 5.4) < 0.7 && b > 4 && b < KD + 0.5) return false; if (a > -5.6 && a < 5.3 && Math.abs(b - cit(a)) < 0.6) return false; if (b < 9.8 && b > GU - 0.5 && Math.abs(a - cadde(b)) < 0.6) return false; if (Math.abs(b - GU) < 0.6 && a > DU && a < 9.5) return false; if (a > 4.6 && a < 9 && b < 0.4 && b > GU) return false; return undefined; },
     dolu: [Q(-KA, KA, -KA, KA)],
@@ -29,7 +29,7 @@ export function ahiEmir(S) {
     agac: [["cinar", ...P(6.0, 3.6), 0.6], ["cinar", ...P(-13.5, -1.5), 0.55], ["cinar", ...P(-12.6, 11.5), 0.5]],
     bakis: { u: n, e: 0.24, d: 15.5 }, yuru: [...P(-7.6, 7.6), ...P(-7.4, -2)]
   };
-  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? -0.42 : -0.5, l = Math.hypot(1, s); Object.assign(o.bakis, { u: [(n[0] + t[0] * s) / l, (n[1] + t[1] * s) / l], e: dik ? 0.5 : 0.24, d: dik ? 19 : 16.5 }); }; o.bakisSec();
+  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? -0.42 : -0.5, l = Math.hypot(1, s); Object.assign(o.bakis, { u: [(n[0] + t[0] * s) / l, (n[1] + t[1] * s) / l], e: dik ? 0.5 : 0.24, d: dik ? 19 : 18.5 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(-9.4, 9.0, -0.6), W(-9.2, 7.6, -0.65)], bak: W(-2.6, 0.6, 1.6), ad: "Ahi Emir Ahmed Zencânî Kümbeti", yazi: "Kümbet, Bayburt'un içinde, cadde ile alçak bir avlunun arasında durur. Sekizgen gövde kare bir kaidenin üstüne oturur; hepsi sarı kumtaşındandır." },
     { yol: [W(-9.0, 3.4, -0.65), W(-8.9, 0.9, -0.6)], bak: W(-4.6, 0, 1.55), ad: "Çerçeveli pencere", yazi: "Avluya bakan yüzde, silmeli bir çerçevenin içinde demir parmaklıklı küçük bir pencere vardır. Aşağıdaki küçük açıklık kaidenin içini havalandırır." },

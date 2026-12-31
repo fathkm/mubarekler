@@ -12,10 +12,10 @@ export const A = { AP: 3.5, PI: 1.19, BU: 5.86, SH: 6.4, TEP: 12.8, AI: 2.72, F0
 A.KE = A.AP * Math.tan(Math.PI / 8); A.IE = A.AI * Math.tan(Math.PI / 8);
 export const DP = 0.3; // geçme desenin bir dönemi (metre)
 export const R = {
-  tas: T_(["#bfa580", "#b59b77", "#c6ae88", "#b99f7a", "#b09571"]), harc: renk("#8f7a5f"), desen: renk("#ffffff"),
-  tug: T_(["#c2a67f", "#bb9e78", "#c8ad86", "#b69973", "#bfa27b", "#b89872"]), kizil: renk("#a98566"), tugHarc: renk("#9d8666"), kul: T_(["#cfb995", "#c4ad88", "#d8c4a2", "#b9a27e", "#cab38e"]), kulHarc: renk("#a2947c"),
-  mer: T_(["#b49c78", "#a88f6b", "#bfa985", "#ad9470"]), merK: renk("#7f7156"), beyaz: T_(["#cfc3aa", "#c4b79c"]), pen: renk("#c3b9a5"), demir: renk("#1b1a19"),
-  ic: T_(["#75614f", "#665445", "#846e59", "#6c5a4f", "#8b7761", "#5d4e43", "#917d66"]), icTug: T_(["#9a7455", "#8c684c", "#a78263"]), icHarc: renk("#978670"), doseme: T_(["#b4aaa0", "#a89e95", "#beb5aa", "#aea398"])
+  tas: T_(["#b7a68e", "#ad9c85", "#bfaf96", "#b1a088", "#a8967f"]), harc: renk("#8f7a5f"), desen: renk("#ffffff"),
+  tug: T_(["#baa78e", "#b2a087", "#c0ae95", "#ad9b82", "#b6a48a", "#af9a81"]), kizil: renk("#a98566"), tugHarc: renk("#968772"), kul: T_(["#c8baa3", "#bdae96", "#d2c5af", "#b2a38c", "#c3b49c"]), kulHarc: renk("#9e9585"),
+  mer: T_(["#ad9d86", "#a09079", "#b8aa93", "#a5957e"]), merK: renk("#7f7156"), beyaz: T_(["#cfc3aa", "#c4b79c"]), pen: renk("#c3b9a5"), demir: renk("#1b1a19"),
+  ic: T_(["#6f6358", "#60564c", "#7d7063", "#665c55", "#84786b", "#584f49", "#8a7e71"]), icTug: T_(["#8e7765", "#816b5a", "#9b8572"]), icHarc: renk("#978670"), doseme: T_(["#b4aaa0", "#a89e95", "#beb5aa", "#aea398"])
 };
 /* Kazılı geçme: kareler arasında yatay ve dikey uzun altıgenler. Bir dönemde bir kare, iki altıgen vardır; kare kenarı dönemin yarısıdır */
 const CZ = 4;

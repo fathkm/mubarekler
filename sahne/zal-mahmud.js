@@ -9,7 +9,7 @@ import { zaCevre } from "./zal-mahmud-cevre.js";
 import { UV, KUR, KURK, kar, ters, kemerY, yayY, cokgen, cerceve, boru, izgara, sove, kursunKubbe, kasa, cubuk, yuz, sekilN, ag, ofset, renk, B } from "./barok-ortak.js";
 
 const H = 9.6, FL = 0.7, W0 = (3 * Math.PI) / 4; // saçak, iç döşeme, kapı yönü
-const TAS = renk("#fff1d8"), GRI = renk("#ecdfc6"), KOY = renk("#a39c8f"), MER = renk("#e6e4de"), DEMR = renk("#23292a"), CEV = renk("#6b3320"), BRZ = renk("#a9753c");
+const TAS = renk("#f3ebdd"), GRI = renk("#e0d8c8"), KOY = renk("#a39c8f"), MER = renk("#e6e4de"), DEMR = renk("#23292a"), CEV = renk("#6b3320"), BRZ = renk("#a9753c");
 const RV = { a: 7.5, b: [-2.28, -0.77, 0.77, 2.28], h: 1.0, k: 3.86, s: 4.66 }; // revak: ön sıra, sütun eksenleri, kaide üstü, başlık üstü, saçak altı
 const uzak = (a, b) => { let m = -1e9; for (let k = 0; k < 8; k++) m = Math.max(m, a * Math.cos((k * Math.PI) / 4) + b * Math.sin((k * Math.PI) / 4)); return m; };
 

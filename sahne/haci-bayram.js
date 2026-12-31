@@ -31,7 +31,7 @@ export function haciBayram(S) {
   const o = {
     merkez: T(BOY / 2, EN / 2), yari: 8, on: [-s[0], -s[1]], yer, serbest, icKat: P + 0.02, tepe: P - S.h0 + 11, yama: { m: [0, 4], y: 44 },
     sil: (b) => { const m = b.m || [0, 0]; return b.ad === "Hacı Bayram Veli Camii" || /Augustus|Ogüst/.test(b.ad || "") || (b.tur === "turbe" && Math.hypot(m[0] - OSM[0], m[1] - OSM[1]) < 5) || [kazi, blok, kp(CA), kp(CB), kp(CS)].some((p) => icinde(p, ...m)) || icinde(b.p, 10, 10) || Math.hypot(m[0] - OSM[0], m[1] - OSM[1]) < 5; },
-    dolu: [ccw(blok), kp(CA), kp(CS), kp(CB), ccw(kutuP(MIN, s, 3.3, 3.3)), cokgenP(OSM, 3.6, 8, Math.PI / 8), ccw([Q(-2.3, -0.5), Q(26, -0.5), Q(26, 0.6), Q(-2.3, 0.6)]), ccw([Q(-3, 13.1), Q(26, 13.1), Q(26, 14.2), Q(-3, 14.2)]), ccw([[26.5, 19], [32.6, 25.2], [27.1, 30.2], [21.9, 24.8]])],
+    dolu: [ccw(blok), kp(CA), kp(CS), kp(CB), ccw(kutuP(MIN, s, 3.3, 3.3)), cokgenP(OSM, 3.6, 8, Math.PI / 8), ccw([Q(-2.3, -0.5), Q(26, -0.5), Q(26, 0.6), Q(-2.3, 0.6)]), ccw([Q(-3, 13.1), Q(26, 13.1), Q(26, 14.2), Q(-3, 14.2)]), ccw([[26.5, 19], [32.6, 25.2], [27.1, 30.2], [21.9, 24.8]]), ccw(kutuP([6.5, -1.2], [0.7071, 0.7071], 5, 3))],
     alan: [["andezitZ", meydan], ["cim", kazi]],
     agac: [["cam", 3.4, -10.6, 0.62]],
     vakit: "ogle", yayDar: [-12, 14], bakis: { u: [-0.84, -0.54], e: 0.18, d: 31 }, yuru: [-24.5, -4.5, -13, 1.5], engeller, T, pq, P: P + 0.02, s, n, icMerkez: T(HP + OP / 2, HQ + OQ / 2), icMalzeme: hbMalzeme, icCanli: (K, sahne) => hbIcCanli(o, S, K, sahne)

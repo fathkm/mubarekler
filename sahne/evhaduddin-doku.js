@@ -11,8 +11,8 @@ export const T_ = (L) => L.map((c) => renk(c));
 export const A = { AX: 3.0, AD: 3.55, H: 2.88, KR: 2.62, KB: 3.0, KH: 2.98, SR: 0.8 };
 A.TEP = A.KB + A.KH;
 export const R = {
-  tas: T_(["#a08672", "#ab917e", "#8d7461", "#a89480", "#b89e8b", "#957e6b", "#866b58", "#a08d7b", "#b09380", "#b5a48f", "#967f69"]), harc: renk("#d6c8ae"), pembe: T_(["#b39184", "#ab897b"]), mermer: T_(["#d3cec4", "#c8c2b6", "#dcd8cf"]),
-  tugAlt: T_(["#b39069", "#ab8760", "#b99871", "#ae8b64", "#aa855f", "#bd9e78"]), tugUst: T_(["#8f836c", "#867a64", "#9b8f77", "#8b7f69", "#827763", "#a0947d"]), tugHarc: renk("#75604a"), kaya: renk("#55605e"), lento: renk("#b3bcc3"), sacak: T_(["#5f5148", "#564a42", "#685a50"]), ahsap: renk("#5e2a1c"), beton: renk("#b3aca0"), arduvaz: T_(["#5f6b66", "#6b756f", "#525d5a"]), eski: T_(["#8d8069", "#9a8d77", "#7f745f"])
+  tas: T_(["#97887d", "#a29388", "#85766b", "#a1968a", "#afa095", "#8d8075", "#7d6e63", "#9a8f84", "#a7968b", "#afa599", "#8e8174"]), harc: renk("#d6c8ae"), pembe: T_(["#a8958d", "#a08d85"]), mermer: T_(["#d3cec4", "#c8c2b6", "#dcd8cf"]),
+  tugAlt: T_(["#a7937c", "#9f8a73", "#ad9a84", "#a28e77", "#9d8872", "#b2a08a"]), tugUst: T_(["#8f836c", "#867a64", "#9b8f77", "#8b7f69", "#827763", "#a0947d"]), tugHarc: renk("#75604a"), kaya: renk("#55605e"), lento: renk("#b3bcc3"), sacak: T_(["#5f5148", "#564a42", "#685a50"]), ahsap: renk("#5e2a1c"), beton: renk("#b3aca0"), arduvaz: T_(["#5f6b66", "#6b756f", "#525d5a"]), eski: T_(["#8d8069", "#9a8d77", "#7f745f"])
 };
 const levha = () => cz(768, 448, "#eceeec", (x, w, h) => {
   x.strokeStyle = "#1d2022"; x.lineWidth = 7; x.strokeRect(26, 26, w - 52, h - 52); x.fillStyle = "#eceeec"; for (const [X, Y] of [[26, 26], [w - 26, 26], [26, h - 26], [w - 26, h - 26]]) x.fillRect(X - 34, Y - 34, 68, 68);

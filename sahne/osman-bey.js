@@ -21,7 +21,7 @@ export function osmanBey(S) {
   const o = {
     merkez: P(LU + 0.6, LV - 0.5), yari: 8, on: yon(0.62, -0.78), T: P, tepe: 5.6, vakit: "ogle", insanOto: 0, dolu: [dk(-HU, HU, -24.5, 0), dk(-KU, 13.6, 0, KV)], engeller: [], alan: [["tasZ", dk(-24, 27.4, -27, 24)]], yama: { m: P(18, -4), y: 40 }, icMalzeme: () => obMalzeme(S.cep),
     agac: [["cinar", ...P(24.6, 8.2), 1.15], ["cinar", ...P(9, 17.2), 1.2], ["cinar", ...P(-9.5, 17.6), 1.05], ["cinar", ...P(25.2, -21), 1.0]],
-    bakis: { u: yon(0.335, -0.942), e: 0.04, d: 11 }, hedefKay: [0, 0], yuru: [...P(22, -8), ...P(18, -5)],
+    bakis: { u: yon(0.335, -0.942), e: 0.3, d: 9.5 }, hedefKay: [0, 0], yuru: [...P(22, -8), ...P(18, -5)],
     sil: (b) => { const [a, c] = ab(...b.m); return Math.abs(a) < 12 && c > -20 && c < 12; },
     yer(x, y, h) { const [a, b] = ab(x, y); if (Math.abs(a) < HU - 0.5 && b < -0.5 && b > -24) return g - 0.5; return avlu(a, b) ? g - 0.03 : h; }
   };

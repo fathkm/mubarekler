@@ -19,8 +19,8 @@ export const KB = { C: [-47.7, -69.3], az: an(62), S: 3.42, AP: 4.128, TB: 0.92,
 const sol = (L, s, k) => L.map((c) => { const g = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11; return c.map((v) => (v + (g - v) * s) * k); });
 export const R = {
   tugA: sol(T_(["#caa67d", "#c39c73", "#d1ae87", "#bb946d", "#c79f78", "#cdaa82", "#b68c69", "#bd956e"]), 0.42, 0.95), dzA: renk("#7f6d59"),
-  tugB: sol(T_(["#e0c294", "#dabb8c", "#e6ca9e", "#d4b385", "#ddbe90", "#e3c698", "#d6b187", "#dcbc90"]), 0.24, 0.9), dzB: renk("#a18c6f"),
-  kulA: sol(T_(["#b9a083", "#ad9478", "#c4ac90", "#a58c70", "#b39a7c", "#bba488", "#9c8369", "#c9b295"]), 0.5, 1.0), kulB: sol(T_(["#fbe9c9", "#f4e0be", "#ffefd2", "#eed8b4", "#f8e5c4", "#fcebcc", "#e8d0aa", "#f3dfbe"]), 0.26, 0.97),
+  tugB: sol(T_(["#d6c4a8", "#cfbda0", "#dccbb1", "#c9b599", "#d2c0a4", "#d9c7ac", "#cab49a", "#d1bea4"]), 0.24, 0.9), dzB: renk("#a18c6f"),
+  kulA: sol(T_(["#b1a290", "#a59685", "#bcae9d", "#9d8e7d", "#ab9c8a", "#b3a695", "#948575", "#c1b3a2"]), 0.5, 1.0), kulB: sol(T_(["#f5ead7", "#ede1cd", "#f9f0de", "#e6d9c3", "#f1e6d2", "#f6ecd9", "#e0d1ba", "#ece0cc"]), 0.26, 0.97),
   kahve: sol(T_(["#a08363", "#977a5b", "#a88b6b", "#8f7255", "#9d8062", "#b09473"]), 0.45, 0.78), harcA: renk("#a6937c"), sari: sol(T_(["#c3a684", "#ba9d7b", "#ccb08e", "#b59776"]), 0.4, 0.8),
   beyaz: T_(["#fbf0dd", "#f3e8d4", "#fdf5e6", "#ebdfca", "#f7ecd8"]), eski: T_(["#c8b596", "#bda786", "#d3c2a5", "#a98c69", "#c4ad8c", "#b69c79", "#cfbd9f", "#9c7a56"]), harcE: renk("#b9a68c"),
   temB: T_(["#e2d5bd", "#d8c8ac", "#e9dec9", "#cdb795", "#ddceb3"]), kapi: renk("#5c3a26")

@@ -40,7 +40,7 @@ export function tahirZuhre(S) {
     { yol: [WI(-6.6, 4.9, 1.6)], bak: WI(-6.75, 0.8, 1.62), ad: "Mihrap", yazi: "Kademeli, üçgen başlıklı mihrabın çevresini çini şeritler dolaşır. Alt bölümü onarım ürünüdür. Yeşil levhada Hz. Zekeriyyâ'nın mihraba girişini anlatan âyetten bir bölüm yazılıdır (Âl-i İmrân 37)." },
     { yol: [WI(-4.6, 5.5, 1.55), WI(-1.6, 6.2, 1.5), W(1.2, 6.2, 1.6), W(4.2, 10.4, 1.8), W(2.2, 12.4, 2.2)], bak: W(-3.6, 7.6, 3), ad: "Halk hikâyesi", yazi: "Yapı adını, birbirine kavuşamayan Tahir ile Zühre'nin halk hikâyesinden alır. Hikâye dilden dile anlatılır. Türbede gerçekten onların yattığını gösteren bir belge yoktur." }
   ];
-  o.insan = () => [[...WI(-1.55, 4.75, 0), P(-1.9, 3), "dua", cep ? "ceketli" : "amca", 1], [...W(3.1, 7.4, 0), P(0, 6.2), "bagli", "hanim"], [...WI(-5.6, 3.2, 0), P(-6.6, 0), "bagli", "genc", 1]];
+  o.insan = () => [[...WI(-3.4, 4.3, 0), P(-2.2, 3.3), "dua", cep ? "ceketli" : "amca", 1], [...W(3.6, 9.2, 0), P(0, 6.2), "bagli", "hanim"], [...WI(-5.6, 3.2, 0), P(-6.6, 0), "bagli", "genc", 1]];
 
   /* ---------- Yüzler: u dışarıdan bakana göre sağa ---------- */
   const T = takim(S, "tz", { r, L: R.tug, dz: R.dz, orguTon: 1.25 }), { Y, tugla, kemer, moloz, kesme, pano, kutuUv, yanlar, kutu, gozlu, izgara } = T;

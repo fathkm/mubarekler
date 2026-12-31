@@ -10,7 +10,7 @@ const T_ = (L) => L.map((c) => renk(c));
 /* AP: iç yarıçap, SAC: saçak, TEP: külah ucu, YD: güneydeki ek duvarın ön yüzü, X0/X1: ek duvarın iki ucu, KX: kapı düzlemi (sekizgenin doğu yüzü), PY: kapı girintisinin güney kenarı */
 export const A = { AP: 4.2, SAC: 6.14, TEP: 14.9, YD: -4.74, X0: -3.5, X1: 5.1, PY: -3.62 };
 export const R = {
-  tug: T_(["#b0966e", "#a68c65", "#b69d74", "#a0876a", "#ab9069", "#baa27c", "#9d8460"]), tugIs: T_(["#8a7454", "#7b664a", "#6d5a43"]), kul: T_(["#96836a", "#8d7a61", "#9d8a70", "#877459", "#928067"]), tugHarc: renk("#6b5a43"), kulHarc: renk("#5e503e"),
+  tug: T_(["#aa9779", "#a08d70", "#b09e7f", "#9b8872", "#a59174", "#b5a386", "#98856a"]), tugIs: T_(["#8a7454", "#7b664a", "#6d5a43"]), kul: T_(["#928471", "#897b68", "#998b77", "#837560", "#8e816e"]), tugHarc: renk("#6b5a43"), kulHarc: renk("#5e503e"),
   tas: T_(["#7b685a", "#6d5c51", "#88745f", "#645449", "#8f7c67", "#756757", "#816a58"]), harc: renk("#8f8271"), bozTas: T_(["#8f8676", "#9b9180", "#807564"]), siva: renk("#9f9e92"), ak: T_(["#c4b8a4", "#b9ac97", "#cfc4b2"]), sari: renk("#c9b48e"), kir: renk("#5a5147"), mermer: T_(["#bdb6a8", "#c8c2b5", "#aea797"]), kapi: renk("#2e1512"), demir: renk("#1b1a1a"), beton: renk("#a59d90"), yazili: T_(["#cfcabd", "#c4beb0"])
 };
 // Lekeli çimento sıva: su izleri, dökük yerler

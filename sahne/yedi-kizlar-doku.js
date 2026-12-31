@@ -7,7 +7,7 @@ import { icMalz } from "./pasa-ic.js";
 import { cz, leke } from "./barok-ortak.js";
 import { kesmeOrgu } from "./kesme-orgu-ortak.js";
 
-export const R = { tas: T_(["#a89078"]), derz: [0.4, 0.32, 0.26], tuglaD: [0.72, 0.7, 0.66], tugla: T_(["#84695a", "#8f7565", "#785f52", "#957d6e"]), harc: [0.17, 0.135, 0.11], yesil: [0.215, 0.33, 0.215], mavi: [0.2, 0.27, 0.32], kapi: [0.1, 0.42, 0.2], sove: [0.4, 0.35, 0.29], basamak: [0.47, 0.45, 0.4], tasB: [0.5, 0.45, 0.37], derzG: [0.42, 0.42, 0.42], parke: [0.42, 0.38, 0.33], koyu: [0.04, 0.05, 0.04], kiremit: T_(["#8e6a56", "#9b7661", "#7f5d4b", "#a4806b"]), demir: [0.1, 0.3, 0.2], mermer: [0.55, 0.54, 0.5], sacak: [0.22, 0.16, 0.12] };
+export const R = { tas: T_(["#a89078"]), derz: [0.4, 0.32, 0.26], tuglaD: [0.66, 0.68, 0.7], tugla: T_(["#655c58", "#6f6762", "#5c5450", "#746d68"]), harc: [0.15, 0.13, 0.115], yesil: [0.235, 0.315, 0.24], mavi: [0.2, 0.27, 0.32], kapi: [0.13, 0.33, 0.19], sove: [0.4, 0.35, 0.29], basamak: [0.47, 0.45, 0.4], tasB: [0.5, 0.45, 0.37], derzG: [0.42, 0.42, 0.42], parke: [0.42, 0.38, 0.33], koyu: [0.04, 0.05, 0.04], kiremit: T_(["#8e6a56", "#9b7661", "#7f5d4b", "#a4806b"]), demir: [0.1, 0.3, 0.2], mermer: [0.55, 0.54, 0.5], sacak: [0.22, 0.16, 0.12] };
 export const MO = [4.0, 2.6], TU = [2.0, 1.45];
 const moloz = () => kesmeOrgu(...MO, 230, 22011, { K: ["#9d9484", "#8d8475", "#b0a693", "#857a6b", "#a59680"], harc: "#8f8d88", sira: [0.3, 0.2, 0.36, 0.24, 0.32, 0.22, 0.38, 0.26, 0.32], boy: [0.24, 0.7], der: 0.045, asin: 0.05, goz: 0.18, kir: 0.6, ton: 0.22, tane: 40, leke: [["80,72,60", 0.3], ["206,196,176", 0.2]], n: 90 });
 // Yassı tuğla sıraları: 5 cm tuğla, 2 cm harç; aralara serpilmiş açık renkli taşlar yok, onlar ayrı konur

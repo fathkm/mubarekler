@@ -7,7 +7,7 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-  tas: T_(["#cda56c", "#c9a067", "#cfa86f", "#c79e65", "#cea56d", "#cca271"]), koyu: T_(["#c0965f", "#bd925b", "#c39965", "#bf9669"]), acik: T_(["#c9aa7c", "#c4a983"]), derz: renk("#a98a60"), cati: T_(["#dbc391", "#d8bf8c", "#dec796", "#d5bc88", "#d9c18e"]), catiD: renk("#97805a"),
+  tas: T_(["#ba9e77", "#b69a73", "#bca17a", "#b49871", "#ba9e78", "#b99c7a"]), koyu: T_(["#a88c67", "#a58864", "#aa8f6c", "#a78c6e"]), acik: T_(["#c9aa7c", "#c4a983"]), derz: renk("#a98a60"), cati: T_(["#d7c39b", "#d3bf97", "#dac7a0", "#d0bc93", "#d5c199"]), catiD: renk("#97805a"),
   alem: renk("#cf9345"), demir: renk("#1b1c1e"), dograma: renk("#7a4526"), direk: renk("#a8a8a4"), eski: T_(["#c4a263", "#b99757", "#caa96c"]), toprak: renk("#b0a184"), ot: T_(["#7c8a45", "#93954f", "#b3a261", "#6a7c3c", "#c0ac6c"]), yaprak: T_(["#5f7c36", "#6f8c40", "#4f6a2e", "#82994a"])
 };
 // Kumtaşı: yumuşak, eğri damarlar, pas lekesi, ince gözenek (4 m; taş taş ayrı yere düşer)

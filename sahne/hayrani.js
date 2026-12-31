@@ -17,8 +17,8 @@ const PI = Math.PI, U = [0.899, 0.438], V = [-0.438, 0.899];
 export const HX = 4.15, HY = 4.3, HD = 5.33, KAT = 0.5; // yarı en, yarı boy, kare gövdenin boyu, iç zemin
 const AP = 3.2, SN = AP * Math.tan(PI / 16), H0 = 5.4, HP = 7.55, HU = 8.34, HL = 8.5; // onaltıgenin apotemi, yarı kenarı, tabanı, panolar, üçgenler, dilimlerin başı
 const PR = [[3.12, HL], [3.08, 9.4], [3.02, 10.3], [2.97, 10.75], [2.82, 11.08], [2.56, 11.5], [2.22, 12.35], [1.87, 13.15], [1.5, 13.88], [1.14, 14.5], [0.78, 15.08], [0.38, 15.62], [0.09, 15.95]]; // fotoğraftaki siluetten
-const TUG = T_(["#d49a78", "#cc9070", "#dba686", "#c68868", "#d29776", "#deac8e"]), HARC = renk("#e2c8b0"), KUL = T_(["#c78468", "#bb7a5f", "#cd8e73", "#b27257", "#c28166"]), HARK = renk("#b38f77"), KSER = renk("#d2ad92"), SIVA = T_(["#e2c39c", "#dab990", "#e8cba6"]);
-const MOL = T_(["#b8947a", "#ab8870", "#c2a48a", "#9b7a66", "#b58f74", "#c9ae92", "#a88068", "#8f766a", "#bb9a7a", "#a47860"]), MHARC = renk("#a98e76");
+const TUG = T_(["#aa8f80", "#a28778", "#b19a8b", "#9c8072", "#a88d7e", "#b59f91"]), HARC = renk("#d2bfae"), KUL = T_(["#9c7d71", "#917568", "#a2867a", "#8a6d61", "#987b6e"]), HARK = renk("#a38a79"), KSER = renk("#d2ad92"), SIVA = T_(["#e2c39c", "#dab990", "#e8cba6"]);
+const MOL = T_(["#a38c7c", "#978172", "#ad9a8a", "#887467", "#9f8877", "#b4a392", "#937a6b", "#7f7068", "#a6917d", "#8e7364"]), MHARC = renk("#9b8877");
 const FIR = T_(["#86bab0", "#6aa9a8", "#a3c9bd"]), LAC = T_(["#1f2236", "#24202c", "#1b2138"]), AK = T_(["#d2cfbf", "#c5c4b4"]);
 const AHS = renk("#5e3c28"), MER = renk("#dcd4c2"), DEV = T_(["#8f8b84", "#b8a88c", "#c9bda6", "#9a8468"]);
 

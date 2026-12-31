@@ -46,13 +46,13 @@ export function bitlisIhlasiye(S, odak) {
   let kat = Z; const serbest = (X, Y) => { for (const p of dolu) if (icteP(p, X, Y)) return false; if (icteP(BAHCE, X + kay[0], Y + kay[1])) { kat = Z; return true; } };
   const o = {
     Z, w, P, kay, r, MS, MB, MZ, MV, ham, plaza, serbest, get icKat() { return kat; }, vakit: "ogle", eskiMezar: true, engeller: [], dolu, insanOto: 0,
-    merkez: P(...SER.C), yari: 5, on: [0.75, -0.66], tepe: SER.TEP, T: (a, b) => P(SER.C[0] + a, SER.C[1] + b), bakis: { u: [-0.99, -0.157], e: 0.14, d: 19 }, yuru: [...P(-3.5, -4.5), ...P(-8, 2)],
+    merkez: P(...SER.C), yari: 5, on: [0.75, -0.66], tepe: SER.TEP, T: (a, b) => P(SER.C[0] + a, SER.C[1] + b), bakis: { u: [-0.99, -0.157], e: 0.12, d: 15 }, yuru: [...P(-3.5, -4.5), ...P(-8, 2)],
     yama: { m: P(-6, 24), y: 46 }, yer: (X, Y, b) => yerA(X + kay[0], Y + kay[1], b), icMalzeme: () => biMalzeme(S.cep),
     sil: (b) => { const x = b.m[0] + kay[0], y = b.m[1] + kay[1]; return /İhlasiye/.test(b.ad || "") || b.tur === "turbe" || (x > -42 && x < 19 && y > 0 && y < 60 && true); },
     alan: [["cim", [[-46, 31], [-20, 27], [-19, 32], [-20, 46], [-48, 46]].map((q) => P(...q))], ["cim", [[8.6, -6.6], [17, 23.4], [16.5, 26], [-20, 28], [-52, 24], [-37, 10], [-31, -4], [-20, -4.3]].map((q) => P(...q))], ["cim", [[-12, 32], [-20, 30], [-50, 34], [-44, 70], [-24, 72], [26, 59], [40, 50], [34, 25], [20, 26], [20, 54], [8, 60], [-10, 57]].map((q) => P(...q))]],
     agac: [["cam", ...P(-44, 47), 0.9], ["cam", ...P(-40, 53), 1.0], ["cam", ...P(-47, 38), 0.85], ["cam", ...P(-15, 62), 1.0], ["cam", ...P(-8, 63), 0.9], ["cam", ...P(25, 52), 0.95], ["cam", ...P(28, 45), 0.85], ["cam", ...P(-29, 60), 0.9], ["cinar", ...P(-50, 28), 0.7], ["cinar", ...P(24, 33), 0.55]]
   };
-  o.insan = () => { const q = (x, y, M, ...e) => [...P(x, y), Z, P(...M.at(0, 0)), ...e]; return o.odakta === "veli" ? [q(-27, 29.6, MV, "dua", S.cep ? "ceketli" : "amca", 1)] : [q(-7.2, -2.6, MS, "dua", S.cep ? "ceketli" : "amca", 1), q(2.2, 20.4, MZ, "dua", "hanim")]; };
+  o.insan = () => { const q = (x, y, M, ...e) => [...P(x, y), Z, P(...M.at(0, 0)), ...e]; return o.odakta === "veli" ? [q(-27, 29.6, MV, "dua", S.cep ? "ceketli" : "amca", 1)] : [q(-3.6, 1.4, MS, "dua", S.cep ? "ceketli" : "amca", 1), q(2.2, 20.4, MZ, "dua", "hanim")]; };
 
   /* ---------- Taş örgü yardımcıları ---------- */
   const sirala = (a, b, ad = 0.36) => { const H = [a]; while (H.at(-1) < b - ad * 1.3) H.push(H.at(-1) + ad * (0.86 + r() * 0.28)); H.push(b); return H; };
@@ -78,7 +78,7 @@ export function bitlisIhlasiye(S, odak) {
   /* ================= II. Şerefhan ================= */
   const Fk = (C, rot, a) => (k) => { const n = don(rot + (k * PI) / 4), U = [-n[1], n[0]]; const M0 = cerceveM(C, U, w); const M = (u, h, d = 0) => M0(u, h, a + d); M.U = U; M.n = M0.n; M.at = (u, d) => M0.at(u, a + d); return M; }; // k: 0 doğu, 2 kuzey, 4 batı, 6 güney
   // Dört ana yüzdeki açıklıklar: [merkez u, yarı en, alt, üst]
-  const SD = { 0: [0.28, 0.36, 0.02, 1.2], 2: [0, 0.46, 0.0, 0.72], 4: [0, 0.31, 0.02, 1.3], 6: [-0.1, 0.34, 0.08, 0.98] }; o.SD = SD;
+  const SD = { 0: [0.1, 0.46, 0.0, 1.92], 2: [0, 0.46, 0.0, 0.72], 4: [0, 0.31, 0.02, 1.3], 6: [-0.1, 0.34, 0.08, 0.98] }; o.SD = SD;
   const sekiz = (C, rot, a) => (q) => Array.from({ length: 8 }, (_, i) => { const t = rot + ((i + 0.5) * PI) / 4, z = (a + q) / Math.cos(PI / 8); return [C[0] + z * Math.cos(t), C[1] + z * Math.sin(t)]; });
   function serefhan() {
     const { A, H, C, rot, TEP } = SER, F = Fk(C, rot, A), e = A * tan8, hs = [-0.7, ...sirala(0, H, 0.33)];
@@ -161,10 +161,10 @@ export function bitlisIhlasiye(S, odak) {
   o.nok = { s_, z_, b_, v_ };
   const medDur = { yol: [W(-3, 21, 2.0), W(-1.5, 22.5, 1.8)], bak: W(3.2, 31, 3.6), ad: "İhlâsiye Medresesi", yazi: "Tabelasında 1216'da Selçuklular eliyle kurulduğu, 1589'da Bitlis hâkimi V. Şerefhan'ın onarttığı yazar. Taç kapısı, yuvarlak köşe kuleleri ve külahlı ayaklarıyla bahçenin kuzeyini kapatır." };
   o.ziyaret = () => [
-    { yol: [W(-1.5, -5.6, 3.2), W(-3.6, -3.4, 1.9)], bak: s_(0, 0, 3.6), ad: "II. Şerefhan Türbesi", yazi: "Bitlis'i yöneten Şerefhanlar ailesinden II. Şerefhan'a verilir. Tabelasında vefatı 1421 diye geçer. Kitabesi yoktur; yapının 15. yüzyılın ikinci yarısında kurulduğu söylenir." },
+    { yol: [W(-3.0, -6.4, 2.6), W(-8.0, -5.4, 1.75)], bak: s_(0, 0, 3.6), ad: "II. Şerefhan Türbesi", yazi: "Bitlis'i yöneten Şerefhanlar ailesinden II. Şerefhan'a verilir. Tabelasında vefatı 1421 diye geçer. Kitabesi yoktur; yapının 15. yüzyılın ikinci yarısında kurulduğu söylenir." },
     { yol: [s_(4.6, -4.6, 1.5), s_(4.9, -3.2, 1.3)], bak: s_(2.3, -2.3, 0.8), ad: "Köşe piramitleri", yazi: "Dıştan sekizgendir. Kare tabanın köşeleri küçük taş piramitlerle sekizgene bağlanır. Üstünü iri kesme taştan sivri bir külah örter." },
     medDur,
-    { yol: [s_(4.8, 0.3, 1.5), s_(3.75, 0.28, 1.0)], bak: s_(-0.6, 0.12, 0.25), ad: "Türbenin içi", yazi: "Kapı alçaktır; eğilip bakınca dört geniş sivri kemerin taşıdığı küçük, kubbeli bir oda görünür. Çakıl serili zeminde taş bir çerçevenin içinde alçak mezar taşları sıralanır." }
+    { yol: [s_(4.8, 0.15, 1.6), s_(3.4, 0.1, 1.55), s_(2.4, 0.1, 1.4), s_(1.68, 0.12, 1.2)], bak: s_(-1.1, 0.0, 0.35), ad: "Türbenin içi", yazi: "Dar kapıdan bir basamak aşağı inilir. Dört geniş sivri kemerin taşıdığı küçük, kubbeli bir odadır. Çakıl serili zeminde taş bir çerçevenin içinde alçak mezar taşları sıralanır." }
   ];
   if (odak) Object.assign(o, odak(o, S));
   return o;

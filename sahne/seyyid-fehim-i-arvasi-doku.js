@@ -6,7 +6,7 @@ import { dalga } from "./sahabe-ortak.js";
 import { M, T1, kuruotT, ortakM } from "./bulut-d-ahlat-doku.js";
 
 const G_ = (h, k = 1) => renk(h).map((v) => v * k);
-export const R = { bir: [0.92, 0.9, 0.86], tas: G_("#dcd8c9"), koyu: G_("#8d8a7d"), beton: [0.88, 0.83, 0.74], dam: [0.74, 0.73, 0.72], cali: ["#3b4f2c", "#314526", "#496036", "#2a3c22"].map((h) => G_(h)), ot: ["#b98f4e", "#a67d42", "#cfa762", "#8e6b3a", "#d9b878", "#7a5f36"].map((h) => G_(h)), yes: ["#6f7f45", "#5d6d3a", "#87935a", "#4d5a30"].map((h) => G_(h)), cicek: ["#efe6d2", "#dccfb4"].map((h) => G_(h, 0.72)), dal: G_("#5a4a38"), gul: ["#c22b3a", "#a51f30", "#d9465a"].map((h) => G_(h)) };
+export const R = { bir: [0.92, 0.9, 0.86], tas: G_("#dcd8c9"), koyu: G_("#8d8a7d"), beton: [0.88, 0.83, 0.74], dam: [0.74, 0.73, 0.72], cali: ["#3b4f2c", "#314526", "#496036", "#2a3c22"].map((h) => G_(h)), ot: ["#a68f64", "#947d52", "#bba67a", "#81694a", "#c9b78c", "#6b5d3e"].map((h) => G_(h)), yes: ["#6f7f45", "#5d6d3a", "#87935a", "#4d5a30"].map((h) => G_(h)), cicek: ["#efe6d2", "#dccfb4"].map((h) => G_(h, 0.72)), dal: G_("#5a4a38"), gul: ["#c22b3a", "#a51f30", "#d9465a"].map((h) => G_(h)) };
 const lek = (x, r, n, w, h, K, a, b) => { for (let i = 0; i < n; i++) { x.fillStyle = `rgba(${K[(r() * K.length) | 0]},${r() * a})`; x.beginPath(); x.ellipse(r() * w, r() * h, b * (0.3 + r()), b * (0.2 + r() * 0.8), r() * 3, 0, 7); x.fill(); } };
 // Baş taşının yüzü 0,56 × 0,71 m: sekiz cetvelli satır. Yazı okunamadığı için satırların içinde yalnız dal kabartması var
 export const SAT = [0.708, 0.63, 0.545, 0.46, 0.375, 0.292, 0.21, 0.13, 0.05];
@@ -18,5 +18,5 @@ const damarT = () => { const w = 1024, h = 1536, [c, x] = tuval(w, h), r = rasge
 const betonT = () => { const n = 1024, [c, x] = tuval(n, n), r = rasgele(4705); x.fillStyle = "#b3aea5"; x.fillRect(0, 0, n, n); lek(x, r, 160, n, n, ["150,144,132", "206,201,192", "164,156,140"], 0.28, 80); lek(x, r, 15000, n, n, ["92,86,76", "228,224,214", "130,122,108"], 0.42, 3.4); for (let i = 0; i < 7; i++) { let X = r() * n, Y = r() * n, f = r() * 6.28; for (let j = 0; j < 34; j++) { x.strokeStyle = `rgba(84,76,64,${0.25 + r() * 0.4})`; x.lineWidth = 0.8 + r() * 2; x.beginPath(); x.moveTo(X, Y); X += Math.cos(f) * 11; Y += Math.sin(f) * 11; x.lineTo(X, Y); x.stroke(); f += (r() - 0.5) * 0.9; } } return c; };
 const topT = () => { const n = 512, [c, x] = tuval(n, n), r = rasgele(4706); x.fillStyle = "#6b5c47"; x.fillRect(0, 0, n, n); lek(x, r, 6000, n, n, ["40,32,24", "138,116,84", "112,112,72", "168,138,94"], 0.6, 5); return c; };
 export const fyMalzeme = (cep) => sekizMalzeme("fy", cep, 4700, { guc: 0.7 }, () => ({
-  fyYuz: T1(yuzT, { side: 2 }), fyDam: T1(damarT, { roughness: 0.6, side: 2 }), fyBet: M(betonT), fyTop: M(topT), fyCim: M(kuruotT(4707, "#7f6f50", ["#a58a5c", "#93794d", "#b99e70", "#6c5c3c", "#6f7348", "#7f8255"])), ...ortakM("fy", cep, 4710, "#d2cebf")
+  fyYuz: T1(yuzT, { side: 2 }), fyDam: T1(damarT, { roughness: 0.6, side: 2 }), fyBet: M(betonT), fyTop: M(topT), fyCim: M(kuruotT(4707, "#776c52", ["#978561", "#857252", "#a99a77", "#655a40", "#686d48", "#767a54"])), ...ortakM("fy", cep, 4710, "#d2cebf")
 }));

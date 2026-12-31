@@ -32,7 +32,7 @@ export function nasreddinHoca(S) {
     { yol: [w(152, 5.6, 1.75), w(190, 5.4, 1.75), w(226, 5.3, 1.75), w(226, 4.75, 1.78)], bak: t(-1.05, 0, 0.78), ad: "386 tarihi", yazi: "Sonradan dikilen mezar taşında 386 tarihi yazar. Bu yıl Hoca'nın yaşadığı devre uymaz. Yaygın açıklama, rakamların ters yazıldığı ve 683, yani 1284-85 okunması gerektiğidir. Yanlışlık mı, bilerek mi yapıldığı kesin bilinmez." },
     { yol: [w(228, 5.4, 1.72), w(254, 5.3, 1.72), w(256, 4.75, 1.72)], bak: w(240, 1.8, 1.3), ad: "Sütundaki eski yazı", yazi: "Kaynaklar, türbenin sütunlarından birine Yıldırım Bayezid'in sipahilerinden Mehmed'in 796'da, yani 1393-94'te altı satır yazı kazıdığını bildirir. Bu yazı, türbenin o tarihte ziyaret edildiğini gösterir." }
   ];
-  o.insan = () => [[...G(163, 5.35), g, G(180, 0.8), "dua", "amca"], [...G(171, 5.5), g, G(180, 0.8), "dua", "hanim"], [...G(88, 5.5), g, C, "bagli", "genc"], [...G(205, 9.6), g, C, "bagli", "amca"]];
+  o.insan = () => [[...G(62, 5.35), g, G(180, 0.8), "dua", "amca"], [...G(70, 5.5), g, G(180, 0.8), "dua", "hanim"], [...G(88, 5.5), g, C, "bagli", "genc"], [...G(205, 9.6), g, C, "bagli", "amca"]];
   o.yap = () => { zemin(); disHalka(); cati(); cekirdek(); mezar(); cevre(); S.lambaNok.push(w(75, 3.3, 3), w(255, 3.3, 3)); };
 
   /* ================= Döşeme ================= */

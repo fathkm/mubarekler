@@ -20,7 +20,7 @@ const delikS = (c, w, y0, y1, H) => ({ h0: y0, h1: y1 + H, y: y1, w: (h) => { if
 export function kurbanNasuh(S) {
   const X = eksen(S, C0, AZ, [12, 12], -0.1), { P: PP, ab, W, g, Q, hat } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 13, tepe: 23, vakit: "sabah", icMalzeme: () => knMalzeme(S.cep), icKat: g, merkez: PP(3.2, -3.2), hedefKay: [0, 0], bakisAyar: { u: -0.42, e: -0.2, d: 26, dik: { s: -0.42, e: -0.2, d: 30 } }, yayDar: [-3, 2], alttan: 1, yama: { m: PP(4, -4), y: 26 },
+    yari: 13, tepe: 23, vakit: "sabah", icMalzeme: () => knMalzeme(S.cep), icKat: g, merkez: PP(3.2, -3.2), hedefKay: [0, 0], bakisAyar: { u: -0.42, e: -0.16, d: 21, dik: { s: -0.42, e: -0.2, d: 30 } }, yayDar: [-3, 2], alttan: 1, yama: { m: PP(4, -4), y: 26 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a - 5) - 6.5), Math.max(0, Math.abs(b + 7) - 9)); return g - 0.03 + (h - g + 0.03) * yum(0, 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.8 && a < WG + 0.3 && b > -L2 - 0.3 && b < 0.9) return false; return undefined; },
     dolu: [Q(-0.6, WG + 0.1, -L2, 0.1)], sil: (q) => { const [a, b] = ab(...q.m); return a > -1.5 && a < WG + 0.5 && b > -L2 - 0.5 && b < 1; }, alan: [], agac: [], yuru: [...PP(-6, 6), ...PP(3, 5)]

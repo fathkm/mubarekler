@@ -15,10 +15,10 @@ import { aMalzeme, tasTugla } from "./bulut-a-ortak.js";
 import { cimen, mizrakli, govdeCiz } from "./bulut-a-hazire.js";
 
 const R = {
-  tas: T_(["#83796a", "#8f8069", "#998a70", "#757067", "#9c8567", "#6b6b68", "#877961", "#74746f", "#8d8576"]), tugla: T_(["#a4664c", "#985a43", "#ad7156", "#8a4f39", "#a06a50"]), harc: renk("#a08a72"), yTas: T_(["#99907c", "#8b8371", "#a59a82", "#827b6d"]), kirmizi: renk("#a9745b"),
-  kTas: T_(["#c6b690", "#b9a986", "#cfbf98", "#a39478", "#c2ae86"]), kTugla: T_(["#c4825f", "#ba7656", "#ca8d6c", "#b06b4e"]), kHarc: renk("#cbb48f"), kirpi: T_(["#a4664b", "#b06f52", "#965a42"]),
+  tas: T_(["#736d65", "#7c7467", "#857d6f", "#686560", "#857969", "#60605f", "#756d61", "#686866", "#7c7870"]), tugla: T_(["#885d4a", "#7e5242", "#906653", "#724839", "#86604d"]), harc: renk("#8a7e71"), yTas: T_(["#99907c", "#8b8371", "#a59a82", "#827b6d"]), kirmizi: renk("#8e6857"),
+  kTas: T_(["#ada490", "#a19886", "#b5ac97", "#8e8677", "#a89d88"]), kTugla: T_(["#a4755d", "#9b6b54", "#aa7f67", "#92614d"]), kHarc: renk("#afa38f"), kirpi: T_(["#885d4a", "#926550", "#7c5241"]),
   kursun: renk("#8f959c"), silme: renk("#615c50"), mermer: renk("#cfc9bb"), ahsap: renk("#4a3b30"), demir: renk("#5a5d58"), alci: renk("#d6d1c4"), cam: renk("#3b3f42"), petek: renk("#a3a2a2"),
-  sac: renk("#7b978e"), sacA: renk("#8eaaa0"), perde: T_(["#bcbdb8", "#b2b4b1", "#c5c5bf"]), yesil: renk("#7fa294"), dTas: T_(["#857b6b", "#94876f", "#766e60", "#a19379", "#6c675e", "#8b7e68"]), dHarc: renk("#7d7262"), kapak: renk("#a5a197"), kapakM: renk("#a3a39f"),
+  sac: renk("#7b978e"), sacA: renk("#8eaaa0"), perde: T_(["#bcbdb8", "#b2b4b1", "#c5c5bf"]), yesil: renk("#7fa294"), dTas: T_(["#756f67", "#817a6d", "#68635c", "#8c8577", "#605d58", "#797266"]), dHarc: renk("#6d675f"), kapak: renk("#a5a197"), kapakM: renk("#a3a39f"),
   ot: T_(["#6d8f3a", "#83a548", "#577a30", "#93b256"]), toprak: renk("#6d5a48"), cim: renk("#66803e"), kabuk: renk("#5e554d"), igne: T_(["#6b7f5f", "#5d7254", "#7b8e6a", "#56694f"]), mezar: T_(["#a3a093", "#929085", "#aeaa9c"]), yaprak: T_(["#8a5a3c", "#a0704a", "#6f4a34"]), asfalt: renk("#8b8a88")
 };
 // Sedir kabuğu: boyuna çatlaklı ince pullar
@@ -44,8 +44,8 @@ export function abdullatifKudsi(S) {
     { yol: [sy(9, 13), sy(7, 10.5)], bak: V(0.6, -1.5, 3.2), ad: "Abdüllatîf Kudsî Türbesi", yazi: "Zeyniyye yolunu Bursa’ya getiren Şeyh Abdüllatîf Kudsî, 1384’te Kudüs’te doğdu, 1452’de Bursa’da vefat etti. Türbenin baktığı yön ve buradaki yeri yaklaşıktır." },
     { yol: [sy(3, 9), sy(0.6, 6.2)], bak: V(0, 0, 2.3), ad: "Taş ve tuğla örgü", yazi: "Gövde, moloz taş sıralarının arasına ince tuğla döşenerek örülmüştür. Pencerenin çevresini tuğladan geçmeli bir şerit dolanır, sivri kemerin altını zikzak dizilmiş tuğlalar doldurur." },
     { yol: [sy(10, 6), sy(9.5, 3.8)], bak: V(6.4, -3.6, 1.2), ad: "Giriş yanı", yazi: "Kapının önüne sonradan camlı, sac bir oda eklenmiştir. Ardındaki giriş fotoğraflarda görünmediği için yaklaşık çizildi. Duvardaki küçük levhanın yazısı okunmadığından yüzü boş bırakıldı." },
-    { yol: [V(-13.5, -1.7, 1.75), V(-10.6, -1.35, 1.7)], bak: V(-W, -3.0, 3.2), ad: "Mezarlık yanı", yazi: "Bu yanda iki pencere, alçak bir duvar ve eski mezar taşları vardır. Zamanla büyüyen Zeynîler mezarlığından bugüne küçük bir bölüm kalmıştır." },
-    { yol: [V(-7.6, -1.6, 1.7), V(-5.7, -2.3, 1.65)], bak: V(-W, -2.47, 1.6), ad: "Pencerenin önünde", yazi: "Türbede kendisinden sonra dergâhta şeyhlik yapan İbrâhim Karamânî, Hacı Halîfe ve Bolulu Çelebi de yatar. İçinin fotoğrafı bulunmadığından ziyaret pencerede biter. Burada bir Fâtiha okunur." }
+    { yol: [sy(-2, 7), sy(-9.5, 6.6)], bak: V(-W, -1.5, 3.4), ad: "Mezarlık yanı", yazi: "Bu yanda iki pencere, alçak bir duvar ve eski mezar taşları vardır. Zamanla büyüyen Zeynîler mezarlığından bugüne küçük bir bölüm kalmıştır." },
+    { yol: [sy(-6, 6.4), sy(-1.2, 5.4)], bak: V(0, 0, 2.0), ad: "Pencerenin önünde", yazi: "Türbede kendisinden sonra dergâhta şeyhlik yapan İbrâhim Karamânî, Hacı Halîfe ve Bolulu Çelebi de yatar. İçinin fotoğrafı bulunmadığından ziyaret pencerede biter. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   takimla(S, "kd", o, R.tas, R.harc, 1452); const { r, T_: T } = o, { Y, sec, pano, kutu, yanlar } = T, yD = Y("Duz");

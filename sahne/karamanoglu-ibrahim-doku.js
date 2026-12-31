@@ -7,7 +7,7 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-  tas: T_(["#d3c4a8", "#cdbd9f", "#d8caaf", "#d0c1a4", "#c8b798", "#d5c6ab"]), acik: T_(["#dccfb4", "#d8c9ab"]), silme: renk("#c8b592"), derz: renk("#b0a081"), koyu: T_(["#8b7657", "#7f6b4e", "#957f5e"]), mermer: T_(["#bdbab2", "#b0aea7", "#c6c3ba"]),
+  tas: T_(["#c3bbab", "#bdb4a3", "#c8c0b1", "#c0b8a7", "#b8ae9d", "#c5bdad"]), acik: T_(["#ccc5b6", "#c8bfae"]), silme: renk("#c8b592"), derz: renk("#b0a081"), koyu: T_(["#7d7160", "#726756", "#867a67"]), mermer: T_(["#bdbab2", "#b0aea7", "#c6c3ba"]),
   ahsap: renk("#97602f"), eski: renk("#6a4c35"), dograma: renk("#a8752e"), demir: renk("#211f1e"), cini: T_(["#3f9a95", "#4aa6a0", "#378c8a"]), kursun: T_(["#8b8d8b", "#7f8280", "#969894"]), beton: renk("#dcd7ca"), dal: T_(["#5d5142", "#6b5d4b", "#4c4236"])
 };
 // Yükseklik çiziminden kabartma: k gri tonlu çizim, dönüş [renk, yükseklik]

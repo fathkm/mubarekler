@@ -11,7 +11,7 @@ import { kirMalzeme } from "./akdede-orgu.js";
 // Türbe: h eyvan döşemesinden metre. AP alt gövdenin, AU geri çekilmiş üst gövdenin iç teğet yarıçapı; FD eyvan ön yüzünün merkezden uzaklığı
 export const A = { AP: 4.95, AU: 4.6, IC: 3.65, FD: 5.7, PW: 2.4, H1: 5.15, H2: 5.52, H3: 8.45, KUB: 10.95, DIP: 0.52 };
 export const R = {
-  tas: T_(["#918a88", "#8a8382", "#99908c", "#8e8583", "#978b86", "#85807f"]), moloz: T_(["#73665f", "#7e7067", "#695d57", "#87776c", "#776962", "#8f7f73"]), kara: T_(["#5b5250", "#645a57"]), tug: T_(["#b0745e", "#a66b56", "#b97e69", "#9d6753"]), harc: renk("#bd9584"), sove: renk("#80797a"),
+  tas: T_(["#918a88", "#8a8382", "#99908c", "#8e8583", "#978b86", "#85807f"]), moloz: T_(["#73665f", "#7e7067", "#695d57", "#87776c", "#776962", "#8f7f73"]), kara: T_(["#5b5250", "#645a57"]), tug: T_(["#96695a", "#8d6051", "#9d7262", "#865d4f"]), harc: renk("#aa9488"), sove: renk("#80797a"),
   acik: T_(["#b9b0a4", "#c2b9ad", "#b2a99d"]), kursun: renk("#737a80"), demir: renk("#1a1b1c"), alem: renk("#b08f45"), mermer: renk("#cbc8c1"), beyaz: renk("#dcdad3"), siva: renk("#e3e1da"), parke: T_(["#8c8583", "#847d7b", "#938b88"])
 };
 const gri = (v) => `rgb(${v},${v},${v})`;

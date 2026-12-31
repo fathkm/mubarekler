@@ -16,7 +16,7 @@ import { hlcmMalzeme } from "./hallac-i-mansur-doku.js";
 import { arac, u4 } from "./bulut-a-ege.js";
 
 const R = {
-  tas: T_(["#74695a", "#665c4e", "#807361", "#786b59", "#8b7c64", "#6b6153", "#93836b"]), tug: T_(["#6f4031", "#7f4c3b", "#613a2f", "#8a705c", "#725847", "#7d5140", "#8b7762"]), harc: renk("#8b7f6c"), kap: T_(["#a8926a", "#97815a", "#b39e78", "#856f4d", "#bba985"]), kapH: renk("#7c6b50"), sar: T_(["#b08f55", "#a5844c", "#ba9a62"]), mer: T_(["#c2bcae", "#b3aca0", "#cdc7ba", "#a8a39a"]), yes: renk("#4a6a5c"),
+  tas: T_(["#696156", "#5c554b", "#746a5d", "#6c6356", "#7d7261", "#615a4f", "#857967"]), tug: T_(["#613d31", "#70483a", "#55372e", "#7c6858", "#665244", "#6e4c3f", "#7e6e5e"]), harc: renk("#8b7f6c"), kap: T_(["#a8926a", "#97815a", "#b39e78", "#856f4d", "#bba985"]), kapH: renk("#7c6b50"), sar: T_(["#b08f55", "#a5844c", "#ba9a62"]), mer: T_(["#c2bcae", "#b3aca0", "#cdc7ba", "#a8a39a"]), yes: renk("#4a6a5c"),
   kursun: renk("#8d9296"), sacak: renk("#3c3a3a"), beyaz: renk("#e9e8e4"), siva: renk("#e4e3de"), demir: renk("#1d1c1c"), koyu: renk("#17181a"), kapi: renk("#1f1512"), sup: renk("#3b221b"), hali: renk("#640009"), nane: renk("#4f9a82"), kahve: renk("#4a4038"), sirma: renk("#c49a4c"), kad: renk("#052a1b"), bej: renk("#a98a68"), sarik: renk("#134a22"), bez: renk("#efedee"),
   ot: T_(["#3f6a26", "#4f7d2e", "#355a20", "#6c9438"]), cali: T_(["#a4bf1e", "#8dab18", "#b8cf34", "#4a6612"]), gul: T_(["#b80f24", "#cc1d30", "#98091c", "#d8587a"]), koyuY: T_(["#2c4f26", "#3a6230", "#4b7a3a", "#1f361a"]), toprak: renk("#66703f"), cakil: T_(["#cfcabb", "#bdb7a6", "#e0dccf", "#a9a493"]), yol: renk("#8d8a72")
 };
