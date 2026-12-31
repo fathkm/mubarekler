@@ -11,7 +11,7 @@ import { hyMalzeme } from "./hayrani-doku.js";
 import { TAS_KENAR } from "./hayrani-yazi.js";
 
 const Q = 2.75, NW = 1.55, NI = 1.25, HA = 2.66, HK = 3.0, KW = 1.6, KH = 1.42, KI = 1.24, KIH = 1.06, KR = 2.32, KY = 4.72, KB = 1.95; // ayak düzlemi, niş, hatıl, kemer, kubbe
-const AH = renk("#7a3b22"), BY = renk("#f1ede4"), YS = renk("#0a6a4c"), PRN = renk("#a98448");
+const AH = renk("#7a3b22"), BY = renk("#d6d3ca"), YS = renk("#08553c"), PRN = renk("#a98448");
 
 export function hyIc(S, o) {
   const { P, K, eng } = o, w = (x, y, h) => [...K(x, y), P + h], r = rasgele(812), PI = Math.PI, d2 = (h, W, y) => (u) => { const s = Math.min(1, Math.abs(u) / W); return y + h * (0.66 * Math.sqrt(Math.max(0, 1 - s ** 2.6)) + 0.34 * (1 - s)); }, dis = d2(KH, KW, HK);
@@ -70,8 +70,8 @@ export function hyCanli(o, S, Kk, sahne) {
   return {
     isik, dolgu,
     icerde(x, y, h) { if (h < g - 0.4 || h > g + 6.5) return false; const [a, b] = o.ab(x, y); return (Math.abs(a) < 3.35 && Math.abs(b) < 3.45) || (Math.abs(b) < 0.6 && a > 0 && a < 3.9); },
-    zaman(z) { const n = z.gece > 0.7, e = n ? 0.03 : z.gece > 0.1 ? 0.4 : 1; isik.userData.g = n ? 13 : 11; dolgu.userData.g = 5; yan.userData.g = 5; M.icGun.emissiveIntensity = 1.1 * e; M.icBal.emissiveIntensity = n ? 1.6 : 0.5; M.icFanus.emissiveIntensity = n ? 1.3 : 0.35; },
+    zaman(z) { const n = z.gece > 0.7, e = n ? 0.03 : z.gece > 0.1 ? 0.4 : 1; isik.userData.g = n ? 13 : 10; dolgu.userData.g = 4; yan.userData.g = 3.4; M.icGun.emissiveIntensity = 1.1 * e; M.icBal.emissiveIntensity = n ? 1.6 : 0.5; M.icFanus.emissiveIntensity = n ? 1.3 : 0.35; },
     yak(a) { for (const l of [isik, dolgu, yan]) l.intensity = a ? l.userData.g ?? 8 : 0; },
-    ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.12, 60, rt)); kam.position.set(...w(0.9, 0.9, 2.5)); sahne.s.add(kam); const L = Object.entries(M).filter(([k]) => k.startsWith("ic")).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const q of L) { q.envMap = p.texture; q.envMapIntensity = i ? 1 : 0.8; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
+    ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.12, 60, rt)); kam.position.set(...w(0.9, 0.9, 2.5)); sahne.s.add(kam); const L = Object.entries(M).filter(([k]) => k.startsWith("ic")).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const q of L) { q.envMap = p.texture; q.envMapIntensity = i ? 0.55 : 0.8; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
   };
 }

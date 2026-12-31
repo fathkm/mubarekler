@@ -47,10 +47,10 @@ export function gcIc(S, o) {
 
 export function gcCanli(o, S, K, sahne) {
   const M = gcMalzeme(), g = o.G + FI, p = (a, b, h) => { const [x, y] = o.P(a, b); return [x, g + h, -y]; }, isik = new THREE.SpotLight("#f3f5ff", 0, 14, 1.2, 0.9, 1.3); isik.position.set(...p(2.6, 0.6, 3.4)); isik.target.position.set(...p(-0.6, -2.8, 0)); isik.castShadow = true; isik.shadow.mapSize.set(1024, 1024); isik.shadow.camera.near = 0.4; isik.shadow.camera.far = 12; isik.shadow.bias = -0.0015; isik.shadow.normalBias = 0.02; isik.shadow.radius = 6; K.add(isik, isik.target);
-  const L = [["#f2f5ff", 0, -2, 4.6, 5, 12], ["#fdf6ec", -1.6, -0.2, 2.6, 2.2, 9]].map(([r, a, b, h, k, m]) => { const l = new THREE.PointLight(r, 0, m, 1.3); l.position.set(...p(a, b, h)); l.userData.k = k; K.add(l); return l; });
+  const L = [["#f2f5ff", 0, -2, 4.6, 3.6, 12], ["#fdf6ec", -1.6, -0.2, 2.6, 2.2, 9]].map(([r, a, b, h, k, m]) => { const l = new THREE.PointLight(r, 0, m, 1.3); l.position.set(...p(a, b, h)); l.userData.k = k; K.add(l); return l; });
   return {
     isik, dolgu: L[0], icerde(x, y, h) { const [a, b] = o.ab(x, y); return h > g - 0.6 && h < g + 7.6 && ((Math.abs(a) < IA + 0.02 && b > IS && b < IN + 0.02) || (Math.abs(a) < 0.6 && b >= IN && b < BN - 0.3)); },
-    zaman(z) { const e = z.gece > 0.7 ? 0.75 : 1; isik.userData.g = 6 * e; for (const l of L) l.userData.g = l.userData.k * e; M.icGcGun.emissiveIntensity = z.gece > 0.7 ? 0.03 : 1.25; },
+    zaman(z) { const e = z.gece > 0.7 ? 0.75 : 1; isik.userData.g = 4.2 * e; for (const l of L) l.userData.g = l.userData.k * e; M.icGcGun.emissiveIntensity = z.gece > 0.7 ? 0.03 : 1.25; },
     yak(a) { isik.intensity = a ? isik.userData.g ?? 9 : 0; for (const l of L) l.intensity = a ? l.userData.g ?? l.userData.k : 0; },
     ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.15, 60, rt)); kam.position.set(...p(-1.6, -1.4, 2.3)); sahne.s.add(kam); const Q = Object.entries(M).filter(([a, m]) => a.startsWith("ic") && m.isMaterial).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const q2 = sahne.pm.fromCubemap(rt.texture); for (const q of Q) { q.envMap = q2.texture; q.envMapIntensity = i ? 1 : 0.9; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = q2; } this.pm1 = true; sahne.s.remove(kam); }
   };

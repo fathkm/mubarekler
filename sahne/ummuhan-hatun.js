@@ -22,7 +22,7 @@ export function ummuhanHatun(S) {
   });
   o.ziyaret = () => [
     { yol: [I(0.6, 8.9, 1.7), I(0.15, 8.0, 1.68)], bak: I(0, 0, 2.55), ad: "Medresenin ana eyvanı", yazi: "Türbe, Ümmühan Hatun’un yaptırdığı medresenin ana eyvanındadır ve iki katlıdır. Eyvanın taş tonozunda eski yapılardan alınmış taşlar görülür. Fotoğraflar yalnız bu yöne baktığı için avlunun geri kalanı ve üst örtüsü sade çizildi." },
-    { yol: [I(0.05, 6.4, 1.7), I(0, 4.4, 1.62), I(0, 3.1, 1.0), I(0, 1.75, 0.6)], bak: I(0, -0.6, -0.15), ad: "Alt kapı", yazi: "Kapının basık kemeri beyaz ve koyu gri mermerdendir, iki yanında damarlı koyu mermer söveler, üstünde pembe taş bulunur. Kaynağa göre alt kata yedi basamakla inilir." },
+    { yol: [I(0.05, 6.4, 1.7), I(0, 4.4, 1.62), I(0, 3.1, 1.0)], bak: I(0, 0.2, 0.62), ad: "Alt kapı", yazi: "Kapının basık kemeri beyaz ve koyu gri mermerdendir, iki yanında damarlı koyu mermer söveler, üstünde pembe taş bulunur. Kaynağa göre alt kata yedi basamakla inilir." },
     { yol: [I(0, 0.7, 0.42), I(0, -0.1, 0.22), I(0, -1.35, 0.27)], bak: I(-0.05, -3.6, -0.42), ad: "Sanduka", yazi: "Yeşil örtülü sanduka alt kattaki taş setin üstündedir. Kaynağa göre Ümmühan Hatun Konya’da vefat etmiş, vasiyeti üzerine buraya getirilmiştir. Örtüdeki yazı okunamadığı için dal bezemesi çizildi. Fâtiha burada okunur." },
     { yol: [I(0, -0.1, 0.22), I(0, 0.9, 0.42), I(0, 3.0, 1.25), I(1.2, 4.6, 2.1), I(2.9, 2.6, 2.4), I(2.2, 0.72, 2.9), I(0.9, 0.62, 3.65), I(0.05, 0.1, 3.75)], bak: I(0, -6.5, 4.0), ad: "Üst kat", yazi: "Merdiven iki yandan üst kata çıkar. Arka duvarda iki küçük pencere vardır; zemini fotoğraflarda görünmediği için düz taş döşeme çizildi." }
   ];

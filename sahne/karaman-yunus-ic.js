@@ -88,6 +88,6 @@ export function yuIc(S, o) {
 
 export function yuCanli(o, S, G, sahne) {
   const M = yuMalzeme(S.cep), [ca, cb] = CC, at = (a, b, h) => { const q = o.K(a, b); return [q[0], o.g + KAT + h, -q[1]]; };
-  return canliYap(S, G, sahne, M, { at, spot: [ca + 0.3, cb + 0.2, 6.9], hedef: [ca - 0.3, cb - 0.8, 0], guc: 26, isik: [["#f3f4ff", [ca + 1.4, cb + 1.2, 2.6], 9, 20], ["#ffe9cc", [-13.2, -1, 2.9], 8, 14], ["#f1f4ff", [-7.5, 6, 3.2], 10, 20]], kam: [ca, cb, 2.4], gun: ["icYuGun"], bas: [["icAlev", 1.6]],
+  return canliYap(S, G, sahne, M, { at, spot: [ca + 0.3, cb + 0.2, 6.9], hedef: [ca - 0.3, cb - 0.8, 0], guc: 13, isik: [["#eef1fb", [ca + 1.4, cb + 1.2, 2.6], 4.6, 20], ["#ffe9cc", [-13.2, -1, 2.9], 6, 14], ["#f1f4ff", [-7.5, 6, 3.2], 5.4, 20]], kam: [ca, cb, 2.4], gun: ["icYuGun"], bas: [["icAlev", 1.6]],
     icerde(x, y, h) { if (h < o.g - 0.4 || h > o.g + 7.6) return false; const [a, b] = o.ab(x, y); return (a > -9.7 && a < -1.6 && b > -5.9 && b < 2.6) || (a > -16.5 && a <= -9.7 && b > -5.9 && b < 2.2 && h < o.g + 4.6) || (a > -17.5 && a < 5.2 && b >= 2.6 && b < 9 && h < o.g + 5.8); } });
 }

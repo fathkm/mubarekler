@@ -8,13 +8,14 @@ import { kemerN } from "./bursa-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
 import { gozler } from "./hudavend-hatun-oyma.js";
 import { canliYap } from "./barok-ortak.js";
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { takim, kf, kemerYol, kar, PI2 } from "./tahir-zuhre-orgu.js";
 import { tzMalzeme, O, R, KUB, T_ } from "./tahir-zuhre-doku.js";
 
 const PI = Math.PI, AH = renk("#a55a28"), AH2 = renk("#7d3f1a"), AH3 = renk("#b96a33"), AK = renk("#e9e8e4"), [CA, CB] = O.CC, Q = 2.95;
 export function tzIc(S, o) {
   const { P, WI } = o, cep = !!S.cep, r = rasgele(1271), F = O.KAT;
-  const T = takim(S, "icTz", { r, L: T_(["#b98d70", "#ad8064", "#c49a7c", "#a5785e", "#bd9477", "#c9a386"]), dz: renk("#c3b6a2"), s: 0.072, en: [0.2, 0.26], g: 0.013, orguTon: 1.25 }), { Y, tugla, kemer, pano, kutuUv, yanlar, kutu, gozlu, izgara } = T;
+  const T = takim(S, "icTz", { r, L: T_(["#a08d7e", "#948172", "#ac998a", "#8b796c", "#a59283", "#b3a192"]), dz: renk("#c3b6a2"), s: 0.072, en: [0.2, 0.26], g: 0.013, orguTon: 1.25 }), { Y, tugla, kemer, pano, kutuUv, yanlar, kutu, gozlu, izgara } = T;
   // Oda duvarları: u bakana göre sağa, d odaya doğru
   const G_ = (u, h, d = 0) => WI(CA - u, O.mes.b0 + d, h), Ba = (u, h, d = 0) => WI(O.mes.a0 + d, CB + u, h), Ku = (u, h, d = 0) => WI(CA + u, O.mes.b1 - d, h), Do = (u, h, d = 0) => WI(O.mes.a1 - d, CB - u, h);
   const kutuN = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], Z = O.ZON;
@@ -130,6 +131,6 @@ export function tzIc(S, o) {
 }
 export function tzCanli(o, S, G, sahne) {
   const M = tzMalzeme(S.cep), at = (a, b, h) => { const q = o.WI(a, b, h); return [q[0], q[2], -q[1]]; };
-  return canliYap(S, G, sahne, M, { at, spot: [CA + 0.5, CB + 0.6, 6.6], hedef: [CA - 0.3, CB - 1, 0], guc: 22, isik: [["#f4f2ff", [CA + 0.6, CB + 1.1, 2.3], 8, 13], ["#ffeed8", [-1.8, 5.7, 2.7], 6, 7], ["#ffe6c4", [-1.9, 2.2, 2.3], 4, 3]], kam: [CA, CB, 2.2], gun: ["icTzGun"], bas: [["icAlev", 1.6]],
-    icerde(x, y, h) { if (h < o.G - 0.3 || h > o.G + 7.9) return false; const [a, b] = o.ab(x, y); return a > -9.95 && a < -0.45 && b > 0.5 && b < 7.4 && !(a > -3.6 && h > o.G + 4.9); } });
+  return gunlu(canliYap(S, G, sahne, M, { at, spot: [CA + 0.5, CB + 0.6, 6.6], hedef: [CA - 0.3, CB - 1, 0], guc: 22, isik: [["#dfe8f6", [CA + 0.6, CB + 1.1, 2.3], 8, 13], ["#ffeed8", [-1.8, 5.7, 2.7], 6, 7], ["#ffe6c4", [-1.9, 2.2, 2.3], 4, 3]], kam: [CA, CB, 2.2], gun: ["icTzGun"], bas: [["icAlev", 1.6]],
+    icerde(x, y, h) { if (h < o.G - 0.3 || h > o.G + 7.9) return false; const [a, b] = o.ab(x, y); return a > -9.95 && a < -0.45 && b > 0.5 && b < 7.4 && !(a > -3.6 && h > o.G + 4.9); } }), G, at, { sahne, cevre: 0.55 });
 }

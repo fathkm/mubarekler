@@ -166,7 +166,7 @@ export function ytCanli(o, S, K, sahne) {
   return {
     isik, dolgu,
     icerde(x, y, h) { return h > g - 0.5 && h < g + 20 && Math.hypot(x, y) < 7.5; },
-    zaman(z) { const n = z.gece > 0.7 ? 1.2 : z.gece > 0.1 ? 1.1 : 1, e = z.gece > 0.7 ? 0.04 : z.gece > 0.1 ? 0.4 : 1; isik.userData.g = 36 * n; dolgu.userData.g = 13 * n; mih.userData.g = 5 * n; M.icGun.emissiveIntensity = 1.3 * e; M.icVitray.emissiveIntensity = 0.55 * e; },
+    zaman(z) { const n = z.gece > 0.7 ? 1.2 : z.gece > 0.1 ? 1.1 : 1, e = z.gece > 0.7 ? 0.04 : z.gece > 0.1 ? 0.4 : 1; isik.userData.g = 21 * n; dolgu.userData.g = 7 * n; mih.userData.g = 3.4 * n; M.icGun.emissiveIntensity = 1.3 * e; M.icVitray.emissiveIntensity = 0.55 * e; },
     yak(v) { for (const l of [isik, dolgu, mih]) l.intensity = v ? l.userData.g ?? 20 : 0; },
     ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.15, 80, rt)); kam.position.set(...w(-3.8, 1.2, 2.4)); sahne.s.add(kam); const L = Object.entries(M).filter(([a]) => a.startsWith("ic")).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const q of L) { q.envMap = p.texture; q.envMapIntensity = i ? 1 : 0.8; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
   };
