@@ -3,6 +3,7 @@
 // Yer: kayıttaki nokta 10 m kadar kaymış; haritadaki cami izinin kuzeydoğu çıkıntısı türbedir (kapının sağındaki dik duvar, pencerelerin ve şebekenin yönü buna uyuyor).
 // Tahminler: caminin gövdesi, kubbesi, revakı ve minaresi (sade), türbenin öbür dış yüzleri, damı.
 // Yerel eksen: a kapıya bakanın sağına (cami), b denize; V(u, d, h): u kapı ekseninden sağa, d kıble duvarının iç yüzünden kapıya, h eşikten.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI, aralikAc } from "./cimcime-ortak.js";
 import { kursunKubbe, minareYap } from "./barok-ortak.js";
@@ -64,5 +65,5 @@ export function semsiAhmed(S) {
     minareYap(S, PP(a1 - 0.4, b0 + 0.2), g, { u: X.t, kaide: 2.3, hk: 7.6, hp: 9.4, r: 0.85, hs: 17.4, hg: 21, ht: 25, ad: "sxKufeki", ton: R.tas[2], n: cep ? 14 : 22, al: 0.42 }); }
   function cevre() { zemin("sxYerT", (a, d, h) => W(a, d, h), -10, 19, -10, 13, () => -0.03, 2.4, R.yer[0], 2); if (!cep) for (let i = 0; i < 28; i++) for (let j = 0; j < 24; j++) { const a = -9 + i, d = -8.4 + j * 0.86, k = 0.012, e = j % 2 ? 0.5 : 0; if (a > UL - 1 && a < CT[1] && d > -5.5 && d < (a < UR ? DF - DM - 0.8 : 8.6)) continue; pano("sxKufeki", (u, y, z = 0) => W(u, y, -0.018 + z), D4(a + e + k, a + e + 1 - k, d + k, d + 0.86 - k), 0, kar(R.yer[(r() * 3) | 0], 0.92 + r() * 0.14)); } zemin("sxYerT", (a, d, h) => W(a, d, h), CB[1], CT[1], CB[2], CT[3], () => 0.1, 2, R.mermer[1], 2); zemin("sxYerT", (a, d, h) => W(a, d, h), CB[0], CB[1], CB[3], CT[3], () => 0.1, 2, R.mermer[1], 2); }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -11 && a < 20 && b > -11 && b < 14; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 18.5, -8.5, 12]]); agacEkle(S, [["cinar", ...PP(-7.4, -6.5), 0.9]]); onYuz(); govde(); cami(); cevre(); icKur(S, o, T, { V }); };
-  return o;
+  return cevre30(S, o, "semsi-ahmed-pasa");
 }

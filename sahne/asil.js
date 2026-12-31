@@ -509,7 +509,6 @@ const HEPSI = {
   "nureddin-cerrahi": ["nureddin-cerrahi", "nureddinCerrahi"],
   "atik-ali-pasa-camii-haziresi": ["atik-ali-haziresi", "atikAliHaziresi"],
   "canfeda-hatun": ["canfeda-hatun", "canfedaHatun"],
-  "alimoglu-kumbeti": ["alimoglu", "alimoglu"],
   "mahmud-sevket-pasa": ["mahmud-sevket", "mahmudSevket"],
   "mesih-mehmed-pasa": ["mesih-mehmed", "mesihMehmed"],
   "sehsuvar-valide-sultan-nuruosmaniye": ["sehsuvar-nuruosmaniye", "sehsuvarNuruosmaniye"],

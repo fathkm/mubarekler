@@ -14,6 +14,9 @@ function palmiye(S, p, z, H, r) { S.torna("duz", p, [[0.24, z - 0.1], [0.2, z + 
 // Dairede dağılmış nokta: k.V(l, d) çevresinde R
 const dag = (k, l, d, R) => (r) => { const f = r() * PI2, q = Math.sqrt(r()) * R; return k.V(l + Math.cos(f) * q, d + Math.sin(f) * q); };
 
+// Eski biçim döküm sokak feneri: bilezikli koyu direk, kısa kolda camlı fener
+const dokumFener = (S, p, z, n) => { const c = [0.035, 0.037, 0.04], m = S.cep ? 8 : 14, q = [p[0] + n[0] * 0.42, p[1] + n[1] * 0.42]; S.torna("demir", p, [[0.14, z], [0.14, z + 0.25], [0.09, z + 0.32], [0.075, z + 1.1], [0.1, z + 1.14], [0.1, z + 1.2], [0.055, z + 1.26], [0.045, z + 3.5], [0.07, z + 3.54], [0.01, z + 3.72]], m, c); cubuk(S, "demir", [...p, z + 3.3], [...q, z + 3.42], 0.022, c, 5); S.torna("duz", q, [[0.05, z + 2.86], [0.15, z + 3.24]], 6, [0.72, 0.66, 0.5]); S.torna("demir", q, [[0.03, z + 2.78], [0.06, z + 2.87]], 6, c); S.torna("demir", q, [[0.18, z + 3.24], [0.17, z + 3.28], [0.05, z + 3.42], [0.01, z + 3.5]], 6, c); };
+
 // Devâtî hazîresinin sınırı
 const HZ = [[-4.4, -9.4], [-2.6, -15.4], [11, -28], [23.4, -15.6], [31, -21], [34, -33], [22, -37], [4, -38], [-12, -27.5]], hazire = ([x, y]) => { let c = false; for (let i = 0, j = HZ.length - 1; i < HZ.length; j = i++) if (HZ[i][1] > y !== HZ[j][1] > y && x < ((HZ[j][0] - HZ[i][0]) * (y - HZ[i][1])) / (HZ[j][1] - HZ[i][1]) + HZ[i][0]) c = !c; return c; };
 
@@ -84,6 +87,9 @@ const T = {
   "seyyid-mahmud-suzani": { renk: (l) => l > 3 && "#d8cda4", agac: [["ladin", -7.8, 1.2, 1.35], ["ladin", -10.6, -2.4, 1.2]], ciz() {} },
   "seyyid-fehim-i-arvasi": { ton: { fyCim: [0.62, 0.62, 0.58], fyOt: [0.8, 0.8, 0.74] }, ciz() {} },
   "seyh-fethullah-efendi": { ton: { fzDos: [0.62, 0.63, 0.66] }, ciz(S, k, r) { dokuntu(S, 60, dag(k, -1, 3, 3), (x, y) => S.h(x, y) + 0.03, SARI, r, 0.03); } },
+  "fatma-hatun-konya": { ciz(S, k) { zem(S, k, -6, 7, 4.2, 13, "dcPlak", "#858b90"); } },
+  "veysel-karani-baykan": { agac: [["cinar", -13.5, 3.5, 1.0], ["cinar", -17, 1.5, 1.05], ["ladin", 13.5, 2.0, 1.5]], ciz() {} },
+  "semsi-ahmed-pasa": { ciz(S, k) { dokumFener(S, k.V(-2.2, 3.4), k.h(-2.2, 3.4), k.sag); } },
 };
 /** Modelin sonunda çağrılır: return cevre30(S, o, "kimlik") */
 export function cevre30(S, o, id) {

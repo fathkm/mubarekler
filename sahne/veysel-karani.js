@@ -1,6 +1,7 @@
 // VEYSEL KARANÎ KÜLLİYESİ (Baykan, Siirt): 2025'te yenilenen kubbeli türbe, yanındaki yeni cami, şadırvan ve meydan
 // Dayanak: OSM bina sınırları ve minare yerleri; Wikimedia Commons fotoğrafları (2026 cami ve şadırvan, CC BY-SA 4.0; 2016 eski külliye, CC BY-SA 4.0); KÜRE Ansiklopedi ve Kültür Portalı'ndaki yapı tarifi.
 // Yenilenen türbenin serbest lisanslı fotoğrafı bulunamadı: planı OSM'den, düzeni (iki kapı, çini, kalem işi, ahşap sanduka, sütunlu köşk) yazılı tariften; ölçü ve bezeme ayrıntıları tahmindir.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import * as THREE from "three";
 import { renk, B, ccw, cokgenP, icinde } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
@@ -127,5 +128,5 @@ export function veyselKarani(S) {
     for (const [x, y] of [[-13, 40], [1, 38], [-9, 72], [13, 59], [-12.5, 24]]) { const g = S.h(x, y); S.torna("vkDuz", [x, y], [[0.16, g - 0.1], [0.16, g + 0.4], [0.07, g + 0.5], [0.05, g + 3.4]], 10, KOYU); S.torna("fener", [x, y], [[0.09, g + 3.4], [0.2, g + 3.6], [0.17, g + 3.85], [0.02, g + 3.95]], 12); S.lambaNok.push([x, y, g + 3.7]); }
     for (const [x, y, u] of [[-14.6, 48, [0, 1]], [1.4, 46, [0, 1]], [1.4, 52, [0, 1]], [-14.6, 34, [0, 1]]]) { const g = S.h(x, y); S.kutu("vkTas2", [x, y], u, g - 0.05, 1.9, 0.5, 0.42, KREM2); S.kutu("vkAhsap", [x, y], u, g + 0.37, 2, 0.54, 0.06, B, 1); }
   }
-  return o;
+  return cevre30(S, o, "veysel-karani-baykan");
 }

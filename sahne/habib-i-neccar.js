@@ -28,7 +28,7 @@ export function habibNeccar(S) {
   // Merkezin yüksekliği avludur; alttaki arazi odanın altına iner
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = uz(a, b); if (Math.hypot(a - 0.07, b - 0.05) < 0.002) return g; if (a > -10 && a < 10 && b > -11 && b < 5.6) return g - 4.9; return q > 3 ? ham(x, y, h) : g + Zd(a, b) - 0.02; };
   const o = sahneO(S, X, {
-    merkez: P(0.07, 0.05), yari: 4, tepe: 5, vakit: "ogle", icKat: g + FZ, icMalzeme: () => hqMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.55, e: 0.2, d: 14, dik: { s: -0.5, e: 0.34, d: 24 } }, yayDar: [-5, 3],
+    merkez: P(0.07, 0.05), yari: 4, tepe: 5, vakit: "ogle", icKat: g + FZ, icMalzeme: () => hqMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.3, e: 0.36, d: 10.6, dik: { s: -0.5, e: 0.34, d: 24 } }, yayDar: [-5, 3],
     kamBos: (x, y) => { const [a, b] = ab(x, y); return b <= B1 && b > BW && Math.abs(a) < 1.4 ? g + FZ + 0.4 : b > B1 && b < BM && Math.abs(a) < KW ? g + adim(b) + 0.5 : undefined; },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b > BW + 1.25 && b < B1 - 0.2 && Math.abs(a) < 1.0) return true; if (b >= B1 - 0.2 && b < BM + 0.4 && Math.abs(a) < KW - 0.2) return true; if (b > BW - 0.5 && b < BM + 0.2 && Math.abs(a) < 1.6) return false; return a > -9 && a < 5 && b > -1.8 && b < 8 ? true : undefined; },
     dolu: [X.pol([[-0.9, -1.5], [0.9, -1.5], [0.9, 1.5], [-0.9, 1.5]]), X.pol([[-5.2, -14.6], [13.8, -14.6], [13.8, -2.2], [-5.2, -2.2]]), HB.oda1, HB.oda3, HB.kuzey, X.pol([[12.5, -1.2], [2.9, 13.2], [5.9, 15.2], [15.5, 0.8]])], sil: (k) => [HB.oda1, HB.gecit, HB.oda3, HB.kuzey].some((L) => Math.hypot(...[0, 1].map((i) => L.reduce((t, q) => t + q[i] / 4, 0) - k.m[i])) < 3), alan: [], agac: [], yuru: [...P(4, 5), ...P(1.4, 3)]
