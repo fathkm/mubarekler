@@ -47,8 +47,9 @@ export function hzSuleyman(S) {
     icMalzeme: () => { const M = dzMalzeme(cep); return Object.assign(M, (lv ||= { hsLevha: levhaDoku(1024, 680, levhaCiz) })); }, icCanli: (Z, sahne) => hsCanli(o, S, Z, sahne)
   };
   const wi = (a, b, h) => w(a, b, kt + h);
+  const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden
   o.ziyaret = () => [
-    { yol: [w(-15, -13, 5.6), w(-6, -1.5, 5.4), w(3.6, 5.8, 4.6)], bak: w(19, 5.6, 3.2), ad: "Hz. Süleyman ve 27 sahâbe", yazi: "Diyarbakır'ın fethinde şehit düşen sahâbeler, İçkale'deki Hz. Süleyman Camii'nin yanında yatar. Türbe, caminin batı duvarına bitişik kare bir yapıdır." },
+    { yol: [ye(w(-6, 4, 0)), ye(w(3.6, 5.8, 0))], bak: w(19, 5.6, 3.2), ad: "Hz. Süleyman ve 27 sahâbe", yazi: "Diyarbakır'ın fethinde şehit düşen sahâbeler, İçkale'deki Hz. Süleyman Camii'nin yanında yatar. Türbe, caminin batı duvarına bitişik kare bir yapıdır." },
     { yol: [w(9.6, 13.2, 1.8), w(8.8, 5.6, 1.85)], bak: w(15, 3.1, 2.7), ad: "Parmaklıklı kemerler", yazi: "Avluya ve sokağa bakan geniş sivri kemerler demir parmaklıkla kapatılmıştır. Ziyaretçiler parmaklığın önünde durup dua eder." },
     { yol: [w(13.6, 11.2, 1.72), w(17.75, 9.3, 2.0)], bak: w(17.8, 8, 2.06), ad: "Yirmi yedi isim", yazi: "Kapının yanındaki levhada burada yatan 27 sahâbenin adları yazılıdır. İlk sırada Süleyman bin Hâlid vardır. Allah hepsinden razı olsun." },
     { yol: [w(16.25, 10.6, 1.75), w(16.25, 8.4, kt + 1.68), wi(16.3, 6.6, 1.64)], bak: wi(17.6, 3.2, 1.0), ad: "Kabirler", yazi: "İçeride oymalı taş kabirler ve uzun baş taşları vardır. Burada sessizce Fâtiha okunur." },

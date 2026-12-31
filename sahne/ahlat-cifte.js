@@ -31,14 +31,15 @@ export function ahlatCifte(S, dogu) {
     icMalzeme: () => ahlatMalzeme(cep, true), icCanli: (Z, sahne) => canli(Z, sahne)
   };
   const GK = K.G, WK = K.W;
+  const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden
   o.ziyaret = () => [
-    { yol: [[2, 34, yk + 5.4], [4, 25, yk + 3.4]], bak: [8, 2, yk + 5.2], ad: "Çifte Kümbetler", yazi: "Sağdaki, ak taş kuşaklı kümbet Hüseyin Timur ile Esen Tekin Hatun'undur. Soldaki daha büyük kümbette Hüseyin Timur'un babası Buğatay Aka ile Şîrin Hatun yatar. İki yapı arka arkaya, 1279 ile 1281 arasında yapılmıştır." },
-    { yol: [W(4.4, 13, 2.2), W(1.2, 11, 3.4)], bak: G(0, 4, 1.9), ad: "Hüseyin Timur Kümbeti", yazi: "Hüseyin Timur Kasım 1279'da vefat etmiş, Esen Tekin Hatun onu üç ay sonra izlemiştir. Kuzeydeki kapıya iki yandan taş basamaklarla çıkılır; nişi mukarnasla örtülüdür." },
-    { yol: [W(-5.4, 10, 4.2), W(-6.6, 8.4, 5.2)], bak: T.YM(-PI / 4)(0, 4.4), ad: "Yıldızlı kuşaklar", yazi: "Gövdeyi silmeli dikdörtgenler on iki bölüme ayırır. Aralarındaki dar şeritlere ve saçağın altındaki kuşağa yıldızlı geçmeler oyulmuştur. Ak taş kuşaktaki yazıyı okuyamadığımız için yerine dal bezemesi kondu." },
+    { yol: [ye([2, 34]), ye([4, 25])], bak: [8, 2, yk + 5.2], ad: "Çifte Kümbetler", yazi: "Sağdaki, ak taş kuşaklı kümbet Hüseyin Timur ile Esen Tekin Hatun'undur. Soldaki daha büyük kümbette Hüseyin Timur'un babası Buğatay Aka ile Şîrin Hatun yatar. İki yapı arka arkaya, 1279 ile 1281 arasında yapılmıştır." },
+    { yol: [ye(W(4.4, 13, 0)), ye(W(1.2, 11, 0))], bak: G(0, 4, 1.9), ad: "Hüseyin Timur Kümbeti", yazi: "Hüseyin Timur Kasım 1279'da vefat etmiş, Esen Tekin Hatun onu üç ay sonra izlemiştir. Kuzeydeki kapıya iki yandan taş basamaklarla çıkılır; nişi mukarnasla örtülüdür." },
+    { yol: [ye(W(-6, 11, 0)), ye(W(-8.6, 9.8, 0))], bak: T.YM(-PI / 4)(0, 4.4), ad: "Yıldızlı kuşaklar", yazi: "Gövdeyi silmeli dikdörtgenler on iki bölüme ayırır. Aralarındaki dar şeritlere ve saçağın altındaki kuşağa yıldızlı geçmeler oyulmuştur. Ak taş kuşaktaki yazıyı okuyamadığımız için yerine dal bezemesi kondu." },
     { yol: [W(-2, 8.6, 3.6), G(0, 5, 1.25), G(0, 3.6, 1.2), G(0.3, 1.4, 1.35)], bak: G(0, -3.1, 1.1), ad: "Ziyaret katı", yazi: "İçerisi yuvarlak ve sadedir; ışığı üç pencereden alır. Kabirler bu katta değil, alttaki mezar odasındadır. Kubbenin fotoğrafını bulamadık, öteki Ahlat kümbetlerine benzeterek çizdik." },
     { yol: [G(0.2, 2.4, 1.3), G(0, 4.8, 1.25), W(6.6, 9.6, 3.2), W(10, 4.6, 2.4)], bak: W(4.6, 2.6, 0.6), ad: "Mezar katının kapısı", yazi: "Asıl kabirlerin bulunduğu odaya doğu yüzünün kuzey ucundan, alçak duvarla çevrili çukurdan inilir. Çukur modelde olduğundan sığ gösterildi; odanın içini fotoğrafı bulunmadığı için modellemedik." },
     { yol: [[11.5, 15.5, yk + 2.6], WK(0.6, 12.4, 3)], bak: GK(0, 4.4, 2.6), ad: "Buğatay Aka Kümbeti", yazi: "Kitabesine göre Buğatay Aka ile Şîrin Hatun 1281'de vefat etmiştir. Bu kümbetin gövdesinde pencerelerin arasını çift çift kemerler doldurur; kemerlerin silmesi tepede bir halka çizer." },
-    { yol: [[29.5, 13, yk + 3], [31, 1, yk + 3], [24.5, -9.5, yk + 3.4]], bak: GK(0, -4.4, 3.4), ad: "Güney yüzü", yazi: "Pencerelerin ve kapının nişleri mukarnaslıdır, çevrelerini geometrik geçmeler dolanır. Külahı kemer uçlu taş dilimler örter." }
+    { yol: [ye([29.5, 13]), ye([31, 1]), ye([24.5, -9.5])], bak: GK(0, -4.4, 3.4), ad: "Güney yüzü", yazi: "Pencerelerin ve kapının nişleri mukarnaslıdır, çevrelerini geometrik geçmeler dolanır. Külahı kemer uçlu taş dilimler örter." }
   ];
   if (dogu) { // aynı yapı, doğudaki kümbet ortada
     const hepsi = o.ziyaret; Object.assign(o, { merkez: CB, yari: 9, tepe: B.KOR + B.KUL - K.H0, yayDar: [-12, 16], bakis: { u: [Math.sin(-12 * D), Math.cos(-12 * D)], e: 0.08, d: 25 }, yuru: [...K.P(-1, 22), ...K.P(0, 8.6)] });
@@ -55,7 +56,7 @@ export function ahlatCifte(S, dogu) {
   function timur() {
     altKat(T, A, 0.75, MT); T.kusakN({ sr: SK.hasir, kapi: 0.6, ip: false, boy: 0.27 });
     const L4 = (PI * A.R) / 4, ZB = 4.86, dl = { u0: -LA[0][1], u1: LA[0][1], alt: -1, ust: nisCizgi(LA) }; for (let k = 0; k < 4; k++) { const az = (k * PI) / 2, M = T.YM(az), sm = (x, y, m) => T.silme(M, x, y, m, 0.06); T.govde(az, L4, 0, ZB, [dl], { k, s: 0.36, en: [0.34, 0.7] });
-      T.nis(M, { L: LA, SY: [3, 2, 1], p: k ? { w: 0.5, y: 0.02, u: 1.56 } : { w: 0.46, y: -A.BH, u: 1.56 }, alt: k ? 0 : -A.BH, kapi: k ? null : "ahsapAcik", ahsap: k ? undefined : [0.16, 0.075, 0.045], ND: -0.46, yazi: { h: 1.62, en: 0.36, ad: "Kusak", sr: SK.geo }, sutun: false });
+      T.nis(M, { L: LA, SY: [3, 2, 1], p: k ? { w: 0.5, y: 0.02, u: 1.56 } : { w: 0.46, y: -A.BH, u: 1.56 }, alt: k ? 0 : -A.BH, kapi: k ? null : "ahsapAcik", ahsap: k ? undefined : [0.16, 0.075, 0.045], ND: -0.46, yazi: { h: 1.62, en: 0.36, ad: "Kusak", sr: SK.geo }, sutun: false }); if (!k) T.yanlar("atTas", M, [[0.457, -A.BH], [0.457, 1.56], [-0.457, 1.56], [-0.457, -A.BH]], -0.46, -0.91, [0.36, 0.33, 0.29]);
       T.cerceve(M, 1.18, 4.5, 0.32, "Serit", SR.yildiz, 0.06); sm(1.33, 4.72, 1.5); sm(1.24, 4.62, 1); sm(0.86, 4.17, 0.8); T.sivri(M, 0.76, 1.05, 2.95, 1.9, 0.9);
       // iki yanda silmeli düz panolar, ortalarında yıldızlı şerit
       const N = T.YM(az + PI / 4), c = T.oyu(k, 2); for (const s of [-1, 1]) for (const [e, m] of [[0, 1.4], [0.075, 1], [0.13, 0.7]]) kapali(T, N, Math.min(s * (0.27 + e), s * (1.6 - e)), Math.max(s * (0.27 + e), s * (1.6 - e)), 0.52 + e, 4.7 - e, m, c); kusakYol(T.Y("Serit"), N, [[0.15, 0.2], [0.15, ZB]], 0.3, 0.02, SR.yildiz, KS, T.oyu, { s0: k * 0.4 }); for (const s of [-1, 1]) profil(T.Y("Duz"), N, s > 0 ? [[0.18, 0.18], [0.18, ZB]] : [[-0.18, ZB], [-0.18, 0.18]], RLk(0.8), c); T.kutu("atDuz", N, 0, 0.16, 0.4, 0.04, 0, 0.03, c); }

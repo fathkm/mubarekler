@@ -34,12 +34,13 @@ export function abdalMehmed(S) {
     agac: [["cam", ...P(-7.2, 2.2), 1.25], ["cam", ...P(-7.6, -1.6), 1.35], ["cam", ...P(-7, -5.2), 1.2], ["cinar", ...P(-13.5, 8.5), 0.55]], bakis: { u: [-0.1, -0.995], e: 0.06, d: 19 }, hedefKay: [0.6, -0.9], yuru: [...P(3, 17), ...P(0.6, 9)], icMalzeme: () => yasli(mlz(S.cep), YAS)
   };
   o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) Object.assign(o.bakis, { e: 0.1, d: 27 }); }; o.bakisSec();
+  const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden
   o.ziyaret = () => [
     { yol: [W(6, 18, 3), W(3.6, 14, 2)], bak: W(0, 3, 4.2), ad: "Abdal Mehmed Türbesi", yazi: "Abdal Mehmed, Sultan II. Murad devrinde yaşamış cezbeli bir velîdir. Sultanın onun adına yaptırdığı cami ve çeşme de bu meydanın çevresindedir." },
     { yol: [W(4.6, 12.2, 1.8), W(1.6, 11, 1.8)], bak: W(0, ON, 3.5), ad: "Taçkapı", yazi: "Öne taşan yüksek kapı bölümünü iç içe iki kemer süsler. Dıştaki kemer bütünüyle tuğladır; kapının üstündekinde taş ile tuğla sırayla dizilir. Aralarındaki yüzeyde küçük tuğlalar ve altıgen parçalar vardır." },
     { yol: [W(2.2, 9.6, 2.6), W(1.2, 9.2, 3.2)], bak: W(0, ON, 5), ad: "Boş kitabe yeri", yazi: "Kemerin üstündeki mermer levhada bugün okunan bir yazı yoktur. Yanındaki taş ve tuğla sıraları birbirini izler; taşların arasına dik tuğlalar konmuştur. Bu, erken Osmanlı Bursa'sının sevilen örgüsüdür." },
     { yol: [W(8.4, 8.4, 2.2), W(9.4, 3.4, 2.2)], bak: W(A, -0.2, 3), ad: "Yan yüz", yazi: "Geniş bir sivri kemer bütün yüzü kuşatır. Ortasında yuvarlak camlı bir tepe penceresi, altında mermer çerçeveli, demir parmaklıklı iki pencere vardır." },
-    { yol: [W(9.6, 9, 4.5), W(7.4, 10.6, 5.4)], bak: W(0, 0, 7.4), ad: "Saçak ve kubbe", yazi: "Saçaklarda tuğlalar köşeleri dışa gelecek biçimde dizilir ve testere dişini andırır. Kubbe sekiz köşeli bir kasnağa oturur; üstü kurşun kaplıdır." },
+    { yol: [ye(W(8.8, 11, 0)), ye(W(8.8, 14, 0))], bak: W(0, 0, 7.4), ad: "Saçak ve kubbe", yazi: "Saçaklarda tuğlalar köşeleri dışa gelecek biçimde dizilir ve testere dişini andırır. Kubbe sekiz köşeli bir kasnağa oturur; üstü kurşun kaplıdır." },
     { yol: [W(1.4, 9.4, 1.7), W(0.2, 8.4, 1.65)], bak: W(0, ON, 1.75), ad: "Kapının önünde", yazi: "Türbenin içini gösteren serbest bir fotoğraf bulamadık; içeriyi uydurmamak için ziyaret kapıda biter. Burada sessizce Fâtiha okunur." }
   ];
   o.insan = () => [[...P(-1.5, 8.2), S.h(...P(-1.5, 8.2)), P(0, 4), "dua", cep ? "ceketli" : "hanim", 1], [...P(-6.2, 10.5), S.h(...P(-6.2, 10.5)), P(0, 5), "bagli", "amca"]];

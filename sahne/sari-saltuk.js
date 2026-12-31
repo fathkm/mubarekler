@@ -26,12 +26,13 @@ export function sariSaltuk(S) {
     alan: [], agac: [], yama: { m: [-0.4, 4.9], y: 18 }, bakis: { u: [Math.cos(75 * D2), Math.sin(75 * D2)], e: 0.27, d: 11.6 }, yuru: [-0.35, 3.7, ...C], icMalzeme: (...a) => yasli(ssMalzeme(...a), YAS)};
 o.insanOto = 0; o.insan = () => [[...K(-2.05, 4.0), S.h(...K(-2.05, 4.0)), K(0, 0), "dua", "amca"]];
   o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 17 : 11.6; }; // dar telefon ekranında yapının tamamı sığsın
+  const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden
   o.ziyaret = () => [
     { yol: [[-10.4, 17.4, g + 4.2], [-6.4, 15.5, g + 1.8]], bak: [-0.8, 11.5, g + 1.5], ad: "Geçit", yazi: "Yol, eski bir duvarın dibinden geçer. Türbeye duvarın üstünden aşan basamaklarla ulaşılır." },
     { yol: [[-0.35, 11.1, g + 3.6], [-0.35, 9.8, g + 3.3]], bak: w(0, 0, 2.5), ad: "Sarı Saltuk makamı", yazi: "Sarı Saltuk, 13. yüzyılda Türkmenlerle birlikte Dobruca'ya geçen gazi bir derviştir. Burası onun makamıdır. Asıl kabrinin Romanya'daki Babadağı'nda olduğu kabul edilir." },
     { yol: [[-0.35, 6.3, g + 1.75], w(0.3, 4.3, 1.68)], bak: w(0, 0, 1.0), ad: "Makam kabri", yazi: "Yeşil çerçeveli makam kabri dört ayağın ortasındadır. Burada ayakta, sessizce Fâtiha okunur." },
     { yol: [w(-5.2, -4.2, 1.8), w(-1.6, -7.4, 1.65)], bak: w(0.1, 0, 2.7), ad: "Taş ve tuğla örgü", yazi: "Ayaklarda bir sıra taşı tuğla sıraları izler. Kemerlerde taşlar tuğla demetleriyle dönüşümlü dizilmiştir. Saçak altını iki sıra testere dişi tuğla dolanır." },
-    { yol: [w(8, 4, 6.4), w(4.4, 8.2, 5.4)], bak: w(0, 0, 3.4), ad: "Zeytinlik içinde", yazi: "Kubbe yassı kiremitle örtülüdür. Türbe bugün zeytin ve meyve ağaçları arasında durur." }
+    { yol: [ye(w(8, 4, 0)), ye(w(6.4, 7.6, 0))], bak: w(0, 0, 3.4), ad: "Zeytinlik içinde", yazi: "Kubbe yassı kiremitle örtülüdür. Türbe bugün zeytin ve meyve ağaçları arasında durur." }
   ];
   o.yap = () => { ayikla(); turbe(); kabir(); duvar(); mezarlik(); ot(); };
   const F_ = (a, b, z = g) => yuzS(S, yuz(S, a, b, z)), dv = (F, ad, sh, z, kal, c = B) => F.sek(ad, sh, z, kal, c, UV), kis = (c, k) => c.map((q) => q * k);

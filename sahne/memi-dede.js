@@ -32,13 +32,14 @@ export function memiDede(S) {
   };
 o.insanOto = 0; o.insan = () => [[2.7, 6.9, S.h(2.7, 6.9), [0.8, 2.2], "dua", "amca"]];
   o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 37 : 27; }; // dar telefon ekranında yapının tamamı sığsın
+  const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden
   o.ziyaret = () => [
-    { yol: [w(-27, -9, 7.5), w(-19, -8.6, 3.6)], bak: w(0, 0, 4.4), ad: "Dere kıyısında bir kümbet", yazi: "Memi Dede Türbesi Bitlis çayının kıyısındadır. Türbe ile yanındaki mescit 1572'de yapılmıştır. Memi Dede'nin hayatı hakkında bilgi bulunamamıştır." },
+    { yol: [ye([9, 17]), ye([6.8, 14.8])], bak: w(0, 0, 4.4), ad: "Dere kıyısında bir kümbet", yazi: "Memi Dede Türbesi Bitlis çayının kıyısındadır. Türbe ile yanındaki mescit 1572'de yapılmıştır. Memi Dede'nin hayatı hakkında bilgi bulunamamıştır." },
     { yol: [w(-1.5, 13.5, 2.0), w(1.9, 11.2, 1.75)], bak: w(1.2, 3.2, 3.4), ad: "Taç kapı", yazi: "Kapıyı geçmeli taş bezemeli bir çerçeve kuşatır. Eşiği yoldan yüksektedir. İçeriden fotoğraf bulunmadığı için modelde kapı kapalıdır. Burada ayakta, sessizce Fâtiha okunur." },
     { yol: [w(-6, 10, 1.8), w(-6.8, 7.6, 1.75)], bak: w(-2.6, 2.6, 4.0), ad: "On iki kenar", yazi: "Gövde on iki kenarlıdır. Bu biçim bölgedeki kümbet geleneğinin son örneği sayılır. Yüzlerde mukarnas dolgulu nişler ve küçük yuvarlak pencereler vardır." },
     { yol: [w(-9.6, 5, 2.0), w(-10.4, 2.0, 1.9)], bak: w(-1, 0.4, 7.2), ad: "Külah ve saçak kuşağı", yazi: "Saçağın altını geçmeli bir taş kuşak dolanır. Üstünü on iki dilimli, sivri bir taş külah örter." },
     { yol: [w(6.6, 13.2, 2.2), w(5.6, 9.8, 1.75)], bak: w(...Q(2.4, 5.4), 1.5), ad: "Mescit ve levha", yazi: "Türbe ile mescidin arasındaki kapının üstünde Memi Dede Türbesi, M. 1572 yazılı küçük bir levha durur." },
-    { yol: [w(-20, -24, 14), w(-12, -26, 11)], bak: w(1, -3, 2.0), ad: "Kıyı duvarı", yazi: "Türbenin eteği dereye doğru alçalır. Mescidin altından geçen taş duvar kıyıyı tutar." }
+    { yol: [ye([-7.6, -8.8]), ye([-9.6, -10.4])], bak: w(1, -3, 2.0), ad: "Kıyı duvarı", yazi: "Türbenin eteği dereye doğru alçalır. Mescidin altından geçen taş duvar kıyıyı tutar." }
   ];
   o.yap = () => { suz(); govde(); mescit(); kiyi(); yolda(); ot(); };
   const F_ = (a, b, z = g) => yuzS(S, yuz(S, a, b, z)), dv = (F, ad, sh, z, kal, c = B) => F.sek(ad, sh, z, kal, c, UV);

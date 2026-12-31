@@ -15,7 +15,7 @@ const EN = 5.6, BO = 7.37, DR = BO - 3.7, YK = 4.4, ES = 0.2, GZ = 1.56, SU = 0.
 const TR = { a0: -10, a1: 10.5, b0: -10.5, b1: 13.4, gap: 1.45 }, MZ = [7.9, 3.6];
 
 export function eyyubTurbe(S) {
-  const f = [0.9, -0.436], e = [0.436, 0.9], Z = S.ham(0, 0) + 0.15, cep = !!S.cep, r = S.r.bind(S), P = (a, b) => [e[0] * a + f[0] * b, e[1] * a + f[1] * b], ab = (x, y) => [x * e[0] + y * e[1], x * f[0] + y * f[1]], Q = (a, b, h) => [...P(a, b), Z + h], dk = (a0, a1, b0, b1) => ccw([P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)]), yum = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }; let kat = Z;
+  const f = [0.9, -0.436], e = [0.436, 0.9], Z = S.ham(0, 0) + 0.15, cep = !!S.cep, r = S.r.bind(S), P = (a, b) => [e[0] * a + f[0] * b, e[1] * a + f[1] * b], ab = (x, y) => [x * e[0] + y * e[1], x * f[0] + y * f[1]], ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h], Q = (a, b, h) => [...P(a, b), Z + h], dk = (a0, a1, b0, b1) => ccw([P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)]), yum = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }; let kat = Z;
   const o = {
     merkez: [0, 0], yari: 9.6, on: f, tepe: 12, vakit: "sabah", insanOto: 0, T: P, get icKat() { return kat; }, bakis: { u: [f[0] + e[0] * -0.16, f[1] + e[1] * -0.16], e: 0.09, d: 27 }, hedefKay: P(0, 0),
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, TR.a0 - a, a - TR.a1), Math.max(0, TR.b0 - b, b - TR.b1)); return d < 0.3 ? Z : Z - 0.12 + (h - Z + 0.12) * yum((d - 2) / 22); }, yama: { m: [0, 0], y: 30 },
@@ -26,7 +26,7 @@ export function eyyubTurbe(S) {
     ziyaret: () => [
       { yol: [Q(-7, 27, 6), Q(-4.5, 22, 3.4), Q(-2.2, 18.4, 2)], bak: Q(0, 2, 4.6), ad: "Hz. Eyyûb Türbesi", yazi: "Viranşehir’in Eyyüp Nebi köyündeki bu türbe Hz. Eyyûb’a nispet edilir. Kabrinin yeri kesin bilinmez; başka yerlere dair rivayetler de vardır. Burası makam olarak ziyaret edilir." },
       { yol: [Q(0, 16, 1.75), Q(1.6, 12.2, 1.7)], bak: Q(-0.4, BO, 2.7), ad: "Revak", yazi: "Ön yüzde dört taş sütuna oturan beş kaş kemer vardır. Kemerlerin arası sonradan ahşap doğrama ve camla kapatılmıştır. Üstlerinden koyu bazalt bir kuşak geçer." },
-      { yol: [Q(3, 14.5, 2.4), Q(6.5, 23, 5.4)], bak: Q(-0.2, 0, 6.3), ad: "Kubbeler", yazi: "Revakın üstünde üç küçük kubbe sıralanır. Arkadaki kare mekânı sekizgen kasnağa oturan, metal kaplı büyük kubbe örter." },
+      { yol: [Q(3, 14.5, 2.4), ye(Q(6.5, 23, 0))], bak: Q(-0.2, 0, 5.8), ad: "Kubbeler", yazi: "Revakın üstünde üç küçük kubbe sıralanır. Arkadaki kare mekânı sekizgen kasnağa oturan, metal kaplı büyük kubbe örter." },
       { yol: [Q(1, 15, 2), Q(0.2, 11.6, 1.7)], bak: Q(0, BO, 1.75), ad: "Kapıda", yazi: "Kur’an’da Hz. Eyyûb’un sabrı övülür: “Biz onu sabırlı bulmuştuk. O ne güzel kuldu!” (Sâd sûresi, 44). Kapıda durulur, saygıyla selam verilir ve Allah’a dua edilir." }
     ],
     insan: () => [[...P(-2.7, 10.4), Z, P(-0.6, 0), "dua", "amca"], [...P(5.6, 11.9), Z, P(MZ[0], MZ[1]), "bagli", "hanim", 1]],

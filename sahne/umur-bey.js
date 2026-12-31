@@ -30,12 +30,12 @@ export function umurBey(S) {
   o.insanOto = 0; o.insan = () => [[...K(-2.75, 1.35), S.h(...K(-2.75, 1.35)), K(0, 0), "dua", "amca"], [...K(-2.6, 3.3), S.h(...K(-2.6, 3.3)), K(0, 0), "dua", "hanim"]];
   o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 15.7 : 12.9; }; // dar telefon ekranında yapının tamamı sığsın
   o.ziyaret = () => [
-    { yol: [w(-17, -4, 5), w(-10.6, -2.6, 1.9)], bak: w(0, 0.3, 2.2), ad: "Umur Bey Türbesi", yazi: "Umur Bey, Yıldırım Bayezid'in kumandanlarından Timurtaş Paşa'nın oğludur. İlme ve kitaba düşkündü. 1461'de vefat etti ve yaptırdığı caminin yanına defnedildi." },
+    { yol: [w(-12.8, -4.3, 1.75), w(-10.6, -2.6, 1.9)], bak: w(0, 0.3, 2.2), ad: "Umur Bey Türbesi", yazi: "Umur Bey, Yıldırım Bayezid'in kumandanlarından Timurtaş Paşa'nın oğludur. İlme ve kitaba düşkündü. 1461'de vefat etti ve yaptırdığı caminin yanına defnedildi." },
     { yol: [w(-6.4, -1.6, 1.8), w(-4.3, -0.5, 1.7)], bak: w(0, 0, 1.65), ad: "Yeşil şâhide", yazi: "Mezarın baş ve ayak taşları yeşile boyalıdır, yazıları altın rengidir. Yazı fotoğraflardan güvenle okunamadığı için modelde yerine kıvrık dal bezemesi kondu. Burada ayakta, sessizce Fâtiha okunur." },
     { yol: [w(-3.4, -4.6, 1.7), w(-0.9, -4.6, 1.65)], bak: w(0.2, 1, 2.9), ad: "Dört ayak, bir kubbe", yazi: "Türbenin duvarı yoktur. Dört tuğla ayağı geniş kemerler bağlar. İçi beyaz sıvalıdır, ahşap kirişler kemerleri gerer. Örtüsü kiremittir." },
-    { yol: [w(-11, 1.5, 3.2), w(-9.2, -2.4, 2.7)], bak: wm(4.6, 0, 3.0), ad: "Umur Bey Camii", yazi: "Caminin kapısının iki yanındaki taş vakfiye, Türkçe yazılmış en eski vakfiyelerdendir. Umur Bey bu camiye, cemaatin okuması için otuz üç cilt Türkçe kitap vakfetti." },
-    { yol: [w(-5, -7, 2.4), w(-6.6, -5.6, 1.8)], bak: w(-3.4, -2.8, 0.7), ad: "Hazire", yazi: "Türbenin çevresinde Osmanlı mezar taşları vardır. Kavuklu, silindir ve sivri tepeli taşların dizilişi modelde yaklaşıktır, yazıları işlenmemiştir." },
-    { yol: [w(-20, -10, 13), w(-16, -8, 9.4)], bak: wm(6.5, 1, 3.6), ad: "Cami, türbe ve hazire", yazi: "Cami, türbe ve hazire aynı avlunun içindedir. Avluyu taş ve tuğla örgülü bir duvar çevirir, köşesinde Umur Bey'in çeşmesi bulunur." }
+    { yol: [w(-10, 1.2, 1.75), w(-9.2, -2.4, 1.7)], bak: wm(4.6, 0, 3.0), ad: "Umur Bey Camii", yazi: "Caminin kapısının iki yanındaki taş vakfiye, Türkçe yazılmış en eski vakfiyelerdendir. Umur Bey bu camiye, cemaatin okuması için otuz üç cilt Türkçe kitap vakfetti." },
+    { yol: [w(-5, -7, 1.75), w(-6.6, -5.6, 1.8)], bak: w(-3.4, -2.8, 0.7), ad: "Hazire", yazi: "Türbenin çevresinde Osmanlı mezar taşları vardır. Kavuklu, silindir ve sivri tepeli taşların dizilişi modelde yaklaşıktır, yazıları işlenmemiştir." },
+    { yol: [w(-9.5, -5.2, 1.7), w(-13.2, -4.6, 1.7)], bak: wm(5.4, 0, 3.3), ad: "Cami, türbe ve hazire", yazi: "Cami, türbe ve hazire aynı avlunun içindedir. Avluyu taş ve tuğla örgülü bir duvar çevirir, köşesinde Umur Bey'in çeşmesi bulunur." }
   ];
   o.yap = () => { ayikla(); turbe(); sanduka(); cami(); minare(); avlu(); hazire(); };
   const F_ = (a, b, z = g) => yuzS(S, yuz(S, a, b, z)), dv = (F, ad, sh, z, kal, c = B, m = MD) => F.sek(ad, sh, z, kal, c, 1 / m), kis = (c, k) => c.map((q) => q * k);
