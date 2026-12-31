@@ -31,8 +31,8 @@ export function bulakMustafa(S) {
   o.ziyaret = () => [
     { yol: [V(-4.4, 5.4, 1.06), V(-1.8, 4.9, 1.04)], bak: V(0, -0.2, 2.2), ad: "Bulak Mustafa Paşa Türbesi", yazi: "Eyüp Sultan Camii’nin yanındadır. Kesme küfeki taşından, sekiz yüzü kemerlerle dışarı açılan bir türbedir. Kemerlerin tepesi ince bir uçla biter; saçağı iki kademelidir. Fotoğraflarda görünmeyen arka yüzler öndekiler gibi çizildi." },
     { yol: [V(-1.0, 3.6, 1.0), V(-0.5, 2.7, 0.75)], bak: V(0.05, 0, -0.1), ad: "Geçme korkuluk", yazi: "Kemerlerin altını mermer korkuluklar kapatır. Mermer, birbirinin altından üstünden geçen halkalar gibi oyulmuştur; aralarında yıldıza benzeyen boşluklar kalır." },
-    { yol: [V(0.1, 2.2, 1.5), V(0.28, 0.75, 1.62)], bak: V(0, -1.9, 0.75), ad: "Kabir", yazi: "Kemerin ardında basamaklı mermer sandukasıyla kabir görünür. Uçlarında, yazısı fotoğraflardan okunamayan yıpranmış iki taş durur. Burada bir Fâtiha okunur." },
-    { yol: [V(0.32, 0.1, 1.75), V(0.34, -0.45, 1.75)], bak: V(0, -4.4, 4.3), ad: "Kubbe eteği", yazi: "İç silmenin üstünde, lacivert zeminli dilimli palmetler dizilidir. Fotoğraflarda yalnız eteğin ön kısmı göründüğü için kubbenin içi sade bırakıldı." }
+    { yol: [V(0.1, 2.2, 0.75), V(0.28, 0.75, 0.75)], bak: V(0, -1.9, 0.7), ad: "Kabir", yazi: "Kemerin ardında basamaklı mermer sandukasıyla kabir görünür. Uçlarında, yazısı fotoğraflardan okunamayan yıpranmış iki taş durur. Burada bir Fâtiha okunur." },
+    { yol: [V(0.32, 0.62, 0.78)], bak: V(0, -4.4, 4.5), ad: "Kubbe eteği", yazi: "İç silmenin üstünde, lacivert zeminli dilimli palmetler dizilidir. Fotoğraflarda yalnız eteğin ön kısmı göründüğü için kubbenin içi sade bırakıldı." }
   ];
   o.insan = () => []; takimla(S, "bm", o, R.tas, R.derz, 2221); const T = arac(S, o, "bm"), { r, Y, sec, pano, yanlar, kutu, serit, levha, zemin } = T, ta = "bmKufeki", pay = (h, H) => 1 - 0.1 * Math.exp(-(H - h) * 1.8);
   const YUZ = Array.from({ length: 8 }, (_, i) => { const K = kos(A), N = hat(K[i], K[(i + 1) % 8]); return (u, h, d = 0) => N(u + Z, h, d); });

@@ -14,6 +14,7 @@ export function sundurma(S, { P, G, u, v, AP, BA, BW, GOVDE, T1, T2, yay }) {
   yz.forEach(([a, b, on], i) => {
     const F = yuz(S, a, b, G), l = F.l, w = W[on ? 0 : 1], X = on ? 0 : (i ? -1 : 1) * (9.24 - (AP - 0.15 + a1) / 2), y = on ? 0.02 : YT, h = (on ? 5.12 : 5.05) - y, K = yay(w, y, h).map(([p, q]) => [p + X, q]);
     cepheYap(S, "fmTas", a, b, G, BH, [{ x: l / 2 + X, w, y, h, t: "yuvarlak", c: null, iz: "yok" }], { r: T1, kalin: 0.42, cam: false }); F.serit("fmTas", yay(w, 0, y + h).slice(2).map(([p, q]) => [p + X, q]).reverse(), -0.3, 0.035, { kapali: false, r: T2 });
+    if (on) K.splice(1, 0, [-0.8, y], [-0.8, 2.2], [0.8, 2.2], [0.8, y]); // açık duran iki kanadın arası boştur
     F.pano(on ? "fmDogOn" : "fmDogYan", sekilN(K), -0.12, B); F.pano("fmCam", sekilN(K), -0.15, B); F.pano(on ? "fmDogOn" : "fmDogYan", sekilN(K), -0.18, B);
     if (on) for (const e of [-1, 1]) { F.kutu("fmTas", e * 1.32, 0, -0.16, 0.86, YT, 0.34, T1); F.kutu("fmTas", e * 1.32, YT - 0.08, -0.14, 0.92, 0.08, 0.42, T2); F.kutu("fmMaun", e * 0.86, 0, -0.15, 0.1, h - w / 2 + 0.02, 0.14); const q = F.at(e * 0.79, -0.58); S.kutu("fmMaun", q, F.n, G + 0.04, 0.78, 0.05, 2.12); for (const [k, m] of [[0.2, 0.55], [0.86, 0.55], [1.52, 0.5]]) S.kutu("fmMaun", F.at(e * 0.755, -0.58), F.n, G + k, 0.54, 0.03, m, renk("#c98a62")); }
     else { F.kutu("fmTas", X, YT - 0.1, 0.02, w + 0.16, 0.1, 0.46, T2); const e = i ? 1 : -1, k = X + (e * w) / 2; F.sek("fmTas", sekilN([[k, YT], [k, YT + 0.75], [k - e * 0.62, YT]]), -0.2, 0.2, T1); }

@@ -30,13 +30,13 @@ export function akcakoca(S) {
   };
   const H = 1.7;
   o.ziyaret = () => [
-    { yol: [Q(-22, -26, 12), Q(-17, -21, 7.5), Q(-14, -17.5, 5)], bak: Q(-2, 0, 2.8), ad: "Baba Tepesi", yazi: "Akçakoca Bey, Osmanlı'nın kuruluş yıllarında Kocaeli yöresinin fethini yöneten gazilerdendir. Anıt mezarı Kandıra'da, Karadeniz'i gören Baba Tepesi'ndedir ve 22 Haziran 1974'te açıldı." },
+    { yol: [Q(-34, -4, H - MERD), Q(-31, -1.5, H - MERD)], bak: Q(-2, 0, 2.8), ad: "Baba Tepesi", yazi: "Akçakoca Bey, Osmanlı'nın kuruluş yıllarında Kocaeli yöresinin fethini yöneten gazilerdendir. Anıt mezarı Kandıra'da, Karadeniz'i gören Baba Tepesi'ndedir ve 22 Haziran 1974'te açıldı." },
     { yol: [Q(-27.6, 1.4, H - MERD), Q(-23.8, 1.4, H - 0.9), Q(-20.4, 1.3, H)], bak: Q(0, 0, 2.7), ad: "Yürüyüş yolu", yazi: "Ahşap basamaklardan çıkılan yol kırık mermer parçalarıyla döşelidir. İki yanında beyaz alçak duvarlar ve ince direkler uzanır; yolun ucunda anıt mezar ile dikilitaş görünür." },
     { yol: [Q(-14, 1, H), Q(-9.4, 0.4, H)], bak: Q(0, 0, 3.2), ad: "Otağ", yazi: "Beyaz beton örtü bir otağı andırır. İki yarım koni arasında ince bir açıklık bırakılmıştır; etekler çadır kanadı gibi dışa kıvrılır, eğik ayaklar gövdeyi yere bağlar. Anıtın mimarı Suat Uygun'dur." },
     { yol: [Q(-6, 0, H), Q(-3.6, 0, H)], bak: Q(0.6, 0, 0.9), ad: "Huzurda", yazi: "Kabir, dört basamaklı koyu renkli mermer kaidenin üstündedir; ortası toprak bırakılmış, bitki dikilmiştir. Burada ayakta, sessizce Fâtiha okunur." },
     { yol: [Q(-3.4, -0.4, H), Q(-2.5, 0, H)], bak: Q(1.5, 0.1, 5.4), ad: "Örtünün altı", yazi: "İki yarım koni tepede birleşir; aralarındaki yarığın iki yanında düz beton duvarlar iner. Yanları açık olduğu için rüzgâr ve ışık kabrin üstünden geçer. Örtünün iç yüzü fotoğraflarda görünmediğinden yaklaşık çizildi." },
     { yol: [Q(-3.6, -6.2, 1.8), Q(-0.8, -13.2, 2.2), Q(4, -16, 2.4)], bak: Q(7.2, 0, 6.6), ad: "Dikilitaş", yazi: "Örtünün doğusunda 12,86 metre yüksekliğinde beyaz bir dikilitaş vardır. Yukarı doğru incelir ve tepesi eğik kesilmiştir. Yanındaki yüksek direkte Türk bayrağı dalgalanır." },
-    { yol: [Q(14, -14, 6), Q(11, 3, 10), Q(5, 17, 10.5)], bak: Q(-60, 260, -2), ad: "Karadeniz'e bakış", yazi: "Baba Tepesi yaklaşık 217 metre yüksekliktedir. Açık havada kuzeyde ormanlık tepelerin ardında Karadeniz seçilir." }
+    { yol: [Q(12, -12, 0), Q(12, 3, 0), Q(6, 14, 0)].map((p) => [p[0], p[1], S.h(p[0], p[1]) + 1.7]), bak: Q(-60, 260, 2), ad: "Tepenin kuzeyi", yazi: "Baba Tepesi yaklaşık 217 metre yüksekliktedir. Kuzeyde, ormanlık tepelerin ardında Karadeniz uzanır." }
   ];
   o.insan = () => [[...P(-2.05, -2.0), Z, P(0, 0), "dua", "amca"], [...P(-2.05, 2.0), Z, P(0, 0), "dua", "genc"], [...P(-13, 2.8), Z, P(0, 0), "bagli", "hanim", 1], [...P(-16.5, -0.6), Z, P(0, 0), "bagli", "ceketli", 1]];
   o.yap = () => { suz(); otag(); kabir(); doseme(); yol(); dikilitas(); direkler(); cesme(); cevre(); deniz(); }; return o;

@@ -11,7 +11,7 @@ import { D4 } from "./sahabe-ortak.js";
 const KB = HB + 1.15; // kapının yeri
 export function hamdullah(S) {
   const o = ebuSeybe(S), { P, W, ab } = o, eskiYap = o.yap, eskiSer = o.serbest, M = P(-3.6, -6), cep = !!S.cep;
-  Object.assign(o, { merkez: M, icMerkez: P(-2.4, -6), yari: 7, on: [P(-1, 0)[0] - P(0, 0)[0], P(-1, 0)[1] - P(0, 0)[1]], yuru: [...P(-6, 1.5), ...P(-5.7, -5.4)], icMalzeme: () => hmMalzeme(S.cep), icCanli: (K, sahne) => hmCanli(o, S, K, sahne) });
+  Object.assign(o, { merkez: M, icMerkez: P(-2.4, -6), yari: 7, on: [P(-1, 0)[0] - P(0, 0)[0], P(-1, 0)[1] - P(0, 0)[1]], yuru: [...P(-6, 1.5), ...P(-5.7, -5.4)], icMalzeme: () => { const q = hmMalzeme(S.cep); q.ebMermerKapi ||= q.ebMermer; return q; }, icCanli: (K, sahne) => hmCanli(o, S, K, sahne) });
   Object.defineProperty(o, "icKat", { get: () => o.g + HF });
   // Batıdan, kapının açıldığı yandan bakış
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, a = -1, b = dik ? 0.72 : 0.42, l = Math.hypot(a, b), s = P(a / l, b / l), z = P(0, 0); o.bakis = { u: [s[0] - z[0], s[1] - z[1]], e: dik ? 0.2 : 0.24, d: dik ? 14.5 : 11 }; }; o.bakisSec(); o.yayDar = [-8, 0];

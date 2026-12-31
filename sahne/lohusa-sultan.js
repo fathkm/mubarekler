@@ -38,7 +38,7 @@ export function lohusaSultan(S) {
     { yol: [W(-2.2, 1.0, 1.7), W(-2.15, 2.3, 1.65)], bak: W(0, 2.72, 1.85), ad: "Kitabe", yazi: "Pencerenin üstündeki küçük taşta merhûme Sâliha Hatun’un adı, “rûhîçün Fâtiha” sözü ve 1067 (1656-57) tarihi okunur. Yazı fotoğraftan aynen izlendi; ilk satırın ortasındaki kesin okunamayan küçük sözcüğün yeri boş bırakıldı." },
     { yol: [W(-1.6, B + 0.95, 1.75), W(1.2, B + 1.2, 1.7), W(4.6, B + 1.2, 1.7)], bak: W(3.1, B, 1.3), ad: "Kapı", yazi: "Basık kemerli demir kapı kuzeydoğu yüzündedir. İçeride dört sanduka bulunur. Serbest lisanslı iç fotoğraf olmadığından modelde içeri girilmez; Fâtiha burada, kapı önünde okunur." },
     { yol: [W(D0[1] - 0.45, B + 0.95, 1.75), W(D0[1] - 0.35, 1.2, 1.7)], bak: W(A, 3.0, 1.9), ad: "Taş ve tuğla örgü", yazi: "Duvarda kaba yontulmuş taş sıraları ile ince tuğla sıraları dönüşümlü gider. Güneydoğu penceresinin kemeri yalnız tuğladan, ötekilerinki taş ve tuğladandır." },
-    { yol: [W(3.4, -1.55, 1.8), W(3.2, -5.6, 3.0)], bak: W(2.7, 2.0, 4.2), ad: "Kiremit kubbe", yazi: "Kubbeyi eskiden kurşun örterdi. 2020'de kurşunlar çalındı; onarımda üzeri alaturka kiremitle kaplandı." }
+    { yol: [W(3.4, -1.55, 1.8), W(3.2, -5.6, 1.4)], bak: W(2.7, 2.0, 4.2), ad: "Kiremit kubbe", yazi: "Kubbeyi eskiden kurşun örterdi. 2020'de kurşunlar çalındı; onarımda üzeri alaturka kiremitle kaplandı." }
   ];
   o.insan = () => [[...P(-1.5, 4.35), g, P(0, 2.9), "dua", "hanim"]];
   o.yap = () => { cep = !!S.cep; T = takim(S, "id", { r, L: TUG, dz: HAR }); ({ Y, sec, pano, yanlar, kutu } = T); ayikla(S, o, (X, Y0) => Math.hypot(X, Y0) < 13 && Y0 < 9); govde(); kasnak(); kose(); kubbe(); for (const k of ["gb", "gd", "kb"]) pencere(k); kapi(); zemin(); }; return o;

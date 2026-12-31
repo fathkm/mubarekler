@@ -82,7 +82,7 @@ export function halimeHatun(S) {
     { yol: [Wz(-3, -12.5, 1.9), Wz(-1, -11.6, 1.8)], bak: WG(0, -3.7, 2.6), ad: "Ustanın adı", yazi: "Güney penceresinin üstünde ustanın adı yazılıdır: Ahlatlı Pehlivan oğlu Esed. Burada da yazının yerine bezeme çizildi." },
     { yol: [Wz(13, 6, 2), Wz(17, 9, 2)], bak: Wz(34, 3, 1.6), ad: "Selçuklu mezarlığı", yazi: "Uzun şâhideler 14. ve 15. yüzyıllarda yontulmuştur. Üzerlerini yıldızlar, geçmeler ve kıvrık dallar kaplar; arkada Artos Dağı yükselir." },
     { yol: [Wz(-10.5, 2.2, 1.9), Wz(-10.2, 1.0, 1.8)], bak: WG(-3.7, 0.2, 1.6), ad: "Doğu penceresi", yazi: "Kapının ve üç pencerenin üstü mukarnaslıdır. Pencerelerin arasındaki sekiz yüzde, uçları yelpazeli birer dar niş vardır." },
-    { yol: [Wz(-9.4, 1.72, 1.7), WG(-6, 1.72, -1), WG(-3.4, 1.72, -1.35), WG(-1.6, 1.3, -1.25)], bak: WG(2.2, -1.9, -2.3), ad: "Mezar odası", yazi: "Kaidenin doğusundaki alçak kapıdan inilir. Tonozlu odanın köşesinde, başında küçük yazısız taşlar bulunan kabir yer alır." }
+    { yol: [Wz(-9.4, 1.72, 1.7), WG(-6.6, 1.72, -0.9), WG(-5.0, 1.78, -1.2), WG(-4.35, 1.98, -1.72)], bak: WG(1.2, 0.2, -2.25), ad: "Mezar odası", yazi: "Kaidenin doğusundaki basamaklarla mezar odasının alçak kapısına inilir; eğilince tonozlu odanın içi görünür. Kabir, odanın kapıdan görünmeyen köşesindedir; başında küçük yazısız taşlar vardır." }
   ];
   o.insan = () => [[...P(3, 13.4), S.h(...P(3, 13.4)), C, "dua", "amca"], [...P(-3.6, 13.2), S.h(...P(-3.6, 13.2)), C, "bagli", "hanim"]];
   const serp = S.serpistir; S.serpistir = function (b) { const d = serp.call(this, b); d.tas = []; d.yeni = []; for (const t of ["cinar", "servi", "cam"]) d.agac[t] = d.agac[t].filter((q) => Math.hypot(q[0] - C[0], q[1] - C[1]) > 85); return d; };

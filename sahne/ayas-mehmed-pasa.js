@@ -37,8 +37,8 @@ export function ayasMehmedPasa(S) {
   });
   o.ziyaret = () => [
     { yol: [V(1.6, 9.4, 1.75), V(-0.4, 7.7, 1.65)], bak: V(0.05, BW, 2.75), ad: "Sokak penceresi", yazi: "Eyüp’te, hazire duvarının kemerli büyük penceresinden türbe görünür. Duvar moloz taşla, kırmızı harçla örülmüştür; pencerenin kemeri tuğla, denizliği mermerdir. Duvarın baktığı yön ve iki ucu fotoğraftan kesin anlaşılmadığı için yaklaşık yerleştirildi." },
-    { yol: [V(5.6, 2.4, 2.9), V(6.2, 2.75, 2.75)], bak: V(0.25, 0, 3.95), ad: "Ayas Mehmed Paşa Türbesi", yazi: "Dört mermer sütun, kesme taş kemerleri ve ortadaki kubbeyi taşır. Ayas Mehmed Paşa, Kanûnî devrinin sadrazamıdır; 13 Temmuz 1539’da vebadan vefat etti. Fotoğrafta yalnız sokağa bakan yüzün üst köşesi ve kemerler görünür; öteki yüzler ve kubbenin dışı tahminle çizildi." },
-    { yol: [V(3.2, 1.5, 3.2), V(2.3, 1.15, 3.12)], bak: V(-0.08, -0.45, 2.62), ad: "Mermer sanduka", yazi: "Kubbenin altında yüksek bir mermer sanduka vardır. Baş taşı mihrap biçiminde işlenmiştir. Taşlardaki yazı fotoğraftan okunamadığı için yerine sade dal bezemesi kondu; sandukanın gövdesi de yaklaşıktır. Burada bir Fâtiha okunur." }
+    { yol: [V(2.6, 9.6, 1.75), V(4.4, 11.2, 1.75)], bak: V(0.1, 0, 4.1), ad: "Ayas Mehmed Paşa Türbesi", yazi: "Dört mermer sütun, kesme taş kemerleri ve ortadaki kubbeyi taşır. Ayas Mehmed Paşa, Kanûnî devrinin sadrazamıdır; 13 Temmuz 1539’da vebadan vefat etti. Fotoğrafta yalnız sokağa bakan yüzün üst köşesi ve kemerler görünür; öteki yüzler ve kubbenin dışı tahminle çizildi." },
+    { yol: [V(0.5, 6.6, 1.75), V(0.1, BW + 1.25, 1.76)], bak: V(-0.05, -0.45, 2.66), ad: "Mermer sanduka", yazi: "Pencerenin parmaklığı arasından, kubbenin altındaki yüksek mermer sandukanın başucu görünür. Baş taşı mihrap biçiminde işlenmiştir. Taşlardaki yazı fotoğraftan okunamadığı için yerine sade dal bezemesi kondu; sandukanın gövdesi de yaklaşıktır. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   takimla(S, "ay", o, R.tas, R.harc, 1539); const { r, T_: T } = o, { Y, sec, pano, kutu, yanlar } = T, mr = "ayMermer", uv0 = [0, 0, 0.05, 0, 0.05, 0.05, 0, 0.05];
