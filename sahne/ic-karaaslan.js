@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki dört fotoğraf (2008) ve yapıyı anlatan kaynak metin. Oranlar ön fotoğrafın kamerası geri çözülerek bulundu; ölçek göz yüksekliği kabulüne dayanır (kestirme).
 // Kapı batıdadır (kaynak: turkiyenintarihieserleri.com). Yüzler k: 0 kapı, sonra 45'er derece. Alt kat toprak altındadır, gösterilmedi.
 // Yerel eksen P(u, v): u kapıya bakana göre sağa (güney), v içeriye (doğu); h kapı önü zemininden metre.
+import { icIsik } from "./bulut-k-isik.js";
 import { renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -24,7 +25,7 @@ export function icKaraaslan(S) {
   const o = {
     A, C, g, P, W, uv, T: P, icte, merkez: C, yari: 4, on: n, tepe: A.TEP, vakit: "ogle", insanOto: 0, duz: [12, 26], hedefKay: [0, 0], dolu: [cok(A.AP)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6,
     alan: [["zemin", [[-14, 5], [-15.4, -5.5], [-24, -9], [-21, -21], [5, -24], [6.2, -8], [6.2, 10], [-12, 11]].map(([x, y]) => [C[0] + x, C[1] + y])]], agac: [["cinar", ...P(-9.5, 5.6), 0.5]],
-    yayDar: [-14, 1], bakis: { u: [n[0] + t[0] * 0.3, n[1] + t[1] * 0.3], e: 0.02, d: 15.5 }, yuru: [...P(0.4, -9), ...P(0, -5)], icMerkez: P(0, 0), icMalzeme: () => ikMalzeme(S.cep), icCanli: (K, sahne) => ikCanli(o, S, K, sahne), get icKat() { return kat; }, set icKat(k) { kat = k; }
+    yayDar: [-14, 1], bakis: { u: [n[0] + t[0] * 0.3, n[1] + t[1] * 0.3], e: 0.02, d: 15.5 }, yuru: [...P(0.4, -9), ...P(0, -5)], icMerkez: P(0, 0), icMalzeme: () => ikMalzeme(S.cep), icCanli: (K, sahne) => { const n = K.children.length, at = (a, b, h) => { const q = W(a, b, h); return [q[0], q[2], -q[1]]; }, a = at(0, 0, 0), b = at(0, 1, -0.25); return icIsik(ikCanli(o, S, K, sahne), K, n, ikMalzeme(S.cep), { cam: ["icIkGun"], pen: [[at(0, -2.55, 1.35), b.map((v, i) => v - a[i]), 2.4]], orta: at(0, 0, 2), guc: 14, renk: "#eef1f6", noktaRenk: "#f2e8dc", spot: 0.3, nokta: 0.4, ortam: 0.5, taban: 0.04, ton: { icIkTas: [0.92, 0.9, 0.94], icIkDos: [0.82, 0.8, 0.82], icIkOrtu: [0.9, 0.9, 0.9] } }); }, get icKat() { return kat; }, set icKat(k) { kat = k; }
   };
   o.serbest = (x, y) => { const [u, v] = uv(x, y); kat = g + A.F0; if (Math.abs(u) < 0.3 && v < 0 && v > -A.AP - 0.25) return true; if (icte(x, y, A.AI - 0.28)) return !(Math.abs(u) < 0.78 && v > -0.95 && v < 1.5) && !(u < -1.35 && v < -0.7 && v > -2); kat = g; return icte(x, y, A.AP + 0.35) ? false : undefined; };
   o.ziyaret = () => [
@@ -32,7 +33,7 @@ export function icKaraaslan(S) {
     { yol: [W(6.2, -6.2, 1.7), W(5.1, -4.9, 1.65)], bak: W(2.45, -2.45, 4.0), ad: "Kazılı geçmeler", yazi: "Yüzlerdeki kare ve uzun altıgenler taşa ince çizgilerle kazınmıştır. Üst katı küçük mazgal pencereler aydınlatır. Köşeleri ve saçak altını tuğla şeritler çerçeveler." },
     { yol: [W(1.6, -8.4, 1.75), W(0.3, -6.3, 1.65)], bak: W(0, -3.5, 1.9), ad: "Mermer kapı", yazi: "Kapı batı yüzündedir. Sivri kemerli nişin üstünde kitabe panosu bulunur. Alt kat bugün bütünüyle toprağın altında kalmıştır; bu yüzden kapı zemine yakın görünür." },
     { yol: [W(0, -5.2, 1.6), W(0, -4.1, 1.5), W(0, -3.1, 1.5), W(0.2, -2.35, 1.55), W(1.66, -1.5, 1.65)], bak: W(0, 0.25, 0.62), ad: "Huzurda", yazi: "Halkın velî bildiği Karaarslan, Alâeddin Keykubad zamanında başvezir olmuştu. Üst kattaki sanduka bir zamanlar çinilerle kaplıydı; çoğu dökülmüştür. Burada sessizce Fâtiha okunur." },
-    { yol: [W(1.75, 1.0, 1.6), W(0.6, 2.1, 1.62)], bak: W(-0.1, -2.5, 0.9), ad: "Kapıya doğru", yazi: "İçeride taş duvarların arasına tuğla parçalar örülmüştür. Kapının iki yanında devşirme mermer söveler durur. Üstte, on altı kenarlı kasnağa oturan kubbe vardır." }
+    { yol: [W(1.75, 1.0, 1.6), W(0.7, 2.3, 1.72)], bak: W(0, -1.6, 0.35), ad: "Kapıya doğru", yazi: "İçeride taş duvarların arasına tuğla parçalar örülmüştür. Kapının iki yanında devşirme mermer söveler durur. Üstte, on altı kenarlı kasnağa oturan kubbe vardır." }
   ];
   o.insan = () => [[...P(-2.1, -5.4), g, P(0, -3.5), "dua", "amca", 1], [...P(4.4, -5.6), g, P(1, -2), "bagli", "ceketli", 1]];
   o.yap = () => { for (let k = 0; k < 8; k++) yuz(k); kapi(); kulah(); cevre(); ikIc(S, o); }; // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar

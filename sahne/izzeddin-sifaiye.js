@@ -2,6 +2,7 @@
 // Dayanak: Wikimedia Commons fotoğrafları (Dosseman, R Prazeres: CC BY-SA 4.0; H. Cömertel, H. Öcal: CC BY 3.0); yer, yön, avlu ve kasnağın yeri OpenStreetMap. Dış duvarları, taçkapıyı ve çatıyı simge-sifaiye.js çizer.
 // Ölçüler fotoğraf oranından tahmindir: cephe 6,6 m, oda 6,9 x 7,2 m, külah ucu 20,4 m. Sandukaların yeri ve sayısı içerideki iki fotoğraftan yaklaşık çözüldü (kuzeybatı köşesi fotoğrafta yok, boş); hangisinin kime ait olduğu işaretlenmedi.
 // Eksenler: X kuzeye, Y batıya (şehir simgesiyle aynı); başlangıç medresenin ortası, yükseklik avlu döşemesinden.
+import { icIsik } from "./bulut-k-isik.js";
 import * as THREE from "three";
 import { rasgele } from "./dokular.js";
 import { B } from "./yapi.js";
@@ -29,7 +30,7 @@ export function izzeddinSifaiye(S) {
   const o = {
     merkez: C, yari: 9, on: [Math.cos(YON), Math.sin(YON)], serbest, icKat: g, tepe: UC, duz: [2, 4], icMerkez: P(-23.6, -0.5), dolu: [], P, T: P, g, XY, vakit: "ogle", sil: (b) => { const [X, Y] = XY(...b.m); return Math.abs(X) < 29 && Math.abs(Y) < 33; },
     yer: (x, y, b) => { const [X, Y] = XY(x, y), d = Math.max(Math.abs(X) - 27, Math.abs(Y) - 30.5, 0); return b + (g - 0.1 - b) * (1 - yum(0, 7, d)); },
-    alan: [], agac: [], yayDar: [-15, 15], bakis: { u: [Math.cos(YON - 0.05), Math.sin(YON - 0.05)], e: 0.07, d: 17 }, yuru: [...P(6, 8), ...P(-12.5, 0)], engeller: [], icMalzeme: izMalzeme, icCanli: (K, sahne) => canli(o, K, sahne)
+    alan: [], agac: [], yayDar: [-15, 15], bakis: { u: [Math.cos(YON - 0.05), Math.sin(YON - 0.05)], e: 0.07, d: 17 }, yuru: [...P(6, 8), ...P(-12.5, 0)], engeller: [], icMalzeme: izMalzeme, icCanli: (K, sahne) => { const n = K.children.length, q = [...P(-23.6, -0.5), g + 2]; return icIsik(canli(o, K, sahne), K, n, izMalzeme(), { orta: [q[0], q[2], -q[1]], cam: ["icIzGun"], guc: 13, renk: "#e4ebf2", noktaRenk: "#efe9e0", spot: 0.35, nokta: 0.4, ortam: 0.55, taban: 0.04, ton: { icIzYer: [1.25, 1.22, 1.3], icIzTas: [0.95, 0.92, 0.96], icIzTasD: [0.85, 0.85, 0.88], icIzTugla: [0.8, 0.8, 0.82], icIzAltigen: [1.05, 1.15, 1.1] } }); }
   };
   o.ziyaret = () => [
     { yol: [W(8.8, 12, 5.4), W(7.6, 9.5, 2.6)], bak: W(-17, -1.5, 5.6), ad: "Şifaiye Medresesi", yazi: "Burası 1217'de darüşşifa, yani hastane olarak yapıldı. Yaptıran Selçuklu sultanı I. İzzeddin Keykâvus, avlunun güney eyvanında yatar." },
@@ -37,7 +38,7 @@ export function izzeddinSifaiye(S) {
     { yol: [W(-13, 0.9, 1.75), W(-15.1, 0.2, 2.2)], bak: W(-19.3, -0.5, 3.3), ad: "Çini ve tuğla", yazi: "Cephe firuze, lacivert ve beyaz mozaik çiniyle tuğladan örülüdür. Lacivert kuşaktaki yazı ile kûfî panolar fotoğraftan izlenerek çizildi." },
     { yol: [W(-16, -1.7, 1.75), W(-16.6, -2.6, 1.8)], bak: W(-19.4, -2.7, 2.7), ad: "Yıldızlı pencere", yazi: "Her pencerenin üstünde yıldızlardan örülmüş bir alınlık vardır. En üstte cepheyi boydan boya geçen lacivert kuşakta, saraylardan kabre göçüşü anlatan Arapça kitâbe okunur." },
     { yol: [W(-17.6, -0.5, 1.7), W(-20.6, -0.5, 1.62)], bak: W(-25, -0.3, 1.2), ad: "Huzura giriş", yazi: "Sultan 1220 yılının ocak ayında vefat etti ve buraya defnedildi. Odada onun yanında başka sandukalar da vardır." },
-    { yol: [W(-21.7, -0.5, 1.7), W(-23.2, -0.75, 1.75)], bak: W(-25.4, -1.6, 0.8), ad: "Çinili sandukalar", yazi: "Kıble yanındaki sandukalar siyah beyaz geçmeli mozaik çiniyle, ötekiler firuze altıgen çinilerle kaplıdır. Hangisinin kime ait olduğunu burada işaretlemedik." },
+    { yol: [W(-21.7, -0.5, 1.7), W(-22.4, -0.6, 1.75)], bak: W(-25.4, -1.4, 0.7), ad: "Çinili sandukalar", yazi: "Kıble yanındaki sandukalar siyah beyaz geçmeli mozaik çiniyle, ötekiler firuze altıgen çinilerle kaplıdır. Hangisinin kime ait olduğunu burada işaretlemedik." },
     { yol: [W(-22.4, -0.6, 1.9), W(-22.2, -0.5, 2.1)], bak: W(-27, -0.5, 3.4), ad: "Taş mihrap", yazi: "Güney duvarında yıldız oymalı, ince kırmızı çerçeveli taş bir mihrap vardır. İki yanındaki alçak pencerelerden ışık girer." },
     { yol: [W(-22, -0.5, 1.7), W(-22.1, -0.45, 1.6)], bak: W(-24.2, -0.5, 11), ad: "Tuğla kubbe", yazi: "Kare odadan yuvarlak kubbeye tuğla üçgenlerle geçilir. Kubbe dışarıdan görünmez, külahın altında kalır. Burada sessizce Fâtiha okunur." }
   ];

@@ -9,6 +9,7 @@ import { eksen, sahneO, bosalt, takimla, D4 } from "./sahabe-ortak.js";
 import { duvarSil } from "./vezir-ortak.js";
 import { eskime } from "./surici-orgu.js";
 import { canliYap } from "./barok-ortak.js";
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { ortuluSanduka } from "./pasa-ic.js";
 import { T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
@@ -20,7 +21,7 @@ import { arac, u4 } from "./bulut-a-ege.js";
 const R = {
   tug: T_(["#b99a86", "#ad8b76", "#c4a895", "#a98570", "#bfa492", "#b1917d"]), tugH: renk("#c0ae9f"), mer: T_(["#cfc8bd", "#c0b8ac", "#d9d3c9", "#b5ada1", "#c6bbab"]), merH: renk("#a89d90"), siva: renk("#b7a797"), leke: T_(["#96887a", "#a39484", "#857a70", "#ae9b89", "#9c806e"]),
   haz: T_(["#a59787", "#998b7c", "#b0a18f", "#8b7f73", "#a18c7a"]), hazH: renk("#a89a89"), kap: renk("#a59a8d"), sacak: renk("#8d8478"), kursun: renk("#a7abad"), plak: T_(["#c3b6a4", "#b8ab99", "#cdc1af", "#afa290", "#bfb09b"]), derz: renk("#8f8576"), cim: T_(["#7f9a45", "#6d8a3b", "#90a852", "#5f7a34"]), toprak: renk("#8d8268"), cali: T_(["#a9bd3e", "#94ab34", "#bccc55", "#5e7424"]), demir: renk("#2b2624"), kap2: renk("#1b1a1c"),
-  mavi: renk("#b9ccd3"), beyaz: renk("#eceeec"), dog: renk("#a4583a"), dogA: renk("#b86a48"), kadife: renk("#134a2c"), kadA: renk("#1a7244"), sirma: renk("#c9a955"), sarik: renk("#1f8f34"), bez: renk("#f0eef0"), cer: renk("#3a2420"), yavru: T_(["#9ab13f", "#86a038", "#b3c050"])
+  mavi: renk("#b9ccd3"), beyaz: renk("#eceeec"), dog: renk("#a4583a"), dogA: renk("#b86a48"), kadife: renk("#0e3a23"), kadA: renk("#155c38"), sirma: renk("#c9a955"), sarik: renk("#1f8f34"), bez: renk("#f0eef0"), cer: renk("#3a2420"), yavru: T_(["#9ab13f", "#86a038", "#b3c050"])
 };
 const C0 = [-2.8, 5.25], W = 4.6, E = 2.6, D = 11.6, H1 = 5.88, H2 = 4.85, H3 = 6.93, W3 = 4.1, D3 = [-3.4, -11.56], AW = 2.95, DE = 0.95, FI = 0.8, QA = 3.46, QB = [-2.2, -10.64], QK = -3.72, TV = FI + 3.98, HC = [-12.05, -1.6], EK = -0.14, KP = [-0.55, 0.4, EK, 1.86], EP = [1.2, 2.0, 1.08, 2.14];
 const PY = [[-9.75, 0.52], [-6.45, 0.55]], PK = [[-1.98, 0.525], [1.335, 0.565]], PH = [FI + 0.72, FI + 2.11];
@@ -43,7 +44,7 @@ export function saruhanBey(S) {
   ];
   o.insan = () => [];
   const o2 = {}; takimla(S, "icSb", o2, [R.mavi], R.mavi, 1347); takimla(S, "srhn", o, R.tug, R.tugH, 1346); const { r, T_: T } = o, { Y, sec, pano, yanlar } = T, A = arac(S, "srhn", X, C0, r, T), { kut, cb, moloz } = A, I = o2.T_, B = arac(S, "icSb", X, C0, r, I);
-  const canli = (K, sahne) => { const at = (a, b, h) => { const q = V(a, b, h); return [q[0], q[2], -q[1]]; }; return canliYap(S, K, sahne, srhnMalzeme(S.cep), { at, spot: [1.8, -3.4, FI + 3.6], hedef: [-1.2, -8, FI + 0.6], guc: 15, isik: [["#fbfaf4", [0.8, -5.0, FI + 3.6], 7, 12], ["#f7f9ff", [2.4, -9.3, FI + 1.7], 3.2, 8], ["#f7f9ff", [-1.8, -10.0, FI + 1.8], 1.6, 6], ["#f7f8fa", [0, -7.2, FI + 5.6], 3.5, 9]], gun: ["icSbGun"], kam: [1.6, -4.4, FI + 1.6], icerde: (x, y, h) => { const [a, b] = ab(x, y); return Math.abs(a) < QA + 0.2 && b < -1.9 && b > QB[1] - 0.2 && h > g + 0.4 && h < g + 9; } }); };
+  const canli = (K, sahne) => { const at = (a, b, h) => { const q = V(a, b, h); return [q[0], q[2], -q[1]]; }; return gunlu(canliYap(S, K, sahne, srhnMalzeme(S.cep), { at, spot: [1.8, -3.4, FI + 3.6], hedef: [-1.2, -8, FI + 0.6], guc: 15, isik: [["#fbfaf4", [0.8, -5.0, FI + 3.6], 7, 12], ["#f7f9ff", [2.4, -9.3, FI + 1.7], 3.2, 8], ["#f7f9ff", [-1.8, -10.0, FI + 1.8], 1.6, 6], ["#f7f8fa", [0, -7.2, FI + 5.6], 3.5, 9]], gun: ["icSbGun"], kam: [1.6, -4.4, FI + 1.6], icerde: (x, y, h) => { const [a, b] = ab(x, y); return Math.abs(a) < QA + 0.2 && b < -1.9 && b > QB[1] - 0.2 && h > g + 0.4 && h < g + 9; } }), K, at, { sahne, cevre: 0.45 }); };
 
   const arch = yayF(AW, 2.82, 2.0, 0.32), ek = (K, harc, k = 0, e = {}) => ({ EN: 0.34, BOY: 0.085, kucuk: 0.1, K, harc, ton: (u, h) => ton(u + k * 7, h), kose: 0.012, oyn: 0.006, kal: [0, 0.012], enAz: 0.03, ...e }), ton = eskime(r, { H: H1, ak: 0.12, nem: 0.16, leke: 0.1, akH: 0.9 }), blok = { EN: 0.85, BOY: 0.34, kose: 0.03, oyn: 0.012, kal: [0, 0.03], enAz: 0.1 };
   // Sıvalı yüz: aralarda sıvadan çıkan taşlar

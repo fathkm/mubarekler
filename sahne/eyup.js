@@ -1,6 +1,7 @@
 // EYÜP SULTAN (Ebû Eyyûb el-Ensârî hazretleri) TÜRBESİ, camisi ve iç avlusu
 // Dayanak: M. Kuvvet'in tezindeki rölöve planı (Selçuk Üni. 2019; yalnız ölçü ve yerleşim), OpenStreetMap sınırları, Wikimedia Commons'taki serbest fotoğraflar. Yükseklikler fotoğraf oranından kestirildi.
 // P(a,b): cami eksenli avlu düzlemi (b: camiden türbeye doğru). Q(a,b): sekizgen türbenin kendi ekseni.
+import { icIsik } from "./bulut-k-isik.js";
 import * as THREE from "three";
 import { renk, B, uz, ccw, ofset, cokgenP, temel, cepheYap, feneri } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
@@ -41,7 +42,7 @@ export function eyup(S) {
     vakit: "ogle", alan: [["mezarlik", ccw([P(-21, 16.6), P(-26, 24), P(-22, 46), P(2, 52), P(20, 40), P(22, 16.6)])], ["mermerZ", dk(-21, 21, 0, 16)], ["mermerZ", ccw([P(-21, 16), P(-21, -31), P(-58, -31), P(-64, 0), P(-48, 20)])]],
     bakis: { u: [-0.08, -0.997], e: 0.17, d: 17.5 }, hedefKay: [1.13, -6.09], yuru: [...P(-8.4, 7.4), ...P(-1.5, 16)],
     agac: [...cinar.map((q) => ["cinar", ...q]), ["cinar", ...P(-31, -8), 1.5], ["cinar", ...P(-40, 4), 1.4], ["cinar", ...P(-33, 11), 1.3], ["servi", ...Q(9, 7), 1.3], ["servi", ...Q(-9.5, 6), 1.35], ["servi", ...Q(-3, 10), 1.2], ["servi", ...Q(5, 12), 1.4], ["servi", ...Q(14, 1), 1.1], ["servi", ...Q(-14, 1), 1.2]],
-    icMalzeme: () => eyMalzeme(HOL.map((p) => qab(...p))), icCanli: (K, sahne) => { const c = eyCanli(o, S, K, sahne), yak = c.yak; c.yak = function (...q) { yak.apply(this, q); salin(sahne); }; return c; }, engeller: []
+    icMalzeme: () => eyMalzeme(HOL.map((p) => qab(...p))), icCanli: (K, sahne) => { const n = K.children.length, q = W(Q(0, 0), 2), M = eyMalzeme(HOL.map((p) => qab(...p))), c = icIsik(eyCanli(o, S, K, sahne), K, n, M, { cam: ["icEyPen"], orta: [q[0], q[2], -q[1]], guc: 6, renk: "#e8eef6", noktaRenk: "#ffe6bd", spot: 0.55, nokta: 0.5, ortam: 0.65, taban: 0.05, ton: { icEyHali: [0.75, 0.7, 0.7], icEyMavi: [0.85, 0.85, 0.92] } }), yak = c.yak; c.yak = function (...q) { yak.apply(this, q); salin(sahne); }; return c; }, engeller: []
   };
   // Dik telefon ekranında caminin revak çatısı görüşü kapatmasın: daha yüksekten ve uzaktan bakılır
   o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) { Object.assign(o.bakis, { u: [-0.166, -0.986], e: 0.6, d: 30 }); o.hedefKay = [1.8, -4.4]; } }; o.bakisSec();

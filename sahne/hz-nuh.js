@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki on serbest lisanslı fotoğraf (Joaoleitao ve MikaelF 2009, "Grab-noah-cizre-1862"), OpenStreetMap avlu ve cami sınırı.
 // Yer, türbe cephesiyle caminin minare kaidesinin fotoğraftaki uzaklığından; yükseklikler avludaki insanların boyundan çözüldü.
 // Yerel eksen: a türbenin avluya bakan yüzünün yönü (batı-kuzeybatı), b dışarıdan bakana göre sağ (güney). h avlu döşemesinden metre.
+import { icIsik } from "./bulut-k-isik.js";
 import * as THREE from "three";
 import { renk, B, ofset, cepheYap } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -31,7 +32,7 @@ export function hzNuh(S) {
     sil: (b) => /Nuh/.test(b.ad || "") || (() => { const [p, q] = ab(...b.m); return p > -9 && p < 40 && q > -16 && q < 28; })(),
     dolu: [dort(-HW, HW, -HW, HW), dort(20.5, 38.5, 9.4, 28.2), dort(20.5, 25, 7.2, 10), dort(34, 38.5, 7.2, 10), dort(-9, 0.4, -15.9, -4.9), dort(0.4, 15, -15.9, -12.4), dort(10.6, 15, -12.4, -10.6), dort(-9.2, -8.7, -4.9, 21.8), dort(26, 33, 7.2, 9.5)],
     alan: [["tasDoseme", cok(AVLU)]], agac: [["cinar", ...P(-5.6, 6.2), 0.55], ["cinar", ...P(-7.2, 8.6), 0.6], ["cinar", ...P(-7, 12.4), 0.5]], yama: { m: C, y: 12 },
-    bakis: { u: [u[0] * 0.96 + v[0] * 0.28, u[1] * 0.96 + v[1] * 0.28], e: 0.1, d: 18.5 }, yayDar: [-15, 5], yuru: [...P(16, -1.5), ...P(4, -1)], engeller: [], icMalzeme: () => nhMalzeme(S.cep), icCanli: (Kk, sahne) => nhCanli(o, S, Kk, sahne)
+    bakis: { u: [u[0] * 0.96 + v[0] * 0.28, u[1] * 0.96 + v[1] * 0.28], e: 0.1, d: 18.5 }, yayDar: [-15, 5], yuru: [...P(16, -1.5), ...P(4, -1)], engeller: [], icMalzeme: () => nhMalzeme(S.cep), icCanli: (Kk, sahne) => { const n = Kk.children.length, q = W(0, -1, FL + 2); return icIsik(nhCanli(o, S, Kk, sahne), Kk, n, nhMalzeme(S.cep), { orta: [q[0], q[2], -q[1]], cam: ["icNhGun"], guc: 7, renk: "#eef1f6", noktaRenk: "#fdf0dc", spot: 0.4, nokta: 0.4, ortam: 0.6, taban: 0.05, ton: { icNhCini: [0.86, 0.86, 0.88], icNhMese: [0.55, 0.45, 0.4], icNhKafes: [0.6, 0.5, 0.44], icNhHali: [1, 0.95, 0.88], icNhOrtu: [0.9, 1.15, 0.95] } }); }
   };
   o.ziyaret = () => [
     { yol: [W(27, 2.2, 5), W(21, 1.2, 2.2)], bak: W(4, 0.3, 5.2), ad: "Hz. Nûh Türbesi", yazi: "Cizre'de Nûh aleyhisselâma nispet edilen makam. Kabrinin yeri kesin olarak bilinmez; burası rivayetlerden birine dayanan ziyaret yeridir. Külâhlı yapı ile cami aynı avluyu paylaşır." },

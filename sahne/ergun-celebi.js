@@ -9,6 +9,7 @@ import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla, kirmaCati } from "./sahabe-ortak.js";
 import { arac } from "./bulut-b-ortak.js";
 import { canliYap } from "./barok-ortak.js";
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { D4 } from "./vezir-ortak.js";
 import { kutuK, cub } from "./bulut-b9-ortak.js";
 import { yatay } from "./bulut-b10-ortak.js";
@@ -26,7 +27,7 @@ export function ergunCelebi(S) {
   });
   o.ziyaret = () => [
     { yol: [I(10.6, 17.0, 1.85), I(9.6, 15.6, 1.75)], bak: I(3.9, 7.2, 2.3), ad: "Ergun Çelebi Türbesi", yazi: "Türbe, kaynağa göre bugün Dönenler Camii olan mevlevîhâneye bitişiktir. Aslında bir mescitti; önce Ergun Çelebi, sonra ondan sonraki şeyhler buraya defnedilince türbeye dönüştü. Elde yalnız iç fotoğraf bulunduğu için dışı sade, yeri ve yönü yaklaşık çizildi." },
-    { yol: [I(kd, 10.2, 1.7), I(kd, 8.4, 1.72), I(kd + 0.02, 7.1, 1.9)], bak: I(4.2, 1.6, 0.85), ad: "Türbe odası", yazi: "Ak badanalı odada, yeşil örtülü ahşap sandukalar halılı orta yolun iki yanında dizilidir. Kaynağa göre Ergun Çelebi Kütahya Mevlevîhânesi’nin ilk şeyhidir; vefatı için genellikle 1373 yılı verilir. Giriş duvarı ve tavan fotoğrafta görünmediği için sade çizildi." },
+    { yol: [I(kd, 10.2, 1.7), I(kd, 8.4, 1.72), I(kd + 0.02, 7.1, 1.9)], bak: I(4.1, 2.6, 0.55), ad: "Türbe odası", yazi: "Ak badanalı odada, yeşil örtülü ahşap sandukalar halılı orta yolun iki yanında dizilidir. Kaynağa göre Ergun Çelebi Kütahya Mevlevîhânesi’nin ilk şeyhidir; vefatı için genellikle 1373 yılı verilir. Giriş duvarı ve tavan fotoğrafta görünmediği için sade çizildi." },
     { yol: [I(4.75, 6.3, 1.65), I(4.65, 4.9, 1.6)], bak: I(4.0, 1.6, 0.85), ad: "Pencere önündeki sanduka", yazi: "Pencerenin önündeki sanduka, yüksek bir ahşap kaide üzerinde durur. Örtülerdeki sırma yazılar ve küçük levhalar fotoğrafta okunamadığı için yerlerine dal bezemesi kondu, levhalar boş bırakıldı. Fâtiha burada okunur." }
   ];
   o.insan = () => []; takimla(S, "erg", o, R.tas, R.derz, 27003); const T = arac(S, o, "erg"), { r, pano, yanlar, kutu, tel, kure } = T, a = "icErg", b1 = [1, 1, 1], kt = kutuK(S, I), ust = yatay(T, I), d1 = "ergDuz", Ba = a + "Badana", Du = a + "Duz", Yg = a + "Yag", Ta = a + "Tahta", sv = (x, h) => [x / 3, h / 3];
@@ -53,7 +54,7 @@ export function ergunCelebi(S) {
     kt(Ta, KP[1] + 0.02, KP[1] + 0.06, DF - 0.98, DF - 0.02, 0.02, KP[2] - 0.02, R.koyuT, 1);
     // Döşeme ve halılar
     iki(a + "Dos", [I(UL - RL, DF + 0.02, 0), I(UD, DF + 0.02, 0), I(UD, WD, 0), I(UL - RL, WD, 0)], [0, 5, 5.7, 5, 5.7, 0, 0, 0], R.doseme);
-    const hal = (ad, u0, u1, d0, d1, h, v = 0) => { const x = (u1 - u0) / 0.73; iki(a + ad, [I(u0, d1, h), I(u1, d1, h), I(u1, d0, h), I(u0, d0, h)], [1 - x, v, 1, v, 1, v + (d1 - d0) / 0.86, 1 - x, v + (d1 - d0) / 0.86], b1); }; hal("H1", 3.72, 4.23, 3.75, 7.3, 0.012, 0.2); hal("H0", 4.23, 4.955, 3.52, 7.4, 0.014, 0.35); hal("H0", 4.965, 5.695, 1.7, 7.4, 0.015, 0.1); hal("H0", 2.95, 3.5, 2.3, 3.6, 0.01, 0.4); hal("H0", 6.45, 7.15, 1.9, 2.75, 0.01);
+    const hal = (ad, u0, u1, d0, d1, h, v = 0) => { const x = (u1 - u0) / 0.73; iki(a + ad, [I(u0, d1, h), I(u1, d1, h), I(u1, d0, h), I(u0, d0, h)], [1 - x, v, 1, v, 1, v + (d1 - d0) / 0.86, 1 - x, v + (d1 - d0) / 0.86], b1); }; hal("H1", 2.99, 3.72, 3.75, 7.3, 0.008, 0.6); hal("H1", 5.695, 6.425, 3.2, 7.3, 0.009, 0.45); hal("H1", 3.72, 4.23, 3.75, 7.3, 0.012, 0.2); hal("H0", 4.23, 4.955, 3.52, 7.4, 0.014, 0.35); hal("H0", 4.965, 5.695, 1.7, 7.4, 0.015, 0.1); hal("H0", 2.95, 3.5, 2.3, 3.6, 0.01, 0.4); hal("H0", 6.45, 7.15, 1.9, 2.75, 0.01);
     // Duvardaki priz, avize
     kutu(Yg, arka, 1.4, 1.6, 0.08, 0.14, 0, 0.012, R.ak); { const u = 4.68, d = 2.5, h = 3.18; cub(S, Yg, I, [u, d, h], [u, d, HC], 0.008, R.pirinc, 5); const p = PP(u, d); S.torna(Yg, p, [[0.001, g + h - 0.22], [0.03, g + h - 0.2], [0.05, g + h - 0.12], [0.03, g + h - 0.05], [0.07, g + h], [0.02, g + h + 0.05]], 14, R.pirinc); for (let i = 0; i < 8; i++) { const f = (i / 8) * PI * 2, q = [u + 0.26 * Math.cos(f), d + 0.26 * Math.sin(f)]; cub(S, Yg, I, [u, d, h - 0.04], [...q, h + 0.02], 0.008, R.pirinc, 5); kure(Yg, (x, y, z = 0) => I(q[0] + x, q[1] + z, y), 0, h + 0.07, 0, 0.032, R.kristal, 8); for (let j = 0; j < 4; j++) kure(Yg, (x, y, z = 0) => I(q[0] + x, q[1] + z, y), 0, h - 0.02 - j * 0.045, 0, 0.013, R.kristal, 6); for (let j = 1; j < 5; j++) kure(Yg, (x, y, z = 0) => I(u + (q[0] - u) * (j / 5) + x, d + (q[1] - d) * (j / 5) + z, y), 0, h - 0.09 - 0.06 * Math.sin((j / 5) * PI), 0, 0.011, R.kristal, 6); } } }
   /* Ahşap sanduka: üçgen kesitli gövde, üstünde etekli örtü */
@@ -73,7 +74,7 @@ export function ergunCelebi(S) {
     sanduka([3.98, 2.5, 2.3, 0.075, 0.62, 0.1, 0.84, 1.28, 2, 0.98, b1], { z: hb, orta: 1 });
     // Önündeki büyük boş levha ve küçük pirinç tas
     const M = (x, h, z = 0) => I(3.88 + x, 2.62 - (h - hb) * 0.1 + z, h); for (const [q, y, e] of [[0.15, 0, R.cerceve], [0.135, 0.006, R.levha]]) iki(Du, [M(-q, hb + 0.18 - q, y), M(q, hb + 0.18 - q, y), M(q, hb + 0.4 + q, y), M(-q, hb + 0.4 + q, y)], [0, 0, 0.1, 0, 0.1, 0.1, 0, 0.1], e); const p = PP(3.9, 2.76), z = g + hb; S.torna(Yg, p, [[0.05, z], [0.03, z + 0.02], [0.09, z + 0.05], [0.13, z + 0.075], [0.125, z + 0.078], [0.03, z + 0.045], [0.001, z + 0.04]], 20, R.pirinc); }
-  const canli = (K0, sahne) => canliYap(S, K0, sahne, ergMalzeme(S.cep), { at: (u, d, h) => { const p = I(u, d, h); return [p[0], p[2], -p[1]]; }, spot: [3.9, 0.3, 2.9], hedef: [4.6, 4.6, 0.2], guc: 9, isik: [["#eef4f6", [4.3, 2.6, 2.7], 1.5, 9], ["#f6f4ee", [5.0, 6.2, 2.7], 1.25, 8], ["#eef2f6", [1.0, 3.2, 2.5], 0.9, 6], ["#f4f6f6", [7.7, 2.6, 2.4], 0.7, 5]], gun: [], bas: [], kam: [4.4, 4.4, 1.8], icerde(x, y, h) { const [u, d] = ab(x, y), z = h - g; return z > 0 && z < HC + 0.1 && u > UL - RL && u < UD && d > WD && d < DF + 0.05; } });
+  const canli = (K0, sahne) => gunlu(canliYap(S, K0, sahne, ergMalzeme(S.cep), { at: (u, d, h) => { const p = I(u, d, h); return [p[0], p[2], -p[1]]; }, spot: [3.9, 0.3, 2.9], hedef: [4.6, 4.6, 0.2], guc: 9, isik: [["#eef4f6", [4.3, 2.6, 2.7], 1.5, 9], ["#f6f4ee", [5.0, 6.2, 2.7], 1.25, 8], ["#eef2f6", [1.0, 3.2, 2.5], 0.9, 6], ["#f4f6f6", [7.7, 2.6, 2.4], 0.7, 5]], gun: [], bas: [], kam: [4.4, 4.4, 1.8], icerde(x, y, h) { const [u, d] = ab(x, y), z = h - g; return z > 0 && z < HC + 0.1 && u > UL - RL && u < UD && d > WD && d < DF + 0.05; } }), K0, (u, d, h) => { const p = I(u, d, h); return [p[0], p[2], -p[1]]; }, { sahne, cevre: 0.55 });
   o.yap = () => { dis(); oda(); kabirler(); };
   return o;
 }

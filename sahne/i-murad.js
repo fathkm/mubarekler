@@ -1,6 +1,7 @@
 // SULTAN I. MURAD (HÜDÂVENDİGÂR) TÜRBESİ (Çekirge, Bursa): kare planlı sıvalı yapı, dört yanda kurşun beşik tonozlar, ortada basık kubbe; kapıda sütunlu, ahşap camekânlı sundurma, kuzeyde eğik payandalar
 // Dayanak: harita sınırı (OpenStreetMap), Commons'taki serbest lisanslı fotoğraflar, KÜRE Ansiklopedi (17,60 x 17,60 m; dehliz 3,50 m; sekiz sütun). Yükseklikler fotoğraf oranından kestirildi.
 // Yerel eksen: P(a, b) a kapının baktığı yön (doğu), b kuzey. h avlu döşemesinden metre.
+import { icIsik } from "./bulut-k-isik.js";
 import { agacEkle } from "./bulut-a-ortak.js";
 import { ccw, temel, feneri } from "./yapi.js";
 import { yum, cokTorna } from "./bursa-ortak.js";
@@ -27,7 +28,7 @@ export function iMurad(S) {
   const o = {
     C, merkez: C, yari: 11.5, on: u, P, T: P, ab, G, Z, u, v, yer, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 13.6, vakit: "sabah", insanOto: 0, eskiMezar: true, engel: [], hedefKay: [2.4, 0.6],
     sil: (b) => /Murat|Murad|H[üu]davendig/i.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 9 || Math.hypot(b.m[0] - 34, b.m[1] + 24) < 16,
-    dolu: [ccw(D), ccw(CM), cok([[A, KP - 2.2], [12.2, KP - 2.2], [12.2, KP + 2.2], [A, KP + 2.2]])], alan: [], agac: [], bakis: { u: [0.93, 0.36], e: 0.075, d: 27 }, yuru: [...P(24, 6), ...P(14, KP)], engeller: [], icMalzeme: () => hvMalzeme(S.cep), icCanli: (K, sahne) => hvCanli(o, S, K, sahne)
+    dolu: [ccw(D), ccw(CM), cok([[A, KP - 2.2], [12.2, KP - 2.2], [12.2, KP + 2.2], [A, KP + 2.2]])], alan: [], agac: [], bakis: { u: [0.93, 0.36], e: 0.075, d: 27 }, yuru: [...P(24, 6), ...P(14, KP)], engeller: [], icMalzeme: () => hvMalzeme(S.cep), icCanli: (K, sahne) => { const n = K.children.length, q = I(0, 0, 3); return icIsik(hvCanli(o, S, K, sahne), K, n, hvMalzeme(S.cep), { orta: [q[0], q[2], -q[1]], cam: ["icBlGun"], guc: 7, renk: "#e6edf4", noktaRenk: "#f3f0ea", spot: 0.35, nokta: 0.35, ortam: 0.55, taban: 0.04, ton: { icHvDuvar: [0.86, 0.88, 0.92], icHvPirinc: [0.55, 0.52, 0.5], icHvKaro: [0.75, 0.74, 0.76], icHvSutun: [0.84, 0.87, 0.92], icHvSeki: [0.6, 0.62, 0.62], icHvYesil: [0.75, 0.75, 0.75], icHvMor: [0.7, 0.68, 0.7] } }); }
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); o.W = W; o.I = I; o.Fy = Fy; hvIc.hazirla(o); hvCevre.hazirla(S, o, cok);
   o.ziyaret = () => [

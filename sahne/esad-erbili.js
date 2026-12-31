@@ -30,7 +30,7 @@ export function esadErbili(S) {
   });
   o.kamBos = (x, y) => { const q = ab(x, y); return oda(...q) || gecit(...q) || dis(...q) ? g + 0.9 : undefined; };
   o.ziyaret = () => [
-    { yol: [V(3.6, 3.4, 1.55), V(3.3, 2.9, 1.55)], bak: V(1.5, 0.7, 1.45), ad: "Es‘ad Erbilî’nin kabri", yazi: "Menemen’de, Safa Camii’nin içindeki kabir odasındayız. Kaynağa göre mezarın bulunduğu arsaya 1962-1963 yıllarında cami yapıldı. Elimizdeki tek fotoğraf içeriden çekilmiştir." },
+    { yol: [V(3.6, 3.4, 1.55), V(3.15, 2.75, 1.55)], bak: V(1.5, 0.7, 1.45), ad: "Es‘ad Erbilî’nin kabri", yazi: "Menemen’de, Safa Camii’nin içindeki kabir odasındayız. Kaynağa göre mezarın bulunduğu arsaya 1962-1963 yıllarında cami yapıldı. Elimizdeki tek fotoğraf içeriden çekilmiştir." },
     { yol: [V(3.1, 2.4, 1.55), V(2.95, 2.1, 1.5)], bak: V(1.75, 1.35, 1.25), ad: "Sanduka örtüsü", yazi: "Örtüde kelime-i tevhid ile Ahzâb sûresinin 40. ve 56. âyetleri okunur. Fotoğrafta okunmayan iri yazı kuşağının yerine bezeme çizildi. Baş ucunda sarıklı sikke durur." },
     { yol: [V(1.6, 3.6, 1.55), V(1.0, 3.5, 1.55), V(0.75, 2.2, 1.55)], bak: V(0.0, 0.75, 1.9), ad: "Levha", yazi: "Yeşil levha kabrin kime ait olduğunu bildirir ve doğum yılını 1848 verir; kaynak 1847 der. Fotoğrafı çekenin arkasındaki duvarlar, tavan ve zemin görünmediği için sade çizildi." },
     { yol: [V(0.8, 2.8, 1.55), V(1.4, 3.6, 1.55), V(2.9, 3.3, 1.55)], bak: V(1.75, 1.0, 1.4), ad: "Dua", yazi: "Kelâmî Dergâhı şeyhi Muhammed Es‘ad Erbilî 1931’de Menemen’de vefat etti. “Mektûbât” ve “Kenzü’l-İrfân” en tanınmış eserleridir. Ruhuna bir Fâtiha okuyalım." }

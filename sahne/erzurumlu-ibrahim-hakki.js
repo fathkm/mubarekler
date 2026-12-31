@@ -1,5 +1,6 @@
 // ERZURUMLU İBRÂHİM HAKKI (Siirt, Tillo): hocası İsmâil Fakîrullah'ın türbesinde, onun kuzeyindeki sandukada yatar.
 // Yapı, içi ve çevresi tillo-fakirullah.js'teki modelin kendisidir; burada yalnız ziyaretin sırası ve metni İbrâhim Hakkı'ya göre kurulur.
+import { icIsik } from "./bulut-k-isik.js";
 import { renk } from "./yapi.js";
 import { budanmis, direk } from "./bulut-a-cevre.js";
 import { tilloFakirullah } from "./tillo-fakirullah.js";
@@ -8,6 +9,7 @@ export function ibrahimHakki(S) {
   const o = tilloFakirullah(S), w = (a, b, h) => [...o.K(a, b), o.g + h];
   const kisi = o.insan; o.insan = () => kisi().filter((k) => k[5] !== "hanim"); // koridorda bakış yolunun önünde duran ziyaretçi
   // Fotoğraftaki yapraksız ağaçlar ve iki sokak direği; yerleri fotoğraftan yaklaşık
+  const canli = o.icCanli; o.icCanli = (K, s) => { const n = K.children.length, q = o.K(1, 0); return icIsik(canli(K, s), K, n, o.icMalzeme(), { cam: ["icGun"], orta: [q[0], o.g + 2, -q[1]], guc: 7, renk: "#f0f1ee", noktaRenk: "#fdf0de", spot: 0.4, nokta: 0.4, ortam: 0.6, taban: 0.05, ton: { icSiva: [0.92, 0.88, 0.84], icOyma: [1.35, 1.08, 0.9], icOymaD: [1.35, 1.08, 0.9], icCeviz: [1.3, 1.06, 0.9] } }); };
   const yap = o.yap; o.yap = () => {
     yap(); const V = (a, b, h) => [...o.K(a, b), h], yerH = (a, b) => S.h(...o.K(a, b)), r = S.r.bind(S);
     for (const [a, b, H] of [[-7.5, -9.6, 5.4], [-9.5, -5, 5], [14.8, -14.6, 5.2], [21.5, -8, 6]]) budanmis(S, V, [a, b, yerH(a, b)], { H, q: 0.17, k: 4, ince: 0.58, r, c: renk("#4a4038") });

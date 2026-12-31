@@ -1,6 +1,7 @@
 // BİTLİS, İHLÂSİYE MEDRESESİ BAHÇESİ: II. Şerefhan, Üç Bacılar, Ziyaeddin Han ve Veli Şemseddin türbeleri ile medrese tek sahnede.
 // Dayanak: Dosseman'ın Commons fotoğrafları (CC BY-SA 4.0), OpenStreetMap bina sınırları. II. Şerefhan OSM'de yoktur; yeri ve ölçüsü altı fotoğrafın birlikte çözümünden bulundu.
 // Yerel eksen: sahne dosyasının ekseni (x doğu, y kuzey, metre); kaydın kendi noktasına göre S.t.kay kadar kaydırılır. h: bahçe düzeyinden yükseklik.
+import { icIsik } from "./bulut-k-isik.js";
 import * as THREE from "three";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -161,7 +162,7 @@ export function bitlisIhlasiye(S, odak) {
   }
 
   o.yap = () => { serefhan(); bacilar(); ziyaeddin(); veli(); biMedrese(S, o); biCevre(S, o); biIc(S, o); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !icteP(BAHCE, x + kay[0], y + kay[1])); if (S.serpistir) { const eski = S.serpistir, el = new Set(o.agac.map((q) => q[1] + "_" + q[2])), uz = ([x, y]) => !icteP(BAHCE, x + kay[0], y + kay[1]); S.serpistir = function (b) { const d = eski.call(this, b); for (const k of ["cinar", "servi", "cam"]) if (d.agac?.[k]) d.agac[k] = d.agac[k].filter((q) => el.has(q[0] + "_" + q[1]) || uz(q)); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !(icteP(BAHCE, x + kay[0], y + kay[1]) && !serbest(x, y))).map((q) => { const X = q[0] + kay[0], Y = q[1] + kay[1]; return icteP(BAHCE, X, Y) ? [q[0], q[1], q[2] * (Y < 1.5 ? 0.62 : 0.3), q[3]] : q; }); for (const k of ["lamba", "tas", "yeni"]) if (d[k]) d[k] = d[k].filter(uz); return d; }; } };
-  o.icCanli = (K, sahne) => biCanli(o, S, K, sahne);
+  o.icCanli = (K, sahne) =>  { const n = K.children.length, c = biCanli(o, S, K, sahne), q = o.icMerkez; if (o.odakta !== "ziya") return c; return icIsik(c, K, n, biMalzeme(S.cep), { cam: ["icBiGun"], orta: [q[0], o.Z + 1.5, -q[1]], guc: 16, renk: "#e9edf0", noktaRenk: "#f1e6d4", spot: 0.35, nokta: 0.4, ortam: 0.5, taban: 0.04, ton: { icBiSari: [0.6, 0.72, 1.12], icBiTas: [0.8, 0.86, 1.0], icBiToprak: [0.7, 0.72, 0.76], icBiOrtu: [0.75, 0.72, 0.72] } }); };
   const W = w;
   const s_ = (a, b, h) => MS(a, h, -b), z_ = (a, b, h) => MZ(a, h, -b), b_ = (a, b, h) => MB(a, h, -b), v_ = (u, d, h) => MV(u, h, d); // kuzey artı
   o.nok = { s_, z_, b_, v_ };
@@ -175,7 +176,10 @@ export function bitlisIhlasiye(S, odak) {
   ];
   if (odak) Object.assign(o, odak(o, S));
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  // Dört türbe aynı malzemeleri paylaşır: başka türbede verilen renk ve ışık, buraya gelince geri alınır
+  { const M = biMalzeme(S.cep), eski = M.biRenk0 || Object.fromEntries(Object.entries(M).filter(([, m]) => m?.color).map(([a, m]) => [a, m.color.clone()])); if (!M.biRenk0) Object.defineProperty(M, "biRenk0", { value: eski }); for (const a in eski) { const m = M[a]; m.color.copy(eski[a]); delete m.userData.renk31; const u = m.userData.pIsik; if (u) { u.uPt.value = 0; u.uPk.value = 0; } } }
   if (S.t?.id === "ziyaettin-han") renkAyar(o, { biTas: [0.9, 1.02, 1.08], biSilme: [0.9, 1.02, 1.08] }); // 31. tur: fotoğrafta kırmızısı daha az, boz kahverengi
+  if (S.t?.id === "veli-semseddin-han") renkAyar(o, { biTas: [0.86, 0.96, 1.04], biSilme: [0.86, 0.96, 1.04], biToprak: [0.42, 0.55, 0.72], biCakil: [0.42, 0.55, 0.72], icBiToprak: [0.42, 0.55, 0.72], icBiCakil: [0.42, 0.55, 0.72], biDoseme: [0.7, 0.82, 0.92] });
   return cevre30(S, o, (A) => {
     if (S.t?.id === "ziyaettin-han") {
     // Fotoğrafta bakımlı çim değil, kurumuş ot: taş eteğin dibinde yabani ot öbekleri

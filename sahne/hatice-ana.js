@@ -7,6 +7,7 @@ import { kar, PI, aralikAc } from "./cimcime-ortak.js";
 import { eksen, sahneO, bosalt, takimla, D4 } from "./sahabe-ortak.js";
 import { duvarSil } from "./vezir-ortak.js";
 import { canliYap } from "./barok-ortak.js";
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { agacEkle } from "./bulut-a-ortak.js";
@@ -16,7 +17,7 @@ import { arac, u4 } from "./bulut-a-ege.js";
 
 const R = {
   beyaz: renk("#d3cdc0"), tas: T_(["#a39a88", "#958c7b", "#b0a796"]), kir: T_(["#a2614a", "#8f533f", "#b27355", "#7d4a3c"]), ahs: renk("#4a2a1c"), ahs2: T_(["#3e231a", "#4a2b20", "#351e17"]), koyu: renk("#1a1410"), dem: renk("#2a211b"), kal: T_(["#a9a292", "#9b9484", "#b5ae9e"]), top: renk("#93805f"),
-  yes: renk("#0d6e3c"), yesA: renk("#128a4c"), yesK: renk("#0a3d29"), kap: T_(["#7a5c3a", "#d8d2c2", "#8d6a34", "#b79a5c", "#c9b98e", "#5b4a34"]), sayfa: renk("#d9cba4"), laci: renk("#141826"), ot: T_(["#7d8a45", "#6f7f3c", "#a09a56"])
+  yes: renk("#0f7a44"), yesA: renk("#128a4c"), yesK: renk("#0f5a38"), kap: T_(["#7a5c3a", "#d8d2c2", "#8d6a34", "#b79a5c", "#c9b98e", "#5b4a34"]), sayfa: renk("#d9cba4"), laci: renk("#141826"), ot: T_(["#7d8a45", "#6f7f3c", "#a09a56"])
 };
 const AL = -1.96, AR = 1.93, BO = 5.0, T0 = 0.22, HY = 2.25, HM = 2.67, AM = (AL + AR) / 2, OL = AL - T0, OR = AR + T0, OB = -T0, OF = BO + T0, G1 = 11, KZ = -0.16;
 const tav = (a) => HY + (HM - HY) * (1 - Math.abs(a - AM) / (AR - AM)), zz = (a, b) => KZ + 0.02 * Math.sin(a * 0.8 + b * 0.5);
@@ -31,13 +32,13 @@ export function haticeAna(S) {
   });
   o.ziyaret = () => [
     { yol: [V(3.4, 10.2, 1.5), V(2.0, 8.6, 1.5)], bak: V(0, 4.2, 1.5), ad: "Hatice Ana Türbesi", yazi: "Urla’da ziyaret edilen Hatice Ana’nın türbesindeyiz. Elimizdeki tek fotoğraf içeriden çekilmiştir. Bu yüzden dış yüzler ve çevre sade, yaklaşık çizildi; içerisi fotoğrafa göredir." },
-    { yol: [V(0.1, 7.0, 1.5), V(0.05, 5.7, 1.5), V(0.05, 4.5, 1.5)], bak: V(0, 1.6, 0.85), ad: "Kabir", yazi: "Kabrin önü damarlı mermer karolarla kaplıdır; üzerine yeşil saten bir örtü serilmiştir. Üstünde ziyaretçiler için bırakılmış kitaplar durur." },
+    { yol: [V(0.1, 7.0, 1.5), V(0.05, 5.7, 1.5), V(0.05, 4.9, 1.5)], bak: V(0, 1.6, 0.7), ad: "Kabir", yazi: "Kabrin önü damarlı mermer karolarla kaplıdır; üzerine yeşil saten bir örtü serilmiştir. Üstünde ziyaretçiler için bırakılmış kitaplar durur." },
     { yol: [V(-0.3, 4.0, 1.5), V(-0.5, 3.4, 1.5)], bak: V(1.9, 1.8, 1.35), ad: "Sarı camlı pencere", yazi: "Sağ duvardaki kemerli pencerenin camı sarıdır; oda onun ışığıyla aydınlanır. Duvarların alt bölümü karo kaplı, tavanı ahşaptır." },
     { yol: [V(-0.2, 3.5, 1.5), V(0, 3.6, 1.5)], bak: V(-0.1, 1.2, 0.95), ad: "Dua", yazi: "Hatice Ana, Urla’da ziyaret edilen hanım velîlerdendir. Hayatı hakkında güvenilir bir bilgi bulunamadı. Ruhuna bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   const o2 = {}; takimla(S, "icHa", o2, [R.beyaz], R.beyaz, 62); takimla(S, "htca", o, R.tas, R.beyaz, 61); const { r, T_: T } = o, { Y, sec, pano, yanlar } = T, Q = arac(S, "htca", X, [0, 0], r, T), { kut, cb } = Q, I = o2.T_, J = arac(S, "icHa", X, [0, 0], r, I), BIR = [1, 1, 1];
-  const canli = (K, sahne) => { const at = (a, b, h) => { const q = V(a, b, h); return [q[0], q[2], -q[1]]; }; return canliYap(S, K, sahne, htcaMalzeme(S.cep), { at, spot: [0.3, 4.6, 2.2], hedef: [0, 1.4, 0.7], guc: 2.8, isik: [["#f2f0ea", [0, 3.6, 2.0], 1.05, 9], ["#ffb81e", [1.4, 1.85, 1.4], 0.9, 2.8], ["#eef2f6", [-0.9, 2.9, 1.6], 0.5, 6]], gun: ["icHaGun"], kam: [0, 3.4, 1.4], icerde: (x, y, h) => { const [a, b] = ab(x, y); return a > AL - 0.2 && a < AR + 0.2 && b > -0.2 && b < OF + 0.35 && h > g - 0.3 && h < g + 3; } }); };
+  const canli = (K, sahne) => { const at = (a, b, h) => { const q = V(a, b, h); return [q[0], q[2], -q[1]]; }; return gunlu(canliYap(S, K, sahne, htcaMalzeme(S.cep), { at, spot: [0.3, 4.6, 2.2], hedef: [0, 1.4, 0.7], guc: 2.3, isik: [["#e6ebf0", [0, 3.6, 2.0], 0.9, 9], ["#ffb81e", [1.4, 1.85, 1.4], 0.9, 2.8], ["#eef2f6", [-0.9, 2.9, 1.6], 0.5, 6]], gun: ["icHaGun"], kam: [0, 3.4, 1.4], icerde: (x, y, h) => { const [a, b] = ab(x, y); return a > AL - 0.2 && a < AR + 0.2 && b > -0.2 && b < OF + 0.35 && h > g - 0.3 && h < g + 3; } }), K, at, { sahne, cevre: 0.45, golge: [{ m: [0, 1.4], w: 1.3, l: 1.9, t: 0, h: 0.012, g: 0.4 }] }); };
   const PB = [1.4, 2.26], kemer = (u0, u1, h0, hs, hk, n = 12) => { const c = (u0 + u1) / 2, w = (u1 - u0) / 2, L = [[u0, h0], [u1, h0]]; for (let i = 0; i <= n; i++) { const t = (i / n) * PI; L.push([c + w * Math.cos(t), hs + (hk - hs) * Math.sin(t) ** 0.92]); } return L; };
   const KU = 0.52, HK = 1.98;
   function dis() {
@@ -53,7 +54,7 @@ export function haticeAna(S) {
   }
   function ic() {
     const ark = hat([AL, 0], [AR, 0]), sol = hat([AL, BO], [AL, 0]), sag = hat([AR, 0], [AR, BO]), on = hat([AR, BO], [AL, BO]), L = ark.l, uv = (u, h) => [u / 5, h / 5], bey = [0.98, 0.97, 0.95], gri = [0.8, 0.82, 0.82], HD = 1.14, w = kemer(PB[0], PB[1], 0.82, 1.48, 1.95), d = D4(AR - KU, AR + KU, 0, HK), ust = [[L, HY + 0.04], [L / 2, HM + 0.04], [0, HY + 0.04]];
-    I.pano("icHaDuvar", ark, [[0, 0], [L, 0], ...ust], 0, bey, uv); I.pano("icHaDuvar", sol, D4(0, BO, 0, HY), 0, bey, uv); I.pano("icHaDuvar", sag, D4(0, BO, 0, HY), 0, gri, uv, [w]); I.pano("icHaDuvar", on, [[0, 0], [L, 0], ...ust], 0, bey, uv, [d]);
+    I.pano("icHaDuvar", ark, [[0, 0], [L, 0], ...ust], 0, bey.map((q, i) => q * [0.72, 0.66, 0.56][i]), uv); I.pano("icHaDuvar", sol, D4(0, BO, 0, HY), 0, bey, uv); I.pano("icHaDuvar", sag, D4(0, BO, 0, HY), 0, gri, uv, [w]); I.pano("icHaDuvar", on, [[0, 0], [L, 0], ...ust], 0, bey, uv, [d]);
     // Alt bölümde karolar
     const kw = 0.2, kh = 0.38; for (const M of [ark, sol, sag, on]) for (let u = 0; u < M.l - 0.01; u += kw) for (let j = 0; j < 3; j++) { const u1 = Math.min(M.l, u + kw), a = Math.max(u + 0.002, 0), b = u1 - 0.002, h0 = j * kh + 0.002, h1 = (j + 1) * kh - 0.002, kes = M === sag ? PB : M === on ? [d[0][0], d[1][0]] : null; const parca = (a, b, h0, h1) => { if (b - a > 0.01 && h1 - h0 > 0.01) { const k = r(), t = 0.84 + r() * 0.08; I.pano("icHaKaro", M, D4(a, b, h0, h1), 0.012, [t, t, t], (u, h) => [(u - a) / 0.2 + k, (h - h0) / 0.38 + k]); } }; if (!kes || b <= kes[0] || a >= kes[1]) parca(a, b, h0, h1); else { parca(a, Math.min(b, kes[0]), h0, h1); parca(Math.max(a, kes[1]), b, h0, h1); if (M === sag) parca(Math.max(a, kes[0]), Math.min(b, kes[1]), h0, Math.min(h1, 0.82)); } }
     for (const M of [ark, sol, sag, on]) for (const [p, q] of M === sag ? [[0, PB[0]], [PB[1], BO]] : M === on ? [[0, d[0][0]], [d[1][0], L]] : [[0, M.l]]) J.kut("Harc", M, p, q, HD, HD + 0.008, 0.014, renk("#a39a88"));

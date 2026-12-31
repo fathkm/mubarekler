@@ -9,6 +9,7 @@ import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla, kirmaCati } from "./sahabe-ortak.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { canliYap } from "./barok-ortak.js";
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { D4 } from "./vezir-ortak.js";
 import { kutuK } from "./bulut-b9-ortak.js";
 import { hzbMalzeme, R, MO } from "./hizir-baba-kirklareli-doku.js";
@@ -26,7 +27,7 @@ export function hizirBaba(S) {
   });
   o.ziyaret = () => [
     { yol: [I(-3.9, 3.6, 1.7), I(-2.9, 2.75, 1.68)], bak: I(0.7, -0.6, 1.5), ad: "Hızır Baba Türbesi", yazi: "Kırklareli’nde, dar bir avlunun içindeki küçük türbedir. Türbedeki levhada Hızır Baba için “Kırklareli evliyalarından” denir; doğumu 1358, vefatı 1413 olarak yazılıdır. Sağ ve arka yüzü fotoğraflarda görünmediği için sade çizildi." },
-    { yol: [I(-0.4, 2.0, 1.6), I(0.72, 0.9, 1.52), I(0.72, -0.3, 1.5), I(0.74, -0.72, 1.5)], bak: I(2.1, -3.0, 0.95), ad: "Mermer kabir", yazi: "Kabir gri damarlı mermerdendir; üstünde eğimli kapak taşı, işlemeli örtü ve tespihler vardır. Baş ucunda yeşil sarılı bir başlık durur. Örtüdeki işleme yazı seçilemediği için dal bezemesi çizildi. Fâtiha burada okunur." },
+    { yol: [I(-0.4, 2.0, 1.6), I(0.72, 0.9, 1.52), I(0.72, -0.1, 1.55), I(0.95, -0.22, 1.6)], bak: I(1.95, -2.5, 0.75), ad: "Mermer kabir", yazi: "Kabir gri damarlı mermerdendir; üstünde eğimli kapak taşı, işlemeli örtü ve tespihler vardır. Baş ucunda yeşil sarılı bir başlık durur. Örtüdeki işleme yazı seçilemediği için dal bezemesi çizildi. Fâtiha burada okunur." },
     { yol: [I(0.8, -1.4, 1.52), I(0.95, -2.35, 1.52)], bak: I(1.85, -L + T0, 1.6), ad: "Levha", yazi: "Arka duvardaki levhada şöyle yazar: “Kırklareli evliyalarından Hızır Baba, D: 1358 – Ö: 1413, ruhuna Fâtiha.” Yanında gümüş çerçeveli bir lafza-i celâl levhası asılıdır." }
   ];
   o.insan = () => []; takimla(S, "hzb", o, R.tas, R.derz, 18003); const T = arac(S, o, "hzb"), { r, pano, yanlar, kutu, tel, kure } = T, a = "icHzb", b1 = [1, 1, 1], kt = kutuK(S, I), d1 = "hzbDuz", d2 = "hzbDuzM", bv = (x, h) => [x / 2.5, h / 2.5];
@@ -85,7 +86,7 @@ export function hizirBaba(S) {
     duv("hzbBoya", ...ALC, 0.24, () => 0.52, R.yesilA, bv); duv("hzbBoya", ...YUK, 0.22, (t) => 1.24 + 0.05 * Math.sin(t * 9), kar(R.yesilA, 0.9), bv);
     const mo = (x, h) => [x / MO[0], h / MO[1]]; for (let i = 0; i < 3; i++) duv("hzbMoloz", TAS[i], TAS[i + 1], 0.45, (t) => [2.35, 2.2, 1.9][i] + 0.06 * Math.sin(t * 17 + i) + 0.04 * Math.sin(t * 41), b1, mo);
     agacEkle(S, [["ihlamur", -1.6, -4.6, 1.2], ["ihlamur", 4.95, -0.3, 1.0], ["ihlamur", 5.0, -5.4, 1.3]].map(([t, u, d, b]) => [t, ...PP(u, d), b])); }
-  const canli = (K0, sahne) => canliYap(S, K0, sahne, hzbMalzeme(S.cep), { at: (u, d, h) => { const p = I(u, d, h); return [p[0], p[2], -p[1]]; }, spot: [0.55, -0.4, 1.95], hedef: [2.1, -3.0, 0.5], guc: 6, isik: [["#fdf4ec", [0.9, -1.2, 1.8], 1.15, 6], ["#fdf4ec", [1.0, -3.2, 1.85], 0.85, 5]], gun: [], bas: [], kam: [0.9, -1.6, 1.5], icerde(x, y, h) { const [u, d] = ab(x, y), z = h - g; return z > 0 && z < HC + 0.05 && u > T0 - 0.02 && u < W - T0 + 0.02 && d > -L + T0 - 0.02 && d < -0.1; } });
+  const canli = (K0, sahne) => gunlu(canliYap(S, K0, sahne, hzbMalzeme(S.cep), { at: (u, d, h) => { const p = I(u, d, h); return [p[0], p[2], -p[1]]; }, spot: [0.55, -0.4, 1.95], hedef: [2.1, -3.0, 0.5], guc: 6, isik: [["#fdf4ec", [0.9, -1.2, 1.8], 1.15, 6], ["#fdf4ec", [1.0, -3.2, 1.85], 0.85, 5]], gun: [], bas: [], kam: [0.9, -1.6, 1.5], icerde(x, y, h) { const [u, d] = ab(x, y), z = h - g; return z > 0 && z < HC + 0.05 && u > T0 - 0.02 && u < W - T0 + 0.02 && d > -L + T0 - 0.02 && d < -0.1; } }), K0, (u, d, h) => { const p = I(u, d, h); return [p[0], p[2], -p[1]]; }, { sahne, cevre: 0.45, renk: "#fff1d6", leke: [[1.66, 0.42, 0.2, 0.3], [1.74, 0.16, 0.13, 0.2], [1.92, 0.5, 0.12, 0.22], [1.7, 0.02, 0.22, 0.12], [2.02, 0.22, 0.1, 0.16], [1.86, 0.3, 0.09, 0.12]].map(([u, h, w, y]) => ({ p: [[u, -1.606, h], [u + w, -1.606, h + 0.03], [u + w + 0.04, -1.606, h + y], [u + 0.03, -1.606, h + y - 0.03]], g: 0.75, yum: 1 })) });
   o.yap = () => { govde(); cati(); oda(); kabir(); cevre(); agacEkle(S, [["ihlamur", ...PP(1.6, -6.8), 1.3]]); };
   return o;
 }

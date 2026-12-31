@@ -4,6 +4,7 @@
 // Tahminler: dışı bütünüyle (fotoğraf yok; sade taş duvar ve kiremit çatı), avlunun kuzey duvarına dayalı yeri ve yönü (haritadaki noktanın yanı; nokta duvarın üstüne düşüyor), soldaki iki göz, ön duvar, kapı ve pencereler. Kaynağa göre içeride on bir sanduka vardır; fotoğraflarda seçilen beşi ve üç küçük taş çizildi.
 // Baş taşlarındaki yazılar okunamadığı için dal bezemesi kondu. Kâğıt etiketler ve halı rulosu çizilmedi.
 // Yerel eksen (iç): sağ arka gözün sol arka köşesi; u sağa, d bakana (ön duvara) doğru, h döşemeden.
+import { icIsik } from "./bulut-k-isik.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla, kirmaCati } from "./sahabe-ortak.js";
@@ -18,7 +19,7 @@ const pf = (t) => Math.max(0, 1 - Math.abs(t) ** 1.8) ** 0.6;
 export function candarogullariTurbesi(S) {
   const X = eksen(S, [-5.7, 0.6], AZ, [9, 9], 0.06), { P: PP, ab, W: I, g, hat } = X, cep = !!S.cep, ic = (x, y) => { const [a, b] = ab(x, y); return a > DIS[0] && a < DIS[1] && b > DIS[2] && b < DIS[3]; };
   const o = sahneO(S, X, {
-    yari: 8, tepe: 7.6, vakit: "ogle", icMalzeme: () => cndrMalzeme(S.cep), icKat: g, icMerkez: PP(1.0, 6.4), icCanli: (K, sahne) => canli(K, sahne), merkez: PP(-0.15, 4.2), hedefKay: [0, 0], bakisAyar: { u: -0.36, e: 0.08, d: 15.5, dik: { s: -0.12, e: 0.1, d: 25 } }, alttan: 1, kamBos: (x, y) => (ic(x, y) ? g + 0.9 : undefined), yayDar: [-3, 3], yama: { m: PP(0, 11), y: 30 },
+    yari: 8, tepe: 7.6, vakit: "ogle", icMalzeme: () => cndrMalzeme(S.cep), icKat: g, icMerkez: PP(1.0, 6.4), icCanli: (K, sahne) => { const n = K.children.length, q = I(0.4, 4, 1.8); return icIsik(canli(K, sahne), K, n, cndrMalzeme(S.cep), { orta: [q[0], q[2], -q[1]], cam: ["icCndrGok"], guc: 7, renk: "#eaf0ea", noktaRenk: "#f1f1e6", spot: 0.35, nokta: 0.4, ortam: 0.5, taban: 0.05, ton: { icCndrSiva: [0.8, 0.83, 0.78], icCndrOrtu: [1, 1.05, 1.02], icCndrHali: [1.3, 1.15, 1.1], icCndrMermer: [0.85, 0.85, 0.8] } }); }, merkez: PP(-0.15, 4.2), hedefKay: [0, 0], bakisAyar: { u: -0.36, e: 0.08, d: 15.5, dik: { s: -0.12, e: 0.1, d: 25 } }, alttan: 1, kamBos: (x, y) => (ic(x, y) ? g + 0.9 : undefined), yayDar: [-3, 3], yama: { m: PP(0, 11), y: 30 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 6), Math.max(0, b - 12, -b - 1.5)); return g - (ic(x, y) ? 0.2 : 0.06) + (h - g + 0.06) * yum(0, 8, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (ic(x, y)) return false; return Math.abs(a) < 7 && b < 17 && b > -2 ? true : undefined; }, dolu: [X.Q(DIS[0], DIS[1], DIS[2], DIS[3])], sil: (q) => { const [a, b] = ab(...q.m); return a > -4 && a < 4 && b > 0 && b < 8; }, alan: [], agac: [], yuru: [...PP(-1.2, 12), ...PP(3, 13)]
   });
