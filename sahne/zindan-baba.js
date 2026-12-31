@@ -17,6 +17,7 @@ import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim } from "./bulut-k-moloz.js";
+import { ciplak as ciplak30, doseme as doseme30, otsuz as otsuz30 } from "./bulut-c-cevre.js";
 
 const AZ = 146, W = 8, D = 7.9, HL = 5.32, HU = 8.9, HT = 9.06, RK = 3.85, HK = 11.35, IC = 0.09, YP = 0.12, YC = -0.86, PD = 2.3;
 const R = { tas: T_(["#9b9184", "#a89e90", "#8b8276", "#b3aa9c", "#938575"]), ust: T_(["#aca69c", "#b9b3a9", "#9d978d", "#c3bdb3"]), pem: T_(["#94836f", "#a08f7a", "#877663", "#9c907e"]), tug: T_(["#8a5347", "#96604f", "#7b493f", "#a06a5a"]), harc: T_(["#b7ab9e"])[0], hk: T_(["#8d8377"])[0], siva: T_(["#9c8b74", "#a79780", "#8e7e69"]), cim: T_(["#6d6963", "#625f5a", "#77736c"]), kay: T_(["#5a5a58", "#666662", "#4f504e"]), kur: T_(["#8b8d92"])[0], kurA: T_(["#a7a8ab"])[0], ahs: T_(["#4b3e34", "#55483d", "#40352c"]), kap: T_(["#33221b", "#3b2820"]), mer: T_(["#b9b5ac"])[0], yos: T_(["#42471f", "#4d5226", "#383e1b", "#585c30", "#30351a"]), yer: T_(["#7d7a74", "#88857e", "#716e69", "#928e87"]), bet: T_(["#8e8a82"])[0], olk: T_(["#c9cbcd"])[0], cam: T_(["#1b1d1e"])[0], ot: T_(["#5f7035", "#6d7d3c", "#79703f", "#526230"]) };
@@ -28,11 +29,11 @@ export function zindanBaba(S) {
   const cep = !!S.cep, r = rasgele(3305), g = S.ham(0, 0) + 0.05, M = cepheM(O0, AZ, g), Q = M.q, ters = M.ters, Wp = (u, d, h) => M(u, h, d), dikMi = () => globalThis.innerWidth < globalThis.innerHeight * 0.8, kis = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, orta = [0, 0], dg = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], UV = [0, 0, 1, 0, 1, 1, 0, 1];
   const yapi = (u, d, e = 0) => u > -e && u < W + e && d < e && d > -D - e, cukur = (u, d, e = 0) => u > -0.3 - e && u < W + 2.2 + e && d > -0.3 - e && d < PD + e, tas = (u, d) => u > -0.9 && u < 13 && d >= PD - 0.1 && d < 9;
   const o = {
-    C: orta, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: orta, yari: 7, on: yonV(AZ + 24), tepe: 13.2, alttan: 1, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yama: { m: orta, y: 34 }, yayDar: [-2, 5],
+    C: orta, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: orta, yari: 7, on: yonV(AZ + 24), tepe: 13.2, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yama: { m: orta, y: 34 }, yayDar: [-2, 5],
     yer: (x, y, h) => { const [u, d] = ters(x, y), e = Math.max(-6 - u, u - 14, d - 11, -D - 5 - d, 0), z = (u > 0.25 && u < W + 2.9 && d > -0.8 && d < PD + 0.6) ? g + YC - 0.5 : g + (tas(u, d) ? YP - 0.07 : -0.03); return z + (h - z) * kis(e / 8); },
     serbest: (x, y) => { const [u, d] = ters(x, y); if (yapi(u, d, 0.35) || (u > -0.4 && u < W + 0.9 && d > PD - 0.7 && d < PD + 0.3)) return false; return undefined; },
     dolu: [[Q(0, 0), Q(W, 0), Q(W, -D), Q(0, -D)]], alan: [["cim", [Q(-11, 5), Q(-0.4, 5), Q(-0.4, -13), Q(-11, -13)]], ["zemin", [Q(-0.9, 9), Q(13, 9), Q(13, PD - 0.2), Q(-0.9, PD - 0.2)]]],
-    agac: [["cinar", ...Q(-7.5, -4), 0.9], ["cinar", ...Q(-9, -11), 0.8], ["servi", ...Q(14.5, -10), 0.8]], sil: (b) => Math.hypot(b.m[0], b.m[1]) < 6, yuru: [...Q(-2, 10), ...Q(12, 10)]
+    agac: [["cinar", ...Q(-15.5, -13), 0.9, "ihlamur"], ["servi", ...Q(14.5, -10), 0.8]], sil: (b) => Math.hypot(b.m[0], b.m[1]) < 6, yuru: [...Q(-2, 10), ...Q(12, 10)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + (k ? 20 : 24)), e: 0.04, d: k ? 33 : 25 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -41,7 +42,13 @@ export function zindanBaba(S) {
   ];
   o.insan = () => [];
   const T = takim(S, "znb", { r, L: R.tas, dz: R.harc }), { Y, pano, yanlar, sec } = T, { bx } = almasik(S, T, { tas: R.tas, tugla: R.tug, harc: R.harc }), X = molozTakim(S, T, { on: "znb" }), Z = mezarTakim(S, "znb", M, T, r);
-  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 0.1) || cukur(u, d, 0.3) || tas(u, d); }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 3) || (d > -3 && d < 32 && u > -17 && u < 14); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); altKat(); onYuz(); ustKat(); kasnak(); sundurma(); cevre(); };
+  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 0.1) || cukur(u, d, 0.3) || tas(u, d); }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 3) || (d > -3 && d < 32 && u > -17 && u < 14); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); altKat(); onYuz(); ustKat(); kasnak(); sundurma(); cevre(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    otsuz30(S, K30, (u, d) => u > -8 && u < 15 && d > 1.5 && d < 21);
+    doseme30(S, K30, "znbTas", [-8, 15, 5, 21], 0.6, 0.6, (u, d) => (d < 9 && u > -0.9 && u < 13 ? -0.4 : 0.02), () => kar(sec(R.yer), 0.78 + r() * 0.16), { derz: 0.012 });
+    for (const [u, d, b, k] of [[-3.6, 1.6, 8.5, 0.2], [-7.5, -4, 8, 0.19], [-8.6, -11, 7.5, 0.18], [11.6, -3.5, 7.5, 0.17]]) ciplak30(S, K30, "znbAhsap", u, d, -0.05, b, k, kahve[1], r);
+  }
   const F = (s, h, k = 0) => M(s, h, k), K0 = [[0, 0], [W, 0], [W, -D], [0, -D]], K1 = [[IC, -IC], [W - IC, -IC], [W - IC, -D + IC], [IC, -D + IC]];
   // Bir sıra kesme taş, üç sıra tuğla
   function bant(N, a, b, h0, h1, L, delik = [], ts = 0.36, tb = 0.225) { let h = h0, j = 0; while (h < h1 - 0.02) { const tu = j % 2, q = Math.min(h1 - h, tu ? tb : ts), P = dg(a, b, h, h + q), DL = delik; delik = DL.map((E) => [E[0][0], E[1][0], Math.max(E[0][1], h), Math.min(E[2][1], h + q)]).filter((e) => e[3] - e[2] > 0.005); const B = delik.length ? [[a, delik[0][0]], [delik[0][1], b]] : [[a, b]], tam = delik.length && delik[0][3] - delik[0][2] > q - 0.02; const EL = delik.map((e) => dg(e[0], e[1], e[2] - (tam ? 0.01 : 0), e[3] + (tam ? 0.01 : 0))); delik = DL; for (const [s0, s1] of tam ? B : [[a, b]]) { const P = dg(s0, s1, h, h + q), delik = tam ? [] : EL; if (tu && q > 0.12) X.duvar(N, { P, delik: delik.map((E) => [[E[0][0], Math.max(E[0][1], h + 0.004)], [E[1][0], Math.max(E[0][1], h + 0.004)], [E[1][0], Math.min(E[2][1], h + q - 0.004)], [E[0][0], Math.min(E[2][1], h + q - 0.004)]]), tas: L, tugla: R.tug, harc: R.harc, boy: [q, q + 0.001], tug: () => 1, tb: 0.047, td: 0.028 }); else X.kesme(N, { P, delik, sira: [q], harc: R.harc, en: [0.35, 0.95], ara: 0.006, k: r() * 0.006, renk: () => sec(L) }); } h += q; j++; } }

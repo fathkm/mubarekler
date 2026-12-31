@@ -17,6 +17,7 @@ import { cepheM, sarmal, kiremitYuz } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim, kemerP } from "./bulut-k-moloz.js";
+import { cali as cali30, turler as turler30 } from "./bulut-c-cevre.js";
 
 const AZ = 199, O0 = [17.38, -3.85], W = 8.6, DB = -8.5, HT = 5.66, HC = 5.97, CO = 0.206, EO = 0.67, HE = 6.95, HR = 9.1, XC = -4.24;
 const KU = 3.17, KD = -13.93, KB = -19, KL = -7.5, KH = 8.05; // arkadaki bölüm
@@ -32,7 +33,7 @@ export function ahiMuhyiddinZaviyesi(S) {
     yer: (x, y, h) => { const [u, d] = ters(x, y), e = Math.max(u - 10, d - 13, -21 - d, 0), z = g - (yolu(u, d) ? 0.06 : 0) + (yuk(u, d) ? 1.5 * kis((duvU(d) - 0.25 - u) / 1.2) : 0), f = Math.max(e, u < duvU(d) ? (duvU(d) - u) - 3 : 0), q = kis(f / 11); return z + (h - z) * q; },
     serbest: (x, y) => { const [u, d] = ters(x, y); if (yapi(u, d, 0.35) || (d < W0 && Math.abs(u - duvU(d)) < 0.5)) return false; return undefined; },
     dolu: [[Q(-W, 0), Q(0, 0), Q(0, DB), Q(-W, DB)], [Q(KL, KD), Q(KU, KD), Q(KU, KB), Q(KL, KB)]], alan: [["cim", [Q(-8, 13), Q(10, 13), Q(10, -21), Q(-8, -21)]], ["zemin", [Q(-14.5, 1.35), Q(1.35, 1.35), Q(1.35, -14), Q(-17, -14)]], ["zemin", [Q(-3.75, 9), Q(-2.45, 9), Q(-2.45, 1.2), Q(-3.75, 1.2)]]],
-    agac: [["cinar", ...Q(7.4, -15.5), 0.6], ["cinar", ...Q(5.8, -20), 0.9], ["cinar", ...Q(12, -12), 0.7]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u + 4.3, d + 4.3) < 4 || Math.hypot(b.m[0] - 14, b.m[1] - 17.7) < 3; }, yuru: [...Q(5.5, 11), ...Q(6.5, 2)]
+    agac: [["cinar", ...Q(7.4, -15.5), 1.25, "ihlamur"], ["cinar", ...Q(5.8, -20), 1.5, "ihlamur"], ["cinar", ...Q(11, -10.5), 1.2, "ihlamur"], ["cinar", ...Q(12, -16), 1.4, "ihlamur"]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u + 4.3, d + 4.3) < 4 || Math.hypot(b.m[0] - 14, b.m[1] - 17.7) < 3; }, yuru: [...Q(5.5, 11), ...Q(6.5, 2)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - (k ? 10 : 14)), e: 0.06, d: k ? 25 : 16.5 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -42,7 +43,11 @@ export function ahiMuhyiddinZaviyesi(S) {
   ];
   o.insan = () => [];
   const T = takim(S, "amz", { r, L: R.kir2, dz: R.der }), { Y, pano, yanlar, sec } = T, { bx } = almasik(S, T, { tas: R.tas, tugla: R.kir2, harc: R.der }), X = molozTakim(S, T, { on: "amz" }), Z = mezarTakim(S, "amz", M, T, r);
-  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return yolu(u, d) || yapi(u, d, 0.1); }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 2) || (d > -9 && d < 24 && u > -14 && u < 14) || (d < W0 && Math.abs(u - duvU(d)) < 1.5); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y) && !pad(...ters(x, y))); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !bos(x, y)).map((q) => (pad(...ters(q[0], q[1])) ? [q[0], q[1], q[2] * 0.35, ...q.slice(3)] : q)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); govde(); pencere(); cati(); arka(); cevre(); };
+  o.yap = () => { turler30(S, o); const bos = (x, y) => { const [u, d] = ters(x, y); return yolu(u, d) || yapi(u, d, 0.1); }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 2) || (d > -9 && d < 24 && u > -14 && u < 14) || (d < W0 && Math.abs(u - duvU(d)) < 1.5); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y) && !pad(...ters(x, y))); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !bos(x, y)).map((q) => (pad(...ters(q[0], q[1])) ? [q[0], q[1], q[2] * 0.35, ...q.slice(3)] : q)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); govde(); pencere(); cati(); arka(); cevre(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    cali30(S, K30, "amzOt", 5.2, -9.5, -0.1, [1.3, 1.6, 2.6], T_(["#2f4a26", "#3a5a2e", "#263d1f"]), r, 3000);
+  }
   const F = (s, h, k = 0) => M(s, h, k), sira = [0.33, 0.36, 0.38, 0.34, 0.4, 0.36, 0.33, 0.37, 0.35, 0.38];
   const P0 = [-5.655, -2.9, 1.19, 4.89]; // mermer çerçevenin dışı
   function govde() {

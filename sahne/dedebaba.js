@@ -16,9 +16,10 @@ import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim, kemerP } from "./bulut-k-moloz.js";
 import { kis, dg, UV, dikMi, yeriAc } from "./bulut-k-kur.js";
+import { cevre as cevre30 } from "./bulut-c-cevre.js";
 
 const AZ = 358, X0 = -4.35, X1 = 4.82, D = 9.17, HE = 4.66, HS = 4.98, A8 = 3.72, H8 = 5.98, HT = 8.5, YU = [-1.42, 0.7];
-const R = { tas: T_(["#917e67", "#83705c", "#9e8972", "#8c7a67", "#a59175", "#7d6b5c", "#96836a"]), derz: T_(["#774b43"])[0], harc: T_(["#5c4838"])[0], bet: T_(["#a9a291", "#b6af9e"]), betK: T_(["#7d776a"])[0], kas: T_(["#a39a86"])[0], kub: T_(["#d3d5d0"])[0], dem: T_(["#6a7178"])[0], demK: T_(["#4d545b"])[0], cam: T_(["#1c2a2c"])[0], alt: T_(["#c9a94c"])[0], cer: T_(["#c3c7cb"])[0], esik: T_(["#55585c"])[0], tug: T_(["#a37468", "#96695e", "#b08377", "#8c6156", "#a87c70"]), bor: T_(["#a87a6d"])[0], kara: T_(["#23272b"])[0], boru: T_(["#b9b4a8"])[0], altin: T_(["#8d7a45"])[0] };
+const R = { tas: T_(["#917e67", "#83705c", "#9e8972", "#8c7a67", "#a59175", "#7d6b5c", "#96836a"]), derz: T_(["#774b43"])[0], harc: T_(["#5c4838"])[0], bet: T_(["#a9a291", "#b6af9e"]), betK: T_(["#7d776a"])[0], kas: T_(["#a39a86"])[0], kub: T_(["#d3d5d0"])[0], dem: T_(["#6a7178"])[0], demK: T_(["#4d545b"])[0], cam: T_(["#1c2a2c"])[0], alt: T_(["#c9a94c"])[0], cer: T_(["#c3c7cb"])[0], esik: T_(["#55585c"])[0], tug: T_(["#a98a80", "#9d7e74", "#b4968b", "#94766d", "#ae8f84"]), bor: T_(["#a87a6d"])[0], kara: T_(["#23272b"])[0], boru: T_(["#b9b4a8"])[0], altin: T_(["#8d7a45"])[0] };
 const Y3 = (x, s, w, a, b, f) => { x.font = f; x.save(); x.translate(a, b); x.scale(w / x.measureText(s).width, 1); x.fillText(s, 0, 0); x.restore(); };
 const tabT = () => { const [c, x] = tuval(1600, 340); x.fillStyle = "#1f3f97"; x.fillRect(0, 0, 1600, 340); x.strokeStyle = "#c8cfdd"; x.lineWidth = 14; x.strokeRect(7, 7, 1586, 326); x.fillStyle = "#e9ecf0"; x.textAlign = "center"; x.textBaseline = "middle"; Y3(x, "DEDEBABA TÜRBESİ", 1490, 800, 182, "700 250px 'Arial Narrow', Arial, 'DejaVu Sans', sans-serif"); return c; };
 const besT = () => { const [c, x] = tuval(900, 300); x.fillStyle = "#2c3634"; x.fillRect(0, 0, 900, 300); x.strokeStyle = "#8d7a45"; x.lineWidth = 10; x.strokeRect(10, 10, 880, 280); x.fillStyle = "#c2a862"; x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "rtl"; Y3(x, "بسم الله الرحمن الرحيم", 790, 450, 150, '700 150px Amiri, "Traditional Arabic", serif'); return c; };
@@ -28,10 +29,10 @@ export function dedebaba(S) {
   const cep = !!S.cep, r = rasgele(3905), g = S.ham(0, 6) + 0.05, c0 = (X0 + X1) / 2, O0 = (() => { const q = cepheM([0, 0], AZ, 0).q(c0, -D / 2); return [-q[0], -q[1]]; })(), M = cepheM(O0, AZ, g), Q = M.q, ters = M.ters, Wp = (u, d, h) => M(u, h, d), orta = Q(c0, -D / 2);
   const yapi = (u, d, e = 0) => u > X0 - e && u < X1 + e && d < e && d > -D - e, tugla = (u, d) => (u > X0 - 2.4 && u < X1 + 2.4 && d < 2.35 && d > -D - 2.4) || (u > YU[0] - 0.16 && u < YU[1] + 0.16 && d >= 2.3 && d < 11.5);
   const o = {
-    C: orta, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: orta, yari: 7, on: yonV(AZ), tepe: 8.6, alttan: 1, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yama: { m: orta, y: 26 }, yayDar: [-4, 4],
+    C: orta, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: orta, yari: 7, on: yonV(AZ), tepe: 8.6, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yama: { m: orta, y: 26 }, yayDar: [-4, 4],
     yer: (x, y, h) => { const [u, d] = ters(x, y), e = Math.max(X0 - 5 - u, u - X1 - 5, d - 12, -D - 3 - d, 0); return g - 0.05 + (h - g + 0.05) * kis(e / 5); },
     serbest: (x, y) => (yapi(...ters(x, y), 0.35) ? false : undefined), dolu: [[Q(X0, 0), Q(X1, 0), Q(X1, -D), Q(X0, -D)]], alan: [["cim", [Q(X0 - 6, 11), Q(X1 + 6, 11), Q(X1 + 6, -D - 4), Q(X0 - 6, -D - 4)]]],
-    agac: [["cinar", ...Q(8.6, 1.2), 1.25], ["cam", ...Q(-8.4, -1.6), 0.9], ["cam", ...Q(-9.5, -9), 0.9]], sil: () => false, yuru: [...Q(-9, 13), ...Q(9, 13)]
+    agac: [], sil: () => false, yuru: [...Q(-9, 13), ...Q(9, 13)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + (k ? 15 : 12)), e: 0.03, d: k ? 24.2 : 18.5 }; o.yayDar = k ? [-4, 0] : [-4, 4]; }; o.bakisSec();
   o.ziyaret = () => [
@@ -40,7 +41,11 @@ export function dedebaba(S) {
   ];
   o.insan = () => [];
   const T = takim(S, "ddeb", { r, L: R.tas, dz: R.derz }), { Y, pano, yanlar, sec } = T, { bx } = almasik(S, T, { tas: R.tas, tugla: R.tas, harc: R.derz }), X = molozTakim(S, T, { on: "ddeb" }), Z = mezarTakim(S, "ddeb", M, T);
-  o.yap = () => { yeriAc(S, o, { bos: (x, y) => { const q = ters(x, y); return yapi(...q, 0.1) || tugla(...q); }, agacsiz: (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 2.4) || (d > 1.5 && d < 36 && u > -11 && u < 12); }, kisa: (x, y) => { const [u, d] = ters(x, y); return Math.abs(u) < 14 && d > -14 && d < 14; }, boy: 0.25 }); govde(); kapi(); cati(); cevre(); };
+  o.yap = () => { yeriAc(S, o, { bos: (x, y) => { const q = ters(x, y); return yapi(...q, 0.1) || tugla(...q); }, agacsiz: (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 2.4) || (d > 1.5 && d < 36 && u > -11 && u < 12); }, kisa: (x, y) => { const [u, d] = ters(x, y); return Math.abs(u) < 14 && d > -14 && d < 14; }, boy: 0.25 }); govde(); kapi(); cati(); cevre(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    cevre30(S, K30, { agac: [["ihlamur", 6.4, 1.9, 1.55], ["karacam", -6.2, 2.6, 1.05], ["karacam", -8.6, -1.6, 1.15], ["karacam", -9.5, -9, 1.1]] });
+  }
   const KO = [[X0, 0], [X1, 0], [X1, -D], [X0, -D]], F = (s, h, k = 0) => M(s, h, k), K0 = [-0.53, 0.41, 0.06, 2.02];
   function govde() {
     for (let i = 0; i < 4; i++) { const N = yuzN(M, KO[i], KO[(i + 1) % 4]), l = N.l, P = dg(0, l, -0.3, HE), delik = i ? [] : [dg(K0[0] - X0, K0[1] - X0, K0[2], K0[3])]; orgu(N, l, P, delik, i); }

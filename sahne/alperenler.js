@@ -18,6 +18,7 @@ import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim } from "./bulut-k-moloz.js";
 import { kis, dg, UV, dikMi, yeriAc } from "./bulut-k-kur.js";
+import { doseme as doseme30, otsuz as otsuz30 } from "./bulut-c-cevre.js";
 
 const AZ = 176.25, L = 6.1, HE = 2.72, HS = 2.98, E = 0.29, HK = 5.62, RK = 2.64;
 const R = { tas: T_(["#5d6670", "#68717b", "#535b65", "#727a83", "#626a72"]), harc: T_(["#474d54"])[0], kir: T_(["#8f4a35", "#9c543c", "#83432f"]), sac: T_(["#c9ced2"])[0], yes: T_(["#0b8f4c"])[0], yesK: T_(["#0a6f3d"])[0], kapi: T_(["#cfd6da"])[0], kapiK: T_(["#a9b1b6"])[0], dem: T_(["#c4c9cc"])[0], koyu: T_(["#14171a"])[0], lev: T_(["#d8cfa8"])[0], kaya: T_(["#5a564f", "#69635a", "#4c4943", "#766d61", "#625b52", "#7c6a57"]), moloz: T_(["#5d5c58", "#6c6963", "#4f4e4b", "#7a766d"]), mharc: T_(["#45433f"])[0], ot: T_(["#b2934f", "#c3a45f", "#9c7f42", "#a88b4e"]), cali: T_(["#33421f", "#3f5026", "#29361a"]), top: T_(["#8a7446", "#97804f", "#7c683f"]), yer: T_(["#827c70", "#8e887b", "#767065"]), dir: T_(["#d6d9da"])[0] };
@@ -33,14 +34,20 @@ export function alperenler(S) {
     C: orta, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: orta, yari: 6, on: yonV(AZ), tepe: 6.4, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yama: { m: orta, y: 30 }, yayDar: [-4, 4], yer: yerH,
     serbest: (x, y) => (yapi(...ters(x, y), 0.35) ? false : undefined), dolu: [[Q(X0, 0), Q(X1, 0), Q(X1, -L), Q(X0, -L)]], alan: [], agac: [], sil: (b) => { const [u, d] = ters(b.m[0], b.m[1]); return (Math.abs(u) < 5 && d > -8 && d < 2) || (Math.abs(u) < 85 && d < -14 && d > -135); }, yuru: [...Q(-6, 23), ...Q(8, 23)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - 14), e: 0.04, d: k ? 18.5 : 14 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - 14), e: -0.02, d: k ? 24 : 20 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(4.4, 9.5, 1.5), Wp(3, 8, 1.6)], bak: M(0, 2.6, -1.5), ad: "Alperenler Türbesi", yazi: "Türbe, Kars Kalesi’nin yamacında, kayaların dibinde küçük ve kare bir yapıdır. Gri taş kaplıdır; üstünü yeşil sac saçak ve sivri yeşil kubbe örter. Arkasında yıkık bir burç, tepede kale görünür. Yamaç, burç ve kale fotoğraftan yaklaşık çizildi; yapının batı ve kuzey yüzleri fotoğrafta yoktur." },
     { yol: [Wp(3, 8, 1.6), Wp(1.4, 4.6, 1.6), Wp(0.8, 2.6, 1.55)], bak: M(0.7, 1.35, 0), ad: "Kapı", yazi: "Kapının solunda parmaklıklı bir pencere, üstünde küçük bir levha vardır. Levhanın yalnız “ALPERENLER TÜRBESİ” satırı okunur; alttaki satırlar fotoğrafta seçilmediğinden boş bırakıldı. Kaynakta burada yatanlar hakkında bilgi bulunmuyor. İçerinin fotoğrafı olmadığı için ziyaret kapıda biter. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   const T = takim(S, "alr", { r, L: R.tas, dz: R.harc }), { Y, pano, yanlar, sec } = T, { bx } = almasik(S, T, { tas: R.tas, tugla: R.kir, harc: R.harc }), X = molozTakim(S, T, { on: "alr" }), Z = mezarTakim(S, "alr", M, T), F = (s, h, k = 0) => M(s, h, k);
-  o.yap = () => { yeriAc(S, o, { bos: (x, y) => seki(...ters(x, y), 0.2), agacsiz: (x, y) => { const [u, d] = ters(x, y); return (Math.abs(u) < 16 && d > -8 && d < 22) || (Math.abs(u) < 82 && d <= -6 && d > -130); }, kisa: (x, y) => { const [u, d] = ters(x, y); return Math.abs(u) < 20 && d < 12 && d > -40; }, boy: 0.5 }); govde(); acik(); cati(); yuzey(); yamac(); burc(); kale(); };
+  o.yap = () => { yeriAc(S, o, { bos: (x, y) => seki(...ters(x, y), 0.2), agacsiz: (x, y) => { const [u, d] = ters(x, y); return (Math.abs(u) < 16 && d > -8 && d < 22) || (Math.abs(u) < 82 && d <= -6 && d > -130); }, kisa: (x, y) => { const [u, d] = ters(x, y); return Math.abs(u) < 20 && d < 12 && d > -40; }, boy: 0.5 }); govde(); acik(); cati(); yuzey(); yamac(); burc(); kale(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    otsuz30(S, K30, (u, d) => u > -24 && u < 26 && d > -12 && d < 22);
+    doseme30(S, K30, "alrSac", [-22, 24, -7.5, 21.25], 1.25, 1.25, (u, d) => zem(u, d) + 0.15, () => kar(R.top[1], 0.99 + r() * 0.03), { derz: -0.01, test: (u, d) => !seki(u, d, 0.05) });
+    for (let i = 0; i < (cep ? 500 : 2600); i++) { const u = -20 + r() * 42, d = -6 + r() * 23; if (!seki(u, d, 0.15)) ot(Y("Ot"), M(u, zem(u, d), d), 0.12 + r() * 0.24, r, R.ot, 4); }
+  }
   const KO = [[X0, 0], [X1, 0], [X1, -L], [X0, -L]], KP = [0.22, 1.35, 0.03, 2.04], PN = [-1.94, -0.67, 1.02, 1.98], BH = [0.92, 1.16];
   function govde() {
     for (let i = 0; i < 4; i++) { const N = yuzN(M, KO[i], KO[(i + 1) % 4]), D = i ? [] : [KP, PN].map(([a, b, c, d]) => dg(a - X0, b - X0, c, d)); for (const [a, b, kr] of [[-0.5, BH[0], 0], [...BH, 1], [BH[1], HE, 0]]) X.kesme(N, { P: dg(0, L, a, b), delik: D.filter((q) => q[2][1] > a && q[0][1] < b), sira: kr ? [0.24] : a < 0 ? [0.33, 0.3, 0.29] : [0.31, 0.31, 0.32], harc: R.harc, en: kr ? [0.9, 1.4] : [0.42, 0.78], ara: 0.003, renk: () => sec(kr ? R.kir : R.tas) }); }
@@ -67,7 +74,7 @@ export function alperenler(S) {
   // Yamaç: eteğinde otlu eğim, yukarıda dik kayalık, üstte kale düzlüğü (fotoğraftaki siluetten)
   const SIL = [[-85, 4], [-62, 14], [-40, 28], [-36, 33], [-28, 42], [-25, 46], [-20, 57], [-11, 65], [45, 65], [62, 50], [85, 14]], ara = (T2, x) => { if (x <= T2[0][0]) return T2[0][1]; for (let i = 1; i < T2.length; i++) if (x <= T2[i][0]) { const [a, p] = T2[i - 1], [b, q] = T2[i]; return p + ((q - p) * (x - a)) / (b - a); } return T2.at(-1)[1]; };
   const PRF = [[0, 0], [2, 0.8], [46, 35], [51, 47], [56, 57], [61, 65], [102, 65], [126, 6]], dal = (u, q) => Math.sin(u * 0.31 + 1.7 * Math.sin(q * 0.23)) * 0.55 + Math.sin(q * 0.52 + u * 0.19) * 0.4 + Math.sin(u * 0.83 + q * 0.61) * 0.32 + Math.sin(u * 1.7 - q * 1.3) * 0.18;
-  function tepe(u, d) { const q = -d - 7.6; if (q <= 0) return zem(u, d); const n = dal(u, q), sr = q > 44 && q < 62 ? 1 : 0.35, h = Math.min(ara(PRF, q + sr * n * 2.2), ara(SIL, u) + n * 1.2) + n * (0.3 + sr) * Math.min(1, q / 6), k = kis((85 - Math.abs(u)) / 25); return Math.max(zem(u, d) + 0.03, h * k + zem(u, d) * (1 - k)); }
+  function tepe(u, d) { const q = -d - 7.6; if (q <= 0) return zem(u, d); const n = dal(u, q), sr = q > 44 && q < 62 ? 1 : 0.35, h = Math.min(ara(PRF, q + sr * n * 2.2), ara(SIL, u) + n * 1.2) + n * (0.3 + sr) * Math.min(1, q / 6), k = kis((85 - Math.abs(u)) / 25); return Math.max(zem(u, d) + 0.07, h * k + zem(u, d) * (1 - k)); }
   function yuzey() {
     const du = cep ? 3.4 : 1.7, K = []; for (let q = 0; q < 126; q += q < 64 ? (cep ? 2.6 : 1.3) : 8) K.push(q); const nu = Math.round(170 / du), F3 = Y("Siva"), tr = Array.from({ length: nu + 1 }, () => K.map(() => [(r() - 0.5) * du * 0.5, (r() - 0.5) * 0.7])); const V = (i, j) => { const u = -85 + (170 * i) / nu + tr[i][j][0], d = -7.6 - K[j] - (j ? tr[i][j][1] : 0); return [u, tepe(u, d) + (j ? 0 : -0.3), d]; };
     for (let j = 0; j < K.length - 1; j++) for (let i = 0; i < nu; i++) { const P = [V(i, j), V(i + 1, j), V(i + 1, j + 1), V(i, j + 1)], eg = Math.abs(P[3][1] - P[0][1]) / 1.3, u = P[0][0], q = K[j], kay = eg + 0.55 * dal(u * 1.3 + 4, q * 1.7) > (q > 44 ? 0.7 : 1.25), c = kay ? kar(sec(R.kaya), 0.72 + r() * 0.36) : kar(sec(R.top), 0.88 + r() * 0.2); F3.dort(...P.map((p) => M(...p)), P.flatMap((p) => [p[0] / 4, (p[1] - p[2]) / 4]), c); }

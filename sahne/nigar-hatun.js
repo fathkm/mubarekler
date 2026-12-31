@@ -67,6 +67,6 @@ export function nigarHatun(S) {
   function setD() { const M = hat(A, B), l = M.l, y0 = ZE - 0.3; pano("nigSet", M, D4(0, l, y0, HS), 0, [1, 1, 1], (u, h) => [u / 4, h / 3.2]); kutu("nigKufeki", M, l / 2, HS, l, 0.13, -0.42, 0.05, [0.62, 0.6, 0.55]); const E = hat(B, [B[0] - 0.12, B[1] - 6]); pano("nigSet", E, D4(0, 6, y0, HS), 0, [0.9, 0.9, 0.9], (u, h) => [u / 4, h / 3.2]); const F = hat([A[0] + 0.1, A[1] - 6], A); pano("nigSet", F, D4(0, 6, y0, HS), 0, [0.9, 0.9, 0.9], (u, h) => [u / 4, h / 3.2]);
     // Üstünde beyaz demir korkuluk
     const c = [0.78, 0.79, 0.8], h0 = HS + 0.13, n = Math.round(l / 0.14), z = -0.18; for (const h of [h0 + 0.12, h0 + 0.98]) tel(dm, M, [[0, h], [l, h]], 0.018, z, c, 4); for (let i = 0; i <= n; i++) tel(dm, M, [[(i / n) * l, i % 14 ? h0 + 0.12 : h0], [(i / n) * l, h0 + 0.98]], i % 14 ? 0.009 : 0.022, z, c, 4); }
-  o.yap = () => { agacEkle(S, [["karacam", ...PP(0.6, -8.4), 0.95, "cam"], ["karacam", ...PP(3.6, -8.0), 0.8, "cam"], ["karacam", ...PP(5.9, -6.6), 0.75, "cam"], ["servi", ...PP(4.6, -5.4), 0.85], ["servi", ...PP(6.3, -4.6), 0.95], ["servi", ...PP(7.6, -3.4), 0.85], ["cinar", ...PP(-3.4, -9.4), 0.7], ["cinar", ...PP(-9.2, 1.2), 0.8]]); govde(); on(); setD(); };
+  o.yap = () => { agacEkle(S, [["karacam", ...PP(0.6, -7.6), 1.15, "cam"], ["ladin", ...PP(3.4, -6.6), 1.15, "cam"], ["karacam", ...PP(5.9, -5.8), 1.1, "cam"], ["ladin", ...PP(7.4, -3.6), 1.0, "cam"], ["cinar", ...PP(-3.4, -9.4), 0.7], ["cinar", ...PP(-9.2, 1.2), 0.8]]); govde(); on(); setD(); };
   return o;
 }

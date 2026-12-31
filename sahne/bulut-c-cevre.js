@@ -56,3 +56,18 @@ export function turler(S, o) {
   const L = o.agac.filter((a) => a[4]), eski = S.serpistir; if (!L.length || !eski) return;
   S.serpistir = function (bk) { const d = eski.call(this, bk); for (const [t, x, y, , tur] of L) for (const q of d.agac[t] || []) if (Math.abs(q[0] - x) + Math.abs(q[1] - y) < 0.01) q[3] = tur; return d; };
 }
+// Yer örtüsü: [a0, a1, b0, b1] alanını en x boy taşlarla döşer; h(a, b) yükseklik, renk(i, j) taş rengi, test(a, b) taşın konacağı yer
+export function doseme(S, o, ad, [a0, a1, b0, b1], en, boy, h, renk, { test, derz = 0.008, kay = 0, uv = 0.5 } = {}) {
+  const Y = S.b(ad), V = (a, b) => [...o.P(a, b).slice(0, 2), o.g + (typeof h === "function" ? h(a, b) : h)]; let j = 0;
+  for (let b = b0; b < b1 - 0.01; b += boy, j++) for (let a = a0 - (kay && j % 2 ? en * kay : 0), i = 0; a < a1 - 0.01; a += en, i++) { const x0 = Math.max(a, a0) + derz, x1 = Math.min(a + en, a1) - derz, y0 = b + derz, y1 = Math.min(b + boy, b1) - derz; if (x1 - x0 < 0.02 || (test && !test((x0 + x1) / 2, (y0 + y1) / 2))) continue; Y.dort(V(x0, y1), V(x1, y1), V(x1, y0), V(x0, y0), [x0, y0, x1, y0, x1, y1, x0, y1].map((v) => v * uv), renk(i, j)); }
+}
+// Alandaki çim ve ot serpiştirmesini kaldırır: test(a, b) doğruysa durmaz
+export function otsuz(S, o, test) {
+  if (!S.serpistir) return; const eski = S.serpistir;
+  S.serpistir = function (bk) { const d = eski.call(this, bk); for (const k of ["ot", "cimen"]) if (d[k]) d[k] = d[k].filter((q) => !test(...o.ab(q[0], q[1]))); return d; };
+}
+// Yapraklı çalı: elips içinde küçük yaprak yüzleri
+export function cali(S, o, ad, a, b, h0, [ra, rb, H], renk, r, n = 1500) {
+  const Y = S.b(ad), N = S.cep ? Math.round(n * 0.3) : n, V = (x, y, h) => [...o.P(x, y).slice(0, 2), o.g + h];
+  for (let i = 0; i < N; i++) { const f = r() * 6.2832, y = r(), q = Math.sqrt(Math.max(0.05, 1 - (y * 1.9 - 0.9) ** 2)) * (0.62 + 0.38 * Math.sqrt(r())) * (1 + 0.14 * Math.sin(f * 3 + a)), x = a + Math.cos(f) * ra * q, z = b + Math.sin(f) * rb * q, h = h0 + y * H, t = r() * 6.28, l = 0.028 + r() * 0.032, y1 = 0.35 + r() * 0.65, e = r() * 6.28, c = Math.cos(t) * l, s = Math.sin(t) * l, m = Math.cos(e) * l * 0.7, k = renk[(r() * renk.length) | 0]; Y.dort(V(x - c, z - s, h - l * 0.5 * y1), V(x - s * 0.5, z + c * 0.5 + m, h - l * y1), V(x + c, z + s, h + l * 0.5 * y1), V(x + s * 0.5, z - c * 0.5 + m, h + l * y1), [0, 0, 1, 0, 1, 1, 0, 1], k.map((v) => v * (0.55 + 0.5 * y + r() * 0.25))); }
+}

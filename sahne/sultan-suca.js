@@ -16,6 +16,7 @@ import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim } from "./bulut-k-moloz.js";
+import { cevre as cevre30, otsuz as otsuz30 } from "./bulut-c-cevre.js";
 
 const AZ = 186.4, O0 = [-3.4, -2.4], W = 6.24, D = 6.2, H = 5.95, HA = 9.21, YK = -0.19, YY = -0.42;
 const SIRA = [0, 0.29, 0.54, 0.82, 1.1, 1.36, 1.62, 1.9, 2.16, 2.44, 2.71, 2.98, 3.23, 3.51, 3.75, 4.02, 4.27, 4.56, 4.82, 5.1, 5.32, 5.64, H];
@@ -31,17 +32,22 @@ export function sultanSuca(S) {
     C: orta, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: orta, yari: 5, on: yonV(AZ + 3), tepe: 9.2, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yama: { m: orta, y: 22 }, yayDar: [-1, 4],
     yer: (x, y, h) => { const [u, d] = ters(x, y), e = Math.max(KS[0] - u, u - KS[1], KS[2] - d, d - KS[3], 0), z = g + (e > 0 ? YY : YK), q = kis((e - 1.5) / 7); return z + (h - z) * q; },
     serbest: (x, y) => (yapi(...ters(x, y), 0.35) ? false : undefined),
-    dolu: [[Q(0, 0), Q(W, 0), Q(W, -D), Q(0, -D)]], alan: [["kaldirimZ", [Q(KS[0], KS[3]), Q(KS[1], KS[3]), Q(KS[1], KS[2]), Q(KS[0], KS[2])]]],
-    agac: [["cinar", ...Q(-6.5, -12), 0.8], ["cinar", ...Q(-11, -9), 0.7]], sil: (b) => Math.hypot(b.m[0] - orta[0], b.m[1] - orta[1]) < 4, yuru: [...Q(7.2, -8), ...Q(7.2, 1.2)]
+    dolu: [[Q(0, 0), Q(W, 0), Q(W, -D), Q(0, -D)]], alan: [["asfalt", [Q(-9, 15), Q(16, 15), Q(16, 1.8), Q(-9, 1.8)]], ["kaldirimZ", [Q(KS[0], KS[3]), Q(KS[1], KS[3]), Q(KS[1], KS[2]), Q(KS[0], KS[2])]]],
+    agac: [], sil: (b) => Math.hypot(b.m[0] - orta[0], b.m[1] - orta[1]) < 4, yuru: [...Q(7.2, -8), ...Q(7.2, 1.2)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + (k ? 2 : 3)), e: 0.04, d: k ? 22 : 16.5 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + (k ? 10 : 20)), e: 0.04, d: k ? 22 : 16.5 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(-3.4, 8.5, 1.45), Wp(-1.6, 6.6, 1.45)], bak: M(2.9, 3.2, 0), ad: "Sultan Şücâ Türbesi", yazi: "Mardin Kapı’nın hemen içindeki bu türbe, bir sıra kara, bir sıra açık renkli kesme taşla örülmüştür. Kaynağa göre Artuklu devrinden kalmadır; 1208-09 tarihi, yapıyla ilişkili çeşmenin kitabesinden çıkarılır. Doğu ve kuzey yüzleri fotoğrafta görünmediğinden benzer örgüyle yaklaşık çizildi." },
     { yol: [Wp(-1.6, 6.6, 1.45), Wp(1.6, 4.2, 1.4), Wp(2.95, 1.55, 1.35)], bak: M(2.97, 0.95, -0.3), ad: "Parmaklıklı açıklık", yazi: "Halk arasında Şeyh Çoban adıyla da anılır; kimliği ve vefat tarihi kesin değildir. Kaynağa göre içi taş kubbeyle örtülüdür, kubbeye mukarnaslı köşelerle geçilir ve içeride sanduka bulunmaz. İçerinin fotoğrafı olmadığı için ziyaret burada biter. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   const T = takim(S, "ssu", { r, L: R.acik, dz: R.da }), { Y, pano, yanlar, sec } = T, { bx } = almasik(S, T, { tas: R.acik, tugla: R.pembe, harc: R.da }), X = molozTakim(S, T, { on: "ssu" }), Z = mezarTakim(S, "ssu", M, T, r);
-  o.yap = () => { const bos = (x, y) => ada(...ters(x, y), 0.1), agacsiz = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 2.5) || (d > -4 && d < 24 && u > -9 && u < 15); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); govde(); aciklik(); cati(); cevre(); };
+  o.yap = () => { const bos = (x, y) => ada(...ters(x, y), 0.1), agacsiz = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 2.5) || (d > -4 && d < 24 && u > -9 && u < 15); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); govde(); aciklik(); cati(); cevre(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    otsuz30(S, K30, (u, d) => u > -9 && u < 16 && d > -8 && d < 16);
+    cevre30(S, K30, { agac: [["ihlamur", -4.6, -9.6, 1.05], ["ihlamur", -7.6, -13, 1.15], ["ihlamur", -9.5, -8, 1.0]] });
+  }
   const F = (s, h, k = 0) => M(s, h, k), WN = [2.625, 3.314, 0, 1.36], LN = [2.36, 3.57, 1.36, 1.63];
   function govde() {
     const K = [[0, 0], [W, 0], [W, -D], [0, -D]]; for (let i = 0; i < 4; i++) { const N = i ? yuzN(M, K[i], K[(i + 1) % 4]) : F, l = i ? N.l : W;

@@ -18,6 +18,7 @@ import { mezarTakim, satirT } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim } from "./bulut-k-moloz.js";
 import { canliK, icTakim } from "./bulut-k-ic.js";
+import { cevre as cevre30, turler as turler30 } from "./bulut-c-cevre.js";
 
 const AZ = 198.8, U = 4.8, V = 3.55, FI = 0.15, IO = [1.12, 0.457], IW = -2.87, IE = 2.93, IN = -3.357, IS = 2.443, HZ = 3.32, HR = 4.39, RR = 2.45, UC = 0.03, DC = -0.457; // iç duvarlar, silme ve kasnak yüksekliği, kubbe ekseni
 const PA = 2.6, PB = 1.56, PT = 1.245, PM = 0.573, KD = [0.82, 1.72, 1.95], PEN = [1.86, 2.63, 0.3, 1.75], DK = [-3.75, -2.75, 2.05]; // parmaklık; iç kapı (d); pencere; dış kapı (u)
@@ -41,7 +42,7 @@ export function melikDanismend(S) {
     C: Q(0.8, 0), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0.8, 0.5), yari: 5.5, on: yonV(AZ - 14), tepe: 7.9, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), icKat: g + FI, icMerkez: I2.q(UC, DC),
     icCanli: (K, s) => canliK(S, K, s, malz(cep), I2, { spot: [UC, DC + 1.2, 3.2], hedef: [0.6, -1.4, 1.4], guc: 6, isik: [["#fff3de", [UC, DC - 0.1, 2.35], 5.4, 9], ["#fff6ea", [-1.6, 1.4, 2.1], 1.6, 6], ["#dfe9f5", [2.2, -2.9, 1.1], 0.9, 3.5]], kam: [-1.84, 1.23, 1.5], icerde: (u, d, h) => u > IW && u < IE && d > IN && d < IS && h > -0.3 && h < 7 }), yama: { m: Q(3, 0), y: 22 }, yayDar: [-6, 7], yer,
     serbest: (x, y) => { const [a, b] = it(x, y); if (a > IW + 0.15 && a < IE - 0.15 && b > IN + 0.15 && b < IS - 0.15) return !(a > -0.22 && a < PA + 0.2 && b > -PB - 0.2 && b < 0.22); const [u, d] = ters(x, y); if (a <= IW + 0.15 && a > IW - 0.9 && b > KD[0] + 0.15 && b < KD[1] - 0.15) return true; if (u > -4.0 && u < -2.5 && Math.abs(d) < 2.7) return true; if (u > DK[0] + 0.15 && u < DK[1] - 0.15 && d >= 2.7 && d < V + 0.3) return true; if (Math.abs(u) < U + 0.3 && Math.abs(d) < V + 0.3) return false; const [p, q] = ht(x, y); if (q < -3.4 && q > -16 && Math.abs(p) < 7) return false; return undefined; },
-    dolu: [[Q(-U, -V), Q(U, -V), Q(U, V), Q(-U, V)]], alan: [["cim", [Q(-12, -12), Q(24, -12), Q(24, 14), Q(-12, 14)]]], agac: [["cam", ...H2.q(-6.8, -12.5), 1.15], ["cam", ...H2.q(-3.2, -13.5), 1.1], ["cam", ...H2.q(0.4, -14), 1.2], ["cam", ...H2.q(4.2, -17), 1.1], ["cam", ...H2.q(7.5, -18), 1.15], ["cam", ...H2.q(-9, -9), 1.05], ["cam", ...Q(-9, -7), 1], ["cam", ...Q(-3, -9.5), 1.1], ["cam", ...Q(5, -9), 1]], sil: (b) => Math.hypot(...b.m) < 4.5, yuru: [...Q(-5.5, 8), ...Q(5, 7)]
+    dolu: [[Q(-U, -V), Q(U, -V), Q(U, V), Q(-U, V)]], alan: [["cim", [Q(-12, -12), Q(24, -12), Q(24, 14), Q(-12, 14)]]], agac: [["cam", ...H2.q(-6.8, -12.5), 1.49, "karacam"], ["cam", ...H2.q(-3.2, -13.5), 1.43, "karacam"], ["cam", ...H2.q(0.4, -14), 1.56, "karacam"], ["cam", ...H2.q(4.2, -17), 1.43, "karacam"], ["cam", ...H2.q(7.5, -18), 1.49, "karacam"], ["cam", ...H2.q(-9, -9), 1.37, "karacam"], ["cam", ...Q(-9, -7), 1.30, "karacam"], ["cam", ...Q(-3, -9.5), 1.43, "karacam"], ["cam", ...Q(5, -9), 1.30, "karacam"]], sil: (b) => Math.hypot(...b.m) < 4.5, yuru: [...Q(-5.5, 8), ...Q(5, 7)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - (k ? 6 : 14)), e: 0.05, d: k ? 19 : 12 }; }; o.bakisSec();
   const dx = (DK[0] + DK[1]) / 2, kd = (KD[0] + KD[1]) / 2;
@@ -136,6 +137,10 @@ export function melikDanismend(S) {
     // Kalın çam gövdesi
     ZH.agacG(0.42, -8.1, ZE, { q: 0.27, boy: 9, eg: 0.25, c: T_(["#6b5344"])[0], yap: T_(["#3f5a34", "#4d6b3e", "#33492b"]), alt: 0.55, kac: 13, dag: 2.4, yb: 0.13 }); ZH.agacG(-4.7, -9, ZE, { q: 0.2, boy: 9, eg: 0.3, c: T_(["#5a463a"])[0], yap: T_(["#3a5430", "#47633a"]), alt: 0.4, kac: 12, dag: 2.4, yb: 0.13 });
   }
-  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); if (u > -7 && u < 9 && Math.abs(d) < 7) return true; const [p, q] = ht(x, y); return q < 1 && q > -15 && p > -7 && p < 7; }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b), kap2 = (x, y) => { const [u, w] = ters(x, y); return Math.abs(u) < U + 0.1 && Math.abs(w) < V + 0.1; }; if (d.ot) d.ot = d.ot.filter(([x, y]) => !kap2(x, y)); return d; }; } ayikla(S, o, (x, y) => !bos(x, y)); dis(); ic(); parmaklik(); sanduka(); avize(); hazire(); };
+  o.yap = () => { turler30(S, o); const bos = (x, y) => { const [u, d] = ters(x, y); if (u > -7 && u < 9 && Math.abs(d) < 7) return true; const [p, q] = ht(x, y); return q < 1 && q > -15 && p > -7 && p < 7; }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b), kap2 = (x, y) => { const [u, w] = ters(x, y); return Math.abs(u) < U + 0.1 && Math.abs(w) < V + 0.1; }; if (d.ot) d.ot = d.ot.filter(([x, y]) => !kap2(x, y)); return d; }; } ayikla(S, o, (x, y) => !bos(x, y)); dis(); ic(); parmaklik(); sanduka(); avize(); hazire(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    cevre30(S, K30, { agac: [["karacam", -7.8, -2.4, 1.35], ["karacam", 7.4, -5.2, 1.4], ["karacam", 1.6, -7.6, 1.45], ["ladin", -5.4, -6.6, 1.3]] });
+  }
   return o;
 }

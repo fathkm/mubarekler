@@ -13,6 +13,7 @@ import { renk } from "./yapi.js";
 import { aMalzeme, agacEkle } from "./bulut-a-ortak.js";
 import { cimen, kabukT } from "./bulut-a-hazire.js";
 import { arac, u4 } from "./bulut-a-ege.js";
+import { cevre as cevre30 } from "./bulut-c-cevre.js";
 
 const R = {
   mer: T_(["#96333a", "#8a2b33", "#a03a40", "#7c262e"]), tra: T_(["#d8cbb2", "#cbbb9d", "#c29f7a", "#e0d6c2", "#b98f6a", "#d2c3a8"]), derz: renk("#9b917f"), alt: T_(["#b5aa92", "#a89d86", "#c0b69f"]), pembe: T_(["#c3a08c", "#b7937f", "#cdaE9c"]), bord: renk("#a4513a"), toprak: renk("#66703f"),
@@ -104,6 +105,10 @@ export function bayrakliBaba(S) {
     // Ağaçlar
     agacEkle(S, [["servi", ...P(4.6, -9.6), 1.35, "servi"], ["servi", ...P(6.2, -11.2), 1.1, "servi"], ["cinar", ...P(9.6, -11.5), 1.0, "ihlamur"], ["cinar", ...P(-4.5, -12.5), 1.0, "ihlamur"], ["cinar", ...P(-9.8, -8.4), 0.9, "ihlamur"], ["cam", ...P(9.4, -6.2), 1.15, "karacam"], ["cam", ...P(13.5, -7.4), 0.9, "karacam"], ["cinar", ...P(13.6, 6.6), 0.8, "ihlamur"], ["cinar", ...P(17.4, -4.5), 0.8, "ihlamur"], ["cinar", ...P(-6.5, 16.5), 0.75, "ihlamur"], ["cinar", ...P(6.8, 17.5), 0.75, "ihlamur"], ["cinar", ...P(-7.2, 24), 0.7, "ihlamur"], ["cinar", ...P(9.5, 9.6), 0.8, "ihlamur"], ["cinar", ...P(-10.5, 9.8), 0.8, "ihlamur"]]);
   }
-  o.yap = () => { const ic2 = (x, y) => alan(...ab(x, y)); aralikAc(S, o, ic2); duvarSil(S, ic2); bosalt(S, o, [[A0, A1, B0, B1], [-YA, YA, B1, YB + 2]]); cadir(); cevre(); };
+  o.yap = () => { const ic2 = (x, y) => alan(...ab(x, y)); aralikAc(S, o, ic2); duvarSil(S, ic2); bosalt(S, o, [[A0, A1, B0, B1], [-YA, YA, B1, YB + 2]]); cadir(); cevre(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: P, ab: ab, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    cevre30(S, K30, { agac: [["servi", -3.6, -11.6, 1.5], ["servi", 0.6, -12.6, 1.6], ["servi", 4.6, -11.4, 1.5], ["karacam", -8.6, -9.5, 1.2], ["mese", 8.4, -10.6, 1.15], ["mese", -9.6, -3.2, 1.05], ["karacam", 12.5, -8, 1.2]] });
+  }
   return o;
 }

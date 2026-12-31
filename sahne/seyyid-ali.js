@@ -16,6 +16,7 @@ import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim, kemerP } from "./bulut-k-moloz.js";
 import { kis, dg, UV, dikMi, yeriAc } from "./bulut-k-kur.js";
+import { cali as cali30, ciplak as ciplak30 } from "./bulut-c-cevre.js";
 
 const AZ = 123.5, HU = 5.03, HO = 4.13;
 const IZ = [[-4.6, 3.6], [-2.42, -4.0], [0.1, -5.2], [2.8, -4.7], [4.3, -2.1], [4.0, -1.3], [2.6, 2.1], [1.2, 5.4]];
@@ -41,7 +42,12 @@ export function seyyidAli(S) {
   ];
   o.insan = () => [];
   const T = takim(S, "sya", { r, L: R.tas, dz: R.harc }), { Y, pano, yanlar, sec } = T, { bx } = almasik(S, T, { tas: R.tas, tugla: R.tas, harc: R.harc }), X = molozTakim(S, T, { on: "sya" }), Z = mezarTakim(S, "sya", M, T);
-  o.yap = () => { yeriAc(S, o, { bos: (x, y) => { const [u, d] = ters(x, y); return icte(u, d, 0.3) || mer(u, d, 0.15); }, agacsiz: (x, y) => { const [u, d] = ters(x, y); return icte(u, d, 2.5) || (d > -1 && d < 27 && u > -7 && u < 6); }, kisa: (x, y) => { const [u, d] = ters(x, y); return Math.abs(u) < 9 && d > -9 && d < 26; }, boy: 0.5 }); govde(); cati(); merdiven(); kenar(); };
+  o.yap = () => { yeriAc(S, o, { bos: (x, y) => { const [u, d] = ters(x, y); return icte(u, d, 0.3) || mer(u, d, 0.15); }, agacsiz: (x, y) => { const [u, d] = ters(x, y); return icte(u, d, 2.5) || (d > -1 && d < 27 && u > -7 && u < 6); }, kisa: (x, y) => { const [u, d] = ters(x, y); return Math.abs(u) < 9 && d > -9 && d < 26; }, boy: 0.5 }); govde(); cati(); merdiven(); kenar(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    for (const [u, d, h, b, k] of [[-4.5, 9.5, 0, 6.2, 0.13], [3.6, 7.6, 2.2, 5, 0.11], [-6.4, 3.5, 0, 6, 0.12]]) ciplak30(S, K30, "syaYap", u, d, h || egim(d) - 0.1, b, k, kahve[0], r);
+    cali30(S, K30, "syaYap", sagU(14.6) - 0.12, 14.6, egim(14.6) - 0.1, [0.42, 2.6, 1.9], T_(["#2f3d24", "#3b4a2c", "#26321d"]), r, 5200);
+  }
   function govde() {
     for (let i = 0; i < K.length; i++) { const N = yuzN(M, K[i], K[(i + 1) % K.length]), l = N.l, pan = i === 2 ? dg(0.89, 1.965, 0.27, 3.34) : null, W = kemerP(1.055, 0.4, 0.92, 2.13, 0.4, 16), pen = i === 3 ? W : null, D = pan || pen; X.kesme(N, { P: dg(0, l, -0.9, HO - 0.08), delik: D ? [D] : [], sira: [0.36, 0.33, 0.35], harc: R.harc, en: [0.7, 1.25], ara: 0.0015, renk: () => sec(R.tas) }); bx("Tas", N, -0.02, l + 0.02, -0.9, 0.05, 0, 0.05, R.sil);
       // İki silme arasında düz taş kuşak

@@ -16,7 +16,7 @@ import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN, sivri } from "./bulut-k-almasik.js";
 import { molozTakim } from "./bulut-k-moloz.js";
-import { sokakK, agacKoy } from "./cevre-k.js";
+import { turler as turler30 } from "./bulut-c-cevre.js";
 
 const AZ = 350.75, O = [-5.23, 6.19], B = 5.08, L = 6 * B, HP = 0.4, HS = 3.66, HT = 6.25, DW = -3.79, KQ = 2.32, AW = 2.24, TW = 1.755, TC = -2.035, YK = 0.44; // göz, boy, seki, üzengi, duvar üstü, duvar yüzü, kemer yüksekliği, yarı açıklıklar
 const SEKI = [[-0.42, 5.9], [9.7, 21.8], [24.6, L + 0.42]], KUZ = [[-8.43, 0.0], [-10.2, -3.8], 4.7]; // sekiler; türbe binası
@@ -48,9 +48,9 @@ export function mehmetPasa(S) {
   const o = {
     C: Q(1, -2), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0.6, -0.8), yari: 6, on: yonV(AZ - 8), tepe: 7, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yama: { m: Q(10, 0), y: 34 }, yayDar: [-5, 5], yer,
     serbest: (x, y) => { const [u, d] = ters(x, y); if (d < -16 || d > 13 || u < -14 || u > L + 8) return undefined; if (d < DW + 0.4 && u > -8.8 && u < L + 0.4) return false; for (let i = 0; i <= 6; i++) if (Math.hypot(u - i * B, d) < 0.6) return false; return true; },
-    dolu: [[Q(-8.43, -3.8), Q(L + 0.4, -3.8), Q(L + 0.4, -10.8), Q(-8.43, -10.2)], [Q(5.9, -10), Q(17.5, -10), Q(17.5, -15.5), Q(5.9, -15.5)]], alan: [["zemin", [Q(-10.8, -4), Q(L + 4, -4), Q(L + 4, 9), Q(-10.8, 9)]], ["cim", [Q(-13, 9.4), Q(L + 6, 9.4), Q(L + 6, 19), Q(-13, 19)]]], agac: [["cam", ...Q(17, 11), 0.9], ["cam", ...Q(24, 11.5), 0.95], ["cam", ...Q(36, 6.2), 1], ["cam", ...Q(37.5, 9.2), 1.05], ["cam", ...Q(41, 7.4), 1.1], ["cam", ...Q(35.5, 12.5), 1], ["cam", ...Q(42, 12.5), 1.1], ["cam", ...Q(45, 4), 1.05], ["cinar", ...Q(-12.5, 1), 0.7]], sil: (b) => { const [u, d] = ters(...b.m); return u > -9.5 && u < L + 1 && d < 1 && d > -16.5; }, yuru: [...Q(12, 8), ...Q(1, 3)]
+    dolu: [[Q(-8.43, -3.8), Q(L + 0.4, -3.8), Q(L + 0.4, -10.8), Q(-8.43, -10.2)], [Q(5.9, -10), Q(17.5, -10), Q(17.5, -15.5), Q(5.9, -15.5)]], alan: [["zemin", [Q(-10.8, -4), Q(L + 4, -4), Q(L + 4, 9), Q(-10.8, 9)]], ["cim", [Q(-13, 9.4), Q(L + 6, 9.4), Q(L + 6, 19), Q(-13, 19)]]], agac: [["cam", ...Q(17, 11), 1.03, "karacam"], ["cam", ...Q(24, 11.5), 1.09, "karacam"], ["cam", ...Q(36, 6.2), 1.15, "karacam"], ["cam", ...Q(37.5, 9.2), 1.21, "karacam"], ["cam", ...Q(41, 7.4), 1.26, "karacam"], ["cam", ...Q(35.5, 12.5), 1.15, "karacam"], ["cam", ...Q(42, 12.5), 1.26, "karacam"], ["cam", ...Q(45, 4), 1.21, "karacam"], ["cinar", ...Q(-12.5, 1), 0.80, "ihlamur"]], sil: (b) => { const [u, d] = ters(...b.m); return u > -9.5 && u < L + 1 && d < 1 && d > -16.5; }, yuru: [...Q(12, 8), ...Q(1, 3)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - 8), e: 0.03, d: k ? 14 : 11.8 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - 48), e: 0.0, d: k ? 16 : 14 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(4.5, 9, 1.6), Wp(0.4, 6.2, 1.6)], bak: M(-3.6, 2.6, -3.8), ad: "Camiye bitişik türbe", yazi: "Mehmet Paşa’nın 1485’te kurduğu külliyeden bugün cami ile bu türbe ayaktadır. Kaynağa göre içeride babası Hızır Paşa yatar. Binanın fotoğrafı bulunamadı; duvarları, pencereleri ve çatısı yaklaşık çizildi." },
     { yol: [Wp(16, 4.6, 1.6), Wp(L + 1.6, 2.5, 1.5)], bak: M(18, 2.3, -1.2), ad: "Son cemaat yeri", yazi: "Caminin önünde altı kubbeli bir son cemaat yeri uzanır. Sekiz köşeli sütunlar kızıl benekli taştandır, bilezikleri koyu renktedir. Arka duvar moloz taşla örülüdür." },
@@ -125,8 +125,6 @@ export function mehmetPasa(S) {
     // Alçak avlu duvarı: dar mazgallı, küçük kemerli geçitli (yeri yaklaşık)
     { const N = yuzN(M, [-10.4, -3.8], [-10.4, 6.6]), l = N.l, del = [dg(5.0, 5.75, -0.05, 1.7), ...[0.9, 2.3, 3.7, 7.2, 8.6].map((s) => dg(s, s + 0.16, 0.85, 1.5))]; for (const [N2, w] of [[N, (D) => D], [yuzN(M, [-10.75, 6.6], [-10.75, -3.8]), (D) => D.map((P) => P.map(([s, h]) => [l - s, h]).reverse())]]) X.duvar(N2, { P: dg(0, l, -0.3, 1.8), delik: w(del), tas: R.tas, tugla: R.tas, harc: R.harc, boy: [0.18, 0.32] }); for (const V of del) yanlar("mphTas", N, [...V, V[0]], 0, -0.35, R.tas[2]); bx("Tas", N, -0.05, l + 0.05, 1.8, 1.95, -0.42, 0.07, R.kem[2]); }
   }
-  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return u > -11.5 && u < L + 5 && d > -17 && d < 9.2; }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !bos(x, y)); revak(); duvar(); seki2(); kutleler(); };
-  // Avlunun solundaki koyu çamlar
-  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 715); const G = A2.goz(o); agacKoy(S, [["cam", G(-15, -8), 1.0, "karacam"], ["cam", G(-18, -4), 1.05, "karacam"], ["cam", G(-12.6, -13), 1.0, "karacam"]]); }; }
+  o.yap = () => { turler30(S, o); const bos = (x, y) => { const [u, d] = ters(x, y); return u > -11.5 && u < L + 5 && d > -17 && d < 9.2; }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !bos(x, y)); revak(); duvar(); seki2(); kutleler(); };
   return o;
 }

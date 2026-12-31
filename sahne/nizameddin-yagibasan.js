@@ -16,6 +16,7 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM } from "./bulut-k-ortak.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim } from "./bulut-k-moloz.js";
+import { doseme as doseme30, otsuz as otsuz30 } from "./bulut-c-cevre.js";
 
 const AZ = 56, s0 = 2.23, t0 = 3.012, RA = s0 + t0, CD = -RA, MR = [2.6, -3.6], NN = yonV(AZ), O0 = [MR[0] + NN[0] * RA, MR[1] + NN[1] * RA], HT = 5.11, HE = 5.28, HA = 9.9, OV = 0.17;
 const V8 = [[-s0, 0], [s0, 0], [RA, -t0], [RA, -t0 - 2 * s0], [s0, -2 * RA], [-s0, -2 * RA], [-RA, -t0 - 2 * s0], [-RA, -t0]]; // önden sağa doğru
@@ -40,7 +41,17 @@ export function nizameddinYagibasan(S) {
   ];
   o.insan = () => [];
   const T = takim(S, "nyb", { r, L: R.tug, dz: R.der }), { Y, pano, yanlar, sec } = T, { bx } = almasik(S, T, { tas: R.tas, tugla: R.tug, harc: R.der }), X = molozTakim(S, T, { on: "nyb" });
-  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return dos(u, d) || sek(u, d) < 0.1; }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return sek(u, d) < 1.6 || (d > -5 && d < 20 && u > -16 && u < 9); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); duvarlar(); kapi(); cati(); ici(); taban(); };
+  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return dos(u, d) || sek(u, d) < 0.1; }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return sek(u, d) < 1.6 || (d > -5 && d < 20 && u > -16 && u < 9); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); duvarlar(); kapi(); cati(); ici(); taban(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    const hh = (u, d) => o.yer(...Q(u, d), S.ham(...Q(u, d))) - g + 0.07;
+    otsuz30(S, K30, (u, d) => u > -8 && u < 8 && d > 0.8 && d < 13);
+    doseme30(S, K30, "nybLevha", [-8, 8, 1.05, 13], 2, 1.5, hh, () => kar(T_(["#aeb0a9"])[0], 0.9 + r() * 0.12), { derz: 0.006 });
+    const BO = T_(["#2f6fae", "#d9b21f", "#3f8a3f", "#b8322c", "#d9731e"]); for (let i = 0; i < 15; i++) { const u = -5.9 + i * 0.2, z = hh(u, 1.9); Z30(u, z, BO[i % 5]); }
+    function Z30(u, z, c) { cubuk(S, "nybLevha", M(u, z - 0.05, 1.9), M(u, z + 0.86, 1.9), 0.065, c, 6); S.torna("nybLevha", Q(u, 1.9), [[0.065, g + z + 0.86], [0.001, g + z + 0.98]], 6, c); }
+    for (const h of [0.25, 0.65]) cubuk(S, "nybLevha", M(-6, hh(-6, 1.95) + h, 1.97), M(-3, hh(-3, 1.95) + h, 1.97), 0.025, T_(["#d8d8d2"])[0], 5);
+    for (const u of [-1.35, 0.95]) cubuk(S, "nybLevha", M(u, hh(u, 1.3) - 0.05, 1.3), M(u, hh(u, 1.3) + 1.0, 1.3), 0.075, T_(["#e2e2de"])[0], 12);
+  }
   const NF = V8.map((p, i) => yuzN(M, p, V8[(i + 1) % 8])), JA = 1.557, JB = 3.036; // kapı boşluğu, ön yüzde
   function duvarlar() {
     const tas = (N, P, D, sira, ren) => X.kesme(N, { P, delik: D, sira, harc: R.der, en: [0.24, 0.62], ara: 0.0055, renk: ren || (() => sec(R.tas)), kal: 0.08 });

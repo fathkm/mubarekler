@@ -34,7 +34,7 @@ export function arpaciDede(S) {
     serbest: (x, y) => { const [u, d] = ters(x, y); if (u > -0.3 && u < L + 0.3 && d < 0.3 && d > -W - 0.3) return false; if (d < -4.7 && u > 2.4) return false; if (u > 6.3 && d < -0.7) return false; return undefined; },
     dolu: [[Q(0, -W), Q(L, -W), Q(L, 0), Q(0, 0)], [Q(2.7, -5.5), Q(7.3, -5.5), Q(7.3, -5), Q(2.7, -5)]], alan: [["asfalt", [Q(-12, -7), Q(-0.1, -7), Q(-0.1, 0.05), Q(6.2, 0.05), Q(6.2, 0.4), Q(15, 0.4), Q(15, 9), Q(-12, 9)]]], agac: [], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u - 3, d + 1.3) < 5 || (u > -8 && u < 10 && d < -5 && d > -17); }, yuru: [...Q(-26, 4), ...Q(-16, 6)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - (k ? 8 : 12)), e: 0.03, d: k ? 11 : 6.2 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - (k ? 8 : 12)), e: -0.03, d: k ? 15 : 10.5 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(7.0, 7.4, 1.65), Wp(4.8, 6.8, 1.65)], bak: M(2.9, 0.9, -1), ad: "Arpacı Dede", yazi: "Arpacı Dede’nin kabri, evlerin arasında, sokak kenarındadır. Bir türbe binası yoktur. Kaynağa göre mezar yerden bir metreden yüksektir ve üstünü kubbe biçiminde demir örgü kaplar. Halk anlatısında arpa sattığı için bu adla tanınmıştır." },
     { yol: [Wp(4.8, 6.8, 1.65), Wp(2.7, 3.0, 1.7)], bak: M(2.5, 1.2, -0.6), ad: "Kafes ve levha", yazi: "Yeşil kafesin üstünü asma sarmıştır. Ağacın gövdesindeki levhada “Arpacı Dede ruhuna Fâtiha” yazar. Burada bir Fâtiha okunur." },

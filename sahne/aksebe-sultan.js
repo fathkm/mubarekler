@@ -19,7 +19,7 @@ import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN, sivri } from "./bulut-k-almasik.js";
 import { molozTakim, kemerP } from "./bulut-k-moloz.js";
 import { canliK, icTakim } from "./bulut-k-ic.js";
-import { sokakK, agacKoy, caliKoy } from "./cevre-k.js";
+import { cevre as cevre30, turler as turler30 } from "./bulut-c-cevre.js";
 
 const AZ = 344.6, O = [-1.05, 3.8], L = 6.5, D = 8.1, US = -1.85, HM = 6.1, HA = 5.0, FI = 0.885; // yön, orta nokta, yarı boy, derinlik, ek yapının sınırı, duvar üstleri, iç döşeme
 const XW = -2.78, XE = -5.75, KD = -3.3, KG = -3.88, GI = -7.7, NI = -0.85; // iç duvar yüzleri: batı, doğu, kemer duvarı (kuzey, güney yüzü), güney, kuzey
@@ -35,10 +35,10 @@ export function aksebeSultan(S) {
   const zm = (u, d) => { const bat = sm(6.2, 7.4, u), gun = sm(0, -8.4, d); return -0.62 * (1 - bat) * (1 - gun) + 0.3 * sm(1.2, -1.2, d) * (1 - bat) * (1 - gun) + bat * (0.02 + 0.55 * gun) + (1 - bat) * gun * (-0.3 + 0.85 * sm(-6.5, 6.5, u)) + 0.5 * sm(9.4, 11.2, u) * sm(0, 1.4, d); };
   const yer = (x, y, h) => { const [u, d] = ters(x, y), e = Math.hypot(Math.max(0, Math.abs(u - 2.5) - 13), Math.max(0, -10.4 - d, d - 3.4)), q = Math.min(1, e / 8), z = g + zm(u, d) - 0.05; return z + (h - z) * q * q * (3 - 2 * q); };
   const o = {
-    C: Q(0, -4), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(-2.6, -2.8), yari: 8, on: yonV(AZ + 63), tepe: 6.4, alttan: 1, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), icKat: g + FI, icMerkez: Q(-4.3, -5.6),
+    C: Q(0, -4), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(-2.6, -2.8), yari: 8, on: yonV(AZ + 63), tepe: 6.4, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), icKat: g + FI, icMerkez: Q(-4.3, -5.6),
     icCanli: (K, s) => canliK(S, K, s, malz(cep), M, { spot: [-5.5, -5.7, FI + 1.75], hedef: [-3.9, -4.4, FI], guc: 7, isik: [["#efebe4", [-4.1, -6.3, FI + 1.5], 2.0, 8], ["#eef2f6", [-5.3, -5.6, FI + 1.1], 3.2, 6], ["#eef0ee", [-4.6, -1.7, FI + 1.2], 1.9, 5]], kam: [-4.2, -5.6, FI + 1.4], icerde: (u, d, h) => u < XW + 0.05 && u > XE - 0.05 && d < NI && d > -D - 0.5 && h > 0.5 && h < 5.2 }), yama: { m: Q(1, -3), y: 24 }, yayDar: [-5, 5], yer,
     serbest: (x, y) => { const [u, d] = ters(x, y); if (Math.abs(u) < L + 0.4 && d < 0.4 && d > -D - 0.4) return u < XW - 0.3 && u > XE + 0.3 && d < -4.2; if (Math.hypot(u - 12.7, d - 2) < 2.3) return false; if (Math.abs(d - 2.5) < 0.45 && u < 7.6 && u > -9) return false; return u > -12 && u < 15 && d > -14 && d < 8 ? true : undefined; },
-    dolu: [[Q(-L, 0), Q(L, 0), Q(L, -D), Q(-L, -D)], [Q(10.9, 0.2), Q(14.5, 0.2), Q(14.5, 3.8), Q(10.9, 3.8)]], alan: [["cim", [Q(-14, 2.9), Q(16, 2.9), Q(16, 14), Q(-14, 14)]], ["cim", [Q(-14, -16), Q(16, -16), Q(16, -11), Q(-14, -11)]]], agac: [["servi", ...Q(15.6, 4.6), 1.0], ["servi", ...Q(17.6, 6.2), 0.8], ["servi", ...Q(9.5, -11.5), 1.0], ["servi", ...Q(3, -13), 1.05], ["cam", ...Q(-1.5, -14.5), 0.9], ["cinar", ...Q(-13.5, -7.5), 0.75], ["cam", ...Q(10.5, 9.5), 0.8], ["servi", ...Q(18, -4), 0.9]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u, d + 4) < 6; }, yuru: [...Q(-11, 0.9), ...Q(5, 1.2)]
+    dolu: [[Q(-L, 0), Q(L, 0), Q(L, -D), Q(-L, -D)], [Q(10.9, 0.2), Q(14.5, 0.2), Q(14.5, 3.8), Q(10.9, 3.8)]], alan: [["cim", [Q(-14, 2.9), Q(16, 2.9), Q(16, 14), Q(-14, 14)]], ["cim", [Q(-14, -16), Q(16, -16), Q(16, -11), Q(-14, -11)]]], agac: [["servi", ...Q(15.6, 4.6), 1.30], ["servi", ...Q(17.6, 6.2), 1.04], ["servi", ...Q(9.5, -11.5), 1.30], ["servi", ...Q(3, -13), 1.37], ["cam", ...Q(-1.5, -14.5), 1.17, "karacam"], ["cinar", ...Q(-13.5, -7.5), 0.98, "zeytin"], ["cam", ...Q(10.5, 9.5), 1.04, "karacam"], ["servi", ...Q(18, -4), 1.17]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u, d + 4) < 6; }, yuru: [...Q(-11, 0.9), ...Q(5, 1.2)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + (k ? 58 : 63)), e: k ? 0.0 : -0.04, d: k ? 16 : 11.5 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -116,8 +116,10 @@ export function aksebeSultan(S) {
     { const kt = (a, b, d0, d1, h0, h1, cc) => E.kt("Tas", 0, 0, 0, -b, -a, d0, d1, h0, h1, cc); kt(3.21, 5.32, -4.06, -2.75, z, z + 0.1, R.taban[1]); kt(3.66, 5.32, -3.92, -2.85, z + 0.1, z + 0.145, R.taban[0]); kt(3.69, 4.2, -3.78, -2.95, z + 0.145, 1.13, R.taban[0]); const F = S.b(G("Tas")), q = 0.05, B = [[3.72, -3.75], [4.17, -3.75], [4.17, -2.98], [3.72, -2.98]], U = [[3.76, -3.68], [4.12, -3.68], [4.12, -3.05], [3.76, -3.05]]; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; F.dort(M(-B[j][0], 1.13, B[j][1]), M(-B[i][0], 1.13, B[i][1]), M(-U[i][0], 1.37 - q, U[i][1]), M(-U[j][0], 1.37 - q, U[j][1]), [0, 0, 0.4, 0, 0.4, 0.2, 0, 0.2], kar(T_(["#bfa67a"])[0], i % 2 ? 0.9 : 1)); } F.dort(...U.map(([a, b]) => M(-a, 1.37 - q, b)), [0, 0, 0.4, 0, 0.4, 0.6, 0, 0.6], T_(["#c5ae84"])[0]);
       ag(F, (i, j) => { const u = 4.19 + (1.12 * i) / 12, t = j / 8, e = Math.sin(t * PI), hh = 0.075 + 0.09 * Math.min(1, i / 6) - 0.05 * Math.max(0, i - 9) / 3; return M(-u, z + 0.145 + hh * e ** 0.7 + 0.008 * Math.sin(i * 1.7 + j), -3.8 + 0.88 * t); }, 12, 8, () => R.taban[0], (i, j) => [i / 10, j / 10]); E.torna("Tas", -3.35, -3.55, [[0.085, z + 0.1], [0.08, z + 0.16], [0.055, z + 0.36], [0.05, z + 0.37], [0.004, z + 0.375]], R.taban[1], 10); kt(3.29, 4.75, -6.0, -5.5, z, z + 0.15, kar(R.taban[1], 0.82)); }
   }
-  o.yap = () => { if (S.v?.minare) S.v = { ...S.v, minare: S.v.minare.filter((q) => { const p = q.p || q.m || q, [u, d] = ters(p[0], p[1]); return !(Math.hypot(u, d + 4) < 16); }) }; const bos = (x, y) => { const [u, d] = ters(x, y); return u > -11.5 && u < 15 && d > -10.8 && d < 3.2; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); dis(); catilar(); minare(); cevre(); ic(); };
-  // İstinat duvarının ötesindeki sık koyu ağaçlar ve çalılık
-  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 712); const G = A2.goz(o); agacKoy(S, [["servi", Q(17.4, 2.6), 1.05, "servi"], ["servi", Q(19, 4.6), 1.0, "servi"], ["cam", Q(-6.5, -13), 0.9, "karacam"], ["cam", Q(-10, -12), 0.95, "karacam"]]); void G; caliKoy(S, [[Q(12, 5.4), 1.3], [Q(14.2, 6.2), 1.5], [Q(9.6, 6.4), 1.3]]); }; }
+  o.yap = () => { turler30(S, o); if (S.v?.minare) S.v = { ...S.v, minare: S.v.minare.filter((q) => { const p = q.p || q.m || q, [u, d] = ters(p[0], p[1]); return !(Math.hypot(u, d + 4) < 16); }) }; const bos = (x, y) => { const [u, d] = ters(x, y); return u > -11.5 && u < 15 && d > -10.8 && d < 3.2; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); dis(); catilar(); minare(); cevre(); ic(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    cevre30(S, K30, { agac: [["karacam", -9.5, -9.5, 1.15], ["servi", 12.4, -9.8, 1.4]] });
+  }
   return o;
 }

@@ -15,9 +15,10 @@ import { cepheM, sarmal, yolCubuk } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim } from "./bulut-k-moloz.js";
+import { cevre as cevre30 } from "./bulut-c-cevre.js";
 
 const AZ = 262, W = 0.6, HE = 1.12, HA = 1.56, BO = 2.4;
-const R = { tas: T_(["#c3b293", "#cfbfa2", "#b5a485", "#d8caaf", "#a99879"]), harc: T_(["#b3a386"])[0], ton: T_(["#c9b896", "#c2b08d", "#d0c0a1"]), zem: T_(["#a8977c", "#b3a287", "#9d8c72", "#bcac92"]), ahs: T_(["#4a201a"])[0], ahsK: T_(["#35150f"])[0], ahsA: T_(["#5f2c22"])[0], tahta: T_(["#6e5943", "#63503b", "#78634c", "#584734", "#6a5743"]), kir: T_(["#7d6a54", "#6f5f4b"]), lev: T_(["#c9ad78"])[0], yes: T_(["#124024", "#1f5c37"]), hali: T_(["#8c7558"])[0], bord: T_(["#4f1428"])[0], hak: T_(["#b49d78"])[0], kahve: T_(["#5a3a2a"])[0] };
+const R = { tas: T_(["#c3b293", "#cfbfa2", "#b5a485", "#d8caaf", "#a99879"]), harc: T_(["#b3a386"])[0], ton: T_(["#c9b896", "#c2b08d", "#d0c0a1"]), zem: T_(["#a18f80", "#ac9a8b", "#958375", "#b4a496"]), ahs: T_(["#4a201a"])[0], ahsK: T_(["#35150f"])[0], ahsA: T_(["#5f2c22"])[0], tahta: T_(["#6e5943", "#63503b", "#78634c", "#584734", "#6a5743"]), kir: T_(["#7d6a54", "#6f5f4b"]), lev: T_(["#c9ad78"])[0], yes: T_(["#124024", "#1f5c37"]), hali: T_(["#8c7558"])[0], bord: T_(["#4f1428"])[0], hak: T_(["#b49d78"])[0], kahve: T_(["#5a3a2a"])[0] };
 const levT = () => { const [c, x] = tuval(800, 320); x.fillStyle = "#d9c08a"; x.fillRect(0, 0, 800, 320); x.strokeStyle = "#6d5330"; x.lineWidth = 8; x.beginPath(); x.roundRect(22, 22, 756, 276, 46); x.stroke(); x.fillStyle = "#3a2716"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "700 84px Georgia, 'DejaVu Serif', serif"; x.save(); x.translate(400, 162); x.scale(600 / x.measureText("Bayezid-i Bistami Hz.").width, 1); x.fillText("Bayezid-i Bistami Hz.", 0, 0); x.restore(); return c; };
 const malz = (cep) => soMalzeme("bzb", cep, 3801, (Y) => ({ bzbTas: kufekiM(doku(Y(kufekiT(3803, 3)), { tam: true })), bzbLevha: levhaM(levT(), cep, { roughness: 0.6 }), bzbAhsap: Mt({ roughness: 0.55 }), bzbTahta: Mt({ roughness: 0.85, side: 2 }), bzbBez: Mt({ roughness: 0.9, side: 2 }), bzbHali: Mt({ roughness: 0.95 }) }));
 
@@ -37,7 +38,11 @@ export function bayezidBistami(S) {
   ];
   o.insan = () => [];
   const T = takim(S, "bzb", { r, L: R.tas, dz: R.harc }), { Y, pano, yanlar, sec } = T, { bx } = almasik(S, T, { tas: R.tas, tugla: R.tas, harc: R.harc }), X = molozTakim(S, T, { on: "bzb" }), Z = mezarTakim(S, "bzb", M, T);
-  o.yap = () => { const bos = (x, y) => ic(...ters(x, y), 0.2), agacsiz = (x, y) => { const [u, d] = ters(x, y); return ic(u, d, 3) || (d > 0 && d < 16 && Math.abs(u) < 9); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); zemin(); sanduka(); ortu(); tonoz(); duvarlar(); };
+  o.yap = () => { const bos = (x, y) => ic(...ters(x, y), 0.2), agacsiz = (x, y) => { const [u, d] = ters(x, y); return ic(u, d, 3) || (d > 0 && d < 16 && Math.abs(u) < 9); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); zemin(); sanduka(); ortu(); tonoz(); duvarlar(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    cevre30(S, K30, { sil: (a, b) => a > -12 && a < 24 && b > -30 && b < 4 });
+  }
   function zemin() {
     const a = 0.62, b = 0.42; let j = 0; Y("Harc").dort(M(U0, -0.012, D1), M(U1, -0.012, D1), M(U1, -0.012, D0), M(U0, -0.012, D0), [0, 0, 9, 0, 9, 11, 0, 11], kar(R.harc, 0.62)); for (let d = D0; d < D1 - 0.05; d += b, j++) for (let u = U0 - (j % 2) * 0.31; u < U1; u += a) { const x0 = Math.max(u, U0), x1 = Math.min(u + a, U1), y1 = Math.min(d + b, D1); if (x1 - x0 < 0.05) continue; const z = [r() * 5, r() * 5]; Y("Tas").dort(M(x0 + 0.004, 0, y1 - 0.004), M(x1 - 0.004, 0, y1 - 0.004), M(x1 - 0.004, 0, d + 0.004), M(x0 + 0.004, 0, d + 0.004), [z[0], z[1], z[0] + 0.4, z[1], z[0] + 0.4, z[1] + 0.3, z[0], z[1] + 0.3], kar(sec(R.zem), 0.9 + r() * 0.16)); }
     // Seccadeler: kenarı bordo, üstü sade şeritli ve çiçekli

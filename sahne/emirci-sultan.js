@@ -16,9 +16,10 @@ import { cepheM, kiremitYuz } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim, kemerP } from "./bulut-k-moloz.js";
+import { cevre as cevre30 } from "./bulut-c-cevre.js";
 
 const AZ = 175, O0 = [-34.3, -3.5], L = 13.29, C = L / 2, HF = 4.67, E1 = 1.32, U2 = 29.09, DB = -13, HW = 4.25, HE = 4.58, AP = [21.62, -5.84, 8.23], KI = 6.28, H2 = 7.42, RK = 6.1, H3 = 9.1, HV = [10.75, 22.3, 6.9];
-const R = { tas: T_(["#c3b299", "#cebda5", "#b5a48c", "#d6c6af", "#bcaa90", "#c9b495"]), harc: T_(["#b3a48e"])[0], sari: T_(["#bca27c", "#c7ae8a", "#b0976f", "#c2ab88"]), kan: T_(["#c6b9a4", "#b5a893", "#d0c4b0", "#a89c8a", "#bfae95", "#9c9082", "#cbbca2"]), kharc: T_(["#bdb19e"])[0], mer: T_(["#d8d4cc", "#cfcac1"]), kursun: T_(["#6f7685"])[0], dik: T_(["#4b515e"])[0], kir: T_(["#b8623f", "#c56e48", "#a95637", "#cc7a54", "#b45c3b"]), kah: T_(["#4a2f25"])[0], ahs: T_(["#8a4422", "#97502a", "#7b3b1d"]), dem: T_(["#25272a"])[0], cam: T_(["#1c2832"])[0], beyaz: T_(["#d5cfc6"])[0], su: T_(["#175a72"])[0], ces: T_(["#c3ab7f", "#cdb68b", "#b79e72"]), bet: T_(["#a19c92", "#aea99f", "#958f85"]), ot: T_(["#6d7a3e", "#82894c", "#5c6a34", "#969256"]) };
+const R = { tas: T_(["#c3b299", "#cebda5", "#b5a48c", "#d6c6af", "#bcaa90", "#c9b495"]), harc: T_(["#b3a48e"])[0], sari: T_(["#bca27c", "#c7ae8a", "#b0976f", "#c2ab88"]), kan: T_(["#c6b9a4", "#b5a893", "#d0c4b0", "#a89c8a", "#bfae95", "#9c9082", "#cbbca2"]), kharc: T_(["#bdb19e"])[0], mer: T_(["#d8d4cc", "#cfcac1"]), kursun: T_(["#6f7685"])[0], dik: T_(["#4b515e"])[0], kir: T_(["#b8623f", "#c56e48", "#a95637", "#cc7a54", "#b45c3b"]), kah: T_(["#4a2f25"])[0], ahs: T_(["#8a4422", "#97502a", "#7b3b1d"]), dem: T_(["#25272a"])[0], cam: T_(["#1c2832"])[0], beyaz: T_(["#d5cfc6"])[0], su: T_(["#12707f"])[0], ces: T_(["#c3ab7f", "#cdb68b", "#b79e72"]), bet: T_(["#a19c92", "#aea99f", "#958f85"]), ot: T_(["#6d7a3e", "#82894c", "#5c6a34", "#969256"]) };
 const malz = (cep) => soMalzeme("emi", cep, 3601, (Y) => ({ emiTas: kufekiM(doku(Y(kufekiT(3603, 2)), { tam: true })), emiDemir: Mt({ roughness: 0.55, metalness: 0.3 }), emiAhsap: Mt({ roughness: 0.65 }), emiOt: Mt({ roughness: 0.95, side: 2 }), emiSu: Mt({ roughness: 0.04, metalness: 0.55 }) }));
 
 export function emirciSultan(S) {
@@ -30,7 +31,7 @@ export function emirciSultan(S) {
     yer: (x, y, h) => { const [u, d] = ters(x, y), e = Math.max(-5 - u, u - U2 - 5, d - 34, -L - 3 - d, 0), a = hr(u, d), hd = egim(d) - 0.04 - 0.75 * (1 - kis((a - 7) / 1.6)); return g + hd + (h - g - hd) * kis(e / 12); },
     serbest: (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 0.4) || hr(u, d) < 7.8 ? false : undefined; },
     dolu: [[Q(0, 0), Q(0, -L), Q(L, -L), Q(L, 0)], [Q(L, E1), Q(L, DB), Q(U2, DB), Q(U2, E1)]], alan: [["cim", [[-6, 0.3], [32, 1.6], [32, 17], [-6, 17]].map((p) => Q(...p))], ["asfalt", YOL.map((p) => Q(...p))]],
-    agac: [["cam", ...Q(-4.5, 3.5), 0.9], ["cam", ...Q(-8.5, 1), 1.05], ["cam", ...Q(-6.5, -4.5), 1], ["cam", ...Q(33, 4), 0.95], ["cam", ...Q(35, -2), 1.05]], sil: (b) => Math.hypot(b.m[0] + 28.1, b.m[1] - 4.2) < 4 || Math.hypot(b.m[0] + 12.2, b.m[1] - 5.8) < 4, yuru: [...Q(20, 15), ...Q(27, 15)]
+    agac: [], sil: (b) => Math.hypot(b.m[0] + 28.1, b.m[1] - 4.2) < 4 || Math.hypot(b.m[0] + 12.2, b.m[1] - 5.8) < 4, yuru: [...Q(20, 15), ...Q(27, 15)]
   };
   o.bakisSec = () => { const k = dikMi(); o.yayDar = k ? [-3, 3] : [-4, 4]; o.bakis = { u: yonV(AZ + 4), e: 0.02, d: k ? 66 : 38 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -39,7 +40,11 @@ export function emirciSultan(S) {
   ];
   o.insan = () => [];
   const T = takim(S, "emi", { r, L: R.tas, dz: R.harc }), { Y, pano, yanlar, sec } = T, { bx } = almasik(S, T, { tas: R.tas, tugla: R.kir, harc: R.harc }), X = molozTakim(S, T, { on: "emi" }), Z = mezarTakim(S, "emi", M, T);
-  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 0.2) || yolda(u, d) || hr(u, d) < 9.4 || (u > 20 && u < 22.6 && d > 9 && d < 11.2); }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 3) || (d > -2 && d < 66 && u > -9 && u < 38); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !bos(x, y)).map((q) => { const [u, w] = ters(q[0], q[1]); return u > -14 && u < 42 && w > -4 && w < 48 ? [q[0], q[1], q[2] * 0.36, ...q.slice(3)] : q; }); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); govde(); kasnak(); kanat(); minare(); cevre(); };
+  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 0.2) || yolda(u, d) || hr(u, d) < 9.4 || (u > 20 && u < 22.6 && d > 9 && d < 11.2); }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 3) || (d > -2 && d < 66 && u > -9 && u < 38); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !bos(x, y)).map((q) => { const [u, w] = ters(q[0], q[1]); return u > -14 && u < 42 && w > -4 && w < 48 ? [q[0], q[1], q[2] * 0.36, ...q.slice(3)] : q; }); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); govde(); kasnak(); kanat(); minare(); cevre(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    cevre30(S, K30, { agac: [["ladin", -3.6, 3.2, 0.95], ["ladin", -6.6, 1, 1.1], ["ladin", -9.6, 3, 1.15], ["ladin", -6.5, -4.5, 1.2], ["ladin", 24.4, 3.4, 0.72], ["ladin", 31.6, 3.4, 1.0], ["ladin", 34.4, 0, 1.15]], sil: (a, b) => a > -24 && a < 48 && b > -9 && b < 14 });
+  }
 
   // Köşe taşları: s0'dan içeri (yon: +1 sağa, -1 sola) bir uzun bir kısa
   const kose = (N, s, yon, h0, h1, K, a = 0.62, b = 0.42, q = 0.4) => { let h = h0, j = 0; const n = Math.max(1, Math.round((h1 - h0) / q)), y = (h1 - h0) / n; for (; j < n; j++, h += y) { const w = j % 2 ? b : a; bx("Tas", N, yon > 0 ? s : s - w, yon > 0 ? s + w : s, h + 0.004, h + y - 0.004, -0.04, 0.022, kar(sec(K), 0.92 + r() * 0.14)); } };

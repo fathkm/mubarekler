@@ -16,6 +16,7 @@ import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim, kemerP } from "./bulut-k-moloz.js";
+import { cevre as cevre30 } from "./bulut-c-cevre.js";
 
 const AZ = 267, O0 = [-5.38, 0.13], W = 3.1, A = 1.86, HI = 2.33, HU = 2.5, HA = 4.33, HT = 5.34, DP = -2.98, WI = 1.425, MW = 4.16, DO = -7.09, DB = DO - MW, HM = 5.4, HK = 6.53;
 const R = { tas: T_(["#b9b2a0", "#c6bfad", "#aaa595", "#cfc7b2", "#b0a48e"]), koyu: T_(["#8f8b7d", "#9c9686"]), tug: T_(["#b08d76", "#bd9c84", "#9f7f6b", "#c4a992", "#ab927f"]), harc: T_(["#c9bca8"])[0], derz: T_(["#8d8778"])[0], siva: T_(["#c9cac6"])[0], kur: T_(["#8f9599"])[0], ahs: T_(["#a8642c", "#b8702f", "#98582a"]), dem: T_(["#33302f"])[0], sar: T_(["#e0a92a"])[0], kah: T_(["#7a4a22"])[0], yol: T_(["#8f97a2", "#959da8", "#8a929d", "#99a0aa"]), der: T_(["#e4e6e8"])[0], bor: T_(["#a9a296", "#b7b0a4", "#9b958a"]), siy: T_(["#3b3f47"])[0], ot: T_(["#4f7f30", "#5f9038", "#44722a", "#6c9c40"]) };
@@ -31,7 +32,7 @@ export function aliPasaTokat(S) {
     yer: (x, y, h) => { const [u, d] = ters(x, y), e = Math.max(-11 - u, u - 12, d - 12, -12.5 - d, 0), q = kis(e / 10); return g - 0.05 + (h - g + 0.05) * q; },
     serbest: (x, y) => { const [u, d] = ters(x, y); if (Math.abs(u) < 0.55 && d < 4 && d > -2.2) return true; if (yapi(u, d, 0.4) || cim(u, d)) return false; return undefined; },
     dolu: [[Q(-W, 0), Q(W, 0), Q(MW, DP), Q(MW, DB), Q(-MW, DB), Q(-MW, DP)]], alan: [["zemin", [Q(-11, 12), Q(12, 12), Q(12, -12.5), Q(-11, -12.5)]]],
-    agac: [["servi", ...Q(5.0, -5.6), 0.8], ["cam", ...Q(-6.0, 0.4), 0.95], ["cam", ...Q(-5.6, -8), 0.9], ["cinar", ...Q(-9.5, -4), 0.7], ["cam", ...Q(-12.5, 2.5), 0.9], ["cinar", ...Q(12.5, -10), 0.7]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u, d + 5) < 7; }, yuru: [...Q(7, 13), ...Q(10, 2)]
+    agac: [["cinar", ...Q(12.5, -10), 0.7]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u, d + 5) < 7; }, yuru: [...Q(7, 13), ...Q(10, 2)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - (k ? 10 : 14)), e: 0.06, d: k ? 25 : 18 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -42,7 +43,11 @@ export function aliPasaTokat(S) {
   o.insan = () => [];
   const T = takim(S, "apt", { r, L: R.tug, dz: R.derz }), { Y, pano, yanlar, sec } = T, { bx } = almasik(S, T, { tas: R.tas, tugla: R.tug, harc: R.derz }), Z = mezarTakim(S, "apt", M, T, r), X = molozTakim(S, T, { on: "apt" });
   const tugD = (N, P, delik = [], k = 0, ton = () => 1) => X.duvar(N, { P, delik, tas: R.tug, tugla: R.tug, harc: R.harc, boy: [0.094, 0.096], tug: () => 1, tb: 0.056, td: 0.038, k, ton }), tasD = (N, P, delik = [], k = 0, ren) => X.kesme(N, { P, delik, sira: [0.34, 0.28, 0.4, 0.3, 0.36], harc: R.derz, en: [0.35, 0.95], k, renk: ren || (() => (r() < 0.8 ? sec(R.tas) : sec(R.koyu))) });
-  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return tasli(u, d); }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return tasli(u, d) || (d > -2 && d < 24 && u > -9 && u < 18); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); sahanlik(); kapi(); govde(); ust(); avlu(); };
+  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return tasli(u, d); }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return tasli(u, d) || (d > -2 && d < 24 && u > -9 && u < 18); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); sahanlik(); kapi(); govde(); ust(); avlu(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    cevre30(S, K30, { agac: [["servi", 4.35, -1.3, 1.35], ["servi", 5.1, -5.6, 1.25], ["karacam", -5.4, 0.5, 1.6], ["karacam", -7, 3.6, 1.55], ["karacam", -8.6, 0.6, 1.65], ["karacam", -5.7, -8, 1.5], ["karacam", -10.5, 4.2, 1.6]], sil: (a, b) => a > -14 && a < 7 && b > -12 && b < 9 });
+  }
   const F0 = (s, h, k = 0) => M(s, h, k), KA = kemerP(0, A, -0.1, HU, HA - HU, 30);
   function sahanlik() {
     // Ön yüz: altta kesme taş ayak, başlık taşı, üstte tuğla örgü ve kemer

@@ -15,6 +15,7 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM } from "./bulut-k-ortak.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim } from "./bulut-k-moloz.js";
+import { cali as cali30, cevre as cevre30, otsuz as otsuz30 } from "./bulut-c-cevre.js";
 
 const AZ = 271.9, O0 = [-7.35, 3.0], GN = -0.4, HT = 5.04, HC = 5.31, L0 = -4.41, L1 = 4.4, U2 = 12.1, DN = -5.4, DE = -13;
 const DU = [[L0 - 3.3, -13.5], [L0 - 3.3, 2.75], [-2.6, 2.75]]; // bahçe duvarı
@@ -39,9 +40,9 @@ export function mehmetZengi(S) {
     yer: (x, y, h) => { const [u, d] = ters(x, y), q = kis((Math.hypot(u, d + 4) - 20) / 13), a = avlu(u, d) ? 1 - kis((u + 2.6) / 6) * kis((d + 1) / 4) * 0 : 0, z = g + GN * a - 0.03; return z + (h - z) * q; },
     serbest: (x, y) => { const [u, d] = ters(x, y); if (ici(u, d, 0.35)) return false; if (Math.abs(u - DU[0][0]) < 0.5 && d < 3.1) return false; if (Math.abs(d - 2.55) < 0.45 && u > DU[0][0] - 0.3 && u < DU[2][0] + 0.2) return false; return undefined; },
     dolu: [PL.map((p) => Q(...p))], alan: [["toprak", [Q(-2, 0), Q(3, 0), Q(3, 5), Q(-2, 5)]], ["cim", [Q(-22, 2.8), Q(-2, 2.8), Q(-2, 18), Q(-22, 18)]], ["cim", [Q(3, 0), Q(12, 0), Q(12, 18), Q(3, 18)]]],
-    agac: [["cam", ...Q(-6.1, -5.2), 0.42], ["cam", ...Q(-6.3, -9.2), 0.5], ["cam", ...Q(-6.2, -13.6), 0.55], ["cinar", ...Q(-13, -12), 0.7], ["cinar", ...Q(16, -2), 0.6]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u - 3, d + 7) < 6; }, yuru: [...Q(-14, 15), ...Q(8, 15)]
+    agac: [["cinar", ...Q(16, -2), 0.6]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u - 3, d + 7) < 6; }, yuru: [...Q(-14, 15), ...Q(8, 15)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + (k ? 18 : 24)), e: 0.05, d: k ? 24 : 15 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + (k ? 34 : 48)), e: 0.05, d: k ? 24 : 15 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(-4.5, 11.5, 1.65), Wp(-1.2, 6.6, 1.55)], bak: M(-0.4, 2.7, 0), ad: "Mehmet Zengi Türbesi", yazi: "Kaynağa göre Eretna Beyliği emirlerinden Emirzade Mehmed Bey bu türbeyi 1345’te kendisi yaptırmıştır. Yapı alışılmış kümbetlerden farklıdır: koyu kesme taştandır ve planı L biçimindedir." },
     { yol: [Wp(-1.2, 6.6, 1.55), Wp(-0.12, 3.3, GN + 1.65)], bak: M(-0.12, 2.25, 0), ad: "Geçme taşlı kapı", yazi: "Kapıyı iç içe silmeler çevirir; üstündeki taşlar birbirine geçerek kilitlenir. En üstteki eski kitabe tam okunamadığı için boş bırakıldı. İçinin fotoğrafı bulunamadı; ziyaret burada biter. Bir Fâtiha okunur." },
@@ -50,7 +51,14 @@ export function mehmetZengi(S) {
   o.insan = () => [];
   const T = takim(S, "mze", { r, L: R.tas, dz: R.harc }), { Y, pano, yanlar } = T, X = molozTakim(S, T, { on: "mze" }), { bx } = almasik(S, T, { tas: R.tas, tugla: R.tas, harc: R.harc }), dg = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], sec = X.sec, UV = [0, 0, 1, 0, 1, 1, 0, 1];
   const SIR = [0.42, 0.4, 0.42, 0.41, 0.4, 0.42, 0.41, 0.39], orgu = (N, P, D = [], k = 0, K = R.tas) => X.kesme(N, { P, delik: D, sira: SIR, en: [0.42, 0.98], harc: R.harc, ara: 0.004, k, renk: (s, h) => kar(sec(r() < 0.16 ? R.acik : K), h < GN + 0.5 ? 1.12 : 1) });
-  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return ici(u, d, 1.2) || (d > -1 && d < 22 && Math.abs(u) < 24); }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return ici(u, d, 1.5) || (d > -1.5 && d < 24 && u > -16 && u < 16); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); govde(); kapi(); cevre(); };
+  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return ici(u, d, 1.2) || (d > -1 && d < 22 && Math.abs(u) < 24); }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return ici(u, d, 1.5) || (d > -1.5 && d < 24 && u > -16 && u < 16); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); govde(); kapi(); cevre(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    otsuz30(S, K30, (u, d) => u > -8 && u < -2.6 && d > -13 && d < 2.6);
+    cevre30(S, K30, { agac: [["ihlamur", -6.5, -7.5, 1.0], ["ihlamur", -7, -11.5, 1.1], ["gurgen", -5.9, -3.4, 0.75], ["ihlamur", -11, -4.5, 1.15]] });
+    { const c = T_(["#8f8b84"])[0], u = L0 - 0.55; cubuk(S, "mzeMet", M(u, GN - 0.2, 0.45), M(u - 0.12, 7.4, 0.62), 0.06, c, 8); }
+    for (const [u, d, a, b, h] of [[-1.7, 0.8, 0.75, 0.6, 2.0], [2.2, 0.75, 0.9, 0.6, 2.3], [3.6, 0.9, 0.9, 0.7, 1.5]]) cali30(S, K30, "mzeOt", u, d, GN - 0.05, [a, b, h], T_(["#44632f", "#547a3a", "#36502a"]), r, 2000);
+  }
   // Portal kademeleri: [sol, sağ, üst, dip derinliği]
   const KD = [[-1.34, 1.11, 3.56, -0.055], [-1.15, 0.92, 3.36, -0.12], [-0.97, 0.71, 3.16, -0.17], [-0.87, 0.61, 3.03, -0.24]], kd = (i, e = 0) => dg(KD[i][0] - e, KD[i][1] + e, GN - 0.1, KD[i][2] + e);
   function govde() {

@@ -15,6 +15,7 @@ import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN, sivri } from "./bulut-k-almasik.js";
 import { molozTakim } from "./bulut-k-moloz.js";
+import { cevre as cevre30 } from "./bulut-c-cevre.js";
 
 const AZ = 338, O0 = [5, 20], L = 23.2, B = 17.2, GN = -0.95, HL = 3.5, U1 = 6.23, U2 = 10.7, D1 = -6.2, UB = 16, H1 = 5.96, H2 = 6.9, SC = [10.9, -11.15], AP = 4.95, H3 = 8.85, KC = [8.46, -3.75], HB = 5.47, MC = [16.75, -10.4];
 const R = { tas: T_(["#c9c0ad", "#b9b1a1", "#d6cdb9", "#aea798", "#c0b59e", "#cdbd9a", "#b6aa92", "#ddd6c6"]), harc: T_(["#a8927f"])[0], tug: T_(["#9a6452", "#8c5846", "#a87260", "#82503f", "#a07866"]), sove: T_(["#c9c2b2", "#bcb4a3"]), blok: T_(["#bfb6a2", "#b1a792", "#ccc3b0", "#c4b48f"]), kur: T_(["#50585d", "#4b5357", "#565e63", "#5d656a"]), sac: T_(["#33383a"])[0], ahs: T_(["#3a2a24", "#46332b"]), demir: T_(["#1c1c1e"])[0], koyu: T_(["#17181a"])[0], alt: T_(["#6b5a38"])[0], min: T_(["#d3c8b2", "#cabfa8", "#dbd1bd", "#c5b9a0"]), ak: T_(["#e8e4da"])[0] };
@@ -35,7 +36,7 @@ export function seyhAbdurrahmanCelebi(S) {
     dolu: [[Q(0, -B), Q(L, -B), Q(L, 0), Q(0, 0)]], alan: [["zemin", [Q(-3, 0), Q(L + 3, 0), Q(L + 3, 17), Q(-3, 17)]], ["zemin", [Q(-3, -B - 4), Q(L + 3, -B - 4), Q(L + 3, -B), Q(-3, -B)]], ["zemin", [Q(L, -B), Q(L + 3, -B), Q(L + 3, 0), Q(L, 0)]], ["zemin", [Q(-3, -B), Q(0, -B), Q(0, 0), Q(-3, 0)]]],
     agac: [["cam", ...Q(-7, -9), 0.7], ["cam", ...Q(-9, -14), 0.62], ["cinar", ...Q(-8, -20), 0.6]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u - L / 2, d + B / 2) < 8; }, yuru: [...Q(-2, 13), ...Q(3, 4)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + 10), e: 0.05, d: k ? 35 : 26 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + 24), e: 0.03, d: k ? 34 : 24 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(20, 13, GN + 1.7), Wp(17.5, 9.5, GN + 1.7)], bak: M(9.5, 2.6, -2), ad: "Çilehane Camii", yazi: "Şeyh Abdurrahman Çelebi, Amasya’da Pîr İlyas’ın amcasının oğlu, damadı ve halifesiydi. Kaynağa göre Yakub Paşa bu tekkeyi 1412-13 yıllarında onun için yaptırdı. Bugün Çilehane Camii adıyla bilinir." },
     { yol: [Wp(17.5, 9.5, GN + 1.7), Wp(9.6, 4.6, GN + 1.7)], bak: M(8.5, 0.5, 0), ad: "Aşağı Pîrler Türbesi", yazi: "Kaynağa göre kabir, bu yapının içindeki “Aşağı Pîrler Türbesi”ndedir. İçinin fotoğrafı bulunamadığı için içi çizilmedi. Burada bir Fâtiha okunur. Bir başka görüşe göre burada yatan, Pîr Celâleddin Abdurrahman Sânî’dir." },
@@ -115,11 +116,15 @@ export function seyhAbdurrahmanCelebi(S) {
   function cevre() {
     baca(19.2, -16.0, 0.9, 0.8, cati(20.1, -16) - 0.3, 6.9); baca(20.1, -13.4, 1.0, 0.8, 3.9, 7.0); baca(UB + 0.03, -16.65, 0.62, 0.62, 3.4, 6.2); baca(UB + 0.05, -14.6, 0.5, 0.5, 4, 6.25); baca(17.6, -8.0, 0.55, 0.55, 4.4, 6.3); baca(2.95, -2.2, 0.65, 0.7, 3.9, 6.55); baca(4.9, -16.5, 0.6, 0.6, 3.4, 5.8); baca(1.9, -16.4, 0.6, 0.6, 3.4, 5.6);
     // Döşeme taşları
-    const F = Y("Dos"), kv = (u0, u1, d0, d1) => { const n = Math.ceil((d1 - d0) / 1.5); for (let i = 0; i < n; i++) { const a = d0 + ((d1 - d0) * i) / n, b = d0 + ((d1 - d0) * (i + 1)) / n; F.dort(M(u0, zem(a) + 0.01, a), M(u0, zem(b) + 0.01, b), M(u1, zem(b) + 0.01, b), M(u1, zem(a) + 0.01, a), [u0, a, u0, b, u1, b, u1, a].map((v) => v / 4.4), [0.7, 0.68, 0.65]); } }; kv(-3, L + 3, 0, 17); kv(-3, L + 3, -B - 4, -B); kv(-3, 0, -B, 0); kv(L, L + 3, -B, 0);
+    const F = Y("Dos"), kv = (u0, u1, d0, d1) => { const n = Math.ceil((d1 - d0) / 1.5); for (let i = 0; i < n; i++) { const a = d0 + ((d1 - d0) * i) / n, b = d0 + ((d1 - d0) * (i + 1)) / n; F.dort(M(u0, zem(a) + 0.01, a), M(u0, zem(b) + 0.01, b), M(u1, zem(b) + 0.01, b), M(u1, zem(a) + 0.01, a), [u0, a, u0, b, u1, b, u1, a].map((v) => v / 4.4), [0.52, 0.52, 0.52]); } }; kv(-3, L + 3, 0, 17); kv(-3, L + 3, -B - 4, -B); kv(-3, 0, -B, 0); kv(L, L + 3, -B, 0);
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return u > -4 && u < L + 5 && d > -B - 6.5 && d < 18; }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return u > -5 && u < L + 7 && d > -B - 7 && d < 34; }; aralikAc(S, o, bos);
     // Fotoğraflarda görünmeyen bahçe duvarı yapının önünde kesilir
     if (S.v?.duvar) S.v = { ...S.v, duvar: S.v.duvar.flatMap(([c, H, q]) => { const G = [[]]; const ek = (x, y) => { { const [u, d] = ters(x, y); if (u > -8 && u < L + 8 && d > -B - 6.5 && d < 34) { if (G[G.length - 1].length) G.push([]); } else G[G.length - 1].push(x, y); } }; for (let i = 0; i + 3 < q.length; i += 2) { const n = Math.max(1, Math.ceil(Math.hypot(q[i + 2] - q[i], q[i + 3] - q[i + 1]) / 1.5)); for (let j = 0; j < n; j++) ek(q[i] + ((q[i + 2] - q[i]) * j) / n, q[i + 1] + ((q[i + 3] - q[i + 1]) * j) / n); } ek(q[q.length - 2], q[q.length - 1]); return G.filter((g) => g.length > 3).map((g) => [c, H, g]); }) };
-    if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); duvarlar(); ustyapi(); minare(); cevre(); };
+    if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); duvarlar(); ustyapi(); minare(); cevre(); cevre30Yap(); };
+  function cevre30Yap() { // 30. tur: fotoğraftaki çevre
+    const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
+    cevre30(S, K30, { agac: [["karacam", -4.6, 3.4, 1.15], ["karacam", -6.5, -3, 1.1], ["ihlamur", -7.5, -9, 1.0]] });
+  }
   return o;
 }
