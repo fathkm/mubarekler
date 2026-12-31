@@ -11,6 +11,7 @@ import { PI, kar, yayN, yayF, kemerTas, profil, aralikAc } from "./cimcime-ortak
 import { hgMalzeme, R } from "./husamettin-gazi-doku.js";
 import * as THREE from "three";
 import { yasli } from "./bulut-c-yas.js";
+import { turler } from "./bulut-c-cevre.js";
 
 // Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
 const YAS = { hgTas: { tane: 0.25, liken: 0.15, iz: 0.35, lk: [0.33, 0.32, 0.28] }, hgDuz: { tane: 0.4, liken: 0.25, iz: 0.35, lk: [0.33, 0.32, 0.28] }, hgMermer: { tane: 0.3, liken: 0.2, iz: 0.3, lk: [0.33, 0.32, 0.28] } };
@@ -27,7 +28,7 @@ export function husamettinGazi(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < Q + 0.35 && b > -0.35 && b < 2 * Q + 0.4) return false; if (b > -4.0 && b <= 0 && !(a > -1.3 && a < 3.6)) return a > -7 && a < 7 ? false : undefined; return undefined; },
     dolu: [Dk(-Q, Q, 0, 2 * Q)], sil: (b) => { const [a, q] = ab(...b.m); return Math.abs(a) < 7 && q > -7 && q < 12; },
     alan: [["cim", Dk(-13, 13, -9.5, 15)], ["tasZ", Dk(-1.45, 7.6, -4.2, 0.4)], ["tasZ", Dk(-2.4, 9, -10.5, -4.9)]],
-    agac: [["cinar", ...P(-7.4, -1.6), 0.95], ["servi", ...P(-6.2, 3.2), 1], ["servi", ...P(-8.6, 6), 0.95], ["cam", ...P(9.8, 5), 0.95], ["servi", ...P(12.5, 1.5), 0.9], ["servi", ...P(11.5, 9), 0.95], ["cam", ...P(-3, 14), 0.9], ["servi", ...P(3.5, 14.5), 0.9]],
+    agac: [["cam", ...P(-7.4, -1.9), 1.15, "karacam"], ["cam", ...P(-10.4, 1.2), 1.2, "karacam"], ["servi", ...P(-6.2, 3.2), 1], ["servi", ...P(-8.6, 6), 0.95], ["cam", ...P(9.8, 5), 0.95], ["servi", ...P(12.5, 1.5), 0.9], ["servi", ...P(11.5, 9), 0.95], ["cam", ...P(-3, 14), 0.9], ["servi", ...P(3.5, 14.5), 0.9], ],
     bakis: { u: [-n0[0], -n0[1]], e: 0.1, d: 17 }, yuru: [...P(0.6, -9), ...P(0.4, -2.2)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 0.1 : 0.26; Object.assign(o.bakis, { u: [e0[0] * s - n0[0], e0[1] * s - n0[1]], e: dik ? 0.12 : 0.1, d: dik ? 24 : 17 }); }; o.bakisSec();
@@ -115,6 +116,6 @@ export function husamettinGazi(S) {
     { const V = (u, h, z = 0) => W(4.9 + u * 0.97 + z * 0.24, -3.35 + u * 0.22 - z * 0.97 + (h - 0.1) * 0.35, h); kutu2(V, -0.95, 0.95, 0.28, 1.0, -0.05, 0, R.mermer[2]); pano("hgTabela", V, D4(-0.93, 0.93, 0.3, 0.98), 0.004, [1, 1, 1], (u, h) => [(u + 0.93) / 1.86, (h - 0.3) / 0.68]); for (const s of [-0.7, 0.7]) S.kutu("hgDuz", P(4.9 + s, -3.02 + s * 0.22), e0, g - 0.1, 0.12, 0.1, 0.5, R.mermer[3]); }
   }
   function kutu2(V, u0, u1, h0, h1, z0, z1, c) { const p = D4(u0, u1, h0, h1); pano("hgDuz", V, p, z1, c); pano("hgDuz", (u, h, z = 0) => V(-u, h, -z), D4(-u1, -u0, h0, h1), -z0, kar(c, 0.8)); yanlar("hgDuz", V, [...p, p[0]], z1, z0, kar(c, 0.85)); }
-  o.yap = () => { govde(); cevre(); };
+  o.yap = () => { turler(S, o); govde(); cevre(); };
   return o;
 }

@@ -8,6 +8,7 @@ import { yuz, sekilN, dortN } from "./bursa-ortak.js";
 import { D2, PI2, boslukN, kemerTasli, kirpiSacak, akinti, nem, yuzS, yaprakAt, obek } from "./hamza-bey-orgu.js";
 import { ssMalzeme, R, MD } from "./sari-saltuk-doku.js";
 import { yasli } from "./bulut-c-yas.js";
+import { turler } from "./bulut-c-cevre.js";
 
 // Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
 const YAS = { ssDuvar: { tane: 0.45, liken: 0.3, iz: 0.35, ton: [1.14, 1.07, 0.97], lk: [0.33, 0.32, 0.28] }, ssMoloz: { ton: [1.12, 1.02, 0.94], tane: 0.5, liken: 0.35, iz: 0.3, lk: [0.33, 0.32, 0.28] }, ssEski: { tane: 0.45, liken: 0.35, iz: 0.35, lk: [0.33, 0.32, 0.28] }, ssDuz: { tane: 0.35, liken: 0.25, iz: 0.3, lk: [0.33, 0.32, 0.28] }, ssMer: { tane: 0.35, liken: 0.25, iz: 0.3, lk: [0.33, 0.32, 0.28] } };
@@ -23,7 +24,7 @@ export function sariSaltuk(S) {
   const el = [["zeytin", 5.2, 1.7, 1.1], ["zeytin", 4.8, -4.5, 1.0], ["zeytin", -6, 2.5, 1.05], ["zeytin", -6.6, -3.7, 1.15], ["badem", 7.4, 6.4, 0.75], ["badem", -4.6, 6.2, 0.62], ["zeytin", -1, -8.5, 0.95], ["zeytin", -12, 5.5, 1.05], ["zeytin", -12.4, -0.5, 1.1], ["zeytin", 10.6, 4.5, 1.0], ["zeytin", 10.8, -1.5, 1.15], ["zeytin", 5.2, -10.7, 1.05], ["zeytin", -7, -10.1, 1.0], ["zeytin", -13.4, -7.1, 1.1], ["zeytin", 11.6, -8.1, 0.95], ["zeytin", 16.6, 1.3, 1.05], ["zeytin", 17.6, -5.1, 1.1], ["zeytin", -18.4, 2.9, 1.0], ["zeytin", -19.4, -4.1, 1.15], ["zeytin", -0.9, -15.6, 1.05], ["zeytin", 6.6, -17.1, 1.1], ["zeytin", -9.4, -17.1, 1.0], ["zeytin", 22.6, -1.1, 1.0], ["zeytin", -25.4, -0.1, 1.1]];
   const o = {
     merkez: C, yari: 3.4, on: [-ey, ex], tepe: 5.9, yayDar: [-8, 5], kamBos: (x, y) => { const q = Math.hypot(x - C[0], y - C[1]); return q > 6 && q < 20 ? Math.max(g, S.ham(x, y)) + 1.5 : undefined; }, vakit: "ogle", yer: (x, y, h) => (Math.hypot(x - C[0], y - C[1]) < 14 ? g - 0.02 + (h - g + 0.02) * Math.max(0, (Math.hypot(x - C[0], y - C[1]) - 9) / 5) : h), dolu: [kare(HY), ...[[-60, -22], [-22, GX[0] - 3.4], [GX[0] - 3.4, GX[0]], [GX[1], 18], [18, 58]].map(([a, b]) => sert(a, b))], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6,
-    alan: [], agac: [], yama: { m: [-0.4, 4.9], y: 18 }, bakis: { u: [Math.cos(75 * D2), Math.sin(75 * D2)], e: 0.27, d: 11.6 }, yuru: [-0.35, 3.7, ...C], icMalzeme: (...a) => yasli(ssMalzeme(...a), YAS)};
+    alan: [], agac: [["cinar", C[0] + 7.2, C[1] + 1.4, 1.35, "zeytin"], ["cinar", C[0] - 5.8, C[1] + 5.0, 1.3, "zeytin"], ["cinar", C[0] + 6.4, C[1] - 6.6, 1.2, "zeytin"], ["cinar", C[0] - 7.4, C[1] - 3.2, 1.2, "zeytin"]], yama: { m: [-0.4, 4.9], y: 18 }, bakis: { u: [Math.cos(75 * D2), Math.sin(75 * D2)], e: 0.27, d: 11.6 }, yuru: [-0.35, 3.7, ...C], icMalzeme: (...a) => yasli(ssMalzeme(...a), YAS)};
 o.insanOto = 0; o.insan = () => [[...K(-2.05, 4.0), S.h(...K(-2.05, 4.0)), K(0, 0), "dua", "amca"]];
   o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 17 : 11.6; }; // dar telefon ekranında yapının tamamı sığsın
   const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden
@@ -34,7 +35,7 @@ o.insanOto = 0; o.insan = () => [[...K(-2.05, 4.0), S.h(...K(-2.05, 4.0)), K(0, 
     { yol: [w(-5.2, -4.2, 1.8), w(-1.6, -7.4, 1.65)], bak: w(0.1, 0, 2.7), ad: "Taş ve tuğla örgü", yazi: "Ayaklarda bir sıra taşı tuğla sıraları izler. Kemerlerde taşlar tuğla demetleriyle dönüşümlü dizilmiştir. Saçak altını iki sıra testere dişi tuğla dolanır." },
     { yol: [ye(w(8, 4, 0)), ye(w(6.4, 7.6, 0))], bak: w(0, 0, 3.4), ad: "Zeytinlik içinde", yazi: "Kubbe yassı kiremitle örtülüdür. Türbe bugün zeytin ve meyve ağaçları arasında durur." }
   ];
-  o.yap = () => { ayikla(); turbe(); kabir(); duvar(); mezarlik(); ot(); };
+  o.yap = () => { turler(S, o); ayikla(); turbe(); kabir(); duvar(); mezarlik(); ot(); };
   const F_ = (a, b, z = g) => yuzS(S, yuz(S, a, b, z)), dv = (F, ad, sh, z, kal, c = B) => F.sek(ad, sh, z, kal, c, UV), kis = (c, k) => c.map((q) => q * k);
   function ayikla() { const es = S.serpistir; S.serpistir = function (b) { const d = es.call(this, b), dis = ([x, y]) => !(x > -28 && x < 28 && y > -21 && y < 24.4); for (const t of ["cinar", "servi", "cam"]) if (d.agac?.[t]) d.agac[t] = d.agac[t].filter((q) => dis(q) || (/cali|kaya/.test(q[3] || "") && Math.hypot(q[0] - C[0], q[1] - C[1]) > 5.5 && Math.abs(q[0] - C[0]) > 1.6 && q[1] < dvY(q[0]) - 2.3)); d.agac.cinar.push(...el.map(([t, x, y, s]) => [x, y, s, t])); if (d.lamba) d.lamba = d.lamba.filter(dis); return d; }; }
 

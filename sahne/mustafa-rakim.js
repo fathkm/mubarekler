@@ -11,6 +11,7 @@ import { orgu, dik, kemB, eskime, silmeCok, kubbe } from "./surici-orgu.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { D4, kapa, almasik, ahsapYuz, cali } from "./vezir-ortak.js";
 import { mrMalzeme, R } from "./mustafa-rakim-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 39.5, D = PI / 180, n0 = [Math.sin(AZ * D), Math.cos(AZ * D)], t0 = [-n0[1], n0[0]], OR = [1.73, -1.94], C0 = [-(t0[0] * OR[0] + n0[0] * OR[1]), -(t0[1] * OR[0] + n0[1] * OR[1])]; // haritadaki sınırın ortası (0, 0)'a gelsin
 const A0 = -1.87, A1 = 5.33, BP = 1.66, BA = -6.1, BK = -1.2, HK = 0.92, HS = 3.42, HC = 5.06, AK = 7.4; // sol uç, sağ uç, çıkma, arka, kapı düzlemi; kaide, kat silmesi, saçak kotları; kapı bölümünün sağ ucu
@@ -179,8 +180,10 @@ export function mustafaRakim(S) {
   }
   o.yap = () => {
     const bos = (x, y) => { const [a, b] = ab(x, y); return a > -11 && a < 19 && b > -9 && b < 24; }; aralikAc(S, o, bos); bosalt(S, o, [[-11, 19, -9, 24]]);
-    { const eski = S.serpistir; if (eski) S.serpistir = function (b) { const d = eski.call(this, b); d.agac.cinar = [...(d.agac.cinar || []), [...P(-4.1, 3.0), 0.9, "kavak"]]; return d; }; } // sokağın solundaki uzun kavak
+    { const eski = S.serpistir; if (eski) S.serpistir = function (b) { const d = eski.call(this, b); d.agac.cinar = [...(d.agac.cinar || [])]; return d; }; } // sokağın solundaki uzun kavak
     cephe(); cikma(); govde(); izler(); S.kutu("mrHarc", P(0.002, 0.002), t0, g, 0.024, 0.024, HC + 0.04, kar(R.harc, 0.72)); /* iç köşenin derzi */ kapi(); sagDuvar(); solDuvar(); ev(); sokak();
   };
+  // Sokağın solundaki sık yapraklı uzun kavak, dibindeki korkuluk; döşemedeki rögar kapağı ve bordür otları
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 522); agacKoy(S, [["cinar", P(-4.3, 3.0), 0.95, "kavak"], ["cinar", P(-4.15, 2.75), 0.86, "kavak"], ["cinar", P(-4.45, 2.8), 0.9, "kavak"], ["cinar", P(-4.2, 3.2), 0.8, "kavak"]]); A2.blok("duz", P(1.6, 5.2), t0, g + 0.004, 1.15, 0.8, 0.014, "#4a4742"); A2.blok("duz", P(1.6, 5.2), t0, g + 0.012, 1.02, 0.68, 0.01, "#35332f"); A2.yaprak(P, 260, (q) => [-3 + q() * 9, 0.5 + q() * 8], ["#b08a34", "#c9a548", "#8c6a2c", "#a8743a"], { boy: 0.05, z: g + 0.02 }); A2.otK(P, 60, (q) => [-0.6 + q() * 5.4, 0.12 + q() * 0.18], ["#5d7a35", "#8a8a4a"], { boy: [0.06, 0.2], z: g }); }; }
   return o;
 }

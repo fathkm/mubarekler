@@ -30,7 +30,7 @@ export function sehsuvarNuruosmaniye(S) {
     yari: 14, tepe: 13, icMalzeme: () => svMalzeme(S.cep), icKat: g, merkez: P(1.2, -2.5), hedefKay: [t0[0] * 4.6 - n0[0], t0[1] * 4.6 - n0[1]], bakisAyar: { u: 1.3, e: 0.05, d: 23.5, dik: { s: 1.35, e: 0.09, d: 23.5 } }, yayDar: [-14, 14],
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b < 0.4 && b > -16 && a > -46 && a < 22.4) return false; if (b >= 0.4 && b < 10 && a > -14 && a < 24) return true; return undefined; },
     dolu: [pol(TB), Q(-7.9, 8.6, -0.6, 0), pol([...KD, ...KA]), Q(8.9, 22.1, -3, 0.35), Q(-24, -10, -9, -1.6), Q(-46, -24, -9, -0.6), pol(EV)],
-    sil: (b) => (Math.hypot(b.m[0] + 0.6, b.m[1] + 3) < 8 && b.tur !== "cami") || Math.hypot(b.m[0] - 3.4, b.m[1] - 34.6) < 2.5, alan: [["tasZ", Q(-46, 22.4, -16, 3)]], agac: [["cinar", ...P(-5.6, 2.0), 1.75]], yuru: [...P(19, 9.5), ...P(2.1, 1.6)]
+    sil: (b) => (Math.hypot(b.m[0] + 0.6, b.m[1] + 3) < 8 && b.tur !== "cami") || Math.hypot(b.m[0] - 3.4, b.m[1] - 34.6) < 2.5, alan: [["andezitZ", Q(-46, 26, -16, 9.4)]], agac: [["cinar", ...P(-5.6, 2.0), 2.1]], yuru: [...P(19, 9.5), ...P(2.1, 1.6)]
   });
   o.ziyaret = () => [
     { yol: [V(22.5, 9.2, 1.7), V(19.5, 8.6, 1.7)], bak: V(0.5, -4.5, 6.4), ad: "Şehsuvar Vâlide Sultan Türbesi", yazi: "Nuruosmaniye Külliyesi’nde, sağdaki kütüphane ile soldaki hünkâr kasrının arasındadır. Kaynağa göre külliye 1749-1755 arasında yapıldı, mimarı Simeon Kalfa’dır. Şehsuvar Vâlide Sultan, III. Osman’ın annesidir; 1756’da vefat etti. Kütüphane, fotoğrafta görünen hâliyle çizildi." },

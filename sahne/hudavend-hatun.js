@@ -10,6 +10,7 @@ import { yaz, yum } from "./bursa-ortak.js";
 import { PI2, yon, duzM, tasDuvar, profil, yayN, ag, ot, gozenekDoku } from "./uc-kumbetler-orgu.js";
 import { oyma, bant, hat, kirp, dolu, daire, palmet, dal, dallar, seritTuval, goz, gozler, kusakYol } from "./hudavend-hatun-oyma.js";
 import { hhIcMalzeme, hhIc, hhCanli } from "./hudavend-hatun-ic.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const DR = Math.PI / 180, T_ = (L) => L.map((c) => renk(c)), T8 = Math.tan(22.5 * DR), T16 = Math.tan(11.25 * DR);
 export const HH = { C: [1.35, 5.4], A0: 104 * DR, R: 5.1, AP: 5.1 * Math.cos(22.5 * DR), A16: 4.97 * Math.cos(11.25 * DR), AK: 5.12, IC: 3.72, ZEM: -0.3, KAIDE: 1.15 };
@@ -222,5 +223,10 @@ export function hudavendHatun(S) {
     // Kaldırım kuşağı: iri küp taşlar
     const KP = T_(["#7d786a", "#6c685b", "#8b8475", "#666a52", "#767260"]); for (let j = 0; j < 9; j++) { const A = AK - 0.02 + j * 0.17 + 0.085, son = j === 8; for (let i = 0; i < 8; i++) { const M = duzM(C, A0 + i * 45 * DR, A, Z0), w = A * T8, N = Math.round((2 * w) / (son ? 0.8 : 0.15)); for (let k = 0; k < N; k++) { const u = -w + (2 * w * (k + 0.5)) / N, z = son ? kar(MER[1], 0.72 + r() * 0.08) : kar(KP[(r() * 5) | 0], 0.8 + r() * 0.35), p = -w + (2 * w * k) / N + 0.007, q = p + (2 * w) / N - 0.014, e = son ? 0.035 : 0.012 + r() * 0.018; if (i === 0 && Math.abs(u) < 1.75 && A < 6.2) continue; Y("hhKaldirim").dort(M(p, e, 0.078), M(q, e, 0.078), M(q, e, -0.078), M(p, e, -0.078), [p, 0, q, 0, q, 0.08, p, 0.08], z); } } }
   }
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Yolun iki yanındaki renkli çiçek tarhları, tarhın kenar taşı ve genç ağaçlar
+    const CC = ["#e8b32a", "#d9582b", "#e9dfc6"].map(A.renk); for (const s of [-1, 1]) { A.tarh(P(s * 5.6, 15.6), P(s * 5.6, 25), 1.5, { h: 0.26, sik: 90, by: 0.065, cicek: CC, co: 0.16 }); A.bordur([P(s * 4.75, 15.5), P(s * 4.75, 25)], { h: 0.1, w: 0.1, c: "#c4bfb4" }); A.cali(P(s * 7.6, 13.6), { R: 0.8, H: 1.1, n: 700, b: 0.07 }); }
+    A.fidan(P(9.2, 17.5), { H: 3.4, R: 0.9, n: 900 }); A.fidan(P(-9, 18.6), { H: 3.2, R: 0.85, n: 900 });
+  });
 }

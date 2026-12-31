@@ -12,6 +12,7 @@ import { sivN, sivF } from "./ahmed-gazi-becin-ortak.js";
 import { iz, kusak, egrelti, yapiYuz, yolBosalt, mukBaslik } from "./bulut-c-ortak.js";
 import { R, acMalzeme } from "./ahmed-cevad-doku.js";
 import { icKur, kafes, acCanli, F, OB } from "./ahmed-cevad-ic.js";
+import { sokakK } from "./cevre-k.js";
 
 const AZ = 324, D = PI / 180, n0 = [Math.sin(AZ * D), Math.cos(AZ * D)], C0 = n0.map((v) => v * -OB);
 const W0 = 2.55, B1 = -0.99, B0 = -6.09, HD = 4.78, PW = 1.433; // duvarın yarım eni, ön ve arka düzlemi, saçak altı; taç kapının yarım eni
@@ -22,7 +23,7 @@ const dolgun = (w, H, y, n) => Array.from({ length: n + 1 }, (_, i) => { const u
 export function ahmedCevad(S) {
   const X = eksen(S, C0, AZ, [9, 11], 0.06), { P, ab, W, g, hat, Q } = X, cep = !!S.cep, V = (a, b, h) => W(a, b, h);
   const o = sahneO(S, X, {
-    yari: 5, tepe: 6.6, vakit: "aksam", icMalzeme: () => acMalzeme(cep), icKat: g + F, icMerkez: P(0, OB), icCanli: (K, s) => acCanli(o, S, K, s), merkez: P(0, -2.4), hedefKay: [n0[0] * 1.6, n0[1] * 1.6], bakisAyar: { u: 0.1, e: 0.09, d: 9.6, dik: { s: 0.05, e: 0.1, d: 13 } }, yayDar: [-8, 8], yama: { m: P(0, 3), y: 16 },
+    yari: 5, tepe: 6.6, vakit: "ogle", icMalzeme: () => acMalzeme(cep), icKat: g + F, icMerkez: P(0, OB), icCanli: (K, s) => acCanli(o, S, K, s), merkez: P(0, -2.4), hedefKay: [n0[0] * 1.6, n0[1] * 1.6], bakisAyar: { u: 0.1, e: 0.09, d: 9.6, dik: { s: 0.05, e: 0.1, d: 13 } }, yayDar: [-8, 8], yama: { m: P(0, 3), y: 16 },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < 1.7 && b > -0.9 && b < 0.5) return false; if (Math.abs(a) < 2.9 && b <= -0.8 && b > -6.5) return false; if (a < -3.8 && b < 4 && b > -20) return false; if (a > 2.6 && b < -1.2 && b > -20 && a < 14) return false; if (Math.abs(a) < 9 && b < 12 && b > -8) return true; return undefined; },
     dolu: [Q(-W0, W0, B0, B1), Q(-1.5, 1.5, -1, 0.05), Q(-14, -5.8, -17, -2.5), Q(-0.4, 14, -19, -9)], sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(...b.m) < 7 || (a > -26 && a < 17 && c > -48 && c < 11); },
     alan: [["tasZ", Q(-8, 10, -9, 9.5)]], agac: [], yuru: [...P(0.6, 6), ...P(0, 1.2)]
@@ -103,5 +104,7 @@ export function ahmedCevad(S) {
     for (let i = 0; i < (cep ? 30 : 120); i++) { const s = r() < 0.5 ? -1 : 1; if (r() < 0.7) ot(Y("Ot"), V(s * (2.74 + r() * 0.05), -0.9 - r() * 4, 0), 0.05 + r() ** 2 * 0.12, r, R.ot, 4); }
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -15 && a < 15 && b > -20 && b < 13; }; aralikAc(S, o, bos); bosalt(S, o, [[-15, 15, -20, 13]]); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 6 && b > -8 && b < 10; }); duvar(); tac(); cevre(); icKur(S, o, T); };
+  // Fotoğrafta basamakların iki yanında, taş döşemenin üstünde görülen kuru yapraklar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 523); A2.yaprak(P, 170, (q) => [-3.6 + q() * 7.2, 0.9 + q() * 4.6], ["#b08a34", "#c9a548", "#8c6a2c", "#a8743a"], { boy: 0.05, z: g + 0.01 }); }; }
   return o;
 }

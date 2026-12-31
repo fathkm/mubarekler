@@ -13,6 +13,7 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { kursunCiz, kursunKubbe } from "./hamza-bey-orgu.js";
 import { bcMalzeme, inceTas, iz, molozT, plakaT, yolBosalt, yaprakKume, seritOt, dqYap, kabaYap } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = 350, G = 8.42, D = 6.94, H = 2.92, MN = [1.0, -4.2], MR = 1.11, AL = -2.9;
 // Tuğla örgü: ince yatık tuğlalar, derin yatay derz (yükseklik haritası için gri eşi)
@@ -31,7 +32,7 @@ export function arapBaba(S) {
     yari: 6, tepe: 5.9, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(-3, -3), hedefKay: [0, 0], bakisAyar: { u: 0.6, e: 0.2, d: 16.5, dik: { s: 0.56, e: 0.15, d: 23 } }, yayDar: [-6, 4], yama: { m: P(-1, 1), y: 17 },
     yer: (x, y, h) => { const [a, b] = ab(x, y); return g + yerH(a, b, h); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -G - 0.3 && a < 0.3 && b < 0.3 && b > -D - 0.3) return false; if (Math.hypot(a - MN[0], b - MN[1]) < MR + 0.35) return false; if (ici(AV, a, b)) return a > 0.3 && b < 1.2 && b > -7.5 && a < 8; if (b < 4.8 && b > -9 && a < 7 && a > -11) return false; return undefined; },
-    dolu: [], sil: (z) => { const m = z.m || [99, 99], [a, b] = ab(...m); return a > -12 && a < 12 && b > -14 && b < 5; }, alan: [], agac: [], yuru: [...P(5, 10), ...P(12, 14)]
+    dolu: [], sil: (z) => { const m = z.m || [99, 99], [a, b] = ab(...m); return a > -12 && a < 12 && b > -14 && b < 5; }, alan: [], agac: [["cinar", ...P(3.4, -11.5), 1.2, "mese"], ["cinar", ...P(7, -13), 1.2, "mese"]], yuru: [...P(5, 10), ...P(12, 14)]
   });
   o.alttan = 1; o.insan = () => [];
   o.ziyaret = () => [
@@ -106,6 +107,6 @@ export function arapBaba(S) {
     for (const [a, b, n] of [[1.2, 4.1, 26], [-1.2, 4.3, 18], [5.2, 2.9, 12], [-2.6, 7.6, 14]]) { yaprakKume(S, "arYap", V, [a, b + 0.16, -0.42], 0.26, 0.24, n * 8, YE, 0.045, r, {}); seritOt(S, "arYap", V, [a, b + 0.14, -0.62], 0.3, n, YE, r, { w: 0.008 }); }
     for (let i = 0; i < 24; i++) { const a = lr(-1.4, 9, r()), b = a < 2.6 ? 4.06 : lr(4.5, -0.9, (a - 2.95) / 6.65) + 0.05; seritOt(S, "arYap", V, [a, b, yerH(a, b + 0.2, g)], 0.1 + r() * 0.14, 8, YE, r, { w: 0.005, yat: 0.8, m: 3 }); }
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 12 && b > -11 && b < 20; }; aralikAc(S, o, bos); bosalt(S, o, [[-10, 11, -9, 5]]); ayikla(S, o, (x, y) => !bos(x, y)); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return a > -9.5 && a < 11 && b > -9 && b < 18; }, { ot: 1 }); govde(); ortu(); minare(); cevre(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 12 && b > -11 && b < 20; }; aralikAc(S, o, bos); bosalt(S, o, [[-10, 11, -9, 5]]); ayikla(S, o, (x, y) => !bos(x, y)); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return a > -9.5 && a < 11 && b > -9 && b < 18; }, { ot: 1 }); govde(); ortu(); minare(); cevre(); };
   return o;
 }

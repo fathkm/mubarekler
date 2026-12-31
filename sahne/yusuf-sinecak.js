@@ -11,6 +11,7 @@ import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { otlar, calilik } from "./sekiz-ortak.js";
 import { catlak } from "./bulut-d-ortak.js";
 import { ysMalzeme, R } from "./yusuf-sinecak-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 225, C0 = [2.4, -0.2], ZE = 2.05, SL = -8.6, SG = 4.6, B0 = 0.6, us = (a) => 1.665 + 0.052 * a, DI = [0, -1.04, -2.03, -3.12], DER = -3.87; // hazire zemini, duvarın iki ucu, ön yüzü, tuğla başlangıcı, direkler, derinlik
 export function yusufSinecak(S) {
@@ -19,7 +20,7 @@ export function yusufSinecak(S) {
     merkez: P(-1.3, 1), yari: 5, tepe: 5.4, vakit: "ogle", icKat: g, icMalzeme: () => ysMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: 0.32, e: -0.02, d: 6.6, dik: { s: 0.1, e: 0.0, d: 10 } }, yayDar: [-8, 5],
     yer: (x, y, z) => { const [a, b] = ab(x, y), u = b > -5.5 ? Math.max(SL - 5 - a, a - SG - 5, b - 8, 0) / 8 : Math.max(SL - a, a - SG, -13 - b, 0) / 5, k = Math.min(1, u), h = b > -5.5 ? g : g + ZE - 0.15; return h * (1 - k) + z * k; },
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > SL - 1 && a < SG + 1 && b > -13 && b < 0.9 ? false : undefined; },
-    dolu: [X.pol([[SL, -12], [SG, -12], [SG, B0], [SL, B0]])], sil: () => false, alan: [], agac: [["cinar", ...P(-10.5, -5), 0.9], ["cinar", ...P(5.8, -5.5), 0.85], ["servi", ...P(-5.8, -13.5), 1.1], ["cam", ...P(1.5, -15), 1.1], ["cinar", ...P(-2.5, -15.5), 1.1], ["cinar", ...P(-7, -14.5), 1.1], ["cinar", ...P(-10.5, -10), 1.05], ["cinar", ...P(4.5, -11), 1.1], ["servi", ...P(3, -14), 1.2]], yuru: [...P(-2, 3), ...P(2, 3)]
+    dolu: [X.pol([[SL, -12], [SG, -12], [SG, B0], [SL, B0]])], sil: () => false, alan: [], agac: [["servi", ...P(-5.8, -13.5), 1.1], ["cam", ...P(1.5, -15), 1.1], ["servi", ...P(3, -14), 1.2]], yuru: [...P(-2, 3), ...P(2, 3)]
   });
   o.ziyaret = () => [
     { yol: [W(3.4, 6.2, 1.6), W(1.6, 4.6, 1.6)], bak: W(-1.0, 0, 3.0), ad: "Sütlüce’deki kabir", yazi: "Mevlevî şairi Yûsuf Sîneçak 1546’da Sütlüce’de vefat etti. Kabri sokaktan yüksekteki hazirede, yeşil demir parmaklığın içindedir; parmaklığın ortasından iki gövdeli bir ağaç yükselir." },
@@ -75,5 +76,7 @@ export function yusufSinecak(S) {
       const C = X.hat([A1 + 0.02, b0 + 0.25], [A1 + 0.02, b1 - 0.2]); kutu("ysTas", C, C.l / 2, ZE - 0.2, C.l, H - ZE + 0.3, -0.35, 0.05, R.beyaz); kutu("ysTas", C, C.l / 2, H - 0.25, C.l + 0.3, 0.16, -0.4, 0.2, R.beyaz); kutu("ysTas", C, C.l / 2, H + 0.05, C.l + 0.36, 0.14, -0.4, 0.26, R.beyaz); const V = [[0, H + 0.19], [C.l, H + 0.19], [C.l / 2, H + 1.55]]; pano("ysTas", C, V, 0.12, R.beyaz, (u, h) => [u / 1.4, h / 1.4]); yanlar("ysTas", C, kapa(V), 0.2, -0.3, R.beyaz); pano("ysTas", (u, h, d) => C(C.l - u, h, -0.3 - (d || 0)), V, 0, R.beyaz, (u, h) => [u / 1.4, h / 1.4]); for (const u of [0.25, C.l - 0.25]) kutu("ysTas", C, u, ZE - 0.1, 0.45, H - ZE - 0.1, 0.05, 0.14, R.beyaz); }
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > SL - 1 && a < SG + 1 && b > -12.5 && b < 7; }; aralikAc(S, o, bos); bosalt(S, o, [[SL - 0.5, SG + 0.5, -12.5, 7]]); duvar(); parmaklik(); agac(); cevre(); };
+  // Kafesin üstünü örten koyu yapraklı yaşlı ağaçlar ve dibindeki çalılık
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 532); agacKoy(S, [["cinar", P(-10.5, -5), 1.0, "ihlamur"], ["cinar", P(5.8, -5.5), 1.05, "ihlamur"], ["cinar", P(-7, -11.5), 1.25, "ihlamur"], ["cinar", P(4.5, -11), 1.2, "ihlamur"], ["cinar", P(-2.5, -13.5), 1.3, "ihlamur"], ["cinar", P(-10.5, -10), 1.15, "ihlamur"]]); }; }
   return o;
 }

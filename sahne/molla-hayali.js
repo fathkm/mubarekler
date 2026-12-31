@@ -19,6 +19,7 @@ import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
 import { molozTakim, kemerP } from "./bulut-k-moloz.js";
 import { kis, dg, UV, dikMi, yeriAc } from "./bulut-k-kur.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = 163.65, O0 = [-9.95, -15.62], L = 3.33, B = 2.02, HR = 1.79, HH = 1.6, HM = 0.836, HL = 0.142, CU = 7.14, CD = -1.78, CW = 11.15, CB = 15.7, HB = 1.4, HE = 3.95;
 const zem = (u) => -0.88 - 0.055 * Math.max(-9, Math.min(20, u));
@@ -37,7 +38,7 @@ export function mollaHayali(S) {
   const o = {
     C: orta, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: orta, yari: 3.4, on: yonV(AZ), tepe: 3.35, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => yasli(malz(cep), YAS), yama: { m: Q(4, 0), y: 24 }, yayDar: [-4, 4], yer: yerH,
     serbest: (x, y) => { const [u, d] = ters(x, y); return cami(u, d, 0.3) || kabir(u, d, 0.25) || (u > L + 0.3 && u < 19 && Math.abs(d - 0.32) < 0.25) ? false : undefined; }, dolu: [[Q(-0.4, 0.45), Q(L + 0.4, 0.45), Q(L + 0.4, -B - 0.4), Q(-0.4, -B - 0.4)], [Q(CU, CD), Q(CU + CW, CD), Q(CU + CW, CD - CB), Q(CU, CD - CB)]],
-    alan: [["asfalt", [Q(-14, 0.5), Q(20, 0.5), Q(20, 6), Q(-14, 6)]], ["andezitZ", [Q(-3, 0.3), Q(CU, 0.3), Q(CU, -9), Q(-3, -9)]]], agac: [["cam", ...Q(2.6, -6.4), 1.1]], sil: (b) => { const [u, d] = ters(b.m[0], b.m[1]); return cami(u, d); }, yuru: [...Q(-2, 3), ...Q(8, 3.4)]
+    alan: [["asfalt", [Q(-14, 0.5), Q(20, 0.5), Q(20, 6), Q(-14, 6)]], ["andezitZ", [Q(-3, 0.3), Q(CU, 0.3), Q(CU, -9), Q(-3, -9)]]], agac: [["cam", ...Q(2.6, -6.4), 1.35, "karacam"], ["cam", ...Q(7.4, -8.6), 1.2, "karacam"]], sil: (b) => { const [u, d] = ters(b.m[0], b.m[1]); return cami(u, d); }, yuru: [...Q(-2, 3), ...Q(8, 3.4)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + (k ? 26 : 30)), e: 0.0, d: k ? 12.5 : 8.4 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -47,7 +48,7 @@ export function mollaHayali(S) {
   ];
   o.insan = () => [];
   const T = takim(S, "mhy", { r, L: R.tas, dz: R.harc }), { Y, pano, yanlar, sec } = T, A = almasik(S, T, { tas: R.tas, tugla: R.tugla, harc: R.harc }), { bx } = A, X = molozTakim(S, T, { on: "mhy" }), Z = mezarTakim(S, "mhy", M, T);
-  o.yap = () => { yeriAc(S, o, { bos: (x, y) => { const [u, d] = ters(x, y); return kabir(u, d, 0.1) || cami(u, d, 0.2); }, agacsiz: (x, y) => { const [u, d] = ters(x, y); return cami(u, d, 1) || (u > -9 && u < 20 && d > -5 && d < 13); } }); seki(); sebeke(); mezar(); camiYap(); citYap(); };
+  o.yap = () => { turler(S, o); yeriAc(S, o, { bos: (x, y) => { const [u, d] = ters(x, y); return kabir(u, d, 0.1) || cami(u, d, 0.2); }, agacsiz: (x, y) => { const [u, d] = ters(x, y); return cami(u, d, 1) || (u > -9 && u < 20 && d > -5 && d < 13); } }); seki(); sebeke(); mezar(); camiYap(); citYap(); };
   const KS = [[0, 0], [L, 0], [L, -B], [0, -B]], kn = cep ? 5 : 8;
   function seki() {
     const e = 0.17, P = [[-e, e], [L + e, e], [L + e, -B - e], [-e, -B - e]], c = R.mer; Z.blok("Beton", -0.3, L + 0.34, -B - 0.34, 0.5, -0.9, -0.87, R.taban); for (let i = 0; i < 4; i++) { const N = yuzN(M, P[i], P[(i + 1) % 4]), l = N.l, uz = i % 2 === 0;

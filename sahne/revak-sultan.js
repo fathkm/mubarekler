@@ -11,6 +11,7 @@ import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { D4 } from "./vezir-ortak.js";
 import { kutuK, kemerS } from "./bulut-b9-ortak.js";
 import { rvkMalzeme, R, ALT, UST } from "./revak-sultan-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 314.5, E = 4.2, DR = 9.0, A = 2.25, C = E - A, H0 = 3.7, H1 = 5.15, HA = 4.55, HS = 6.2, NW = 2.06, NH = 2.35, NT = 4.42, ND = 0.32;
 export function revakSultan(S) {
@@ -50,5 +51,10 @@ export function revakSultan(S) {
   // Kapı önündeki çıplak toprak; kenarı çimene düzensiz karışır
   function zemin() { const n = 40, P = Array.from({ length: n }, (_, i) => { const f = (i / n) * PI * 2, k = 1 + 0.08 * Math.sin(f * 5) + 0.06 * Math.sin(f * 9 + 1); return [Math.cos(f) * 6.4 * k, 3.4 + Math.sin(f) * 3.7 * k]; }), Y = S.b("rvkToprak"); for (let i = 0; i < n; i++) { const p = P[i], q = P[(i + 1) % n], w = (u, d) => I(u, d, 0.02); Y.dort(w(0, 3.4), w(...q), w((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), w(...p), [0, 0, q[0] / 2, q[1] / 2, (p[0] + q[0]) / 4, (p[1] + q[1]) / 4, p[0] / 2, p[1] / 2], R.toprak); } }
   o.yap = () => { govde(); ortu(); zemin(); agacEkle(S, [["servi", ...PP(-6.4, -3.4), 1.25], ["ihlamur", ...PP(-8.2, 0.6), 0.75], ["ihlamur", ...PP(8.4, -6.5), 0.9]]); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Kuru toprak ve dökük yaprak, iki yanda moloz taş duvar, sağda palmiye, solda gür ağaç
+    A.dokuk([-3, 6.6], 5, 420); A.palmiye([-9.0, 0.9], 4.3); A.fidan([3.3, 6.4], { H: 5.2, R: 2.0, n: 3400, b: 0.11, K: ["#7d8a33", "#6b7a2e", "#94973c", "#59692b"].map(A.renk) });
+    A.duvar([[-6.4, -0.6], [-11.5, -3.6]], { h: 0.85, w: 0.45, c: "#a3957c", ust: "#aa9d84" }); A.duvar([[3.4, 4.4], [8.6, 7.6]], { h: 0.85, w: 0.45, c: "#a3957c", ust: "#aa9d84" });
+  });
 }

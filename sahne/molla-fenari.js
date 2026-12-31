@@ -3,6 +3,7 @@
 // Var olan: kafesli kabir, hazire duvarı ve taşları, ahşap kapılı beyaz yapı, yeşil parmaklık, defne, altıgen şadırvan, sedir, banklar, musalla, arkadaki setler, caminin doğu duvarı.
 // Tahmin: panoramanın dışında kalan güney yanı, yapıların arka yüzleri, caminin çatısı ve öteki yüzleri, minarenin üst bölümü (yalnız gövdesinin bir parçası görünüyor). Taşların yazısı okunamadığı için boş.
 // Yerel eksen: (0, 0) kabrin ön kenarı; a kuzeye (cami duvarı boyunca), b doğuya (avluya).
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -124,5 +125,5 @@ export function mollaFenari(S) {
     const C = P(8.05, -5.2), q = 0.78; S.torna("mfCami", C, [[q * 1.35, g - 2], [q * 1.35, g + 3.4], [q, g + 4.6], [q, g + 11.2], [q * 1.2, g + 11.6], [q * 1.45, g + 12.1], [q * 1.45, g + 12.2], [0.001, g + 12.21]], 16, R.yuz, 0.42, 0.62); S.torna("mfEski", C, [[q * 1.48, g + 12.15], [q * 1.48, g + 13.0], [q * 1.4, g + 13.0], [q * 1.4, g + 12.15]], 16, R.beton, 1, 1); S.torna("mfCami", C, [[q * 0.78, g + 12.1], [q * 0.78, g + 14.4], [0.001, g + 14.41]], 16, R.yuz, 0.42, 0.62); S.torna("mfKursun", C, [[q * 0.9, g + 14.35], [q * 0.8, g + 14.5], [0.03, g + 17.2], [0.001, g + 17.25]], 16, R.kursun, 1, 1); S.torna("mfDemir", C, [[0.03, g + 17.1], [0.1, g + 17.35], [0.03, g + 17.5], [0.07, g + 17.62], [0.012, g + 17.75], [0.001, g + 18.05]], 10, R.pirinc, 1, 1);
   }
   o.yap = () => { zemin(); hazireDuvari(); kabir(); hazireIci(); beyazYapi(); tarh(); kuzeyYani(); sadirvan(); doguYani(); kenar(); cami(); bosalt(S, o, [[-6, 9, -14.5, 17]]); };
-  return o;
+  return cevre30(S, o, "molla-fenari");
 }

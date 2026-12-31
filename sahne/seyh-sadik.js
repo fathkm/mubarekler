@@ -10,6 +10,7 @@ import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { otlar, calilik } from "./sekiz-ortak.js";
 import { kirSer } from "./bulut-d-ortak.js";
 import { ssMalzeme, R } from "./seyh-sadik-doku.js";
+import { sokakK } from "./cevre-k.js";
 
 const AZ = 126, C0 = [10.72, -10.84], TC = [4.0, -13.9], TW = 2.08, TD = 4.6, DB = -1.0, TE = 1.51, KA = 0.21; // yön, köken, türbe yüzünün ortası, yarı eni, derinliği, dibi, saçağı, türbenin sokağa göre dönüklüğü (yarıçap ölçüsü)
 const L6 = [[7.0, -0.35], [29.2, 1.2], [30.6, -20], [8.2, -19]], zem = (b) => (b > -0.4 ? 0 : b < -9 ? DB : (DB * (-0.4 - b)) / 8.6);
@@ -90,5 +91,7 @@ export function seyhSadik(S) {
     otlar(S, o, "ss", cep ? 150 : 460, (q) => [q() ** 0.8 * 2.6 - 0.3, 0.04 + q() * 0.22, 0], R.sarmasik, { boy: [0.05, 0.2] }); for (const [a, q] of [[0.25, 0.26], [0.65, 0.2], [1.5, 0.2]]) calilik(S, "ss", P(a, 0.2), g, { R: q, H: 0.26, n: cep ? 60 : 200, L: R.sarmasik, r, boy: 0.045 });
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 31 && b > -30 && b < 8; }; aralikAc(S, o, bos); bosalt(S, o, [[-13, 31, -22, 8]]); parmaklik(); bahce(); turbe(); agaclar(); apartmanlar(); sokak(); };
+  // Soldaki apartmanın duvarındaki klima dış birimi
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 534); { const a = P(0, 0), b = P(-1, 0); let u = [b[0] - a[0], b[1] - a[1]]; const d = P(0, 1), v = [d[0] - a[0], d[1] - a[1]]; if (u[1] * v[0] - u[0] * v[1] < 0) u = [-u[0], -u[1]]; A2.klima(P(-1.35, 0.22), u, g + 3.5); const T0 = [[-0.95, 3.6], [-0.5, 3.3], [-0.3, 2.9], [-0.42, 2.1], [-0.26, 1.3], [-0.38, 0.75]], T1 = [[-1.0, 3.6], [-0.36, 3.4], [-0.26, 2.6], [-0.4, 1.9], [-0.3, 0.95]]; for (const T of [T0, T1]) for (let i = 1; i < T.length; i++) A2.kiris([...P(T[i - 1][0], 0.07), g + T[i - 1][1]], [...P(T[i][0], 0.07), g + T[i][1]], 0.018, "#1b1c1e"); } }; }
   return o;
 }

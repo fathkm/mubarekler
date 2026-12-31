@@ -31,10 +31,10 @@ const TS = T_(["#b9a18f", "#b19a88", "#c1a896", "#ac9583", "#c6b09c", "#b69e8b"]
 export function bekarSultan(S) {
   const X = eksen(S, [0, 0], 295, [0, 0], 1.3), { P, ab, W: V, g, hat } = X, cep = !!S.cep, RA = 10;
   const o = sahneO(S, X, {
-    yari: 5, tepe: 17.4, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: -0.3, e: 0.02, d: 31, dik: { s: -0.3, e: 0.02, d: 35 } }, yayDar: [-8, 6], yama: { m: P(0, 0), y: 16 },
+    yari: 5, tepe: 17.4, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: -0.3, e: 0.02, d: 24, dik: { s: -0.3, e: 0.02, d: 35 } }, yayDar: [-8, 6], yama: { m: P(0, 0), y: 16 },
     yer: (x, y, h) => { const q = Math.hypot(...ab(x, y)), t = Math.max(0, Math.min(1, (q - RA) / 7)); return lr(g + HZ - 0.03, h, t * t * (3 - 2 * t)); },
     serbest: (x, y) => { const [a, b] = ab(x, y), R = Math.max(Math.abs(a), Math.abs(b), (Math.abs(a) + Math.abs(b)) * 0.7071); if (R < 3.35 || (Math.abs(a - DO) < 0.36 && b > 0 && b < 6.6)) return true; if (Math.abs(a) < 4.3 && b > -4.5 && b < 4.6) return false; return undefined; },
-    dolu: [Array.from({ length: 8 }, (_, k) => { const f = (k + 0.5) * PI / 4, q = A / Math.cos(PI / 8); return P(q * Math.sin(f), q * Math.cos(f)); }).reverse()], sil: (z) => Math.hypot(...(z.m || [99, 99])) < 7, alan: [], agac: [], yuru: [...P(6, 9), ...P(-6, 9)]
+    dolu: [Array.from({ length: 8 }, (_, k) => { const f = (k + 0.5) * PI / 4, q = A / Math.cos(PI / 8); return P(q * Math.sin(f), q * Math.cos(f)); }).reverse()], sil: (z) => Math.hypot(...(z.m || [99, 99])) < 7, alan: [["cim", Array.from({ length: 28 }, (_, i) => P(46 * Math.cos((i / 28) * 2 * PI), 46 * Math.sin((i / 28) * 2 * PI)))]], agac: [], yuru: [...P(6, 9), ...P(-6, 9)]
   });
   o.alttan = 1; o.insan = () => []; o.kamBos = (x, y) => { const [a, b] = ab(x, y); return Math.max(Math.abs(a), Math.abs(b), (Math.abs(a) + Math.abs(b)) * 0.7071) < 3.55 ? g + FZ + 1 : undefined; };
   o.ziyaret = () => [

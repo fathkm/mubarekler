@@ -9,6 +9,7 @@ import { eksen, sahneO, bosalt, takimla, yaprakla } from "./sahabe-ortak.js";
 import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { otlar, calilik } from "./sekiz-ortak.js";
 import { hsMalzeme, R } from "./hattat-sami-doku.js";
+import { sokakK } from "./cevre-k.js";
 
 const AZ = 331, C0 = [12, -4], HB = 0.3, KA = 0.17;
 export function hattatSami(S) {
@@ -16,7 +17,7 @@ export function hattatSami(S) {
   const o = sahneO(S, X, {
     merkez: P(0, 0), yari: 3.2, tepe: 3.1, vakit: "ogle", icKat: g, icMalzeme: () => hsMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: 0.06, e: 0.05, d: 5.7, dik: { s: 0.05, e: 0.06, d: 7 } }, yayDar: [-6, 6],
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > -2.6 && a < 5 && b > -5.4 && b < 1.1 ? false : undefined; },
-    dolu: [X.pol([[-1.6, -3.8], [1.7, -3.8], [1.7, 0.6], [-1.6, 0.6]])], sil: () => false, alan: [], agac: [["servi", ...P(-3.6, -9.5), 1.15], ["servi", ...P(-1.2, -13), 1.2], ["servi", ...P(0.9, -15), 1.1], ["servi", ...P(3.9, -13), 1.25]], yuru: [...P(-1, 4), ...P(1.5, 4)]
+    dolu: [X.pol([[-1.6, -3.8], [1.7, -3.8], [1.7, 0.6], [-1.6, 0.6]])], sil: () => false, alan: [], agac: [["servi", ...P(-3.6, -9.5), 1.15], ["servi", ...P(-1.2, -13), 1.2], ["servi", ...P(0.9, -15), 1.1], ["servi", ...P(3.9, -13), 1.25], ["servi", ...P(-4.6, -11.4), 1.3], ["servi", ...P(-6.4, -14), 1.35], ["servi", ...P(-2.4, -10.6), 1.25], ["servi", ...P(6.4, -12), 1.3], ["servi", ...P(2.2, -11.6), 1.2]], yuru: [...P(-1, 4), ...P(1.5, 4)]
   });
   o.ziyaret = () => [
     { yol: [W(0.9, 5.2, 1.55), W(0.2, 3.6, 1.5)], bak: W(0, 0, 1.45), ad: "Hattat Sami Efendi’nin kabri", yazi: "Celî yazının büyük ustası İsmail Hakkı Sami Efendi 1912’de vefat etti ve Fatih Camii haziresine defnedildi. Haziredeki yeri burada yaklaşıktır." },
@@ -67,9 +68,11 @@ export function hattatSami(S) {
     // Solda yolu ayıran alçak parmaklık
     { const F = X.hat([-3.1, -6.6], [-2.75, 0.35]), top = 1.3; for (const h of [0.12, top - 0.16]) dm(F(0, h, 0), F(F.l, h, 0), 0.011, R.gri, 5); for (let u = 0; u <= F.l; u += 0.17) { dm(F(u, 0, 0), F(u, top - 0.03, 0), 0.0085, R.gri, 5); const p = F(u, 0, 0); S.torna("hsDemir", [p[0], p[1]], [[0.008, g + top - 0.05], [0.017, g + top - 0.02], [0.008, g + top + 0.01], [0.014, g + top + 0.03], [0.002, g + top + 0.1]], 6, R.gri, 1, 1); } }
     { const K = [[-5.2, 3.5], [-3.3, 3.5], [-3.55, -8], [-5.2, -8]]; Y("Koyu").dort(...K.map(([a, b]) => W(a, b, 0.03)), K.flatMap(([a, b]) => [a / 1.4, b / 1.4]), R.yol); }
-    otlar(S, o, "hs", cep ? 250 : 1000, (q) => [-2.7 + q() * 0.6, -5 + q() * 6.2, 0], R.ot, { boy: [0.05, 0.22] }); otlar(S, o, "hs", cep ? 200 : 800, (q) => [-4 + q() * 8, 1.5 + q() * 3.4, 0], R.ot, { boy: [0.03, 0.12] });
+    otlar(S, o, "hs", cep ? 250 : 1000, (q) => [-2.7 + q() * 0.6, -5 + q() * 6.2, 0], R.ot, { boy: [0.05, 0.22] }); 
     for (const [a, b, q, h, L] of [[-2.5, -3.6, 0.6, 1.5, R.kizil], [-3.1, -5.2, 0.8, 1.9, R.kizil], [-2.0, -5.2, 0.7, 1.7, R.cali], [0.75, -3.6, 0.55, 1.5, R.cali], [1.0, -4.6, 0.6, 1.6, R.cali], [0.6, -2.6, 0.35, 1.1, R.cali], [-0.8, -5.2, 0.9, 1.0, R.cali], [0.3, -5.6, 0.8, 1.1, R.cali]]) calilik(S, "hs", P(a, b), g, { R: q, H: h, n: cep ? 260 : 900, L, r, boy: 0.06, koyu: 0.4 });
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -5.2 && a < 6.8 && b > -7.6 && b < 7.5; }; aralikAc(S, o, bos); bosalt(S, o, [[-5.2, 6.8, -7.6, 7.5]]); kaide(); taslar(); cevre(); };
+  // Kabrin önündeki koyu taş döşeme
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 531); A2.dose(P, [-3.2, 5.4, 1.06, 4.2], [0.9, 0.55], ["#4c4742", "#443f3b", "#55504a", "#494440"], { h: 0.012, z: g + 0.006 }); }; }
   return o;
 }

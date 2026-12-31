@@ -16,6 +16,7 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cali } from "./vezir-ortak.js";
 import { cepheM, sarmal } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
+import { sokakK, agacKoy, caliKoy } from "./cevre-k.js";
 
 const AZ = 242, U0 = -1.192, BOY = -3.1, KM = -0.596, KU = -0.6, KD = -1.5; // yön; sol dış kenar, ayak ucu, orta eksen; kabrin ortası
 const isit = (Q, k) => Q.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
@@ -89,5 +90,7 @@ export function haciOsmanAkfirat(S) {
     Z.ust("Toprak", -5.8, 4.8, -7.8, 4.8, 0.004, [1, 1.05, 0.9], 2); for (let i = 0; i < (cep ? 300 : 1300); i++) { const u = -5.6 + r() * 10.2, d = -7.6 + r() * 12.2; if (u > U0 - 0.15 && u < 1.35 && d > -4.6 && d < 0.65) continue; ot(Y("Ot"), M(u, 0, d), 0.05 + r() * 0.11, r, R.cim, 6); } void ag;
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -6 && u < 5 && d > -8.4 && d < 7; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); kabir(); cevre(); };
+  // Arkada yeni yapraklanan ince ağaçlar ve sık çalılık
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 526); for (const [u, d, h] of [[-2.6, -8.6, 8], [2.4, -8.8, 9]]) A2.kuruAgac(Q(u, d), h, { c: "#4a423a" }); agacKoy(S, [["cinar", Q(-4.8, -10.8), 0.5, "badem"], ["cinar", Q(3.8, -11), 0.5, "badem"]]); caliKoy(S, [[Q(-1.6, -7.2), 1.5], [Q(0.6, -7.8), 1.4], [Q(2.4, -7.4), 1.3], [Q(-3.4, -7.6), 1.5]]); }; }
   return o;
 }

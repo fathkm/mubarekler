@@ -13,8 +13,9 @@ import { tuval, rasgele, doku } from "./dokular.js";
 import { renk } from "./yapi.js";
 import { aMalzeme, iz, parke, dalBezeme, agacEkle } from "./bulut-a-ortak.js";
 import { mizrakli, cimen, G_, kabukT, govdeCiz } from "./bulut-a-hazire.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
-const R = { ust: renk("#d9d6cf"), kenar: renk("#b9b7b2"), kara: renk("#1d1f22"), toprak: renk("#5a4032"), dose: T_(["#7b7d80", "#6f7174", "#85878a", "#77797b"]), siva: renk("#dfdedb"), sivaK: renk("#a9a59d"), govde: renk("#e6dcd6"), dal: renk("#a89689"), tas: renk("#d3cec4"), top: renk("#c4beb6"), sari: renk("#e0bd84"), sariK: renk("#c98d58"), pas: renk("#6a4230"), direk: renk("#2c4a46"), kahve: renk("#3a2620"), kiremit: T_(["#8e4f40", "#a05a48", "#7c4437", "#a96a56"]), ahsap: T_(["#8f8579", "#a0968a", "#7f766b"]), beyaz: renk("#d9dcdc"), cinko: renk("#b4babd"), demir: renk("#23302e"), yap: T_(["#4a6b2f", "#5b7c39", "#3d5a28", "#6c8c45"]), kuru: T_(["#a3683a", "#c29a45", "#7d5230", "#b98640"]) };
+const R = { ust: renk("#d9d6cf"), kenar: renk("#b9b7b2"), kara: renk("#1d1f22"), toprak: renk("#5a4032"), dose: T_(["#858079", "#7b766f", "#8d8881", "#807b74"]), siva: renk("#dfdedb"), sivaK: renk("#a9a59d"), govde: renk("#b8a99c"), dal: renk("#a89689"), tas: renk("#d3cec4"), top: renk("#c4beb6"), sari: renk("#e0bd84"), sariK: renk("#c98d58"), pas: renk("#6a4230"), direk: renk("#2c4a46"), kahve: renk("#3a2620"), kiremit: T_(["#8e4f40", "#a05a48", "#7c4437", "#a96a56"]), ahsap: T_(["#8f8579", "#a0968a", "#7f766b"]), beyaz: renk("#d9dcdc"), cinko: renk("#b4babd"), demir: renk("#23302e"), yap: T_(["#4a6b2f", "#5b7c39", "#3d5a28", "#6c8c45"]), kuru: T_(["#a3683a", "#c29a45", "#7d5230", "#b98640"]) };
 const C0 = [-2.4, -5.5], W = 3.7, HB = 0.18, HU = 0.63, CK = 0.18, D = 5.0, WO = 0.62, WK = 0.46;
 
 // Gri damarlı mermer: bulutlu zemin, çatallanan koyu damarlar
@@ -101,5 +102,7 @@ export function sutBaba(S) {
     const yer = (z) => { const a = -5.6 + z() * 16.6, b = -11.2 + z() * 14.4; if (a > -5.1 && a < 7.05 && b > -9.4 && (a < -0.7 || b > -7.45 || a < 3.95)) return null; return [a, b]; }; cimen(S, "stbbOt", V, 6000, yer, r, R.yap, [0.03, 0.1]); for (const [a, b, q, h, n] of [[-0.4, -5.6, 0.45, 2.6, 900], [0.4, -5.8, 0.6, 2.2, 900], [6.2, -7.6, 0.9, 1.6, 700], [8.6, -7.8, 1.0, 1.9, 800]]) G(a, b, 0.1, q, h, n, R.yap, 0.09); agacEkle(S, [["cinar", ...P(5.8, -10.4), 0.75, "ihlamur"], ["cinar", ...P(9.6, -5.0), 0.7, "cinar"], ["cinar", ...P(0.2, -11.0), 0.8, "ihlamur"]]);
   }
   o.yap = () => { duvarSil(S, (x, y) => { const [a, b] = ab(x, y); return a > -6 && a < 11.6 && b > -11.6 && b < 3; }); aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -6.4 && a < 12 && b > -12 && b < 3.6; }); bosalt(S, o, [[-6.4, 12, -12, 3.6]]); kabir(); taslar(); agaclar(); cevre(); };
+  // Kaldırımdaki ve mermerin üstündeki sarı yapraklar, sağ arkada apartmanın önündeki ağaç
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 524); A2.yaprak(P, 190, (q) => [-1.2 + q() * 7, 0.35 + q() * 2.9], ["#b08a34", "#c9a548", "#8c6a2c", "#a8743a"], { boy: 0.09, z: g + 0.012 }); agacKoy(S, [["cinar", P(8.6, -9.5), 0.7, "gurgen"]]); }; }
   return o;
 }

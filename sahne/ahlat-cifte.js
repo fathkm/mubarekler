@@ -27,7 +27,7 @@ export function ahlatCifte(S, dogu) {
   };
   const o = {
     merkez: [C[0] + 9.6, C[1] + 1.4], yari: 15, on: [0, 1], serbest, T: P, P, W, get icKat() { return kat; }, icMerkez: C, tepe: A.KOR + A.KUL - T.H0, vakit: "sabah", duz: [34, 62], hedefKay: [0, 0], dolu: [Q(-A.AA, A.AA, -A.AA, MT.b1), K.Q(-B.AA, B.AA, -B.AA, MK.b1)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7 || Math.hypot(b.m[0] - CB[0], b.m[1] - CB[1]) < 7,
-    alan: [["toprak", YD]], agac: [["cinar", 38, -8, 0.7], ["cinar", 34, 22, 0.75], ["cinar", 40, 6, 0.7]], yayDar: [-20, 7], bakis: { u: [Math.sin(24 * D), Math.cos(24 * D)], e: 0.08, d: 41 }, yuru: [...P(0, 22), ...P(0, 8)],
+    alan: [["#a8904f", [...YD].reverse()]], agac: [["cinar", 38, -8, 0.7], ["cinar", 34, 22, 0.75], ["cinar", 40, 6, 0.7]], yayDar: [-20, 7], bakis: { u: [Math.sin(24 * D), Math.cos(24 * D)], e: 0.08, d: 41 }, yuru: [...P(0, 22), ...P(0, 8)],
     icMalzeme: () => ahlatMalzeme(cep, true), icCanli: (Z, sahne) => canli(Z, sahne)
   };
   const GK = K.G, WK = K.W;
@@ -93,7 +93,10 @@ export function ahlatCifte(S, dogu) {
     for (const i of [0, 1, 3, 4, 5]) T.duvarci(YD[i], YD[(i + 1) % YD.length], { H: 0.8, en: 0.42, K: RENK.timur.kaide, tas: [0.7, 1.3], sira: 0.4 });
     const bos = (x, y) => { const [a, b] = T.ab(x, y), [c, d] = K.ab(x, y); return Math.max(Math.abs(a), Math.abs(b)) > 8 && Math.max(Math.abs(c), Math.abs(d)) > 8.4 && !(Math.abs(a) < 1.6 && b > 0) && y < 24 + x * 0.27 && y > -17 + x * 0.12 && x > -4 - (y + 20) * 0.236 + 1 && x < 40 - (y + 14) * 0.16; }, kb = (189 * PI) / 180;
     for (let i = -5; i < 14; i++) for (let j = -6; j < 11; j++) { const x = i * 3 + (r() - 0.5) * 1.6, y = j * 2.9 + (r() - 0.5) * 1.4; if (r() < 0.55 || !bos(x, y)) continue; if (r() < 0.6) T.mezar(x, y, kb + PI / 2 + (r() - 0.5) * 0.24, 1.8, 0.8, { bas: r() < 0.5 ? 0.35 + r() * 0.5 : 0, ayak: r() < 0.4 ? 0.3 : 0 }); else T.mezarTasi(x, y, kb + PI / 2 + (r() - 0.5) * 0.4, 0.25 + r() ** 2 * 0.8); }
-    T.otlar(6500, (z) => { const x = -14 + z() * 56, y = -20 + z() * 52; return bos(x, y) ? [x, y] : null; }, { boy: [0.12, 0.38], d: 3 });
+    // Fotoğrafta duvarın içi yazın kurumuş sarı ottur: araziyi izleyen ince zemin örtüsü
+    { const Y = S.b("duz"), ad = cep ? 4 : 2, ic = (x, y) => { let k = false; for (let i = 0, j = YD.length - 1; i < YD.length; j = i++) { const [a, b] = YD[i], [c, d] = YD[j]; if (b > y !== d > y && x < ((c - a) * (y - b)) / (d - b) + a) k = !k; } return k; }, ton = (x, y) => { const k = 0.96 + 0.03 * Math.sin(x * 0.4 + Math.sin(y * 0.3) * 2) + 0.02 * Math.sin(y * 0.5 + x * 0.3); return [0.35 * k, 0.29 * k, 0.15 * k]; }, V = (x, y) => [x, y, S.h(x, y) + 0.03];
+      for (let x = -15; x < 45; x += ad) for (let y = -20; y < 35; y += ad) if ([[x, y], [x + ad, y], [x + ad, y + ad], [x, y + ad]].every((q) => ic(...q))) Y.dort(V(x, y), V(x + ad, y), V(x + ad, y + ad), V(x, y + ad), [0, 0, 1, 0, 1, 1, 0, 1], ton(x, y)); }
+    T.otlar(9500, (z) => { const x = -14 + z() * 56, y = -20 + z() * 52; return bos(x, y) ? [x, y] : null; }, { boy: [0.16, 0.5], d: 3 });
   }
   return o;
 }

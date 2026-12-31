@@ -12,6 +12,7 @@ import { ag } from "./uc-kumbetler-orgu.js";
 import { gozler } from "./hudavend-hatun-oyma.js";
 import { kiMalzeme, A, KB, R, kar } from "./konya-ikili-doku.js";
 import { kiCevre } from "./konya-ikili-cevre.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const PI = Math.PI, T8 = Math.tan(PI / 8), an = (d) => (d * PI) / 180;
 // Sivri kemerin u'daki yüksekliği (kemerN ile aynı eğri)
@@ -178,7 +179,13 @@ export function konyaIkili(S, odak) {
     { yol: [WA(4.4, 12.4, 1.65), WA(4.4, 17.4, 3.6), WA(-9.4, 15, 3.6), WA(-9.2, 3.4, 3.6), WA(-8.9, 0.2, 3.6)], bak: WA(-3.2, -0.6, 4.6), ad: "Kör kemerler", yazi: "Arka yüzlerde birer sivri kemer vardır. İçleri açık harca oturtulmuş kahverengi taşlarla petek gibi örülmüş, ortalarına mermer çerçeveli birer mazgal pencere açılmıştır." },
     { yol: [WA(-10.6, 6.8, 3.6), WA(-9.4, 7.6, 3.6)], bak: WA(-1.2, 1.4, 7.6), ad: "Saçak kuşağı ve külah", yazi: "Saçağın altını, harca gömülü küçük taşlarla bezeli bir kuşak dolanır. Üstte sekiz yüzlü sivri tuğla külah yükselir." }
   ];
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Kesikbaş'ın önündeki gül bahçesi: pembe-kırmızı güller, gümüşî ibreli ve yuvarlak budanmış çalı
+    if (S.t?.id !== "kesikbas") return; const GL = ["#c2334f", "#d8607a", "#a82339"].map(A.renk), GM = ["#6f8676", "#7f9686", "#5d7465"].map(A.renk);
+    for (const [x, y, R, H] of [[13.6, -5.7, 0.55, 1.0], [12.9, -1.3, 0.5, 0.9], [12.4, 1.2, 0.55, 1.05], [12.0, 5.6, 0.5, 0.95], [14.4, -3.2, 0.5, 0.85], [11.2, 8.4, 0.55, 1.0]]) A.cali([x, y], { R, H, n: 620, b: 0.06, cicek: GL, co: 0.07 });
+    A.ladin([10.2, -10.4], { R: 1.25, H: 4.4, n: 1500, b: 0.11, govde: 0.3, K: GM }); A.top([11.8, -8.8], { R: 0.85, H: 1.5, n: 1100, b: 0.06, K: GM }); A.cit([[8.4, -8.6], [9.4, -5.2]], { w: 0.55, h: 0.7, sik: 260, b: 0.06 });
+  });
 }
 
 /* Aynı sahne, tuğla kümbetten açılır */

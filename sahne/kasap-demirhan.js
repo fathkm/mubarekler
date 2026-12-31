@@ -17,6 +17,7 @@ import { eskit } from "./bursa-ortak.js";
 import { iz } from "./kasap-demirhan-iz.js";
 import { cali } from "./vezir-ortak.js";
 import { cepheM, kiremitYuz, sarmal } from "./bulut-k-ortak.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const O = [8.3, -2], AZ = (Math.atan2(-9.4, -6.3) * 180) / PI + 360, KOSE = [[8.3, -2], [2, 7.4], [10.3, 13], [17.3, 3.6]], HS = 5.17; // caminin güney köşesi; yüzün yönü; harita köşeleri; saçak altı
 const isit = (L, k) => L.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
@@ -98,5 +99,7 @@ export function kasapDemirhan(S) {
     const agac = (u, d, H, q, k, L, L2) => { const b = (a, h, c) => M(u + a, 1.0 + h, d + c); let on = b(0, -0.2, 0); for (let i = 1; i < 6; i++) { const y = b(0.12 * Math.sin(i), (H * 0.75 * i) / 5, 0.1 * i); cubuk(S, "ksdOt", on, y, 0.16 - i * 0.02, R.tahta[2], 8); on = y; } for (let i = 0; i < (cep ? Math.ceil(k * 0.6) : k); i++) { const f = i / (k - 1), a = i * 2.4, w = q * (0.25 + 0.6 * r()), z = 0.75 + r() * 0.55, c = M(u + w * Math.cos(a), 0, d + w * Math.sin(a) * 0.8); cali(S, "ksd", [c[0], c[1]], g + 1 + L2 + f * (H - L2 - 0.6), { R: z, H: z * 1.3, n: cep ? 130 : 360, L, r, boy: 0.085, ic: kar(L[2], 0.55) }); } }; agac(2.1, 0.4, 7.2, 1.3, 26, R.koyu, 0.2); agac(4.0, -1.0, 10.5, 2.3, 30, isit(T_(["#6f8240", "#83934a", "#5a6d35", "#98a45c"]), 1), 3.4); cali(S, "ksd", Q(0.75, 0.55), g + 1.0, { R: 0.45, H: 2.6, n: cep ? 200 : 700, L: R.koyu, r, boy: 0.08, ic: kar(R.koyu[3], 0.6) });
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -15 && u < 5 && d > -13 && d < 15; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); cami(); istinat(); yerler(); taslar(); };
+  // Taşın yanına yaslanmış eski ahşap kirişler; merdivenin üstündeki ağaçlık
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 533); agacKoy(S, [["cinar", Q(1.5, 4.2), 0.75, "ihlamur"], ["cinar", Q(3.2, 1.6), 0.8, "gurgen"]]); A2.kiris(M(-10.0, 0.12, 5.75), M(-9.75, 1.5, 6.9), 0.13, "#3a2a20"); A2.kiris(M(-10.25, 0.34, 5.5), M(-10.05, 0.52, 7.0), 0.13, "#7d6248"); A2.kiris(M(-10.3, 0.16, 5.7), M(-9.9, 0.2, 7.1), 0.1, "#5d4836"); }; }
   return o;
 }

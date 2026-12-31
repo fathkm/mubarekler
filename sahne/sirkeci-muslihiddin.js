@@ -10,6 +10,7 @@ import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { otlar } from "./sekiz-ortak.js";
 import { kirSer } from "./bulut-d-ortak.js";
 import { srMalzeme, R } from "./sirkeci-muslihiddin-doku.js";
+import { sokakK } from "./cevre-k.js";
 
 const M0 = [9.88, -7.68], uv = [0, 0, 1, 0, 1, 1, 0, 1];
 const CV = [[1.6, -5.4], [8.7, -5.4], [8.5, -7.2], [5.6, -13.6], [-6.2, -11.4], [-4.8, -8.6], [1.6, -8.6]]; // cami: haritadaki köşelerden, tahminî
@@ -98,5 +99,7 @@ export function sirkeciMuslihiddin(S) {
     otlar(S, o, "sr", cep ? 420 : 1300, (w) => { const s = w(); if (s < 0.45) return [-1.3 + w() * 4.4, yf + 0.12 - w() * 1.4, 3.97]; if (s < 0.6) return [3 + w() * 2.2, -0.9 - w() * 1.6, 4.35]; return [7.25 + w() * 2.5, yf + 0.14 - w() * 0.7, 3.78]; }, R.ot, { boy: [0.12, 0.38] }); otlar(S, o, "sr", cep ? 60 : 160, (w) => [-1.4 + w() * 11.8, 0.05 + w() * 0.06, 0], R.ot, { boy: [0.04, 0.12] });
   }
   o.yap = () => { minare(); dukkan(); cadde(); komsu(); bitki(); bosalt(S, o, [[-8, 18.2, -34, 2.6]]); };
+  // Caddeyi aşan elektrik telleri ve yamalı asfalt
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 537); { const z = S.h(...P(4, 9)); A2.tel(P(-8, 7.5), P(19, 1.2), 10.6, { n: 2, z, sark: 0.5 }); A2.tel(P(-8, 3.4), P(17, 6.5), 9.6, { n: 2, z, sark: 0.6 }); for (const [a, b, l, w] of [[1.4, 5.4, 2.6, 1.2], [6.8, 6.6, 1.8, 1.5], [-2.6, 8.2, 2.2, 1.0]]) A2.blok("duz", P(a, b), [P(1, 0)[0] - P(0, 0)[0], P(1, 0)[1] - P(0, 0)[1]], S.h(...P(a, b)) + 0.004, l, w, 0.012, "#3c3d3f"); } }; }
   return o;
 }

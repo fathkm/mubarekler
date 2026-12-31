@@ -9,6 +9,7 @@ import { eksen, sahneO, bosalt, takimla, yaprakla } from "./sahabe-ortak.js";
 import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { otlar, calilik } from "./sekiz-ortak.js";
 import { miMalzeme, R } from "./mahir-iz-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 241, C0 = [0.85, 0.81], A0 = -0.325, A1 = 1.11, L = 2.25, HK = 0.64, MO = 0.395; // kabrin sol ve sağ kenarı, boyu, mermer üstü, taşın ortası
 export function mahirIz(S) {
@@ -16,7 +17,7 @@ export function mahirIz(S) {
   const o = sahneO(S, X, {
     merkez: P(MO, -0.7), yari: 2.6, tepe: 1.25, vakit: "ogle", icKat: g, icMalzeme: () => miMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.14, e: 0.11, d: 3.5, dik: { s: -0.2, e: 0.14, d: 5.4 } }, yayDar: [-6, 3],
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > -0.45 && a < 1.25 && b > -2.4 && b < 0.25 ? false : undefined; },
-    dolu: [X.pol([[-0.45, -2.4], [1.25, -2.4], [1.25, 0.25], [-0.45, 0.25]]), X.pol([[-3.4, -5.4], [0.15, -5.4], [0.15, -3], [-3.4, -3]])], sil: () => false, alan: [], agac: [["servi", ...P(-1.9, -11.5), 1.1], ["servi", ...P(3.4, -12), 1.15], ["cinar", ...P(-6, -9), 0.8], ["cinar", ...P(6.5, -7), 0.8]], yuru: [...P(-1, 3), ...P(-1.4, -1.5)]
+    dolu: [X.pol([[-0.45, -2.4], [1.25, -2.4], [1.25, 0.25], [-0.45, 0.25]]), X.pol([[-3.4, -5.4], [0.15, -5.4], [0.15, -3], [-3.4, -3]])], sil: () => false, alan: [], agac: [["servi", ...P(-1.9, -11.5), 1.1], ["servi", ...P(3.4, -12), 1.15], ], yuru: [...P(-1, 3), ...P(-1.4, -1.5)]
   });
   o.ziyaret = () => [
     { yol: [W(-0.5, 4.2, 1.5), W(-0.05, 3.1, 1.45)], bak: W(MO, -0.3, 0.72), ad: "Mâhir İz’in kabri", yazi: "Elli dokuz yıl öğretmenlik yapan Mâhir İz 9 Temmuz 1974’te vefat etti ve Sahrayıcedid Mezarlığı’na defnedildi. Kabri kaba sıvalı, mermer kenarlı ve ortası topraktır." },
@@ -66,5 +67,7 @@ export function mahirIz(S) {
     const boru = (Q, c) => ag(Y("Kabuk"), (i, j) => { const q = Q[j], f = -(i / 12) * 2 * PI, y = 1 + 0.1 * Math.sin(f * 5 + j * 0.4); return W(q[0] + Math.sin(f) * q[3] * y, q[1] + Math.cos(f) * q[3] * y, q[2]); }, 12, Q.length - 1, (i, j) => kar(c, 0.8 + ((i * 3) % 4) * 0.1), (i, j) => [i / 12, Q[j][2] / 1.5]); boru([[-1.75, -8.8, 0, 0.3], [-1.7, -8.8, 1.5, 0.24], [-1.62, -8.8, 3, 0.2], [-1.6, -8.8, 5, 0.18], [-1.6, -8.8, 8, 0.14]], R.govde); boru([[0.85, -10.6, 0, 0.28], [0.85, -10.6, 2, 0.22], [0.9, -10.6, 5, 0.19], [0.95, -10.6, 8, 0.14]], R.govde); boru([[-3.9, -7.6, 0, 0.14], [-3.75, -7.6, 2, 0.12], [-3.9, -7.6, 3.6, 0.1], [-3.8, -7.6, 6, 0.08]], R.govdeA); for (const [a, b, h, q, H] of [[-1.6, -8.8, 7.6, 1.3, 3.2], [0.95, -10.6, 7.8, 1.4, 3.4], [-3.8, -7.6, 6.2, 1.2, 1.8]]) yaprakla(S, "miOt", (w) => { const f = w() * 6.283, t = Math.acos(2 * w() - 1), d = Math.cbrt(w()), k = 0.75 + 0.35 * Math.sin(f * 3 + t * 7); return [W(a + Math.sin(t) * Math.cos(f) * d * q * k, b + Math.sin(t) * Math.sin(f) * d * q * k, h + Math.cos(t) * d * H * 0.9), [Math.sin(f), Math.cos(f)]]; }, 5200, r, R.yaprak, 0.1, true); for (const [a, b, q, h] of [[-3.6, -6.4, 0.7, 1.3], [3.3, -2.8, 0.7, 1.2], [3.2, -4.6, 0.8, 1.3], [3.4, -1.2, 0.6, 1.0]]) calilik(S, "mi", P(a, b), g, { R: q, H: h, n: cep ? 220 : 800, L: R.yaprak, r, boy: 0.05 });
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -4.2 && a < 4.6 && b > -9 && b < 4.6; }; aralikAc(S, o, bos); bosalt(S, o, [[-4.2, 4.6, -9, 4.6]]); kabir(); parmaklik(); cali(); komsular(); };
+  // Kabrin üstünü gölgeleyen koyu yapraklı ağaçlar ve toprağa dökülen yapraklar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 536); agacKoy(S, [["cinar", P(-6, -8), 1.0, "ihlamur"], ["cinar", P(5.8, -6), 1.05, "ihlamur"], ["cinar", P(0.6, -11.5), 1.1, "ihlamur"]]); A2.yaprak(P, 480, (q) => [-3.8 + q() * 8, -2.8 + q() * 6.6], ["#8a6248", "#a3785a", "#6f4f3c", "#b59676"], { boy: 0.055, z: g + 0.012, disi: (a, b) => a > -0.5 && a < 1.3 && b < 0.3 }); }; }
   return o;
 }

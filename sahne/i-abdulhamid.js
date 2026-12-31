@@ -11,6 +11,7 @@ import { ag, ot } from "./uc-kumbetler-orgu.js";
 import { ahMalzeme, plan, uzakP, AP, HF, IA, FL, U, V } from "./i-abdulhamid-doku.js";
 import { ahIc, ahCanli } from "./i-abdulhamid-ic.js";
 import { ahCevre, cevreSil } from "./i-abdulhamid-cevre.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), KUR = renk("#8b949b"), KURK = renk("#3c4348"), DEM = renk("#3a4043"), AHS = renk("#6b3a22"), GRI = renk("#8b9094");
 export const KW = 0.78, KH = 3.0; // kapı yarı eni ve boyu
@@ -32,8 +33,8 @@ export function iAbdulhamid(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -13 - a, a - 33), Math.max(0, -14 - b, b - 10)); return G + (h - G) * yum(0, 9, d); },
     sil: (b) => { const [a, c] = ab(...b.m); return (a > -11 && a < 30 && c > -11 && c < 8) || cevreSil(b, a, c); },
     dolu: [cok(plan(AP + 0.3, HF, 0.4)), dort(6, 12.9, -7.1, -2.4), dort(6, 12.9, 2.4, 6.4), dort(9.2, 13.4, -11.6, -7.7), dort(12.9, 13.75, 5.6, 6.7), dort(15.85, 32, 5.7, 6.6)],
-    alan: [["tasZ", dort(6, 32, -12, 6)], ["kaldirimZ", dort(-10.5, 33, 6, 9.2)], ["kaldirimZ", dort(-10.5, -6, -34, 9.2)], ["cim", dort(18, 31.4, -11.6, 3.2)]],
-    agac: [["servi", ...P(19, -4.6), 0.42], ["servi", ...P(21.4, 1.4), 0.36], ["servi", ...P(25.5, -8.5), 0.5], ["cinar", ...P(29.2, -4), 0.95], ["cinar", ...P(12.5, 9.0), 1.05], ["cinar", ...P(25, 9), 0.9]], yama: { m: P(12, -2), y: 20 }, vakit: "sabah",
+    alan: [["tasZ", dort(6, 32, -12, 6)], ["andezitZ", dort(-10.5, 33, 6, 9.2)], ["andezitZ", dort(-10.5, -6, -34, 9.2)], ["cim", dort(18, 31.4, -11.6, 3.2)]],
+    agac: [["servi", ...P(19, -4.6), 0.42], ["servi", ...P(21.4, 1.4), 0.36], ["servi", ...P(25.5, -8.5), 0.5], ["cinar", ...P(29.2, -4), 0.95], ["cinar", ...P(25, 9), 0.9]], yama: { m: P(12, -2), y: 20 }, vakit: "sabah",
     yayDar: [-2, 5], bakis: { u: [Math.cos(0.33), Math.sin(0.33)], e: 0.1, d: 28 }, hedefKay: [-0.6, 0.4], yuru: [...P(-9, 8.5), ...P(16, 8)], engeller: [], icMalzeme: () => ahMalzeme(S.cep), icCanli: (Kk, sahne) => ahCanli(o, S, Kk, sahne)
   };
   o.ziyaret = () => [
@@ -147,5 +148,7 @@ export function iAbdulhamid(S) {
     // Ahşap kulübe
     { const a = 11.3, b = -9.65, H = 2.6; kutu("ahAhsap", a, b, -0.1, 3.7, 3.4, H + 0.1, renk("#6b3524")); for (let j = 1; j < 14; j++) kutu("ahAhsap", a, b, j * 0.185, 3.73, 3.43, 0.02, renk("#4a2216")); S.kirma({ m: P(a, b), u: U, L: 3.7, W: 3.4 }, G + H + 0.1, { tasma: 0.45, egim: 0.5, baca: false, r: kar(renk("#c98a72"), 1.1) }); const F = Fs([a + 1.86, b - 1.7], [a + 1.86, b + 1.7]); F.dik("ahCam", -1.2, -0.3, 1.0, 2.1, 0.02); F.kutu("ahAhsap", -0.75, 0.95, 0.02, 1.06, 0.08, 0.06, AHS); F.dik("ahKepenk", 0.3, 1.2, 0.02, 2.15, 0.02); }
   }
+  // Türbenin solunda caddeye sarkan yaşlı çınar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 521); agacKoy(S, [["cinar", P(15.4, 8.6), 1.5, "cinar"], ["cam", P(20.5, 3.6), 0.42, "ladin"]]); }; }
   return o;
 }

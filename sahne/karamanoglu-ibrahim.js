@@ -8,6 +8,7 @@ import { tasDuvar, silM, ag } from "./uc-kumbetler-orgu.js";
 import { takim, sirala, dikis } from "./tahir-zuhre-orgu.js";
 import { PI, kar, yayN, yayF, nisF, kavsara, kaval, halka, kanat, profil, aralikAc, kemerTas } from "./cimcime-ortak.js";
 import { kiMalzeme, R, TK } from "./karamanoglu-ibrahim-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 export const E = [0.984, -0.178], N = [0.178, 0.984], HAM = [5.4, -2.2], D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
 const Q = 3.7, H1 = 6.5, H2 = 8.5, H3 = 9.2, H4 = 9.9, HK = 17.6, T = 1.35, HI = 9.9, DU = -0.3; // kümbet: yarı kenar, gövde, kasnak, saçak, külah altı, külah ucu; eşik; imaret duvarı
@@ -130,5 +131,10 @@ export function karamanogluIbrahim(S) {
     for (const [a, b, d] of [[8.2, 24.6, 0], [21, 24.6, 0], [24, 24.6, 0], [-5.6, 22.5, 1], [-5.6, 18.6, 1], [-5.6, 13.6, 1], [-5.6, 10.2, 1], [-10.4, 5.4, 1], [-10.6, 2.2, 1]]) { const p = P(a, b), u = d ? N : E, n = d ? [-E[0], -E[1]] : N; for (let i = 0; i < 4; i++) S.kutu("kiAhsap", [p[0] + n[0] * (i * 0.12 - 0.18), p[1] + n[1] * (i * 0.12 - 0.18)], u, g + 0.44, 1.7, 0.09, 0.035, kar(R.eski, 0.5)); for (let i = 0; i < 3; i++) S.kutu("kiAhsap", [p[0] - n[0] * (0.28 + i * 0.02), p[1] - n[1] * (0.28 + i * 0.02)], u, g + 0.56 + i * 0.13, 1.7, 0.035, 0.09, kar(R.eski, 0.5)); for (const s of [-0.7, 0.7]) S.kutu("kiDemir", [p[0] + u[0] * s, p[1] + u[1] * s], u, g, 0.05, 0.45, 0.44, R.demir); }
   }
   o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 30 && b > -9 && b < 30; }); if (S.v.minare) S.v.minare = S.v.minare.filter(([x, y]) => { const [a, b] = ab(x, y); return a < IA - 5 || a > ID + 4 || b < IG - 4 || b > IK + 4; }); kumbet(); imaret(); minare(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Çimle taş meydanın arasındaki bordür, siyah demir banklar, parmaklık dibinde budanmış çalı
+    A.bordur([P(-13.6, 24), P(-13.6, -13.1), P(30, -13.1)], { h: 0.14, w: 0.16, c: "#bdb7aa" }); const e = [P(1, 0)[0] - P(0, 0)[0], P(1, 0)[1] - P(0, 0)[1]], n = [P(0, 1)[0] - P(0, 0)[0], P(0, 1)[1] - P(0, 0)[1]];
+    for (const a of [1, 6.5, 13, 19]) A.bank(P(a, -12.1), e, { L: 1.8, ayak: "demir", c: "#26292a", sirt: [-n[0], -n[1]] }); for (const b of [9, 15]) A.bank(P(-12.6, b), n, { L: 1.8, ayak: "demir", c: "#26292a", sirt: [-e[0], -e[1]] });
+  });
 }

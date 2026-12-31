@@ -12,6 +12,7 @@ import { doku, tuval, rasgele } from "./dokular.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, inceTas, iz, molozT, yolBosalt, yaprakKume, seritOt, dqYap } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = 239, H = 3.0, PL = [[-2.5, 0], [2.5, 0], [4.2, -1.97], [4.2, -4.6], [2.5, -6.5], [-2.5, -6.5]], KC = [0.85, -3.25];
 // Moloz örgü: iri düzensiz taşlar, taşların üstüne sıvanmış ve malayla çizilmiş harç
@@ -33,7 +34,7 @@ export function ahmetMehmet(S) {
     yari: 4.2, tepe: 5.8, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(0.6, -2.4), hedefKay: [0, 0], bakisAyar: { u: 0.02, e: 0.04, d: 13, dik: { s: 0.02, e: 0.06, d: 17 } }, yayDar: [-3, 6], yama: { m: P(0, 1), y: 12 },
     yer: (x, y, h) => { const [a, b] = ab(x, y); if (b < 0.2) { const q = Math.max(-b - 6, 0, a - 5, -a - 6) / 5; return b > -7 && a > -6 && a < 5 ? Math.min(g - 0.06 + (a > 2.5 ? -0.5 * yum((a - 2.5) / 1.5) : 0), 1e9) : lr(g - 0.06, h, yum(q)); } return lr(g + yolH(a, b) - 0.04, h, yum(Math.max(b - 5, a - 5, -a - 6, 0) / 8)); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (ice(a, b) || (a < -2.4 && a > -11 && b < 0.9 && b > -9) || (b < -6.4 && b > -13 && a > -9 && a < 7)) return false; if (a > -0.7 && a < 2.9 && b > 0.4 && b < 1.9) return false; return undefined; },
-    dolu: [], sil: (z) => { const m = z.m || [99, 99], [a, b] = ab(...m); return Math.hypot(...m) < 7 || (Math.abs(a) < 13 && b > 1 && b < 27); }, alan: [], agac: [["cinar", ...P(8.5, -3.6), 0.62]], yuru: [...P(-9.5, 5), ...P(-11, 9)]
+    dolu: [], sil: (z) => { const m = z.m || [99, 99], [a, b] = ab(...m); return Math.hypot(...m) < 7 || (Math.abs(a) < 13 && b > 1 && b < 27); }, alan: [], agac: [["cinar", ...P(8.5, -3.6), 0.85, "ihlamur"], ["cam", ...P(7.2, 1.0), 0.32, "ladin"]], yuru: [...P(-9.5, 5), ...P(-11, 9)]
   });
   o.alttan = 1; o.insan = () => []; o.kamBos = (x, y) => { const [a, b] = ab(x, y); return b > 0 && b < 22 && Math.abs(a) < 16 ? g + Math.max(-0.2, 1.3 - b * 0.12) : undefined; };
   o.ziyaret = () => [
@@ -89,6 +90,6 @@ export function ahmetMehmet(S) {
     // kapı önündeki beton yol
     { const n = 16, m = 5; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a0 = lr(-8.5, -0.25, i / n), a1 = lr(-8.5, -0.25, (i + 1) / n), b0 = lr(0.02, 2.6, j / m), b1 = lr(0.02, 2.6, (j + 1) / m), z = (a, b) => V(a, b, yolH(a, b) + 0.02); dq("amcBeton", [z(a0, b0), z(a1, b0), z(a1, b1), z(a0, b1)], ton(renk("#c6c0b2"), 0.03), V(0, 0, 40), [[a0, b0], [a1, b0], [a1, b1], [a0, b1]]); } dq("amcBeton", [V(-2.1, 0.02, -0.09), V(-0.25, 0.02, -0.09), V(-0.25, 1.3, -0.12), V(-2.1, 1.3, -0.09)], renk("#c9c3b5"), V(0, 0, 40), [[0, 0], [1.8, 0], [1.8, 1.3], [0, 1.3]]); }
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -10 && a < 7 && b > -14 && b < 9; }; aralikAc(S, o, bos); bosalt(S, o, [[-10, 7, -13, 3]]); ayikla(S, o, (x, y) => !bos(x, y)); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return a > -9.5 && a < 5.5 && b > -13.5 && b < 2.8; }, { ot: 1 }); govde(); cevre(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => { const [a, b] = ab(x, y); return a > -10 && a < 7 && b > -14 && b < 9; }; aralikAc(S, o, bos); bosalt(S, o, [[-10, 7, -13, 3]]); ayikla(S, o, (x, y) => !bos(x, y)); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return a > -9.5 && a < 5.5 && b > -13.5 && b < 2.8; }, { ot: 1 }); govde(); cevre(); };
   return o;
 }

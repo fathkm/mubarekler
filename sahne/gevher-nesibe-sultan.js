@@ -28,7 +28,7 @@ export function gevherNesibe(S) {
     yari: 7, tepe: 14.2, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.02, e: 0.03, d: 23, dik: { s: 0.05, e: 0.03, d: 24 } }, yayDar: [-4, 4], yama: { m: P(...E(4, 12)), y: 22 },
     yer: (x, y, h) => { const [u, d] = ud(x, y), q = Math.max(-26 - u, u - 34, d - 24, -70 - d, 0) / 12, t = Math.min(1, q); return lr(g - 0.1, h, t * t * (3 - 2 * t)); },
     serbest: (x, y) => { const [u, d] = ud(x, y); return icte(u, d, 0.5) ? false : undefined; },
-    dolu: [DIS.map((q) => P(...E(...q)))], sil: (z) => { const m = z.m || [99, 99]; return icte(...ud(...m)); }, alan: [], agac: [["servi", ...P(...E(2.7, DW + 1.7)), 1.05], ["cinar", ...P(...E(17, DW + 9)), 0.65], ["cam", ...P(...E(-24, DW + 1)), 0.6]], yuru: [...P(...E(-16, 11)), ...P(...E(2, 14))]
+    dolu: [DIS.map((q) => P(...E(...q)))], sil: (z) => { const m = z.m || [99, 99]; return icte(...ud(...m)); }, alan: [], agac: [["servi", ...P(...E(2.7, DW + 1.7)), 1.5], ["cinar", ...P(...E(17, DW + 9)), 0.65], ["cam", ...P(...E(-24, DW + 1)), 0.6]], yuru: [...P(...E(-16, 11)), ...P(...E(2, 14))]
   });
   o.alttan = 1; o.insan = () => []; o.kamBos = (x, y) => { const [u, d] = ud(x, y); return icte(u, d, 0.6) ? undefined : g + 1.4; };
   o.ziyaret = () => [

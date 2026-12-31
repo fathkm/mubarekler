@@ -29,7 +29,7 @@ export function ustaSagird(S) {
   };
   const o = {
     A, C, g, yk, P, W, G, ab, r, cep, serbest, T: P, get icKat() { return kat; }, icMerkez: C, merkez: C, yari: 8, on: [0, 1], tepe: A.TEP - H0, vakit: "ogle", duz: [20, 44], hedefKay: [0, 0], dolu: [Q(-A.AB, A.AB, -A.AB, MR.b1)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 21,
-    alan: [["toprak", Q(-YD, YD, -YD, YD)]], agac: [], yayDar: [-20, 10], bakis: { u: [Math.sin(-1.36), Math.cos(-1.36)], e: 0.05, d: 27 }, yuru: [...P(3, 11), ...P(0, 7)], icMalzeme: () => usMalzeme(S.cep), icCanli: (K, sahne) => usCanli(o, S, K, sahne)
+    alan: [["#a8904f", Q(-YD, YD, -YD, YD)]], agac: [], yayDar: [-20, 10], bakis: { u: [Math.sin(-1.36), Math.cos(-1.36)], e: 0.05, d: 27 }, yuru: [...P(3, 11), ...P(0, 7)], icMalzeme: () => usMalzeme(S.cep), icCanli: (K, sahne) => usCanli(o, S, K, sahne)
   };
   const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden
   o.ziyaret = () => [

@@ -9,6 +9,7 @@ import { eksen, sahneO, bosalt, takimla, yaprakla } from "./sahabe-ortak.js";
 import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { otlar } from "./sekiz-ortak.js";
 import { imMalzeme, R, A0, U, HK, P0, PM } from "./ismail-masuki-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 150.8, C0 = [3.1, -5.6], A1 = A0 + U, HU = HK + 0.17, ZB = HU - 0.06, BA = -8.5; // harpusta üstü, arkadaki toprak, hazirenin derinliği (tahmin)
 export function ismailMasuki(S) {
@@ -51,5 +52,7 @@ export function ismailMasuki(S) {
     const D = [[P0 + 0.41, HU + 0.62, -0.05], [P0 + 0.385, HU + 0.42, -0.04], [P0 + 0.37, HU + 0.22, -0.04], [P0 + 0.45, HU + 0.16, -0.03], [P0 + 0.49, HU + 0.09, -0.03]]; for (let i = 0; i < 4; i++) cubuk(S, "imKabuk", N(...D[i]), N(...D[i + 1]), 0.006, R.govde, 6);
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > A0 - 0.6 && a < A1 + 0.6 && b > BA - 0.5 && b < 2.2; }; aralikAc(S, o, bos); bosalt(S, o, [[A0 - 0.2, A1 + 0.2, BA - 0.2, 2]]); duvar(); parmaklik(); levha(); arka(); ag(Y("Kaldirim"), (i, j) => { const p = P(A0 - 0.4 + (i / 14) * (U + 0.8), 2.0 - (j / 3) * 2.02); return [p[0], p[1], Math.max(g + 0.015, S.h(...p) + 0.02)]; }, 14, 3, () => R.yuz, (i, j) => [(i * (U + 0.8)) / 14 / 1.6, (j * 0.67) / 1.6]); };
+  // Hazirenin üstünü gölgeleyen ağaçlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 544); agacKoy(S, [["cinar", P(-2.6, -6.6), 0.75, "ihlamur"], ["cinar", P(2.8, -7), 0.8, "ihlamur"]]); }; }
   return o;
 }

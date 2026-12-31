@@ -14,6 +14,7 @@ import { camiCiz, CK } from "./mihrimah-turbe-cami.js";
 import { sacak, kasnak, mekikPen, mekikBos, kemN, kemF } from "./sekiz-ortak.js";
 import { ccw } from "./yapi.js";
 import { mtMalzeme, R } from "./mihrimah-turbe-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 47, A0 = -4.05, A1 = 4.0, B0 = -4.95, B1 = 4.07, RA = 1.55, RB = 6.5, RL = -3.65, C2 = -1.33, HS = 6.42, HR = 5.66, KB = 3.45; // gövde; revakın sağ, ön ve sol sınırı, sol sütun; saçak kotları, başlık üstü (fotoğrafın perspektif çözümünden)
 export function mihrimahTurbe(S) {
@@ -88,5 +89,7 @@ export function mihrimahTurbe(S) {
     const h = sacak(T, ccw(kutuM(...q)), g + H - 0.3, { tas: R.silme, kursun: R.kursun, kursunK: R.kursunK, cik: 0.22, boy: 0.28, ic: 0.9, egim: 0.12 }); Y("Kursun").duz(ccw(kutuM(q[0] + 0.85, q[1] - 0.85, q[2] + 0.85, q[3] - 0.85)), null, h, R.kursun, 4); kasnak(S, o, "mt", R, { C: P(-10.4, 0.2), az0: AZ, ak: 3.2, h0: H, Hk: 7.8, kR: 2.95, kH: 1.9, kn: 20, boy: [0.4, 0.6], en: [0.9, 1.9], alem: [[0.2, -0.03], [0.08, 0.14], [0.16, 0.34], [0.05, 0.5], [0.004, 0.9]] });
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -12.5 && a < 16 && b > -9 && b < 16 || (a > -38 && a < 12 && b > -53 && b < -4); }; aralikAc(S, o, bos); bosalt(S, o, [[-12.5, 18, -9, 18], [-38, 12, -53, -4]]); govde(); kapi(); revak(); avlu(); komsu(); camiCiz(S, o, X, R, bl); };
+  // Avlu duvarının ardındaki koyu yaşlı ağaç
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 543); agacKoy(S, [["cam", P(-7.2, 7.2), 1.0, "ladin"], ["cam", P(-6.4, 10.2), 0.95, "ladin"]]); }; }
   return o;
 }

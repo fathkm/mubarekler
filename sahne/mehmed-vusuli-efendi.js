@@ -12,6 +12,7 @@ import { hazireTas } from "./hazire-tas-ortak.js";
 import { D4 } from "./vezir-ortak.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { mvMalzeme, R } from "./mehmed-vusuli-efendi-doku.js";
+import { sokakK } from "./cevre-k.js";
 
 const AZ = 155, C0 = [-1.0, -3.2], L = 4.55, DR = 5.0, HS = 4.63, HT = 4.93, KH = 1.1, HZ = 1.6; // yer; kapı yüzü ve yan yüz eni, duvar ve saçak üstü, kaldırım ve hazire kotu
 const daire = (c, y, q, n = 32) => Array.from({ length: n }, (_, i) => { const f = (i / n) * PI * 2; return [c + Math.cos(f) * q, y + Math.sin(f) * q]; });
@@ -83,6 +84,8 @@ export function mehmedVusuliEfendi(S) {
     // Kapı önündeki gül ve bahçe otları
     yaprakla(S, "mvYaprak", (z) => { const f = z() * 6.283, v = z(), e = 0.62 * Math.sqrt(z()) * (0.6 + 0.4 * Math.sin(v * PI)); return [W(5.25 + Math.cos(f) * e, 3.5 + Math.sin(f) * e, 0.0 + v * 2.05), [Math.cos(f), Math.sin(f)]]; }, 1100, r, R.gul, 0.046, true); for (let i = 0; i < 9; i++) { const f = i * 0.7; tel(dm, (a, h, z = 0) => W(5.25 + Math.cos(f) * a + z, 3.5 + Math.sin(f) * a, h), [[0.05, -0.4], [0.12, 0.6], [0.35, 1.7 + (i % 3) * 0.2]], 0.01, 0, R.kabir[0].map((v) => v * 0.35), 4); } for (const [a, b, h] of [[5.7, 3.7, 1.3], [5.0, 3.95, 1.75]]) yaprakla(S, "mvYaprak", (z) => { const f = z() * 6.283; return [W(a + Math.cos(f) * 0.03, b + Math.sin(f) * 0.03, h + z() * 0.05), [Math.cos(f), Math.sin(f)]]; }, 26, r, R.cicek, 0.035, true);
     cimen(S, "mvYaprak", W, 1500, (z) => { const a = -5.8 + z() * 20, b = -15.5 + z() * 20; return kaldS(a, b) > -0.2 || hazS(a, b) > -0.7 ? null : a > 7.3 ? [a, b, 0.72] : a < -2.2 ? [a, b, 0.3] : b < -6.6 ? [a, b, 0.1] : null; }, r, R.ot, [0.06, 0.2]); }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -6 && a < 18 && b > -17 && b < 11; }; aralikAc(S, o, bos); bosalt(S, o, [[-6, 18, -17, 11]]); agacEkle(S, [["cinar", ...PP(13.6, -9.6), 0.8], ["ihlamur", ...PP(6.0, -8.2), 0.42], ["karacam", ...PP(8.8, -2.6), 1.15], ["cinar", ...PP(-4.6, -3.2), 0.6], ["ihlamur", ...PP(-4.4, -10.5), 0.9], ["ihlamur", ...PP(3, -13), 0.8]]); yapi(); cevre(); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -6 && a < 18 && b > -17 && b < 11; }; aralikAc(S, o, bos); bosalt(S, o, [[-6, 18, -17, 11]]); agacEkle(S, [["cinar", ...PP(13.6, -9.6), 0.8], ["badem", ...PP(6.0, -8.2), 0.85], ["karacam", ...PP(8.8, -2.6), 1.15], ["cinar", ...PP(-4.6, -3.2), 0.6], ["ihlamur", ...PP(-4.4, -10.5), 0.9], ["ihlamur", ...PP(3, -13), 0.8]]); yapi(); cevre(); };
+  // Hazirenin sağındaki tel çitin sarmaşığı ve arkadaki çalılık
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 528); A2.kuruAgac(PP(-5.2, -3.6), 10, {}); A2.kuruAgac(PP(-4.0, -9.4), 9, {}); A2.kuruAgac(PP(1.2, -11.6), 8.5, { c: "#6a5d50" }); { const a = [6.3, -10.5], b = [10.4, -16.5]; for (let i = 0; i < 6; i++) { const t = (i + 0.5) / 6, p = PP(a[0] + (b[0] - a[0]) * t - 0.7, a[1] + (b[1] - a[1]) * t - 0.5); A2.cali(p, 0.85, 1.9, { n: 210, boy: 0.12, c: ["#3f5231", "#4e6239", "#34452a", "#7d7a3c"] }); } } }; }
   return o;
 }

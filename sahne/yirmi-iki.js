@@ -10,6 +10,7 @@ import { takim, kf, sirala } from "./tahir-zuhre-orgu.js";
 import { yiMalzeme, A, R, AZ0 } from "./yirmi-iki-doku.js";
 import { yiIc, yiCanli } from "./yirmi-iki-ic.js";
 import { yasli } from "./bulut-c-yas.js";
+import { turler } from "./bulut-c-cevre.js";
 
 // Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
 const YAS = { yiTas: { tane: 0.35, liken: 0.2, iz: 0.3, ton: [1.24, 1.18, 1.04], lk: [0.33, 0.32, 0.28] }, yiDuz: { tane: 0.35, liken: 0.2, iz: 0.3, lk: [0.33, 0.32, 0.28] } };
@@ -27,7 +28,7 @@ export function yirmiIki(S) {
   const o = {
     A, C, g, P, W, ab, uzak, eng, serbest, get icKat() { return kat; }, T: P, merkez: C, yari: 9, on: n, tepe: A.TEP, vakit: "ogle", duz: [14, 30], hedefKay: [0, 0], icMerkez: C, dolu: [oct(A.AP), Q(-A.TW, A.TW, 5, A.TB)], engeller: [], sil: (b) => /sultanlar/i.test(b.ad || ""),
     alan: [["cim", Q(-13, 6.5, -14, 15)], ["kaldirimZ", oct(A.AP + 1.3)], ["kaldirimZ", Q(-3, 3, 6, 10.6)], ["kaldirimZ", Q(-4.2, 4.2, 10.6, 14.5)], ["kaldirimZ", Q(-2, 2, 14.5, 22)]],
-    agac: [["cam", ...P(-7.6, 10.6), 0.62], ["cinar", ...P(14.5, 5.5), 0.6], ["cinar", ...P(12.5, -2.5), 0.7], ["cinar", ...P(-3, -13), 0.6]],
+    agac: [["cam", ...P(-7.6, 10.6), 1.0, "karacam"], ["cinar", ...P(-9.4, 2.4), 1.25, "ihlamur"], ["cinar", ...P(-10.6, -5), 1.25, "ihlamur"], ["cinar", ...P(14.5, 5.5), 1.1, "ihlamur"], ["cinar", ...P(12.5, -2.5), 1.1, "ihlamur"], ["cinar", ...P(-3, -13), 1.0]],
     yayDar: [-8, 3], bakis: { u: [Math.sin(AZ0 - 0.24), Math.cos(AZ0 - 0.24)], e: 0.02, d: 20 }, yuru: [...P(0.6, 17), ...P(0, 8.6)], icMalzeme: () => yasli(yiMalzeme(S.cep), YAS), icCanli: (K, sahne) => yiCanli(o, S, K, sahne)
   };
   o.ziyaret = () => [
@@ -40,7 +41,7 @@ export function yirmiIki(S) {
     { yol: [W(-0.05, 4.1, 2.2), W(-0.05, 4.4, 2.0)], bak: W(0.6, -2.5, 4.2), ad: "Kubbe altında", yazi: "Kubbe, köşelerdeki ayakları bağlayan sivri kemerlere ve Türk üçgenlerine oturur. Kubbenin fotoğrafını bulamadığımız için bu bölümü yazılı tarife göre çizdik. Burada sessizce Fâtiha okunur." }
   ];
   o.insan = () => [[...P(2.9, 9.4), S.h(...P(2.9, 9.4)), P(0, 6), "dua", "hanim"], [...P(-3.6, 9.2), S.h(...P(-3.6, 9.2)), P(0, 5), "bagli", cep ? "ceketli" : "amca"]];
-  o.yap = () => { govde(); tackapi(); mukarnas(); sacak(); ortu(); cevre(); yiIc(S, o); };
+  o.yap = () => { turler(S, o); govde(); tackapi(); mukarnas(); sacak(); ortu(); cevre(); yiIc(S, o); };
   const T = takim(S, "yi", { r, L: R.tas, dz: kar(R.tas[3], 1.1) }), { Y, sec, kemer, pano, yanlar, kutu } = T, YZ = (k) => duzM(C, AZ0 + (k * PI) / 4, A.AP, g), uvK = (x0, x1, y0, y1) => (u, h) => [(u - x0) / (x1 - x0), (h - y0) / (y1 - y0)];
   const tasR = (z) => { const q = z(); return q < 0.1 ? sec(R.koyu, z) : q < 0.14 ? sec(R.sari, z) : sec(R.tas, z); }, ton = (k, u, h) => (1 + 0.42 * Math.max(0, Math.cos((k * PI) / 4)) ** 1.5) * (1 - 0.2 * Math.exp(-h / 0.6)) * (0.95 + 0.06 * Math.sin(u * 1.7 + k * 2.1) * Math.sin(h * 1.1 + k)) * (1 - 0.08 * yum(5, 6, h)), orgu = (M, H, U, delik, k, o2 = {}) => tasDuvar(Y("Tas"), M, H, U, { r, en: [0.32, 0.85], g: 0.003, dd: 0.009, derz: R.derz, delik, kal: () => (r() - 0.5) * 0.005, renk: (j, z, u, h) => kar(tasR(z), (0.92 + z() * 0.13) * ton(k, u, h)), ...o2 });
   const HS = [-1.2, ...sirala(0, A.TAS, 0.262)];

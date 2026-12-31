@@ -10,6 +10,7 @@ import { ot } from "./uc-kumbetler-orgu.js";
 import { takim, dikis, kf, kemerYol, kar, PI2 } from "./tahir-zuhre-orgu.js";
 import { usMalzeme, O, R, T_ } from "./ulvi-sultan-doku.js";
 import { yasli } from "./bulut-c-yas.js";
+import { turler } from "./bulut-c-cevre.js";
 
 // Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
 const YAS = { usTas: { tane: 0.4, liken: 0.28, iz: 0.3, lk: [0.33, 0.32, 0.28] }, usDuz: { tane: 0.35, liken: 0.22, iz: 0.3, lk: [0.33, 0.32, 0.28] }, usTugla: { tane: 0.35, liken: 0.22, iz: 0.3, lk: [0.33, 0.32, 0.28] }, usOrgu: { tane: 0.4, liken: 0.25, iz: 0.3, lk: [0.33, 0.32, 0.28] } };
@@ -24,7 +25,7 @@ export function ulviSultan(S) {
     P, ab, G, W, serbest, yer, get icKat() { return kat; }, T: P, merkez: P(3.4, 1.6), yari: 9, on: [-e[0], -e[1]], C: P(3.4, 1.6), tepe: 12.6, vakit: "ogle", insanOto: 0, duz: [18, 32],
     dolu: [dk(0, O.M, 0, O.M), dk(0, 2 * O.TH, T0, 0)], engeller: [], sil: (b) => /ulvi/i.test(b.ad || "") || Math.hypot(b.m[0], b.m[1]) < 6,
     alan: [["kaldirimZ", dk(PW, 0, T0 - 1.5, O.M + 1.5)], ["kaldirimZ", dk(-20, PW - 0.2, -8.5, 13)], ["cim", dk(-8.2, PW - 0.2, -7.6, 0.9)], ["cim", dk(-6.6, PW - 0.2, 5.4, 10.2)]],
-    agac: [["cam", ...P(-9.6, 11.6), 1.0]],
+    agac: [["cam", ...P(-9.6, 11.6), 1.25, "ladin"]],
     bakis: { u: [P(-1, -0.18)[0] - C0[0], P(-1, -0.18)[1] - C0[1]], e: 0.12, d: 25 }, yuru: [...P(-6, 3.2), ...P(0, 2)], icMalzeme: () => yasli(usMalzeme(S.cep), YAS)};
   o.ziyaret = () => [
     { yol: [W(-20, -4, 3.4), W(-15.5, -1.6, 2.4)], bak: W(1, 0.6, 3.6), ad: "Ulvi Sultan Mescidi ve Türbesi", yazi: "Kubbeli bölüm mescit, sivri külahlı bölüm türbedir. Selçuklu devrinden, 13. yüzyılın sonlarından kalan ilk yapı 1924'te meydan açılırken yıkıldı. Bugün gördüğünüz, aynı yerde yeniden yapılan binadır." },
@@ -41,7 +42,7 @@ export function ulviSultan(S) {
   // dörtgen tuğla dolgu telefonda tek renk örgüden gelir: rengi dokuda
   if (cep) T.ort.splice(0, 3, 0.86, 0.86, 0.86);
   const nem = (k) => (u, h) => 1 - 0.12 * Math.exp(-Math.max(0, h) / 0.4) - 0.07 * Math.max(0, Math.sin(u * 1.9 + k) * 0.7 + Math.sin(u * 4.7) * 0.4) * yum(O.H - 1.4, O.H, h);
-  o.yap = () => {
+  o.yap = () => { turler(S, o);
     if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return !(a > -14 && a < 11 && b > -10 && b < 13); }); if (S.serpistir) { const eski = S.serpistir, el = new Set(o.agac.map((q) => q[1] + "_" + q[2])), uz = ([x, y]) => { const [a, b] = ab(x, y); return !(a > -26 && a < 11 && b > -12 && b < 14); }; S.serpistir = function (b) { const d = eski.call(this, b); for (const k of ["cinar", "servi", "cam"]) if (d.agac?.[k]) d.agac[k] = d.agac[k].filter((q) => el.has(q[0] + "_" + q[1]) || uz(q)); if (d.lamba) d.lamba = d.lamba.filter(uz); if (d.yeni) d.yeni = d.yeni.filter(uz); return d; }; }
     mescit(); turbe(); parmaklik(); bahce(); valilik();
   };

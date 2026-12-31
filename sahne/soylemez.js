@@ -27,7 +27,7 @@ export function soylemez(S) {
   // çukurun kenarı (a, b); önü ölçülü, arkası tahmin
   const CU = [[-1.45, -6.6], [-1.45, 0.9], [-1.15, 1.4], [4.85, 1.4], [4.85, 2.7], [7.4, 2.7], [9.6, 0.4], [9.6, -6.6]], cukur = (a, b, p = 0) => { if (b < -6.6 - p || a < -1.45 - p) return false; if (a <= 4.85 - p) return b < 1.4 + p; return a < 9.6 + p && b < 2.7 + p && a + b < 10.1 + p * 1.4; };
   const o = sahneO(S, X, {
-    yari: 4.4, tepe: 5.7, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(3.6, -2.4), hedefKay: [0, 0], bakisAyar: { u: -0.62, e: 0.17, d: 11.5, dik: { s: -0.62, e: 0.1, d: 17 } }, yayDar: [-5, 6], yama: { m: P(3.5, -2), y: 15 },
+    yari: 4.4, tepe: 5.7, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(3.6, -2.4), hedefKay: [0, 0], bakisAyar: { u: -0.62, e: 0.07, d: 15, dik: { s: -0.62, e: 0.1, d: 17 } }, yayDar: [-5, 6], yama: { m: P(3.5, -2), y: 15 },
     yer: (x, y, h) => { const [a, b] = ab(x, y); if (cukur(a, b, 2.2)) return g + ZT - 0.4; return lr(g - 0.12, h, yum(Math.max(Math.hypot(a - 4, b + 3) - 19, 0) / 8)); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (cukur(a, b, 0.3)) return false; if (b < -19.5 || a > 20) return false; return undefined; },
     dolu: [], sil: (z) => { const m = z.m || [99, 99], q = z.p || []; if (Math.hypot(...m) < 7) return true; const [a, b] = ab(...m); return a > 8 && a < 60 && b > -45 && b < 60 && q.length > 15; }, alan: [], agac: [["cinar", ...P(3.2, -8.3), 1.05]], yuru: [...P(-9, 9), ...P(-10, 2)]

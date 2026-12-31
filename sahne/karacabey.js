@@ -14,6 +14,7 @@ import { kirOrt, kar, gur, PI } from "./akdede-orgu.js";
 import { kcMalzeme, A, R } from "./karacabey-doku.js";
 import { kcIc, kcCanli } from "./karacabey-ic.js";
 import { kcCami, CAMI } from "./karacabey-cami.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const T8 = Math.tan(PI / 8), TH = (12.9 * PI) / 180, s1 = A.AP * T8, s2 = A.AU * T8;
 export const PEN = { w: 0.32, h0: 0.45, h1: 1.85 }, UST = { w: 0.43, h0: 5.72, y: 6.72, H: 0.46 }, AZ = (k) => PI / 2 - TH + (k * PI) / 4;
@@ -61,7 +62,13 @@ export function karacabey(S) {
   o.insan = () => [[...P(-2.3, 8.9), mey, P(0, 4), "dua", "amca"], [...P(2.0, 1.75), g, P(0, -1.6), "dua", "hoca", 1], [...cw(17.5, 3.2), mey, cw(13, -4), "bagli", "ceketli"], [...cw(18.4, 3.6), mey, cw(13, -4), "bagli", "hanim"]];
   o.yap = () => { cep = !!S.cep; ML = moloz(S, r, "kcMoloz"); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !(x > -14 && x < 34 && y > -24 && y < 22)); altGovde(); ustGovde(); eyvan(); kubbe(); cevre(); kcIc(S, o); kcCami(S, { mey, r }); };
   const T = takim(S, "kc", { r, L: R.tug, dz: R.harc }), { Y, sec, pano, yanlar, kutu, izgara } = T, YZ = (k, q = A.AP) => duzM(C, AZ(k), q, g);
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Sağda sıra banklar ve arkasındaki sık, koyu ağaçlar; solda beyaz çelik sundurma (yazısı boş)
+    const d = [-0.38, 0.925]; for (const [x, y] of [[1.7, 12.3], [0.4, 15.4], [-0.9, 18.5]]) A.bank([x, y], d, { L: 2.8, ayak: "demir", c: "#b98a52", sirt: [-1, -0.4] });
+    A.ladin([-2.8, 11.6], { R: 2.0, H: 9.5, n: 4600, b: 0.13, govde: 1.6 }); A.ladin([-4.4, 16.8], { R: 2.2, H: 10, n: 4600, b: 0.13, govde: 1.6 }); A.fidan([-1.6, 14.2], { H: 6.2, R: 1.9, n: 3000, b: 0.12, K: YES.simsir }); A.tarh([0.5, 12], [-1.9, 18.4], 1.2, { h: 0.5, sik: 90, by: 0.08 });
+    const p = [9.8, 1.6], q = [6.4, 4.4], g0 = S.h(...q), BY = A.renk("#e9e9e6"), l = Math.hypot(p[0] - q[0], p[1] - q[1]), v = [(p[0] - q[0]) / l, (p[1] - q[1]) / l]; for (const k of [p, q]) A.direkCubuk([...k, g0 - 0.1], [...k, g0 + 2.5], 0.06, BY); S.kutu("cvoDemir", [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], v, g0 + 2.5, l + 1.4, 1.5, 0.07, BY, 0.8); S.kutu("cvoDemir", [(p[0] + q[0]) / 2 - v[1] * 0.76, (p[1] + q[1]) / 2 + v[0] * 0.76], v, g0 + 2.38, l + 1.4, 0.05, 0.24, BY, 0.9);
+  });
 
   /* ================= Alt gövde: moloz ve tuğla karışık ================= */
   function karisik(M, u0, u1, h0, h1, bos, delik, U) {

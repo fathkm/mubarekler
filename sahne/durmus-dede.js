@@ -16,6 +16,7 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cali } from "./vezir-ortak.js";
 import { cepheM, sarmal } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 62, KU = 1.93, KD = 1.0, H = 0.295, DD = -0.35, CZ = 1.15; // yön; Durmuş Dede kabrinin ortası; çerçeve üstü; duvar yüzü ve silmesi
 const isit = (Q, k) => Q.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
@@ -87,5 +88,7 @@ export function durmusDede(S) {
     for (let i = 0; i < (cep ? 120 : 420); i++) { const u = -4.4 + r() * 13, d = 2.12 + r() * 3.1, a = r() * 6.28, q = 0.025 + r() * 0.025, x = Math.cos(a) * q, y = Math.sin(a) * q; Y("Ot").dort(M(u - x, 0.012, d - y), M(u + y * 0.6, 0.016, d - x * 0.6), M(u + x, 0.014, d + y), M(u - y * 0.6, 0.018, d + x * 0.6), [0, 0, 1, 0, 1, 1, 0, 1], Z.sec([[0.3, 0.14, 0.05], [0.42, 0.24, 0.06], [0.2, 0.1, 0.05]])); }
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -5 && u < 9.4 && d > -4 && d < 8; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); kabirler(); duvar(); cevre(); };
+  // Kabirlerin çevresine dökülen yapraklar; duvarın üstünde sık ağaç gölgesi
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 535); A2.yaprak(Q, 200, (q) => [-2.5 + q() * 11, 2.3 + q() * 2.6], ["#8a6248", "#a3785a", "#6f4f3c", "#b59676"], { boy: 0.055 }); agacKoy(S, [["cinar", Q(-1.2, -5.4), 0.8, "ihlamur"], ["cinar", Q(6.6, -5.8), 0.85, "ihlamur"], ["cinar", Q(2.4, -6.6), 0.9, "ihlamur"]]); }; }
   return o;
 }

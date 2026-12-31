@@ -12,6 +12,7 @@ import { doku, tuval, rasgele } from "./dokular.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, inceTas, iz, yolBosalt, yaprakKume, seritOt, dqYap, kabaYap } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = 90, L2 = 5.6, D = 8.2, H = 3.33, YO = -1.18, DB = 3.6, SH = 3.42, YK = 1.95, SA = 0.55, ML = 1.3;
 // Boyalı sıva: gri tabanlı, renk köşeden gelir; sulu fırça izi ve hafif kir
@@ -28,7 +29,7 @@ export function seyhKeramettin(S) {
     yari: 6, tepe: 5.4, vakit: "sabah", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(0, -2), hedefKay: [0, 0], bakisAyar: { u: -0.2, e: 0.02, d: 15.5, dik: { s: -0.18, e: 0.04, d: 23 } }, yayDar: [-6, 6], yama: { m: P(0, 2), y: 16 },
     yer: (x, y, h) => { const [a, b] = ab(x, y); if (bahce_(a, b)) return merd(a, b) ? g + YO - 0.05 : g - 0.04; if (b >= DB - 0.15) { const q = Math.max(b - 11, Math.abs(a) - 13, 0) / 10; return lr(g + YO - 0.03, h, yum(q)); } const q = Math.max(Math.abs(a) - 9.4, -b - 10, 0) / 9; return lr(g - 0.04, h, yum(q)); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < L2 + 0.2 && b < 0.15 && b > -D - 0.2) return false; if (a > -0.8 && a < 0.65 && b >= 0.15 && b < DB + 0.6) return true; if (bahce_(a, b)) return b < 2.8 && b > 0.5 && !(Math.hypot(a - 3.35, b - 1.6) < 0.8) && !(a > -3.2 && a < -1 && b > 1.2); if (b < DB + 0.4 && b > -10) return false; return undefined; },
-    dolu: [], sil: (z) => { const m = z.m || [99, 99], [a, b] = ab(...m); return Math.abs(a) < 9 && b > -10 && b < 5; }, alan: [], agac: [["cam", ...P(-9.5, -11), 1.35], ["cam", ...P(-13, -7), 1.5], ["cam", ...P(1.5, -14.5), 1.5], ["cam", ...P(6, -13.5), 1.4], ["cam", ...P(10.5, -10), 1.45], ["cam", ...P(14, -5), 1.4]], yuru: [...P(-6, 6), ...P(7, 6.5)]
+    dolu: [], sil: (z) => { const m = z.m || [99, 99], [a, b] = ab(...m); return Math.abs(a) < 9 && b > -10 && b < 5; }, alan: [], agac: [["cam", ...P(-9.5, -11), 1.35, "ladin"], ["cam", ...P(-13, -7), 1.4, "ladin"], ["cam", ...P(-3.6, -13.8), 1.4, "ladin"], ["cam", ...P(1.5, -14.5), 1.5, "ladin"], ["cam", ...P(6, -13.5), 1.4, "ladin"], ["cam", ...P(10.5, -10), 1.45, "ladin"], ["cam", ...P(14, -5), 1.4, "ladin"]], yuru: [...P(-6, 6), ...P(7, 6.5)]
   });
   o.alttan = 1; o.insan = () => []; o.kamBos = (x, y) => { const [a, b] = ab(x, y); return b > DB && b < 14 && Math.abs(a) < 13 ? g + YO + 1.1 : undefined; };
   o.ziyaret = () => [
@@ -117,6 +118,6 @@ export function seyhKeramettin(S) {
     for (let i = 0; i < 9; i++) top(-1.95 + r() * 0.35, 3.05 + r() * 0.2, 0.22 + r() * 0.08, 0.05, 0.035, 24, T_(["#e8821e", "#f09a2c", "#d86a14"]), 0.05); top(-1.8, 3.1, 0.1, 0.24, 0.1, 120, YE, 0.05);
     for (let i = 0; i < (cep ? 140 : 620); i++) { const a = i % 3 ? lr(-9, 9, r()) : lr(-2.4, 2.4, r()), b = 0.15 + r() * 3.1; if (a > -1.2 && a < 1 || (a > -1.6 && a < 1.4 && b < 1.6)) continue; seritOt(S, "krYap", V, [a, b, -0.04], 0.1 + r() * 0.18, 6, YE, r, { w: 0.006, yat: 0.8, m: 3 }); }
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 12.5 && b > -10 && b < 11; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 9, -9, 5]]); ayikla(S, o, (x, y) => !bos(x, y)); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 12.5 && b > -8.6 && b < 11; }, { ot: 1 }); govde(); cati(); sacak(); duvar(); bahce(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 12.5 && b > -10 && b < 11; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 9, -9, 5]]); ayikla(S, o, (x, y) => !bos(x, y)); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 12.5 && b > -8.6 && b < 11; }, { ot: 1 }); govde(); cati(); sacak(); duvar(); bahce(); };
   return o;
 }

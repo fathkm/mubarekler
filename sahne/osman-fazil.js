@@ -14,6 +14,7 @@ import { renk } from "./yapi.js";
 import { bcMalzeme, yolBosalt, seritOt, molozT, plakaT, yaprakKume, govde } from "./bulut-c-ortak.js";
 import { hbMalzeme } from "./haci-bayram-ic.js";
 import { hbCevre } from "./bulut-c-haci-bayram.js";
+import { ciplak, turler } from "./bulut-c-cevre.js";
 
 const HAM = [-5.509, -13.438], AZ = 88.1, ap = 3.003, w = 2 * ap * Math.tan(PI / 8), HT = 5.66;
 const yum = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -39,7 +40,7 @@ export function osmanFazil(S, { ic } = {}) { // ic: Hacı Bayram Türbesi'nin i�
   const o = sahneO(S, X, {
     yari: 5, tepe: 7.9, vakit: "sabah", icMalzeme: () => ofMalzeme(cep), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: -0.1, e: 0.03, d: 15, dik: { s: -0.1, e: 0.03, d: 19 } }, yayDar: [-8, 8], yama: { m: G(3, -8, 0).slice(0, 2), y: 34 },
     yer: (x, y, h) => { const [X0, Y0] = ham(x, y), d = uzak(CUKUR, X0, Y0); if (icinde(CUKUR, X0, Y0)) return g + zf(X0, Y0) - 0.22; if (icinde(SET, X0, Y0)) return d < 0.7 ? g - 2.4 : g - 0.4; if (d < 0.7) return g - 2.4; return hb.yer(X0, Y0, h) - (bizim(X0, Y0) ? 0.12 : 0); },
-    serbest: (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a, b) < 3.6 ? false : undefined; }, dolu: hb.dolu.map((p) => p.map(([x, y]) => [x - kx, y - ky])), sil: (z) => hb.sil({ ...z, m: ham(...(z.m || [0, 0])), p: z.p.map((q) => ham(...q)) }) || bizim(...ham(...(z.m || [0, 0]))), alan: hb.alan.map(([k, p]) => [k, p.map(([x, y]) => [x - kx, y - ky])]), agac: [["cinar", ...G(-10.4, -11.9, 0).slice(0, 2), 1.15], ["cinar", ...G(-20.5, -21.3, 0).slice(0, 2), 0.7], ["cinar", ...G(-24, -13, 0).slice(0, 2), 0.7], ["cinar", ...G(-26, -28, 0).slice(0, 2), 0.7]], yuru: [...G(-6, -21, 0).slice(0, 2), ...G(-5, -17.6, 0).slice(0, 2)]
+    serbest: (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a, b) < 3.6 ? false : undefined; }, dolu: hb.dolu.map((p) => p.map(([x, y]) => [x - kx, y - ky])), sil: (z) => hb.sil({ ...z, m: ham(...(z.m || [0, 0])), p: z.p.map((q) => ham(...q)) }) || bizim(...ham(...(z.m || [0, 0]))), alan: hb.alan.map(([k, p]) => [k, p.map(([x, y]) => [x - kx, y - ky])]), agac: [["cam", ...G(-1.5, -24.5, 0).slice(0, 2), 1.3, "karacam"], ["cam", ...G(1.5, -28.5, 0).slice(0, 2), 1.2, "karacam"]], yuru: [...G(-6, -21, 0).slice(0, 2), ...G(-5, -17.6, 0).slice(0, 2)]
   });
   o.alttan = 1; o.dolu.push(Array.from({ length: 8 }, (_, i) => { const f = PI / 8 + (i * PI) / 4; return P(3.25 * Math.sin(f), 3.25 * Math.cos(f)); }).reverse());
   const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden
@@ -128,11 +129,13 @@ export function osmanFazil(S, { ic } = {}) { // ic: Hacı Bayram Türbesi'nin i�
     // çam: eğri gövde, iğne yaprak öbekleri
     const x = -0.15, y = -3.65; govde(S, "ofAhsap", G, [[x, y, -0.1], [x + 0.05, y, 1.8], [x - 0.1, y + 0.05, 4], [x, y, 6.4], [x, y, 8.3]], 0.15, 0.03, renk("#8a6850"), r, { n: 8 }); const YC = T_(["#4a6b3c", "#587a46", "#3d5a34", "#678a50"]); for (let i = 0; i < 74; i++) { const h = 2.0 + (i / 74) * 6.4, f = i * 2.4 + r(), R0 = (2.5 - 0.22 * Math.abs(h - 3)) * (0.5 + r() * 0.55) * yum(9.2, 6, h) + 0.1, p = [x + Math.cos(f) * R0, y + Math.sin(f) * R0, h + R0 * 0.18]; if (R0 > 0.4) govde(S, "ofAhsap", G, [[x, y, h - 0.2], p], 0.03, 0.012, renk("#7a5c48"), r, { n: 5 }); yaprakKume(S, "ofYaprak", G, p, 0.55, 0.4, 620, YC, 0.16, r, { sark: 0.2, en: 0.24 }); }
   }
-  o.yap = () => {
+  o.yap = () => { turler(S, o);
     const bos = (x, y) => bizim(...ham(x, y)); aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bizim(...ham(x, y)) || uzak(CUKUR, ...ham(x, y)) > 60); yolBosalt(S, bos);
     const HAT = [K0, G1, G2, G3, G4, [28.2, 37], [18.9, 27.7]], ES = [[-1.9, -2.6], [-3.4, -8], [-2.7, -15.3], G2, G3, G4], Tt = [-8.9, -12.1];
     hb.tasi((ad, x, y, h) => { if (ad === "hbZemin" || ad === "moloz") return true; if (ic && Math.hypot(x + 21, y + 8) < 1.3) return true; if (Math.hypot(x - Tt[0], y - Tt[1]) < 5) return true; const [e, k] = ek(x, y); if ((ad === "demir" || ad === "hbKufeki") && uzak(ES, x, y, ES.length - 1) < 0.7 && h < P0 + 2) return true; if ((ad === "hbBlok" || ad === "hbTapinak" || ad === "duz") && h < P0 + 1.4 && ((k > 15.2 && e < 25.5) || e < -3.7) && !(k > 13 && k < 15.2 && e > -4.4)) return true; if (cep && !ic) { const [p, q] = hb.pq(x, y); if (p > 0.8 && p < 9.4 && q > 0.8 && q < 9.1 && h < P0 + 6.4) return true; } return false; });
     for (let k = -3; k <= 4; k++) yuz(k); ortu(); kazi(); esya();
+    // Fotoğraflarda meydandaki çınarların yaprağı dökülmüştür
+    { let q = 1450; const rr = () => (q = (q * 16807) % 2147483647) / 2147483647, m = G(-10.4, -11.9, 0), X = { P: (a, b) => G(a, b, 0).slice(0, 2), g: S.ham(m[0], m[1]) }; for (const [a, b, H, k] of [[-13.4, -10.2, 16, 0.3], [-20.5, -21.3, 9, 0.17], [-24, -13, 9.5, 0.17], ...(cep ? [] : [[-26, -28, 9, 0.16]])]) ciplak(S, X, "ofAhsap", a, b, 0, H, k, [0.3, 0.27, 0.23], rr, { dal: 3, kat: 4, ilk: 0.32 }); }
   };
   o.hb = hb; return o;
 }

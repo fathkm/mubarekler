@@ -12,6 +12,7 @@ import { kursunCiz } from "./hamza-bey-orgu.js";
 import { takim, sirala, kf, dikis } from "./tahir-zuhre-orgu.js";
 import { yasli } from "./bulut-c-yas.js";
 import { PI, kar, malzeme, yarim, aralikAc, profil } from "./cimcime-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = Math.atan2(-0.619, -0.785), A = 4.1, PY = 2.8, PD = 1.9, BH = 5.55, PH = 6.1, AR = 5.2, KA = 3.72, KH = 7.0, TEP = 9.7;
 const R = {
@@ -31,7 +32,7 @@ export function abdalMehmed(S) {
   const o = {
     A, C, g, P, W, serbest, T: P, merkez: C, yari: 7, on: n, tepe: TEP, vakit: "ogle", duz: [17, 34], dolu: [dk(-A, A, -A, A), dk(-PY, PY, A, ON), [ev(-4.8, -3.7), ev(4.8, -3.7), ev(4.8, 3.7), ev(-4.8, 3.7)]], engeller: [], insanOto: 0,
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6 || Math.hypot(b.m[0] + kay[0] - 16.2, b.m[1] + kay[1] + 9.8) < 8, alan: [["kaldirimZ", dk(-21, 24, -9, 19)], ["cim", dk(-11, -A, -6.6, 3.9)], ["cim", dk(A, A + 1.5, -A, A + 0.6)]],
-    agac: [["cam", ...P(-7.2, 2.2), 1.25], ["cam", ...P(-7.6, -1.6), 1.35], ["cam", ...P(-7, -5.2), 1.2], ["cinar", ...P(-13.5, 8.5), 0.55]], bakis: { u: [-0.1, -0.995], e: 0.06, d: 19 }, hedefKay: [0.6, -0.9], yuru: [...P(3, 17), ...P(0.6, 9)], icMalzeme: () => yasli(mlz(S.cep), YAS)
+    agac: [["cam", ...P(-7.2, 2.2), 1.25, "karacam"], ["cam", ...P(-7.6, -1.6), 1.35, "karacam"], ["cam", ...P(-7, -5.2), 1.2, "karacam"], ["cinar", ...P(-13.5, 8.5), 0.55]], bakis: { u: [-0.1, -0.995], e: 0.06, d: 19 }, hedefKay: [0.6, -0.9], yuru: [...P(3, 17), ...P(0.6, 9)], icMalzeme: () => yasli(mlz(S.cep), YAS)
   };
   o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) Object.assign(o.bakis, { e: 0.1, d: 27 }); }; o.bakisSec();
   const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden
@@ -125,6 +126,6 @@ export function abdalMehmed(S) {
     kutle(EV.m, L, D, 0, 3.1, 0, (k, w) => (k === 0 ? [[-3, 0.8, 0.3, 2.5], [-0.8, 0.8, 0.3, 2.5], [1.8, 0.5, 0.05, 2.3]] : k === 3 ? [[-1.4, 0.75, 0.3, 2.5], [1.2, 0.5, 0.05, 2.3]] : [[0, 0.45, 1.1, 2.3]])); kutle(ev(-0.1, -0.15), L + 1.1, D + 1.1, 3.1, 5.9, 1, (k, w) => (k % 2 ? [-2.2, -0.9, 0.9, 2.2] : [-3.6, -2.3, -0.2, 1.1, 3.4]).map((x) => [x, 0.4, 3.85, 5.35])); cati(ev(-0.1, -0.15), L + 1.1, D + 1.1, 5.9, 1.5);
     const m2 = ev(1.6, 0.3); kutle(m2, 5.4, 5.2, 5.8, 8.6, 1, () => [-1.3, 0, 1.3].map((x) => [x, 0.38, 6.75, 8.05])); cati(m2, 5.4, 5.2, 8.6, 1.4);
   }
-  o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return (a > -12 && a < 12 && b > -9 && b < 20) || Math.hypot(...evIc(x, y)) < 8; }); govde(); kapi(); kasnak(); cevre(); ahsapEv(); };
+  o.yap = () => { turler(S, o); aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return (a > -12 && a < 12 && b > -9 && b < 20) || Math.hypot(...evIc(x, y)) < 8; }); govde(); kapi(); kasnak(); cevre(); ahsapEv(); };
   return o;
 }

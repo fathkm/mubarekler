@@ -12,6 +12,7 @@ import { otlar } from "./sekiz-ortak.js";
 import { kirSer } from "./bulut-d-ortak.js";
 import { dal, parmaklik } from "./bulut-d-bursa.js";
 import { knMalzeme, R } from "./katip-sinan-doku.js";
+import { sokakK } from "./cevre-k.js";
 
 const K0 = [8.78, -9.32], RK = 5.7, HB = 4.96, HC = 6.0, HE = 6.34, RD = 5.12, HD = 9.62; // kasnak merkezi, yarıçapı; alt, silme, kurşun kenar; kubbe
 const M0 = [2.04, -13.1], AV = 0.62, uv = [0, 0, 1, 0, 1, 1, 0, 1]; // minare; avlu kotu
@@ -96,5 +97,7 @@ export function katipSinan(S) {
     otlar(S, o, "kn", cep ? 120 : 320, (w) => { const s = -HF + 3.4 + w() * 8, p = G(s, -HF - 0.05 - w() * 0.1); return [...p, AV]; }, R.ot, { boy: [0.04, 0.14] });
   }
   o.yap = () => { cami(); minare(); kapi(); komsu(); bitki(); bosalt(S, o, [[-13, 18.6, -21, 1.6]]); };
+  // Avludaki budanmış ağacın yanında yapraksız ince ağaççık
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 545); A2.kuruAgac(P(10.2, 0.0), 4.2, { z: g + AV, c: "#5d5148", dal: 5 }); A2.kuruAgac(P(7.9, 0.2), 3.4, { z: g + AV, c: "#5d5148", dal: 5 }); }; }
   return o;
 }

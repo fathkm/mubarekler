@@ -9,6 +9,7 @@ import { cubuk } from "./hudayi.js";
 import { kemerTas, yayF, yayN } from "./cimcime-ortak.js";
 import { ayikla, katman, dortgen, otlar, T_ } from "./fatma-hanim-ortak.js";
 import { mpMalzeme } from "./mesih-mehmed-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const PI = Math.PI, AP = 2.1, KN = AP * Math.tan(PI / 8), H1 = 0.32, H2 = 0.48, H3 = 1.94, H4 = 2.21, EKS = 1.24;
 const MER = T_(["#fbf8f4", "#f1ebe4", "#fdfcf9", "#e9e2da", "#f5efe9"]), KES = T_(["#f6f3ee", "#ece7df", "#fbf9f5", "#e4dfd6", "#f0ebe3"]), DERZ = T_(["#c6c0b7"])[0], YES = T_(["#414f48"])[0], YES2 = T_(["#4d5e56"])[0], SV = T_(["#fbf6ee"])[0];
@@ -40,6 +41,7 @@ export function mesihMehmed(S) {
     yer("mpTop", SA[0], SA[6], -5, BN, 0.02); yer("mpBet", SA[0], SA[6], 2.55, BN, 0.045, KES[1]); for (const [a0, a1, b0, b1] of [[DUV.a0, DUV.a1, BN, DUV.b1], [DUV.a0, DUV.a1, DUV.b0, -5], [DUV.a0, SA[0], -5, BN], [SA[6], DUV.a1, -5, BN]]) yer("mpBet", a0, a1, b0, b1, 0.06, KES[2]);
     // Soldaki beton yol ile bordürlü toprak tarh, sağda çapraz yol
     yer("mpBet", -3.5, -2.15, -5, 2.6, 0.045, KES[2]); { const q = [[2.35, 2.6], [3.9, 2.6], [8.2, -5], [6.6, -5]].map(([a, b]) => w(a, b, 0.045)); Y("mpBet").dort(...q, [0, 0, 0.4, 0, 0.4, 2, 0, 2], KES[2]); }
+    yer("mpBet", -2.15, 2.4, 0.4, 2.56, 0.045, KES[2]); // fotoğrafta beton yol türbenin kaidesine dayanır
     kutK("mpBet", -5.5, 2.5, 0, 3.7, 0.2, 0.24, KES[1]); kutK("mpBet", -3.74, 0.4, 0, 0.2, 4.3, 0.24, KES[1]); kutK("mpTop", -5.6, 0.4, 0, 3.6, 4.1, 0.17, KES[0]);
   }
   function turbe() {
@@ -114,5 +116,7 @@ export function mesihMehmed(S) {
     for (const [a, b, q, h] of [[-1.35, 0.65, 0.4, 0.42], [-1.6, 0, 0.26, 0.5], [1.5, 0.62, 0.38, 0.36], [1.66, 0.05, 0.22, 0.42], [-1.0, 1.4, 0.3, 0.2]]) yigin(a, b, 0.36, q, q * 0.8, h, 150 * k, TAZE, 0.075); yigin(-0.92, -0.42, 1.22, 0.27, 0.24, 0.52, 170 * k, TAZE, 0.12); if (!cep) yigin(-0.92, -0.42, 1.5, 0.3, 0.26, 0.38, 46, T_(["#d0568a", "#c43f78", "#e07aa6"]), 0.05); cubuk(S, "mpYap", w(-0.92, -0.45, 1.2), w(-0.9, -0.42, 1.6), 0.012, SAR[1], 5);
     otlar(S, "mpYap", w, cep ? 120 : 620, (z) => { const a = SA[0] + 0.4 + z() * 19, b = -4.6 + z() * 7; if (sm(a, b) < AP + 0.15 || (a > -3.7 && a < -2 ) || (a > 2.2 && Math.abs(a - 3.1 - (2.6 - b) * 0.57) < 1.1)) return; if (z() < 0.4) return; return [a, b, 0.02]; }, r, { boy: [0.04, 0.16], L: TAZE }); otlar(S, "mpYap", w, cep ? 40 : 160, (z) => { const t = z() * 6.28, q = 1.1 + z() * 0.7; return [q * Math.cos(t), q * Math.sin(t), 0.35]; }, r, { boy: [0.05, 0.18], L: TAZE });
   }
+  // Soldaki kırmızı ayaklı kutu, sağda ikinci ağaç ve toprağa düşen yapraklar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 541); A2.blok("duz", K(-4.5, 1.35), U, g + 0.45, 0.42, 0.3, 0.62, "#b3262a"); for (const s of [-0.17, 0.17]) A2.blok("duz", K(-4.5 + s, 1.35), U, g, 0.04, 0.26, 0.46, "#8e1f22"); agacKoy(S, [["cinar", K(4.6, -1.5), 0.55, "ihlamur"]]); A2.yaprak(K, 160, (q) => [1.9 + q() * 4, -3 + q() * 5], ["#8a6a48", "#a08452"], { boy: 0.05, z: g + 0.03, disi: (a, b) => Math.hypot(a, b) < 2 }); }; }
   return o;
 }

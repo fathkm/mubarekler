@@ -14,6 +14,7 @@ import { renk } from "./yapi.js";
 import { bcMalzeme, yolBosalt, plakaT, yaprakKume, kabartmaM } from "./bulut-c-ortak.js";
 import { tasT } from "./ahi-emir-ahmed.js";
 import { B, C, E, F } from "./gundogdu-nakis.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const Y0 = 3.25, HK = 2.2, HT = 4.02, TU = 1.65, A12 = 3.05, V1 = 1.17, VM = 2.362, HS = 4.55, UC = 8.72;
 const SR = [0, 0.3, 0.575, 0.9, 1.175, 1.45, 1.72, 1.975, 2.25, 2.535, 2.825, 3.1, 3.375, 3.675, HT], PR = [0.42, 0.59, 0.87, 1.172, 1.467, 1.705, 2.0, 2.305, 2.61, 2.917, 3.2, 3.5, 3.8, 4.1, 4.4];
@@ -38,7 +39,7 @@ export function gundogduKumbeti(S) {
     yari: 5, tepe: 8.8, vakit: "sabah", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.42, e: 0.03, d: 13.5, dik: { s: 0.42, e: 0.03, d: 17 } }, yayDar: [-7, 7], yama: { m: P(0, 0), y: 16 },
     yer: (x, y, h) => { const q = Math.hypot(...ab(x, y)), t = Math.max(0, Math.min(1, (q - RA) / 5)); return lr(g - 0.2, h, t * t * (3 - 2 * t)); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < 3.7 && Math.abs(b) < 3.7) return false; return !(Math.abs(a) < 1.5 && b > 3 && b < 5); },
-    dolu: [[P(-Y0, -Y0), P(Y0, -Y0), P(Y0, Y0), P(-Y0, Y0)]], sil: (z) => Math.hypot(...(z.m || [99, 99])) < 7, alan: [["toprak", [P(-11, -11), P(11, -11), P(11, 11), P(-11, 11)]]], agac: [["cam", ...P(-8.8, -3.8), 1], ["cam", ...P(8.6, -9), 1], ["cam", ...P(4, -13), 1.1], ["cam", ...P(-3.8, -13), 1], ["cinar", ...P(-8.6, -8), 0.6]], yuru: [...P(5, 7), ...P(-5, 7)]
+    dolu: [[P(-Y0, -Y0), P(Y0, -Y0), P(Y0, Y0), P(-Y0, Y0)]], sil: (z) => Math.hypot(...(z.m || [99, 99])) < 7, alan: [["toprak", [P(-11, -11), P(11, -11), P(11, 11), P(-11, 11)]]], agac: [["cam", ...P(-8.8, -3.8), 1.15, "karacam"], ["cam", ...P(8.6, -9), 1.2, "karacam"], ["cam", ...P(4, -13), 1.2, "karacam"], ["cam", ...P(-3.8, -13), 1.15, "karacam"], ["cam", ...P(-10.8, -8), 1.1, "karacam"], ["cam", ...P(10.4, -3.2), 1.05, "karacam"]], yuru: [...P(5, 7), ...P(-5, 7)]
   });
   o.alttan = 1; o.insan = () => [];
   o.ziyaret = () => [
@@ -122,6 +123,6 @@ export function gundogduKumbeti(S) {
     { const M = hat([8.3, -7.8], [8.5, -7.8]), D = renk("#2b2d2f"), c = P(8.4, -7.8); S.torna("gncMet", c, [[0.1, g - 0.1], [0.1, g + 0.35], [0.05, g + 0.45], [0.035, g + 2.9], [0.07, g + 2.95], [0.02, g + 3.0]], 10, D); S.torna("gncMermer", c, [[0.06, g + 2.98], [0.12, g + 3.15], [0.12, g + 3.3], [0.1, g + 3.32]], 10, AK[2]); S.torna("gncMet", c, [[0.15, g + 3.31], [0.09, g + 3.42], [0.01, g + 3.5]], 10, D); }
     for (let i = 0; i < 26; i++) { const s = i % 4, u = -Y0 + r() * 6.5, p = don(s, [u, Y0 + 0.12 + r() * 0.1]); if (s === 0 && Math.abs(u) < 1.5) continue; yaprakKume(S, "gncYap", V, [...p, 0.02], 0.1, 0.05, 40, OT, 0.07, r, { sark: -0.6, en: 0.16 }); }
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 7.4 && b > -9.2 && b < 9.6; }; aralikAc(S, o, bos); bosalt(S, o, [[-7.4, 7.4, -9.2, 9.6]]); ayikla(S, o, (x, y) => { const [a, b] = ab(x, y); return !(Math.abs(a) < 8 && Math.abs(b) < 11); }); yolBosalt(S, bos); govde(); tackapi(); cevre(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 7.4 && b > -9.2 && b < 9.6; }; aralikAc(S, o, bos); bosalt(S, o, [[-7.4, 7.4, -9.2, 9.6]]); ayikla(S, o, (x, y) => { const [a, b] = ab(x, y); return !(Math.abs(a) < 8 && Math.abs(b) < 11); }); yolBosalt(S, bos); govde(); tackapi(); cevre(); };
   return o;
 }

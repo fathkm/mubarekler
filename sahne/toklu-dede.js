@@ -3,8 +3,8 @@
 // Dayanak: Canercangul'un Commons'taki fotoğrafı: hazireden güneye bakış; solda türbenin batı yüzü ve çardağı, arkada orta burç, sağda dış sur. Taşların yeri ve boyu tek kareden çözüldü, göz yüksekliği 1,15 m sayıldı (yaklaşık).
 // Taşların yazısı okunamadığı için satır yerleri boş kuşak olarak bırakıldı. Tahminler: taşların görünmeyen yüzleri, lahdin ortasındaki kabartmanın içi (düz bırakıldı).
 // Yerel eksen (ebu-seybe.js ile aynı): a doğuya (türbeye), b güneye; (0, 0) türbe odasının ortası.
-import { ebuSeybe } from "./ebu-seybe.js";
 import { ebMalzeme } from "./ebu-seybe-doku.js";
+import { ebuSeybe } from "./ebu-seybe.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -12,12 +12,13 @@ import { takimla, yaprakla } from "./sahabe-ortak.js";
 import { D4, kapa } from "./vezir-ortak.js";
 import { otlar } from "./sekiz-ortak.js";
 import { tdMalzeme, R } from "./toklu-dede-doku.js";
+import { sokakK, agacKoy, caliKoy } from "./cevre-k.js";
 
 const BOL = [-17.5, -7.06, -14.6, 6.4]; // fotoğraftaki taşların durduğu bölüm: a0, a1, b0, b1
 export function tokluDede(S) {
-  const o = ebuSeybe(S), { P, W, ab, g } = o, eskiYap = o.yap, cep = !!S.cep, ic = (a, b) => a > BOL[0] && a < BOL[1] && b > BOL[2] && b < BOL[3], yon = P(0, 0), k = P(0, -1), t = P(1, 0), KZ = [k[0] - yon[0], k[1] - yon[1]], DG = [t[0] - yon[0], t[1] - yon[1]];
-  Object.assign(o, { merkez: P(-10.3, 0.2), yari: 7, tepe: 3.1, on: KZ, yuru: [...P(-9.3, -11), ...P(-9.6, -8)], icMalzeme: () => ({ ...ebMalzeme(S.cep), ...tdMalzeme(S.cep) }), icCanli: undefined, yayDar: [-3, 4] });
-  o.agac = o.agac.filter((q) => { const [a, b] = ab(q[1], q[2]); return !(a > -18 && a < -7 && b > -14 && b < 16); });
+  const o = ebuSeybe(S), { P, W, ab, g } = o, eskiYap = o.yap, ebMal = o.icMalzeme, cep = !!S.cep, ic = (a, b) => a > BOL[0] && a < BOL[1] && b > BOL[2] && b < BOL[3], yon = P(0, 0), k = P(0, -1), t = P(1, 0), KZ = [k[0] - yon[0], k[1] - yon[1]], DG = [t[0] - yon[0], t[1] - yon[1]];
+  Object.assign(o, { merkez: P(-10.3, 0.2), yari: 7, tepe: 3.1, on: KZ, yuru: [...P(-9.3, -11), ...P(-9.6, -8)], icMalzeme: () => ({ ...ebMal(), ...ebMalzeme(S.cep), ...tdMalzeme(S.cep) }), icCanli: undefined, yayDar: [-3, 4] });
+  o.agac = o.agac.filter((q) => { const [a, b] = ab(q[1], q[2]); return !(a > -18 && a < -7 && b > -14 && b < 16) && !(q[0] === "cinar" && a > -26 && a < 2 && b > 0 && b < 45); });
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 0.05 : 0.1, l = Math.hypot(1, s); o.bakis = { u: [(KZ[0] + DG[0] * s) / l, (KZ[1] + DG[1] * s) / l], e: 0.05, d: dik ? 10.6 : 9.4 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(-9.6, -10.6, 1.65), W(-9.2, -8.6, 1.6)], bak: W(-10.4, 2.5, 1.45), ad: "Toklu Dede Haziresi", yazi: "Toklu İbrahim Dede, Ebû Şeybe el-Hudrî Türbesi’nin ilk türbedarı bilinir. Kabri bu haziredeydi; Süheyl Ünver 1952’de ondan bir iz kalmadığını yazmıştır. Bu yüzden kabir çizilmedi, hazirenin bugünkü taşları gösterildi." },
@@ -72,5 +73,7 @@ export function tokluDede(S) {
     // Serviler ve sedir: [a, b, dal başlangıcı, boy, yarıçap, gövde, yaprak sayısı, yaprak boyu]
     for (const [a, b, h0, H, R1, k, n, boy] of [[-8.75, -1.15, 1.9, 8.6, 0.8, 0.145, 26000, 0.036], [-12.1, 10.6, 0.5, 11, 0.95, 0.16, 15000, 0.07], [-13.7, 9.6, 0.5, 5.6, 0.85, 0.09, 9000, 0.06], [-15.4, 11.4, 2.8, 10, 1.15, 0.11, 7000, 0.07], [-17.0, 10.6, 2.0, 8.8, 0.8, 0.1, 9000, 0.065]]) { ag(Y("Kabuk"), (i, j) => { const f = (i / 18) * 2 * PI, h = (j / 16) * (H - 1) - 0.05, q = k * (1 - j * 0.045) * (1 + (j === 0 ? 0.35 : 0)) * (1 + 0.08 * Math.sin(f * 6 + j)); return W(a - Math.cos(f) * q + 0.05 * Math.sin(j * 0.5), b - Math.sin(f) * q, h); }, 18, 16, (i) => kar(R.govde, 0.8 + 0.3 * Math.abs(Math.sin(i * 1.9))), (i, j) => [i * 0.12, j * 0.4]); const B = []; for (let i = 0; i < 170; i++) { const e = r() ** 0.9, h = h0 + 0.4 + (H - h0 - 0.4) * e, q = R1 * Math.min(1, 0.45 + e * 3) * (1 - 0.86 * Math.max(0, (e - 0.35) / 0.65) ** 1.3), f = r() * 6.28, d = q * Math.sqrt(r()); B.push([a + Math.cos(f) * d, b + Math.sin(f) * d, h, (0.16 + r() * 0.16) * (0.5 + 0.6 * R1)]); if (i % 3 === 0) cubuk(S, "tdKabuk", W(a, b, h - 0.35), W(a + Math.cos(f) * d, b + Math.sin(f) * d, h), 0.014, R.govde, 4); } yaprakla(S, "tdOt", (q) => { const m = B[(q() * B.length) | 0], f = q() * 6.283, t = Math.acos(2 * q() - 1), d = m[3] * Math.cbrt(q()); return [W(m[0] + Math.sin(t) * Math.cos(f) * d, m[1] + Math.sin(t) * Math.sin(f) * d, m[2] + Math.cos(t) * d * 1.5), [Math.sin(f), Math.cos(f)]]; }, cep ? n / 3 : n, r, R.servi, boy, true); }
   }
+  // Fotoğrafta taşların ardında sıralanan koyu serviler ve ladin; duvar dibindeki çalılık
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 542); agacKoy(S, [["servi", P(-11.4, 8.4), 1.0, "servi"], ["servi", P(-9.4, 9.6), 1.05, "servi"], ["cam", P(-13.2, 10.4), 0.62, "ladin"], ["servi", P(-14.6, 9.0), 1.0, "servi"]]); { const eski = S.serpistir; S.serpistir = function (b) { const d = eski.call(this, b); if (d.agac.cinar) d.agac.cinar = d.agac.cinar.filter((q) => { const [a, c] = ab(q[0], q[1]); return !(a > -48 && a < 2 && c > 0 && c < 60); }); return d; }; } }; }
   return o;
 }

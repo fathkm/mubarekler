@@ -3,6 +3,7 @@
 // Var olan: iki sıra taş kaide ve harpusta, yeşil parmaklık ve yaldızlı yapraklar, kafesin kolları, iki sade taş, sarmaşık, kıvrımlı ayaklı levha, servi ve çalı, arkadaki beyaz yapı, tel çit.
 // Tahmin: kabrin yönü (kıbleye göre), kaidenin arka ve sol yüzü, beyaz yapının çatısı ve arkası. Levhanın yazısı okunamadığı için boş.
 // Yerel eksen: (0, 0) kaidenin sol ön köşesi; a ön yüz boyunca sağa, b öne (yola).
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -81,5 +82,5 @@ export function mollaArab(S) {
     for (const [p, q] of [[[-1.1, -1.7, 0], [-1.2, -1.6, 2.2]], [[-1.1, -1.7, 0], [-0.4, -1.4, 2.4]], [[-1.1, -1.7, 0], [-1.9, -1.9, 2.4]], [[-1.1, -1.7, 0], [-1.3, -2.4, 2.8]]]) cubuk(S, "maKabuk", W(...p), W(...q), 0.04, R.govde, 7); obek(S, W, "maOt", [[-1.0, -1.7, 2.3, 0.95, 0.8], [-0.35, -1.55, 2.6, 0.7, 0.6], [-1.9, -1.8, 2.4, 0.8, 0.7], [-1.3, -1.6, 3.0, 0.8, 0.55], [-0.5, -1.7, 1.85, 0.5, 0.4], [-1.5, -1.5, 1.6, 0.6, 0.45]], 26000, r, R.koyu, 0.043, true, 24);
   }
   o.yap = () => { zemin(); kaide(); parmak(); icinde(); levha(); beyazYapi(); bosalt(S, o, [[-9, 9.5, -14, 5.4]]); };
-  return o;
+  return cevre30(S, o, "molla-arab");
 }

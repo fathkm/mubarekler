@@ -16,6 +16,7 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cali } from "./vezir-ortak.js";
 import { cepheM, molozT } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
+import { sokakK, agacKoy, caliKoy } from "./cevre-k.js";
 
 const AZ = 281.3, C = [-4.5, 2], LU = 3.25, LD = 1.42, HT = 2.0, HK = 1.62, HR = 2.7; // yön; kafesin ortası, yarım boyları, üst kuşak, ara kuşak, mahya
 const TV = [0.806, -0.592], WN = [-0.592, -0.806], D0 = [-5.05, -0.27]; // levhalı duvarın doğrultusu, arkaya bakan yönü ve sağ ucu
@@ -108,5 +109,8 @@ export function zuhuratBaba(S) {
     const Yo = Y("Ot"); for (let i = 0; i < (cep ? 90 : 420); i++) { const s = r(), p = s < 0.35 ? uv(-7 + r() * 7, 0.45 + r() * 0.6) : s < 0.75 ? uv(0.4 + r() * 6.6, 1.5 + r() * 1.1) : uv(-7 + r() * 7, 1.6 + r() * 1.2), h = s < 0.35 ? HW - 0.08 : s < 0.75 ? HB - 0.08 : HU - 0.12; ot(Yo, M(p[0], h, p[1]), 0.14 + r() * 0.2, r, R.ot, 6); }
     for (const [s0, s1, w] of [[-7, 0, -0.03], [0.2, 7, 1.06]]) for (let i = 0; i < (cep ? 12 : 40); i++) { const p = uv(s0 + r() * (s1 - s0), w); ot(Yo, M(p[0], 0, p[1]), 0.05 + r() * 0.09, r, R.ot, 4); }
   }
-  o.yap = () => { kafes(); kabir(); duvarlar(); zemin(); }; return o;
+  o.yap = () => { kafes(); kabir(); duvarlar(); zemin(); }; 
+  // Kabrin sağ arkasındaki ağaçlı yamaç
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 538); for (const [u, d, h] of [[3.4, -4.8, 7.5], [5.4, -5.2, 9], [7.4, -4.3, 8]]) A2.kuruAgac(Q(u, d), h, {}); caliKoy(S, [[Q(4.4, -4), 1.1], [Q(6.4, -3.9), 1.2], [Q(2.2, -4.4), 1.0]]); }; }
+  return o;
 }

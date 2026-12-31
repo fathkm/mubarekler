@@ -58,6 +58,16 @@ export function sokakK(S, tohum = 5) {
       S.torna("duz", p, [[0.004, y], [R * 0.6, y + H * 0.1], [R * 0.78, y + H * 0.42], [R * 0.62, y + H * 0.76], [0.004, y + H * 0.9]], cep ? 7 : 11, kar(RK[2 % RK.length], 0.45));
       for (let i = 0; i < N; i++) { const t = r() * PI2, v = r(), f = Math.sin(Math.PI * (0.12 + 0.8 * v)) ** 0.6, q = R * f * (0.86 + r() * 0.2), a = [p[0] + Math.cos(t) * q, p[1] + Math.sin(t) * q, y + H * v], g = r() * PI2, s = by * (0.7 + r() * 0.6), C = Math.cos(g) * s, D = Math.sin(g) * s, e = (r() - 0.3) * s, k = CK && v > 0.35 && r() < pay ? CK[(r() * CK.length) | 0] : kar(RK[(r() * RK.length) | 0], 0.65 + 0.45 * v + r() * 0.15), L = [[a[0] - C, a[1] - D, a[2] - e], [a[0] + D * 0.6, a[1] - C * 0.6, a[2] - s * 0.4], [a[0] + C, a[1] + D, a[2] + e], [a[0] - D * 0.6, a[1] + C * 0.6, a[2] + s * 0.5]]; X.dort(...L, [0, 0, 0.02, 0, 0.02, 0.02, 0, 0.02], k, 1); X.dort(L[1], L[0], L[3], L[2], [0, 0, 0.02, 0, 0.02, 0.02, 0, 0.02], k, 1); }
     },
+    // Yapraksız kış ağacı: gövde ve ana dallar çubuk, çatallar ve sürgünler iki yüzlü ince şerit (yaklaşık 330 üçgen)
+    kuruAgac(p, H, { R = H * 0.018, c = "#5a4f46", yay = 0.42, dal = 5, sap = 3, z, gov = 0.32 } = {}) {
+      const y = yer(p, z), q = K(c), X = S.b("duz"), uv = [0, 0, 0.02, 0, 0.02, 0.3, 0, 0.3], serit = (a, b, w) => { const t = r() * PI2, u = [Math.cos(t) * w, Math.sin(t) * w], L = [[a[0] - u[0], a[1] - u[1], a[2]], [a[0] + u[0], a[1] + u[1], a[2]], [b[0] + u[0] * 0.4, b[1] + u[1] * 0.4, b[2]], [b[0] - u[0] * 0.4, b[1] - u[1] * 0.4, b[2]]]; X.dort(...L, uv, q, 1); X.dort(L[1], L[0], L[3], L[2], uv, q, 1); };
+      const ek = (P, D, L, r0, der) => {
+        const n = der === 0 ? 3 : der === 1 ? 2 : 1, uc = []; for (let i = 0; i < n; i++) { const e = [D[0] + (r() - 0.5) * 0.28, D[1] + (r() - 0.5) * 0.28, D[2] + 0.06], l = Math.hypot(...e), N = P.map((v, k) => v + (e[k] / l) * (L / n)); if (der < 2) cubuk(S, "duz", P, N, r0 * (1 - (0.42 * (i + 0.5)) / n), q, der ? 3 : 5); else serit(P, N, Math.max(0.012, r0)); P = N; D = e.map((v) => v / l); uc.push([P, D]); }
+        if (der >= (cep ? 2 : 3)) return; const m = der ? sap : dal; for (let k = 0; k < m; k++) { const [B, E] = uc[Math.max(0, k ? n - 1 - ((r() * 2) | 0) : n - 1)], t = (k / m) * PI2 + r() * 1.2, s = yay + r() * 0.35, w = [E[0] + Math.cos(t) * s, E[1] + Math.sin(t) * s, E[2] * 0.95 + r() * 0.15], l = Math.hypot(...w); ek(B, w.map((v) => v / l), L * (der ? 0.62 : 0.95) * (0.8 + r() * 0.35), r0 * 0.52, der + 1); }
+      }; ek([p[0], p[1], y - 0.1], [0, 0, 1], H * gov, R, 0);
+    },
+    // İki nokta arasında kare kesitli kaba kiriş (dünya noktaları)
+    kiris(a, b, k, c) { cubuk(S, "duz", a, b, k * 0.7, K(c), 4); },
     // Beton ya da demir elektrik direği: üstte kısa kol ve fincanlar; teller komşu direğe sarkarak gider
     tel(a, b, H, { n = 3, sark = 0.7, z, c = "#1c1d1e" } = {}) { const A0 = [...a, yer(a, z) + H], B0 = [...b, yer(b, z) + H], u = [-(b[1] - a[1]), b[0] - a[0]], l = Math.hypot(...u) || 1; for (let k = 0; k < n; k++) { const s = ((k - (n - 1) / 2) * 0.35) / l, q = (t) => [A0[0] + (B0[0] - A0[0]) * t + u[0] * s, A0[1] + (B0[1] - A0[1]) * t + u[1] * s, A0[2] + (B0[2] - A0[2]) * t - sark * 4 * t * (1 - t)], m = cep ? 4 : 8; for (let i = 0; i < m; i++) cubuk(S, "duz", q(i / m), q((i + 1) / m), 0.012, K(c), 3); } }
   };

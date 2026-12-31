@@ -13,6 +13,7 @@ import { doku, tuval, rasgele } from "./dokular.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, yolBosalt, yaprakKume, seritOt, plakaT, mermerT, govde } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const HAM = [-57.55, 110.87], AZ = 260, w = 4.97, q = w / 2, HB = 2.39, HW = 5.17, T0 = 0.6;
 // Kemerin iç ve dış eğrisi (yarım; tepeden üzengiye)
@@ -28,7 +29,7 @@ export function kesikbas(S) {
   const o = sahneO(S, X, {
     yari: 5, tepe: 8.6, vakit: "ogle", icMalzeme: () => kbMalzeme(cep), icKat: g, merkez: P(0, -q), hedefKay: [0, 0], bakisAyar: { u: -0.42, e: 0, d: 9.4, dik: { s: -0.42, e: 0, d: 10.6 } }, yayDar: [-2, 8], yama: { m: P(0, -3), y: 34 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, ALAN[0] - a, a - ALAN[1]), Math.max(0, ALAN[2] - b, b - ALAN[3])), t = Math.min(1, d / 9), k = a < -6 ? YK - 0.12 : -0.3; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
-    serbest: (x, y) => { const [a, b] = ab(x, y); return bol(a, b) ? a > -3.1 && !(Math.abs(a) < 0.6 && b < -0.9 && b > -3.5) : undefined; }, dolu: [], sil: (z) => Math.hypot(z.m[0] + kay[0] + 55.1, z.m[1] + kay[1] - 111.3) < 3, alan: [], agac: [], yuru: [...P(-3.4, 4.2), ...P(-2.4, 2.6)]
+    serbest: (x, y) => { const [a, b] = ab(x, y); return bol(a, b) ? a > -3.1 && !(Math.abs(a) < 0.6 && b < -0.9 && b > -3.5) : undefined; }, dolu: [], sil: (z) => Math.hypot(z.m[0] + kay[0] + 55.1, z.m[1] + kay[1] - 111.3) < 3, alan: [], agac: [["cinar", ...P(-9, -6.5), 1.05, "ihlamur"], ["cinar", ...P(-2, -10.5), 1.2], ["cinar", ...P(5.5, -9), 1.1, "ihlamur"], ["cinar", ...P(9.6, -3.4), 1.05]], yuru: [...P(-3.4, 4.2), ...P(-2.4, 2.6)]
   });
   o.alttan = 1;
   const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden; açık türbe kapısız parmaklıkla çevrili, dışarıdan bakılır
@@ -103,6 +104,6 @@ export function kesikbas(S) {
     // otlar ve güller
     const YE = T_(["#5f7a35", "#7a9143", "#4d672b", "#93a357"]), SR = T_(["#a89a5c", "#8d8a4c", "#b5a768"]), ot = (a, b, h, n, boy = 0.2) => seritOt(S, "kbYaprak", V, [a, b, h], boy, n, r() < 0.6 ? YE : SR, r, { w: 0.0045, yat: 0.55, m: 4 }); for (let i = 0; i < 150; i++) { const s = r() < 0.5 ? -1 : 1, bt = r() < 0.35, a = bt ? -3 + r() * 6.4 : s * (2.25 + r() * 0.95), b = bt ? -0.1 + r() * (0.6 + a * 0.12) : -8 + r() * 8; ot(a, b, -0.03, 12, 0.14 + r() * 0.2); } for (let i = 0; i < 40; i++) { const a = -3.2 + r() * 6.6; ot(a, CB(a) + 0.16 + r() * 0.12, -0.1, 10, 0.1 + r() * 0.08); } for (let i = 0; i < 120; i++) ot(-5.4 + r() * 1.3, -6.6 + r() * 1.7, YK + 0.27, 14, 0.16); const gul = (a, b, h, boy, c) => { for (let i = 0; i < 5; i++) { const f = i * 1.3 + r(), e = 0.16 + r() * 0.14; govde(S, "kbAhsap", V, [[a, b, h], [a + Math.cos(f) * e * 0.5, b + Math.sin(f) * e * 0.5, h + boy * 0.55], [a + Math.cos(f) * e, b + Math.sin(f) * e, h + boy * (0.8 + r() * 0.3)]], 0.009, 0.004, renk("#5c5a38"), r, { n: 5 }); } yaprakKume(S, "kbYaprak", V, [a, b, h + boy * 0.68], 0.3, boy * 0.4, 900, T_(["#3f5e2c", "#53743a", "#33502a", "#6a8644"]), 0.05, r, { sark: 0.5, en: 0.45 }); for (let i = 0; i < 7; i++) yaprakKume(S, "kbYaprak", V, [a + (r() - 0.5) * 0.5, b + (r() - 0.5) * 0.5, h + boy * (0.85 + r() * 0.25)], 0.032, 0.025, 26, c, 0.03, r, { sark: 0, en: 0.6 }); }; const PM = T_(["#d9788c", "#e39aa6", "#c9607a"]), SA = T_(["#e0a03a", "#e9b65a"]); gul(0.75, 0.15, 0, 0.95, PM); gul(2.55, 0.35, 0, 0.8, PM); gul(2.7, -2.4, 0, 0.75, PM); gul(-4.75, -5.75, YK + 0.27, 0.75, SA);
   }
-  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [ALAN]); yolBosalt(S, bos); yerler(); YZ.forEach(yuz); ortu(); sutunlar(); kabir(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [ALAN]); yolBosalt(S, bos); yerler(); YZ.forEach(yuz); ortu(); sutunlar(); kabir(); };
   return o;
 }

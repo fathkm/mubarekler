@@ -17,6 +17,7 @@ import { yonV } from "./dort-turbe-ortak.js";
 import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
+import { sokakK } from "./cevre-k.js";
 
 const AZ = 58.3, C = [2.05, -2.3], LU = 7.52, DA = -14.96, HZ = 3.95, HD = 8.5, HP = 10.04, XP = -0.65, WP = 4.0; // yön; cephe ortası, yarım en, arka; ahşabın dibi, saçak altı, alınlık tepesi ve yeri
 const KP = { a: 2.96, b: 4.36, h: 2.74 }, HL = { a: 2.9, b: 4.5, d: -4.6, h: 2.95 }, TP = { x: 6.31, w: 0.8, a: 0.82, y: 1.98, H: 0.71 }, DK = { x: 0.14, w: 1.34, y: 2.02, H: 1.2 }, VT = { a: -5.75, b: -2.2, h0: 0.42, h1: 2.35 }; // kapı, kapı aralığı, türbe penceresi, kemerli dükkân, vitrin
@@ -138,5 +139,8 @@ export function arpacilarMescidi(S) {
     // Klima dış birimleri
     for (const [x, h, w, b2] of [[-4.95, 3.95, 0.85, 0.78], [-3.45, 3.95, 0.8, 0.48]]) { kutu("apcSac", M, x, h, w, b2, 0.12, 0.5, R.raf); const m = b2 > 0.6 ? [[0.22], [0.58]] : [[0.24]]; for (const [y] of m) for (let i = 0; i < 5; i++) yolC(Array.from({ length: 15 }, (_, j) => { const t = (j / 14) * 6.2832, q = 0.03 + i * 0.035; return [x - w * 0.14 + q * Math.cos(t), h + y + q * 0.9 * Math.sin(t)]; }), 0.005, 0.505, R.koyu, "Demir", 3); }
   }
-  o.yap = () => { ustKat(); cati(); serefe(); zeminKat(); turbePenceresi(); icerisi(); dukkanlar(); void Z; }; return o;
+  o.yap = () => { ustKat(); cati(); serefe(); zeminKat(); turbePenceresi(); icerisi(); dukkanlar(); void Z; }; 
+  // Cephe boyunca iki kat arasından sarkarak geçen kablolar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 546); for (const [h, e, d] of [[4.72, 0.16, 0.1], [4.9, 0.1, 0.13], [4.6, 0.22, 0.12]]) { const N = 14, p = (i) => M(-1.4 + (8.7 * i) / N, h - e * Math.abs(Math.sin((i / N) * 9.42)), d); for (let i = 0; i < N; i++) A2.kiris(p(i), p(i + 1), 0.018, "#1d1c1b"); } }; }
+  return o;
 }

@@ -7,6 +7,7 @@ import { duz } from "./mihrisah-ortak.js";
 import { P2, UV, kar, cokgen, cubuk, ag, B, renk } from "./barok-ortak.js";
 import { etMalzeme, TAS, OYM, BAZ, AHS, GUM, KAP, ZEM } from "./eyyub-turbe-doku.js";
 import { yasli } from "./bulut-c-yas.js";
+import { turler } from "./bulut-c-cevre.js";
 
 // Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
 const YAS = { etTas: { tane: 0.4, liken: 0.28, iz: 0.3, lk: [0.33, 0.32, 0.28] }, etDuz: { tane: 0.35, liken: 0.22, iz: 0.3, lk: [0.33, 0.32, 0.28] }, etSac: { tane: 0.3, liken: 0.08, iz: 0.45, ton: [0.95, 0.9, 0.84], lk: [0.3, 0.26, 0.2] } };
@@ -20,7 +21,7 @@ export function eyyubTurbe(S) {
     merkez: [0, 0], yari: 9.6, on: f, tepe: 12, vakit: "ogle", insanOto: 0, T: P, get icKat() { return kat; }, bakis: { u: [f[0] + e[0] * -0.16, f[1] + e[1] * -0.16], e: 0.09, d: 27 }, hedefKay: P(0, 0),
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, TR.a0 - a, a - TR.a1), Math.max(0, TR.b0 - b, b - TR.b1)); return d < 0.3 ? Z : Z - 0.12 + (h - Z + 0.12) * yum((d - 2) / 22); }, yama: { m: [0, 0], y: 30 },
     dolu: [dk(-EN, EN, -BO, BO)], alan: [["kaldirimZ", dk(TR.a0, TR.a1, TR.b0, TR.b1)], ["toprak", dk(-1.7, 1.7, TR.b1, 24)]], engeller: [], sil: (b) => Math.hypot(...b.m) < 13,
-    agac: [["servi", ...P(9.4, 15.8), 0.95], ["cam", ...P(-9.6, 17), 0.75], ["cam", ...P(-13.5, 6), 0.95], ["cam", ...P(-13, -6), 1.05], ["cinar", ...P(-7.5, -14.5), 0.95], ["cinar", ...P(3, -15.5), 1], ["servi", ...P(12.6, -9), 0.9], ["cinar", ...P(-15, 13.5), 0.8]],
+    agac: [["servi", ...P(9.4, 15.8), 1.45], ["cinar", ...P(-9.6, 17), 1.15, "mese"], ["cam", ...P(-13.5, 6), 1.25, "karacam"], ["cam", ...P(-13, -6), 1.3, "karacam"], ["cinar", ...P(-7.5, -14.5), 1.05], ["cinar", ...P(3, -15.5), 1.1], ["servi", ...P(12.6, -9), 1.35], ["servi", ...P(12.4, 3.5), 1.3], ["cinar", ...P(-15, 13.5), 1.2, "mese"]],
     yuru: [...P(0, 20), ...P(0, 10)], icMalzeme: () => yasli(etMalzeme(S.cep), YAS),
     serbest: (x, y) => { const [a, b] = ab(x, y); kat = Z; if (a > TR.a0 - 0.4 && a < TR.a1 + 0.4 && b > TR.b0 - 0.4 && b < TR.b1 + 0.4) { if (Math.abs(a) < TR.gap - 0.3 && b > TR.b1 - 0.9) return true; if (a < TR.a0 + 0.5 || a > TR.a1 - 0.5 || b < TR.b0 + 0.5 || b > TR.b1 - 0.5) return false; if (Math.abs(a) < EN + 0.4 && Math.abs(b) < BO + 0.4) return false; if (Math.abs(a - MZ[0]) < 1.1 && Math.abs(b - MZ[1]) < 1.7) return false; return true; } return undefined; },
     ziyaret: () => [
@@ -30,7 +31,7 @@ export function eyyubTurbe(S) {
       { yol: [Q(1, 15, 2), Q(0.2, 11.6, 1.7)], bak: Q(0, BO, 1.75), ad: "Kapıda", yazi: "Kur’an’da Hz. Eyyûb’un sabrı övülür: “Biz onu sabırlı bulmuştuk. O ne güzel kuldu!” (Sâd sûresi, 44). Kapıda durulur, saygıyla selam verilir ve Allah’a dua edilir." }
     ],
     insan: () => [[...P(-2.7, 10.4), Z, P(-0.6, 0), "dua", "amca"], [...P(5.6, 11.9), Z, P(MZ[0], MZ[1]), "bagli", "hanim", 1]],
-    yap: () => { onyuz(); govde(); kubbeler(); teras(); mezar(); bitki(); }
+    yap: () => { turler(S, o); onyuz(); govde(); kubbeler(); teras(); mezar(); bitki(); }
   };
   return o;
 
