@@ -69,8 +69,8 @@ export function yildirimBayezid(S) {
     merkez: CE, yari: 9, on: N, serbest, yer, G, Q, ab, V, CE, a0, get icKat() { return kat === null ? G - 1 : G + kat; }, tepe: 14, icMerkez: CE, dolu: [dik4(-A - 0.05, A + 0.05, -A - 0.05, RZ + 0.05)], yama: { m: Q(3, 2), y: 24 }, T: (x, y) => [x, y],
     sil: (b) => { const m = b.m; return Math.hypot(m[0], m[1]) < 9 || (Math.abs(m[0] + 1) < 24 && m[1] < -42 && m[1] > -88) || (m[0] < -14 && m[0] > -62 && m[1] < 8 && m[1] > -42 && Math.abs(m[1] - m[0] * 0.97 - 22) < 26); },
     alan: [["andezitZ", dik4(-11.5, 20.5, -12, 17.5)], ["cim", dik4(-11.5, 20.5, -27, -13.6)], ["cim", dik4(A, A + 1.5, -A - 0.6, RZ + 0.9)], ["cim", dik4(-A - 1.6, -A, -A - 0.6, RZ + 0.9)], ["cim", dik4(2.2, A + 1.5, RZ, RZ + 1.5)], ["cim", dik4(-A - 1.6, -2.2, RZ, RZ + 1.5)]],
-    agac: [["servi", ...Q(-11.5, 13), 1.7], ["servi", ...Q(-13.6, 11), 1.5], ["cam", ...Q(-9.6, -5.5), 1.05], ["cinar", ...Q(A + 1.1, -5.9), 0.42], ["cinar", ...Q(A + 1.1, 2), 0.34], ["cinar", ...Q(9, -19), 1.15], ["cinar", ...Q(-4, -21), 1], ["cam", ...Q(-17, 16), 1.1]], vakit: "ogle",
-    bakis: { u: [N[0] * 0.82 + T[0] * 0.57, N[1] * 0.82 + T[1] * 0.57], e: 0.17, d: 25 }, hedefKay: [N[0] * 2, N[1] * 2], yuru: [...Q(0, 15.5), ...Q(0, 6)], engeller: [], icMalzeme: ybMalzeme, icCanli: (K, sahne) => ybCanli(o, S, K, sahne)
+    agac: [["servi", ...Q(-11.5, 13), 1.7], ["servi", ...Q(-13.6, 11), 1.5], ["cam", ...Q(-9.6, -5.5), 1.4], ["cinar", ...Q(A + 1.6, -5.9), 0.62], ["cinar", ...Q(A + 1.6, 1.6), 0.6], ["cinar", ...Q(9, -19), 1.15], ["cinar", ...Q(-4, -21), 1], ["cam", ...Q(-17, 16), 1.1]], vakit: "ogle",
+    bakis: { u: [N[0] * 0.66 + T[0] * 0.75, N[1] * 0.66 + T[1] * 0.75], e: 0.07, d: 23 }, hedefKay: [N[0] * 2, N[1] * 2], yuru: [...Q(0, 15.5), ...Q(0, 6)], engeller: [], icMalzeme: ybMalzeme, icCanli: (K, sahne) => ybCanli(o, S, K, sahne)
   };
   o.ziyaret = () => [
     { yol: [V(11, 16.5, 1.8), V(9.6, 14.6, 1.7)], bak: V(0, 3.5, 4.4), ad: "Yıldırım Bayezid Türbesi", yazi: "Kare planlı türbeyi oğlu Şehzade Süleyman 1406'da yaptırdı. Önündeki üç gözlü revak, Osmanlı türbelerinde bilinen ilk örnektir." },

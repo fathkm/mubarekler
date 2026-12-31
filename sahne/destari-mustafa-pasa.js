@@ -25,9 +25,9 @@ export function destariMustafaPasa(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < IA - 0.2 && b < I0 - 0.1 && b > I1 + 0.2) return !(a < 0.95 && b > -8.7 && b < -4.6); if (Math.abs(a - 0.1) < 0.5 && b <= 2.2 && b > I0 - 0.2) return true; if (Math.abs(a) < A + 0.4 && b < 2.2 && b > -L - 0.4) return false; if (a < -0.9 && a > -4.2 && b < 10 && b > 0) return false; return undefined; },
     dolu: [Q(-A, A, -L, 0), Q(-3.05, 2.1, 0, 2.3), Q(-3.4, -1.1, 1.8, 7.15)], sil: (b) => { const [a, c] = ab(...b.m); return a > -4.5 && a < 11 && c > -16 && c < 13; },
     alan: [["tasZ", pol([[-1.2, 1.8], [3, -13], [9, -13], [9, 12], [-1.2, 12]])], ["mezarlik", pol([[5.4, -13], [12, -13], [12, -1], [5.4, -1]])]],
-    agac: [["cinar", ...P(9.5, -5.5), 0.75], ["servi", ...P(8.2, -11), 0.7], ["cinar", ...P(-6.5, -14), 0.85]], bakis: { u: n, e: 0.1, d: 13 }, yuru: [16, 9, 19, 2]
+    agac: [["cinar", ...P(9.5, -5.5), 1.15], ["servi", ...P(8.2, -11), 0.7], ["cinar", ...P(-6.5, -14), 1.35]], bakis: { u: n, e: 0.1, d: 13 }, yuru: [16, 9, 19, 2]
   };
-  o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = ((dikey ? 84 : 81) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.12, d: dikey ? 21 : 14.5 }); }; o.bakisSec();
+  o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = ((dikey ? 84 : 81) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.07, d: dikey ? 21 : 14.5 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(5.2, 7.4, 1.8), W(4.2, 5.6, 1.7)], bak: W(0.9, 0.9, 2.7), ad: "Destârî Mustafa Paşa Türbesi", yazi: "Sultan I. Ahmed devrinin paşalarındandır; Ayşe Sultan’la evlenerek saraya damat olmuştur. Türbe önce ikisinin küçük yaşta vefat eden çocukları için yapılmıştır." },
     { yol: [W(6.5, 3.5, 1.8), W(7, -1.8, 1.75)], bak: W(3, -4.8, 2.3), ad: "Bahçe yüzü", yazi: "Kesme taştan yapılmıştır, dikdörtgen planlıdır. Alttaki pencereler dikdörtgen, üsttekiler kaş kemerlidir. Ortadaki bölümü sekizgen kasnaklı bir kubbe örter." },

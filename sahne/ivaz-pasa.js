@@ -93,7 +93,7 @@ export function ivazPasa(S) {
     const b0 = -2.7, b1 = B1 - 0.2, x0 = GL - 0.42, hk = 1.36; pano("ivBadana", sagM(GL), D4(-b1, -b0, -0.1, hk), 0, R.sar2); pano("ivBadana", solM(x0), D4(b0, b1, -0.4, hk), 0, R.sar2); kutu("Badana", x0 - 0.02, GL + 0.03, b0, b1, hk, hk + 0.08, R.kiz, R.beton); for (const [b, M] of [[b1, onM(b1)], [b0, arM(b0)]]) { void b; pano("ivBadana", M, M === undefined ? [] : b === b1 ? D4(x0, GL, -0.4, hk) : D4(-GL, -x0, -0.4, hk), 0, R.sar2); }
     const pay = [-2.12, 0.25, 2.75, 5.3]; for (const b of pay) { kutu("Badana", x0 + 0.0, GL - 0.01, b - 0.4, b + 0.4, hk + 0.08, 2.95, kar(R.kiz, 1.05)); kutu("Badana", x0 - 0.05, GL + 0.04, b - 0.42, b + 0.42, 2.95, 3.06, kar(R.kiz, 1.15)); } const xm = (x0 + GL) / 2; for (let i = 0; i + 1 < pay.length; i++) { const p = pay[i] + 0.37, q = pay[i + 1] - 0.37, n = Math.round((q - p) / 0.165); for (const h of [2.04, 2.78]) kutu("Demir", xm - 0.015, xm + 0.015, p, q, h - 0.025, h + 0.025, R.dem); for (let k = 1; k < n; k++) mizrak(xm, p + ((q - p) * k) / n, 1.5, 3.22, 0.009); }
     kutu("Badana", GL - 0.3, -E + 0.02, -D - 0.36, -D - 0.12, -0.1, 2.17, renk("#e0c793"));
-    agacEkle(S, [["cinar", ...P(-6.2, -0.8), 1.0, "cinar"], ["cinar", ...P(-6.6, 5.2), 0.9, "ihlamur"], ["cinar", ...P(-5.8, -7), 0.85, "ihlamur"]]);
+    agacEkle(S, [["cinar", ...P(-6.2, -0.8), 1.35, "cinar"], ["cinar", ...P(-6.6, 5.2), 1.2, "ihlamur"], ["cinar", ...P(-5.8, -7), 1.3, "ihlamur"]]);
   }
   o.yap = () => { const ic = (x, y) => { const q = ab(x, y); return alan(...q) || yan(...q); }; aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[G0, G1, -D, B1], [G0, -0.4, -8, -D]]); if (arka) baglanti(); govde(); sutun(); parmaklik(); kabir(); zemin(); bahceDuvari(); };
   return o;

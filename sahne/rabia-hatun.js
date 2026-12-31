@@ -10,6 +10,7 @@ import { seritTuval, kusakYol } from "./hudavend-hatun-oyma.js";
 import { T_, Mt } from "./bursevi-hayrani-doku.js";
 import { takim, sirala } from "./tahir-zuhre-orgu.js";
 import { PI, kar, der, kuzeyIsik, malzeme, oymaM, yayF, yayN, halka, kaval, dikD, kanat, aralikAc, profil } from "./cimcime-ortak.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 // h: gövde altındaki silmenin üstünden metre. UST: kapı önündeki teras, ALT: doğudaki yol
 const A = { AP: 3.82, R: 3.955, UST: -1.55, ALT: -3.25, SPR: 2.72, KW: 0.88, KH: 0.86, CIK: 4.78, SAC: 5.4, RSAC: 4.28, TEP: 11.3 }, s2 = A.AP * Math.tan(PI / 12), DR = PI / 6;
@@ -22,7 +23,7 @@ export function rabiaHatun(S) {
   const yer = (a, b, h) => { const q = Math.hypot(a, b), us = A.UST - 0.02 * Math.max(0, b - 5) + 0.05 * Math.max(0, -a - 6), al = A.ALT + 0.03 * Math.max(0, b - 4), k = b < DU.gb - 0.9 ? 1 - yum(-3.5, 3.4, a) : yuksek(a, b) ? 1 : 0, z = g + al + (us - al) * k; return z + (h - z) * yum(14, 34, q); };
   const o = {
     A, C, g, P, W, T: P, yer, serbest: (x, y) => (Math.hypot(x, y) < 4.35 ? false : undefined), merkez: C, yari: 6.5, on: [0, 1], tepe: A.TEP - A.ALT, vakit: "ogle", yama: { m: [0, 2], y: 17 }, dolu: [Array.from({ length: 24 }, (_, i) => P(4.1 * Math.cos((i / 12) * PI), 4.1 * Math.sin((i / 12) * PI)))], engeller: [], sil: (b) => Math.hypot(...b.m) < 7,
-    alan: [["cim", Q(-22, DU.x - 0.2, -14, DU.b1)]], agac: [["cinar", -9.4, 0.6, 0.72], ["cinar", -10.6, 4.2, 0.68], ["cinar", -13.5, 1.6, 0.85], ["cinar", -9.2, -4.6, 0.75], ["cinar", -14.6, 6.4, 0.8], ["cinar", -7.6, -9, 0.52], ["cinar", -12.6, -7, 0.6], ["cinar", -17.5, 2.6, 0.62]],
+    alan: [["toprak", Q(-22, DU.x - 0.2, -14, DU.b1)], ["cim", Q(-22, DU.x - 0.2, -14, DU.b1)]], agac: [],
     bakis: { u: [0.42, 0.907], e: 0.04, d: 23 }, yuru: [6, 14, 5, 7], icMalzeme: () => mlz(S.cep)
   };
   const bos = (x, y) => { const q = Math.hypot(x, y); return q < 20 || (q < 40 && (0.42 * x + 0.907 * y) / q > 0.6); };
@@ -106,5 +107,7 @@ export function rabiaHatun(S) {
     // Dağınık taşlar ve sararmış ot
     for (let i = 0; i < (cep ? 6 : 14); i++) { const a = 4.6 + r() * 2.2, b = -9 + r() * 20, p = P(a, b), w = 0.12 + r() * 0.3; if (b < 7.4 && b > 3 && a < 5.2) continue; S.kutu("rbTas", p, [Math.cos(i), Math.sin(i)], S.h(...p) - 0.05, w * 1.5, w, w * 0.7, kar(sec(R.kaide), 1.2), 0.9); } const K = ["#8f8a55", "#7c8048", "#a59a66"].map((v) => renk(v)); for (let i = 0; i < (cep ? 40 : 150); i++) { const p = r() < 0.4 ? P(DU.x + 0.25 + r() * 1.2, -8 + r() * 20) : P(-8 + r() * 11, 5.9 + r() * 6); if (p[0] > DU.x && p[1] > 3 && p[1] < 7.4) continue; ot(Y("Ot"), [...p, S.h(...p)], 0.08 + r() * 0.14, r, K, 5); }
   }
+  // Terasın sağındaki sararan ince ağaçlar ve altlarındaki yapraklar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 514); agacKoy(S, [[-8.6, 1.4, 0.55, "badem"], [-9.8, 4.4, 0.6, "gurgen"], [-11.6, 1.8, 0.72, "gurgen"], [-9.4, -3.8, 0.66, "badem"], [-13.4, 5.2, 0.7, "gurgen"], [-12.4, -5.6, 0.62, "gurgen"], [-15.2, 1.2, 0.74, "badem"], [-7.8, -8.6, 0.5, "gurgen"], [-17.2, -3, 0.66, "gurgen"]].map(([a, b, k, t]) => ["cinar", P(a, b), k, t])); A2.yaprak(P, 700, (q) => [-19 + q() * 14, -10 + q() * 19], ["#b08a34", "#c9a548", "#8c6a2c", "#9a8a40"], { boy: 0.1, disi: (a, b) => Math.hypot(a, b) < 6 }); }; }
   return o;
 }

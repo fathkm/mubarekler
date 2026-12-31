@@ -2,6 +2,7 @@
 // Dayanak: Wikimedia Commons'un serbest lisanslı fotoğrafları (dış 2012-2025, kapı yazıları, tek iç mekân karesi, hazire, meydan 2026, iskele 2009-2026) ve OSM hazire sınırı.
 // Kapının yönü fotoğraflardaki güneş gölgesinden, ölçüler pencere ve sütun oranlarından çıkarıldı. Meydandaki heykeller bilerek yapılmadı.
 // Yerel eksen K(a, b): başlangıç türbenin ortası, b kapıya (Beşiktaş Caddesi'ne, kuzeye), a doğuya, metre.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import * as THREE from "three";
 import { renk, B, uz, ccw, icinde, cokgenP, feneri } from "./yapi.js";
 import { doku, rasgele } from "./dokular.js";
@@ -220,7 +221,7 @@ export function barbaros(S) {
       const L = [[12.2, 3], [12.2, 53.6], [-12.2, 53.6], [-12.2, 30]]; for (let i = 1; i < 4; i++) { const F = yuz(S, IS(...L[i - 1]), IS(...L[i]), b0), n = Math.round(F.l / 2.6); for (let j = 0; j <= n; j++) F.kutu("demir", -F.l / 2 + (j * F.l) / n, 0, 0, 0.07, 1.15, 0.07, DEM); for (const y of [0.15, 0.55, 1.05]) F.kutu("demir", 0, y, 0, F.l, 0.04, 0.04, DEM); } }
     void d;
   }
-  return o;
+  return cevre30(S, o, "barbaros-hayreddin-pasa");
 }
 
 /* ================= Dokular ================= */

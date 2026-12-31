@@ -15,7 +15,7 @@ import { renk } from "./yapi.js";
 import { aMalzeme, surgunM } from "./bulut-a-ortak.js";
 import { govdeCiz } from "./bulut-a-hazire.js";
 
-const R = { tas: renk("#c9c5bb"), tasK: renk("#aaa598"), yesil: renk("#2b4f40"), yesilK: renk("#20463a"), toprak: renk("#5d4d3e"), igne: T_(["#8a6e50", "#6f573f", "#a38460", "#5a4635", "#947a58"]), yaprak: T_(["#4d7238", "#3b5f2c", "#64883f", "#86a04a"]), servi: T_(["#33482a", "#40572f", "#2a3d24", "#536a36"]), kabuk1: renk("#d9cbbb"), kabuk2: renk("#dcd3c4"), kabuk3: renk("#c2a792"), sac: T_(["#6d6350", "#7b6248", "#74593f", "#685b48"]), kara: renk("#2a2826"), pas: renk("#4a3a30"), ahsap: T_(["#7d7466", "#8d8373", "#6c6356"]), beyaz: renk("#d9d7cf"), bez: renk("#c9bb95"), tel: renk("#2f6a4c") };
+const R = { tas: renk("#c9c5bb"), tasK: renk("#aaa598"), yesil: renk("#2b4f40"), yesilK: renk("#20463a"), toprak: renk("#756a5e"), igne: T_(["#8a6e50", "#6f573f", "#a38460", "#5a4635", "#947a58"]), yaprak: T_(["#4d7238", "#3b5f2c", "#64883f", "#86a04a"]), servi: T_(["#33482a", "#40572f", "#2a3d24", "#536a36"]), kabuk1: renk("#c9c1b6"), kabuk2: renk("#dcd3c4"), kabuk3: renk("#c2a792"), sac: T_(["#6d6350", "#7b6248", "#74593f", "#685b48"]), kara: renk("#2a2826"), pas: renk("#4a3a30"), ahsap: T_(["#7d7466", "#8d8373", "#6c6356"]), beyaz: renk("#d9d7cf"), bez: renk("#c9bb95"), tel: renk("#2f6a4c") };
 const C0 = [-0.84, -0.55];
 // Duvar çizgisi: [a, b, duvar üstü]
 const DV = [[-5.3, -3.45, 1.15], [-1.2, -4.05, 0.95], [1.2, -4.25, 0.86], [2.0, -4.1, 1.24], [2.15, -3.5, 1.42], [5.0, -3.35, 1.62]];

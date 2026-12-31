@@ -19,6 +19,7 @@ import { mezarTakim, satirT } from "./bulut-k-mezar.js";
 import * as THREE from "three";
 import { yasli } from "./bulut-c-yas.js";
 import { AYAK, BAS, DENIZ } from "./ali-kuscu-tas.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = 62, W = 0.645, L = -1.794, H = 0.56, YER = 0.05, KU = 0.32, KD = -0.9, PX = -7.5, PY = 39.4; // yön; lahdin eni, boyu, üst kotu; toprak; ortası; kayıt noktasına göre yeri
 const isit = (Q, k) => Q.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
@@ -38,7 +39,7 @@ export function aliKuscu(S) {
   const o = {
     C: Q(KU, KD), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0.45, -0.8), yari: 3, on: yonV(AZ + 20), tepe: 2, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + 0.3, icMalzeme: () => yasli(malz(cep), YAS), yama: { m: Q(0.8, -2.5), y: 11 }, yayDar: [-4, 5], yer,
     serbest: (x, y) => { const [u, d] = M.ters(x, y); if (u > -1.4 && u < 2.8 && d > -4.6 && d < 0.2) return false; return undefined; }, dolu: [[Q(-0.8, 0.05), Q(2.6, 0.05), Q(2.6, -3.9), Q(-0.8, -3.9)]], sil: () => false, alan: [["mezarlik", [Q(-5, -9), Q(7, -9), Q(7, 4), Q(-5, 4)]]],
-    agac: [], yuru: [...Q(0.5, 3), ...Q(0.3, 1.4)]
+    agac: [["servi", ...Q(-5, -8.6), 1.35], ["servi", ...Q(0.4, -10.2), 1.5], ["servi", ...Q(5.4, -8.8), 1.4], ["cam", ...Q(9.2, -7), 1.1, "karacam"], ["servi", ...Q(-9.5, -6), 1.4]], yuru: [...Q(0.5, 3), ...Q(0.3, 1.4)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + 20), e: k ? 0.32 : 0.3, d: k ? 5.2 : 4 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -89,6 +90,6 @@ export function aliKuscu(S) {
     Z.ust("Toprak", -4.8, 6.8, -8.8, 3.8, YER + 0.002, [0.95, 1.0, 0.8], 1.6); for (let i = 0; i < (cep ? 260 : 1000); i++) { const u = -4.6 + r() * 11.2, d = -8.6 + r() * 12.2; if (u > -0.9 && u < 2.6 && d > -2.1 && d < 0.4) continue; ot(Y("Ot"), M(u, YER, d), 0.06 + r() * 0.12, r, R.cim, 6); } for (const [u, d, q, h] of [[0.9, -2.6, 0.24, 0.3], [0.95, -1.2, 0.14, 0.2], [1.9, -2.9, 0.34, 0.34], [2.0, -2.5, 0.3, 0.3], [2.9, -2.8, 0.34, 0.36], [-0.2, -2.6, 0.24, 0.3], [0.7, -3.2, 0.26, 0.3], [3.3, -3.6, 0.44, 0.5], [-0.4, -3.2, 0.3, 0.3], [2.9, -1.4, 0.26, 0.4], [-1.5, -2.2, 0.3, 0.34]]) yesil(u, d, YER, q, h, R.yap, 0.036, 300);
     Z.agacG(4.4, -6.6, YER, { q: 0.17, boy: 6, eg: -0.8, c: R.govde[0], yap: R.cam, alt: 0.3, kac: 14, dag: 1.3 }); Z.agacG(1.2, -7.8, YER, { q: 0.16, boy: 6.4, eg: 0.3, c: R.govde[1], yap: R.cam, alt: 0.32, kac: 13, dag: 1.3 }); Z.agacG(-2.8, -7.2, YER, { q: 0.16, boy: 6.4, c: R.govde[1], yap: R.cam, alt: 0.4, kac: 11, dag: 1.2 });
   }
-  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -5 && u < 7 && d > -9 && d < 6; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); lahit(); komsular(); cevre(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -5 && u < 7 && d > -9 && d < 6; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); lahit(); komsular(); cevre(); };
   return o;
 }

@@ -2,6 +2,7 @@
 // Dayanak: Ahmet Yurtbakan'ın Commons'taki üç fotoğrafı (CC BY-SA 4.0). Ölçüler ön fotoğrafın kamera çözümünden; ölçek çift kanatlı kapı 1,15 m sayılarak kuruldu.
 // Tahminler: kulübenin derinliği, yan ve arka yüzü, bahçenin görünmeyen kısmı. İçinin fotoğrafı yok; camların arkası koyu bırakıldı. Köprü, minderler, hortum ve levhaya asılı tespih çizilmedi.
 // Yerel eksen: a bakana göre sağa (0 = kapının sol kenarı), b bakana doğru (0 = ön yüz), h yukarı (0 = çukur avlunun tabanı); çevredeki bahçe 0,42 m yukarıdadır.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, profil, aralikAc } from "./cimcime-ortak.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
@@ -95,5 +96,5 @@ export function yunusDede(S) {
     for (const [a, b, h] of [[-0.85, 0.9, 0.2], [-0.62, 1.12, 0.14], [1.85, 0.98, 0.2], [2.5, 0.6, 0.25], [2.9, 1.3, 0.3], [-1.3, 1.5, 0.12], [2.3, -0.4, 0.15]]) kume(a, b, BH + h * 0.4, 0.13, h * 0.5, 70, Kc, 0.032);
   }
   o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-5, 6.5, -7, 6]]); yolBosalt(S, bos); kulube(); dam(); tas(); avlu(); bitki(); };
-  return o;
+  return cevre30(S, o, "yunus-dede");
 }

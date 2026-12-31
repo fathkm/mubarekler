@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki yedi fotoğraf (Dosseman ve ötekiler, CC BY-SA). Kenar uzunluğu harita çizimi ile fotoğraf oranından 6,7 m bulundu; yönler, arka plandaki sur ve apartmanlardan çözüldü: kapı kuzeybatıda, ikiz pencere güneybatıda.
 // Haritadaki iki şerit yapının dibinden geçtiği için refüj, fotoğraftaki genişliğe göre yakın çevrede biraz açıldı. İç fotoğraf bulunamadı; ziyaret kapıda biter.
 import { kur, malzeme, beyazLevha, seyrelt, kavsaraN, sivriF, sivriN, kemerYolu, cerceveYolu, lekeTon, T_, kar, sirala, yum, renk, B, YESIL, profil, cubuk, ag, PN } from "./kayseri-kumbet-ortak.js";
+import { sokakK } from "./cevre-k.js";
 
 const TAS = T_(["#736f68", "#6b665f", "#7c7670", "#65605a", "#807b74", "#6f6b64"]), KOYU = T_(["#55514c", "#4d4945", "#5c5752", "#47433f"]), YENI = T_(["#84807a", "#7d7974", "#8b8781"]), KUL = T_(["#8c867e", "#817b74", "#958f87", "#7b766f", "#9d968d"]), KULK = T_(["#585450", "#635d5a", "#6b6763"]), OY = renk("#847f79");
 const s = 3.36, KB = 1.392, HP = 3.05, HU = 5.62, HN = 4.95, HW = 4.62, SAC = 5.78, TEP = 11, KX = -0.62, PX = -0.1;
@@ -18,7 +19,7 @@ export function alacaKumbet(S) {
   const o = {
     merkez: C, yari: 6, on: K.n0, serbest, ic, P, T: P, tepe: TEP, insanOto: 0, vakit: "ogle", engeller: [], dolu: [p], yer: (x, y, h) => g + (h - g) * yum(14, 40, Math.hypot(x - C[0], y - C[1])),
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6 || /Alaca K[uü]mbet/i.test(b.ad || ""),
-    alan: [["tasZ", [P(-4.6, 24), P(4.6, 24), P(5.35, 14), P(5.35, -11), P(3.4, -22), P(-3.4, -22), P(-5.35, -11), P(-5.35, 14)]], ["cim", [P(4.95, 1.6), P(4.95, -4.9), P(-4.95, -4.9), P(-4.95, 3.6), P(-s, 3.6), P(-s, -s), P(s, -s), P(s, 1.6)]]],
+    alan: [["asfalt", [P(5.6, 24), P(15.5, 24), P(15.5, -28), P(5.6, -28)]], ["tasZ", [P(-4.6, 24), P(4.6, 24), P(5.35, 14), P(5.35, -11), P(3.4, -22), P(-3.4, -22), P(-5.35, -11), P(-5.35, 14)]], ["cim", [P(4.95, 1.6), P(4.95, -4.9), P(-4.95, -4.9), P(-4.95, 3.6), P(-s, 3.6), P(-s, -s), P(s, -s), P(s, 1.6)]]],
     agac: [["cam", ...P(1.5, -14), 0.32], ["cam", ...P(-1.4, -17), 0.3], ["cam", ...P(0.4, -20.5), 0.3]], lambaYok: (x, y) => { const [u, d] = ic(x, y); return Math.abs(u) < 17 && Math.abs(d) < 26; }, arabaYok: (x, y) => { const [u, d] = ic(x, y); return Math.abs(u) < 5.5 && Math.abs(d) < 26; },
     bakis: { u: K.n0.map((v, i) => v * Math.cos(2.32) + K.t0[i] * Math.sin(2.32)), e: 0.05, d: 20 }, yuru: [...P(-2.4, 17), ...P(KX, 5)], icMalzeme: mal
   };
@@ -92,6 +93,8 @@ export function alacaKumbet(S) {
     const gl = T_(["#d98f94", "#e3b3ae", "#c8646c"]), yp = T_(["#4f6b35", "#5f7a3e", "#425c2c"]); for (let i = 0; i < 9; i++) { const q = i < 5 ? P(3.95 + r() * 0.35, -3 + i * 1.1) : P(-3 + (i - 5) * 1.7, -4.15 - r() * 0.3), y = S.h(...q); for (let k = 0; k < 4; k++) { const t = r() * 6.28, b = [q[0] + Math.cos(t) * 0.16, q[1] + Math.sin(t) * 0.16, y + 0.45 + r() * 0.4]; cubuk(S, "kyDemir", [q[0], q[1], y], b, 0.007, renk("#5a6b3a"), 4); K.otlar([[b[0], b[1], b[2] - 0.22], [(q[0] + b[0]) / 2, (q[1] + b[1]) / 2, y + 0.02], [b[0], b[1], b[2] - 0.32], [(q[0] + 2 * b[0]) / 3, (q[1] + 2 * b[1]) / 3, b[2] - 0.4]], yp, 0.2); if (k < 3) S.torna("kyOt", b, [[0.002, b[2]], [0.045, b[2] + 0.02], [0.05, b[2] + 0.05], [0.01, b[2] + 0.075]], 7, sec(gl)); } }
     K.otlar(Array.from({ length: cep ? 24 : 70 }, () => { const k = 1 + ((r() * 3) | 0), M = kenar(p[k], p[(k + 1) % 4]), q = M((r() * 2 - 1) * s, 0, 0.04 + r() * 0.08); return [q[0], q[1]]; }), YESIL, 0.11);
   }
+  // Kümbetin önünden geçen caddenin kesik çizgisi
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 512); for (let i = 0; i < 9; i++) { const p = P(10.4, 20 - i * 5.4); A2.blok("duz", p, K.n0, S.h(...p) + 0.01, 2.4, 0.13, 0.012, "#dedcd4"); } }; }
   return o;
 }
 void B; void ag; void PN;

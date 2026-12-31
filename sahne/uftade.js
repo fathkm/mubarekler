@@ -57,8 +57,8 @@ export function uftade(S) {
     merkez: [0, 0], yari: 9.2, on: v, yer, serbest, icKat: P, P, g, K, ab, u, v, eng, T: (a, b) => K(a, b), icMerkez: [0, 0], C: [0, 0], tepe: 9.2, vakit: "ogle", hedefKay: K(-1.5, 2),
     sil: (b) => /[uü]ftade/i.test(b.ad || "") || Math.hypot(...b.m) < 9 || Math.hypot(b.m[0] + 19.9, b.m[1] + 4.5) < 7, dolu: [gov, CAM, YP],
     alan: [["andezitZ", AVLU], ["tuglaZ", ccw(ofset(gov, 0.95))], ["cim", dk(13.6, 19, -8, 24)], ["cim", dk(-1, 13, -22, -14)], ["cim", YP]],
-    agac: [["servi", ...K(-8.6, -17.6), 1.25], ["servi", ...K(-5.8, -18.6), 1.0], ["cam", ...K(-13.2, -18.4), 1.1], ["cam", ...K(16.6, 9.5), 0.62], ["servi", ...K(15.4, 1), 0.7], ["cinar", ...K(1.5, -20), 0.9], ["cinar", ...K(18, -6), 0.8]],
-    bakis: { u: [K(-0.73, 1)[0], K(-0.73, 1)[1]], e: 0.14, d: 19 }, yuru: [...K(-2.2, 10.6), ...K(0, 7)], icMalzeme: malzeme, icCanli: (Q, sahne) => ufCanli(o, S, Q, sahne)
+    agac: [["servi", ...K(-8.6, -17.6), 1.25], ["servi", ...K(-5.8, -18.6), 1.0], ["cam", ...K(-13.2, -18.4), 1.1], ["servi", ...K(15.4, 1), 0.7], ["cinar", ...K(1.5, -20), 0.9], ["cinar", ...K(18, -6), 0.8]],
+    bakis: { u: [K(-0.73, 1)[0], K(-0.73, 1)[1]], e: 0.07, d: 18 }, yuru: [...K(-2.2, 10.6), ...K(0, 7)], icMalzeme: malzeme, icCanli: (Q, sahne) => ufCanli(o, S, Q, sahne)
   };
   o.ziyaret = () => [
     { yol: [w(-13, 17.5, 4.4), w(-11.4, 13.2, 2.5)], bak: w(-1.2, 4, 3.4), ad: "Üftâde Hazretleri Türbesi", yazi: "Asıl adı Mehmed Muhyiddin'dir. Bursa'da doğdu, Uludağ'ın eteğinde cami ve tekke kurdu ve 1580'de burada vefat etti. Aziz Mahmud Hüdâyî Hazretleri onun talebesidir." },

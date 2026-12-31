@@ -32,7 +32,7 @@ export function mihrisah(S, odak) {
     C, merkez: C, yari: 7.4, on: u, P, T: P, ab, G, Z, u, v, kay, E, sd, e, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 14.4, vakit: "ogle", insanOto: 0, eskiMezar: true,
     // Külliye ve önündeki cadde düzdür; kaba arazi verisi ancak 40-75 m ötede devreye girer
     yer: (x, y, h) => { const [s, d] = sd(x, y), k = Math.max(0, s - 84, -28 - s) + Math.max(0, d - 17, -46 - d); return Z - 0.05 + (h - Z + 0.05) * yum(2, 34, k); },
-    dolu: [ccw(Array.from({ length: N }, (_, k) => P(6.4 * Math.cos((k - 0.5) * T1), 6.4 * Math.sin((k - 0.5) * T1))))], alan: [], agac: [], yayDar: [-4, 6], bakis: { u: [-0.763, -0.646], e: 0.1, d: 26 }, yuru: [...P(-9.8, 6.5), ...P(-3, 1)], engeller: [], icMalzeme: () => mhMalzeme(S.cep), icCanli: (K, sahne) => mhCanli(o, S, K, sahne)
+    dolu: [ccw(Array.from({ length: N }, (_, k) => P(6.4 * Math.cos((k - 0.5) * T1), 6.4 * Math.sin((k - 0.5) * T1))))], alan: [["#8b8a88", ccw([P(-38, -14), P(-6.6, -14), P(-6.6, 22), P(-38, 22)])]], agac: [], yayDar: [-4, 6], bakis: { u: [-0.763, -0.646], e: 0.1, d: 26 }, yuru: [...P(-9.8, 6.5), ...P(-3, 1)], engeller: [], icMalzeme: () => mhMalzeme(S.cep), icCanli: (K, sahne) => mhCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Q = (s, d, h) => [...E(s, d), Z + h]; Object.assign(o, { W, I, Q, yaziYer: YAZI_YER });
   mhCevre.hazirla(S, o);

@@ -111,7 +111,7 @@ export function cobanBey(S) {
     const tasY = (a, b, w, d, f) => S.kutu("cbbyTas", P(a, b), P(Math.cos(f), Math.sin(f)).map((v, i) => v - C0[i]), g - 0.05, w, d, 0.075 + r() * 0.015, kar(sec(R.doseme), 0.95 + r() * 0.1), 0.8); for (const [a, b, w, d, f] of [[0.1, 0.75, 0.5, 0.35, 0.1], [0.6, 1.0, 0.45, 0.32, -0.2], [0.05, 1.45, 0.42, 0.34, 0.2], [0.55, 1.7, 0.5, 0.3, -0.1], [-0.45, 2.0, 0.55, 0.34, 0.15], [0.1, 2.5, 0.5, 0.3, 0.05], [-0.65, 2.7, 0.52, 0.36, -0.1], [-1.35, 3.2, 0.5, 0.34, 0.12], [-1.9, 2.6, 0.55, 0.3, -0.05], [-1.7, 3.5, 0.5, 0.36, 0.2], [-2.6, 4.0, 0.6, 0.45, 0.1], [-3.6, 4.0, 0.62, 0.42, -0.1], [-4.4, 3.2, 0.7, 0.34, 0.5], [-4.8, 3.9, 0.6, 0.4, 0.05]]) tasY(a, b, w, d, f);
     // Solda çalı, genç ağaç
     yaprakla(S, "cbbyYap", (z) => { const t = z() * 2 * PI, u = z() * PI * 0.5, q = 0.75; return [V(-6.2 + Math.cos(t) * Math.cos(u) * q, -1.2 + Math.sin(t) * Math.cos(u) * q, 0.1 + Math.sin(u) * 1.1), [Math.cos(t), Math.sin(t)]]; }, 1500, r, R.sarmasik, 0.07); S.torna("cbbyYap", P(-6.2, -1.2), [[0.6, g], [0.62, g + 0.5], [0.4, g + 0.95], [0.02, g + 1.1]], 9, kar(R.sarmasik[1], 0.5));
-    agacEkle(S, [["cinar", ...P(-6.0, 0.6), 0.52, "ihlamur"], ["cinar", ...P(-9.5, -9), 0.9, "cinar"]]);
+    agacEkle(S, [["cinar", ...P(-6.6, 0.6), 0.85, "ihlamur"], ["cinar", ...P(-9.5, -9), 1.35, "cinar"]]);
   }
   o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 6 && b > -10 && b < 14; }; aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[-6.5, 6, -9.5, 16]]); cephe(); kapi(); govde(); eskiDuvar(); bitki(); };
   return o;

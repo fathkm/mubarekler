@@ -13,6 +13,7 @@ import { yonV, kupTasT } from "./dort-turbe-ortak.js";
 import { cali } from "./vezir-ortak.js";
 import { cepheM, sarmal } from "./bulut-k-ortak.js";
 import { yasli } from "./bulut-c-yas.js";
+import { turler } from "./bulut-c-cevre.js";
 
 // Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
 const YAS = { aamMermer: { tane: 0.35, liken: 0.22, iz: 0.35, ton: [0.93, 0.93, 0.92], lk: [0.33, 0.32, 0.28] }, aamTas1: { tane: 0.3, liken: 0.16, iz: 0.35, lk: [0.33, 0.32, 0.28] }, aamTas2: { tane: 0.3, liken: 0.16, iz: 0.35, lk: [0.33, 0.32, 0.28] }, aamTas3: { tane: 0.3, liken: 0.16, iz: 0.35, lk: [0.33, 0.32, 0.28] } };
@@ -34,7 +35,7 @@ export function ahmedAmis(S) {
     C: O, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: [0, 0], yari: 3.2, on: yonV(BA), tepe: 3.4, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + 0.4, icMalzeme: () => yasli(malz(cep), YAS), yama: { m: [0, 0], y: 14 }, yayDar: [-8, 8], yer: (x, y, h) => { const q = Math.max(0, Math.min(1, (Math.hypot(x, y) - 6) / 6)); return g - 0.04 + (h - g + 0.04) * q; },
     serbest: (x, y) => { const [u, d] = M.ters(x, y); return u < 0.4 && u > -EU - 0.4 && d < 0.4 && d > -ED - 0.4 ? false : undefined; },
     dolu: [[Q(0.1, 0.1), Q(-EU - 0.1, 0.1), Q(-EU - 0.1, -ED - 0.1), Q(0.1, -ED - 0.1)]], sil: (b) => Math.hypot(...b.m) < 11, alan: [["tasZ", [Q(3.4, 3.2), Q(-EU - 0.6, 3.2), Q(-EU - 0.6, -ED - 0.5), Q(3.4, -ED - 0.5)]], ["cim", [Q(-EU - 0.7, 3), Q(-9, 3), Q(-9, -10), Q(-EU - 0.7, -10)]], ["cim", [Q(-EU - 0.7, -ED - 0.6), Q(2.5, -ED - 0.6), Q(2.5, -10), Q(-EU - 0.7, -10)]]],
-    agac: [["servi", ...Q(-7.4, -1.2), 1.15], ["servi", ...Q(-7.9, -5.2), 1.3], ["servi", ...Q(-3.4, -8.2), 1.2], ["servi", ...Q(-0.4, -9.4), 1.0]], yuru: [...Q(3.4, 3), ...Q(1.2, 1.2)]
+    agac: [["servi", ...Q(-7.4, -1.2), 1.5], ["servi", ...Q(-7.9, -5.2), 1.65], ["servi", ...Q(-3.4, -8.2), 1.6], ["cam", ...Q(-0.4, -9.4), 1.25, "karacam"], ["servi", ...Q(-5.8, -10.4), 1.6]], yuru: [...Q(3.4, 3), ...Q(1.2, 1.2)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis = { u: yonV(BA), e: 0.12, d: dikey ? 9.2 : 6.6 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -83,6 +84,6 @@ export function ahmedAmis(S) {
       for (const u of [0, L]) { const p = q2(u); S.torna("aamBoya", p, [[0.09, g + 0.6], [0.09, g + 0.95], [0.065, g + 1.0], [0.065, g + 2.6], [0.095, g + 2.66], [0.095, g + 2.78], [0.05, g + 2.82], [0.08, g + 2.95], [0.05, g + 3.08], [0.004, g + 3.24]], 10, c); } for (let k = 0; k < L / 0.8 - 0.01; k++) { const a = k * 0.8, b = Math.min(L, a + 0.79), W0 = 0.17, dx = (B[0] - A[0]) / L, dy = (B[1] - A[1]) / L, N = (u, h, e) => M(A[0] + dx * u + dy * e, h, A[1] + dy * u - dx * e), ck2 = kar(R.harp, 0.85 + r() * 0.2), Y2 = Y("Yol"), uv = [0, 0, 0.3, 0, 0.3, 0.25, 0, 0.25]; for (const e of [1, -1]) { const f = [N(a, -0.4, e * W0), N(b, -0.4, e * W0), N(b, 0.66, e * W0), N(a, 0.66, e * W0)]; Y2.dort(...(e > 0 ? f : [f[1], f[0], f[3], f[2]]), uv, ck2); } Y2.dort(N(a, 0.66, W0), N(b, 0.66, W0), N(b, 0.66, -W0), N(a, 0.66, -W0), uv, ck2); } };
     seg([-4.5, 0.6], [-5.75, -5.4]); seg([-5.75, -5.4], [-3.0, -7.2]); seg([-3.0, -7.2], [0.4, -7.4]);
   }
-  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -9 && u < 4 && d > -10 && d < 4; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); demirler(); kabirler(); arka(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -9 && u < 4 && d > -10 && d < 4; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); demirler(); kabirler(); arka(); };
   return o;
 }

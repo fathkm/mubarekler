@@ -2,6 +2,7 @@
 // Dayanak: Ahmet Yurtbakan'ın Commons'taki tek fotoğrafı. Kamera parmaklık ve sandukanın köşelerinden çözüldü; ölçek göz yüksekliğinin 1,5 m olduğu varsayımına dayanır.
 // Tahminler: hazire içindeki yeri ve yönü (haritada yok; sağ geride yükselen sokak ve solda alçalan zemin, caminin güneydoğusundaki uzun binanın batı yüzüne uyduğu için oraya kondu), parmaklığın ve taşların arkası. Taşlardaki yazılar okunamadığı için satır çerçeveleri boş bırakıldı.
 // Yerel eksen: (0, 0) parmaklığın ön sol dikmesi; a bakanın sağına, b dışarı. h = 0 ön zemin, PT seki üstü.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { ayikla } from "./fatma-hanim-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
@@ -95,5 +96,5 @@ export function bosnevi(S) {
     { const h0 = 1.55, b = -5.4; kutu("boYer", X.hat([SAG, b], [13, b]), (13 - SAG) / 2, -0.2, 13 - SAG, h0 + 0.2, -0.2, 0, R.beton); for (let a = SAG + 0.1; a < 13; a += cep ? 0.26 : 0.13) cubuk(S, "boDemir", W(a, b - 0.1, h0), W(a, b - 0.1, h0 + 1.5), 0.01, R.yesilK, 4); for (const h of [0.15, 1.3]) cubuk(S, "boDemir", W(SAG, b - 0.1, h0 + h), W(13, b - 0.1, h0 + h), 0.014, R.yesilK, 5); for (let a = SAG + 0.5; a < 13; a += 0.85) calilik(S, "bo", P(a, b - 0.12), g + h0 - 0.35 + r() * 0.2, { R: 0.6, H: 1.15 + r() * 0.35, n: cep ? 350 : 1100, L: R.koyuot, r, boy: 0.07, koyu: 0.5 }); }
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -11.6 && a < 13 && b > -6 && b < 8; }; aralikAc(S, o, bos); bosalt(S, o, [[-11.6, 13, -6, 8]]); ayikla(S, o, (x, y) => !bos(x, y)); kabir(); parmaklik(); komsu(); hazire(); };
-  return o;
+  return cevre30(S, o, "mehmed-tevfik-bosnevi");
 }

@@ -31,7 +31,7 @@ export function veliDede(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a - 3) - 13), Math.max(0, Math.abs(b) - 9)); return d > 12 ? h : g - 0.03 + (h - g + 0.03) * yum(0, 12, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -9 && a < A1 + 0.4 && b > -0.35 && b < DH + 0.4) return false; return undefined; }, get icKat() { return kat; },
     dolu: [dk(A0, A1, 0, DH), dk(-8.4, A0, 0.2, 5)], engeller: [], sil: (b) => { const [a, c] = ab(...b.m); return b.tur === "turbe" && Math.abs(a - 4) < 9 && Math.abs(c - 5) < 8; }, alan: [["kaldirimZ", dk(-16, 20, -7.6, 0.1)]],
-    agac: [["cinar", 8.4, 12.5, 0.8]].map(([t, a, b, k]) => [t, ...K(a, b), k]), yayDar: [-9, 3], bakis: { u: yk(-0.48, -0.877), e: 0.1, d: 15.5 }, hedefKay: [K(4.3, 0)[0] - M0[0], K(4.3, 0)[1] - M0[1]], yuru: [...K(-1, -6), ...K(-0.9, 0)], icMalzeme: () => vdMalzeme(cep)
+    agac: [["cinar", 8.4, 12.5, 1.25]].map(([t, a, b, k]) => [t, ...K(a, b), k]), yayDar: [-9, 3], bakis: { u: yk(-0.68, -0.733), e: 0.05, d: 15 }, hedefKay: [K(4.3, 0)[0] - M0[0], K(4.3, 0)[1] - M0[1]], yuru: [...K(-1, -6), ...K(-0.9, 0)], icMalzeme: () => vdMalzeme(cep)
   };
   o.ziyaret = () => [
     { yol: [w(-5.5, -8.0, 2.6), w(-0.5, -7.2, 1.9)], bak: w(4.4, 0.5, 2.0), ad: "Velî Dede Türbesi", yazi: "Gülşenî şeyhlerinden Velî Dede'nin türbesi Lârî Camii'nin karşısındadır. Vefatı hicrî 1043, yani 1633-1634 yıllarına tarihlenir. Türbe uzun süre harap kaldıktan sonra onarılmıştır." },

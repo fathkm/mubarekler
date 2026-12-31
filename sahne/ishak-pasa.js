@@ -9,6 +9,7 @@ import { kemerN, yum, eskit } from "./bursa-ortak.js";
 import { yon, duzM, tasDuvar, profil } from "./uc-kumbetler-orgu.js";
 import { unutulacak } from "./foto.js";
 import { sems } from "./sems.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const DR = Math.PI / 180, A0 = 180 * DR, W = 3.05, D = 3.1, SAC = 3.75, UST = 3.93, KA = 2.6, KU = 4.72, DB = 4.9, DR0 = 2.42, DH = 2.35, kar = (c, k) => c.map((v) => v * k), T_ = (L) => L.map((c) => renk(c));
 const TAS = T_(["#bdb2a4", "#aea292", "#c6bcae", "#a59887", "#b5a792", "#b3a99e"]), KIR = T_(["#a38c7b", "#a08b7a"]), DUZ = T_(["#d3cbbf", "#ccc3b6", "#dad3c8"]), HARC = renk("#ebe6dd"), KAL = T_(["#cfc6ba", "#c8bfb2", "#d5cdc2"]), AHS = renk("#8f5626"), DEM = renk("#2a2725");
@@ -27,8 +28,8 @@ export function ishakPasa(S) {
   const V = (u, d, h) => [...P(u, d), G + h], Yy = (u, d, e = 1.65) => { const p = P(u, d); return [...p, S.h(...p) + e]; };
   const o = {
     merkez: C, yari: 6, on: n0, g: G, tepe: 7.6, G, P, T: P, serbest, dolu: [dik(-W, W, -D, D), ...m.dolu], yer, sil: (b) => m.sil(b) || Math.hypot(b.m[0], b.m[1]) < 6,
-    alan: [["andezitZ", dik(-12, 14, ON, 13)], ["andezitZ", dik(-8, 9, -11, GERI - 0.9)], ...m.alan], yama: { m: P(0, 0.5), y: 12 },
-    agac: [["cam", ...P(-9.5, -9), 0.9], ["cinar", ...P(-3.2, -11.5), 0.72], ["cinar", ...P(3.4, -12.5), 0.75], ["cinar", ...P(10, -6.5), 0.8], ["cam", ...P(-12.5, -3), 0.85], ...m.agac],
+    alan: [["andezitZ", dik(-12, 14, ON, 13)], ["andezitZ", dik(-8, 9, -11, GERI - 0.9)], ["tuglaZ", dik(-12, 14, 7.6, 7.9)], ["tuglaZ", dik(-12, 14, 11.2, 11.5)], ...m.alan], yama: { m: P(0, 0.5), y: 12 },
+    agac: [...m.agac],
     insanOto: 0, vakit: "ogle", bakis: { u: yon(A0 - 24 * DR), e: 0.1, d: 12.5 }, yuru: [...P(2.5, 12), ...P(0.6, 5)], engeller: m.engeller, icMalzeme: () => ({ ...m.icMalzeme(), ...malzeme() })
   };
   o.ziyaret = () => [
@@ -87,5 +88,7 @@ export function ishakPasa(S) {
     for (const e of [-1, 1]) { const f = (a, b) => (e > 0 ? [a, b] : [-b, -a]); for (let d = GERI; d < D; d += 1.15) kut("ipDuz", M, ...f(W - 0.02, YAN), -0.4, -0.03, d + 0.004, Math.min(D, d + 1.15) - 0.004, t()); for (let d = GERI - 0.9; d < D + 0.3; d += 1.24) kut("ipDuz", M, ...f(YAN, YAN + 0.3), -0.5, 0.56, d + 0.004, Math.min(D + 0.42, d + 1.24) - 0.004, t()); }
     par(-YAN, YAN, -0.4, -0.03, GERI, -D + 0.02); for (let k = 0; k < 3; k++) par(-YAN, YAN, -0.5, 0.15 + k * 0.185, GERI - 0.95, GERI - k * 0.3, 1.7);
   }
+  // Türbenin arkasındaki uzun boylu, seyrek yapraklı ağaçlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 516); agacKoy(S, [["cinar", P(-9.6, -7.5), 1.35, "ihlamur"], ["cinar", P(-4.6, -13), 1.3, "gurgen"], ["cinar", P(2.6, -13.6), 1.35, "ihlamur"], ["cinar", P(9.8, -7), 1.4, "gurgen"], ["cinar", P(-13.4, -2.4), 1.25, "ihlamur"]]); }; }
   return o;
 }

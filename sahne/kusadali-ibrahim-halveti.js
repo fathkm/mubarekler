@@ -25,7 +25,7 @@ export function kusadaliIbrahimHalveti(S) {
   const cev = (k) => { const n = 48, L = []; for (let i = 0; i < n; i++) { const t = (i / n) * 2 * PI, c = Math.cos(t), s = Math.sin(t), e = 0.62; L.push([-0.08 + (0.74 + k) * Math.sign(c) * Math.abs(c) ** e, -1.45 + (1.36 + k) * Math.sign(s) * Math.abs(s) ** 0.8]); } return L; }, HR = (b) => 0.43 + 0.24 * yum(-2.2, 0.1, b) ** 1.2;
   const icte = (a, b, k) => (Math.abs(a + 0.08) / (0.74 + k)) ** 3 + (Math.abs(b + 1.42) / (1.42 + k)) ** 2.4 < 1;
   const o = sahneO(S, X, {
-    merkez: P(...CC), yari: 2.6, tepe: 3.4, alttan: 1, vakit: "ogle", hedefKay: P(-0.05, -0.9).map((v, i) => v - P(...CC)[i]), bakisAyar: { u: -0.95, e: 0.06, d: 4.5, dik: { s: -0.8, e: 0.06, d: 5 } }, yayDar: [-4, 4], yama: { m: P(0, -6), y: 24 },
+    merkez: P(...CC), yari: 2.6, tepe: 3.4, alttan: 1, vakit: "ogle", hedefKay: P(-0.05, -0.9).map((v, i) => v - P(...CC)[i]), bakisAyar: { u: -0.95, e: 0.05, d: 5, dik: { s: -0.8, e: 0.06, d: 5 } }, yayDar: [-4, 4], yama: { m: P(0, -6), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), a2 = Math.max(A0, Math.min(A1, a)), b2 = Math.max(B0, Math.min(B1, b)), d = Math.hypot(a - a2, b - b2), z = g + zem(b2) - (d ? 0.1 : 0.5); return z + (h - z) * yum(0, 5, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (icte(a, b, 0.32) || (b > -0.2 && b < 0.5 && Math.abs(a) < 0.75) || a > 2.2) return alan(a, b, 0.5) ? false : undefined; return alan(a, b) ? true : undefined; },
     dolu: [pol([[-0.95, 0.35], [0.8, 0.35], [0.8, -3.0], [-0.95, -3.0]])], sil: (q) => alan(...ab(...q.m), 0.5), alan: [["zemin", pol([[A0 - 0.2, B1 + 0.2], [A1 + 0.2, B1 + 0.2], [A1 + 0.2, B0 - 0.2], [A0 - 0.2, B0 - 0.2]])]], agac: [], icMalzeme: () => kuMalzeme(S.cep), yuru: [...P(-2.6, 1), ...P(-2.4, -4)]

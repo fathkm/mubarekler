@@ -1,6 +1,7 @@
 // KÖPRÜLÜ MEHMED PAŞA TÜRBESİ (Çemberlitaş/İstanbul): sekiz mermer sütunlu, atnalı kemerli, üstü demir kafesle örtülü açık türbe
 // İlk türbe Divanyolu genişletilirken 1288/1871'de sökülüp bugünkü yerine yeniden kuruldu. Dayanak: harita sınırı (OpenStreetMap), Commons'taki serbest fotoğraflar, KÜRE Ansiklopedi. Ölçüler harita ile fotoğraf oranından kestirildi.
 // Serbest lisanslı iç fotoğraf yok: kabirler dışarıdan görüldüğü kadar, yazısız yapıldı; ziyaret şebekenin önünde biter.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { temel, icinde } from "./yapi.js";
 import { dortN } from "./bursa-ortak.js";
 import { kpMalzeme } from "./koprulu-doku.js";
@@ -62,5 +63,5 @@ export function koprulu(S) {
   function taslar() { // kabirler: yazısız mermer lahit, baş ve ayak taşları
     const u = [0.875, 0.485], v = [-0.485, 0.875], P = (a, b) => [u[0] * a + v[0] * b, u[1] * a + v[1] * b]; for (const [b, e, k] of [[0, 0, 1.05], [-1.0, 0.15, 0.9], [1.0, 0.1, 1]]) { S.kutu("blMermer", P(e, b), u, G + 0.05, 1.95, 0.72, 0.14, MER); S.kutu("blMermer", P(e, b), u, G + 0.19, 1.75, 0.56, 0.36 * k, MER); S.kutu("blMermer", P(e, b), u, G + 0.19 + 0.36 * k, 1.82, 0.62, 0.05, MER); S.b("blDuz").duz([P(e - 0.75, b - 0.18), P(e + 0.75, b - 0.18), P(e + 0.75, b + 0.18), P(e - 0.75, b + 0.18)], null, G + 0.25 + 0.36 * k, renk("#5d4d3a")); const h = P(e - 0.86, b), f = P(e + 0.86, b); S.kutu("blMermer", h, v, G + 0.1, 0.34, 0.13, 1.5 * k, YOS); if (b !== -1) { S.torna("blMermer", h, [[0.08, G + 0.08 + 1.5 * k], [0.09, G + 0.16 + 1.5 * k], [0.2, G + 0.24 + 1.5 * k], [0.24, G + 0.36 + 1.5 * k], [0.2, G + 0.48 + 1.5 * k], [0.11, G + 0.58 + 1.5 * k], [0.02, G + 0.62 + 1.5 * k]], 14, YOS); } else S.torna("blMermer", h, [[0.17, G + 0.1 + 1.5 * k], [0.14, G + 0.24 + 1.5 * k], [0.02, G + 0.34 + 1.5 * k]], 12, YOS); S.kutu("blMermer", f, v, G + 0.1, 0.32, 0.12, 1.2 * k, YOS); S.torna("blMermer", f, [[0.16, G + 0.1 + 1.2 * k], [0.02, G + 0.3 + 1.2 * k]], 4, YOS); }
   }
-  void icinde; void dortN; void cerceve; void sove; return o;
+  void icinde; void dortN; void cerceve; void sove; return cevre30(S, o, "koprulu-mehmed-pasa");
 }

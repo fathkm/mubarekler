@@ -3,6 +3,7 @@
 // Tahminler: haritada hazirenin sınırı yok; duvar eğimin alt yanına, eş yükseltiye koşut kondu. Duvarın sağa uzantısı, bahçenin derinliği, saçağın ve ağaçların arka yanı fotoğrafta görünmüyor.
 // Kabrin kendi taşı fotoğrafta seçilemediği için çizilmedi; parmaklığın ardında seçilen iki taş yazısız bırakıldı. Uyarı levhasının maddeleri okunamadı, boş bırakıldı.
 // Yerel eksen: (0, 0) duvar yüzünde, sağdaki boz tuğla kümesinin sol kenarı; a bakanın sağına, b dışarı (sokağa).
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -87,5 +88,5 @@ export function halveti(S) {
     yaprakla(S, "hvOt", (q) => [[...P(-10 + q() * 16, 0.1 + q() * 4), g + 0.02], [0, 0.1]], 26, r, R.kuru, 0.05, true); otlar(S, o, "hv", 60, (q) => [SL + q() * (SG - SL), 0.03 + q() * 0.05, 0], R.ot, { boy: [0.02, 0.07] });
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 8 && b > -10 && b < 7; }; aralikAc(S, o, bos); bosalt(S, o, [[-13, 8, -11, 12]]); duvar(); parmaklik(); bahce(); agaclar(); sokak(); };
-  return o;
+  return cevre30(S, o, "mustafa-halveti");
 }

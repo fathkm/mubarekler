@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki tek fotoğraf (Özgür Arda Bayram). Yer: site kaydı; çevredeki yapılar: OpenStreetMap. Ölçüler fotoğrafın kamera konumu çözülerek hesaplandı, büyüklüğü pencere parmaklığının aralığı ve göz yüksekliği belirledi.
 // Tahminler: ana yüzün yönü (güneybatı; sokağın ekseninden), etek duvarının alt bölümü (fotoğraf eteğin üstünde bitiyor), çatının eğimi (aşağıdan görünmüyor). Arka beş yüz görülen yüzün eşi olarak, yaklaşık çizildi; kapının yeri bilinmediğinden kapı çizilmedi. İçinin fotoğrafı yok: içi yapılmadı.
 // Yerel eksen: a dışarıdan bakanın sağına, b dışarı; (0, 0) türbenin ortası, 0 kotu avlu.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, yayN, yayF, aralikAc, kemerTas } from "./cimcime-ortak.js";
 import { duzM } from "./uc-kumbetler-orgu.js";
@@ -71,5 +72,5 @@ export function sunullahEfendi(S) {
     otlar(S, o, "su", 260, (z) => { const f = z() * 6.28, d = A + 0.35 + z() * 0.4; return [Math.sin(f) * d * 1.02, Math.cos(f) * d * 1.02, 0]; }, R.ot, { boy: [0.05, 0.16] });
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -14 && a < 20 && b > -8 && b < 18; }; aralikAc(S, o, bos); bosalt(S, o, [[-14, 20, -8, 18]]); govde(); cevre(); void yayF; };
-  return o;
+  return cevre30(S, o, "seyhulislam-sunullah-efendi");
 }

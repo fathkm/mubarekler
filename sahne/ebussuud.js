@@ -1,6 +1,7 @@
 // EBÜSSUÛD EFENDİ'NİN KABRİ (İstanbul Eyüp): yüksek kaideli mermer lahit, silindir biçimli kitabeli taşlar, pirinç levha, arkasında sıbyan mektebinin taş-tuğla duvarı ve aile haziresi.
 // Dayanak: Commons'taki altı serbest lisanslı fotoğraf ve KÜRE Ansiklopedi. Yer: Wikidata Q111461876 (41.04734079, 28.93403877); Siyavuş Paşa ve Sokullu türbelerinin fotoğraflardaki açılarıyla sınandı. Kayıttaki nokta bunun 33 m güneydoğusundadır.
 // Yerel eksen Q(a, b, h): baş taşı (0, 0), a baştan ayağa (doğu-kuzeydoğu, azimut 61°), b kuzeybatıya; h zeminden metre.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { ccw } from "./yapi.js";
 import { ebMalzeme } from "./ebussuud-doku.js";
 import { duz, cevre } from "./mihrisah-ortak.js";
@@ -30,7 +31,7 @@ export function ebussuud(S) {
     { yol: [Q(4.4, 1.8, 1.8), Q(4.4, -1.2, 1.75), Q(3.2, -1.4, 1.75)], bak: Q(-1.4, -4.6, 1.2), ad: "Aile kabirleri", yazi: "Hazirede aileden başka kişilerin kitabesiz büyük lahitleri ve pek çok Osmanlı mezar taşı vardır. En eski taş hicrî 970 (1562) tarihlidir. Taşların sayısı ve dizilişi burada yaklaşık verilmiştir." }
   ];
   o.insan = () => [[...P(4.9, -0.7), Z, P(1.2, 0), "dua", "amca"], [...P(4.3, -1.4), Z, P(1.5, 0), "bagli", "ceketli", 1]];
-  o.yap = () => { suz(); zemin(); lahit(); levha(); mektep(); hazire(); duvarlar(); bitki(); }; return o;
+  o.yap = () => { suz(); zemin(); lahit(); levha(); mektep(); hazire(); duvarlar(); bitki(); }; return cevre30(S, o, "ebussuud-efendi");
 
   function suz() {
     const ic = (x, y, p = 3) => { const [a, b] = ab(x, y); return a > HZ.a0 - p && a < HZ.a1 + p && b > HZ.b0 - p && b < HZ.b1 + 9; }; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !ic(x, y));

@@ -1,6 +1,7 @@
 // SULTAN V. MEHMED REŞAD TÜRBESİ (Eyüpsultan, Mimar Kemaleddin): Haliç kıyısında, okuluyla yan yana küfeki taşından sekizgen türbe.
 // Dayanak: Commons'taki serbest lisanslı fotoğraflar ve OpenStreetMap yapı sınırları; yükseklikler ve kapı yönü fotoğraftan kestirildi.
 // Yerel eksen: a kapı yönü (kuzeydoğu, Haliç), b okulun karşı yanı (kuzeybatı). h bahçe zemininden metre.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import * as THREE from "three";
 import { renk, B, ofset } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
@@ -40,7 +41,7 @@ export function sultanResad(S) {
     sil: (b) => { const [a, c] = ab(...b.m); return uzak8(a, c) < 9 || rsSil(b, a, c); },
     dolu: [cok(ofsetA(TER, 0.2)), dort(10.5, 14.1, -3.1, 3.1), dort(-6, 28, -35.5, -13.6), dort(-3.5, 11, -42, -35), dort(30.5, 43.5, -28.5, -15.5), dort(-19.6, -12.8, -5, 14)],
     alan: [["cim", dort(-20, 46, 1.9, 21)], ["cim", dort(-20, 46, -12.6, -1.9)], ["tasZ", dort(14, 46, -1.9, 1.9)], ["tasZ", cok(Array.from({ length: 8 }, (_, k) => kose(11.2, k)))], ["tasZ", dort(-13.2, -9, -2, 9)], ["kaldirimZ", dort(47, 53, -34, 30)]],
-    agac: [...[[16.2, 3.6, 0.34], [16.2, -3.6, 0.32], [18.6, 3.5, 0.49], [21.0, 3.6, 0.43], [18.6, -3.5, 0.49], [21.0, -3.6, 0.43], [23, 3.5, 0.45], [25.4, 3.6, 0.40], [23, -3.5, 0.49], [25.4, -3.6, 0.43], [28, 3.5, 0.50], [30.4, 3.6, 0.44], [30.4, -3.6, 0.40], [33.5, 3.5, 0.46], [35.9, 3.6, 0.41], [33.5, -3.5, 0.50], [35.9, -3.6, 0.44], [39, 3.5, 0.49], [41.4, 3.6, 0.43], [39, -3.5, 0.46], [41.4, -3.6, 0.41], [-1, -11.4, 0.42], [-6, 11.6, 0.4]].map(([a, b, k]) => ["servi", ...P(a, b), k]), ["cinar", ...P(15, 19.2), 0.85], ["cinar", ...P(42.5, 19), 0.95], ["cinar", ...P(-14, 24.5), 1.0], ["servi", ...P(8.5, 24.5), 0.75], ["servi", ...P(-4, 24.4), 0.8], ["servi", ...P(-9, 24), 0.7]], yama: { m: P(12, 0), y: 40 }, vakit: "sabah",
+    agac: [...[[16.2, 3.6, 0.34], [16.2, -3.6, 0.32], [18.6, 3.5, 0.49], [21.0, 3.6, 0.43], [18.6, -3.5, 0.49], [21.0, -3.6, 0.43], [23, 3.5, 0.45], [25.4, 3.6, 0.40], [23, -3.5, 0.49], [25.4, -3.6, 0.43], [28, 3.5, 0.50], [30.4, 3.6, 0.44], [30.4, -3.6, 0.40], [33.5, 3.5, 0.46], [35.9, 3.6, 0.41], [33.5, -3.5, 0.50], [35.9, -3.6, 0.44], [39, 3.5, 0.49], [41.4, 3.6, 0.43], [39, -3.5, 0.46], [41.4, -3.6, 0.41], [-1, -11.4, 0.42], [-6, 11.6, 0.4]].map(([a, b, k]) => ["servi", ...P(a, b), k * 1.45]), ["cinar", ...P(15, 19.2), 0.85], ["cinar", ...P(42.5, 19), 0.95], ["cinar", ...P(-14, 24.5), 1.0], ["servi", ...P(8.5, 24.5), 0.75], ["servi", ...P(-4, 24.4), 0.8], ["servi", ...P(-9, 24), 0.7]], yama: { m: P(12, 0), y: 40 }, vakit: "sabah",
     yayDar: [-12, 5], bakis: { u: [Math.cos(PI / 6 + 0.42), Math.sin(PI / 6 + 0.42)], e: 0.13, d: 38 }, yuru: [...P(30, 6), ...P(12, -6)], engeller: [], icMalzeme: () => ({ ...rsMalzeme(S.cep), rsKir: (rsKirM[S.cep ? 1 : 0] ||= kirM(!!S.cep, 1918, { ust: 0.6, ustB: 0.14, akinti: 0.27, leke: 0.6, dip: 0.6, dipB: 0.25, renk: [58, 50, 42], yosun: [64, 60, 44] })) }), icCanli: (K, sahne) => rsCanli(o, S, K, sahne)
   };
   o.ziyaret = () => [
@@ -131,5 +132,5 @@ export function sultanResad(S) {
     const q = (t, f, e = 0.012) => (t < 0 ? [C[0] + (R + 0.02 + e) * Math.cos(f), C[1] + (R + 0.02 + e) * Math.sin(f), y + t] : [C[0] + (R + e) * Math.cos(t) * Math.cos(f), C[1] + (R + e) * Math.cos(t) * Math.sin(f), y + (HK + e) * Math.sin(t)]); for (let i = 0; i < n; i++) { const f = (i / n) * P2; cubuk(S, "rsDuz", q(-2.1, f), q(-0.001, f), 0.034, KUR, 4); for (let j = 0; j < 9; j++) cubuk(S, "rsDuz", q((j / 9) * 1.5, f), q(((j + 1) / 9) * 1.5, f), 0.034, KUR, 4); if (!cep) for (const t of [-1.2, 0.08, 0.42, 0.74, 1.05]) cubuk(S, "rsDuz", q(t + (i % 2) * 0.012, f), q(t + (i % 2) * 0.012, f + P2 / n), 0.02, kar(KUR, 0.8), 3); }
     S.torna("kursun", C, [[0.6, y + HK - 0.06], [0.42, y + HK + 0.1], [0.2, y + HK + 0.16]], 20); S.torna("rsDuz", C, [[0.86, y + HK - 0.1], [0.9, y + HK + 0.08], [0.78, y + HK + 0.3], [0.45, y + HK + 0.55], [0.2, y + HK + 0.72], [0.12, y + HK + 0.9]], 24, kar(ALT, 1.05)); S.alem(C, y + HK + 0.75, 1.4);
   }
-  return o;
+  return cevre30(S, o, "sultan-resad");
 }

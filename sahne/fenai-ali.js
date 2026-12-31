@@ -16,6 +16,7 @@ import { yaprakla } from "./sahabe-ortak.js";
 import { hazireTas } from "./hazire-tas-ortak.js";
 import { kemerKose } from "./kemer-kose.js";
 import { feMalzeme, R } from "./fenai-ali-doku.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = (119 * PI) / 180, A = 3.0, B = 2.4, K = 0.92, H = 3.02, KO = -3.5, CA = -5.4, KP = 15, D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]]; // K köşe pahı, KO camlı geçidin yüzü, CA cami duvarı, KP sokak kapısı
 export function fenaiAli(S) {
@@ -26,7 +27,7 @@ export function fenaiAli(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -16 - a, a - 15), Math.max(0, -7 - b, b - 18)); return g - 0.05 + (h - g + 0.05) * yum(0, 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -A - 0.5 && a < 13.5 && b < B + 0.5 && b > -6) return false; if (a < KO + 0.3 && b < KP) return false; if (a > -1.7 && a < 13.5 && b < 5.2 && b > 0) return false; if (a > 2.7 && a < 13.5 && b < KP + 0.3) return false; if (Math.abs(b - KP) < 0.5 && a > -7 && a < 13.5 && Math.abs(a + 0.24) > 0.7) return false; return undefined; },
     dolu: [Q(-A, A, -B, B), Q(-15.2, CA, -5.4, 13.8)], sil: (b) => { const [a, c] = ab(...b.m); return /fenai/i.test(b.ad || "") || (Math.abs(a) < 6 && Math.abs(c) < 6) || (a > -14 && a < 14 && c > -6 && c < 17); },
-    alan: [["tasZ", Q(-7, 14, KP, 18)], ["toprak", Q(3, 14, -6, KP - 0.3)]], agac: [["cinar", ...P(8.6, -4.6), 0.85], ["cinar", ...P(12.6, 1.6), 0.8]], yayDar: [-12, 0], bakis: { u: n, e: 0.12, d: 11 }, yuru: [...P(-1.4, 9.5), ...P(-0.6, 7)]
+    alan: [["tasZ", Q(-7, 14, KP, 18)], ["toprak", Q(3, 14, -6, KP - 0.3)]], agac: [["cinar", ...P(8.6, -4.6), 1.25], ["cinar", ...P(12.6, 1.6), 1.2, "ihlamur"], ["cinar", ...P(7.4, 3.2), 0.95, "ihlamur"]], yayDar: [-12, 0], bakis: { u: n, e: 0.12, d: 11 }, yuru: [...P(-1.4, 9.5), ...P(-0.6, 7)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ + (2 * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.16, d: dikey ? 12.8 : 10.6 }); }; o.bakisSec();
   o.ziyaret = () => [
@@ -115,6 +116,6 @@ export function fenaiAli(S) {
     // Arkadaki moloz bahçe duvarı
     orgu(Y("Tas"), Y("Harc"), duzM(P(0, -6.1), AZ, 0, g), { u0: 3, u1: 14, h0: -0.6, h1: 2.6, boy: [0.16, 0.3], en: [0.2, 0.5], g: 0.01, kose: 0.05, oyn: 0.02, kal: [0, 0.03], dip: -0.02, K: R.sahide, harc: R.duvarH, r });
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -17 && a < 16 && b > -8 && b < 24; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); cami(); kapi(); yaldizli(); avlu(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => { const [a, b] = ab(x, y); return a > -17 && a < 16 && b > -8 && b < 24; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); cami(); kapi(); yaldizli(); avlu(); };
   return o;
 }

@@ -2,6 +2,7 @@
 // Dayanak: Ahmet Yurtbakan'ın Commons'taki iki fotoğrafı (yapı ve kitabe). Kamera iki yüzün köşe, kitabe, pencere, kapı ve saçak noktalarından çözüldü (kalan hata bir iki nokta dışında 7 pikselin altında, 1920 genişlikte); ölçek göz yüksekliğinin 1,5 m olduğu varsayımına dayanır.
 // Tahminler: yerleşim ve yön (haritada yapının izi yok; iki sokağın köşesindeki boş arsaya, arkasındaki pembe ve beyaz komşu binaların fotoğraftaki yerine uyacak biçimde kondu), görünmeyen iki yüz. Kitabedeki harfler fotoğraftan çizgiyle çıkarıldı. Duvardaki sarı ve beyaz bilgi levhalarının yazısı okunamadığı için boş çizildi. İçinin fotoğrafı yok: içi yapılmadı.
 // Yerel eksen: (0, 0) iki yüzün köşesi; a kitabeli yüze bakanın sağına, b dışarı; uzun yüz a = 0'da, -b yönünde uzanır.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { ayikla } from "./fatma-hanim-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, aralikAc } from "./cimcime-ortak.js";
@@ -77,5 +78,5 @@ export function ekmekYemez(S) {
       const iki = BEYAZ; Y("Duz").duz([...iki].reverse(), null, g + y0, R.panelK, 4); Y("Duz").duz(iki, null, g + T0 + 0.3, R.panelK, 4); }
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 9 && b > -9 && b < 8; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 9, -9, 8]]); ayikla(S, o, (x, y) => !bos(x, y)); yapi(); cevre(); arka(); };
-  return o;
+  return cevre30(S, o, "ekmek-yemez-tekkesi");
 }

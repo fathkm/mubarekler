@@ -14,6 +14,7 @@ import { canliYap } from "./barok-ortak.js";
 import { D4, cerceve, cevre, silK, kemerYuz, rozet, sutun, mukarnasBas, altPencere, kasF, kasN, cubuk } from "./pasa-ortak.js";
 import { icPencere, ortuluSanduka, pasaKavuk, kordon } from "./pasa-ic.js";
 import { ibMalzeme, R } from "./ibrahim-pasa-doku.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const D2 = PI / 180, AZ = 315 * D2, n = [Math.sin(AZ), Math.cos(AZ)], t = [-n[1], n[0]], A = 4.9, F2 = A * Math.tan(PI / 8), GH = 10.2, RB = 7.3, ARK = 5.06, SK = 0.75, SU = 2.95, BU = 3.42, UST = 4.86, RK = [-2.55, -1.02, 1.02, 2.55];
 const IR = 3.75, IF = IR * Math.tan(PI / 16), IZ = 0.3; // iç on altıgenin iç teğeti, yarım kenarı, döşeme kotu
@@ -21,11 +22,11 @@ export function ibrahimPasa(S) {
   const P = (a, b) => [t[0] * a + n[0] * b, t[1] * a + n[1] * b], ab = (x, y) => [x * t[0] + y * t[1], x * n[0] + y * n[1]], g = S.ham(...P(0, 7)) + 0.02, W = (a, b, h) => [...P(a, b), g + h], r = rasgele(1603), cep = !!S.cep, pol = (p) => p.map((q) => P(...q)), Q = (a0, a1, b0, b1) => pol([[a0, b0], [a1, b0], [a1, b1], [a0, b1]]);
   const K8 = (a, k = 0) => Array.from({ length: 8 }, (_, i) => { const f = (i + 0.5) * (PI / 4) + k, q = a / Math.cos(PI / 8); return [Math.sin(f) * q, Math.cos(f) * q]; }), sek = (x, y) => { let m = -9; for (let k = 0; k < 8; k++) m = Math.max(m, x * Math.sin((k * PI) / 4) + y * Math.cos((k * PI) / 4)); return m; };
   const o = {
-    C: [0, 0], g, W, T: P, ab, merkez: P(0, 0.8), yari: 7, on: n, tepe: 13.5, vakit: "sabah", hedefKay: [0.8, -1.4], engeller: [], insanOto: 0, icKat: g + IZ, icMerkez: [0, 0], yama: { m: [0, 0], y: 20 }, icMalzeme: () => ibMalzeme(S.cep), icCanli: (K, s) => ibCanli(o, S, K, s), yayDar: [-15, 10],
+    C: [0, 0], g, W, T: P, ab, merkez: P(0, 0.8), yari: 7, on: n, tepe: 13.5, vakit: "ogle", hedefKay: [0.8, -1.4], engeller: [], insanOto: 0, icKat: g + IZ, icMerkez: [0, 0], yama: { m: [0, 0], y: 20 }, icMalzeme: () => ibMalzeme(S.cep), icCanli: (K, s) => ibCanli(o, S, K, s), yayDar: [-15, 10],
     yer: (x, y, h) => g - 0.04 + (h - g + 0.04) * yum(0, 8, Math.hypot(x, y) - 13),
     serbest: (x, y) => { const [a, b] = ab(x, y), q = Math.hypot(x, y); if (q < IR - 0.35) return !(a > -2.15 && a < 2.15 && b > -2.45 && b < 1.7); if (Math.abs(a) < 0.5 && b > 0 && b < RB + 1) return true; if (sek(x, y) < A + 0.4 || (Math.abs(a) < 3 && b > 0 && b < RB + 0.4)) return false; if (q < 30 && x > 3 && y > -x * 0.35 && y < x * 1.5) return false; return undefined; },
     dolu: [K8(A).reverse(), Q(-2.8, 2.8, 3, RB + 0.2)], sil: (b) => Math.hypot(...b.m) < 24 && !/cami/i.test(b.tur || ""), alan: [["tasZ", pol([[-14, -6], [5, -6], [5, 12], [-14, 12]])]],
-    agac: [["cinar", -9.5, -13.5, 0.95], ["servi", ...P(4.4, 9.4), 0.4], ["cam", ...P(6.6, 7.4), 1.15], ["cinar", ...P(13, 3), 0.85]], bakis: { u: n, e: 0.1, d: 14 }, yuru: [16, 9, 19, 2]
+    agac: [["cinar", -9.5, -13.5, 0.95], ["servi", ...P(4.4, 9.4), 0.4], ["cam", ...P(6.8, 6.6), 1.4, "karacam"], ["cinar", ...P(13, 3), 0.85], ], bakis: { u: n, e: 0.1, d: 14 }, yuru: [16, 9, 19, 2]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = 60 * D2; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.07, d: dikey ? 29 : 22 }); }; o.bakisSec();
   o.ziyaret = () => [
@@ -131,7 +132,7 @@ export function ibrahimPasa(S) {
     const Zk = (x, y) => IZ + K.c1 + 2.75 * Math.sqrt(Math.max(0, 1 - (x * x + y * y) / (IR * IR))) - 0.03, top = (c, h, k) => { S.torna(a + "Pirinc", c, [[0.004, h + 0.3 * k], [0.05 * k, h + 0.29 * k], [0.085 * k, h + 0.25 * k], [0.035 * k, h + 0.2 * k], [0.03 * k, h + 0.17 * k], [0.095 * k, h + 0.11 * k], [0.12 * k, h + 0.03 * k], [0.1 * k, h - 0.05 * k], [0.035 * k, h - 0.11 * k], [0.03 * k, h - 0.14 * k], [0.07 * k, h - 0.18 * k], [0.02 * k, h - 0.2 * k]], cep ? 12 : 20, R.pirinc); S.torna(a + "Kumas", c, [[0.022 * k, h - 0.19 * k], [0.028 * k, h - 0.3 * k], [0.04 * k, h - 0.52 * k], [0.03 * k, h - 0.53 * k], [0.002, h - 0.53 * k]], 9, R.puskul); };
     for (const [q, m, h, fz] of [[2.75, 12, 4.1, 0], [1.75, 10, 4.35, 0.3], [0.8, 6, 4.6, 0.1]]) { const V = Array.from({ length: m }, (_, i) => { const f = fz + (i / m) * 2 * PI; return [Math.cos(f) * q, Math.sin(f) * q]; }), H = g + IZ + h; V.forEach((p, i) => { const e = V[(i + 1) % m]; cubuk(S, a + "Demir", [...p, H], [...e, H], 0.011, R.demir, 5); if (q > 2) cubuk(S, a + "Demir", [...p, H], [p[0] * 0.63, p[1] * 0.63, H + 0.25], 0.007, R.demir, 4); if (!(i % 2)) cubuk(S, a + "Demir", [...p, H], [p[0] * 0.3, p[1] * 0.3, g + Zk(p[0] * 0.3, p[1] * 0.3)], 0.006, [0.5, 0.52, 0.55], 4); const u = H - 0.3 - (i % 3) * 0.12; cubuk(S, a + "Demir", [...p, H], [...p, u + 0.2], 0.005, R.demir, 4); if (i % 3 === 1) { S.torna(a + "Ampul", p, [[0.075, u + 0.1], [0.055, u + 0.06], [0.06, u], [0.05, u - 0.1], [0.03, u - 0.17], [0.012, u - 0.2], [0.02, u - 0.23], [0.002, u - 0.25]], 14, [1, 1, 1]); S.torna(a + "Pirinc", p, [[0.03, u + 0.09], [0.028, u + 0.2], [0.004, u + 0.21]], 10, R.pirinc); } else top(p, u, i % 3 ? 0.62 : 0.95); const m2 = [(p[0] + e[0]) / 2, (p[1] + e[1]) / 2]; if (!cep && q > 1) { cubuk(S, a + "Demir", [...m2, H], [...m2, H - 0.12], 0.004, R.demir, 4); top(m2, H - 0.3, 0.45); } }); }
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -16 && a < 6 && b > -8 && b < 13; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); govde(); revak(); cevresi(); ic(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => { const [a, b] = ab(x, y); return a > -16 && a < 6 && b > -8 && b < 13; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); govde(); revak(); cevresi(); ic(); };
   return o;
 }
 function ibCanli(o, S, K, sahne) {

@@ -28,7 +28,7 @@ export function kapiAgasi(S) {
   const dvr = (b) => (b < 15.1 ? -9.83 + 0.16 * (15.1 - b) : -9.83 - 0.295 * (b - 15.1)), cam = (b) => 6.28 - 0.303 * (b - 2.74), loc = (x, y) => { const [a, b] = ab(x - 0.9, y - 1.3); return [a - 0.79, b]; };
   const KO = [[6.96, 0.5], [cam(17.98), 17.98], [4.4, 18.45], loc(-29.9, -0.1), loc(-37.6, -20.5), loc(-32.4, -22.1), loc(-33.3, -24.1), loc(-26.3, -26.4), loc(-27, -28.4), loc(0.1, -35.1), loc(3, -28.2), loc(7.3, -26.5), loc(9.5, -21.3), loc(6.8, -17.1), [9.0, -9.0], [6.19, 0.27]];
   const o = sahneO(S, X, {
-    yari: 9, tepe: 7, vakit: "ogle", icMalzeme: () => khMalzeme(cep), icKat: g, merkez: P(0, 0.4), hedefKay: [0, 0], bakisAyar: { u: 0.09, e: 0.05, d: 11.2, dik: { s: 0.09, e: 0.06, d: 13.2 } }, yayDar: [-1, 2], yama: { m: P(-1, 8), y: 34 },
+    yari: 9, tepe: 7, vakit: "ogle", icMalzeme: () => khMalzeme(cep), icKat: g, merkez: P(0, 0.4), hedefKay: [0, 0], bakisAyar: { u: -0.17, e: 0.11, d: 21, dik: { s: 0.09, e: 0.06, d: 13.2 } }, yayDar: [-1, 2], yama: { m: P(-1, 8), y: 34 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -11.5 - a, a - 38), Math.max(0, b - 34, -17 - b)), t = Math.min(1, d / 8), k = -0.4; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; if (Math.hypot(a, b) < 3.6 || a < dvr(b) + 0.6 || a > cam(b) - 0.5) return false; if (b < 14.2 && a < 0.1 && b > 3.4) return false; if (Math.hypot(a + 3.6, b - 17.9) < 1.5) return false; return true; },
     dolu: [SEK.map((p) => P(...p)), KO.map((p) => P(...p))], sil: (q) => { const [a, b] = ab(...q.m); return a > -8 && a < 32 && b < 26 && b > -14; },

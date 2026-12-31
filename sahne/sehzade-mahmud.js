@@ -2,6 +2,7 @@
 // Dayanak: Özgür Arda BAYRAM'ın Commons'taki 26.08.2026 tarihli fotoğrafı. Bütün ölçüler tek fotoğrafın perspektif çözümünden; ölçek göz yüksekliğinden, yön gölgeden ve fotoğrafın konum kaydından.
 // Tahminler: fotoğrafta görünmeyen dört yüz (görünen yüzün benzeri), kapı kanadı, alemin ayrıntısı. İç mekânın serbest fotoğrafı bulunamadığından çizilmedi.
 // Yerel eksen: x doğu, y kuzey; (0, 0) türbenin ortası. a: kapıya bakana göre sağa, b: kapıdan dışa.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -97,5 +98,5 @@ export function sehzadeMahmud(S) {
     for (let i = 0; i < (cep ? 20 : 70); i++) { const k = r() < 0.5 ? 1 : 2, M = duzM([0, 0], KA + (k * PI) / 3, A + 0.72 + r() * 0.1, 0), q = M((r() - 0.5) * 4, 0, 0); ot(Y("Ot"), [q[0], q[1], g], 0.05 + r() ** 2 * 0.14, r, R.ot, 5); }
   }
   o.yap = () => { const bos = (x, y) => Math.hypot(x, y) < 17 || (x > 0 && y < 6 && Math.hypot(x, y) < 30); aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); for (let k = 0; k < 6; k++) yuz(k); ust(); revak(); cevreCiz(); };
-  return o;
+  return cevre30(S, o, "sehzade-mahmud");
 }

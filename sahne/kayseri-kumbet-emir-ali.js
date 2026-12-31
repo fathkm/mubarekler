@@ -3,6 +3,7 @@
 // Mermer kitabenin satırları fotoğraftan okunamadı, yerine bezeme kondu. Duvardaki sprey boya yazılar yapılmadı.
 import { kur, malzeme, beyazLevha, icCanli, seyrelt, kavsaraF, kavsaraN, sivriF, sivriN, kemerYolu, cerceveYolu, lekeTon, T_, kar, sirala, yum, renk, B, YESIL, ag, profil, cubuk, THREE } from "./kayseri-kumbet-ortak.js";
 import { tuval } from "./dokular.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const YENI = T_(["#bab5b0", "#afaba7", "#c4c0b9", "#a7a29f", "#bdb9b4", "#b3afaa"]), ESKI = T_(["#a2968f", "#958a83", "#ab9e95", "#9f8f8a", "#a4988e"]), KOYU = T_(["#847978", "#776d6c", "#908481", "#807372"]), SIL = T_(["#a0988f", "#938b83", "#aca39a"]), IC = T_(["#dad7cf", "#c7c5bc", "#e0ddd3", "#bcbcb7"]);
 const W = 3.7, D = 4.3, H0 = 2.02, H1 = 7.36, TEP = 7.74, ES = 2.26, MK = [[4.55, 0.62], [4.84, 0.56], [5.12, 0.45], [5.4, 0.34], [5.68, 0.22], [6.2, 0]], NIS = { w: 0.62, a: ES, h1: 4.55, der: -0.72 }, MH = [[3.98, 0.37], [4.12, 0.29], [4.24, 0.17], [4.34, 0.06], [4.46, 0]], KW = 0.45, KU = sivriFdaire(KW, 4.1, 0.24);
@@ -18,8 +19,8 @@ export function emirAli(S) {
   const serbest = (X, Z) => { const [u, d] = ic(X, Z); if (Math.abs(u) < ICW - 0.35 && d > ICD[0] + 0.35 && d < ICD[1] - 0.2) return true; if (Math.abs(u) < 0.3 && d > 3 && d < 5.4) return true; if (Math.abs(u) < 0.8 && d > 4.4 && d < 5.4) return true; if (Math.abs(u) < W + 0.35 && Math.abs(d) < D + 0.35) return false; return Math.abs(u) < 2.3 && d > 4 && d < 5.7 ? false : undefined; };
   const o = {
     merkez: C, yari: 5.6, on: K.n0, serbest, ic, P, T: P, icKat: g + ES, icMerkez: C, tepe: TEP, vakit: "ogle", dolu: [p, [P(-2.2, 5.6), P(2.2, 5.6), P(2.2, 4.2), P(-2.2, 4.2)]], engeller: [], yer: (x, y, h) => g + (h - g) * yum(16, 46, Math.hypot(x - C[0], y - C[1])),
-    sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6, alan: [["cim", [P(-15, 15), P(12, 15), P(12, -14), P(-15, -14)]], ["kaldirimZ", K.kare(W + 1.9, D + 2.5)], ["kaldirimZ", [P(-3, 6.6), P(-1, 6.6), P(-7.5, 21), P(-9.8, 21)]]],
-    agac: [["cinar", ...P(11, 0), 1.15], ["cinar", ...P(11.6, -4), 1.05], ["cinar", ...P(10, -8.5), 1], ["cam", ...P(-13, -4), 0.55], ["cam", ...P(-15.5, 1), 0.6], ["cinar", ...P(-14, -10), 0.6], ["cam", ...P(-18, 6), 0.5]],
+    sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6, alan: [["toprak", [P(-22, 24), P(20, 24), P(20, -16), P(-22, -16)]], ["cim", [P(-22, 24), P(20, 24), P(20, -16), P(-22, -16)]], ["kaldirimZ", K.kare(W + 1.9, D + 2.5)], ["kaldirimZ", [P(-3, 6.6), P(-1, 6.6), P(-7.5, 21), P(-9.8, 21)]]],
+    agac: [],
     bakis: { u: K.n0.map((v, i) => v * Math.cos(0.42) - K.t0[i] * Math.sin(0.42)), e: 0.07, d: 17.5 }, yuru: [...P(-3, 15), ...P(0, 4)], icMalzeme: mal,
     icCanli: (k, sahne) => icCanli(o, S, k, sahne, mal, { icinde: (u, d) => Math.abs(u) < ICW && d > ICD[0] && d < 3.7 && (d < ICD[1] || Math.abs(u) < 0.45), isik: [[1.9, 0.6, 3.4], [-0.8, -2, 0.2]], dolgu: [["#f8f2e8", 0, 0.4, 2.8, 3.4, 10], ["#fff1da", 0, -2, 1.5, 1, 4], ["#f4eee4", 0, 1.8, 3.6, 1.5, 7]] })
   };
@@ -108,6 +109,8 @@ export function emirAli(S) {
     for (const u of [-3.1, 3.1]) { const q = P(u, 5.7), y = S.h(...q); S.kutu("kyDuz", q, K.t0, y, 0.72, 0.42, 0.05, renk("#8f8a82")); for (let i = 0; i < 5; i++) S.kutu("kyKara", P(u - 0.24 + i * 0.12, 5.7), K.t0, y + 0.047, 0.05, 0.3, 0.006); }
     K.otlar(Array.from({ length: cep ? 24 : 70 }, () => { const k = (r() * 4) | 0, M = kenar(p[k], p[(k + 1) % 4]), q = M((r() * 2 - 1) * M.w, 0, 0.09 + r() * 0.08); return [q[0], q[1]]; }), YESIL, 0.09);
   }
+  // Sağda uzun boylu yaşlı ağaçlar, solda parkın çam kümesi
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 511); agacKoy(S, [["cinar", P(9.4, 0.6), 1.45, "ihlamur"], ["cinar", P(10.6, -3.4), 1.5, "ihlamur"], ["cinar", P(12.6, 4.6), 1.35, "ihlamur"], ["cam", P(-15.6, -5), 0.5, "karacam"], ["cam", P(-17.4, -1.6), 0.45, "karacam"], ["cam", P(-18, -8.4), 0.55, "karacam"], ["cam", P(-14.6, -10.6), 0.5, "karacam"]]); }; }
   return o;
 }
 void THREE; void ag;

@@ -4,6 +4,7 @@
 // Karşı köşedeki taş duvarın levhası okunamadığı için boştur; parmaklıktaki kâğıt da boş bırakıldı. Araç çizilmedi. Camın ardı seçilemediği için içi yapılmadı.
 // OX, OY: kavşağın kayıt noktasına göre yeri (ölçüler kavşağa göre alındı).
 // Yerel eksen: (0, 0) ön yüzün sol ucu (cephenin kırıldığı yer); a bakanın sağına, b dışarı (sokağa).
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -111,5 +112,5 @@ export function mehmedSemseddin(S) {
     otlar(S, o, "sm", 26, (q) => { const a = q() * 5.6; return [a, 0.12 + q() * 0.03, 0]; }, R.ot, { boy: [0.03, 0.1] });
   }
   o.yap = () => { const bos = (X_, Y_) => { const [a, b] = ab(X_, Y_), x = X_ - OX, y = Y_ - OY; return (a > -14 && a < 9 && b > -0.5 && b < 4.2) || (x > -9 && x < 5 && y > -4 && y < 4.5) || (x > -11 && x < 10 && y > 8 && y < 24); }; aralikAc(S, o, bos); bosalt(S, o, [[-24, 9, -14, 9]]); pencere(); sacak(); yan(); ev(); sag(); karsi(); zemin(); };
-  return o;
+  return cevre30(S, o, "mehmed-semseddin-efendi");
 }

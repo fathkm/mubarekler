@@ -1,4 +1,5 @@
 // İstanbul'daki küçük türbelerin elle modelleri. Yerel düzlem: x doğu, y kuzey, metre. S: Sehir nesnesi.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { renk, B, uz, alan, ccw, orta, dizi, kutuP, temel, feneri, kusak, cepheYap, govde, direkHat, bahce, lahit, metalCati } from "./yapi.js";
 import { kapiMalzeme, cepheAcik, govdeAcik, basamaklar } from "./bulut-d-kapi.js";
 import { yuMalzeme, yusaKabir } from "./kucuk-yusa.js";
@@ -11,7 +12,7 @@ import { yhMalzeme, yahyaCanli, yahyaIci } from "./kucuk-yahya.js";
 export function devati(S) {
   const p = ccw([[-7, -0.1], [-1.6, 6.8], [7, 0.1], [1.6, -6.8]]), u = [0.788, -0.616];
   const hz = ccw([[-4.4, -9.4], [-2.6, -15.4], [11, -28], [23.4, -15.6], [31, -21], [34, -33], [22, -37], [4, -38], [-12, -27.5]]);
-  return {
+  return cevre30(S, {
     merkez: [0, 0], yari: 20.5, on: [-0.61, -0.79], duz: [9, 24], sil: (b) => b.tur === "turbe" || /Devati/.test(b.ad || ""), tepe: 7,
     dolu: [p, ccw([[-1.5, -14.6], [11.4, -26.6], [22.3, -15], [15, -8.2], [20.7, -2.1], [15.2, 3.1]])], alan: [["molozZ", hz], ["tasZ", ccw([[-8.5, -1], [1, -8], [-1.5, -14], [-5.5, -8.5]])], ["kaldirimZ", ccw([[-8.5, 0], [-1.6, 8], [8.5, 0.6], [15, 3.6], [8, -4], [-1.5, -14], [-6, -8]])]],
     agac: [["servi", 1.0, -30.0, 1.15], ["servi", -4.4, -29.6, 1.2], ["servi", 2.6, -26.2, 1.05], ["servi", -1.2, -23.8, 1.2], ["cinar", 22.5, -28.4, 1.25], ["servi", 25.9, -28.4, 1.1], ["servi", 23.4, -25.0, 1.05], ["servi", 29.6, -29.6, 1.1], ["servi", 28, -23.4, 1], ["cinar", -8.6, -25.6, 0.95]],
@@ -33,7 +34,7 @@ export function devati(S) {
       { const m = [11.5, -39], y = S.h(...m); cepheYap(S, "mermer", [10, -39.05], [13, -39.05], y, 3.7, [{ x: 1.5, w: 1.75, y: 0.35, h: 2.75, t: "yuvarlak", c: "#efe9dc", cm: "mermer", cg: 0.14, iz: "yok" }], { kalin: 0.9, r: renk("#ddd6c8"), camAd: "mermer" }); for (const e of [-1.45, 1.45]) S.kutu("mermer", [m[0] + e, -39.1], [1, 0], y, 0.34, 0.5, 3.7); S.kutu("mermer", [m[0], -38.7], [1, 0], y + 3.7, 3.5, 1.2, 0.2); S.torna("mermer", [m[0], -38.8], [[1.25, y + 3.9], [0.9, y + 4.2], [0.45, y + 4.5], [0.2, y + 4.95], [0.3, y + 5.1], [0.01, y + 5.45]], 20); S.torna("mermer", [m[0], -39.2], [[0.16, y], [0.14, y + 0.55], [0.5, y + 0.8], [0.52, y + 0.95], [0.4, y + 0.88]], 18); }
       devatiHazire(S, hz, c);
     }
-  };
+  }, "devati-mustafa-efendi");
 }
 
 /* ================= 4. ABDÜLFETTÂH AKRÎ ================= */
@@ -111,7 +112,7 @@ export function yahya(S) {
 /* ================= 6. HZ. YÛŞÂ ================= */
 export function yusa(S) {
   const u = [0.488, -0.873], v = [0.873, 0.488], O = [-6.9, 8.6], P = (a, b) => [O[0] + u[0] * a + v[0] * b, O[1] + u[1] * a + v[1] * b], dk = (a, b, c, d) => ccw([P(a, c), P(b, c), P(b, d), P(a, d)]), W = 5.35, U = 25;
-  return {
+  return cevre30(S, {
     merkez: P(12.5, 0), yari: 12, on: v, duz: [34, 60], sil: (b) => b.d < 34, tepe: 6, dolu: [dk(-17, 0, -W, W), dk(-23, -17, -W, W), dk(3, U, W - 0.4, W), dk(0, U, -W, -W + 0.4), dk(U - 0.4, U, -W, W), dk(3.4, 21.6, -1.9, 1.9)],
     alan: [["kaldirimZ", dk(-26, 32, W, W + 8)], ["kaldirimZ", dk(0, U, -W, W)], ["kaldirimZ", dk(-32, -17, -9, 13)], ["cim", dk(-30, 34, W + 8, W + 15)]],
     icMalzeme: yuMalzeme, agac: [["cinar", ...P(6, W + 11), 0.9], ["cam", ...P(-8, W + 11.5), 1.1], ["cam", ...P(20, W + 12), 1.05], ["cam", ...P(13, -W - 3), 1], ["cam", ...P(17.5, -W - 4), 0.85], ["cinar", ...P(-2, -W - 5), 0.9]],
@@ -144,7 +145,7 @@ export function yusa(S) {
       yusaKabir(S, g, P);
       bahce(S, "kesme", [P(-24, W + 8), P(-6, W + 8), P(12, W + 8), P(32, W + 8)], 0.25, { par: 1.05, r: kum }); for (const a of [-12, 4, 18]) feneri(S, P(a, W + 7)); S.lambaNok.push([...P(5.2, 2.6), g + 2.6]);
     }
-  };
+  }, "hz-yusa");
 }
 
 /* ================= 7. KIRKLAR SULTAN ================= */
@@ -176,7 +177,7 @@ export function kirklar(S) {
 /* ================= 8. MUHAMMED ZİYÂD EFENDİ ================= */
 export function ziyad(S) {
   const hz = ccw([[8.2, 10.4], [19, 15.6], [14.6, 27.4], [1.4, 24], [2.6, 20.2]]);
-  return {
+  return cevre30(S, {
     merkez: [10.2, 18.4], yari: 6.2, on: [0.45, -0.89], duz: [16, 34], sil: (b) => b.ad === "Bayezid-i Cedid Cami" || (b.d < 15 && b.A > 400), tepe: 8, dolu: [], alan: [["mezarlik", hz], ["kaldirimZ", ccw([[6.6, 9.6], [9.6, 10.8], [5.6, 19], [2.6, 19.4]])]], hepsi: true,
     agac: [["servi", 17, 16.4, 0.95], ["servi", 14.8, 25.4, 1.1], ["cinar", 4.8, 23.6, 0.95], ["servi", 2.8, 22, 0.9], ["cinar", 19.4, 21, 0.8], ["cinar", -28.5, 16.8, 0.9]], vakit: "ogle", icMalzeme: zyMalzeme, yayDar: [-10, 10], bakis: { u: [0.72, -0.69], e: 0.17, d: 24 }, hedefKay: [-6.5, -6.5], yuru: [17.6, -1.6, 0, 11], insanOto: 0,
     insan: () => [[13.35, 11, "dua", "amca"], [14.5, 11.55, "bagli", "genc"], [7.1, 14.2, "dua", "hanim"], [7.75, 14.35, "dua", "kiz"], [6.3, 16, "dua", "carsafli"]].map(([x, y, d, k]) => [x, y, S.h(x, y), [10.2, 18.4], d, k]),
@@ -196,5 +197,5 @@ export function ziyad(S) {
       { const q = ccw([[-34.2, -5.5], [-42.8, 6.9], [-32.9, 13.8], [-24.3, 1.4]]), h = S.h(-33.5, 4) + 0.2; temel(S, "siva", q, h); govde(S, "siva", q, h, 5.6, (i, L) => dizi(L, Math.round(L / 3.2), { w: 1.1, y: 1.2, h: 1.9, t: "duz", c: "#ffffff", cg: 0.1, iz: "surme" }), { r: renk("#efe2ae") }); S.silme("duz", q, h + 5.4, 0.2, 0.5, renk("#6b4a35")); S.kirma({ m: orta(q), u: [-0.57, 0.822], L: 15.1, W: 12.1 }, h + 5.8, { tasma: 0.9, baca: false }); S.camiAci = 0.6; S.minare([-24.6, -1.6], h - 0.2, 19); }
       S.lambaNok.push([6.4, 13.6, g + 2.6]);
     }
-  };
+  }, "muhammed-ziyad");
 }

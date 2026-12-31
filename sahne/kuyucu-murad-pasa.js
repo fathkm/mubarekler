@@ -20,12 +20,12 @@ export function kuyucuMuradPasa(S) {
   const P = (a, b) => [C[0] + t[0] * a + n[0] * b, C[1] + t[1] * a + n[1] * b], ab = (x, y) => { const X = x - C[0], Y = y - C[1]; return [X * t[0] + Y * t[1], X * n[0] + Y * n[1]]; }, g = S.ham(...P(1, 4)) + 0.02, W = (a, b, h) => [...P(a, b), g + h], r = rasgele(1611), cep = !!S.cep, pol = (p) => p.map((q) => P(...q)), Q = (a0, a1, b0, b1) => pol([[a0, b0], [a1, b0], [a1, b1], [a0, b1]]);
   const MD = [[-43, 15.9], P(-4.35, -2.7), P(-4.35, -11.2), P(4.55, -11.2), [-22.7, 24.2], [-18.5, 28.4], [-34.6, 43], [-39.6, 36.3], [-33.7, 30.9]], OC = Array.from({ length: 8 }, (_, k) => { const f = ((k + 0.5) * PI) / 4, q = 2.35; return [O[0] + q * Math.sin(f), O[1] + q * Math.cos(f)]; }).reverse();
   const o = {
-    C: P(0, 0), g, W, T: P, merkez: P(-0.6, -0.4), yari: 6, on: [Math.sin((92 * PI) / 180), Math.cos((92 * PI) / 180)], tepe: 9.8, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, yama: { m: P(0, 2), y: 20 }, icMalzeme: () => kmMalzeme(S.cep), yayDar: [-6, 7],
+    C: P(0, 0), g, W, T: P, merkez: P(-0.6, -0.4), yari: 6, on: [Math.sin((92 * PI) / 180), Math.cos((92 * PI) / 180)], tepe: 9.8, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, yama: { m: P(0, 2), y: 20 }, icMalzeme: () => kmMalzeme(S.cep), yayDar: [-6, 7],
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -8 - a, a - 14), Math.max(0, -4 - b, b - 13)); return g - 0.05 + (h - g + 0.05) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.hypot(a - O[0], b - O[1]) < 2.6 || (a > -5 && a < 5.2 && b < 1 && b > -12)) return false; if (a > -6.8 && a < 4.9 && b < -1.6 && b > -30) return false; if (a > 4.6 && a < 5.5 && b > -2 && b < 13) return false; return undefined; },
     dolu: [pol(OC), Q(...GX, SW - 9, SW), Q(-0.1, 4.5, SW, 0.3), MD], sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(b.m[0] + 19, b.m[1] - 15) < 14 || Math.hypot(a, c) < 9; },
     alan: [["tasZ", pol([[-7.5, 13], [-7.5, -1.9], [13, -1.9], [13, 13]])], ["toprak", pol([[-5.6, 4.6], [-2.2, 4.6], [-2.2, 8.0], [-5.6, 8.0]])]],
-    agac: [["cinar", ...P(-3.9, 6.3), 1.4]], bakis: { u: [1, 0], e: 0.1, d: 15 }, yuru: [6, -4, 13, 2]
+    agac: [["cinar", ...P(-3.9, 6.3), 1.7], ["cinar", ...P(-10.5, 4.5), 1.4]], bakis: { u: [1, 0], e: 0.1, d: 15 }, yuru: [6, -4, 13, 2]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = ((dikey ? 95 : 92) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.12, d: dikey ? 23 : 16.5 }); }; o.bakisSec();
   o.ziyaret = () => [

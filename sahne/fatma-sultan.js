@@ -1,6 +1,7 @@
 // FATMA SULTAN TÜRBESİ (Şehzade Camii haziresi, Fatih/İstanbul; 1586-1588): dört mermer sütunlu, sivri kemerli açık türbe; kurşun kaplı sekizgen kasnak ve kubbe, içi gül kurusu sıva, iki mermer lahit
 // Dayanak: Commons'taki serbest fotoğraflar (Dosseman, CC BY-SA 4.0) ve türbedeki müze levhası. Ölçüler lahit boyu ve sütun oranından kestirildi; yer, fotoğraflarda Rüstem Paşa ile Şehzade Mehmed türbelerinin göründüğü açılardan bulundu.
 // Yerel eksen: V(x,y,h) x kuzeydoğu (mermer kapı), y kuzeybatı (cami), h döşemeden metre.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { ccw } from "./yapi.js";
 import { yum, kemerN, icKubbe, dortN } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
@@ -136,5 +137,5 @@ export function fatmaSultan(S) {
     for (const [a, b, s, tip] of [[4.6, -1.4, 1, 0], [4.9, 2.9, 0.95, 2], [6.6, 0.9, 1, 1], [6.9, -1.7, 1.05, 3], [-7.4, -1.1, 1.05, 2], [-9.8, -0.2, 0.95, 0], [-10.4, 5.0, 1, 1], [-8.6, 7.2, 0.95, 5], [-3.6, 6.3, 1, 4], [-0.6, 5.7, 0.95, 0], [2.3, 5.9, 1.05, 2]]) kucukMezar(S, P, a, b, dd, Z + g(a, b), r, { s, tip }); 
     for (let i = 0; i < (S.cep ? 260 : 620); i++) { const a = -11 + r() * 17, b = -2.9 + r() * 7.8; if (Math.abs(a) < d1 + 0.2 && Math.abs(b) < d1 + 0.2) continue; ot(S.b("mzBitki"), W(a, b, g(a, b)), 0.12 + r() * 0.2, r, YES, 6); }
   }
-  return o;
+  return cevre30(S, o, "fatma-sultan");
 }

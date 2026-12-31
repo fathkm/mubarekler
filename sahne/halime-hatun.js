@@ -13,6 +13,7 @@ import { sutun, kabartYazi } from "./hudavend-hatun.js";
 import { dogaMalzeme, normalOnar, cokGur } from "./halime-hatun-doga.js";
 import { hlIcMalzeme, hlIc, hlCanli } from "./halime-hatun-ic.js";
 import { hlCevre } from "./halime-hatun-cevre.js";
+import { sokakK, caliKoy } from "./cevre-k.js";
 
 const DR = Math.PI / 180, T_ = (L) => L.map((c) => renk(c)), kar = (c, k) => c.map((v) => v * k), kat = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), don = (a, b, t, q) => [a + q * Math.cos(t), b + q * Math.sin(t)];
 export const HL = { C: [-1.5, 1.8], A0: 10 * DR, AP: 3.7, IC: 2.75, KAIDE: 2.3, TER: -0.35, KRIPT: -2.75, KB: 3.76, SU: 1.72 }; // SU: mezar odası kapısının ekseni
@@ -70,7 +71,7 @@ export function halimeHatun(S) {
     if (Math.max(Math.abs(u), Math.abs(d)) < HL.KB + 0.25 || (Math.abs(u) < TU + 0.3 && d > 3 && d < TD + 0.3)) return false; if (u < -3.5 && u > KX - 0.1 && Math.abs(d - HL.SU) < 1.2) return false; return undefined; };
   const o = {
     merkez: C, yari: 5, on: n0, serbest, get icKat() { return G + sonKat; }, tepe: HL.KAIDE + 13.5, icMerkez: C, C, G, Z0, P, T: P, icOl, TD, TU, KX, K0, K1, dolu: [dik(-HL.KB, HL.KB, -HL.KB, HL.KB), dik(-TU, TU, 3.7, TD), dik(KX, -3.7, K0 - 0.35, K1 + 0.35)], yer, yama: { m: P(-1, 2), y: 15 },
-    sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 9 || Math.hypot(b.m[0] - 23, b.m[1] + 37) < 16 || /Halime/i.test(b.ad || ""), alan: [],
+    sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 9 || Math.hypot(b.m[0] - 23, b.m[1] + 37) < 16 || /Halime/i.test(b.ad || ""), alan: [["toprak", [[-13, -6], [-13, 8], [-6, 15], [6, 15], [13, 8], [13, -6], [6, -12], [-6, -12]].map((q) => P(...q))]],
     agac: [], vakit: "sabah", bakis: { u: yon(64 * DR), e: 0.1, d: 25 }, yuru: [...P(1.2, 15), ...C], engeller: [], icMalzeme: hlMalzeme, icCanli: (K, sahne) => hlCanli(o, S, K, sahne)
   };
   const WG = (u, d, h) => [...P(u, d), G + h], Wz = (u, d, k) => { const p = P(u, d); return [...p, S.h(...p) + k]; };
@@ -159,5 +160,7 @@ export function halimeHatun(S) {
     const KT = [0.35, 1.75, 3.05, 4.25, 5.3, 6.2]; for (let k = 0; k < 5; k++) { const s0 = KT[k], s1 = KT[k + 1] + 0.18, h = s1 - s0; for (let i = 0; i < 12; i++) { const m = i + (k % 2 ? 0.5 : 0), L = [[0.5, 0], [0.5, 0.36], [0.47, 0.5], [0.4, 0.58], [0.35, 0.6], [0.34, 0.7], [0.27, 0.84], [0.15, 0.93], [0, 1]]; const c = r() < 0.55 ? ts(1, LIKEN) : ts(1, BEYAZ); for (const e of [-1, 1]) cz(L.slice(k ? 1 : 0).map(([a, b]) => [m + e * a, s0 + b * h]), 0.038 - k * 0.002, c); } }
     S.torna("hlSilme", C, [[0.14, G + H0 + HK - 0.22], [0.15, G + H0 + HK - 0.1], [0.08, G + H0 + HK], [0.01, G + H0 + HK + 0.06]], 12, BEYAZ[2]); const OT = T_(["#8d8447", "#a3954f", "#6f7a3a", "#b98d5c"]); for (let k = 0; k < 40; k++) { const i = (r() * 12) | 0, s = H[1 + ((r() * 9) | 0)]; ot(Y("hlOt"), F[i]((r() * 2 - 1) * gen(s), s, 0.01), 0.1 + r() * 0.35, r, OT, 6); }
   }
+  // Kümbetin çevresindeki kurumuş otlar ve seyrek koyu çalılar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 517); A2.otK(P, 420, (q) => [-14 + q() * 28, 6 + q() * 16], ["#b09a5c", "#c4ae70", "#8f8148", "#a08d52"], { boy: [0.15, 0.45], disi: (a, b) => Math.abs(a) < 2 || (Math.abs(a) < 6 && b < 9) }); caliKoy(S, [[P(8.4, -3.5), 1.4], [P(9.8, -1.2), 1.0], [P(11, -5), 1.2]]); }; }
   return o;
 }

@@ -11,6 +11,7 @@ import { doku, tuval } from "./dokular.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, kufekiT, plakaT, iz, saydam, izT, yolBosalt, sarmal, cerceve, yaprakKume, govde } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = 77.3, C0 = [7.36, -8.17], P0 = 0.49, K0 = 1.49;
 const R = { mer: T_(["#d3cec3", "#c8c3b8", "#dbd6cb"]), eski: T_(["#c0b9ab", "#b1aa9b", "#cbc4b6"]), izz: T_(["#dcd8cf", "#d2cec4"]), set: T_(["#a8a49c", "#b9b4aa"]), yes: renk("#4a7d6b"), yesK: renk("#427160"), siy: renk("#1c1f22"), pem: renk("#a57768"), yal: renk("#cdb27a"), kit: renk("#2f4a3a"), tur: renk("#a5cfc6"), kaf: renk("#1f4038"), yap: T_(["#3a5a2c", "#466a34", "#2d4a24", "#557a3e"]), ot: T_(["#5f7f3c", "#74934a", "#8d9a58", "#4c6b30"]), kuru: T_(["#a08a55", "#8c7a4c"]), gov: renk("#6d5c4c"), dam: renk("#4a4644") };
@@ -27,7 +28,7 @@ export function fatmaSerife(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -17 - a, a - 15), Math.max(0, b - 5, -14 - b)), t = Math.min(1, d / 8), k = -0.4; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; return b > 0.75; },
     dolu: [[P(-16, 0.3), P(7.7, 0.3), P(7.7, -8), P(-2.5, -8), P(-2.5, -16), P(-16, -16)]], sil: (q) => { const [a, b] = ab(...q.m); return (a > -14 && a < 8 && b < 2 && b > -14) || (a > 7 && a < 17 && b > 12 && b < 20); },
-    alan: [["tasZ", Q(-17, 15, -13, 4.5)]], agac: [["cinar", ...P(1.2, -10.5), 0.9], ["cinar", ...P(5.5, -11), 1], ["servi", ...P(-1.2, -12), 1.2], ["cinar", ...P(11, -4.5), 0.8]], yuru: [...P(5, 3.2), ...P(-6, 3.2)]
+    alan: [["tasZ", Q(-17, 15, -13, 4.5)]], agac: [["cinar", ...P(0.6, -7.4), 1.25, "ihlamur"], ["cinar", ...P(1.2, -10.5), 1.4], ["cinar", ...P(5.5, -11), 1.3], ["servi", ...P(-1.2, -12), 1.4], ["cinar", ...P(11, -4.5), 1.0]], yuru: [...P(5, 3.2), ...P(-6, 3.2)]
   });
   o.ziyaret = () => [
     { yol: [V(3.2, 3.6, 1.62), V(0.9, 3.75, 1.62)], bak: V(0.05, 0, 1.95), ad: "Fatma Şerife Hanım", yazi: "Fatma Şerife Hanım’ın türbesini oğlu Muhyiddin Paşa yaptırdı. İki türbenin arasına sığan yapının üstü açıktır, ön yüzü bütünüyle mermerdir." },
@@ -127,6 +128,6 @@ export function fatmaSerife(S) {
     for (let i = 0; i < 46; i++) { const a = -2 + r() * 4, b = -1.3 - r() * 5.5; if (Math.abs(a) > 0.35 && Math.abs(a) < 1.6 && b < -3.1 && b > -5.8) continue; if (a > 0.1 && a < 0.55 && b > -3) continue; cali(S, "fs", P(a, b), g + 1.38, { R: 0.12 + r() * 0.18, H: 0.12 + r() * 0.22, n: cep ? 14 : 44, L: R.ot, r, boy: 0.045 }); } for (let i = 0; i < 26; i++) { const a = -8 + r() * 14; cali(S, "fs", P(a, 0.2 + r() * 0.12 + (a > 2.7 ? 0 : 0.02)), g - 0.01, { R: 0.06 + r() * 0.07, H: 0.03 + r() * 0.05, n: cep ? 8 : 22, L: R.ot, r, boy: 0.03 }); }
   }
   function zemin() { const yy = (a0, a1, b0, b1, h, ad, c, s) => { const n = Math.ceil((a1 - a0) / 2), m = Math.ceil((b1 - b0) / 2), da = (a1 - a0) / n, db = (b1 - b0) / m; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const x = a0 + i * da, y = b0 + j * db, q = (u, v) => V(u, v, h); Y(ad).dort(q(x, y + db), q(x + da, y + db), q(x + da, y), q(x, y), [x / s, (y + db) / s, (x + da) / s, (y + db) / s, (x + da) / s, y / s, x / s, y / s], c); } }; yy(-17, 15, 0, 5, 0, "Kaldirim", [1, 1, 1], 2.4); yy(-17, 15, -14, 0, -0.02, "Toprak", [0.9, 0.95, 0.85], 2.2); }
-  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-17, 15, -14, 4.5]]); yolBosalt(S, bos); onYuz(); parmaklik(); avlu(); husnu(); izzet(); bitki(); zemin(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-17, 15, -14, 4.5]]); yolBosalt(S, bos); onYuz(); parmaklik(); avlu(); husnu(); izzet(); bitki(); zemin(); };
   return o;
 }

@@ -1,6 +1,7 @@
 // GÜLBAHAR HATUN TÜRBESİ — Fatih Camii haziresi, İstanbul (1767-1768'de yeniden yapıldı)
 // Dayanak: harita konumu (OpenStreetMap) ve Commons'taki serbest lisanslı fotoğraflar (kapı cephesi, iç, kubbe). Ölçüler fotoğraf oranından; kapının yönü hazire yoluna bakışından kestirildi.
 // Yerel eksen: P(a,b) a kapının baktığı yön (kuzeydoğu), b onun solu; h hazire yolundan metre.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { ccw, temel, lahit } from "./yapi.js";
 import { yum, dortN, icKubbe, cokTorna } from "./bursa-ortak.js";
 import { kirM } from "./bulut-d-ortak.js";
@@ -112,7 +113,7 @@ export function gulbahar(S) {
   // Bordo kadife perde: sırma şeritli farbala, iki yana bağlı kanatlar
   function perde(F) { const yk = 2.8, X0 = 0.78; F.kutu("icGbPerde", 0, yk, 0.08, 1.62, 0.07, 0.14); F.dik("icGbSirma", -0.81, 0.81, yk + 0.01, yk + 0.06, 0.153, [0, 0, 8, 1]); const kv = (x) => 0.125 + 0.02 * Math.sin(x * 26); ag(S.b("icGbPerde"), (i, j) => { const x = -0.79 + (1.58 * i) / 36; return F.V(x, yk - j * 0.1, kv(x)); }, 36, 3, B, (i, j) => [i / 14, j / 6]); ag(S.b("icGbSirma"), (i, j) => { const x = -0.79 + (1.58 * i) / 36; return F.V(x, yk - 0.3 + j * 0.03, kv(x) + 0.006); }, 36, 1, B, (i, j) => [i / 5, j]); const n = cep ? 6 : 12, m = cep ? 8 : 12, bag = 0.92; for (const s of [-1, 1]) { const nk = (i, j) => { const e = i / n, y = yk - 0.12 - (j / m) * (yk - 0.4), t = Math.min(1, (yk - y) / (yk - bag)), en = y > bag ? 0.46 - 0.26 * t ** 1.8 : 0.2 + 0.1 * Math.min(1, (bag - y) / 0.4); return F.V(s * (X0 - e * en), y, 0.07 + 0.03 * Math.sin(i * 2.6) * (1 - 0.3 * t)); }; ag(S.b("icGbPerde"), nk, n, m, (i) => kar(B, 0.88 + 0.14 * Math.sin(i * 2.6)), (i, j) => [i / 6, j / 4]); for (let j = 0; j < m; j++) { const a = nk(n, j), b = nk(n, j + 1), k = [F.d[0] * s * 0.04, F.d[1] * s * 0.04], g = [F.n[0] * 0.012, F.n[1] * 0.012]; S.b("icGbSirma").dort([a[0] + g[0], a[1] + g[1], a[2]], [b[0] + g[0], b[1] + g[1], b[2]], [b[0] + k[0] + g[0], b[1] + k[1] + g[1], b[2]], [a[0] + k[0] + g[0], a[1] + k[1] + g[1], a[2]], [j, 0, j + 1, 0, j + 1, 1, j, 1], B); } cubuk(S, "icBlAltin", F.V(s * 0.88, bag + 0.03, 0.03), F.V(s * 0.6, bag - 0.02, 0.13), 0.016, B, 5); S.torna("icBlAltin", F.at(s * 0.9, 0.04), [[0.005, G + bag], [0.035, G + bag + 0.03], [0.005, G + bag + 0.06]], 10); } }
   function rahle(F, i) { if (i !== 2 && i !== 6) return; const A = renk("#7a4a28"); for (const s of [-1, 1]) S.b("icBlAhsap").dort(F.V(-0.2, 0.88, -0.24 + s * 0.1), F.V(0.2, 0.88, -0.24 + s * 0.1), F.V(0.2, 1.2, -0.24 - s * 0.13), F.V(-0.2, 1.2, -0.24 - s * 0.13), UV, A); }
-  return o;
+  return cevre30(S, o, "gulbahar-hatun");
 }
 function canli(o, S, K, sahne) {
   const M = gbMalzeme(S.cep), g = o.G, at = (a, b, h) => { const p = o.P(a, b); return [p[0], g + h, -p[1]]; };

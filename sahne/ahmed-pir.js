@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki beş cephe fotoğrafı (Karakalem, Canercangul) ve kitabe yakın çekimi (Ali Osman Dilekoğlu); OpenStreetMap yapı sınırı (6,5 x 7,9 m). Yükseklikler cephe eninden ölçüldü.
 // Tahminler: arka ve sol yüz, iki yandaki duvarların uzunluğu, hazirenin iç düzeni. İçinin serbest fotoğrafı bulunamadığı için içi yapılmadı.
 // Yerel eksen: a cepheye bakanın sağına (kuzey), b sokağa (doğu); (0, 0) ön yüzün ortası, h kaldırımdan.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { ccw } from "./yapi.js";
@@ -103,5 +104,5 @@ export function ahmedPir(S) {
     for (let i = 0; i < (cep ? 60 : 380); i++) { const a = r() < 0.5 ? SOL + r() * 13 : A + 0.2 + r() * 11, b = -0.8 - r() * 12; ot(Y("Ot"), W(a, b, 0.03), 0.06 + r() ** 2 * 0.2, r, R.ot, 4); }
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > SOL - 2 && a < SAG + 6 && b > -15 && b < 20; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); duvarlar(); hazire(); };
-  return o;
+  return cevre30(S, o, "ahmed-pir-edirnevi");
 }

@@ -10,6 +10,7 @@ import { takim, sirala } from "./tahir-zuhre-orgu.js";
 import { PI, kar } from "./cimcime-ortak.js";
 import { ayikla } from "./fatma-hanim-ortak.js";
 import { aeznMalzeme, R } from "./ahi-emir-doku.js";
+import { sokakK, agacKoy, caliKoy } from "./cevre-k.js";
 
 const D2 = PI / 180, AZ = 22.5 * D2, A = 4.45, T8 = Math.tan(PI / 8), E = A * T8, KA = 4.6, HS = 4.08, HK = 3.95, AV = -2.0, KZ = -1.0, DU = -10.2, KD = 9.6, GU = -8.2; // KA kaide yarısı, HS saçak, HK külah, AV avlu, KZ kuzey düzü; DU, KD, GU avlunun doğu, kuzey, güney duvarı
 const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
@@ -25,8 +26,8 @@ export function ahiEmir(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < KA + 0.5 && Math.abs(b) < KA + 0.5) return false; if (Math.abs(a - DU) < 0.6 && b > GU - 0.5 && b < KD + 0.5) return false; if (Math.abs(b - KD) < 0.6 && a > DU && a < -4.8) return false; if (Math.abs(a + 5.4) < 0.7 && b > 4 && b < KD + 0.5) return false; if (a > -5.6 && a < 5.3 && Math.abs(b - cit(a)) < 0.6) return false; if (b < 9.8 && b > GU - 0.5 && Math.abs(a - cadde(b)) < 0.6) return false; if (Math.abs(b - GU) < 0.6 && a > DU && a < 9.5) return false; if (a > 4.6 && a < 9 && b < 0.4 && b > GU) return false; return undefined; },
     dolu: [Q(-KA, KA, -KA, KA)],
     sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(a, c) < 7; },
-    alan: [["tasZ", Q(DU, -4.6, GU, KD)], ["tasZ", pol([[-4.6, GU], [9.2, GU], [8.5, 0], [4.9, 9.3], [-1, 5], [-4.6, 5]])], ["cim", pol([[-10.5, 10], [-5.2, 5.2], [-1.2, 5.2], [4.7, 9.8], [2.4, 18], [-9, 19]])], ["kaldirimZ", pol([[9.6, -9], [11.2, -9], [10.7, -0.5], [6.8, 9.5], [4.2, 18], [2.5, 18], [5.2, 9.5], [9.1, -0.5]])]],
-    agac: [["cinar", ...P(6.0, 3.6), 0.6], ["cinar", ...P(-13.5, -1.5), 0.55], ["cinar", ...P(-12.6, 11.5), 0.5]],
+    alan: [["tasZ", Q(DU, -4.6, GU, KD)], ["tasZ", pol([[-4.6, GU], [9.2, GU], [8.5, 0], [4.9, 9.3], [-1, 5], [-4.6, 5]])], ["toprak", pol([[-10.5, 10], [-5.2, 5.2], [-1.2, 5.2], [4.7, 9.8], [2.4, 18], [-9, 19]])], ["kaldirimZ", pol([[9.6, -9], [11.2, -9], [10.7, -0.5], [6.8, 9.5], [4.2, 18], [2.5, 18], [5.2, 9.5], [9.1, -0.5]])]],
+    agac: [["cinar", ...P(-13.5, -1.5), 0.55], ["cinar", ...P(-12.6, 11.5), 0.5]],
     bakis: { u: n, e: 0.24, d: 15.5 }, yuru: [...P(-7.6, 7.6), ...P(-7.4, -2)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? -0.42 : -0.5, l = Math.hypot(1, s); Object.assign(o.bakis, { u: [(n[0] + t[0] * s) / l, (n[1] + t[1] * s) / l], e: dik ? 0.5 : 0.24, d: dik ? 19 : 18.5 }); }; o.bakisSec();
@@ -100,5 +101,7 @@ export function ahiEmir(S) {
     // Yazısız, aşınmış ikinci sanduka
     { const Z = Mk(7.6, -6.9, AV, -PI / 2 + 0.05), c2 = kar(R.eski[1], 0.86); kutu("aeznKum", Z, 0, -0.05, 2.0, 0.14, -0.25, 0.25, kar(c2, 0.85)); kutu("aeznKum", Z, 0, 0.09, 1.9, 0.36, -0.2, 0.2, c2); kutu("aeznKum", Z, 0, 0.45, 1.84, 0.05, -0.17, 0.17, R.eski[2]); const [G, E2] = kalin(Z, [[0.55, 0.49], [0.93, 0.49], [0.9, 0.6], [0.74, 0.72], [0.6, 0.62]], 0.16, R.eski[2]); pano("aeznKum", G, E2, 0.16, R.eski[2]); } }
   o.yap = () => { kaide(); govde(); avlu(); eskiTaslar(); };
+  // Duvarın önündeki kuru toprak ve sarı otlar, köşedeki ağaç, kaldırımdaki gri direk, duvar dibindeki çalılar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 515); agacKoy(S, [["cinar", P(6.2, 3.4), 0.82, "ihlamur"]]); caliKoy(S, [[P(-3.6, 6.1), 1.3], [P(-4.6, 7.4), 1.0]]); A2.otK(P, 330, (q) => [-9 + q() * 12, 6 + q() * 11], ["#b09a5c", "#c4ae70", "#8f8148", "#a08d52"], { boy: [0.1, 0.42], disi: (a, b) => b < 5.6 + Math.max(0, a + 1.2) * 0.8 || (a > -9 && a < -6) }); A2.direk(P(4.9, 10.6), 8.6, { k: 0, c: "#8d8f8d", R: 0.1 }); }; }
   return o;
 }

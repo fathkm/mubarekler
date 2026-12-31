@@ -1,6 +1,7 @@
 // KEÇECİZÂDE FUAD PAŞA TÜRBESİ (Binbirdirek, Fatih/İstanbul; 1869 sonrası): sekizgen, dört yüzü dilimli at nalı kemerli, bütün yüzleri Endülüs üslubunda oyma mermer
 // Dayanak: harita konumu (OpenStreetMap), Commons'taki serbest lisanslı fotoğraflar (eski Kongre Kütüphanesi fotoğrafı dahil), KÜRE Ansiklopedi. Ölçüler fotoğraf oranından kestirildi.
 // D3(x,y,h): türbe ortasından doğu, kuzey, yukarı (metre). Kapı kuzeydoğuya, avluya bakar; öteki üç kemer pencere, aradaki dört yüz sağırdır. İçinin serbest fotoğrafı yoktur, kapı kapalıdır.
+import { ciplak } from "./bulut-c-cevre.js";
 import * as THREE from "three";
 import { ccw, temel, icinde } from "./yapi.js";
 import { yum, dortN } from "./bursa-ortak.js";
@@ -27,7 +28,8 @@ export function fuadPasa(S) {
     { yol: [W(8.0, 0.2, 1.65), W(7.3, 0, 1.66)], bak: W(AP, 0, 3.1), ad: "Kapı önünde dua", yazi: "Yeşil kapının kanatlarında gülçeler ve kıvrık dallar oymalıdır. İçinin serbest lisanslı fotoğrafı bulunmadığı için ziyaret burada, bir Fâtiha ile tamamlanır." }
   ];
   o.insan = () => [[...W(6.2, 1.5, 0), W(AP, 0, 0).slice(0, 2), "dua", "amca"], [...D3(-8.4, 1.6, 0), [0, 0], "bagli", "hanim"]];
-  o.yap = () => { cep = o.cep = !!S.cep; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => Math.hypot(x - 8, y + 4) > 24); govde(); for (let k = 0; k < 8; k++) kose(k); sacak(); fpCevre(S, o); };
+  o.yap = () => { cep = o.cep = !!S.cep; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => Math.hypot(x - 8, y + 4) > 24); govde(); for (let k = 0; k < 8; k++) kose(k); sacak(); fpCevre(S, o); // Fotoğraflarda önde ve yanda duran yapraksız ağaçlar
+    { let q = 1869; const r = () => (q = (q * 16807) % 2147483647) / 2147483647, m = o.merkez || [0, 0], u = o.bakis.u, X = { P: (a, b) => [m[0] + u[0] * b - u[1] * a, m[1] + u[1] * b + u[0] * a], g: S.ham(...m) }; for (const [a, b, H, k] of [[-7.4, 6.4, 9.5, 0.16], [7.8, 4.2, 10.5, 0.18], [9.5, -4.5, 10, 0.17]]) ciplak(S, X, "fpDuz", a, b, 0, H, k, [0.13, 0.115, 0.1], r, { dal: 3, kat: 4, ilk: 0.36 }); } };
   let cep = !!S.cep;
 
   // Yatay kesitli parça: L = [[z, y]..] alttan üste; ton her yüzey için

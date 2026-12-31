@@ -14,7 +14,7 @@ import { cokgenOrgu } from "./bulut-a-orgu.js";
 import { arac, u4 } from "./bulut-a-ege.js";
 
 const R = {
-  tas: T_(["#71665d", "#645a51", "#7c7166", "#5d5651", "#66564e", "#84796c", "#574f48"]), gri: T_(["#524e48", "#46433e", "#5e5b53", "#4e4c46"]), har: renk("#8a7d66"), tug: T_(["#815f50", "#775447", "#8c6958"]), mer: renk("#cfc8ba"), mer2: renk("#beb6a8"), bet: renk("#a3978a"), kir: T_(["#8d4f3b", "#7c4132", "#9d6149", "#6b4038", "#5a4640", "#94705c"]), cer: renk("#33291f"), cam: renk("#15181a"),
+  tas: T_(["#71665d", "#645a51", "#7c7166", "#5d5651", "#66564e", "#84796c", "#574f48"]), gri: T_(["#524e48", "#46433e", "#5e5b53", "#4e4c46"]), har: renk("#6d5f4d"), tug: T_(["#815f50", "#775447", "#8c6958"]), mer: renk("#cfc8ba"), mer2: renk("#beb6a8"), bet: renk("#a3978a"), kir: T_(["#8d4f3b", "#7c4132", "#9d6149", "#6b4038", "#5a4640", "#94705c"]), cer: renk("#33291f"), cam: renk("#15181a"),
   kal: T_(["#a59f95", "#989289", "#b1aba0", "#8b867e"]), kd: renk("#6f695e"), kap: T_(["#b7a68c", "#a89880", "#c3b298"]), ot: T_(["#5b7a35", "#6d8c42"])
 };
 const HC = 4.25, G1 = 6.6, K = [[-1.53, 2.65], [1.53, 2.65], [2.95, 0], [1.6, -2.65], [-1.5, -2.65], [-3.7, 0]];
@@ -26,7 +26,7 @@ export function ummuSultan(S) {
   // Türbenin iki yanından geçen dar taş yolda taşıt akışı kadraja girmesin: yol durur, yalnız sınıfı küçültülür
   S.yollar = S.yollar.map((y) => (y.tur === "tertiary" && y.p.length < 7 && y.p.some((q) => Math.hypot(...ab(...q)) < 13) ? { ...y, tur: "residential", en: Math.min(y.en, 4.2) } : y));
   const o = sahneO(S, X, {
-    merkez: P(...CC), yari: 5, tepe: 6.9, alttan: 1, vakit: "ogle", icMalzeme: () => aMalzeme("umsl", S.cep, 1310, () => ({ umslYap: Mt({ roughness: 0.85, side: 2 }) })), hedefKay: P(-0.3, 0).map((v, i) => v - P(...CC)[i]), bakisAyar: { u: -0.35, e: 0.06, d: 9.4, dik: { s: -0.35, e: 0.08, d: 13.4 } }, yayDar: [-3, 3], yama: { m: P(0, 0), y: 20 },
+    merkez: P(...CC), yari: 5, tepe: 6.9, alttan: 1, vakit: "ogle", icMalzeme: () => aMalzeme("umsl", S.cep, 1310, () => ({ umslYap: Mt({ roughness: 0.85, side: 2 }) })), hedefKay: P(-0.3, 0).map((v, i) => v - P(...CC)[i]), bakisAyar: { u: -0.12, e: 0.03, d: 9.2, dik: { s: -0.35, e: 0.08, d: 13.4 } }, yayDar: [-3, 3], yama: { m: P(0, 0), y: 20 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(a, b), z = g + zz(a, b) - (d < G1 + 0.3 ? 0.12 : 0); return z + (h - z) * yum(G1 + 0.3, G1 + 5, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (icK(a, b, 0.35)) return false; return alan(a, b) ? true : undefined; },
     dolu: [pol(K)], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b) < 2; }, alan: [["zemin", Array.from({ length: 28 }, (_, i) => P((G1 + 0.2) * Math.sin((i / 28) * 2 * PI), (G1 + 0.2) * Math.cos((i / 28) * 2 * PI)))]], agac: [], yuru: [...P(0, 5.5), ...P(-4, 4)]
@@ -68,7 +68,7 @@ export function ummuSultan(S) {
     const s = cep ? 0.16 : 0.115; for (let i = Math.floor(-G1 / s); i * s < G1; i++) for (let j = Math.floor(-G1 / s); j * s < G1; j++) { const a = (i + (j % 2 ? 0.5 : 0) + (r() - 0.5) * 0.15) * s, b = j * s + 0.12 * Math.sin(a * 0.9 + 1) + (r() - 0.5) * 0.012; if (!alan(a, b) || icK(a, b, 0.72)) continue; const w = s * (0.42 + r() * 0.03), l = s * (0.41 + r() * 0.04), t = (r() - 0.5) * 0.2, L = [[-w, -l], [w, -l], [w, l], [-w, l]].map(([x, y]) => [a + x - y * t, b + y + x * t]); Y("Tas").dort(...L.map(([x, y]) => V(x, y, zz(x, y) + 0.008 * r())), u4, kar(sec(R.kal), 0.88 + r() * 0.2)); }
     Q.ortu("Harc", -G1, G1, -G1, G1, 0.44, (a, b, u) => (!u && (Math.hypot(a, b) > G1 || icK(a, b, -0.4)) ? null : [zz(a, b) - 0.012, R.kd]), 2);
     cimen(S, "umslYap", V, cep ? 200 : 700, (k) => { const i = Math.floor(k() * 6), p = K[i], q = K[(i + 1) % 6], t = k(); return [(p[0] + (q[0] - p[0]) * t) * (1.02 + 0.03 * k()), (p[1] + (q[1] - p[1]) * t) * (1.02 + 0.03 * k())]; }, r, R.ot, [0.02, 0.09], (a, b) => zz(a, b) + 0.04);
-    agacEkle(S, [["cam", ...P(8.2, -7.5), 1.25, "karacam"]]);
+    agacEkle(S, [["cam", ...P(7.2, -5.8), 1.6, "karacam"]]);
   }
   o.yap = () => { const ic = (x, y) => alan(...ab(x, y)); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[-G1, G1, -G1, G1]]); duvarlar(); zemin(); };
   return o;

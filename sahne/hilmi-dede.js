@@ -13,6 +13,7 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, kufekiT, molozT, iz, yolBosalt, yaprakKume, govde, seritOt } from "./bulut-c-ortak.js";
 import { HILMI } from "./hilmi-dede-yazi.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const HAM = [-33, -84], AZ = 180, HS = 0.95;
 const KENAR = [[-6.6, 0.05], [-3.2, 0], [0, 0.02], [2.75, 0], [3.35, -0.25], [5.7, -2.6], [5.8, -4.9], [-6.6, -5]];
@@ -28,7 +29,7 @@ export function hilmiDede(S) {
   const o = sahneO(S, X, {
     yari: 8, tepe: 4, vakit: "ogle", icMalzeme: () => hdMalzeme(cep), icKat: g, merkez: P(-0.3, -1), hedefKay: [0, 0], bakisAyar: { u: 0.02, e: 0.13, d: 8.8, dik: { s: 0, e: 0.1, d: 9.5 } }, yayDar: [-4, 4], yama: { m: P(0, 0), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -9 - a, a - 11), Math.max(0, b - 10, -9 - b)), t = Math.min(1, d / 7), k = -0.3; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
-    serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; return b > 0.5; }, dolu: [KENAR.map((p) => P(...p))], sil: (x, y) => bol(...ab(x, y)), alan: [], agac: [["servi", ...P(-9.5, -4), 0.9], ["servi", ...P(-9, 1.5), 0.85], ["cinar", ...P(4.6, -9.4), 0.7]], yuru: [...P(0.8, 6.4), ...P(0.2, 2.2)]
+    serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; return b > 0.5; }, dolu: [KENAR.map((p) => P(...p))], sil: (x, y) => bol(...ab(x, y)), alan: [], agac: [["servi", ...P(-9.5, -4), 1.5], ["servi", ...P(-9, 1.5), 1.4], ["servi", ...P(4.6, -9.4), 1.6], ["servi", ...P(0, -11.5), 1.7], ["servi", ...P(-4.6, -10.6), 1.6], ["servi", ...P(8.8, -7.4), 1.6], ["servi", ...P(-12.6, -8.5), 1.6], ["servi", ...P(11.4, -2.6), 1.5]], yuru: [...P(0.8, 6.4), ...P(0.2, 2.2)]
   });
   o.ziyaret = () => [
     { yol: [V(0.8, 6.8, 1.6), V(0.7, 4.4, 1.6)], bak: V(-0.1, -0.6, 1.0), ad: "Hilmi Dede sofası", yazi: "Şahkulu Sultan Dergâhı’nı yeniden yaptıran Mehmed Ali Hilmi Dedebaba, kaynağa göre bu bahçedeki sofaya nakledildi. Sofa, taş duvarla yükseltilmiş çimenli bir settir. Bahçedeki yeri yaklaşıktır." },
@@ -72,6 +73,6 @@ export function hilmiDede(S) {
     for (let i = 0; i < (cep ? 40 : 130); i++) { const a = -7 + r() * 15.6, u = 0.5 + 0.5 * Math.sin(a * 1.7 + 1); yaprakKume(S, "hdOt", V, [a, -6.1 - r() * 0.8, 0.3 + r() * (0.7 + 1.5 * u)], 0.34, 0.3, 90, r() < 0.5 ? R.cali : R.cim, 0.11, r, { en: 0.4 }); }
     for (let i = 0; i < 9; i++) yaprakKume(S, "hdOt", V, [-2.5 + r() * 0.2, 0.09, 0.25 + r() * 0.45], 0.1, 0.12, 30, R.cali, 0.05, r, { en: 0.4 });
   }
-  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [ALAN]); yolBosalt(S, bos); zemin(); sofa(); agaclar(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [ALAN]); yolBosalt(S, bos); zemin(); sofa(); agaclar(); };
   return o;
 }

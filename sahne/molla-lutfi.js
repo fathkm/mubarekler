@@ -23,8 +23,8 @@ export function mollaLutfi(S) {
   const uy = (x, y) => { const X = x - O[0], Y = y - O[1]; return [X * t[0] + Y * t[1], -(X * n[0] + Y * n[1])]; }, dk = (a, b, c, d) => [P(a, c), P(b, c), P(b, d), P(a, d)];
   const o = {
     merkez: C, yari: 7, on: n, T: P, tepe: 3.3, vakit: "ogle", insanOto: 0, dolu: [dk(0, LX, 0, LY)], engeller: [], alan: [["cim", ADA]], yama: { m: C, y: 20 }, icMalzeme: mlMalzeme,
-    agac: [["servi", ...P(3.7, 7.3), 1.35], ["servi", ...P(5.9, 7.5), 1.45], ["servi", ...P(8.0, 7.4), 1.35], ["servi", ...P(6.6, 4.55), 0.5], ["cinar", ...P(-3.2, 5.4), 1.15], ["cinar", ...P(-6.5, 1.8), 1.1], ["cinar", ...P(-11.5, 3), 1.15], ["cinar", ...P(12.3, 6.1), 1.05]],
-    yayDar: [-14, 10], bakis: { u: (() => { const a = P(1.8, -9), l = Math.hypot(a[0] - C[0], a[1] - C[1]); return [(a[0] - C[0]) / l, (a[1] - C[1]) / l]; })(), e: 0.16, d: 12 }, yuru: [...P(2, -6), ...P(5.4, -1.6)],
+    agac: [["servi", ...P(3.7, 7.3), 1.35], ["servi", ...P(5.9, 7.5), 1.45], ["servi", ...P(8.0, 7.4), 1.35], ["servi", ...P(6.6, 4.55), 0.5], ["cinar", ...P(-3.2, 5.4), 1.4], ["cinar", ...P(-6.5, 1.8), 1.35], ["cinar", ...P(-11.5, 3), 1.15], ["cinar", ...P(12.3, 6.1), 1.45]],
+    yayDar: [-14, 10], bakis: { u: (() => { const a = P(-1.6, -8.5), l = Math.hypot(a[0] - C[0], a[1] - C[1]); return [(a[0] - C[0]) / l, (a[1] - C[1]) / l]; })(), e: 0.1, d: 12.5 }, yuru: [...P(2, -6), ...P(5.4, -1.6)],
     sil: (b) => { const [u, y] = uy(...b.m); return u > -3 && u < 14 && y > -4 && y < 9; },
     yer(x, y, h) { const [u, w] = uy(x, y), e = Math.hypot(Math.max(0, -1.5 - u, u - LX - 1.5), Math.max(0, -2.5 - w, w - LY - 1.5)), k = yum(0, 5, e); return (g - 0.05) * (1 - k) + h * k; }
   };

@@ -15,6 +15,7 @@ import { isle } from "./foto.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, kabartmaM, plakaT, iz, saydam, izT, eskiTas, yolBosalt } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = 261.3, D = PI / 180, n0 = [Math.sin(AZ * D), Math.cos(AZ * D)], C0 = [-4.15 - n0[0] * 1.44, -0.35 - n0[1] * 1.44];
 const R = { duv: T_(["#ffffff"]), harc: renk("#a98f86"), ahsap: renk("#a2674c"), ahsapA: renk("#8f6c50"), ahsapK: renk("#84523d"), tavan: renk("#7f8d7c"), krem: renk("#dcd9cb"), mermer: T_(["#d6cfbf", "#cbc4b4"]), kapi: renk("#9a6040"), demir: renk("#1b1c1d"), oluk: renk("#a3a49f"), tas: T_(["#a5a29a", "#96938b", "#b1aea5"]), mezar: T_(["#aaa69a", "#989589", "#b8b4a7"]), tahta: renk("#8f97a3"), ot: T_(["#6d8f35", "#84a544", "#567528"]), otK: T_(["#5c6f35", "#6f8240", "#48582b"]), kiremit: T_(["#a5573c", "#96492f", "#b2664a"]) };
@@ -37,7 +38,7 @@ export function isaGeylani(S) {
     yari: 5.5, tepe: 6.4, vakit: "ogle", icMalzeme: () => igMalzeme(cep), icKat: g, merkez: P(0.1, -2), hedefKay: [n0[0] * 1.5, n0[1] * 1.5], bakisAyar: { u: 0.26, e: 0.06, d: 10.2, dik: { s: 0.22, e: 0.08, d: 13.5 } }, yayDar: [-8, 4], yama: { m: P(0, 2), y: 17 },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -2.8 && a < 3.1 && b < 1.8 && b > -7) return false; if (a > 2.9 && b < 1.7) return false; if (a < -2.5 && b < 0.5) return false; if (Math.abs(a) < 10 && b < 13 && b > -8) return true; return undefined; },
     dolu: [Q(AL, AR, BA, 0), Q(-1.3, 2.9, 0, 1.6)], sil: (b) => { const [a, c] = ab(...b.m); return a > -3.2 && a < 3.4 && c > -7.5 && c < 2; },
-    alan: [["tasZ", Q(-9, 8, 1.4, 12)], ["toprak", Q(-12, -2.9, -9, 0)], ["toprak", Q(3, 11, -9, 1.4)]], agac: [["cinar", ...P(-6.2, -4.6), 0.42], ["cinar", ...P(-9.5, -2.8), 0.4], ["cinar", ...P(4.9, -6.6), 0.8], ["cinar", ...P(-4.6, -9.5), 0.5]], yuru: [...P(1.6, 6.5), ...P(-3, 2.6)]
+    alan: [["tasZ", Q(-9, 8, 1.4, 12)], ["toprak", Q(-12, -2.9, -9, 0)], ["toprak", Q(3, 11, -9, 1.4)]], agac: [["cinar", ...P(-6.2, -4.6), 1.0, "zeytin"], ["cinar", ...P(-9.5, -2.8), 0.95, "zeytin"], ["cinar", ...P(4.9, -6.6), 1.05, "ihlamur"], ["cinar", ...P(-4.6, -9.5), 1.0, "zeytin"]], yuru: [...P(1.6, 6.5), ...P(-3, 2.6)]
   });
   o.ziyaret = () => [
     { yol: [V(3.6, 7.6, 0.75), V(2.6, 6.3, 0.68)], bak: V(0.35, 0, 1.85), ad: "Şeyh Îsâ Geylânî Türbesi", yazi: "Kâşgarî Dergâhı’nın avlusundadır; türbeyi III. Selim yaptırdı. Taş ve tuğla sıralarıyla örülmüş küçük bir yapıdır. Son onarımda dıştaki çimento sıva kaldırıldı. Yan ve arka yüzleri ile çatısı fotoğrafta görünmediği için yaklaşık çizildi." },
@@ -110,7 +111,7 @@ export function isaGeylani(S) {
       dz("Siva", [3.0, 8.4, -8.6, 1.6], YER + 0.05, 3, kar(R.otK[2], 0.75)); for (const [a, b, w, h, t, e, y] of [[4.05, 0.55, 0.36, 2.2, 0, 0.02, YER], [4.95, 0.2, 0.34, 1.9, 1, -0.05, YER], [5.9, 0.6, 0.32, 1.5, 0, 0.06, YER], [6.8, 0.3, 0.36, 1.8, 2, 0, YER], [4.4, -1.4, 0.36, 1.7, 2, 0.03, -0.3], [5.6, -1.6, 0.34, 1.9, 0, -0.04, -0.3]]) tas(a, b, w, h, t, e, y);
       const N = hat([3.1, -3.0], [8.4, -3.0]); pano("igMoloz", N, D4(0, N.l, YER, 1.9), 0, [0.85, 0.85, 0.85], (u, h) => [u / 1.9, h / 1.9]); kutu("igTas", N, N.l / 2, 1.9, N.l, 0.1, -0.35, 0.05, R.tas[1]); iz(T, "igIz", N, D4(0, N.l, 0.8, 1.9), 0.6, 1.95, 0.006, { en: 2.8 }); dz("Siva", [3.1, 8.4, -8.6, -3.2], 1.9, 3, kar(R.otK[2], 0.8)); const n2 = 34; for (let i = 0; i < n2; i++) kutu("igTahta", N, ((i + 0.5) * N.l) / n2, 1.98, N.l / n2 - 0.008, 0.72 + r() * 0.07, -0.2, -0.17, kar(R.tahta, 0.85 + r() * 0.25)); const q = cep ? 90 : 420; for (let i = 0; i < q; i++) ot(Y("Ot"), V(3.1 + r() * 5, 0.1 + r() * 1.35, YER + 0.04), 0.06 + r() ** 2 * 0.2, r, R.otK, 4); }
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 8.5 && b > -8.7 && b < 11; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 8.5, -8.7, 11]]); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return a > -3 && a < 8 && b > -8 && b < 11; }); duvar(); sundurma(); cevre(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 8.5 && b > -8.7 && b < 11; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 8.5, -8.7, 11]]); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return a > -3 && a < 8 && b > -8 && b < 11; }); duvar(); sundurma(); cevre(); };
 
   return o;
 }

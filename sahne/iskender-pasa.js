@@ -3,6 +3,7 @@
 // Var olan: türbenin iki yüzü, taş sıraları, sivri kemerli demirli pencereler, konsollu saçak, basık kubbe, yandaki alçak bölüm; camide son cemaat yerinin sütunları, almaşık duvar, pencereler, minare kaidesindeki çerçeveli levha.
 // Tahmin: türbenin haritadaki tam yeri (kayıttaki nokta), görünmeyen altı yüz, alçak bölümün boyu, caminin gövde yükseklikleri, minarenin üst kısmı.
 // Yerel eksen: b = 0 türbenin doğu yüzü, b dışa doğru, a sağa (kuzeye).
+import { agacEkle } from "./bulut-a-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -77,6 +78,6 @@ export function iskenderPasa(S) {
     // Eğri gövdeli incir ağacı
     const Q = (L) => dal(Y("DuzB"), W, L, R.govde, { n: 9 }); Q([[6.0, 0.1, 0.1, 0.17], [5.72, 0.0, 0.7, 0.14], [5.45, -0.15, 1.3, 0.12], [5.5, -0.2, 2.2, 0.1]]); const uc = [[4.6, -0.5, 2.9], [5.2, 0.4, 3.6], [6.3, -0.6, 3.5], [6.6, 0.5, 2.8], [5.6, -0.9, 4.3], [4.9, 0.3, 2.3], [6.2, 0.2, 4.4]]; for (const [a, b, h] of uc) Q([[5.5, -0.2, 2.1, 0.07], [(a + 5.5) / 2 + 0.1, (b - 0.2) / 2, (h + 2.3) / 2 + 0.15, 0.05], [a, b, h, 0.025]]); obek(S, W, "xiYap", uc.map(([a, b, h], i) => [a, b, h, 0.85 + 0.1 * (i % 3), 0.7]), cep ? 1800 : 8000, r, R.yap, 0.105, false, 14);
   }
-  o.yap = () => { turbe(); yanBolum(); cami(); zemin(); bosalt(S, o, [[BX[0], BX[1], BX[2], BX[3]]]); };
+  o.yap = () => { turbe(); yanBolum(); cami(); zemin(); bosalt(S, o, [[BX[0], BX[1], BX[2], BX[3]]]); agacEkle(S, [["cinar", ...P(-8.5, -11), 1.5, "ihlamur"]]); };
   return o;
 }

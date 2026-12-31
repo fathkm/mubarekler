@@ -141,7 +141,7 @@ export function cubuk(S, ad, a, b, r, c = B, kenar = 6) {
   for (let i = 0; i < kenar; i++) { const e = i0 + i * 2; Y.i.push(e, e + 2, e + 3, e, e + 3, e + 1); }
 }
 function bahceUst(S, p, H, par) {
-  for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i], L = uz(a, b), N = Math.max(1, Math.round(L / 2)), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; for (let k = 0; k < N; k++) { const c = [a[0] + u[0] * L * ((k + 0.5) / N), a[1] + u[1] * L * ((k + 0.5) / N)], y = Math.min(S.h(c[0] + u[1] * 1.2, c[1] - u[0] * 1.2), S.h(...c)), h = L / N / 2; S.kutu("molozTugla", c, u, y - 1.2, L / N + 0.04, 0.5, H + 1.2); S.kutu("mermer", c, u, y + H, L / N + 0.06, 0.68, 0.14, renk("#d6d2c8")); direkHat(S, [[c[0] - u[0] * h, c[1] - u[1] * h], [c[0] + u[0] * h, c[1] + u[1] * h]], y + H + 0.14, par, "#1c2321"); } }
+  for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i], L = uz(a, b), N = Math.max(1, Math.round(L / 2)), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; for (let k = 0; k < N; k++) { const c = [a[0] + u[0] * L * ((k + 0.5) / N), a[1] + u[1] * L * ((k + 0.5) / N)], y = Math.min(S.h(c[0] + u[1] * 1.2, c[1] - u[0] * 1.2), S.h(...c)), h = L / N / 2; S.kutu("molozTugla", c, u, y - 1.2, L / N + 0.04, 0.5, H + 1.2, [0.86, 0.9, 0.97]); S.kutu("mermer", c, u, y + H, L / N + 0.06, 0.68, 0.14, renk("#d6d2c8")); direkHat(S, [[c[0] - u[0] * h, c[1] - u[1] * h], [c[0] + u[0] * h, c[1] + u[1] * h]], y + H + 0.14, par, "#1c2321"); } }
 }
 
 /* ---- Vitraylı camekân: yeşil demir, camlı beşik çatı, yelpaze vitray alınlık ---- */

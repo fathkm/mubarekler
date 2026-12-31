@@ -10,7 +10,7 @@ import { orgu, eskime } from "./surici-orgu.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { doku, tuval } from "./dokular.js";
 import { renk } from "./yapi.js";
-import { aMalzeme } from "./bulut-a-ortak.js";
+import { aMalzeme, agacEkle } from "./bulut-a-ortak.js";
 import { cimen, kabukT } from "./bulut-a-hazire.js";
 import { arac, u4 } from "./bulut-a-ege.js";
 
@@ -83,6 +83,6 @@ export function sehabeddinSivasi(S) {
     for (const [a, b, l, e] of [[3.5, 8.1, 3.1, 0.36], [-8.9, 5.0, 2.6, 0.26], [-11.2, -5.4, 2.7, 0.24]]) { const z = zz(a, b) - 0.1; cb("Siva", [a, b, z], [a, b, z + 0.95], e + 0.05, R.kirec, 12); const uc = A.dallan([a, b, z + 0.5], [0.04, 0.02, 0.99], l, e, cep ? 4 : 5, R.kab, [], 1.3); A.yaprak(uc, 5200, R.ihl, 0.15, 1.0); }
     for (const [a, b, s] of [[1.0, -13.6, 0.95], [6.8, -12.4, 1.0]]) A.cam([[a, b, -0.3, 0.32], [a + 0.1, b, 1.4, 0.24], [a + 0.3, b - 0.2, 4 * s, 0.2], [a + 0.5, b - 0.3, 7 * s, 0.1]], [[a + 0.6, b + 1.6, 6.3 * s, 1.7], [a + 1.6, b - 1.2, 6.8 * s, 1.7], [a - 1.2, b - 1.0, 6.5 * s, 1.7], [a + 0.4, b - 0.3, 8.3 * s, 2.0], [a - 0.8, b + 0.7, 7.6 * s, 1.7]], { n: 260 });
   }
-  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > -14 && a < 10.5 && b > -11 && b < 14; }; aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[-14, 10.5, -11, 14]]); yapi(); cevre(); };
+  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > -14 && a < 10.5 && b > -11 && b < 14; }; aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[-14, 10.5, -11, 14]]); yapi(); cevre(); agacEkle(S, [["cinar", ...P(8.4, -3.4), 1.3, "cinar"], ["cinar", ...P(-6.5, -9.8), 1.35, "cinar"], ["cinar", ...P(2.5, -11.4), 1.4, "ihlamur"]]); };
   return o;
 }

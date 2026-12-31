@@ -16,6 +16,7 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM, sarmal } from "./bulut-k-ortak.js";
 import { mezarTakim, satirT } from "./bulut-k-mezar.js";
 import { yasli } from "./bulut-c-yas.js";
+import { turler } from "./bulut-c-cevre.js";
 
 // Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
 const YAS = { metMermer: { tane: 0.4, liken: 0.28, iz: 0.35, lk: [0.33, 0.32, 0.28] }, metBeton: { tane: 0.5, liken: 0.35, iz: 0.4, lk: [0.33, 0.32, 0.28] }, metTas: { tane: 0.5, liken: 0.35, iz: 0.35, lk: [0.33, 0.32, 0.28] }, metSatir: { tane: 0.35, liken: 0.3, iz: 0.3, lk: [0.33, 0.32, 0.28] } };
@@ -45,7 +46,7 @@ export function mehmedEminTokadi(S) {
   const o = {
     C: Q(KU, KD), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0.6, -0.2), yari: 3.4, on: yonV(AZ + 6), tepe: 2.6, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + 0.9, icMalzeme: () => yasli(malz(cep), YAS), yama: { m: Q(0.6, 1.5), y: 14 }, yayDar: [-5, 7], yer,
     serbest: (x, y) => { const [u, d] = M.ters(x, y); if (alt(u, d) && d < 8 && u < 5) return undefined; if (u > -3 && u < 5 && d > -4.8 && d < 5) return false; return undefined; }, dolu: [[Q(-0.8, 0.1), Q(1.95, 0.1), Q(1.95, -1.7), Q(-0.8, -1.7)]], sil: (b) => b.A > 1000 && Math.hypot(b.m[0] - 16.6, b.m[1] + 3.8) < 8, alan: [["mezarlik", [Q(-6, -5), Q(6, -5), Q(6, 8), Q(-6, 8)]]],
-    agac: [["cinar", ...Q(-6.5, -4.5), 0.9]], yuru: [...Q(-0.8, 6), ...Q(-0.7, 4)]
+    agac: [["cinar", ...Q(-6.5, -4.5), 1.3, "ihlamur"], ["cinar", ...Q(5.2, -4.6), 1.25, "ihlamur"]], yuru: [...Q(-0.8, 6), ...Q(-0.7, 4)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + 6), e: k ? 0.12 : 0.07, d: k ? 7.6 : 6.2 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -119,6 +120,6 @@ export function mehmedEminTokadi(S) {
     for (const [u, d, tip] of [[-3.2, -1.4, 0], [-3.0, 0.9, 1], [4.0, 0.1, 0]]) Z.komsu(u, d, { tip, h: 0.2, tas: 0.85, en: 0.8, boy: 1.7, c: Z.sec(R.mer), ot: R.cim });
     for (let i = 0; i < (cep ? 90 : 420); i++) { const b = r() < 0.5, u = b ? -4 + r() * 6.4 : 0.9 + r() * 3, d = b ? 3.2 + r() * 4 : 0.9 + r() * 0.6; if (b && !alt(u, d + 0.3)) continue; ot(Y("Ot"), M(u, b ? ZA : ZO, d), 0.04 + r() * 0.08, r, R.cim, 5); }
   }
-  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -6 && u < 6.5 && d > -5.2 && d < 9; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); kafes(); set_(); cevre(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -6 && u < 6.5 && d > -5.2 && d < 9; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); kafes(); set_(); cevre(); };
   return o;
 }

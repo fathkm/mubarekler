@@ -1,6 +1,7 @@
 // LALELİ TÜRBESİ — Sultan III. Mustafa ve Sultan III. Selim (Ordu Caddesi, Laleli, Fatih/İstanbul; Mehmed Tahir Ağa)
 // Dayanak: harita sınırı (OpenStreetMap), Commons'taki serbest lisanslı fotoğraflar. Yükseklikler fotoğraf oranından kestirildi.
 // Yerel eksen: P(a,b) a kuzeye (kapının baktığı yön), b batıya; h cadde kaldırımından metre.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { ccw, temel, feneri } from "./yapi.js";
 import { yum } from "./bursa-ortak.js";
 import { laMalzeme, LL } from "./laleli-doku.js";
@@ -84,7 +85,7 @@ export function laleli(S, odak) {
       for (const s of [-1, 1]) for (const x of [0.02]) { S.b("blAhsap").dort(I(5.95, s * 0.7, 0.01), I(5.28, s * 0.68, 0.01), I(5.28, s * 0.68, 2.05), I(5.95, s * 0.7, 2.05 + x), UV, renk("#4a2a1c")); } }
   }
   if (odak) Object.assign(o, odak(P, W));
-  return o;
+  return cevre30(S, o, odak ? "" : "sultan-iii-mustafa-ve-sultan-iii-selim");
 }
 
 // Bitişikteki küçük türbe (Aynülhayat Hatun ile Şefîzar Hanım): aynı model, kendi merkezinden ve kapısında biten kısa dış turla. İçinin fotoğrafı bulunamadığı için içeri girilmez.

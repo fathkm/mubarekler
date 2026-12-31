@@ -16,6 +16,7 @@ import { yasli } from "./bulut-c-yas.js";
 import { NB_TEVHID } from "./nakkas-baba-levha.js";
 import { eskit } from "./bursa-ortak.js";
 import { bcMalzeme, plakaT, kufekiT, iz, saydam, izT, yolBosalt, eskiTas } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const L = 3.2, W = 2.0, AZ = 331, C0 = [0.915, 1.651], T0 = 0.985, HB = 0.1, TOP = 0.08, ON = -0.72, ARD = -0.3;
 const R = { tas: T_(["#b0aa8f", "#a29c82", "#bdb698", "#96907a"]), harc: renk("#5f5c4e"), kap: T_(["#8f8a68", "#827c5e", "#9b9571"]), demir: renk("#3d5d51"), demirK: renk("#304a40"), sut: renk("#4d7f78"), mer: T_(["#a5a29a", "#96948c", "#b2afa6"]), bet: T_(["#a3a198", "#aeaca3", "#959389"]), govde: renk("#8b7a68") };
@@ -37,7 +38,7 @@ export function nakkasBaba(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -5 - a, a - 8.4), Math.max(0, b - 5.2, -8.4 - b)), t = Math.min(1, d / 7), k = b > -W - 0.6 && a > -0.8 && a < L + 0.8 ? ON : zem(a, b); return g + k - 0.4 + (h - g - k + 0.4) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.5 && a < L + 0.5 && b < 0.4 && b > -W - 0.4) return false; if (b < -2.6 && b > -8.4 && a > -5 && a < 8.4) return false; return bol(a, b) ? true : undefined; },
     dolu: [[P(-0.3, 0.2), P(L + 0.3, 0.2), P(L + 0.3, -W - 0.2), P(-0.3, -W - 0.2)]], sil: (q) => { const [a, b] = ab(...q.m); return a > -3 && a < 6 && b < 3 && b > -5; },
-    alan: [["toprak", Q(-5, 8.4, -8.4, 5.2)]], agac: [["servi", ...P(-4.4, -6.2), 1.1], ["cinar", ...P(6.8, -9.5), 1], ["cinar", ...P(-1.2, -11), 0.9], ["servi", ...P(3.2, -12.5), 1.2], ["cinar", ...P(11, -4), 1]], yuru: [...P(1.6, 4), ...P(4.4, 2)]
+    alan: [["toprak", Q(-5, 8.4, -8.4, 5.2)]], agac: [["servi", ...P(-4.4, -6.2), 1.5], ["cinar", ...P(6.8, -9.5), 1.15], ["cinar", ...P(-1.2, -11), 1.1], ["servi", ...P(3.2, -12.5), 1.6], ["cam", ...P(11, -4), 1.2, "karacam"]], yuru: [...P(1.6, 4), ...P(4.4, 2)]
   });
   o.ziyaret = () => [
     { yol: [V(3.4, 4.0, 0.9), V(1.9, 3.3, 0.9)], bak: V(1.6, -0.9, 0.55), ad: "Nakkaş Baba", yazi: "Kabir, Nakkaştepe Mezarlığı’nda yaşlı bir servinin altındadır. Üstü açıktır; alçak taş duvarın üstünde yeşil boyalı demir parmaklık ve kubbe gibi toplanan kavisli çubuklar vardır." },
@@ -101,6 +102,6 @@ export function nakkasBaba(S) {
     { const a = -0.75, b = -2.12, z = -0.55, kr = Array.from({ length: 200 }, () => 0.78 + r() * 0.4), nn = cep ? 30 : 130, H = 11, K = (i, j) => { const f = (i / nn) * 2 * PI, t = j / 14, q = (0.36 - t * 0.2 + 0.16 * Math.exp(-t * 26)) * (1 + 0.07 * Math.abs(Math.sin(f * 7 + t * 2)) + 0.035 * Math.sin(f * 23) + 0.02 * Math.sin(f * 41)); return V(a + Math.cos(f) * q + t * 0.3, b + Math.sin(f) * q, z + t * H); }; for (let j = 0; j < 14; j++) for (let i = 0; i < nn; i++) { const k = (0.62 + 0.45 * Math.abs(Math.sin((i / nn) * 2 * PI * 7 + j * 0.14))) * kr[i]; S.b("nbAhsap").dort(K(i, j), K(i + 1, j), K(i + 1, j + 1), K(i, j + 1), [i / nn, (j * H) / 28, (i + 1) / nn, (j * H) / 28, (i + 1) / nn, ((j + 1) * H) / 28, i / nn, ((j + 1) * H) / 28], kar(R.govde, k)); }
       const Ks = T_(["#33472a", "#2a3c24", "#3e5432", "#223220"]); for (let i = 0; i < (cep ? 2600 : 11000); i++) { const t = r() ** 0.8, h = 4.2 + t * 10, R0 = 1.7 * Math.sin(Math.min(1, (h - 3.9) / 3) * PI * 0.5) * (1 - t) ** 0.6 + 0.1, f = r() * 6.28, q = R0 * (0.35 + 0.65 * Math.sqrt(r())) * (1 + 0.2 * Math.sin(f * 5 + h * 2)), x = a + 0.15 + Math.cos(f) * q, y = b + Math.sin(f) * q, s = 0.09 + r() * 0.08, e = f + (r() - 0.5) * 1.4, C = Math.cos(e) * s, D = Math.sin(e) * s; Y("Ot").dort(V(x, y, h), V(x + C * 0.6 - D * 0.4, y + D * 0.6 + C * 0.4, h + s * 0.8), V(x + C * 0.8, y + D * 0.8, h + s * 2), V(x + C * 0.3 + D * 0.4, y + D * 0.3 - C * 0.4, h + s * 0.9), [0, 0, 1, 0, 1, 1, 0, 1], ton(sec(Ks), 0.15)); } }
   }
-  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-5, 8.4, -8.4, 5.2]]); yolBosalt(S, bos); duvar(); parmaklik(); taslar(); cevre(); bitki(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-5, 8.4, -8.4, 5.2]]); yolBosalt(S, bos); duvar(); parmaklik(); taslar(); cevre(); bitki(); };
   return o;
 }

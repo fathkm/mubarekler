@@ -1,6 +1,7 @@
 // MİMAR SİNAN TÜRBESİ (Süleymaniye, Fatih/İstanbul; 1588): üçgen hazire, köşede sebil, içeride altı ayaklı açık türbe.
 // Dayanak: harita sınırı (OpenStreetMap); açık türbenin ölçüleri N. Öter'in makalesinden (Karadeniz Sosyal Bilimler Dergisi, 2024/30: kaide 3,75 x 2,10 m, sanduka 2,70 m, baş 0,98, ayak 0,80 m ve M. Bulut'un plan ile görünüş çizimleri); sebil, duvar ve kitâbe Commons'taki serbest lisanslı fotoğraflardan, yükseklikleri oranla kestirildi.
 // Yerel eksen: P(a, b) a hâcet pencereli duvar boyunca sebilden güneydoğuya, b sokaktan bahçeye doğru. h sebilin önündeki sokaktan metre.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import * as THREE from "three";
 import { renk, B, ccw, ofset, cepheYap } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -193,5 +194,5 @@ export function mimarSinan(S) {
     // Bahçeye bitişik dükkân: alçak ön bölüm ve sağır yan duvar
     { const F = Fy([15.4, 0.05], [18.9, 0.05]); cepheYap(S, "msSiva", F.at(-F.l / 2, 0), F.at(F.l / 2, 0), Z - 0.8, 4.6, [{ x: F.l / 2, w: 2.5, y: 0.85, h: 2.5, t: "duz", c: "#8b8b86", cm: "msSiva", iz: "yok", cg: 0.08 }], { r: renk("#d9b9a6"), kalin: 0.3, cam: false }); F.dik("msCam", -1.25, 1.25, 0.05, 2.55, -0.25); for (const x of [-1.2, 0, 1.2]) F.kutu("msDemir", x, 0.05, -0.2, 0.06, 2.5, 0.06, renk("#77736a")); F.kutu("msAhsap", 0, 2.75, 0.5, 3.0, 0.05, 1.0, renk("#b99a3c")); S.kutu("msSiva", P(17.15, 4.2), D, Z - 1, 3.5, 7.7, 4.75, renk("#c8b9aa")); S.kutu("msKufeki", P(17.15, 4.0), D, Z + 3.75, 3.7, 8.1, 0.12, renk("#8f877a")); }
   }
-  return o;
+  return cevre30(S, o, "mimar-sinan");
 }

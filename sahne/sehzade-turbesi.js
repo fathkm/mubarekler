@@ -34,7 +34,7 @@ export function sehzadeTurbesi(S) {
   S.simge.forEach((q, i) => { if (q.islev === "selimiyeCevre") S.simge[i] = { ...q, dosya: "sehzade-turbesi", islev: "selimiyeCevreSade" }; });
   S.binalar = S.binalar.filter((B) => !/Darülhadis/.test(B.ad || "")); // görünen yüzüyle aşağıda yeniden çizildi
   const o = sahneO(S, X, {
-    merkez: P(0, 0), yari: 3.6, tepe: 9.9, alttan: 1, vakit: "ogle", icMalzeme: () => aMalzeme("sz", S.cep, 1717, () => ({ szYap: Mt({ roughness: 0.85, side: 2 }), szKabuk: Mt({ roughness: 0.96 }) })), hedefKay: [0, 0], bakisAyar: { u: -0.3, e: 0.0, d: 15.2, dik: { s: -0.28, e: 0.02, d: 15.6 } }, yayDar: [-2, 4], yama: { m: P(0, -3), y: 46 },
+    merkez: P(0, 0), yari: 3.6, tepe: 9.9, alttan: 1, vakit: "ogle", icMalzeme: () => aMalzeme("sz", S.cep, 1717, () => ({ szYap: Mt({ roughness: 0.85, side: 2 }), szKabuk: Mt({ roughness: 0.96 }) })), hedefKay: [0, 0], bakisAyar: { u: -0.22, e: 0.0, d: 15.6, dik: { s: -0.28, e: 0.02, d: 15.6 } }, yayDar: [-2, 4], yama: { m: P(0, -3), y: 46 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), a2 = Math.max(A0, Math.min(A1, a)), b2 = Math.max(B0, Math.min(B1, b)), d = Math.hypot(a - a2, b - b2), z = g + (d ? zz(a2, b2) - 0.03 : -0.6); return z + (h - z) * yum(0, 12, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (tas(a, b, 0.25)) return false; return alan(a, b) ? true : undefined; },
     dolu: [pol(kr(2.3)), pol([[-15, -28], [16, -25], [16, -60], [-20, -60]])], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b) < 4; }, alan: [["zemin", pol([[A0, B1], [A1, B1], [A1, B0], [A0, B0]])]], agac: [], yuru: [...P(-7.5, 8), ...P(-7.5, 0)]
@@ -112,7 +112,7 @@ export function sehzadeTurbesi(S) {
     // Çiçekli oya ağacı (fotoğrafta tam önde; açılış yüzünü kapatmasın diye sola alındı)
     { const p = [-4.95, 1.3]; cb("Kabuk", [...p, 0.4], [p[0] + 0.05, p[1], 2.7], 0.05, R.gov, 8); const uc = []; for (const d of [[0.35, 0.1, 0.9], [-0.35, 0.15, 0.9], [0.05, -0.35, 0.95], [0, 0.3, 1]]) Q.dallan([p[0] + 0.05, p[1], 2.65], d, 0.65, 0.026, cep ? 2 : 3, R.gov, uc, 0.8); Q.yaprak(uc, cep ? 2600 : 6500, R.yap, 0.055, 0.24); Q.yaprak(uc.slice(0, 7), cep ? 120 : 320, R.cic, 0.045, 0.12); }
     for (const [a, b, q, h] of [[-3.0, -8.2, 0.75, 1.5], [-3.7, -8.8, 0.6, 1.1]]) Q.cali(a, b, 0.45, q, h, R.yap, cep ? 700 : 1700, 0.1); Q.cali(10.9, -5.4, 0.45, 0.75, 2.6, T_(["#6d8a6a", "#5d7a5b", "#7f9b7b", "#4a644a"]), cep ? 900 : 2600, 0.07);
-    agacEkle(S, [["cinar", ...P(20.5, -14), 1.1, "ihlamur"], ["cinar", ...P(23, -7), 1.2, "mese"], ["cinar", ...P(21.5, -1), 1.05, "mese"], ["cinar", ...P(22, -20), 1.15, "ihlamur"], ["cinar", ...P(21, 6), 0.95, "ihlamur"]]);
+    agacEkle(S, [["cinar", ...P(20.5, -14), 1.6, "karacam"], ["cinar", ...P(23, -7), 1.5, "karacam"], ["cinar", ...P(21.5, -1), 1.4, "karacam"], ["cinar", ...P(22, -20), 1.6, "ihlamur"], ["cinar", ...P(21, 6), 1.3, "ihlamur"]]);
   }
   o.yap = () => { const ic = (x, y) => alan(...ab(x, y), 0.2); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); turbe(); medrese(); bahce(); };
   return o;

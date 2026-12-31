@@ -18,7 +18,7 @@ import { doku } from "./dokular.js";
 import { isle } from "./foto.js";
 import { aMalzeme, siraOrgu, iz, pandantif, alem, agacEkle, taneT, surgunM, igneliAgac } from "./bulut-a-ortak.js";
 
-const R = { tas: T_(["#e0ceb2", "#d9c6aa", "#e6d5ba", "#d1bea2", "#ddcaae"]), harc: renk("#b9a588"), silme: renk("#cbb797"), kubbe: renk("#b7aa95"), kaburga: renk("#a19480"), ic: T_(["#d8c09a", "#ccb38d", "#e0caa5"]), mermer: T_(["#cfc9bd", "#c4beb2", "#d6d0c5"]), sahide: T_(["#b7a68e", "#a99a83"]), bakir: renk("#b3694a"), demir: renk("#1d2724"), beton: T_(["#c9bfb0", "#bdb3a5", "#d2c9ba"]), duvar: T_(["#c0b19b", "#b0a18c", "#ccbea8"]), krem: renk("#d9cfb8"), ot: T_(["#6c7a3e", "#7f8a4a", "#58682f"]) };
+const R = { tas: T_(["#e0ceb2", "#d9c6aa", "#e6d5ba", "#d1bea2", "#ddcaae"]), harc: renk("#b9a588"), silme: renk("#cbb797"), kubbe: renk("#b7aa95"), kaburga: renk("#a19480"), ic: T_(["#d8c09a", "#ccb38d", "#e0caa5"]), mermer: T_(["#cfc9bd", "#c4beb2", "#d6d0c5"]), sahide: T_(["#b7a68e", "#a99a83"]), bakir: renk("#b3694a"), demir: renk("#1d2724"), beton: T_(["#b9b4aa", "#aca79e", "#c3beb4"]), duvar: T_(["#c0b19b", "#b0a18c", "#ccbea8"]), krem: renk("#d9cfb8"), ot: T_(["#6c7a3e", "#7f8a4a", "#58682f"]) };
 const HY = 2, PD = 0.05, IC = 1.39, W = 1.36, YS = 1.81, HK = 1.51, SV = 0.34, HP = 3.74, HT = 4.3; // yarı en, pano girintisi, iç yarı en, kemer yarı açıklığı, üzengi, kemer yüksekliği, sivrilik, pano üstü, saçak üstü
 const KESIT = [[2.0, 4.31], [1.93, 4.36], [1.82, 4.47], [1.7, 4.64], [1.58, 4.8], [1.44, 4.95], [1.25, 5.13], [1.05, 5.3], [0.83, 5.46], [0.6, 5.6], [0.36, 5.71], [0.16, 5.77], [0.05, 5.785]];
 const DUVAR = [[9.5, 0.6], [5.25, -1], [3.46, -1.65], [1.6, -4.8], [-0.3, -8], [-6.5, -9.6], [-13, -11]];
@@ -27,7 +27,7 @@ export function sirmerdCavus(S) {
   const X = eksen(S, [0, 0], 332, [13, 13], 0.06), { P, ab, W: V, g, hat, pol, t } = X, cep = !!S.cep, CAMI = [[-10.5, 3.1], [-19, 4.5], [-22, -9.5], [-34, 4], [-6.6, 24.8]];
   const o = sahneO(S, X, {
     yari: 2.6, tepe: 6.6, vakit: "ogle", icMalzeme: () => aMalzeme("sc", S.cep, 1520, (Y) => ({ ...tasYuz("sc", S.cep), ...surgunM("sc"), scBeton: isle(Mt({ map: doku(Y(taneT(1541, "#b7b1a7", ["rgba(70,64,58,.35)", "rgba(240,234,222,.4)", "rgba(120,104,88,.35)"])), { tam: true }), roughness: 0.97 }), "puruzlu", { uv: [4, 4], guc: 0.3, kabart: 0.6, doy: 0.04 }) })), icKat: g,
-    hedefKay: [0, 0], bakisAyar: { u: -0.6, e: 0.03, d: 10.6, dik: { s: -0.6, e: 0.06, d: 15 } }, yayDar: [-5, 6], yama: { m: P(0, 1), y: 18 },
+    hedefKay: [0, 0], bakisAyar: { u: -0.45, e: 0.03, d: 10.6, dik: { s: -0.6, e: 0.06, d: 15 } }, yayDar: [-5, 6], yama: { m: P(0, 1), y: 18 },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.max(Math.abs(a), Math.abs(b)) < 2.35) { const p = Math.abs(a), q = Math.abs(b); return !(p > IC - 0.3 && q > IC - 0.3) && !(p < 1.35 && q > 0.25 && q < 1.65); } if (b < -1.4 - Math.max(0, 3.4 - a) * 1.55 || (a > 3.3 && b < 0)) return false; return a > -10 && a < 9 && b < 15 ? true : undefined; },
     dolu: [pol([[-HY, HY], [HY, HY], [HY, -HY], [-HY, -HY]])], alan: [["tasZ", pol([[-9, 14], [9, 14], [9, -1], [3.4, -1.8], [-0.4, -8], [-9, -9.6]])]], agac: [], yuru: [...P(-2, 9), ...P(-3, 4)]
   });
@@ -96,7 +96,7 @@ export function sirmerdCavus(S) {
   o.yap = () => {
     const bos = (x, y) => { const [a, b] = ab(x, y); return a > -14 && a < 12 && b > -14 && b < 20; }; aralikAc(S, o, bos); bosalt(S, o, [[-14, 9, -10, 18]]);
     agacEkle(S, [["cinar", ...P(-9, -13), 0.8, "ihlamur"], ["cinar", ...P(12, 3), 0.8, "ihlamur"]]);
-    govde(); kubbe(); sandukalar(); cevre(); igneliAgac(S, "sc", P(2.6, -5.2), g, { H: 13.4, R: 3.5, alt: 0.2, n: 2600, boy: 1.25, r, L: T_(["#3f5a2c", "#365027", "#4a6632", "#2f4624"]), kabuk: renk("#5b4636") });
+    govde(); kubbe(); sandukalar(); cevre(); igneliAgac(S, "sc", P(2.6, -5.2), g, { H: 14.5, R: 3.1, alt: 0.16, n: 4200, boy: 0.85, r, L: T_(["#3f5a2c", "#365027", "#4a6632", "#2f4624"]), kabuk: renk("#5b4636") });
   };
   void D4; void yum;
   return o;

@@ -11,6 +11,7 @@ import { dikTas } from "./fatma-hanim-ortak.js";
 import { kiremit, egik } from "./ahmed-gazi-becin-ortak.js";
 import { aeMalzeme, R } from "./ahi-evren-dede-doku.js";
 import { aeIc, aeCanli } from "./ahi-evren-dede-ic.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 export const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], FL = 0.2;
 const XD = 3.75, XA = -3.85, XB = -11.35, YK = 3.45, YM = -3.5, YG = -16.25, H = 4.55, HA = 3.85; // doğu, türbe-ek sınırı, batı, ön yüz, cami yüzü, güney
@@ -28,7 +29,7 @@ export function ahiEvrenDede(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -15 - a, a - 9), Math.max(0, -19 - b, b - 24)); return g + (h - g) * yum(0, 16, d); },
     dolu: [[P(XB, YK), P(XB, YG), P(XD, YG), P(XD, YK)]], sil: (b) => { const [a, q] = ab(...b.m); return Math.hypot(a, q) < 4 || (a > -14 && a < 6 && q > -18 && q < 5) || (a > -14 && a < 16 && q > 5 && q < 36); },
     alan: [["mezarlik", Q(-24, 12, -34, YK)], ["kaldirimZ", Q(-13.4, 9.5, YK, 27)], ["cim", Q(9.5, 20, -16, 27)], ["cim", Q(-13.4, 9.5, 27, 33)]],
-    agac: [["servi", ...P(-14.5, -8.5), 1.05], ["servi", ...P(-16.2, -11.5), 1.15], ["servi", ...P(-7.6, -20.5), 1.2], ["servi", ...P(-3.5, -21), 1.1], ["cinar", ...P(-19, -5), 0.7], ["cinar", ...P(-25, -15), 0.75], ["cinar", ...P(3, -21.5), 0.75], ["servi", ...P(8.5, -9), 0.95], ["cam", ...P(-18.4, 8), 0.8], ["cam", ...P(-18, 15.5), 0.75], ["cinar", ...P(13.5, -2), 0.8]],
+    agac: [["servi", ...P(-14.5, -8.5), 1.05], ["servi", ...P(-16.2, -11.5), 1.15], ["servi", ...P(-7.6, -20.5), 1.2], ["servi", ...P(-3.5, -21), 1.1], ["servi", ...P(8.5, -9), 0.95], ["cam", ...P(-18.4, 8), 0.8], ["cam", ...P(-18, 15.5), 0.75]],
     bakis: { u: [0.24, 1], e: 0.13, d: 21 }, hedefKay: [-2.4, 0], yuru: [...P(1.5, 14), ...P(0.4, 5)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, dik ? { u: [0.24, 1], e: 0.09, d: 25.5 } : { u: [0.2, 1], e: 0.09, d: 23.5 }); o.hedefKay = dik ? [-1.6, 0] : [-2.4, 0]; }; o.bakisSec();
@@ -116,7 +117,7 @@ export function ahiEvrenDede(S) {
     for (const t of [0.6, 2.3, 4.2]) { const d = [Math.cos(t), Math.sin(t)]; for (let j = 0; j < 4; j++) { const e = 1.35 + j * 0.09, q = [0.05, 0.07, 0.12, 0.17][j]; cubuk(S, "aeDuz", [m[0] + d[0] * e, m[1] + d[1] * e, g + 10.85], [m[0] + d[0] * (e + 0.09), m[1] + d[1] * (e + 0.09), g + 10.85], q, R.mermer, 12); } }
   }
   function avlu() {
-    const pl = (a, b, c, d) => Y("Parke").dort(W(a, c, 0.02), W(b, c, 0.02), W(b, d, 0.02), W(a, d, 0.02), [a / 2, c / 2, b / 2, c / 2, b / 2, d / 2, a / 2, d / 2], [1, 1, 1]); pl(-13.4, 9.5, YK, 27);
+    const pl = (a, b, c, d) => Y("Parke").dort(W(a, c, 0.02), W(b, c, 0.02), W(b, d, 0.02), W(a, d, 0.02), [a / 2, c / 2, b / 2, c / 2, b / 2, d / 2, a / 2, d / 2], [0.62, 0.86, 1.02]); pl(-13.4, 9.5, YK, 27);
     // Yol tarafındaki beyaz avlu duvarı, üstünde kiremit
     const dv = (p, q, h = 2.15) => { const M = duv(p, q), N = duv(q, p); for (const A of [M, N]) { const K = (u, y, z = 0) => A(u, y, z + 0.14); siva(K, D4(0, M.l, -0.8, h), null, 0, M.l, h); } const c = (z) => kar(R.kiremit[(z() * 5) | 0], 0.85 + z() * 0.3); for (const s of [1, -1]) { const A = s > 0 ? [p, q] : [q, p], V = duv(...A), E = egik(V(0, h - 0.02, 0.36), V(M.l, h - 0.02, 0.36), V(M.l / 2, h + 0.24, 0)); kiremit(Y("Kiremit"), E, E.L, () => M.l / 2, r, c, { boy: 0.3 }); } kutu("aeSiva", M, M.l / 2, h - 0.01, M.l, 0.06, -0.3, 0.3, R.siva); };
     dv([-13.6, 27], [-13.6, 2.7], 2.8); dv([-13.6, 27.1], [-1.5, 27.1]);
@@ -129,5 +130,7 @@ export function ahiEvrenDede(S) {
     if (!cep) { const K = [[0.13, 0.22, 0.06], [0.2, 0.28, 0.08], [0.1, 0.17, 0.05]]; for (let i = 0; i < 260; i++) { const x = -23 + r() * 28, y = -29 + r() * 31; if (x > XB - 0.4 && y > YG - 0.4) continue; ot(Y("Ot"), [...P(x, y), yer(x, y)], 0.12 + r() * 0.22, r, K, 5); } }
   }
   o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -16 && a < 14 && b > -18 && b < 34; }); govde(); kubbeler(); minare(); avlu(); aeIc(S, o); };
+  // Duvarın dışındaki sık ladinler ve beton direk; hazire yanındaki koyu iğne yapraklılar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 513); agacKoy(S, [["cam", P(-17.6, -4.4), 0.62, "ladin"], ["cam", P(-20.8, -8.6), 0.7, "ladin"], ["cam", P(-16.8, 3.8), 0.55, "ladin"], ["cam", P(4.6, -21.4), 0.8, "karacam"], ["cam", P(12.6, 1.2), 0.62, "ladin"], ["cam", P(13.8, -4.6), 0.72, "ladin"], ["cam", P(-9.6, 29), 0.45, "ladin"], ["cam", P(5.4, 29.2), 0.5, "ladin"], ["cinar", P(-4.2, 29.4), 0.42, "ihlamur"]]); A2.direk(P(-6.4, 29.6), 8.2, { k: 0, c: "#a9a59b", R: 0.13 }); }; }
   return o;
 }

@@ -2,6 +2,7 @@
 // Dayanak: vlyalcin'in Commons'taki tek fotoğrafı. Kamera ön yüzün köşe, pencere ve levha noktalarından çözüldü; ölçek göz yüksekliğinin 1,6 m olduğu varsayımına dayanır.
 // Tahminler: caminin haritadaki izi fotoğraftaki saçak köşesine oturtuldu; türbe haritada ayrı çizilmediği için yeri ve yönü (caminin yüzüne göre 11 derece dönük) fotoğraftan yaklaşık. Sol, sağ ve arka yüzler, sol yandaki kapı (kaynakta "avluya açılan sade tahta kapı"), caminin çatısı ve görünmeyen yüzleri, minarenin üstü sade tahmindir. Pencerenin ardındaki yaldızlı yazı ve pirinç levhanın küçük satırları okunamadığı için çizilmedi.
 // Yerel eksen: (0, 0) ön yüzün sol köşesi; a bakanın sağına, b dışarı.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { ayikla } from "./fatma-hanim-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
@@ -86,5 +87,5 @@ export function kasvarBaba(S) {
       for (const [p, q] of [[[9, -6.2], [9, -9.5]], [[9, -9.5], [3, -9.5]], [[3, -9.5], [3, -6.2]]]) { const m = X.hat(p, q); pano("kbSiva", m, D4(0, m.l, -0.2, Hk), 0, R.koyuK); } yat("Siva", KB, Hk, R.koyuK); kutu("kbSiva", M, 3, Hk, 6.1, 0.12, -0.2, 0.05, R.koyuK); kutu("kbAhsap", M, 1.6, 3.35, 3.2, 0.12, 0, 0.75, kar(R.ahsap, 1.5)); for (let u = 0.02; u < 3.2; u += 0.2) for (let i = 0; i < 3; i++) cubuk(S, "kbBoya", M(u + 0.1, 3.72 - i * 0.09, 0.05 + i * 0.26), M(u + 0.1, 3.62 - i * 0.09, 0.05 + (i + 1) * 0.26 + 0.02), 0.075, kar(R.kiremit, 0.9 + r() * 0.3), 8); }
   }
   o.yap = () => { const bos = (x, y) => alan(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-8.5, 5.2, -16.5, 4.6]]); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); cami(); minare(); cevre(); };
-  return o;
+  return cevre30(S, o, "mustafa-kasvar-baba");
 }

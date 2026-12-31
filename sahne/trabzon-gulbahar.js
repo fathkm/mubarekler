@@ -8,6 +8,7 @@ import { ot } from "./uc-kumbetler-orgu.js";
 import { tgMalzeme } from "./trabzon-gulbahar-doku.js";
 import { tgCevre } from "./trabzon-gulbahar-cevre.js";
 import { P2, KURK, kar, ters, yayY, cokgen, cerceve, boru, izgara, sove, cubuk, yuz, sekilN, ag, ofset, renk, B } from "./barok-ortak.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AP = 4.39, H = 5.45, AK = 3.58, F0 = (106 * Math.PI) / 180, KREM = renk("#fff6e4"), SIL = renk("#c2b189"), KOYU = renk("#7b6d5c"), ACIK = renk("#d8c8a0"), KUR = renk("#ffffff"), KENAR = renk("#3b3d3e"), DEM = renk("#1d1d1f"), YES = [renk("#5b7a38"), renk("#7d9850"), renk("#466529")];
 // Kemerli açıklık: dik kenarlar spring'e, sonra sivri kemer
@@ -87,5 +88,8 @@ export function trabzonGulbahar(S) {
     S.torna("tgKursun", C, [[0.46, Z + 9.460], [0.42, Z + 9.550], [0.26, Z + 9.652], [0.2, Z + 9.678]], 18, KUR); S.torna("tgDuz", C, [[0.17, Z + 9.652], [0.15, Z + 9.831], [0.1, Z + 9.934]], 12, renk("#b9b48f")); const T = renk("#59635c"); S.torna("demir", C, [[0.09, Z + 9.908], [0.05, Z + 9.998], [0.12, Z + 10.100], [0.05, Z + 10.202], [0.09, Z + 10.292], [0.035, Z + 10.382], [0.06, Z + 10.446], [0.03, Z + 10.497]], 12, T);
     { const y = Z + 10.663, R = 0.15, L = Array.from({ length: 15 }, (_, k) => { const t = Math.PI / 2 + 0.42 + (k / 14) * (P2 - 0.84); return [R * Math.cos(t) * tk[0], R * Math.cos(t) * tk[1], y + R * Math.sin(t)]; }); for (let k = 1; k < 15; k++) cubuk(S, "demir", L[k - 1], L[k], 0.014, T, 5); }
   }
-  void icinde; void yum; void B; return o;
+  void icinde; void yum; void B; 
+  // Fotoğrafta sağ arkada görülen yüksek sokak direği ve sol arkadaki ladin
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 518); A2.direk([-1.4, -14.4], 9, { k: 0, c: "#85898b", R: 0.08 }); A2.blok("duz", [-0.85, -14.05], [0.857, 0.515], S.h(-1.4, -14.4) + 8.95, 1.5, 0.07, 0.07, "#85898b"); A2.blok("duz", [-0.3, -13.7], [0.857, 0.515], S.h(-1.4, -14.4) + 8.88, 0.6, 0.24, 0.09, "#6e7274"); agacKoy(S, [["cam", [11.4, -1.4], 0.5, "ladin"]]); }; }
+  return o;
 }

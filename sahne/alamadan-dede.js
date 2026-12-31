@@ -11,7 +11,7 @@ import { eskime } from "./surici-orgu.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { doku } from "./dokular.js";
 import { renk } from "./yapi.js";
-import { aMalzeme } from "./bulut-a-ortak.js";
+import { aMalzeme, agacEkle } from "./bulut-a-ortak.js";
 import { cimen, kabukT } from "./bulut-a-hazire.js";
 import { arac, u4 } from "./bulut-a-ege.js";
 
@@ -30,7 +30,7 @@ export function alamadanDede(S) {
   const icB = (a, b, p = 0) => Math.abs(a) < H + p && b < p && b > -2 * H - p, sol = (a, b) => a < -0.62 && b < solB(a) - 0.12, zSol = (a, b) => 1.02 - 0.2 * yum(0, 1.5, b), sagT = (a, b) => a > 0.35 && a < 4.2 && b < 1.6 && b > -7;
   const zz = (a, b) => { if (sol(a, b) && (b > -2 * H || a < -H)) return zSol(a, b); const on = 1.15 * yum(1.9, 8.5, b), ark = b < -2 * H ? 1.02 - 1.1 * yum(-3.4, 4.2, a) : 0; return Math.max(-0.02, on, ark) + (a > 4.25 ? -0.05 : 0); };
   const o = sahneO(S, X, {
-    merkez: P(...CC), yari: 5.5, tepe: 6.6, alttan: 1, vakit: "sabah", icKat: g, hedefKay: P(0.1, -1.6).map((v, i) => v - P(...CC)[i]), bakisAyar: { u: 0.2, e: 0.05, d: 10.2, dik: { s: 0.16, e: 0.06, d: 13.5 } }, yayDar: [-2, 3], yama: { m: P(0, -1), y: 20 },
+    merkez: P(...CC), yari: 5.5, tepe: 6.6, alttan: 1, vakit: "sabah", icKat: g, hedefKay: P(0.1, -1.6).map((v, i) => v - P(...CC)[i]), bakisAyar: { u: 0.26, e: 0.04, d: 10.6, dik: { s: 0.16, e: 0.06, d: 13.5 } }, yayDar: [-2, 3], yama: { m: P(0, -1), y: 20 },
     icMalzeme: () => aMalzeme("ad", S.cep, 1466, () => ({ adYap: Mt({ roughness: 0.85, side: 2 }), adKabuk: Mt({ map: doku(kabukT(), { tam: true }), roughness: 1 }), adFener: Mt({ roughness: 0.25, transparent: true, opacity: 0.62 }) })),
     yer: (x, y, h) => { const [a, b] = ab(x, y), a2 = Math.max(A0, Math.min(A1, a)), b2 = Math.max(B0, Math.min(B1, b)), d = Math.hypot(a - a2, b - b2), z = g + (d ? zz(a2, b2) - 0.05 : icB(a, b, -1.2) ? 0 : a < 6.5 && b < 4 && b > -9.5 ? -0.55 : zz(a2, b2) - 0.35); return z + (h - z) * yum(0, 11, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); return icB(a, b, 0.35) || (sagT(a, b) && b > -0.1) ? false : a > A0 && a < A1 && b > B0 && b < B1 ? true : undefined; }, dolu: [pol([[-H, 0], [H, 0], [H, -2 * H], [-H, -2 * H]])], sil: (q) => { const [a, b] = ab(...q.m); return Math.abs(a) < 7.5 && b > -10 && b < 9; }, alan: [["zemin", pol([[-13, 13], [13, 13], [13, B0 - 2], [-13, B0 - 2]])]], agac: [], yuru: [...P(0.6, 8.6), ...P(-0.2, 3.2)]
@@ -87,6 +87,6 @@ export function alamadanDede(S) {
     for (const [a, b, l, e, K] of [[6.6, -2.4, 1.7, 0.09, R.ihl], [-7.4, -7.6, 2.3, 0.15, R.sari], [5.8, -9.6, 2.4, 0.15, R.sari], [7.6, 3.6, 1.8, 0.1, R.ihl]]) { const z = zz(a, b) - 0.1; cb("Siva", [a, b, z], [a, b, z + 0.9], e + 0.015, R.kirec, 9); const uc = A.dallan([a, b, z + 0.6], [0.03, 0.02, 0.99], l, e, cep ? 3 : 4, R.kab, [], 1.2); A.yaprak(uc, cep ? 1200 : 2600, K, 0.13, 0.75); }
     for (const [a, b, h] of [[4.0, -0.9, 3.25], [4.75, -5.6, 2.9], [-4.1, -1.7, 4.0]]) { const z = zz(a, b); cb("Demir", [a, b, z - 0.1], [a, b, h - 0.2], 0.03, R.demir, 8); S.torna("adDemir", P(a, b), [[0.09, g + h - 0.24], [0.09, g + h - 0.17], [0.03, g + h - 0.15]], 10, R.demir); S.torna("adFener", P(a, b), Array.from({ length: 13 }, (_, i) => { const t = -PI / 2 + (i / 12) * PI; return [Math.max(0.004, 0.19 * Math.cos(t)), g + h + 0.19 * Math.sin(t)]; }), 20, R.cam); }
   }
-  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > A0 && a < A1 && b > B0 && b < B1; }; aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); yapi(); cevre(); };
+  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > A0 && a < A1 && b > B0 && b < B1; }; aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); yapi(); cevre(); agacEkle(S, [["cinar", ...P(-10.4, -4.5), 1.35, "karacam"], ["cinar", ...P(-6.5, -13), 1.6, "karacam"], ["cinar", ...P(9.6, -5.5), 1.35, "cinar"], ["cinar", ...P(5.6, -12.5), 1.5, "cinar"]]); };
   return o;
 }

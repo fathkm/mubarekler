@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki tek fotoğraf (Caner Cangül). Yer ve çap: site kaydı; caminin çevresi: OpenStreetMap (kubbesi, arka yanları yaklaşık). Ölçüler fotoğrafın kamera konumu çözülerek hesaplandı.
 // Tahminler: fotoğrafın yönü (kuzey-kuzeydoğu; caminin sağda, revakın ona yaslı durmasından), alt pencerelerin parmaklığın ardında kalan altı, revakın sağ yanı ve üstündeki küçük kubbe (yalnız alemi görünür). Arka yüzler görülen yüzlerin eşi, yaklaşık. İçinin fotoğrafı yok: içi yapılmadı. Parmaklıktaki bugünkü afiş, mezar taşlarının ve levhaların yazıları çizilmedi.
 // Yerel eksen: a dışarıdan bakanın sağına, b dışarı; (0, 0) türbenin ortası, 0 kotu sokak.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, yayN, profil, aralikAc } from "./cimcime-ortak.js";
 import { duzM } from "./uc-kumbetler-orgu.js";
@@ -112,5 +113,5 @@ export function safiyeSultan(S) {
     const q = P(13.2, -10), t = kar(R.tas[1], 0.98); S.torna("sfTas", q, [[1.15, g + 6], [1.15, g + 9.5], [0.86, g + 10.6], [0.84, g + 16.2], [0.92, g + 16.3], [0.92, g + 16.5], [1.02, g + 16.65], [1.02, g + 16.85], [1.18, g + 17.05], [1.18, g + 17.3], [1.34, g + 17.45], [1.34, g + 18.4], [1.26, g + 18.4], [1.26, g + 17.5], [0.74, g + 17.5], [0.72, g + 21.4], [0.86, g + 21.6], [0.86, g + 21.75]], 20, t); S.torna("sfKursun", q, [[0.9, g + 21.75], [0.06, g + 25.6]], 20, R.kursun); alem(q, g + 25.5, 1.1);
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -11 && a < 12 && b > -6 && b < 24; }; aralikAc(S, o, bos); bosalt(S, o, [[-11, 12, -6, 24]]); govde(); revak(); hazire(); cami(); };
-  return o;
+  return cevre30(S, o, "safiye-sultan-kocamustafapasa");
 }

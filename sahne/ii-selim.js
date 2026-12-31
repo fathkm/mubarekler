@@ -10,6 +10,7 @@ import { isMalzeme, SR, S_ } from "./ii-selim-doku.js";
 import { isIc, isCanli } from "./ii-selim-ic.js";
 import { isCevre, MURAD, MEHMED, SEHZ } from "./ii-selim-cevre.js";
 import * as THREE from "three";
+import { turler } from "./bulut-c-cevre.js";
 
 export const W0 = 0.906, KO = 0.62, IW = 7.7; // eksen, iç döşeme kotu, iç duvarın uzaklığı
 const E = 10, Q = 6.9, PW = 4.85, PA = 15.1, SK = 1.2, HB = 5.0, H1 = 8.55, H2 = 11.75; // yarım genişlik, pah başı, revak yarı eni, revak önü, seki, kat silmesi, alt ve üst saçak
@@ -39,11 +40,11 @@ export function iiSelim(S) {
     for (let k = 0; k < 8; k++) { const t = ((k + 0.5) * Math.PI) / 4; if (Math.hypot(a - 5.9 * Math.cos(t), b - 5.9 * Math.sin(t)) < 0.62) return false; } return A > 5.05 || Bb > 5.15; };
   const revakP = cok([[E - 0.3, -PW - 0.2], [PA + 0.2, -PW - 0.2], [PA + 0.2, PW + 0.2], [E - 0.3, PW + 0.2]]);
   const o = {
-    merkez: C, yari: 12.5, on: u, P, T: P, ab, G, Z, u, v, get cep() { return S.cep; }, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 18.5, vakit: "sabah", eskiMezar: true, yer: (x, y, h) => Z + (h - Z) * yum(36, 62, Math.hypot(x - C[0], y - C[1])), duz: [36, 62],
+    merkez: C, yari: 12.5, on: u, P, T: P, ab, G, Z, u, v, get cep() { return S.cep; }, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 18.5, vakit: "ogle", eskiMezar: true, yer: (x, y, h) => Z + (h - Z) * yum(36, 62, Math.hypot(x - C[0], y - C[1])), duz: [36, 62],
     sil: (b) => /Selim Türbesi|III\. Murad|III\. Mehmet|Şehzadeler Türbesi/.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 11 || [MURAD, MEHMED, SEHZ].some((q) => { const p = P(...q); return Math.hypot(b.m[0] - p[0], b.m[1] - p[1]) < 5; }),
     dolu: [D, revakP, ...[[MURAD, 11], [MEHMED, 10.4], [SEHZ, 4.9]].map(([q, R]) => Array.from({ length: 8 }, (_, i) => P(q[0] + R * Math.cos((i + 0.5) * 0.7854), q[1] + R * Math.sin((i + 0.5) * 0.7854))))],
-    alan: [["tasZ", cok([[-27, -36], [24.5, -36], [24.5, 40], [-27, 40]])], ["cim", cok([[-25, -9], [-14.5, -8], [-14.5, 4], [-25, 9]])], ["cim", cok([[13, 24], [22, 24], [22, 38], [6, 38], [6, 33]])]], agac: [["servi", ...P(-17, -5), 1.25], ["cinar", ...P(-20, 2), 0.95], ["cinar", ...P(15, 33), 1], ["servi", ...P(20.6, 27), 1.2], ["cam", ...P(9, 36), 0.9]],
-    yayDar: [-7, 4], bakis: { u: P(0.7, 0.71).map((q, i) => q - C[i]), e: 0.27, d: 31 }, yuru: [...P(20.5, 3), ...P(14, 0)], engeller: [], icMalzeme: () => isMalzeme(S.cep), icCanli: (K, sahne) => isCanli(o, S, K, sahne)
+    alan: [["tasZ", cok([[-27, -36], [24.5, -36], [24.5, 40], [-27, 40]])], ["cim", cok([[-25, -9], [-14.5, -8], [-14.5, 4], [-25, 9]])], ["cim", cok([[13, 24], [22, 24], [22, 38], [6, 38], [6, 33]])]], agac: [["servi", ...P(-17, -5), 1.6], ["cinar", ...P(-20, 2), 1.2], ["cinar", ...P(15, 33), 1.2], ["servi", ...P(20.6, 27), 1.6], ["cam", ...P(9, 36), 1.2, "karacam"], ["cam", ...P(21, 12), 1.4, "cam"], ["servi", ...P(23, 2), 1.9]],
+    yayDar: [-7, 4], bakis: { u: ((q) => [q[0] * 0.8776 - q[1] * -0.4794, q[0] * -0.4794 + q[1] * 0.8776])(P(0.7, 0.71).map((q, i) => q - C[i])), e: 0.12, d: 26 }, yuru: [...P(20.5, 3), ...P(14, 0)], engeller: [], icMalzeme: () => isMalzeme(S.cep), icCanli: (K, sahne) => isCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h];
   o.ziyaret = () => [
@@ -57,7 +58,7 @@ export function iiSelim(S) {
     { yol: [I(-6.4, 3.2, 1.7), I(-6.3, 0.4, 1.6)], bak: I(-0.6, 0.2, 12.5), ad: "Kubbe", yazi: "İç kubbeyi sekiz mermer sütun taşır; dıştaki ayrı bir kubbedir. Göbekte Ra'd sûresinden “Kulillâhu hâliku külli şey'” âyeti yazılıdır." }
   ];
   o.insan = () => [[...P(17.6, -3.2), Z, P(10, 0), "dua", "amca", 1], [...P(19.5, 4.8), Z, P(10, 1), "bagli", "hanim"], [...P(16.8, 7.5), Z, P(8, 6), "dua", "genc"], [...I(5.9, -4.2, 0), P(-2, 0), "dua", "amca"]];
-  o.yap = () => { govde(); ust(); revak(); kapiDuvari(); isCevre(S, o); isIc(S, o); for (const q of [[13.5, 10.8], [19, -9.5]]) feneri(S, P(...q)); };
+  o.yap = () => { turler(S, o); govde(); ust(); revak(); kapiDuvari(); isCevre(S, o); isIc(S, o); for (const q of [[13.5, 10.8], [19, -9.5]]) feneri(S, P(...q)); };
 
   const Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g), kar = (c, k) => c.map((x) => x * k), mu = (i) => 0.94 + 0.07 * Math.sin(i * 7.7), KIRB = (k) => (k % 2 ? "isKirBr" : "isMermer");
   function cerceve(F, x0, x1, y0, y1, L, ad = "isDuz", c = BEY) { for (const [p, e, z] of L) { const a = x0 + p, b = x1 - p, h0 = y0 + p, h1 = y1 - p; for (const X of [a + e / 2, b - e / 2]) F.kutu(ad, X, h0, z / 2, e, h1 - h0, z, c); for (const Y of [h0, h1 - e]) F.kutu(ad, (a + b) / 2, Y, z / 2, b - a - 2 * e, e, z, c); } }

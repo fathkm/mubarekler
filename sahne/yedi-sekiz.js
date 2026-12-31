@@ -13,6 +13,7 @@ import { eskit } from "./bursa-ortak.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, kufekiT, iz, saydam, izT, yolBosalt, eskiTas, yaprakKume, govde } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = 150, C0 = [0, 0], W = 1.88, D = -0.86, Z0 = -0.2, ZT = 0.56;
 const R = { dem: renk("#2a3638"), mer: T_(["#bdb7a9", "#aca698", "#c9c4b6"]), tas: T_(["#bfae9f", "#a89a90", "#c2b2a2", "#9d9086", "#b99f90"]), harc: renk("#b79384"), bet: T_(["#a7a49b", "#99968d", "#b3b0a7"]), esk: T_(["#c6c3b8", "#b7b4a9", "#d1cec4", "#a9a69c"]), ot: T_(["#5f8438", "#6f9444", "#4f7230", "#83a552"]), cal: T_(["#3f6630", "#4d7839", "#345628", "#5b8a43"]), nar: T_(["#33562a", "#3f6632", "#294822", "#507a3a"]), gov: renk("#7a6656"), cak: T_(["#e2ded4", "#d0cbc0", "#efebe2", "#bdb7ab"]), igne: T_(["#8a5a3a", "#9c6a45", "#74492f", "#a87a52"]) };
@@ -29,7 +30,7 @@ export function yediSekiz(S) {
     yari: 4, tepe: 3, vakit: "ogle", icMalzeme: () => yhMalzeme(cep), icKat: g, merkez: P(1.02, -0.35), hedefKay: [0, 0], bakisAyar: { u: 0.62, e: 0.2, d: 3.35, dik: { s: 0.6, e: 0.22, d: 4.1 } }, yayDar: [-4, 3], yama: { m: P(0, -1), y: 16 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -5.5 - a, a - 6), Math.max(0, b - 5, -8 - b)), t = Math.min(1, d / 5), k = -0.55; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; if (a > -0.3 && a < W + 0.3 && b < 0.3 && b > D - 0.4) return false; if (a > -1.2 && a < 0.8 && b > 0 && b < 1.2) return false; if (b < -0.95) return false; if (a > 2.35 && b < 0.3) return false; return true; },
-    dolu: [[P(-0.1, 0.1), P(W + 0.1, 0.1), P(W + 0.1, D - 0.1), P(-0.1, D - 0.1)]], sil: () => false, alan: [["toprak", Q(-5.5, 6, -8, 5)]], agac: [["servi", ...P(-3.4, -7.2), 1.3], ["servi", ...P(0.9, -7.6), 1.45], ["servi", ...P(4.6, -7), 1.2], ["cinar", ...P(-5, -4.8), 0.8], ["servi", ...P(-5.2, 3.6), 1.1]], yuru: [...P(3.4, 2.8), ...P(2.6, 3.6)]
+    dolu: [[P(-0.1, 0.1), P(W + 0.1, 0.1), P(W + 0.1, D - 0.1), P(-0.1, D - 0.1)]], sil: () => false, alan: [["toprak", Q(-5.5, 6, -8, 5)]], agac: [["servi", ...P(-3.4, -7.2), 1.6], ["servi", ...P(0.9, -7.6), 1.7], ["servi", ...P(4.6, -7), 1.55], ["cinar", ...P(-5, -4.8), 1.05], ["servi", ...P(-5.2, 3.6), 1.3]], yuru: [...P(3.4, 2.8), ...P(2.6, 3.6)]
   });
   o.ziyaret = () => [
     { yol: [V(3.1, 2.7, 1.42), V(2.55, 1.95, 1.42)], bak: V(1.0, -0.35, 0.72), ad: "Yedi Sekiz Hasan Paşa", yazi: "Beşiktaş muhafızı Müşir Hasan Paşa, 1878’deki Çırağan baskınını bastırmasıyla tanındı. Kabri önce Barbaros Hayreddin Paşa Türbesi’nin yanındaydı; oradaki türbesi sökülünce buraya, Yahya Efendi Mezarlığı’na taşındı." },
@@ -92,6 +93,6 @@ export function yediSekiz(S) {
     for (let i = 0; i < 40; i++) { const a = -5 + r() * 7, b = -1.4 - r() * 5; cali(S, "yh", P(a, b), g + ZT - 0.01, { R: 0.12 + r() * 0.12, H: 0.08 + r() * 0.14, n: cep ? 10 : 34, L: R.ot, r, boy: 0.04 }); }
   }
   function zemin() { const yy = (a0, a1, b0, b1, h, ad, c) => { const n = Math.round(a1 - a0), m = Math.round(b1 - b0); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const x = a0 + i, y = b0 + j, q = (s, t) => V(s, t, h); Y(ad).dort(q(x, y + 1), q(x + 1, y + 1), q(x + 1, y), q(x, y), [x / 2, (y + 1) / 2, (x + 1) / 2, (y + 1) / 2, (x + 1) / 2, y / 2, x / 2, y / 2], c); } }; yy(-6, 6, -1, 5, Z0, "Toprak", [1, 1, 1]); yy(-6, 2, -8, -1, ZT - 0.02, "Toprak", [0.95, 1, 0.9]); yy(2, 6, -8, -1, Z0, "Toprak", [0.95, 0.98, 0.9]); }
-  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-5.5, 6, -8, 5]]); yolBosalt(S, bos); mezar(); arka(); bitki(); zemin(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-5.5, 6, -8, 5]]); yolBosalt(S, bos); mezar(); arka(); bitki(); zemin(); };
   return o;
 }

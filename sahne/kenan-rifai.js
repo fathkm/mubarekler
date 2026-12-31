@@ -14,6 +14,7 @@ import { tuval } from "./dokular.js";
 import { renk } from "./yapi.js";
 import { aMalzeme, iz, parke, dalBezeme, mermerT, agacEkle } from "./bulut-a-ortak.js";
 import { levhaTas, baslik, cimen, G_ } from "./bulut-a-hazire.js";
+import { budanmis } from "./bulut-a-cevre.js";
 
 const R = { mermer: renk("#dcdde1"), mermerK: renk("#c3c5ca"), ust: renk("#a9a89f"), yesil: renk("#0f6a52"), yesilA: renk("#1c7d63"), tunc: renk("#9a7434"), tuncK: renk("#7a5a26"), tugla: T_(["#c58d78", "#d0a08b", "#b97d69", "#d9b09c", "#c99a80"]), harc: renk("#e0d6c8"), toprak: renk("#4a3d2f"), dose: T_(["#d5d6d8", "#c8cacd", "#dfe0e1"]), eski: T_(["#b9b7ae", "#a9a79e", "#c8c6bd"]), govde: renk("#5a4a3d"), cim: T_(["#46682e", "#527636", "#3d5d29", "#5f8240"]), cali: T_(["#2f4a20", "#3b5a28", "#27401b", "#4a6a31", "#35532a"]), gul: T_(["#7c2f2c", "#94403a", "#5f7a3a", "#6b8a42"]), dal: renk("#5b4a34") };
 const C0 = [28, 1], W = 4.75, D = 5.2, HS = 0.49, HL = 2.58, HU = 2.75, PW = 0.26;
@@ -43,7 +44,7 @@ const levT = () => {
 export function kenanRifai(S) {
   const X = eksen(S, C0, 332, [7, 8], 0.06), { P, ab, W: V, g, hat, pol, t } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 3.4, tepe: 2.8, vakit: "ogle", icMalzeme: () => aMalzeme("kr", S.cep, 1950, () => ({ krLevha: levhaM(levT(), S.cep, { roughness: 0.5 }), krYaprak: Mt({ roughness: 0.7, side: 2 }), krDemir: Mt({ roughness: 0.5, metalness: 0.2 }) })), icKat: g, hedefKay: P(W / 2, -1.2).map((v, i) => v - C0[i]), bakisAyar: { u: -0.32, e: 0.16, d: 7.6, dik: { s: -0.3, e: 0.2, d: 10 } }, yayDar: [-6, 6], yama: { m: P(2.4, -2), y: 14 },
+    yari: 3.4, tepe: 2.8, vakit: "ogle", icMalzeme: () => aMalzeme("kr", S.cep, 1950, () => ({ krLevha: levhaM(levT(), S.cep, { roughness: 0.5 }), krYaprak: Mt({ roughness: 0.7, side: 2 }), krDemir: Mt({ roughness: 0.5, metalness: 0.2 }) })), icKat: g, hedefKay: P(W / 2, -1.2).map((v, i) => v - C0[i]), bakisAyar: { u: -0.3, e: 0.08, d: 6.2, dik: { s: -0.3, e: 0.2, d: 10 } }, yayDar: [-6, 6], yama: { m: P(2.4, -2), y: 14 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -5 - a, a - 9), Math.max(0, -10.5 - b, b - 5)); return g - 0.03 + (h - g + 0.03) * yum(0, 6, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.2 && a < W + 0.2 && b < 0.3 && b > -D - 0.2) return false; if (a > 0.9 && a < 5 && b > 0.9 && b < 2.95) return false; if (a > -1.5 && a < 6.6 && b > 0.3 && b < 5) return true; if (a > W + 0.2 && a < W + 1.5 && b > -6 && b < 1) return true; return a > -6 && a < 10 && b > -11 && b < 1 ? false : undefined; },
     dolu: [pol([[0, 0], [W, 0], [W, -D], [0, -D]])], sil: () => false, alan: [["zemin", pol([[-6, 5], [10, 5], [10, -10.6], [-6, -10.6]])], ["cim", pol([[-6, 5], [10, 5], [10, -10.6], [-6, -10.6]])]], agac: [], yuru: [...P(0.6, 4.6), ...P(0.3, 3.2)]
@@ -96,8 +97,8 @@ export function kenanRifai(S) {
     // Kabristan duvarı (yeri haritadan): pembe tuğla renkli bloklar
     const L = [[-11.5, -8.6], [-3.9, -10.8], [0.9, -11.3], [8.2, -16]]; duvarSil(S, (x, y) => { const [a, b] = ab(x, y); return a > -11 && a < 8.5 && b < -8 && b > -17; }); L.slice(1).forEach((q, i) => { const M = hat(L[i], q), l = M.l; orgu(Y("Tas"), Y("Harc"), M, { u0: 0, u1: l, h0: -0.4, h1: 2.1, boy: [0.13, 0.17], en: [0.24, 0.36], g: 0.012, kose: 0.02, oyn: 0.008, pah: 0.01, kal: [0, 0.01], dip: -0.006, K: R.tugla, harc: R.harc, r, ince: !cep, ara: 0.2 }); kutu("krTas", M, l / 2, -0.4, l, 2.5, -0.35, -0.02, R.harc); kutu(mr, M, l / 2, 2.1, l + 0.05, 0.08, -0.4, 0.05, R.mermerK); });
     const yer = (z) => { const a = -5.8 + z() * 15.6, b = -10.3 + z() * 15; if (a > -1.55 && a < 6.4 && b > -6.45) return null; if (a > -4.1 && a < -1.7 && b < 1.6) return null; return [a, b]; }; cimen(S, "krOt", V, 13000, yer, r, R.cim, [0.03, 0.09]); for (const [a, b, q, h, k] of [[-5.0, -7.5, 0.7, 1.1, 700], [7.5, -8.2, 0.8, 1.2, 800], [2.0, -8.6, 0.7, 0.9, 600], [-0.9, -8.2, 0.6, 0.9, 500], [5.2, -9.0, 0.7, 1.3, 700]]) G(a, b, -0.05, q, h, k, R.cali, 0.07);
-    agacEkle(S, [["cinar", ...P(7.6, -12.5), 1.0, "cinar"], ["servi", ...P(3.4, -14.5), 1.2, "servi"], ["cinar", ...P(-3.5, -13.8), 0.95, "ihlamur"], ["servi", ...P(-7.5, -12.0), 1.0, "servi"], ["cinar", ...P(9.6, -7.6), 0.8, "cinar"], ["servi", ...P(-6.2, -4.6), 0.9, "servi"]]);
+    agacEkle(S, [["servi", ...P(3.4, -14.5), 1.2, "servi"], ["servi", ...P(-7.5, -12.0), 1.0, "servi"], ["cinar", ...P(9.6, -7.6), 0.8, "cinar"], ["servi", ...P(-6.2, -4.6), 0.9, "servi"]]);
   }
-  o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -6.2 && a < 10.2 && b > -11 && b < 5.2; }); bosalt(S, o, [[-6.4, 10.2, -11.5, 5.4]]); cerceve(); ic(); cevre(); }; void yanlar; void kapa;
+  o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -6.2 && a < 10.2 && b > -11 && b < 5.2; }); bosalt(S, o, [[-6.4, 10.2, -11.5, 5.4]]); cerceve(); ic(); cevre(); for (const [a, b, H] of [[7.6, -12.5, 9], [2.6, -13, 10], [-3.5, -12.8, 9]]) { const c = P(a, b); budanmis(S, (x, y, h) => [x, y, h], [...c, S.h(...c)], { H, q: 0.2, k: 4, ince: 0.58, r: S.r.bind(S), c: renk("#6a5e55") }); } }; void yanlar; void kapa;
   return o;
 }

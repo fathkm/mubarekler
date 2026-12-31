@@ -11,6 +11,7 @@ import { doku, tuval } from "./dokular.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, kufekiT, plakaT, iz, saydam, izT, yolBosalt, yapiYuz, yaprakKume, govde } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = 153, C0 = [2.41, -3.32], zem = (b) => 0.35 + 0.08 * (1 - b), citA = (b) => -2.95 + (1.15 * (1 - b)) / 8.75, dvB = (a) => 1.11 + 0.06 * (a - 0.35);
 const R = { tas: T_(["#f3e0c2", "#e8d4b4", "#fcebcd"]), siv: T_(["#f3eee5", "#e6e0d6"]), kav: renk("#38805f"), boy: renk("#1e4c3a"), acik: renk("#4a8a6e"), siy: renk("#25292a"), krem: renk("#dcc09a"), bej: T_(["#dcc9ae", "#d5c1a5", "#e2d0b7"]), bey: renk("#e6e4df"), yon: T_(["#4f8a2c", "#5f9a34", "#437a2a", "#74a83e"]), par: T_(["#5c9636", "#6fa642", "#4c862f"]), mor: T_(["#4a2c3e", "#5c3448", "#3a2434"]), gov: renk("#7b8a55"), top: T_(["#7a6552", "#6a5644"]) };
@@ -26,7 +27,7 @@ export function vucudizade(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -6 - a, a - 7), Math.max(0, b - 6, -9 - b)), t = Math.min(1, d / 7), k = -0.4; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; return b > 2.1 && a > -5.5 && a < 6.5; },
     dolu: [[P(-2, -8), P(5.65, -8), P(5.1, 1.6), P(-3, 1.4)], [P(-2, -8), P(9, -8), P(9, -17), P(-2, -17)]], sil: (q) => { const [a, b] = ab(...q.m); return a > -3 && a < 11 && b < -4 && b > -17; },
-    alan: [["tasZ", Q(-6, 7, -8.5, 6)]], agac: [["cinar", ...P(-5.6, -9.5), 0.7]], yuru: [...P(4, 3.4), ...P(-3.5, 3.4)]
+    alan: [["tasZ", Q(-6, 7, -8.5, 6)]], agac: [["cinar", ...P(-5.6, -9.5), 1.0, "ihlamur"]], yuru: [...P(4, 3.4), ...P(-3.5, 3.4)]
   });
   o.ziyaret = () => [
     { yol: [V(-1.6, 5.4, 1.6), V(-0.3, 4.2, 1.6)], bak: V(0.6, 0.6, 1.35), ad: "Vücûdîzâde Haziresi", yazi: "Koca Mustafa Paşa Caddesi’nde, iki kemerli pencereyle caddeye açılan küçük bir haziredir. Üstü açıktır. Duvarın dış yüzü, fotoğrafı bulunamadığı için yaklaşık çizildi." },
@@ -125,6 +126,6 @@ export function vucudizade(S) {
     for (let i = 0; i < (cep ? 50 : 140); i++) { const a = -2.6 + r() * 6, b = -0.5 + r() * 1.5; if (b > dvB(a) - 0.12) continue; const k = 0.003 + r() * 0.007, z = g + zem(b); S.torna("vzTas", P(a, b), [[k, z - 0.01], [k * 0.8, z + k * 0.7], [0, z + k]], 5, ton(kar(R.tas[0], 0.6), 0.2)); }
     const yy = (a0, a1, b0, b1, h, ad, c) => { const p = Math.ceil(a1 - a0), q = Math.ceil(b1 - b0); for (let i = 0; i < p; i++) for (let j = 0; j < q; j++) { const x = a0 + ((a1 - a0) * i) / p, X1 = a0 + ((a1 - a0) * (i + 1)) / p, z = b0 + ((b1 - b0) * j) / q, Z1 = b0 + ((b1 - b0) * (j + 1)) / q; Y(ad).dort(V(x, Z1, h(Z1)), V(X1, Z1, h(Z1)), V(X1, z, h(z)), V(x, z, h(z)), [x / 3, Z1 / 3, X1 / 3, Z1 / 3, X1 / 3, z / 3, x / 3, z / 3], c); } }; yy(-6, 7, 1.0, 3.9, () => 0, "Kaldirim", [1, 1, 1]); { const M = hat([-6, 3.9], [7, 3.9]); for (let u = 0; u < 12.9; u += 1) kutu("vzBeton", M, u + 0.5, -0.4, 0.985, 0.41, -0.16, 0, ton(R.tas[1])); } yy(-6, 7, 3.9, 6, () => -0.13, "Beton", renk("#77767a")); yy(-6, -1.75, -9, 1.0, (b) => zem(b) - 0.16, "Beton", renk("#a99a92"));
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return bol(a, b); }; aralikAc(S, o, bos); bosalt(S, o, [[-3.2, 6, -8, 6]]); yolBosalt(S, bos); lahit(); taslar(); duvar(); cit(); apartman(); bitki(); zemin(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => { const [a, b] = ab(x, y); return bol(a, b); }; aralikAc(S, o, bos); bosalt(S, o, [[-3.2, 6, -8, 6]]); yolBosalt(S, bos); lahit(); taslar(); duvar(); cit(); apartman(); bitki(); zemin(); };
   return o;
 }

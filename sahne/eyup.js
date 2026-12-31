@@ -39,7 +39,7 @@ export function eyup(S) {
     sil: (b) => b.ad === "Eyüp Sultan Camii" || b.parca || (b.A < 32 && b.h > 10 && b.d < 50) || b.tur === "roof" || uz(b.m || [999, 999], C) < 7,
     dolu: [dk(-21, 21, -30.5, 0), dk(-21, -20, 0, 6.3), dk(-21, -20, 9.7, 16), dk(20, 21, 0, 6.3), dk(20, 21, 9.7, 16), dk(-21, DUV.w0, 15.8, 16.6), dk(9, 21, 15.8, 16.6), ccw(DIS), dk(SF.a0, SF.a1, SF.b0, SF.b1)],
     vakit: "ogle", alan: [["mezarlik", ccw([P(-21, 16.6), P(-26, 24), P(-22, 46), P(2, 52), P(20, 40), P(22, 16.6)])], ["mermerZ", dk(-21, 21, 0, 16)], ["mermerZ", ccw([P(-21, 16), P(-21, -31), P(-58, -31), P(-64, 0), P(-48, 20)])]],
-    bakis: { u: [-0.08, -0.997], e: 0.348, d: 18.8 }, hedefKay: [1.13, -6.09], yuru: [...P(-8.4, 7.4), ...P(-1.5, 16)],
+    bakis: { u: [-0.08, -0.997], e: 0.17, d: 17.5 }, hedefKay: [1.13, -6.09], yuru: [...P(-8.4, 7.4), ...P(-1.5, 16)],
     agac: [...cinar.map((q) => ["cinar", ...q]), ["cinar", ...P(-31, -8), 1.5], ["cinar", ...P(-40, 4), 1.4], ["cinar", ...P(-33, 11), 1.3], ["servi", ...Q(9, 7), 1.3], ["servi", ...Q(-9.5, 6), 1.35], ["servi", ...Q(-3, 10), 1.2], ["servi", ...Q(5, 12), 1.4], ["servi", ...Q(14, 1), 1.1], ["servi", ...Q(-14, 1), 1.2]],
     icMalzeme: () => eyMalzeme(HOL.map((p) => qab(...p))), icCanli: (K, sahne) => { const c = eyCanli(o, S, K, sahne), yak = c.yak; c.yak = function (...q) { yak.apply(this, q); salin(sahne); }; return c; }, engeller: []
   };

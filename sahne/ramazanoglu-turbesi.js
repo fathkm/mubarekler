@@ -17,6 +17,7 @@ import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN, sivri } from "./bulut-k-almasik.js";
 import { molozTakim } from "./bulut-k-moloz.js";
+import { budanmis } from "./bulut-a-cevre.js";
 
 const DX = -6.2, DY = 8, AP = 2.7, HK = 4.95, HU = 6.38, PR = 5.25, PH = 0.52;
 const R = { tas: T_(["#e3d3b4", "#d9c8a6", "#ebdcc0", "#cfbd9b", "#dfceae", "#e7d7b9"]), harc: T_(["#a8967a"])[0], ust: T_(["#ead9b6", "#e2d0ab", "#f0e1c2"]), mer: T_(["#e2d6c4", "#d5c7b3", "#e9dece", "#cdbfab"]), set: T_(["#cdbda2", "#c0af94", "#d6c7ad", "#b5a488"]), dem: T_(["#2a2c2e"])[0], kap: T_(["#1f2123", "#292b2d"]), koyu: T_(["#121314"])[0], ak: T_(["#dedcd6"])[0], kur: T_(["#6f7577", "#777d7f"]), yer: T_(["#9a8f86", "#8d827a", "#a69b91"]) };
@@ -81,6 +82,8 @@ export function ramazanogluTurbesi(S) {
     const asıl = S.y; S.y = {}; let E; try { p.yap(); } finally { E = S.y; S.y = asıl; }
     for (const [ad, z] of Object.entries(E)) { const h = S.b(ad), b = h.p.length / 3, n = z.p.length / 3, ic = new Uint8Array(n); for (let i = 0; i < n; i++) { const x = z.p[i * 3] + DX, y = z.p[i * 3 + 2] - DY; ic[i] = Math.hypot(x, y) < 4.35; h.p.push(x, z.p[i * 3 + 1], y); } for (const k of ["n", "u", "c"]) for (const v of z[k]) h[k].push(v); for (let i = 0; i < z.i.length; i += 3) if (!(ic[z.i[i]] && ic[z.i[i + 1]] && ic[z.i[i + 2]])) h.i.push(b + z.i[i], b + z.i[i + 1], b + z.i[i + 2]); }
     altigen(); set();
+    // Fotoğrafta setin iki yanında görülen yapraksız budanmış ağaçlar
+    for (const [f, q, H] of [[62, 10.5, 6.5], [188, 11, 6.8]]) { const c = yonV(f).map((v) => v * q); budanmis(S, (x, y, h) => [x, y, h], [...c, S.h(...c)], { H, q: 0.2, k: 4, ince: 0.58, r, c: T_(["#6b5746"])[0] }); }
   };
   return o;
 }

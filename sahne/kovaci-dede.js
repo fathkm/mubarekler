@@ -13,6 +13,7 @@ import { eskit } from "./bursa-ortak.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, kufekiT, iz, yolBosalt, yaprakKume, govde, seritOt } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const HAM = [-71.0, -27.8], AZ = 12.6, SD = 1.956, HK = 1.47, HP = 1.77, HZ = 1.2, WA = -7.8, WB = 21.5, MN = [5.45, -6.3];
 const CAMI = [[5.9, -6.9], [16.6, -15.1], [6.9, -26.8], [-3.9, -17.9]];
@@ -30,9 +31,9 @@ const kvMalzeme = (cep) => bcMalzeme("kv", cep, 1500, { ek: (Y) => { const P = (
 export function kovaciDede(S) {
   const kay = S.t?.kay || [-89.9, -46], X = eksen(S, [HAM[0] - kay[0], HAM[1] - kay[1]], AZ, [1, 3], 0.02), { P, ab, W: V, g, hat } = X, cep = !!S.cep, bol = (a, b) => a > WA && a < WB && b > -27.2 && b < 6.2;
   const o = sahneO(S, X, {
-    yari: 11, tepe: 13, vakit: "sabah", icMalzeme: () => kvMalzeme(cep), icKat: g, merkez: P(2.4, -1.6), hedefKay: [0, 0], bakisAyar: { u: -0.72, e: 0.03, d: 19.5, dik: { s: -0.72, e: 0.0, d: 10.5 } }, yayDar: [-4, 4], yama: { m: P(6, 0), y: 26 },
+    yari: 11, tepe: 13, vakit: "ogle", icMalzeme: () => kvMalzeme(cep), icKat: g, merkez: P(2.4, -1.6), hedefKay: [0, 0], bakisAyar: { u: -0.72, e: 0.03, d: 19.5, dik: { s: -0.72, e: 0.0, d: 10.5 } }, yayDar: [-4, 4], yama: { m: P(6, 0), y: 26 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, WA - 1 - a, a - WB - 1), Math.max(0, b - 7, -26 - b)), t = Math.min(1, d / 8), k = -0.3; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
-    serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; return b > 0.35; }, dolu: [[P(WA, 0.1), P(WB, 0.1), P(WB, -8), P(WA, -8)], CAMI.map((p) => P(...p))], sil: (q) => { const [a, b] = ab(...q.m); return a > 0 && a < 13 && b < -9 && b > -22; }, alan: [], agac: [["servi", ...P(-6, -5.5), 1], ["servi", ...P(13.5, -5.5), 0.9], ["servi", ...P(17.5, -4), 1]], yuru: [...P(-1.4, 2.6), ...P(0.6, 1.4)]
+    serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; return b > 0.35; }, dolu: [[P(WA, 0.1), P(WB, 0.1), P(WB, -8), P(WA, -8)], CAMI.map((p) => P(...p))], sil: (q) => { const [a, b] = ab(...q.m); return a > 0 && a < 13 && b < -9 && b > -22; }, alan: [], agac: [["servi", ...P(-6, -5.5), 1.35], ["servi", ...P(13.5, -5.5), 1.25], ["servi", ...P(17.5, -4), 1.3], ["cam", ...P(-9.5, -6.5), 1.0, "karacam"], ["cam", ...P(9.6, -7.5), 0.95, "karacam"]], yuru: [...P(-1.4, 2.6), ...P(0.6, 1.4)]
   });
   o.ziyaret = () => [
     { yol: [V(-9.4, 14.8, 1.6), V(-8.2, 13.2, 1.6)], bak: V(3.2, -4, 5.2), ad: "Kovacı Dede haziresi", yazi: "Kovacı Dede’nin asıl adı Şücâeddin’dir; 15. yüzyılın sonlarında burada bir zaviye kuran Halvetî şeyhidir. Kaynağa göre kabri caminin yanındaki bu hazirededir. Hangi taşın onun olduğu fotoğrafta seçilmiyor." },
@@ -97,6 +98,6 @@ export function kovaciDede(S) {
     G([[-2.5, -2.6, HZ - 0.1], [-1.8, -2.55, 3.1], [-0.7, -2.5, 4.95], [0.05, -2.9, 8.2], [0.2, -3, 11]], 0.17, 0.09); G([[-0.75, -2.5, 4.9], [-0.1, -2.4, 6.3], [0.5, -2.5, 7.6]], 0.07, 0.04); for (let i = 0; i < (cep ? 60 : 190); i++) { const t = r(), h = 7.3 + t * 6, f = r() * 6.3, k = Math.sqrt(r()) * 1.75 * (1 - 0.5 * t); yaprakKume(S, "kvOt", V, [-0.55 + Math.cos(f) * k, -2.9 + Math.sin(f) * k, h + (k > 1.2 ? 0.4 : 0)], 0.36, 0.4, 210, R.servi, 0.13, r, { sark: 0, en: 0.26 }); }
   }
   function sokak() { const N = 30, M = 7; for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = WA + ((WB - WA) * i) / N, u = (WB - WA) / N, b = (6.2 * j) / M, v = 6.2 / M, y = Y("Yol"); y.dort(V(a, b, 0), V(a, b + v, 0), V(a + u, b + v, 0), V(a + u, b, 0), [a / 4, b / 4, a / 4, (b + v) / 4, (a + u) / 4, (b + v) / 4, (a + u) / 4, b / 4], ton([1, 1, 1], 0.015)); } for (let i = 0; i < 260; i++) { const a = WA + r() * (WB - WA); if (r() < 0.5) seritOt(S, "kvOt", V, [a, 0.03 + r() * 0.04, 0], 0.05 + r() * 0.07, 8, R.ot, r, { w: 0.004, m: 2 }); } }
-  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[WA, WB, -27, 6.2]]); yolBosalt(S, bos); sokak(); duvar(); hazire(); minare(); cami(); agaclar(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[WA, WB, -27, 6.2]]); yolBosalt(S, bos); sokak(); duvar(); hazire(); minare(); cami(); agaclar(); };
   return o;
 }

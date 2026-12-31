@@ -122,6 +122,10 @@ export function nalinciMimi(S) {
   function sokak() {
     doseme(Y("Cakil"), W, -8.5, 10.5, 0, 0.95, 0.03, 2, [1.06, 0.99, 0.87]); for (let i = 0; i < 19; i++) S.kutu("nmDuz", P(-8 + i, 1.0), t0, g - 0.15, 0.99, 0.12, 0.19, kar(sec(R.kaldirim), 0.95 + r() * 0.1)); doseme(Y("Asfalt"), W, -10, 11, 1.06, 8, (a, b) => 0.0 - 0.03 * yum(6, 8, b), 4, [1.15, 1.03, 0.86], 7);
     cimen(S, "nmOt", W, 60, (z) => [z() * 13 - 8, 0.03 + z() * 0.05, 0.03], r, R.ot, [0.04, 0.12]);
+    // Kapının sağındaki kırmızı başlıklı tanıtım levhası (yazısı boş), pencere önündeki sarı engel ve iki turuncu duba
+    const F = hat([KS - 0.62, 0.34], [KS + 0.14, 0.34]), KR = renk("#8f1220"), TR = renk("#e2571e"), SA = renk("#a8842f"); kutu("nmBoya", F, 0.38, 0.02, 0.76, 2.06, -0.05, 0, renk("#e9e7e2")); for (const [h, H] of [[0.02, 0.42], [1.74, 0.34]]) kutu("nmBoya", F, 0.38, h, 0.765, H, -0.052, 0.004, KR);
+    const n = cep ? 6 : 12; for (const a of [-0.0, 3.55]) S.torna("nmBoya", P(a + 0.35, 0.72), [[0.15, g], [0.15, g + 0.04], [0.085, g + 0.05], [0.06, g + 0.42], [0.045, g + 0.55], [0.001, g + 0.555]], n, TR);
+    const E = [[1.05, 0], [1.05, 0.3], [1.15, 0.42], [2.55, 0.42], [2.65, 0.3], [2.65, 0]]; for (let i = 0; i < E.length - 1; i++) cubuk(S, "nmBoya", W(E[i][0], 0.62, E[i][1]), W(E[i + 1][0], 0.62, E[i + 1][1]), 0.05, SA, n);
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 13 && b > -9 && b < 14; }; aralikAc(S, o, bos); bosalt(S, o, [[-13, 17, -9, 14]]); cephe(); govde(); kapi(); sol(); sag(); sokak(); };
   return o;

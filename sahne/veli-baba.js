@@ -3,6 +3,7 @@
 // Tahminler: cephenin yönü (caminin fotoğraftaki yerinden), yükseklikler, yan ve arka yüzler (fotoğrafı yok, düz bırakıldı). İçinin fotoğrafı bulunamadı; ziyaret kapı önünde biter.
 // Fotoğrafta sağ kütlenin önünde duran sarmaşıklı ağaç, cepheyi kapatmasın diye sağ kenara alındı. Kitabelerin yazısı okunamadığı için yerlerine dal kabartması yapıldı.
 // (a, b): cepheye bakana göre sağa ve dışa; h: ön meydandan.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -104,5 +105,5 @@ export function veliBaba(S) {
     if (!cep) for (let i = 0; i < 160; i++) ot(Y("Ot"), W(6.2 + r() * 3, 2.2 + r() * 5.6, 0), 0.08 + r() * 0.14, r, R.yesil, 5);
   }
   o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 9 && b > -8 && b < 16.5; }); govde(); on(); };
-  return o;
+  return cevre30(S, o, "veli-baba");
 }

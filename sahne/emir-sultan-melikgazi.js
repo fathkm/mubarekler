@@ -58,7 +58,7 @@ export function emirSultanMelikgazi(S) {
   const dA = (b) => 0.7 - (b - 8.9) * 0.16, sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
   const AK = [8.45, -9.6], U1 = [0.8166, -0.5768], U2 = [-0.582, -0.813], LS = 21, LL = 17, ap = (p, q) => [AK[0] + U1[0] * p + U2[0] * q, AK[1] + U1[1] * p + U2[1] * q];
   const o = sahneO(S, X, {
-    yari: 9, tepe: 13.3, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(2.4, 0), hedefKay: [0, 0], bakisAyar: { u: 0.02, e: 0.0, d: 26, dik: { s: 0.0, e: 0.0, d: 34 } }, yayDar: [-2, 2], yama: { m: P(4, 4), y: 30 },
+    yari: 9, tepe: 13.3, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(2.4, 0), hedefKay: [0, 0], bakisAyar: { u: 0.02, e: 0.0, d: 23.5, dik: { s: 0.0, e: 0.0, d: 34 } }, yayDar: [-2, 2], yama: { m: P(4, 4), y: 30 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), b0 = a > 12.6 ? 6 : 7.9, wb = sm((b0 - b) / 1.7) * (1 - sm((a - 20) / 8)), wl = sm((dA(b) - 0.3 - a) / 1.7) * (1 - sm((b - 21.5) / 2.2)), w = Math.max(wb, wl) * (1 - sm((-9 - a) / 10)) * (1 - sm((-26 - b) / 12)); return lr(h, g - 0.07, w); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a - CX) < IC - 0.2 && Math.abs(b - CY) < IC - 0.2) return true; if (a > -2.4 && a < 12.2 && b > -4.4 && b < 2.6) return false; if (a > 3 && a < 10.8 && b > 2 && b < 8.6) return false; if (b > 8.7 && b < 11 && a > 0.5 && a < 13.3) return false; return undefined; },
     dolu: [[[-2.17, -4.1], [11.9, -4.1], [11.9, 2.3], [-2.17, 2.3]].map((v) => P(...v)).reverse(), [[3.3, 2.3], [10.5, 2.3], [10.5, 8.2], [3.3, 8.2]].map((v) => P(...v)).reverse(), [ap(0, 0), ap(LS, 0), ap(LS, LL), ap(0, LL)].map((v) => P(...v)).reverse()],

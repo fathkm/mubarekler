@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki "Sarigazi türbesi.jpg" (Mkurtel). Taban ve yer: OpenStreetMap. Yükseklikler fotoğrafın kamera konumu çözülerek hesaplandı.
 // Tahminler: fotoğrafın yönü (batı-güneybatı; solda cami, sağda apartman ve güneş). Öteki üç yüzün fotoğrafı yok: aynı örgüyle, yaklaşık çizildi; kapı kuzey yüzüne (camiye bakan yüz) yalın biçimde kondu. İçinin fotoğrafı yok: içi yapılmadı.
 // Yerel eksen: a dışarıdan bakanın sağına, b dışarı; 0 kotu duvarın dibi.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { yum } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, yayN, aralikAc } from "./cimcime-ortak.js";
@@ -77,5 +78,5 @@ export function sariGazi(S) {
     ortu(ag, Y("Siva"), (a, b, h) => W(a, b, h), [-A + 0.3, A - 0.3, -B + 0.3, B - 0.3], (a, b) => KUB(Math.abs(a) * 0.985 + Math.abs(b)), cep ? [32, 32] : [80, 80], R.siva);
     cevre();
   };
-  return o;
+  return cevre30(S, o, "sari-gazi");
 }

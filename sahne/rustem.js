@@ -25,10 +25,10 @@ export function rustemPasa(S) {
     if (q < AP + 0.45 || (a > 3 && a < RV.a + 0.85 && Bb < 2.4)) return false; if (engel.some(([p, r, k]) => Math.hypot(a - p, b - r) < k)) return false; return K.serbest(x, y);
   };
   const uC = (x, y) => Math.hypot(x - C[0], y - C[1]), o = {
-    C, merkez: C, yari: 8, on: u, P, T: P, ab, cok, G, Z, u, v, AP, engel, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 14, vakit: "sabah", insanOto: 0, eskiMezar: true, dolu: [D, REV, ...K.dolu],
+    C, merkez: C, yari: 8, on: u, P, T: P, ab, cok, G, Z, u, v, AP, engel, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 14, vakit: "ogle", insanOto: 0, eskiMezar: true, dolu: [D, REV, ...K.dolu],
     alan: [["tasZ", cok([[3.5, -9.5], [15.4, -9.5], [15.4, 5], [3.5, 5]])], ...K.alan, ["tasZ", cok([[3.5, -9.5], [15.4, -9.5], [15.4, 5], [3.5, 5]])], ["cim", cok([[5.4, -4.8], [18, -4.6], [18, 4.6], [5.4, 4.8]].map(([q, m]) => [-0.866 * q + 0.5 * m, 0.5 * q + 0.866 * m]))]], agac: K.agac.filter(([, x, y]) => { const [a, b] = ab(x, y); return uzak(a, b) > AP + 1.8 && !(a > 4 && a < 17.5 && Math.abs(b) < 8); }), engeller: [], hedefKay: [0, 0],
     yer: (x, y, h) => { const t = 1 - yum(9, 18, uC(x, y)), k = K.yer(x, y, h); const [a, b] = ab(x, y), q = Math.hypot(a, b), m = Math.abs(a * 0.5 + b * 0.866); return k + (Z - k) * t + (a < -4 && q > 6.2 && q < 19 ? (0.55 + 0.05 * (q - 6.2)) * yum(6.2, 6.8, q) * (1 - yum(16.5, 19, q)) * (1 - yum(3.6, 5.2, m)) * 1 : 0); }, sil: (b) => K.sil(b) || uC(...b.m) < 9,
-    yayDar: [0, 4], bakis: { u: [Math.cos(W0 - 0.36), Math.sin(W0 - 0.36)], e: 0.12, d: 19.5 }, yuru: [...P(12.4, -2.4), ...P(8.6, 0)], icMalzeme: () => rpMalzeme(S.cep), icCanli: (Q, sahne) => rpCanli(o, S, Q, sahne)
+    yayDar: [0, 4], bakis: { u: [Math.cos(W0 + 2.3), Math.sin(W0 + 2.3)], e: 0.08, d: 18 }, yuru: [...P(12.4, -2.4), ...P(8.6, 0)], icMalzeme: () => rpMalzeme(S.cep), icCanli: (Q, sahne) => rpCanli(o, S, Q, sahne)
   };
   // Önündeki taş döşeli geçit: burada çevre modelinden gelen temsilî mezar ve parmaklık bırakılmaz
   o.sal = (a, b) => !(a > 11.5 && b < -4.6);

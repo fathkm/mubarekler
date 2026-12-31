@@ -22,10 +22,10 @@ export function esrefogluRumi(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -14 - a, a - 22), Math.max(0, GN - 3 - b, b - 14)); return g + (h - g) * yum(0, 14, d); },
     dolu: [Dk(DU, DU + EN, GN, KZ0), Dk(-2.25, 0.25, 6.95, 9.45)], sil: (b) => { const [a, q] = ab(...b.m); return a > -20 && a < DU + EN + 0.5 && q > GN && q < KZ0 + 3; },
     alan: [["tasZ", Dk(-15, 1.9, -25, 12)]],
-    agac: [["cam", ...P(-5.05, -1.9), 1.0], ["cam", ...P(-4.75, -4.3), 0.95], ["servi", ...P(-10.5, -11.5), 1.25], ["cam", ...P(-10.6, 12.6), 0.9], ["cam", ...P(-15, 14.6), 1.0], ["cinar", ...P(-14.5, -16), 0.6], ["cam", ...P(-3.4, -26), 0.85]],
+    agac: [["cam", ...P(-5.05, -1.9), 1.0], ["cam", ...P(-4.75, -4.3), 0.95], ["servi", ...P(-8.5, -11.5), 1.7], ["cam", ...P(-12.6, 9.6), 0.9], ["cam", ...P(-15, 14.6), 1.0], ["cinar", ...P(-14.5, -16), 0.6], ["cam", ...P(-3.4, -26), 0.85]],
     bakis: { u: [-1, 0.5], e: 0.13, d: 13 }, hedefKay: [0, 0], yuru: [...P(-16, 8.6), ...P(-7, 7.6), ...P(-3.3, 1)]
   };
-  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, dik ? { u: [-1, 0.42], e: 0.13, d: 14.5 } : { u: [-1, 0.5], e: 0.12, d: 13 }); }; o.bakisSec();
+  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, dik ? { u: [-1, 0.42], e: 0.13, d: 14.5 } : { u: [-0.75, 1], e: 0.07, d: 12.5 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(-14, 8, 1.7), W(-9.6, 4.4, 1.7)], bak: W(0.5, 0.2, 2.1), ad: "Eşrefoğlu Rûmî", yazi: "Eşrefoğlu Rûmî, dergâhının haziresinde yatar. Türbesi işgal yıllarında camiyle birlikte yıkıldı; bugün kabri, yeniden yapılan Eşrefzâde Camii'nin batı duvarı dibinde açık havadadır." },
     { yol: [W(-3.4, 2, 1.7), W(-3.15, 0.1, 1.65)], bak: W(-0.4, 0, 1.0), ad: "Kabri", yazi: "Koyu yeşil sanduka Eşrefoğlu Rûmî'ye aittir. Baş ucunda beyaz bir kavuk durur. Mermer levhada “Bu, âriflerin kutbu Şeyh Eşrefzâde Abdullah Rûmî'nin şerefli kabridir” yazar. Burada sessizce Fâtiha okunur." },

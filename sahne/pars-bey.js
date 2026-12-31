@@ -46,8 +46,8 @@ export function parsBey(S) {
   const o = {
     merkez: C, yari: 4.2, on: [-u[0], -u[1]], tepe: 5.7, vakit: "ogle", yer, hedefKay: [0, 0], sil: (b) => (b.tur === "turbe" && uz(b.m, C) < 9) || /ehrek[uü]st/i.test(b.ad || "") || uz(b.m, K(-3.85, 18)) < 5 || uz(b.m, [-1, -8]) < 13, dolu: [P0, cm],
     alan: [["cim", ccw([K(-12.6, G.b0 - 0.3), K(G.a1, G.b0), K(G.a1, CM.b0), K(-12.6, CM.b0)])], ["toprak", ccw(ofset(P0, 0.95))], ["yaprakYer", ccw([K(-10.4, -5.1), K(-3.6, -5.1), K(-3.4, 1.8), K(-10.4, 4)])], ["kaldirimZ", ccw([K(G.a1 + 0.3, -9), K(G.a1 + 3.4, -9), K(G.a1 + 3.4, 30), K(G.a1 + 0.3, 30)])], ["cim", ccw([K(-3, -19), K(6, -12), K(6, G.b0 - 0.3), K(-9.6, G.b0 - 0.3)])]],
-    agac: [["cinar", ...K(3.4, 6.3), 0.55], ["cinar", ...K(-2.6, 6.2), 0.5], ["cinar", ...K(-9.4, 6.3), 0.7], ["servi", ...K(-5.5, -10), 0.95], ["servi", ...K(-1, -13.5), 1.1], ["cinar", ...K(11, -12), 0.8]],
-    yama: { m: K(0, 0), y: 13 }, bakis: { u: [Math.cos(203 * D2), Math.sin(203 * D2)], e: 0.1, d: 9.6 }, yuru: [...K(-9, 0), ...K(-5, 0.4)], icMalzeme: malzeme
+    agac: [["cinar", ...K(3.4, 6.3), 1.05], ["cinar", ...K(-2.6, 6.2), 0.9], ["cinar", ...K(-9.4, 6.3), 0.7], ["servi", ...K(-5.5, -10), 0.95], ["servi", ...K(-1, -13.5), 1.1], ["cinar", ...K(11, -12), 1.2]],
+    yama: { m: K(0, 0), y: 13 }, bakis: { u: [Math.cos(203 * D2), Math.sin(203 * D2)], e: 0.08, d: 9.6 }, yuru: [...K(-9, 0), ...K(-5, 0.4)], icMalzeme: malzeme
   };
   o.insanOto = 0; o.insan = () => [[...K(1.6, -4.5), S.h(...K(1.6, -4.5)), K(0, 0), "dua", "hanim"], [...K(4.2, -3.6), S.h(...K(4.2, -3.6)), K(0, 0), "dua", cep ? "ceketli" : "amca"], [...K(-1.6, 5.4), S.h(...K(-1.6, 5.4)), K(0, 2), "bagli", "genc"]];
   o.ziyaret = () => [

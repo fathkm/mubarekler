@@ -11,7 +11,7 @@ import { rasgele, tuval, doku } from "./dokular.js";
 import { T_, Mt } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { cimen } from "./bulut-a-hazire.js";
-import { aMalzeme } from "./bulut-a-ortak.js";
+import { aMalzeme, agacEkle } from "./bulut-a-ortak.js";
 import { arac, u4 } from "./bulut-a-ege.js";
 
 const R = {
@@ -31,7 +31,7 @@ export function aliBabaHasanBaba(S) {
   const zr = (b) => 0.122 * (4.9 - b), yapi = (a, b, k = 0) => a > -L - k && a < KA + k && b > -DT - k && b < k && (b < -KB || a < -KA * (b / KB) + 0.01 + k), alan = (a, b, k = 0) => a > A0 - k && a < A1 + k && b > B0 - k && b < B1 + k, yol = (a, b) => a > (b < 0 ? KA - 0.1 : 0.1) && a < 3.45, sol = (a, b) => a < -L && b < 0.5;
   const zz = (a, b) => (sol(a, b) ? 2.9 : a > 4.3 ? zr(b) - Math.min(0.7, (a - 4.3) * 0.5) : zr(b) + (a < 0 ? Math.min(0.7, -a * 0.16) * yum(0.2, 2, b) : 0));
   const o = sahneO(S, X, {
-    merkez: P(...CC), yari: 5, tepe: 7.2, alttan: 1, vakit: "ogle", icMalzeme: () => aMalzeme("abhb", S.cep, 1870, () => ({ abhbYap: Mt({ roughness: 0.85, side: 2 }), abhbKabuk: Mt({ roughness: 0.96 }), abhbBadana: Mt({ map: doku(badanaT(), { tam: true }), roughness: 0.93 }), abhbLevha: Mt({ map: doku(levhaT(1024, 512, "#dad7d0", [["VE OĞLU", 512, 222, 62], ["TÜRBESİ", 512, 338, 62], ["ALİ BABA", 210, 442, 62], ["HASAN BABA", 770, 442, 62]])(), { tekrar: false, tam: true }), roughness: 0.6 }), abhbSoz: Mt({ map: doku(levhaT(512, 460, "#e6e1d6", [["GELEN", 256, 180, 104], ["LÜTUF İLE", 256, 292, 104], ["GİDER", 256, 404, 104]])(), { tekrar: false, tam: true }), roughness: 0.85 }) })), hedefKay: [0, 0], bakisAyar: { u: 0.7, e: 0.02, d: 8.8, dik: { s: 0.6, e: 0.04, d: 9.6 } }, yayDar: [-1, 1], yama: { m: P(0, -1), y: 28 },
+    merkez: P(...CC), yari: 5, tepe: 7.2, alttan: 1, vakit: "ogle", icMalzeme: () => aMalzeme("abhb", S.cep, 1870, () => ({ abhbYap: Mt({ roughness: 0.85, side: 2 }), abhbKabuk: Mt({ roughness: 0.96 }), abhbBadana: Mt({ map: doku(badanaT(), { tam: true }), roughness: 0.93 }), abhbLevha: Mt({ map: doku(levhaT(1024, 512, "#dad7d0", [["VE OĞLU", 512, 222, 62], ["TÜRBESİ", 512, 338, 62], ["ALİ BABA", 210, 442, 62], ["HASAN BABA", 770, 442, 62]])(), { tekrar: false, tam: true }), roughness: 0.6 }), abhbSoz: Mt({ map: doku(levhaT(512, 460, "#e6e1d6", [["GELEN", 256, 180, 104], ["LÜTUF İLE", 256, 292, 104], ["GİDER", 256, 404, 104]])(), { tekrar: false, tam: true }), roughness: 0.85 }) })), hedefKay: [0, 0], bakisAyar: { u: 0.7, e: 0.0, d: 9.2, dik: { s: 0.6, e: 0.04, d: 9.6 } }, yayDar: [-1, 1], yama: { m: P(0, -1), y: 28 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), a2 = Math.max(A0, Math.min(A1, a)), b2 = Math.max(B0, Math.min(B1, b)), d = Math.hypot(a - a2, b - b2), z = g + zz(a2, b2) - (d ? 0.04 : 0.4); return z + (h - z) * yum(0, 6, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (yapi(a, b, 0.3)) return false; if (yol(a, b) && alan(a, b)) return true; if (a > -4 && a < 0.2 && b > 2.3 && b < B1) return true; return alan(a, b) ? false : undefined; },
     dolu: [pol(K)], sil: (q) => { const [a, b] = ab(...q.m); return a > -L - 1 && a < 1.6 && b > -DT - 1 && b < 0.8; }, alan: [["zemin", pol([[A0, B1], [A1, B1], [A1, B0], [A0, B0]])]], agac: [], yuru: [...P(2, 3.5), ...P(2.4, -1.5)]
@@ -95,6 +95,6 @@ export function aliBabaHasanBaba(S) {
     Q.cam([[5.0, -5.2, zr(-5.2) - 0.5, 0.29], [5.0, -5.2, 3.5, 0.25], [4.9, -5.1, 6, 0.2], [4.8, -5.0, 8.2, 0.1]], [[3.6, -4.6, 6.4, 1.05], [5.6, -4.2, 6.1, 1.2], [4.9, -6.4, 6.3, 1.2], [6.2, -5.8, 6.7, 1.1], [4.7, -4.9, 7.5, 1.35], [5.4, -5.6, 8.4, 1.1], [3.9, -5.9, 7.4, 1.05]], { K: R.igne, n: 520, kab: renk("#5b4c40") }); Q.cali(5.4, -1.6, zz(5.4, -1.6), 0.9, 1.5, R.sar, 900, 0.07);
     for (const [a, b, q, h] of [[-5.8, -0.9, 1.0, 3.3], [-6.0, -2.6, 1.2, 4.0], [-6.1, -4.6, 1.2, 3.6]]) { Q.cali(a, b, 2.85, q, h, R.sar, 7000, 0.055); }
   }
-  o.yap = () => { const ic = (x, y) => alan(...ab(x, y), 0.2); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); govde(); onu(); cevre(); };
+  o.yap = () => { const ic = (x, y) => alan(...ab(x, y), 0.2); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); govde(); onu(); cevre(); agacEkle(S, [["cinar", ...P(7.4, -7.5), 1.4, "karacam"], ["cinar", ...P(-7.5, -8.5), 1.4, "ihlamur"]]); };
   return o;
 }

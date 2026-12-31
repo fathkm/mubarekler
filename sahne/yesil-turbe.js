@@ -74,8 +74,8 @@ export function yesilTurbe(S) {
     sil: (b) => /Yeşil (Türbe|Cami)/.test(b.ad || "") || (b.tur === "turbe" && Math.hypot(...b.m) < 6) || uz(b.m, CM.sadirvan) < 4,
     dolu: [gv, ccw([P(-2.9, 9), P(2.9, 9), P(2.9, AP + CIK), P(-2.9, AP + CIK)]), ...CM.dolu, ccw([P(-19, OB), P(-2.7, OB), P(-2.7, OB + 0.6), P(-19, OB + 0.6)]), ccw([P(2.7, OB), P(19, OB), P(19, OB + 0.6), P(2.7, OB + 0.6)])],
     alan: [["cim", ccw(halka(17.5))], ["andezitZ", ccw([P(-2.6, 12), P(2.6, 12), P(3.4, OB), P(-3.4, OB)])], ["andezitZ", ccw([P(-20, OB), P(20, OB), P(24, OB + 13), P(-24, OB + 13)])], ...CM.alan],
-    agac: [["servi", ...P(-9.6, 17.2), 1.25], ["servi", ...P(11.5, 15.4), 1.3], ["servi", ...P(16.5, 13), 0.95], ["servi", ...P(-13.5, 12), 1.05], ["servi", ...P(-16, 3), 0.9], ["cam", ...P(-13, -11), 0.95], ["servi", ...P(14.5, -9), 1.05], ["cinar", ...P(17, 5), 0.9], ["cam", ...P(4, -17.5), 0.9], ["servi", ...P(-6, -17), 1], ["cinar", ...P(-17, 18), 0.85], ...CM.agac],
-    bakis: { u: [Math.cos(TH + 0.16), Math.sin(TH + 0.16)], e: 0.17, d: 45 }, yuru: [...P(0.5, 24.8), ...P(0, 9)], icMalzeme: ytMalzeme, icCanli: (K, sahne) => ytCanli(o, S, K, sahne),
+    agac: [["servi", ...P(-9.6, 17.2), 1.5], ["servi", ...P(10.8, 16.4), 1.65], ["servi", ...P(16.5, 13), 1.4], ["servi", ...P(-13.5, 12), 1.35], ["servi", ...P(-16, 3), 0.9], ["cam", ...P(-13, -11), 0.95], ["servi", ...P(14.5, -9), 1.05], ["cinar", ...P(17, 5), 0.9], ["cam", ...P(4, -17.5), 0.9], ["servi", ...P(-6, -17), 1], ["cinar", ...P(-17, 18), 0.85], ...CM.agac],
+    bakis: { u: [Math.cos(TH + 0.16), Math.sin(TH + 0.16)], e: 0.1, d: 41 }, yuru: [...P(0.5, 24.8), ...P(0, 9)], icMalzeme: ytMalzeme, icCanli: (K, sahne) => ytCanli(o, S, K, sahne),
     cicek: { p: ccw([P(3.2, 12.6), P(12, 10.6), P(12.8, 12), P(3.4, 14)]), n: 420, renk: ["#e7a9b0", "#d9687c", "#f1ded8", "#c8304a"] }
   };
   o.ziyaret = () => [

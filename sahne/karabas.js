@@ -15,6 +15,7 @@ import { renk } from "./yapi.js";
 import { yasli } from "./bulut-c-yas.js";
 
 import { bcMalzeme, plakaT, kufekiT, iz, saydam, izT, yolBosalt } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = 130.9, C0 = [-5.9, -0.9], L = 16.66, DE = 5.4, KAL = 0.5, HT = 3.28, HZ = 0.62, HC = 6.3, CB = -19.5;
 const W = [[1.05, 2.99, 2.87], [3.82, 5.56, 2.8], [9.37, 10.63, 2.77], [11.57, 13.07, 2.77]], KP = [6.94, 7.65, 2.56], WS = [[1.33, 2.68], [3.57, 4.88]];
@@ -34,7 +35,7 @@ export function karabas(S) {
     yari: 11, tepe: 6, vakit: "ogle", icMalzeme: () => kbdMalzeme(cep), icKat: g, merkez: P(5.6, 0), hedefKay: [0, 0], bakisAyar: { u: -0.5, e: 0.07, d: 14.5, dik: { s: -0.55, e: 0.08, d: 17 } }, yayDar: [-3, 3], yama: { m: P(6, -4), y: 28 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -3.5 - a, a - 17.5), Math.max(0, -20 - b, b - 9.5)), t = Math.min(1, d / 10), k = g + zem(a, b) - (b < 4.2 && b > -20 && a > -3 && a < 17.4 ? 0.12 : 0.02) - (a > -3.6 && a < 1.2 && b > 4 && b < 7.4 ? 0.4 : 0); return k + (h - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.4 && a < L + 0.4 && b < 0.4 && b > -20) return false; return bol(a, b) ? true : undefined; }, dolu: [Q(0, L, CB, 0)], sil: (q) => { const [a, b] = ab(...q.m); return a > -2 && a < 18 && b < 1 && b > -21; },
-    alan: [["toprak", Q(0.4, L - 0.4, -DE, -0.4)], ["cim", Q(-5, 18, 3.0, 11)]], agac: [["cinar", ...P(9.2, -3.6), 1.35], ["cinar", ...P(1.2, -4.0), 1.1], ["cinar", ...P(14.6, 3.7), 1.3], ["servi", ...P(12.6, -3.2), 0.9]], yuru: [...P(-1.5, 3), ...P(8, 1.6)]
+    alan: [["toprak", Q(0.4, L - 0.4, -DE, -0.4)], ["cim", Q(-5, 18, 3.0, 11)]], agac: [["cinar", ...P(9.2, -3.6), 1.6], ["cinar", ...P(1.2, -4.0), 1.5, "ihlamur"], ["cinar", ...P(14.6, 3.7), 1.5, "ihlamur"], ["servi", ...P(12.6, -3.2), 1.2], ["cinar", ...P(5.2, -5), 1.5, "ihlamur"]], yuru: [...P(-1.5, 3), ...P(8, 1.6)]
   });
   o.ziyaret = () => [
     { yol: [V(-4, 9.4, 0.7), V(-2.6, 7.4, 0.75)], bak: V(3.2, 0, 1.9), ad: "Karabaş Mustafa Ağa Türbesi", yazi: "Türbe, Tophane’deki Karabaş Mustafa Ağa Camii’nin kıble duvarına bitişik, üstü açık bir haziredir. Badanalı taş duvarın köşesinden iki yana geniş, demir parmaklıklı pencereler açılır." },
@@ -114,6 +115,6 @@ export function karabas(S) {
     const K = T_(["#3f7a32", "#4d8d3c", "#336629", "#5b9c47", "#2c5a25"]); for (let a = 2.0; a < 16.6; a += 0.55) { const h = 0.72 + Math.sin(a * 1.9) * 0.05; cali(S, "kbd", P(a, 3.72 + Math.sin(a * 3) * 0.05), g - 0.05, { R: 0.52, H: h, n: cep ? 70 : 240, L: K, r, boy: 0.055 }); }
     const ot = Y("Ot"), Ko = T_(["#5f8f3a", "#76a548", "#4d7a30", "#89b558"]); for (let i = 0; i < (cep ? 700 : 3600); i++) { const sol = r() < 0.25, a = sol ? -5 + r() * 2.8 : 0.4 + r() * 16, b = 4.6 + r() * 5.6; if (b > 6.4 && a < 1.5 && a > -3.5) continue; const z = zem(a, b) - 0.02, f = r() * 6.28, w = 0.012 + r() * 0.012, h = 0.1 + r() * (sol ? 0.14 : 0.3), dx = Math.cos(f) * w, dy = Math.sin(f) * w, e = 0.05 * (r() - 0.5); ot.dort(V(a - dx, b - dy, z), V(a + dx, b + dy, z), V(a + dx * 0.2 + e, b + dy * 0.2 + e, z + h), V(a - dx * 0.2 + e, b - dy * 0.2 + e, z + h), [0, 0, 1, 0, 1, 1, 0, 1], ton(sec(Ko), 0.15)); }
   }
-  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-5, 18, -20.4, 11]]); yolBosalt(S, bos); duvar(); cami(); hazire(); zemin(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-5, 18, -20.4, 11]]); yolBosalt(S, bos); duvar(); cami(); hazire(); zemin(); };
   return o;
 }

@@ -2,6 +2,7 @@
 // Dayanak: Commons'ta Sadrettin'in 1 Ocak 2023 ve Ali Osman Dilekoğlu'nun 28 Haziran 2026 tarihli fotoğrafları (CC BY-SA 4.0).
 // Tahminler: yapının haritada sınırı yoktur; ölçüler pencere ve kapı oranından, yönü fotoğraftaki güneşten ve yanındaki mescidin duvar yönünden. Arka yüz, çatının eğimi ve pencerelerin içi fotoğraflarda görünmez.
 // İçinin serbest lisanslı fotoğrafı yoktur: ziyaret kapının önünde biter.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { doku, tuval } from "./dokular.js";
 import { isle } from "./foto.js";
 import { blok } from "./bursa-ortak.js";
@@ -100,5 +101,5 @@ export function kabMalik(S) {
     cimen(S, "skbOt", (a, b) => W(a, b, 0), 700, (z) => { const a = -14 + z() * 28, b = -10 + z() * 24; return a > -8 && a < 8.6 && b > -8.9 && b < 6.6 ? null : [a, b]; }, r, R.ot, [0.06, 0.17]); cimen(S, "skbOt", (a, b) => W(a, b, 0), 60, (z) => (z() < 0.5 ? [-A - 0.08 - z() * 0.08, -BA + z() * 10.6] : [-A + z() * 6, BB + 0.05 + z() * 0.1]), r, R.ot, [0.05, 0.14]);
   }
   o.yap = () => { onYuz(); yanYuz(Sag, 1); yanYuz(Sol, 1); yanYuz(Arka, 0); sacak(); sundurma(); cevre(); };
-  return o;
+  return cevre30(S, o, "kab-bin-malik");
 }

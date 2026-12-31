@@ -33,7 +33,7 @@ export function burgacHatun(S) {
     { yol: [W(9.4, -3.6, 5.0), W(6.4, -4.4, 5.0)], bak: W(0, 0, 5.3), ad: "Kubbe ve koruma çatısı", yazi: "Kubbenin dış örtüsü dökülmüş, tuğlası ve taşı açığa çıkmıştır. Üstündeki yeşil çelik taşıyıcılı çatı, kümbeti yağmurdan korumak için yapılmıştır." },
     { yol: [W(8.2, 0.1, 1.9), W(6.4, 0.1, 1.7)], bak: W(2.6, 0, 3.15), ad: "Taş ve tuğla", yazi: "Altı kenarlı gövde gri kesme taş ile tuğla sıralarından örülmüştür. Pencerelerin altından kırmızı taştan bir kuşak geçer. Her yüzde tuğladan bir kemer, içinde dar bir pencere vardır." },
     { yol: [W(3.3, 3.2, 1.7), W(2.15, 4.3, 1.7)], bak: W(0.05, 3.2, 1.3), ad: "Kapı", yazi: "Kitabesi bulunmadığı için yapım yılı bilinmez; çoğunlukla 14. yüzyıla tarihlenir. Halk arasında Bîbî Hatun Türbesi adıyla da anılır." },
-    { yol: [W(0.05, 3.2, 1.7), W(0.9, 1.5, 1.75)], bak: W(-0.5, -1.1, 1.15), ad: "Türbenin içi", yazi: "İçerisi beyaz sıvalı, tuğla döşemeli sade bir odadır. Alt sırada sivri bir mihrap nişi, üstte dar pencereler görülür. Duvarların eteğindeki lekeler nemdendir." },
+    { yol: [W(0, 4.0, 1.7), W(0, 3.25, 1.7), W(0, 2.3, 1.7), W(0.9, 1.5, 1.75)], bak: W(-0.5, -1.1, 1.15), ad: "Türbenin içi", yazi: "İçerisi beyaz sıvalı, tuğla döşemeli sade bir odadır. Alt sırada sivri bir mihrap nişi, üstte dar pencereler görülür. Duvarların eteğindeki lekeler nemdendir." },
     { yol: [W(1.35, 0.95, 1.65), W(1.55, 0.2, 1.6)], bak: W(-0.2, -0.05, 0.75), ad: "Huzurda", yazi: "Burgaç Hatun’un kim olduğu, ne zaman yaşadığı kesin olarak bilinmiyor. Sandukası yeşil örtülerle kaplıdır. Burada sessizce Fâtiha okunur." }
   ];
   o.insan = () => [[...P(-1.2, 4.2), g, P(0, 3), "bagli", "hanim"]];

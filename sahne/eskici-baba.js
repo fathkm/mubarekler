@@ -15,6 +15,7 @@ import { doku } from "./dokular.js";
 import { renk } from "./yapi.js";
 import { aMalzeme, agacEkle, parke } from "./bulut-a-ortak.js";
 import { cimen, yamaOrgu, govdeCiz, kabukT } from "./bulut-a-hazire.js";
+import { direk } from "./bulut-a-cevre.js";
 
 const R = {
   tas: T_(["#a08f78", "#af9d84", "#8f7f6b", "#b8a68c", "#857868", "#a28a70", "#988872"]), duvar: T_(["#9a8568", "#ab9674", "#8a775d", "#b7a282", "#7d705e", "#a48c6a"]), harc: renk("#a8957d"), kose: T_(["#d3c8b0", "#c8bca2", "#dbd1bb"]),
@@ -89,7 +90,7 @@ export function eskiciBaba(S) {
     gv([[-2.7, 3.7, z, 0.1], [-2.75, 3.7, 3.6, 0.075], [-2.6, 3.65, 5.6, 0.04]], kar(R.kabuk, 0.7)); for (const [a, b, h] of [[-3.5, 3.9, 5.2], [-2.0, 3.3, 5.4], [-2.8, 4.4, 5.8], [-3.2, 3.0, 6.2]]) cubuk(S, "ekKabuk", V(-2.72, 3.7, 4), V(a, b, h), 0.03, kar(R.kabuk, 0.7), 5); { const O = [[-2.8, 3.7, 6.3, 0.95], [-3.6, 4.0, 5.4, 0.8], [-1.9, 3.3, 5.5, 0.85], [-2.6, 4.7, 5.6, 0.8], [-3.2, 2.9, 5.9, 0.75], [-2.2, 4.0, 4.7, 0.7], [-3.3, 3.8, 4.5, 0.6]]; yaprakla(S, "ekYap", (k) => { const [a, b, h, R1] = O[(k() * O.length) | 0], t = k() * 2 * PI, u = Math.acos(2 * k() - 1), q = R1 * (0.5 + 0.65 * k() ** 0.7); return [V(a + Math.cos(t) * Math.sin(u) * q, b + Math.sin(t) * Math.sin(u) * q, h + Math.cos(u) * q * 0.8), disa(t)]; }, 5200, r, R.yaprak, 0.11, true); }
     for (const [a, b, q, h] of [[-2.9, 4.8, 0.55, 0.75], [-1.9, 4.9, 0.6, 0.85], [-0.6, 5.1, 0.45, 0.6], [0.6, 4.9, 0.5, 0.95], [1.9, 5.3, 0.45, 0.6], [2.2, 4.0, 0.5, 0.7], [0.2, 3.6, 0.6, 0.8], [3.3, 1.5, 0.45, 0.7], [-1.9, 1.2, 0.7, 0.9]]) { const k0 = HB - 0.12; S.torna("ekYap", P(a, b), [[q * 0.5, g + k0], [q * 0.8, g + k0 + h * 0.5], [q * 0.4, g + k0 + h * 0.85], [0.02, g + k0 + h * 0.9]], 9, kar(R.cali[2], 0.4)); yaprakla(S, "ekYap", (k) => { const t = k() * 2 * PI, u = k() * PI * 0.55, s = 0.75 + 0.45 * k(); return [V(a + Math.cos(t) * Math.cos(u) * q * s, b + Math.sin(t) * Math.cos(u) * q * s, k0 + 0.05 + Math.sin(u) * h * s), disa(t)]; }, 1300, r, R.cali, 0.055, true); }
     cimen(S, "ekYap", V, 900, (k) => { const a = -3.4 + k() * 6.8, b = 0.4 + k() * 5; return bah(a, b, -0.5) ? [a, b] : null; }, r, R.cali, [0.08, 0.2], () => HB - 0.12);
-    agacEkle(S, [["cinar", ...P(-3, -14.5), 1.25, "cinar"], ["cinar", ...P(-9.5, -17), 1.1, "cinar"], ["servi", ...P(3.2, -10.6), 0.7, "servi"]]);
+    agacEkle(S, [["cinar", ...P(-3, -14.5), 1.7, "cinar"], ["cinar", ...P(-9.5, -17), 1.6, "cinar"], ["servi", ...P(3.2, -10.6), 0.7, "servi"]]);
   }
   function sokak() {
     // Kuzeydeki asfalt sokak: yama ve çatlak lekeleriyle
@@ -103,6 +104,6 @@ export function eskiciBaba(S) {
     const Q = [[-19.3, -0.3], [-A - 0.12, -0.3], [-A - 0.12, -8.9], [-19.3, -8.9]], H = 5.3; for (let k = 0; k < 4; k++) { const M = hat(Q[k], Q[(k + 1) % 4]), L = M.l; pano("ekSiva", M, [[0, -0.5], [L, -0.5], [L, H], [0, H]], 0, R.siva); if (k % 2) continue; const n = 5; for (let i = 0; i < n; i++) for (const h of k ? [2.9] : [0.8, 3.15]) { const u = L * ((i + 0.6) / (n + 0.2)), w = 0.42, b = 1.45; kut("Ahsap", M, u - w - 0.1, u + w + 0.1, h - 0.1, h + b + 0.1, 0.05, R.ahsap); pano("ekCam", M, [[u - w, h], [u + w, h], [u + w, h + b], [u - w, h + b]], 0.055, R.cam); kut("Ahsap", M, u - 0.03, u + 0.03, h, h + b, 0.075, R.ahsap, 0.05); for (const y of [0.45, 0.95]) kut("Ahsap", M, u - w, u + w, h + y - 0.02, h + y + 0.02, 0.07, R.ahsap, 0.05); } for (const u of [0.08, L - 0.08]) kut("Ahsap", M, u - 0.08, u + 0.08, 0, H, 0.03, R.ahsap); }
     kirmaCati(S, o, "ek", [-19.8, -A - 0.02, -9.4, 0.25], H, 1.9, [-15.4, -7.5], -4.6, R.kiremit); kut("Ahsap", hat([-19.8, 0.25], [-A - 0.1, 0.25]), 0, 15.55, H - 0.1, H + 0.02, 0, R.ahsap, -0.5);
   }
-  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return (a > -5 && a < 5.2 && b > -10 && b < 8) || (a > -20 && a < -4 && b > -9.5 && b < 1); }; aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[-20, 5.4, -9.6, 7], [-2, 14, 3, 17], [4, 10, -8, 4]]); komsu(); yapi(); bahceD(); sokak(); bitki(); };
+  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return (a > -5 && a < 5.2 && b > -10 && b < 8) || (a > -20 && a < -4 && b > -9.5 && b < 1); }; aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[-20, 5.4, -9.6, 7], [-2, 14, 3, 17], [4, 10, -8, 4]]); komsu(); yapi(); bahceD(); sokak(); bitki(); direk(S, V, 6.6, -4.6, { H: 7.5, q: 0.06, L: 0.9, kol: [[1, 0]], h0: hs(-4.6), c: renk("#8b9092") }); };
   return o;
 }

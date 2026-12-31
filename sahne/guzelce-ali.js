@@ -2,6 +2,7 @@
 // Dayanak: Sadrettin'in Commons'taki dış (Yahya Efendi 10, 11, 12) ve iç (Tomb of Güzelce Ali Paşa 01-03) fotoğrafları, uzaktan çekilmiş bir Boğaz görünüşü. Yer: OpenStreetMap; yönler fotoğraflardaki pusula kaydından.
 // Tahminler: kuzeybatıdaki ahşap giriş bölümü ve avlusu, yan evlerin arka yüzleri. Setteki yakın dönem kabirlerinin yazıları yazılmadı.
 // Yerel eksen: a dışarıdan bakanın sağına (kuzeydoğu), b türbeden denize (güneydoğu); (0, 0) türbenin ortası.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { yum } from "./bursa-ortak.js";
 import { cokgenP } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
@@ -93,5 +94,5 @@ export function guzelceAliPasa(S) {
     for (let i = 0; i < (cep ? 90 : 420); i++) { const a = -A + r() * (E1 + A); ot(Y("Ot"), W(a, A + 0.06 + r() ** 2 * 0.8, 0), 0.06 + r() ** 2 * 0.16, r, R.ot, 4); }
   }
   o.yap = () => { const K = [-24, 18, -25, 13]; aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > K[0] && a < K[1] && b > K[2] && b < K[3]; }); bosalt(S, o, [K]); govde(); evler(); set(); icKur(S, o, T); };
-  return o;
+  return cevre30(S, o, "guzelce-ali-pasa");
 }

@@ -1,10 +1,18 @@
 // ERZURUMLU İBRÂHİM HAKKI (Siirt, Tillo): hocası İsmâil Fakîrullah'ın türbesinde, onun kuzeyindeki sandukada yatar.
 // Yapı, içi ve çevresi tillo-fakirullah.js'teki modelin kendisidir; burada yalnız ziyaretin sırası ve metni İbrâhim Hakkı'ya göre kurulur.
+import { renk } from "./yapi.js";
+import { budanmis, direk } from "./bulut-a-cevre.js";
 import { tilloFakirullah } from "./tillo-fakirullah.js";
 
 export function ibrahimHakki(S) {
   const o = tilloFakirullah(S), w = (a, b, h) => [...o.K(a, b), o.g + h];
   const kisi = o.insan; o.insan = () => kisi().filter((k) => k[5] !== "hanim"); // koridorda bakış yolunun önünde duran ziyaretçi
+  // Fotoğraftaki yapraksız ağaçlar ve iki sokak direği; yerleri fotoğraftan yaklaşık
+  const yap = o.yap; o.yap = () => {
+    yap(); const V = (a, b, h) => [...o.K(a, b), h], yerH = (a, b) => S.h(...o.K(a, b)), r = S.r.bind(S);
+    for (const [a, b, H] of [[-7.5, -9.6, 5.4], [-9.5, -5, 5], [14.8, -14.6, 5.2], [21.5, -8, 6]]) budanmis(S, V, [a, b, yerH(a, b)], { H, q: 0.17, k: 4, ince: 0.58, r, c: renk("#4a4038") });
+    for (const [a, b, k] of [[-10.5, -2, 1], [20.8, -13, -1]]) direk(S, V, a, b, { H: 7.5, q: 0.05, L: 1.1, kol: [[k, 0]], h0: yerH(a, b), c: renk("#a9aeb0") });
+  };
   o.ziyaret = () => [
     { yol: [w(-4, -21, 4.2), w(0, -17, 2.4)], bak: w(6, 0, 4.2), ad: "Hoca ile talebenin türbesi", yazi: "Erzurumlu İbrâhim Hakkı Hazretleri, burada hocası İsmâil Fakîrullah Hazretleri'nin yanında yatar. Büyük kubbenin altı türbedir. Yanındaki koridor küçük kubbeli iki bölüme ve ışık kulesine bağlanır." },
     { yol: [w(7.4, -12.4, 1.9), w(9.4, -6.6, 1.72)], bak: w(11.9, -4.3, 1.4), ad: "Kapı", yazi: "Türbeye doğudaki küçük kubbeli bölümden girilir. İbrâhim Hakkı dokuz yaşındayken babasının yanına, Tillo'ya getirildi ve İsmâil Fakîrullah'ın yanında yetişti." },

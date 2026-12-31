@@ -13,6 +13,7 @@ import { eskit } from "./bursa-ortak.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, kufekiT, plakaT, kabartmaM, iz, yolBosalt, yaprakKume, govde, seritOt } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const HAM = [92, -205], AZ = 180, SM = 0.153, FL = 2.95, HT = 0.69, KB = [1.526, -1.398], TH = 0.718, KW = 0.75, KL = 2.9, DB = -4.35;
 const R = { dem: renk("#3a3d42"), kaf: renk("#26262a"), mer: renk("#e6e4e6"), bet: renk("#b9b2a8"), lev: renk("#f3f3f1"), yes: renk("#20453c"), gov: renk("#8a6a52"), koyu: T_(["#3f6b33", "#4d7d3b", "#325628", "#6a964a"]), gri: T_(["#7f9a68", "#91aa76", "#6b875a", "#a0b684"]), ard: T_(["#5f9440", "#76aa4c", "#4a7a35", "#8bbb58"]), ot: T_(["#8aa35a", "#a3b46c", "#6d8a45"]), kuru: T_(["#a08a64", "#8a7250", "#b59e76"]) };
@@ -31,7 +32,7 @@ export function laleliBaba(S) {
   const o = sahneO(S, X, {
     yari: 5, tepe: 3, vakit: "ogle", icMalzeme: () => lbMalzeme(cep), icKat: g, merkez: P(1.45, -1), hedefKay: [0, 0], bakisAyar: { u: -0.12, e: 0.1, d: 4.7, dik: { s: -0.14, e: 0.1, d: 6 } }, yayDar: [-5, 5], yama: { m: P(1.4, 0.5), y: 20 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -8 - a, a - 10), Math.max(0, b - 9, -8 - b)), t = Math.min(1, d / 7), k = -0.35; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
-    serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; return b > 0.35 && a < 3; }, dolu: [[P(-1.1, 0.12), P(3.1, 0.12), P(4.4, 3), P(7, 3), P(7, -5), P(-4.8, -5), P(-4.8, -2.1), P(-1.1, -2.1)]], sil: (x, y) => bol(...ab(x, y)), alan: [], agac: [["cinar", ...P(-3.6, -7.2), 0.9], ["cinar", ...P(6.4, -7.6), 0.9]], yuru: [...P(1.2, 4.2), ...P(1.3, 1.6)]
+    serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; return b > 0.35 && a < 3; }, dolu: [[P(-1.1, 0.12), P(3.1, 0.12), P(4.4, 3), P(7, 3), P(7, -5), P(-4.8, -5), P(-4.8, -2.1), P(-1.1, -2.1)]], sil: (x, y) => bol(...ab(x, y)), alan: [], agac: [["cinar", ...P(-3.6, -7.2), 1.3], ["cinar", ...P(6.4, -7.6), 1.3], ["servi", ...P(9.4, -4.4), 1.2]], yuru: [...P(1.2, 4.2), ...P(1.3, 1.6)]
   });
   o.ziyaret = () => [
     { yol: [V(0.6, 4.2, 1.6), V(0.8, 2.4, 1.55)], bak: V(1.5, -1.4, 0.95), ad: "Lâleli Baba makamı", yazi: "Semte adını verdiği nakledilen derviştir. Burası Laleli Camii’nin önündeki makamdır; kaynağa göre asıl türbesi 1957’de yıkılmış, Kemal Paşa Camii haziresine yeni bir mezar yapılmıştır. Yeri yaklaşıktır." },
@@ -71,7 +72,7 @@ export function laleliBaba(S) {
     const ta = (a, b, h, q, n, K, s, k = {}) => yaprakKume(S, "lbOt", V, [a, b, h], q, q * 0.85, n, K, s, r, { sark: 0.4, ...k });
     const yok = (a, b) => { const x = a - KB[0], y = b - KB[1], u = x * Math.cos(TH) + y * Math.sin(TH), v = x * Math.sin(TH) - y * Math.cos(TH); return u > -KW - 0.12 && u < 0.12 && v > -0.12 && v < KL + 0.1; };
     // lavanta benzeri gri yeşil çalılar: sağ ön; kafesin önünü kapatmaz
-    for (let i = 0; i < 95; i++) { const a = 1.8 + r() * 1.7, b = -0.5 - r() * 1.25, h = 0.25 + r() * 0.7; if (!yok(a, b)) ta(a, b, h, 0.21, 210, R.gri, 0.062, { en: 0.2, sark: 0 }); }
+    for (let i = 0; i < 118; i++) { const a = 1.8 + r() * 1.7, b = -0.5 - r() * 1.25, h = 0.25 + r() * 0.95; if (!yok(a, b)) ta(a, b, h, 0.21, 210, R.gri, 0.062, { en: 0.2, sark: 0 }); }
     for (let i = 0; i < 95; i++) { const a = 0.12 + r() * 0.85, b = -0.75 - r() * 1.7, h = 0.2 + r() * (b < -1.4 ? 1.25 : 0.7); if (!yok(a, b)) ta(a, b, h, 0.21, 150, r() < 0.6 ? R.koyu : R.gri, 0.06, { en: 0.3, sark: 0.2 }); } for (let i = 0; i < 110; i++) ta(-0.3 - r() * 4.4, -2.4 - r() * 0.7, 0.25 + r() * 1.25, 0.27, 150, r() < 0.35 ? R.gri : R.koyu, 0.065, { en: 0.3, sark: 0.2 });
     for (let i = 0; i < 190; i++) { const a = -4.7 + 5.2 * r() ** 1.15, h = 0.5 + r() * 3.7; ta(a, DB + 0.3 + r() * 0.4, h, 0.34, 130, R.koyu, 0.09, { en: 0.45, sark: 0.8 }); } for (let i = 0; i < 26; i++) ta(0.6 + r() * 1.0, DB + 0.35, 0.4 + r() * 1.7, 0.28, 80, R.koyu, 0.08, { en: 0.42, sark: 0.8 });
     // ince gövdeli ağaç, ardıç ve sağ arkadaki koyu servi dalları
@@ -81,6 +82,6 @@ export function laleliBaba(S) {
     for (let i = 0; i < 130; i++) { const a = 0.08 + r() * 2.8, b = -0.1 - r() * 0.75; seritOt(S, "lbOt", V, [a, b, 0.05], 0.14 + r() * 0.2, 14, r() < 0.7 ? R.ot : R.kuru, r, { w: 0.005, yat: 0.6, m: 4 }); }
     for (let i = 0; i < 130; i++) { const a = -0.6 + r() * 4.4, b = r() < 0.7 ? 0.06 + r() * 0.2 : r() * 2.5, f = r() * 6, l = 0.015 + r() * 0.025, C = Math.cos(f) * l, E = Math.sin(f) * l; Y("Ot").dort(V(a - C, b - E, 0.005), V(a + E * 0.5, b - C * 0.5, 0.009), V(a + C, b + E, 0.006), V(a - E * 0.5, b + C * 0.5, 0.009), [0, 0, 1, 0, 1, 1, 0, 1], ton(sec(R.kuru), 0.15)); }
   }
-  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [ALAN]); yolBosalt(S, bos); korkuluk([0, 0], [FL, 0]); korkuluk([0, -1.64], [0, 0], [1, 0]); korkuluk([-4.9, -2], [-0.98, -2], [0, 1]); kafes(); levhalar(); bahce(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [ALAN]); yolBosalt(S, bos); korkuluk([0, 0], [FL, 0]); korkuluk([0, -1.64], [0, 0], [1, 0]); korkuluk([-4.9, -2], [-0.98, -2], [0, 1]); kafes(); levhalar(); bahce(); };
   return o;
 }

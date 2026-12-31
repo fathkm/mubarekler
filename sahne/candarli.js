@@ -22,8 +22,8 @@ export function candarli(S) {
   const { B, D, IB, ID, KP, GC, HB, HD, PEN, KIC } = CN, MB = c2(B), MD = c2(D), G = S.ham(0, 0) + 0.12, w = (x, y, h) => [x, y, G + h], ick = (L, x, y, e) => x > L[0] + e && x < L[1] - e && y > L[2] + e && y < L[3] - e;
   const o = {
     merkez: [0, 0], C: [0, 0], G, w, yari: 9.0, on: [0, -1], T: (x, y) => [x, y], P: (x, y) => [x, y], icKat: G + KIC, icMerkez: MB, tepe: 9.6, vakit: "sabah", insanOto: 0, eskiMezar: true, duz: [34, 70], hedefKay: [0.6, -0.4],
-    sil: (b) => Math.hypot(...b.m) < 12, dolu: [ccw([[B[0], B[2]], [B[1], B[2]], [B[1], B[3]], [B[0], B[3]]]), ccw([[D[0], D[2]], [D[1], D[2]], [D[1], D[3]], [D[0], D[3]]])], alan: [["toprak", [[-24, -25], [26, -25], [26, 20], [-24, 20]]]], agac: [],
-    bakis: { u: [0.86, -0.5], e: 0.1, d: 19 }, yuru: [-0.6, -16, -0.6, -5.8], engeller: [], icMalzeme: cnMalzeme, icCanli: (K, sahne) => cnCanli(o, S, K, sahne),
+    sil: (b) => Math.hypot(...b.m) < 12, dolu: [ccw([[B[0], B[2]], [B[1], B[2]], [B[1], B[3]], [B[0], B[3]]]), ccw([[D[0], D[2]], [D[1], D[2]], [D[1], D[3]], [D[0], D[3]]])], alan: [["zemin", [[-24, -25], [26, -25], [26, 20], [-24, 20]]]], agac: [],
+    bakis: { u: [0.86, -0.5], e: 0.05, d: 19 }, yuru: [-0.6, -16, -0.6, -5.8], engeller: [], icMalzeme: cnMalzeme, icCanli: (K, sahne) => cnCanli(o, S, K, sahne),
     serbest: (x, y) => {
       if (ick(IB, x, y, 0.3)) return !o.mezar.some(([a, b, c, d]) => x > a - 0.25 && x < b + 0.25 && y > c - 0.25 && y < d + 0.25); if (Math.abs(x - KP[0]) < KP[1] - 0.12 && y > B[2] - 0.5 && y <= IB[2] + 0.32) return true;
       if (Math.abs(y - GC[0]) < GC[1] - 0.12 && x > IB[1] - 0.32 && x < ID[0] + 0.32) return true; if (ick(ID, x, y, 0.3)) return !(x > 3.3 && (y < -1.75 || y > -0.15)); if (ick(B, x, y, -0.35) || ick(D, x, y, -0.35)) return false; return undefined;

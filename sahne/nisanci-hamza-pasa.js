@@ -14,7 +14,7 @@ import { renk } from "./yapi.js";
 import { isle } from "./foto.js";
 import { aMalzeme, agacEkle, baklava, iz, pandantifN, tasTugla, taneT, gurCali } from "./bulut-a-ortak.js";
 
-const R = { tas: T_(["#cfc6ba", "#c0b7ab", "#dbd3c7", "#b8aea3"]), tugla: T_(["#b17d6f", "#a47062", "#bc8b7d", "#996658", "#b58376"]), harc: renk("#c4a59a"), hat: renk("#7d5147"), granit: renk("#aa9d93"), baslik: renk("#bcb7af"), siva: renk("#dba491"), sivaA: renk("#e2d5cb"), kursun: renk("#6f7780"), kursunK: renk("#343a42"), yesil: renk("#123a2e"), yesilA: renk("#15573f"), pas: renk("#7b4a35"), kara: renk("#1b1a19"), toprak: renk("#8d7966"), beton: T_(["#aaa7a0", "#9d9a93", "#b6b3ac"]), parke: T_(["#a59b94", "#988f89", "#b0a69f", "#a1958d"]), mermer: T_(["#b9b7b1", "#a5a4a0", "#c6c4bd", "#8f8e8b"]), ot: T_(["#5d7a3a", "#76904a", "#486330"]), yaprak: T_(["#47662f", "#5c7d3a", "#385326"]), kuru: T_(["#a08049", "#8b6a3a", "#b59a5c"]) };
+const R = { tas: T_(["#cfc6ba", "#c0b7ab", "#dbd3c7", "#b8aea3"]), tugla: T_(["#b17d6f", "#a47062", "#bc8b7d", "#996658", "#b58376"]), harc: renk("#c4a59a"), hat: renk("#7d5147"), granit: renk("#aa9d93"), baslik: renk("#bcb7af"), siva: renk("#dba491"), sivaA: renk("#e2d5cb"), kursun: renk("#6f7780"), kursunK: renk("#343a42"), yesil: renk("#123a2e"), yesilA: renk("#15573f"), pas: renk("#7b4a35"), kara: renk("#1b1a19"), toprak: renk("#8d7966"), beton: T_(["#aaa7a0", "#9d9a93", "#b6b3ac"]), parke: T_(["#96928d", "#89857f", "#a19d97", "#918c86"]), mermer: T_(["#b9b7b1", "#a5a4a0", "#c6c4bd", "#8f8e8b"]), ot: T_(["#5d7a3a", "#76904a", "#486330"]), yaprak: T_(["#47662f", "#5c7d3a", "#385326"]), kuru: T_(["#a08049", "#8b6a3a", "#b59a5c"]) };
 const F0 = 0.3, RS = 1.64, RG = 1.894, RF = 1.93, YB = 1.96, YS = 2.17, W = 0.6, H = 0.54, G = 0.27, HT = 3.26, Z0 = -0.1, SV = 0.03;
 const kose = (q, k) => { const f = F0 + (k * PI) / 3; return [q * Math.sin(f), q * Math.cos(f)]; };
 
@@ -93,7 +93,7 @@ export function nisanciHamzaPasa(S) {
     for (let i = 0; i < (cep ? 80 : 420); i++) { const a = (r() - 0.5) * 9, b = 0.8 + r() * 7; if (Math.hypot(a, b) < 2) continue; const e = 0.02 + r() * 0.02, f = r() * 6, C = Math.cos(f) * e, s = Math.sin(f) * e; Y("Yaprak").dort(V(a - C, b - s, Z0 + 0.006), V(a + s * 0.5, b - C * 0.5, Z0 + 0.012), V(a + C, b + s, Z0 + 0.006), V(a - s * 0.5, b + C * 0.5, Z0 + 0.014), [0, 0, 1, 0, 1, 1, 0, 1], sec(R.kuru)); }
   }
   o.yap = () => {
-    const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 8.5 && b > -9 && b < 10; }; aralikAc(S, o, bos); bosalt(S, o, [[-8.5, 8.5, -9, 10]]); agacEkle(S, [["cinar", ...P(-6.5, -6.5), 1.0, "ihlamur"], ["cinar", ...P(-1.5, -10.5), 1.1, "ihlamur"], ["servi", ...P(5.2, -5.2), 1.2], ["servi", ...P(7.6, -8), 1.25], ["cinar", ...P(3, -12), 1.05, "ihlamur"], ["servi", ...P(-9.5, -2), 1.1], ["cinar", ...P(10, 0), 0.95, "ihlamur"]]);
+    const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 8.5 && b > -9 && b < 10; }; aralikAc(S, o, bos); bosalt(S, o, [[-8.5, 8.5, -9, 10]]); agacEkle(S, [["cinar", ...P(-6.5, -6.5), 1.35, "ihlamur"], ["cinar", ...P(-1.5, -10.5), 1.5, "ihlamur"], ["servi", ...P(5.2, -5.2), 1.2], ["servi", ...P(7.6, -8), 1.25], ["cinar", ...P(3, -12), 1.5, "ihlamur"], ["servi", ...P(-9.5, -2), 1.1], ["cinar", ...P(10, 0), 1.3, "ihlamur"]]);
     ust(); for (let k = 0; k < 6; k++) sutun(k); parmaklik(); mumluk(); zemin(); mezarlar();
   };
   return o;

@@ -2,6 +2,7 @@
 // Dayanak: Karakalem'in Commons'taki fotoğrafları (hazire duvarının pencerelerinden üç bakış, son cemaat yeri, avlu kapısı); cami sınırı OpenStreetMap'ten.
 // Tahminler: caminin güneydoğu yüzü, çatısı ve minarenin boyu, hazirenin batı ucu. Fotoğrafta bakış pencerelerden olduğu için taşların arası metrelerle değil, göz kararıyla yerleştirildi. Hangi kabrin Âşıkpaşazâde'nin olduğu işaretli değil; model de işaretlemez.
 // Yerel eksen: a güneydoğudan bakanın sağına (kuzeydoğu), b dışarı (güneydoğu); (0, 0) caminin güney köşesi. Hazire a -14..-1,4, b -14..0.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { ccw } from "./yapi.js";
@@ -117,5 +118,5 @@ export function asikpasazade(S) {
     const L = [[-9, -4.4], [-12.2, -5.2], [-6.1, -3.7], [-5.1, -6.9], [-2.75, -5.5], [-3.9, -8.2], ...o.agac.map((q) => ab(q[1], q[2]))]; for (let i = 0; i < 900 && L.length < (cep ? 24 : 42); i++) { const a = SOL + 0.6 + r() * 10.6, b = -5.6 - r() * 8; if (L.some((q) => Math.hypot(q[0] - a, q[1] - b) < 1.05)) continue; L.push([a, b]); if (r() < 0.45) st(a, b, { R: 0.11 + r() * 0.03, H: 0.8 + r() * 0.5, bas: r() < 0.7 ? "kavuk" : "duz" }); else lv(a, b, { w: 0.26 + r() * 0.12, H: 0.85 + r() * 0.6, uc: ["omuz", "yay", "sivri"][(r() * 3) | 0], cell: r() < 0.6 ? 0 : 1 }); }
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -19 && a < 18 && b > -17 && b < 24; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); cami(); duvarlar(); zemin(); kabirler(); };
-  return o;
+  return cevre30(S, o, "asikpasazade");
 }
