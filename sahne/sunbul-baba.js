@@ -1,6 +1,8 @@
 // SÜNBÜL BABA ZAVİYESİ VE TÜRBESİ (Tokat, 1291-92): mukarnaslı mermer taçkapı, moloz taş kubbeli mescit, solunda alçak kubbeli türbe, sağında sonradan eklenmiş beyaz ev.
 // Dayanak: Commons'taki dokuz serbest fotoğraf (Dosseman, CC BY-SA 4.0). Haritada yapının yalnız kuzey parçası çizili; cephenin bulvara (doğuya) baktığı ışığın yönünden, komşu yapılardan ve kuzeydeki sokaktan çıkarıldı. Ölçüler kapı enine göre oranlandı.
 // K(a, b): a kuzey (cepheye bakana göre sağ), b batı (içeri). h: bahçe yolundan metre.
+import { agacEkle } from "./bulut-a-ortak.js";
+import { cevreEkle, komsuRenk } from "./bulut-d-cevre.js";
 import { renk, B } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -24,14 +26,14 @@ export function sunbulBaba(S) {
     g, K, ab, U, w, r, P, serbest, yer, get icKat() { return kat; }, T: (a, b) => K(a, b), merkez: K(-2.2, 2), yari: 12, on: [UY, -UX], tepe: 11.8, vakit: "sabah", duz: [16, 30], icMerkez: K(0, 0.5),
     dolu: [dk(Q.TA, Q.MA, 0, Q.TB), dk(Q.MA, Q.EA, -0.3, Q.MB), dk(-Q.PG, Q.EA, 5, Q.WB)], engeller: [], sil: (b) => Math.hypot(...b.m) < 4 || Math.hypot(b.m[0] + 8.9, b.m[1] - 0.3) < 3,
     alan: [["cim", dk(1.1, 8.4, -6.2, -0.3)], ["cim", dk(-13, -2, -6.2, -0.1)], ["kaldirimZ", dk(-13.4, 8.6, -8.4, -6.2)], ["cim", dk(-13.4, -2.4, Q.MB, 13.5)]],
-    agac: [["cam", 8.6, -5.4, 0.55], ["cam", -14.2, -3.6, 0.42], ["cinar", -13.6, 9.5, 0.55], ["cinar", 9.5, 13.5, 0.5]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
+    agac: [["cam", -14.2, -3.6, 0.42], ["cinar", -13.6, 9.5, 0.55], ["cinar", 9.5, 13.5, 0.5]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
     yayDar: [-12, 9], bakis: { u: [K(-0.18, -0.98)[0] - O[0], K(-0.18, -0.98)[1] - O[1]], e: 0.13, d: 25.5 }, yuru: [...K(-0.2, -8.4), ...K(0, 0)], icMalzeme: () => sbMalzeme(cep)
   };
   o.ziyaret = () => [
     { yol: [w(-5.5, -15, 4.6), w(-2.6, -12.5, 2.8)], bak: w(-2, 0, 4.3), ad: "Sünbül Baba Zaviyesi", yazi: "Hacı Sünbül'ün 1292'de, Sultan II. Mesud devrinde yaptırdığı zaviyeden taçkapı, mescit ve türbe bölümü ayaktadır. Hacı Sünbül, vezir Muînüddin Pervâne'nin kızının âzatlısıydı." },
     { yol: [w(-0.2, -7.4, 1.8), w(0, -4.6, 1.85)], bak: w(0, 0, 4.5), ad: "Mermer taçkapı", yazi: "Kapının üstü kademe kademe oyulmuş mukarnaslarla örtülüdür. Kenarlarda kıvrık dallı ince bir bezeme kuşağı dolaşır." },
     { yol: [w(0, -2.2, 2.6), w(0, -1.5, 3.05)], bak: w(0, 0.9, 4.6), ad: "Kitabe", yazi: "Kapının üstünde üç satırlık yapım kitabesi vardır. Modeldeki kabartma, taşın fotoğrafından çizgi çizgi izlendi." },
-    { yol: [w(-0.6, -4.5, 1.85), w(-4.6, -5.4, 1.5), w(-9.4, -6.6, 1.5)], bak: w(-10, 1.5, 3.1), ad: "Türbe", yazi: "Soldaki alçak kubbeli bölüm türbedir ve zaviyeyi yaptıran Hacı Sünbül'e ait olduğu kabul edilir. Evliya Çelebi onu Hacı Bektâş-ı Velî'nin halifesi olarak anar." },
+    { yol: [w(-0.4, -7.1, 1.75), w(-4.6, -7.4, 1.6), w(-9.4, -7.5, 1.6)], bak: w(-10, 1.5, 3.1), ad: "Türbe", yazi: "Soldaki alçak kubbeli bölüm türbedir ve zaviyeyi yaptıran Hacı Sünbül'e ait olduğu kabul edilir. Evliya Çelebi onu Hacı Bektâş-ı Velî'nin halifesi olarak anar." },
     { yol: [w(-15, -2, 2.4), w(-14.4, 8, 2.2), w(-9.5, 12.8, 2.4)], bak: w(-5.4, 6, 4.1), ad: "Arka cephe", yazi: "Arkadan mescidin büyük kubbesiyle türbenin küçük kubbesi birlikte görülür. Duvardaki yarım kemer, zaviyenin bugün ayakta olmayan bölümünden kalmıştır. İçeriyi gösteren serbest bir fotoğraf bulamadığımız için ziyaret burada biter." }
   ];
   o.insan = () => [[...K(3.4, -4.6), g, K(0, 0), "dua", "amca"], [...K(-6.5, -7.2), S.h(...K(-6.5, -7.2)), K(-10, 1), "bagli", "hanim"]];
@@ -130,7 +132,7 @@ export function sunbulBaba(S) {
 
   function bahce() {
     // taş döşeli yol ve bordürleri
-    const b0 = -6.2, b1 = Q.PB - ST.n * ST.d + 0.05; Y("sbYol").dort(w(-0.95, b0, 0.03), w(0.95, b0, 0.03), w(0.95, b1, 0.03), w(-0.95, b1, 0.03), [-0.24, b0 / 4, 0.24, b0 / 4, 0.24, b1 / 4, -0.24, b1 / 4]); for (const s of [-1, 1]) kutK("sbSilme", s * 1.02, (b0 + b1) / 2, -0.25, 0.14, b1 - b0, 0.36, R.bas[s > 0 ? 0 : 1]);
+    const b0 = -6.2, b1 = Q.PB - ST.n * ST.d + 0.05; Y("sbYol").dort(w(-0.95, b0, 0.03), w(0.95, b0, 0.03), w(0.95, b1, 0.03), w(-0.95, b1, 0.03), [-0.24, b0 / 4, 0.24, b0 / 4, 0.24, b1 / 4, -0.24, b1 / 4], [0.7, 0.69, 0.66]); for (const s of [-1, 1]) kutK("sbSilme", s * 1.02, (b0 + b1) / 2, -0.25, 0.14, b1 - b0, 0.36, R.bas[s > 0 ? 0 : 1]);
     const cimen = (a0, a1, c0, c1, h) => Y("sbCim").dort(w(a0, c0, h), w(a1, c0, h), w(a1, c1, h), w(a0, c1, h), [a0 / 3, c0 / 3, a1 / 3, c0 / 3, a1 / 3, c1 / 3, a0 / 3, c1 / 3]); cimen(1.09, 8.4, b0, 0.4, 0.05); cimen(-1.6, -1.09, b0, 0, 0.05); cimen(-13.2, -1.8, b0, 0.1, -0.5); cimen(-13.2, -2.2, Q.MB, 13.4, 0.02);
     // solda istinat duvarı, üstünde demir korkuluk
     { const x = -1.78, M = DZ([x - 0.17, 0], [x - 0.17, b0]); moloz(M, -1.0, 0.2); const N = DZ([x + 0.17, b0], [x + 0.17, 0]); moloz(N, -0.4, 0.2); kutK("sbSilme", x, b0 / 2, 0.2, 0.46, -b0, 0.09, R.bas[2]); parmak([x, b0 + 0.1], [x, -0.45], 0.29); }
@@ -141,5 +143,9 @@ export function sunbulBaba(S) {
     for (const [a, b, q, H] of [[-2.7, -3.6, 0.5, 1.0], [-3.7, -4.2, 0.45, 0.9], [-5.2, -4.9, 0.5, 0.8]]) cal(a, b, -0.5, q, H, 420, 1); for (const [a, b] of [[-3.6, 8.6], [-4.9, 8.9], [-6.2, 8.5], [-7.4, 8.8]]) cal(a, b, 0, 0.75, 1.1, 520, 0); cal(6.6, -0.35, 0, 0.55, 0.9, 380, 0);
     const OT = ["#6f9340", "#86a952", "#557a30"].map(renk); for (let i = 0; i < (cep ? 260 : 1100); i++) { const v = r(), [a, b, h] = v < 0.5 ? [1.15 + r() * 7.1, -6 + r() * 6, 0.04] : v < 0.85 ? [-13 + r() * 11, -6 + r() * 6, -0.51] : [-13 + r() * 10.5, 6.8 + r() * 6, 0.01]; if (icin(a, b, [Q.TA, Q.MA, 0, Q.TB], 0.1)) continue; ot(Y("sbBitki"), w(a, b, h), 0.05 + r() * 0.08, r, OT, 3); }
   }
+  // Soldaki yüksek apartmanlar fotoğrafta beyazdır; bayrak direği korkuluğun gerisinde durur
+  komsuRenk(S, (b) => { const [a, c] = ab(...b.m); return a < -8 && a > -60 && c > -20 && "#e9e8e4"; });
+  agacEkle(S, [["cam", ...K(4.6, -4.0), 1.05, "karacam"], ["cam", ...K(-9.6, -3.4), 0.34, "ladin"]]);
+  cevreEkle(S, o, () => { const p = K(-6.4, -2.8), z = g - 0.5; S.torna("duz", p, [[0.16, z], [0.16, z + 0.12], [0.055, z + 0.16], [0.032, z + 8.6], [0.06, z + 8.66], [0.004, z + 8.74]], 10, [0.62, 0.63, 0.64]); });
   return o;
 }

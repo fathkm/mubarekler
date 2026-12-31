@@ -3,6 +3,8 @@
 // Var olan: iki sokak yüzü, taşkın dam döşemesi, kubbe, demir kapı, küçük çıkma duvar, ad levhası, iki uyarı levhası, ahşap direk ve payandası, kaldırım, sarı karolar, briket duvar, portakal ağacı, bahçe kapısı.
 // Tahmin: arka ve sağ yan yüz (düz), kubbenin görünmeyen kısmı. İçi fotoğrafta yok, çizilmedi. Harita yapısı (10 × 10 m) bahçeyi de kapsıyor; güney köşesi esas alındı.
 // Yerel eksen: köşe (0,0); a sağ yüz boyunca sağa, b sağ yüzden sokağa; kapı a = 0 yüzünde, b < 0; h = 0 kaldırım.
+import { agacEkle } from "./bulut-a-ortak.js";
+import { cevreEkle, kablo } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -22,7 +24,7 @@ export function hzHidir(S) {
     merkez: P(EN / 2, -BO / 2), yari: 5, tepe: 4.3, vakit: "ogle", icMalzeme: () => qrMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.9, e: 0.02, d: 9.2, dik: { s: -0.9, e: 0.03, d: 12 } }, yayDar: [-6, 4], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.35 && a < 9 && b > -9 && b < 0.35) return false; return Math.hypot(a + 0.25, b - 0.9) < 0.4 ? false : uz(a, b) < 6 ? true : undefined; },
     dolu: [X.pol([[0, -BO], [EN, -BO], [EN, 0], [0, 0]])], sil: (q) => { const [a, b] = ab(...q.m); return a > -1 && a < 11 && b > -11 && b < 1; }, alan: [], yuru: [...P(-3.5, 3.5), ...P(-0.9, 0.2)],
-    agac: [["cam", ...P(6.6, -2.6), 0.85]]
+    agac: []
   });
   o.ziyaret = () => [
     { yol: [W(-6.5, 3.4, 1.55), W(-5.2, 1.6, 1.5)], bak: W(0.4, -1.8, 1.5), ad: "Hz. Hıdır Makamı", yazi: "Mersin Toroslar’da, bir sokak köşesindeki küçük makam. Kaynağa göre burası kabir değil, hatıra olarak ziyaret edilen bir makamdır; peygamber ve sahabe makamlarının çoğu böyledir." },
@@ -72,5 +74,7 @@ export function hzHidir(S) {
     otlar(K, W, Zd, r, cep ? 260 : 700, (r) => { const k = r(); return k < 0.35 ? [-0.02 - r() * 0.16, -4.5 - r() * 1.2, 0.06 + r() * 0.2] : k < 0.6 ? [-1.45 - r() * 0.08, -7 + r() * 7.6, 0.03 + r() * 0.08] : k < 0.75 ? [0.02 - r() * 0.08, -2.6 + r() * 2, 0.03 + r() * 0.07] : [3.55 + r() * 1.2, r() * 0.12, 0.06 + r() * 0.28]; }, [...R.ot, ...R.yes], "Ot", 1);
   }
   o.yap = () => { yapi(); cevre(); };
+  // Arsanın sağındaki koyu iğne yapraklı ağaç ve direkten geçen elektrik telleri
+  cevreEkle(S, o, () => { agacEkle(S, [["cam", ...P(6.9, -2.9), 1.0, "karacam"]]); const T = [...P(-0.27, 0.9), g + 7.35]; for (const [a, b, h, s] of [[-6, -22, 7.6, 0.8], [-6.4, -22, 7.2, 0.9], [22, 3.6, 7.8, 0.9], [-14, 9, 7.6, 0.7]]) kablo(S, T, [...P(a, b), g + h], s, 0.011); });
   return o;
 }

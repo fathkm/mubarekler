@@ -8,6 +8,7 @@ import { kemerN, yum } from "./bursa-ortak.js";
 import { PI2, yon, duzM, tasDuvar, profil, ag, ot } from "./uc-kumbetler-orgu.js";
 import { kusakYol } from "./hudavend-hatun-oyma.js";
 import { AK, AKS, asikMalzeme } from "./asik-pasa-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const DR = Math.PI / 180, T8 = Math.tan(22.5 * DR), T_ = (L) => L.map((c) => renk(c)), kar = (c, k) => c.map((v) => v * k);
 export const AP = { A0: 235 * DR, F: [-0.83, -1.92], SOL: -5.3, SAG: 5.3, ARKA: -7.35, SAC: 5.55, KU: -3.6, KD: 0.35, RU: 1.6, RD: -3.675, RY: 2.675, H0: -4.35, H1: -1.95, IKD: -2.05 }; // F: cephe ortası; K: taçkapı; R: oda; H: koridor; IKD: iç kapı
@@ -25,7 +26,7 @@ export function asikPasa(S) {
   const o = {
     merkez: C, yari: 6.5, on: n0, serbest, g: G, tepe: 9.8, G, P, T: P, W, dolu: [dik(SOL, SAG, ARKA, 0.35)], yer, sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 11,
     alan: [["kaldirimZ", dik(-1.9, 7.4, -8.6, 2.5)], ["tasZ", dik(KU - 1.2, KU + 1.2, 0.3, 19)], ["cim", dik(-1.9, 9, 2.6, 8.6)], ["cim", dik(-9, KU - 1.3, -2, 9)]], yama: { m: P(0, 0), y: 13 },
-    agac: [["cam", ...P(3.3, 3.5), 0.3], ["cam", ...P(11.5, 3.5), 0.7], ["cam", ...P(9.6, -3), 0.9], ["servi", ...P(-8.4, 3.5), 0.8], ["cam", ...P(-10.5, -4), 0.95], ["cam", ...P(3, -12.5), 0.9], ["cinar", ...P(-9.5, 13), 0.75], ["cam", ...P(9, 14), 0.9]],
+    agac: [["servi", ...P(-8.4, 3.5), 0.8], ["cam", ...P(-10.5, -4), 0.95], ["cam", ...P(3, -12.5), 0.9], ["cinar", ...P(-9.5, 13), 0.75], ["cam", ...P(9, 14), 0.9]],
     vakit: "ogle", bakis: { u: yon(A0 + 14 * DR), e: 0.1, d: 17 }, yuru: [...P(KU + 0.5, 12), ...P(KU, 0)], engeller: [], icMalzeme: asikMalzeme
   };
   o.ziyaret = () => [
@@ -154,5 +155,7 @@ export function asikPasa(S) {
     // Çatıdaki küçük aydınlatma
     { const p = P(4.6, -0.3), y = G + SAC + 0.02; S.kutu("apDemir", p, t0, y, 0.05, 0.05, 0.22, B); S.kutu("apDemir", p, t0, y + 0.2, 0.26, 0.14, 0.2, kar(B, 1.6)); }
   }
+  // Duvarın önündeki genç çamlar ve sağdaki iri çam
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 507); agacKoy(S, [["cam", P(2.6, 3.6), 0.36, "karacam"], ["cam", P(5.4, 3.4), 0.46, "karacam"], ["cam", P(9.6, 1.6), 0.72, "karacam"], ["cam", P(11.4, -4), 0.85, "karacam"]]); }; }
   return o;
 }

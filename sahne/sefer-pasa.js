@@ -9,6 +9,7 @@ import { tasDuvar, ot } from "./uc-kumbetler-orgu.js";
 import { arac, PI2 } from "./burmali-minare-ortak.js";
 import { kar, sivF, sivN, egik } from "./ahmed-gazi-becin-ortak.js";
 import { spMalzeme, Q, R } from "./sefer-pasa-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const PI = Math.PI, UX = 0.9164, UY = 0.4003, T8 = Math.tan(PI / 8), cl = (v, a, b) => Math.min(b, Math.max(a, v));
 export function seferPasa(S) {
@@ -27,7 +28,7 @@ export function seferPasa(S) {
   const o = {
     g, K, ab, w, r, P, serbest, yer, get icKat() { return kat; }, T: (a, b) => K(a, b), merkez: [0, 0], yari: 7, on: U, tepe: 12.2, vakit: "sabah", duz: [12, 26], icMerkez: K(0, 0), dolu: [dk(-A, A, -A, A)], engeller: [], sil: (b) => Math.hypot(...b.m) < 3.5,
     alan: [["kaldirimZ", ccwK([sk(0.1, -9.5), sk(5.6, -9.5), sk(5.6, 9.5), sk(0.1, 9.5)])], ["toprak", ccwK([[Q.YA, -7.4], [4.4, -5.4], [4.4, Q.YB], [Q.YA, Q.YB]])], ["toprak", dk(Q.YA, -A, Q.YB, 4.8)], ["toprak", dk(-A, 5.6, A, 4.8)]],
-    agac: [["cinar", -9.2, 2.8, 0.8], ["cinar", -8.4, 7.4, 0.95], ["cinar", 0.5, 7.4, 0.8], ["cinar", 7.9, -6.6, 0.9], ["servi", -6.2, 9.0, 1.15], ["servi", -4.4, 9.8, 1.25], ["cinar", -11.6, 8, 0.6]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
+    agac: [["cinar", -9.2, 2.8, 0.8], ["cinar", -8.4, 7.4, 0.95], ["servi", -4.4, 9.8, 1.25], ["cinar", -11.6, 8, 0.6]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
     yayDar: [-4, 6], bakis: { u: [K(0.96, 0.28)[0], K(0.96, 0.28)[1]], e: 0.1, d: 17.4 }, yuru: [...K(13.4, 1.4), ...K(4, 0)], icMalzeme: () => spMalzeme(cep)
   };
   o.ziyaret = () => [
@@ -105,5 +106,7 @@ export function seferPasa(S) {
       if (on) for (let k = 0; k * 0.55 < 2 * l; k++) kut("spAhsap", M, -l + 0.2 + k * 0.55, H - 0.04, 0.09, 0.11, -0.1, 0.62, ah); });
     const L = EV.map((p) => p), m = [0, 1].map((k) => L.reduce((s, p) => s + p[k], 0) / 4), us = L.map((p) => { const d = [p[0] - m[0], p[1] - m[1]], l = Math.hypot(...d); return [p[0] + (d[0] / l) * 0.85, p[1] + (d[1] / l) * 0.85]; }), t0 = [(us[0][0] + us[3][0]) / 2, (us[0][1] + us[3][1]) / 2], t1 = [(us[1][0] + us[2][0]) / 2, (us[1][1] + us[2][1]) / 2], ko = [0.24, 0.76].map((k) => [t0[0] + (t1[0] - t0[0]) * k, t0[1] + (t1[1] - t0[1]) * k]); const yz = (a, b, c, d2) => { const l = Math.hypot(a[0] - b[0], a[1] - b[1]); Y("spKiremit").dort(w(...b, H + 0.08), w(...a, H + 0.08), w(...c, H + 1.15), w(...d2, H + 1.15), [0, 0, l / 2, 0, l / 2, 1.3, 0, 1.3], B); Y("spAhsap").dort(w(...a, H + 0.05), w(...b, H + 0.05), w(...d2, H + 1.1), w(...c, H + 1.1), [0, 0, l / 2, 0, l / 2, 1.3, 0, 1.3], ah); }; yz(us[0], us[1], ko[0], ko[1]); yz(us[1], us[2], ko[1], ko[1]); yz(us[2], us[3], ko[1], ko[0]); yz(us[3], us[0], ko[0], ko[0]);
   }
+  // Solda duvarın üstüne sarkan koyu yapraklı ağaç, arkada kavaklar; duvar dibinde yosunlu otlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 504); agacKoy(S, [["cinar", K(3.0, -7.6), 1.0, "ihlamur"], ["cinar", K(-7.6, 3.4), 0.95, "kavak"], ["cinar", K(-8.8, 5.4), 1.0, "kavak"], ["cinar", K(-3.4, 8.2), 0.85, "ihlamur"]]); }; }
   return o;
 }

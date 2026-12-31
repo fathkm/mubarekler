@@ -3,6 +3,8 @@
 // Var olan: taş sıraları, sığ kemerli yüz panoları, burmalı köşeler, bel ve saçak kuşakları, batı ve güney yüzdeki mukarnaslı pencereler, kaidedeki dar delikler, külahın çubukları, bilgi levhası.
 // Tahmin: doğu ve kuzey yüzler (görünen yüzlerin eşi sayıldı; giriş bu yanlarda olabilir), mukarnasın ayrıntısı. İçin fotoğrafı yok, çizilmedi. Güneydeki ağaç yapıyı örttüğü için yana alındı.
 // Yerel eksen: a güney yüze bakana göre sağa (doğuya), b güneye; (0, 0) kümbetin ortası; h = 0 kaide dibi.
+import { agacEkle } from "./bulut-a-ortak.js";
+import { cevreEkle, yesillik } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -23,7 +25,7 @@ export function kesisKumbeti(S) {
     merkez: P(0, 0), yari: 6, tepe: 13.8, vakit: "ogle", icKat: g, icMalzeme: () => kpMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.55, e: 0.02, d: 19.5, dik: { s: -0.5, e: 0.03, d: 22 } }, yayDar: [-6, 10], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); return Math.max(Math.abs(a), Math.abs(b)) < 4 ? false : Math.hypot(a, b) < 21 ? true : undefined; },
     dolu: [X.pol([[-3.9, 3.9], [3.9, 3.9], [3.9, -3.9], [-3.9, -3.9]].map((p) => [...p]))], sil: (k) => { const [a, b] = ab(...k.m); return Math.hypot(a, b) < 9; }, alan: [],
-    agac: [["cinar", 11, -9, 0.62], ["cinar", -15, -7, 0.7], ["uzak", 14, -13, 1], ["cinar", 3, -16, 0.7], ["uzak", -7, -18, 1], ["cam", 19, -3, 0.7], ["uzak", -19, -14, 1.1], ["uzak", 20, -15, 1.1]].map(([t, a, b, k]) => [t, ...P(a, b), k]), yuru: [...P(-8, 12), ...P(3, 9)]
+    agac: [["cinar", -10.8, 2.6, 0.85], ["cinar", 11, -9, 1.05], ["cinar", -13, -8, 1.1], ["uzak", 14, -13, 1], ["cinar", 3, -16, 0.7], ["uzak", -7, -18, 1], ["cam", 19, -3, 0.7], ["uzak", -19, -14, 1.1], ["uzak", 20, -15, 1.1]].map(([t, a, b, k]) => [t, ...P(a, b), k]), yuru: [...P(-8, 12), ...P(3, 9)]
   });
   o.ziyaret = () => [
     { yol: [W(-10.5, 16, 1.4), W(-6.5, 11.5, 1.6)], bak: W(0, 0, 6.6), ad: "Keşiş Kümbeti", yazi: "Kimin için yapıldığı bilinmez; sahibini bildiren bir yazı yoktur. Yapı özelliklerine bakılarak on dördüncü yüzyıla tarihlenir. Tek Kümbet diye de anılır." },
@@ -87,5 +89,7 @@ export function kesisKumbeti(S) {
     const B = []; for (const [a0, a1, b0, b1, m] of [[-16, -9, -12, -3, 12], [6, 15, -15, -6, 12], [-6, 5, -17, -9, 10]]) for (let i = 0; i < m; i++) { const a = a0 + r() * (a1 - a0), b = b0 + r() * (b1 - b0), q = 0.5 + r() * 0.7, v = q * (0.7 + r() * 0.5); B.push([a, b, Z(a, b) + v * 0.6, q, v]); } obek(S, W, "kpYaprak", B, 15000, r, R.cali, 0.09, true, 22);
   }
   o.yap = () => { kaide(); govde(); kulah(); yer(); bosalt(S, o, [[-8, 8, -8, 8]]); };
+  // Kümbetin dibindeki ve kavakların altındaki çalılar
+  cevreEkle(S, o, (q) => { agacEkle(S, [["cinar", ...P(1.3, 8.0), 0.62, "kavak"], ["cinar", ...P(3.3, 6.9), 0.68, "kavak"], ["cinar", ...P(5.0, 5.6), 0.6, "kavak"]]); for (const [a, b, R, H, n] of [[4.9, 2.6, 0.8, 0.9, 600], [5.8, 4.4, 0.9, 1.0, 700], [-5.0, 2.0, 0.8, 0.8, 550], [-7.2, 4.4, 1.0, 1.1, 750], [7.4, 6.2, 1.0, 1.0, 700], [-9.4, 5.6, 0.9, 0.9, 600]]) yesillik(S, P(a, b), g + Z(a, b) - 0.05, { R, H, n, K: ["#4c6a2e", "#5f8038", "#3b5525"] }, q); });
   return o;
 }

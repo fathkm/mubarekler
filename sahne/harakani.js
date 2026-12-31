@@ -6,6 +6,7 @@ import { hrMalzeme } from "./harakani-doku.js";
 import { hrIc, hrCanli } from "./harakani-ic.js";
 import { duz, cevre } from "./mihrisah-ortak.js";
 import { P2, UV, kar, kasa, cubuk, ag, cokgen, kursunKubbe, kavuk, renk, B } from "./barok-ortak.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 export const W = 19.3, D = 19.3, HC = 9.3, TC = [6.1, 16.3], TQ = 5.9, IQ = 5.1, HT = 6.8, KT = 0.6, PR = { a0: 0, a1: 9.7, b0: 6.4, b1: 10.4, h: 4.9 }, KM = [{ x: 1.75, w: 2.6, y: 1.5, h: 2.65, dik: 1.3, p: 2 }, { x: 3.92, w: 1.1, y: 1.5, h: 1.95, dik: 0.55, p: 2 }, { x: 7.1, w: 3.7, y: 0.6, h: 3.75, dik: 1.85, p: 2 }], KAPI = 7.1, GEC = { w: 2.3, h: 2.9 };
 const TAS = renk("#f4ebdc"), KOY = renk("#d9cfc0"), KUR = renk("#a8a9a9"), OLK = renk("#ffffff"), MIN = [1.3, 26.4], DUZ = { w: 0, h: 0 }, YUM = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
@@ -16,7 +17,7 @@ export function harakani(S) {
   const o = {
     P, ab, Q, Z, T: P, merkez: P(-1.5, 11), yari: 16, on: [-f[0], -f[1]], tepe: 20, vakit: "ogle", insanOto: 0, eskiMezar: true, get cep() { return !!S.cep; }, get icKat() { return kat; }, set icKat(k) { kat = k; }, get icMerkez() { return sonIc; }, set icMerkez(q) { sonIc = q; },
     bakis: { u: [0.78 * e[0] - 0.63 * f[0], 0.78 * e[1] - 0.63 * f[1]], e: 0.1, d: 50 }, hedefKay: [1.5, 1.5], yuru: [...P(KAPI, -14), ...P(KAPI, 3)], dolu: [dk(-W, 0, 0, D), dk(0.2, 12, 10.4, 22.2), dk(MIN[0] - 2.1, MIN[0] + 2.1, MIN[1] - 2.1, MIN[1] + 2.1)], engeller: [], icMalzeme: () => hrMalzeme(S.cep), icCanli: (K, sahne) => hrCanli(o, S, K, sahne),
-    alan: [["tasZ", dk(-34, 24, -30, 44)]], agac: [["servi", 11.2, 3.4, 0.34], ["servi", -6.5, -2.6, 0.24], ["cam", 27, 21, 0.7], ["servi", 17.5, 22, 0.6], ["cam", -27, 4, 0.75], ["cam", -29, 15, 0.8], ["servi", -26, 27, 0.6], ["cam", 13, 37, 0.8], ["servi", 4, 39, 0.7], ["cam", -16, 40, 0.65], ["servi", -9, 36, 0.4], ["cam", 24, 30, 0.9]].map(([t, a, b, k]) => [t, ...P(a, b), k]),
+    alan: [["tasZ", dk(-34, 24, -30, 44)]], agac: [["cam", 27, 21, 0.7], ["servi", 17.5, 22, 0.6], ["cam", -27, 4, 0.75], ["cam", -29, 15, 0.8], ["servi", -26, 27, 0.6], ["cam", 13, 37, 0.8], ["servi", 4, 39, 0.7], ["cam", -16, 40, 0.65], ["servi", -9, 36, 0.4], ["cam", 24, 30, 0.9]].map(([t, a, b, k]) => [t, ...P(a, b), k]),
     sil: (b) => { const [a, y] = ab(...b.m); return (Math.hypot(a - 10, y + 29) < 8) || a > -24 && a < 15 && y > -4 && y < 31 || (b.ek && a > -30 && a < 18 && y > -10 && y < 36); },
     yer(x, y, h) { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -36 - a, a - 25), Math.max(0, -30 - b, b - 42)); return Z + (h - Z) * YUM(d / 24); }, yama: { m: P(-4, 8), y: 46 }
   };
@@ -42,7 +43,10 @@ export function harakani(S) {
     { yol: [Q(-9.65, 26.4, 1.75), Q(-9.6, 22.6, 1.8)], bak: Q(-9.65, D, 2.5), ad: "Son cemaat yeri", yazi: "Kapının üstündeki levhada “Muhammed Resûlullah” yazılıdır. Caminin içi bu modelde yapılmadığı için ziyaret burada biter." }
   ];
   o.insan = () => [[...P(10.5, 12.1), Z + KT, P(5.6, 16), "dua", "amca"], [...P(10.4, 19.9), Z + KT, P(5.6, 16), "dua", "genc"], [...P(16, 4.5), Z, P(7, 8), "bagli", "ceketli", 1], [...P(-14, 30), Z, P(-9, 20), "bagli", "amca", 1]];
-  o.yap = () => { suz(); cami(); sonCemaat(); minare(); turbe(); giris(); avlu(); tasYapi(); if (o.oda !== "yok") hrIc(S, o); }; return o;
+  o.yap = () => { suz(); cami(); sonCemaat(); minare(); turbe(); giris(); avlu(); tasYapi(); if (o.oda !== "yok") hrIc(S, o); }; 
+  // Cami ile türbenin önündeki çamlar ve ladinler, bordürlü küçük tarhlarda; duvar dibinde budanmış çalı
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 506); agacKoy(S, [["cam", P(1.6, -5.6), 0.5, "karacam"], ["cam", P(12.2, -1.2), 0.5, "ladin"], ["cam", P(-7.4, -3.2), 0.24, "ladin"], ["cam", P(14.6, 9.4), 0.42, "ladin"]]); A2.cali(P(-2.8, -3.8), 0.55, 1.5, { n: 700, c: ["#56702c", "#6a8636", "#455b24"] }); for (const [a, b, R] of [[1.6, -5.6, 1.5], [12.2, -1.2, 1.1], [-2.8, -3.8, 0.9], [-7.4, -3.2, 0.9]]) { const c = P(a, b), L = Array.from({ length: 13 }, (_, i) => [c[0] + R * Math.cos((i * Math.PI) / 6), c[1] + R * Math.sin((i * Math.PI) / 6)]); A2.bordur(L, { w: 0.14, h: 0.12, boy: 0.8, c: "#b5b1a8" }); A2.otK((x, y) => [c[0] + x, c[1] + y], 50, (q) => { const t = q() * 6.28, d = Math.sqrt(q()) * (R - 0.2); return [Math.cos(t) * d, Math.sin(t) * d]; }, ["#4b662b", "#5d7a35"], { boy: [0.08, 0.2] }); } }; }
+  return o;
 
   function suz() {
     const ic = (x, y) => { const [a, b] = ab(x, y); return a > -34 && a < 26 && b > -30 && b < 44; }; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !ic(x, y));

@@ -1,6 +1,7 @@
 // NUREDDİN BİN SENTİMUR TÜRBESİ (Tokat, 713/1314; "Sivri Tekke"): kesme taş küp gövde, köşelerinde tuğla üçgen pahlar, sekizgen tuğla kasnak ve kırıklı, yıldız kesitli sivri tuğla külah.
 // Dayanak: Dosseman, Berivangezmiş55 ve altungd'nin Commons fotoğrafları (CC BY-SA). Oranlar cepheden çekilmiş fotoğraftan, ölçek kapı ve pencere boyundan; yönler KÜRE Ansiklopedi'den (süslü pencere doğuda, kapı güneyde).
 // İçinin serbest lisanslı fotoğrafı yok: içi modellenmedi, gezinti dışarıda biter.
+import { cevreEkle, ciplakAgac, komsuRenk, yama, dokuntu } from "./bulut-d-cevre.js";
 import { B, renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -20,7 +21,7 @@ export function nureddinSentimur(S) {
   const o = {
     C, g, W, serbest, T: (a, b) => [a, b], merkez: C, yari: 8, on: [1, 0], tepe: TEP, vakit: "sabah", duz: [12, 28], hedefKay: [0, 0], engeller: [], dolu: [Q(-K, K, -K, K)], sil: (b) => Math.hypot(b.m[0], b.m[1]) < 6,
     yer: (x, y, h) => { const d = Math.hypot(Math.max(0, Math.abs(x) - 9), Math.max(0, Math.abs(y) - 8)); return g + (h - g) * yum(0, 11, d); }, alan: [["cim", Q(-14, 16, -13, 12)]],
-    agac: [["cinar", -10.4, 7.6, 0.85], ["cinar", -11.6, -3, 0.75], ["cinar", 8.5, 10.2, 0.8], ["servi", 7.0, 3.6, 0.42], ["servi", 9.6, 6.8, 0.38], ["servi", -8.4, -8.8, 0.7]], bakis: { u: [0.86, -0.51], e: 0.07, d: 19 }, yuru: [15.5, -7.5, 5.0, -3.6], icMalzeme: () => stMalzeme(S.cep)
+    agac: [["cinar", -10.4, 7.6, 0.85], ["cinar", -11.6, -3, 0.75], ["cinar", 8.5, 10.2, 0.8], ["servi", 7.0, 3.6, 0.62], ["servi", 9.6, 6.8, 0.6], ["servi", -8.4, -8.8, 0.95]], bakis: { u: [0.86, -0.51], e: 0.07, d: 19 }, yuru: [15.5, -7.5, 5.0, -3.6], icMalzeme: () => stMalzeme(S.cep)
   };
   o.ziyaret = () => [
     { yol: [W(15.8, -9.6, 1.8), W(14.2, -8.4, 1.75)], bak: W(0, 0, 5.2), ad: "Nureddin bin Sentimur Türbesi", yazi: "Türbe Tokat'ta, Sivas Caddesi'nin kenarındadır. İlhanlılar devrinde, 1314'te vefat eden Emir Nureddin için yapılmıştır. Halk ona “Sivri Tekke” der." },
@@ -107,5 +108,9 @@ export function nureddinSentimur(S) {
     const c = R.oyma, m = (f, q, y) => M(x + q * Math.sin(f), h + y, -0.06 + q * Math.cos(f)); ag(Y("Tas"), (i, j) => { const f = -PI / 2 + (PI * i) / 24, [q, y] = [[0.02, -0.02], [0.12, -0.01], [0.15, 0.03], [0.15, 0.07], [0.125, 0.09], [0.13, 0.12], [0.135, 0.2], [0.155, 0.32], [0.18, b - 0.03], [0.185, b], [0.02, b]][j], d = j >= 5 && j < 9 ? 1 + 0.05 * Math.cos(f * 10 + (j > 6 ? PI : 0)) : 1; return m(f, q * d, y); }, 24, 10, (i, j) => kar(c, j > 4 && j < 9 ? 0.82 + 0.14 * Math.cos(((-PI / 2 + (PI * i) / 24)) * 10 + (j > 6 ? PI : 0)) : 1), (i, j) => [i * 0.03, j * 0.05]);
     for (const [k, y, q] of [[-0.9, 0.15, 0.14], [-0.3, 0.15, 0.14], [0.3, 0.15, 0.14], [0.9, 0.15, 0.14], [-0.6, 0.26, 0.155], [0, 0.26, 0.155], [0.6, 0.26, 0.155]]) ag(Y("Tas"), (i, j) => { const s = (i / 6) * 2 - 1, t = j / 6, w = 0.24 * Math.sin((0.15 + 0.85 * t) * PI * 0.94); return m(k + s * w, q + 0.02 + 0.03 * t * t + 0.012 * (1 - s * s), y - 0.05 + 0.13 * t); }, 6, 6, (i) => kar(c, i === 3 ? 0.85 : 1.05)); for (const s of [-1, 1]) { let on = null; for (let i = 0; i <= 12; i++) { const a = i * 0.6, e = 0.045 * (1 - i / 15), p = m(s * 0.55 + (s * e * Math.cos(a)) / 0.18, 0.205, b - 0.08 + e * Math.sin(a)); if (on) cubuk(S, "stTas", on, p, 0.013, c, 5); on = p; } }
   }
+  // Arkadaki beyaz apartmanlar, biçilmiş çim, gri beton yürüyüş yeri ve ortasındaki yapraksız ağaç
+  komsuRenk(S, (b) => Math.hypot(...b.m) < 70 && (b.m[0] + b.m[1] > 0 ? "#e6e4df" : "#d9d4cb"));
+  o.alan = [["tasZ", [[-13.9, -7.6], [18.5, -7.6], [18.5, 11.9], [-13.9, 11.9]]], ["cim", [[-14, -7.6], [18.6, -7.6], [18.6, 12], [-14, 12]]], ...(o.alan || []), ["tasZ", [[0.5, -13], [18.5, -13], [18.5, -7.75], [0.5, -7.75]]]]; // biçilmiş çim: üstte tutam bitmez
+  cevreEkle(S, o, (q) => { const z = (x, y) => S.h(x, y) + 0.03; yama(S, "dcPlak", [[0.5, -13], [18.5, -13], [18.5, -7.8], [0.5, -7.8]], z, "#a5a49c"); const p = [6.6, -9.0]; ciplakAgac(S, p, S.h(...p), 6.6, q, { q: 0.13 }); dokuntu(S, 260, (r2) => { const f = r2() * 6.28, d = Math.sqrt(r2()) * 1.1; return [p[0] + Math.cos(f) * d, p[1] + Math.sin(f) * d]; }, (x, y) => z(x, y) + 0.01, ["#5b8a3a", "#6f9c48", "#4a7630"], q, 0.09); });
   return o;
 }

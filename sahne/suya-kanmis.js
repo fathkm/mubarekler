@@ -9,6 +9,7 @@ import { takim, sirala } from "./tahir-zuhre-orgu.js";
 import { PI, kar, der, kuzeyIsik, yayF, yayN, kemerTas, halka, kaval, aralikAc, profil } from "./cimcime-ortak.js";
 import { SK, ES, R, syknMalzeme } from "./suya-kanmis-doku.js";
 import { emirSahap, babukBey } from "./suya-kanmis-emir.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 export function suyaKanmis(S, odak) {
   const kay = S.t?.kay || [0, 0], CS = [-kay[0], -kay[1]], CE = [49.9 - kay[0], -49.8 - kay[1]], CB = [34.2 - kay[0], -45 - kay[1]], gS = S.ham(...CS), gE = S.ham(...CE), r = rasgele(1318), cep = !!S.cep;
@@ -17,8 +18,8 @@ export function suyaKanmis(S, odak) {
   const o = {
     CS, CE, CB, gS, gE, PS, WS, PE, WE, abE, r, T: PS, odakta: "suya", merkez: CS, yari: 6, on: [Math.sin(der(212)), Math.cos(der(212))], tepe: SK.TEP, insanOto: 0, vakit: "ogle", engeller: [], dolu: [alti(SK.AP + 0.1), DE(-ES.X, ES.X, -ES.Y, ES.Y)], hedefKay: [0, 0],
     sil: (b) => Math.hypot(b.m[0] - CS[0], b.m[1] - CS[1]) < 6 || Math.hypot(b.m[0] - CE[0], b.m[1] - CE[1]) < 6 || Math.hypot(b.m[0] - CB[0], b.m[1] - CB[1]) < 6,
-    alan: [["cim", Array.from({ length: 20 }, (_, i) => PS(15 * Math.cos((i / 10) * PI), 15 * Math.sin((i / 10) * PI)))], ["kaldirimZ", alti(6.1)], ["kaldirimZ", [PS(-0.4, -5.6), PS(1.4, -5.6), PS(5, -18), PS(3.2, -18)]], ["cim", DE(-9.5, 9, -9, 13)], ["kaldirimZ", DE(-6.2, 6.2, -7.4, 9.2)]],
-    agac: [["cinar", ...PS(-9.6, 5), 0.62], ["cinar", ...PS(8.4, 9.5), 0.6], ["cinar", ...PS(-3, 13), 0.7], ["cinar", ...PE(-10.5, -3), 0.95], ["cinar", ...PE(9.5, -8), 1], ["cam", ...PE(10.5, 1.5), 0.95], ["cinar", ...PE(-10.2, 5.5), 0.8], ["cam", ...PE(-10.8, -9), 0.8], ["cinar", ...PE(1, -13.5), 0.7]],
+    alan: [["cim", Array.from({ length: 20 }, (_, i) => PS(15 * Math.cos((i / 10) * PI), 15 * Math.sin((i / 10) * PI)))], ["kaldirimZ", alti(6.1)], ["kaldirimZ", [PS(-0.4, -5.6), PS(1.4, -5.6), PS(5, -18), PS(3.2, -18)]], ["cim", DE(-9.5, 9, -9, 13)], ["andezitZ", DE(-6.2, 6.2, -7.4, 9.2)]],
+    agac: [["cinar", ...PE(9.5, -8), 1], ["cinar", ...PE(-10.2, 5.5), 0.8], ["cam", ...PE(-10.8, -9), 0.8], ["cinar", ...PE(1, -13.5), 0.7]],
     serbest: (x, y) => { const [a, b] = abE(x, y); return Math.hypot(x - CS[0], y - CS[1]) < 4.7 || (Math.abs(a) < ES.X + 0.35 && Math.abs(b) < ES.Y + 0.35) || (o.odakta === "emir" && Math.abs(a) < 1.3 && b > 4 && b < 8.7) ? false : undefined; },
     bakis: { u: [Math.sin(der(216)), Math.cos(der(216))], e: 0.04, d: 17.5 }, yuru: [...PS(-2, -14), ...PS(-1, -8)], icMalzeme: () => syknMalzeme(S.cep)
   };
@@ -66,6 +67,8 @@ export function suyaKanmis(S, odak) {
     // Yuvarlak budanmış ağaççık, güz yaprakları ve otlar
     const c = PS(-8.4, 0.9), y = S.h(...c), g1 = renk("#5b4a3a"); for (const [a, b] of [[-0.14, 0.05], [0.1, 0.12], [0.02, -0.14]]) cubuk(S, "syknDuz", [c[0] + a, c[1] + b, y - 0.05], [c[0] + a * 2.4, c[1] + b * 2.4, y + 1.35], 0.05, g1, 7); cali(S, "syknYaprak", c, y + 1.1, 0.95, 1.5, 2600, ["#3e5a2b", "#4c6c33", "#5f7e3d", "#36502a"].map((v) => renk(v)), r); const K = ["#a7793c", "#8f6a35", "#b98c4a"].map((v) => renk(v)); for (let i = 0; i < (cep ? 50 : 220); i++) { const a = r() * 2 * PI, q = 6 + r() * 7, p = PS(q * Math.cos(a), q * Math.sin(a)), z = S.h(...p) + 0.03, w = 0.035 + r() * 0.03, t = r() * 3; Y("Yaprak").dort([p[0] - w * Math.cos(t), p[1] - w * Math.sin(t), z], [p[0] + w * Math.sin(t), p[1] - w * Math.cos(t), z + 0.01], [p[0] + w * Math.cos(t), p[1] + w * Math.sin(t), z + 0.012], [p[0] - w * Math.sin(t), p[1] + w * Math.cos(t), z], [0, 0, 1, 0, 1, 1, 0, 1], K[i % 3]); }
   }
+  // İki kümbetin çevresindeki yaşlı, koyu yapraklı ağaçlar, sedirler ve çimdeki yapraklar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 501); agacKoy(S, [["cinar", PS(-9.4, 4.4), 1.15, "ihlamur"], ["cinar", PS(-4.2, 11.8), 1.25, "ihlamur"], ["cinar", PS(8.8, -2.6), 0.85, "ihlamur"], ["cinar", PS(9.4, 8.6), 1.2, "ihlamur"], ["cinar", PE(-9.8, -4), 1.35, "ihlamur"], ["cinar", PE(-4.4, -13.8), 1.3, "ihlamur"], ["cam", PE(10.2, -1.6), 1.0, "ladin"], ["cinar", PE(6.6, -13.6), 1.25, "ihlamur"]]); A2.yaprak(PS, 420, (q) => [-10 + q() * 20, -13 + q() * 20], ["#8a5a30", "#a4713c", "#b98c4c", "#6e4a2a"], { boy: 0.09, disi: (a, b) => Math.hypot(a, b) < 6 }); A2.yaprak(PE, 260, (q) => [-9 + q() * 18, -8 + q() * 20], ["#8a5a30", "#a4713c", "#b98c4c", "#6e4a2a"], { boy: 0.08, disi: (a, b) => Math.abs(a) < ES.X + 0.3 && Math.abs(b) < ES.Y + 0.3 }); }; }
   return o;
 }
 

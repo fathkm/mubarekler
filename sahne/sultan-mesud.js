@@ -1,6 +1,7 @@
 // SULTAN MESUD TÜRBESİ (Amasya): eyvan biçimli Selçuklu türbesi. Kesme taş ön cephe, basık büyük kemer, onun içinde ikinci taçkapı ve iki kemerli pencere
 // Dayanak: OpenStreetMap yapı sınırı (10,5 x 11 m), Commons fotoğrafları (Dosseman CC BY-SA 4.0, Ingeborg Simon CC BY-SA 3.0). Yükseklikler cephe enine oranla fotoğraftan çözüldü.
 // Yerel eksen K(a, b): başlangıç yapının ortası, a cepheye bakana göre sağa (batıya), b cephenin baktığı kuzeye, metre.
+import { komsuRenk } from "./bulut-d-cevre.js";
 import * as THREE from "three";
 import { renk, B, ccw } from "./yapi.js";
 import { doku, rasgele, tuval } from "./dokular.js";
@@ -21,9 +22,9 @@ const cz = (x, p, r, w, kapa) => { x.strokeStyle = r; x.lineWidth = w; x.beginPa
 const CIZ = {
   benek() { // gözenekli andezit yüzey; renk köşe noktalarından gelir
     const n = 512, [c, x] = tuval(n), r = rasgele(601); x.fillStyle = "#f4f1ec"; x.fillRect(0, 0, n, n); for (let i = 0; i < 5200; i++) { const e = 0.45 + Math.pow(r(), 5) * 2.1; x.fillStyle = `rgba(${r() < 0.75 ? "52,42,36" : "255,252,244"},${0.1 + r() * 0.34})`; x.beginPath(); x.ellipse(r() * n, r() * n, e, e * (0.5 + r() * 0.5), r() * 3, 0, 7); x.fill(); } eskit(c, x, 603, 0.26); return c; },
-  cim() { const n = 512, [c, x] = tuval(n), r = rasgele(615); x.fillStyle = "#6f9443"; x.fillRect(0, 0, n, n); for (let i = 0; i < 60; i++) { const X = r() * n, Y = r() * n, R = 20 + r() * 60, g = x.createRadialGradient(X, Y, 0, X, Y, R); g.addColorStop(0, r() < 0.5 ? "rgba(54,86,30,.3)" : "rgba(150,170,84,.26)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(X - R, Y - R, 2 * R, 2 * R); } for (let i = 0; i < 26000; i++) { x.strokeStyle = ["rgba(44,74,24,.55)", "rgba(136,168,78,.5)", "rgba(94,130,52,.55)", "rgba(172,184,104,.3)"][(r() * 4) | 0]; x.lineWidth = 1 + r(); const X = r() * n, Y = r() * n; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + (r() - 0.5) * 6, Y + (r() - 0.5) * 8); x.stroke(); } return c; },
+  cim() { const n = 512, [c, x] = tuval(n), r = rasgele(615); x.fillStyle = "#517a33"; x.fillRect(0, 0, n, n); for (let i = 0; i < 60; i++) { const X = r() * n, Y = r() * n, R = 20 + r() * 60, g = x.createRadialGradient(X, Y, 0, X, Y, R); g.addColorStop(0, r() < 0.5 ? "rgba(54,86,30,.3)" : "rgba(150,170,84,.26)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(X - R, Y - R, 2 * R, 2 * R); } for (let i = 0; i < 26000; i++) { x.strokeStyle = ["rgba(44,74,24,.55)", "rgba(136,168,78,.5)", "rgba(94,130,52,.55)", "rgba(172,184,104,.3)"][(r() * 4) | 0]; x.lineWidth = 1 + r(); const X = r() * n, Y = r() * n; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + (r() - 0.5) * 6, Y + (r() - 0.5) * 8); x.stroke(); } return c; },
   mer() { const n = 256, [c, x] = tuval(n), r = rasgele(617); x.fillStyle = "#f3f1ec"; x.fillRect(0, 0, n, n); for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(${r() < 0.6 ? "96,88,74" : "255,255,252"},${0.05 + r() * 0.12})`; const e = 0.6 + r() * r() * 5; x.beginPath(); x.ellipse(r() * n, r() * n, e, e * 0.7, r() * 3, 0, 7); x.fill(); } eskit(c, x, 619, 0.3); return c; },
-  kabuk() { const n = 256, [c, x] = tuval(n), r = rasgele(621); x.fillStyle = "#7b6355"; x.fillRect(0, 0, n, n); for (let i = 0; i < 520; i++) { const X = r() * n, Y = r() * n, w = 5 + r() * 15, h = 14 + r() * 40; x.fillStyle = ["#8b7363", "#7a6355", "#947b6a", "#6f5a4d"][(r() * 4) | 0]; x.fillRect(X, Y, w, h); x.fillStyle = "rgba(50,38,32,.32)"; x.fillRect(X, Y + h, w, 2.5); x.fillRect(X + w, Y, 2.5, h); } return c; },
+  kabuk() { const n = 256, [c, x] = tuval(n), r = rasgele(621); x.fillStyle = "#675d55"; x.fillRect(0, 0, n, n); for (let i = 0; i < 520; i++) { const X = r() * n, Y = r() * n, w = 5 + r() * 15, h = 14 + r() * 40; x.fillStyle = ["#8b7363", "#7a6355", "#947b6a", "#6f5a4d"][(r() * 4) | 0]; x.fillRect(X, Y, w, h); x.fillStyle = "rgba(50,38,32,.32)"; x.fillRect(X, Y + h, w, 2.5); x.fillRect(X + w, Y, 2.5, h); } return c; },
   yan() { const c = blok(605, ["#aca08c", "#9d917e", "#b7ac99", "#8f8371", "#a3967f", "#b0a38f"], { sira: 15, w0: 0.26, w1: 0.62, derz: "#8d7b67", dg: 11, yas: 0.3, n: 1024 }), x = c.getContext("2d"), r = rasgele(607); for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(${r() < 0.6 ? "90,76,62" : "250,246,236"},${0.1 + r() * 0.25})`; x.beginPath(); x.ellipse(r() * 1024, r() * 1024, 2 + r() * 11, 1 + r() * 5, r() * 3, 0, 7); x.fill(); } return c; },
   yildiz() { // geçit tavanı: on kollu yıldız geçmesi
     const w = 512, h = 320, [c, x] = tuval(w, h); x.fillStyle = "#2a2623"; x.fillRect(0, 0, w, h); const L = [[w * 0.27, h / 2], [w * 0.73, h / 2], [w / 2, 0], [w / 2, h], [0, 0], [0, h], [w, 0], [w, h], [0, h / 2], [w, h / 2]]; for (const [X, Y] of L) { for (const [R, k, l] of [[118, 0.42, 9], [66, 0.55, 7]]) { const p = []; for (let i = 0; i < 20; i++) { const t = (i / 20) * 6.2832, q = i % 2 ? R * k : R; p.push([X + Math.cos(t) * q, Y + Math.sin(t) * q]); } cz(x, p, "#1f1b19", l + 5, 1); cz(x, p, "#4d4641", l, 1); } } eskit(c, x, 609, 0.3); return c; },
@@ -156,5 +157,7 @@ export function sultanMesud(S) {
     // sağ köşede yağmur borusu
     { const p = K(5.02, ON - 0.22); cubuk(S, "duz", [...p, g + 0.1], [...p, g + 4.9], 0.045, renk("#3b3835"), 10); }
   }
+  // Soldaki mavi, sağdaki aşı boyalı yapılar
+  komsuRenk(S, (b) => { const [a, c] = ab(...b.m); return c < 12 && c > -45 && (a < -14 && a > -40 ? "#5aa3c4" : a > 14 && a < 40 ? "#b5654f" : 0); });
   return o;
 }

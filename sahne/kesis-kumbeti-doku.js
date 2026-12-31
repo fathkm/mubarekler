@@ -10,8 +10,8 @@ import { eskiT } from "./bulut-d-bursa.js";
 const G_ = (h, k) => renk(h).map((v) => v * k);
 export const R = {
   yuz: [0.86, 0.85, 0.82], ic: [0.95, 0.93, 0.9], silme: G_("#8c7363", 0.94), silmeK: G_("#745e51", 1), taban: [0.84, 0.84, 0.81], pah: [0.84, 0.84, 0.82], kulah: [0.92, 0.91, 0.9], cubuk: G_("#8d7768", 1), oyuk: G_("#12100e", 1), demir: G_("#26262a", 1), harc: G_("#b89d8b", 1), kir: G_("#4a3a32", 1),
-  direk: G_("#5f7f74", 1), levha: [1, 1, 1], arka: G_("#8b8f90", 1), zemin: [0.9, 0.92, 0.84],
-  ot: T_(["#6f8f3c", "#83a04a", "#5c7a33", "#94a85a"]), kuru: T_(["#b7a468", "#a8925a", "#c4b47c"]), cali: T_(["#5f7d38", "#729246", "#4d6a30"]), cati: T_(["#8a9650", "#a39a62", "#6f8440"])
+  direk: G_("#5f7f74", 1), levha: [1, 1, 1], arka: G_("#8b8f90", 1), zemin: [0.6, 0.66, 0.54],
+  ot: T_(["#587733", "#68873c", "#48662a", "#7b9149"]), kuru: T_(["#b7a468", "#a8925a", "#c4b47c"]), cali: T_(["#5f7d38", "#729246", "#4d6a30"]), cati: T_(["#8a9650", "#a39a62", "#6f8440"])
 };
 // Gövde taşları: fotoğraftan okunan sıra kotları (h, metre); en dört yüz genişliği
 export const EY = 1.848, H0 = 2.9, H1 = 8.4;

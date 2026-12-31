@@ -4,6 +4,7 @@
 // Tahmin: yönü (yokuş yukarıdan bakıldığı için doğu sayıldı), ölçeği (kayıttaki kenar boyu), arkadaki yüzler (sade), kapının yeri, caminin görünmeyen kısmı. İçi çizilmedi.
 // Sapma: soldaki tahta direk pencerenin önüne geldiği için sola alındı.
 // Yerel eksen: b bakana doğru, a sağa; h = 0 gövdenin dibi.
+import { cevreEkle, yesillik } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -27,7 +28,7 @@ export function karakurt(Sh) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (icK(a, b) < AP + 0.4) return false; if (a > CM[0] - 0.4 && a < CM[1] + 0.4 && b > CM[2] - 0.4 && b < CM[3] + 0.4) return false; if (a > 2 && a < 6.3 && b > -5 && b < 0.9) return false; return Math.hypot(a, b) < 22 ? true : undefined; },
     kamBos: (x, y) => { const [a, b] = ab(x, y); return uz(a, b) < 6 && icK(a, b) > AP + 0.5 && b > 2 ? g + Zd(a, b) + 1.0 : undefined; },
     dolu: [X.pol(Array.from({ length: 8 }, (_, i) => { const f = (i * PI) / 4, e = AP / Math.cos(PI / 8); return [Math.sin(f) * e, Math.cos(f) * e]; })), X.pol([[CM[0], CM[2]], [CM[1], CM[2]], [CM[1], CM[3]], [CM[0], CM[3]]])], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b) < 13; }, alan: [],
-    agac: [["cinar", ...P(-10.5, 0.5), 1.15], ["cinar", ...P(-12.5, -6), 1.1], ["cinar", ...P(-7.5, -12), 0.9], ["cinar", ...P(-14, 4), 0.95], ["cinar", ...P(11, -3), 0.7]], yuru: [...P(1, 18), ...P(0.5, 11)]
+    agac: [["cinar", ...P(-10.2, 1.5), 1.7], ["cinar", ...P(-12.5, -6), 1.1], ["cinar", ...P(-7.5, -12), 0.9], ["cinar", ...P(-14, 4), 0.95], ["cinar", ...P(11, -3), 0.7]], yuru: [...P(1, 18), ...P(0.5, 11)]
   });
   o.ziyaret = () => [
     { yol: [W(2.6, 19, Zd(2.6, 19) + 1.7), W(2.0, 15.5, Zd(2, 15.5) + 1.7)], bak: W(0.3, 0, 4.6), ad: "Karakurt Türbesi", yazi: "Karakurt kaplıcasının yanındaki kümbette halkın Karakurt Baba ya da Kalender Baba dediği zat anılır. Kim olduğu ve ne zaman yaşadığı bilinmez. Kaynağa göre kitabesi yoktur; külliye 13-14. yüzyıla tarihlenir." },
@@ -70,10 +71,12 @@ export function karakurt(Sh) {
     for (const [a, b, h, k] of [[-7.2, 7.4, 7.8, 0.11], [5.1, 5.4, 8.0, 0.09], [5.6, 5.3, 7.3, 0.1]]) Sh.torna("kqDuzB", P(a, b), [[k, g + 0.2], [k * 0.9, g + h * 0.6], [k * 0.8, g + h], [0.01, g + h + 0.01]], 12, R.direk, 1, 1); kut(y, (u, h, d) => W(5.1 + u, 5.4 + d, h), 0, 0.5, 6.9, 7.02, -0.05, 0.05, kar(R.direk, 0.7)); { const N = (u, h, d) => W(-7.2 + u, 7.4 + d, h); kut(y, N, -0.16, 0.16, 6.45, 6.85, 0.1, 0.26, R.beyaz); }
   }
   function cevre() {
-    const A = 19, n = 76; ag(Y("Cim"), (i, j) => { const a = A - (2 * A * i) / n, b = -A + ((2 * A + 6) * j) / n; return W(a, b, Zd(a, b)); }, n, n, (i, j) => { const q = 0.8 + 0.1 * Math.sin(i * 0.8 + j * 0.5); return [q, q, q]; }, (i, j) => [(A - (2 * A * i) / n) / 2.6, (-A + ((2 * A + 2) * j) / n) / 2.6]);
-    const m = 40; ag(Y("Toprak"), (i, j) => { const s = i / m, a = 9 - 20 * s, w = 1.5 + 0.7 * Math.sin(s * 9) + s * 1.4, b = 13.2 + 0.7 * Math.sin(s * 5) + (j / 8 - 0.5) * 2 * w; return W(a, b, Zd(a, b) + 0.03 * Math.sin((j / 8) * PI) - (j % 8 ? 0 : 0.05)); }, m, 8, () => [1, 1, 1], (i, j) => [i / 5, j / 7]);
+    const A = 19, n = 76; ag(Y("Cim"), (i, j) => { const a = A - (2 * A * i) / n, b = -A + ((2 * A + 6) * j) / n; return W(a, b, Zd(a, b)); }, n, n, (i, j) => { const q = 0.58 + 0.09 * Math.sin(i * 0.8 + j * 0.5); return [q, q, q * 0.95]; }, (i, j) => [(A - (2 * A * i) / n) / 2.6, (-A + ((2 * A + 2) * j) / n) / 2.6]);
+    const m = 40; ag(Y("Toprak"), (i, j) => { const s = i / m, a = 9 - 20 * s, w = 1.5 + 0.7 * Math.sin(s * 9) + s * 1.4, b = 13.2 + 0.7 * Math.sin(s * 5) + (j / 8 - 0.5) * 2 * w; return W(a, b, Zd(a, b) + 0.03 * Math.sin((j / 8) * PI) - (j % 8 ? 0 : 0.05)); }, m, 8, () => [0.74, 0.7, 0.66], (i, j) => [i / 5, j / 7]);
     const Mo = cep ? 0.2 : 1; otlar(K, W, Zd, r, 46000 * Mo, (q) => { const f = q() * 6.28, l = 18.5 * Math.sqrt(q()), a = Math.cos(f) * l, b = Math.sin(f) * l; if (icK(a, b) < AP + 0.1 || (a > CM[0] && a < CM[1] && b > CM[2] && b < CM[3]) || (a > 2 && a < 5.6 && b > -4 && b < 0.2)) return null; if (Math.hypot(a, b) > 13.6 && b > 6) return null; if (Math.abs(b - 13.2) < 1.6 && a < 6 && q() < 0.85) return null; const d = b - (6.6 + 0.3 * a), yk = d > 0.4 && d < 4 && a > -2; return [a, b, (yk ? 0.12 : 0.05) + (yk ? 0.3 : 0.14) * q()]; }, [...R.ot, ...R.ot, ...R.kuru]);
   }
   o.yap = () => { turbe(); cami(); duvar(); cevre(); bosalt(Sh, o, [[-18, 18, -18, 19]]); };
+  // Soldaki ağacın altındaki ve sağdaki direklerin dibindeki çalılar
+  cevreEkle(Sh, o, (q) => { for (const [a, b, R, H, n] of [[-8.6, 2.6, 0.9, 1.1, 650], [-9.8, 4.2, 1.0, 1.0, 650], [6.6, 4.4, 0.7, 1.3, 600], [7.6, 5.4, 0.9, 1.5, 750], [7.0, 7.4, 0.7, 0.8, 500]]) yesillik(Sh, P(a, b), g + Zd(a, b) - 0.05, { R, H, n, K: ["#3f552b", "#506a35", "#2f4220"] }, q); });
   return o;
 }

@@ -10,6 +10,7 @@ import { tasDuvar, profil, duzM, silM, donelM, ag, ot } from "./uc-kumbetler-org
 import { goz, kusakYol } from "./hudavend-hatun-oyma.js";
 import { takim, kf as sivriF, sirala } from "./tahir-zuhre-orgu.js";
 import { kkMalzeme, A, R, SR, KS } from "./karanlik-kumbet-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), s2 = A.AP * Math.tan(PI / 12), DR = PI / 6;
 // Mukarnaslı nişler: MK alt kot ve yarı en; cer: çevredeki kademeli alçak alan (yarı en, üst kot)
@@ -140,5 +141,9 @@ export function karanlikKumbet(S) {
     for (const e of [-1, 1]) for (let j = 0; j < 3; j++) { const X = -km + e * 0.3, h = 1.12 + j * 0.36, f = (t) => F(X + 0.15 * Math.cos(t), h + 0.17 * Math.sin(t), m), nn = 8; for (let i = 0; i < nn; i++) cubuk(S, "kkDemir", f((i / nn) * 2 * PI), f(((i + 1) / nn) * 2 * PI), 0.011, c, 4); for (const s of [-1, 1]) cubuk(S, "kkDemir", F(X - 0.27, h - s * 0.18, m), F(X + 0.27, h + s * 0.18, m), 0.009, c, 4); }
     const KO = ["#7e8447", "#6d7a3c", "#9aa05c"].map((v) => renk(v)); for (let i = 0; i < (cep ? 20 : 60); i++) { const kk = (r() * 3) | 0, u = (r() * 2 - 1) * A.KB, p = duzM(C, PI / 2 + (kk * PI) / 2, A.KB, g)(u, 0, 0.04 + r() * 0.1); ot(Y("Ot"), [p[0], p[1], S.h(p[0], p[1])], 0.06 + r() * 0.09, r, KO, 4); }
   }
+  // Sokak köşesindeki "girilmez" levhası, sağdaki boyası solmuş ahşap baraka, duvarın ardındaki yeşil ağaçlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 502); { const p = P(-1.7, -5.5), y = S.h(...p), n = [-0.656, -0.755], t = [0.755, -0.656], X = S.b("duz"), D = (R, d, c) => { for (let i = 0; i < 24; i++) { const f = (k) => [p[0] + n[0] * d + t[0] * R * Math.cos((k * Math.PI) / 12), p[1] + n[1] * d + t[1] * R * Math.cos((k * Math.PI) / 12), y + 2.5 + R * Math.sin((k * Math.PI) / 12)], o0 = [p[0] + n[0] * d, p[1] + n[1] * d, y + 2.5], c0 = renk(c); X.dort(o0, f(i), f(i + 1), o0, [0, 0, 0.1, 0, 0.1, 0.1, 0, 0.1], c0); X.dort(o0, f(i + 1), f(i), o0, [0, 0, 0.1, 0, 0.1, 0.1, 0, 0.1], d > 0 ? c0 : renk("#8d9092")); } }; A2.direk(p, 2.75, { k: 0, c: "#8a8d8e", R: 0.032 }); D(0.31, 0.05, "#e8e6e2"); D(0.285, 0.055, "#b3202a"); A2.blok("duz", [p[0] + n[0] * 0.062, p[1] + n[1] * 0.062], t, y + 2.445, 0.4, 0.01, 0.11, "#eceae6"); }
+    { const c = P(6.3, -3.0), u = [1, 0], y = S.h(...c) - 0.1, BK = ["#8fa8ac", "#9db3b4", "#7d969b"]; for (let i = 0; i < 9; i++) A2.blok("duz", [c[0] - 1.2 + i * 0.3, c[1] - 1.1], u, y, 0.28, 0.05, 2.3, BK[i % 3]); for (let i = 0; i < 7; i++) A2.blok("duz", [c[0] - 1.35, c[1] - 0.95 + i * 0.32], u, y, 0.05, 0.3, 2.3, BK[(i + 1) % 3]); A2.blok("duz", c, u, y, 2.6, 2.1, 2.28, "#5f7377"); A2.blok("duz", [c[0] - 1.385, c[1] + 0.1], u, y + 1.15, 0.03, 0.8, 0.8, "#17191a"); A2.blok("duz", c, u, y + 2.3, 3.1, 2.7, 0.07, "#6d655c"); for (let i = 0; i < 10; i++) A2.blok("duz", [c[0], c[1] - 1.3 + i * 0.29], u, y + 2.36, 3.1, 0.1, 0.04, "#7b7268"); }
+    agacKoy(S, [["cinar", P(-6.6, 8.2), 0.75, "kavak"], ["cinar", P(-3.4, 12), 0.8, "ihlamur"], ["cinar", P(8.8, 2.4), 0.6, "ihlamur"]]); }; }
   return o;
 }

@@ -11,6 +11,7 @@ import { PI2, yon, duzM, tasDuvar, profil, ot, gozenekDoku } from "./uc-kumbetle
 import { oyma, dolu } from "./hudavend-hatun-oyma.js";
 import { dogaMalzeme, normalOnar, cokGur } from "./halime-hatun-doga.js";
 import { ssCevre } from "./selime-sultan-cevre.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const DR = Math.PI / 180, T_ = (L) => L.map((c) => renk(c)), kar = (c, k) => c.map((v) => v * k), kat = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 export const SS = { C: [-11, -8.8], A0: 10 * DR, AP: 3.76, KAIDE: 1.5, ESIK: -0.6 };
@@ -97,5 +98,8 @@ export function selimeSultan(S) {
       for (let j = 0; j < n; j++) { const h0 = j * dh, h1 = h0 + dh, q0 = yar(h0), q1 = yar(h1), w0 = q0 * T22, m = Math.max(1, Math.round((2 * w0) / 0.42)); for (let k = 0; k < m; k++) { const s0 = -1 + (2 * k) / m, s1 = -1 + (2 * (k + 1)) / m, p = F(0, h0, q0), g = cokGur(p[0] * 0.8 + s0 * 1.4, p[1] * 0.8 + h0 * 1.6 + i * 3, 3), kir = (g > 0.62 ? 0.09 : 0) * (r() < 0.75 ? 1 : 0) + (k === 0 || k === m - 1 ? r() * 0.04 : 0), d0 = 0.03 - kir + r() * 0.012, z = kar(kat(KUL, kir > 0.05 ? KULK : renk("#8c8072"), Math.min(1, 0.3 * r() + (kir > 0.05 ? 0.8 : 0) + Math.max(0, g - 0.45))), 0.88 + r() * 0.22), v = h0 / 1.12, uu = (s) => (s * w0) / 1.15; const a = F(s0 * q0 * T22, H0 + h0, q0 + d0), b = F(s1 * q0 * T22, H0 + h0, q0 + d0), c = F(s1 * q1 * T22, H0 + h1, q1 + d0 - 0.022), e = F(s0 * q1 * T22, H0 + h1, q1 + d0 - 0.022); Y("ssTugla").dort(a, b, c, e, [uu(s0), v, uu(s1), v, uu(s1), v + dh / 1.12, uu(s0), v + dh / 1.12], z); Y("ssTugla").dort(F(s0 * q0 * T22, H0 + h0, q0 - 0.1), F(s1 * q0 * T22, H0 + h0, q0 - 0.1), b, a, [0, 0, 0.3, 0, 0.3, 0.03, 0, 0.03], kar(z, 0.5)); } } }
     S.torna("ssTas", C, [[0.13, G + H0 + 6.2], [0.1, G + H0 + 6.34], [0.01, G + H0 + 6.45]], 8, BOZ[1]); const OT = T_(["#8d8447", "#a3954f", "#6f7a3a"]); for (let k = 0; k < 14; k++) { const i = (r() * 8) | 0, h = r() * 4, F = duzM(C, A0 + i * 45 * DR, 0, G); ot(Y("ssOt"), F((r() - 0.5) * yar(h) * T22, H0 + h, yar(h) + 0.02), 0.1 + r() * 0.12, r, OT, 4); } void PI2;
   }
+  // Kümbetin ardındaki sık ağaçlık, dibinde mor çiçekli çalılar, mezarların arasında yaban otları
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 505); agacKoy(S, [[-9, -8, 0.85], [-12.5, -4, 0.8], [-14, -10, 0.95], [-6, -13, 0.9], [-1, -14, 0.95], [5, -13, 0.9], [9, -9, 0.9], [13, -5, 0.8], [14, -11, 0.95], [18, -7, 0.85], [-18, -7, 0.85], [-19, -13, 0.95], [19, -14, 0.95]].map(([a, b, k], i) => ["cinar", P(a, b), k, i % 3 ? "ihlamur" : "badem"]));
+    for (const [a, b, R, H] of [[2.9, 5.0, 0.7, 1.3], [3.9, 4.3, 0.55, 1.05], [-4.8, 4.4, 0.6, 1.1]]) A2.cali(P(a, b), R, H, { cicek: ["#7d4a94", "#915fa6", "#6a3b82"], pay: 0.42, n: 150, boy: 0.15, c: ["#4a5f33", "#5b7340", "#394b28"] }); A2.otK(P, 90, (q) => [-14 + q() * 28, 5 + q() * 16], ["#5d7a35", "#6f8c40", "#4b662b"], { boy: [0.15, 0.42], disi: (a) => Math.abs(a) < 1.9 }); }; }
   return o;
 }

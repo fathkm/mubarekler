@@ -2,6 +2,7 @@
 // Dayanak: Commons'ta Ingeborg Simon'un (2014, 2019) ve Çivril Belediyesi'nin fotoğrafları, OpenStreetMap yapı sınırı; bugünkü hâl 2019 fotoğraflarından.
 // Kapının baktığı yön, belediyenin fotoğrafındaki güneşten hesaplandı (doğu-kuzeydoğu). Kapı yüzü ile solundaki yüzün taşları belediyenin fotoğrafından tek tek ölçüldü. Tahminler: yükseklikler, kapı ve sol yüz dışındaki yüzlerin taş dizisi, yolun ve kalıntıların tam yeri.
 // Yerel eksen: a kapıya bakanın sağına, b kapıdan dışa; (0, 0) türbenin ortası.
+import { cevreEkle, yesillik } from "./bulut-d-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -59,7 +60,7 @@ export function beyceSultan(S) {
   function cevre() {
     // Ağaçsız höyük üstü: çıplak toprak, beton yürüyüş yolu, kuru ot
     const h0 = (x, y) => yerK(x, y, S.ham(x, y)), G = (a, b, z = 0) => { const p = P(a, b); return [...p, h0(...p) + z]; }, N = cep ? 26 : 52, Rg = 21, kr = (i, j) => { const f = (i / N) * 2 * PI, q = (j / 12) ** 1.2 * Rg * (1 + 0.1 * Math.sin(f * 3 + 1) + 0.06 * Math.sin(f * 7)), a = Math.sin(f) * q, b = Math.cos(f) * q; return G(a, b, 0.07 - 0.16 * (j / 12) ** 8); };
-    for (let i = 0; i < N; i++) for (let j = 1; j <= 12; j++) { const p = [kr(i, j - 1), kr(i + 1, j - 1), kr(i + 1, j), kr(i, j)]; Y("Toprak").dort(p[0], p[3], p[2], p[1], [p[0], p[3], p[2], p[1]].flatMap((q) => [q[0] / 4, q[1] / 4]), kar(R.toprak[0], 0.97 + 0.05 * Math.sin(i * 1.3 + j))); }
+    for (let i = 0; i < N; i++) for (let j = 1; j <= 12; j++) { const p = [kr(i, j - 1), kr(i + 1, j - 1), kr(i + 1, j), kr(i, j)]; Y("Toprak").dort(p[0], p[3], p[2], p[1], [p[0], p[3], p[2], p[1]].flatMap((q) => [q[0] / 4, q[1] / 4]), kar([0.7, 0.705, 0.7], 0.97 + 0.05 * Math.sin(i * 1.3 + j))); }
     const yol = [[-15, 19.5], [-10.5, 14.8], [-7, 11], [-4.4, 7.9], [-2.6, 5.7], [-0.2, 4.85], [3.6, 4.75]], w = 0.75, yn = yol.map((p, i) => { const a = yol[Math.max(0, i - 1)], b = yol[Math.min(yol.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; }), yp = (i, s, z) => G(yol[i][0] + yn[i][0] * s, yol[i][1] + yn[i][1] * s, z); let uz = 0;
     for (let i = 1; i < yol.length; i++) { const l = Math.hypot(yol[i][0] - yol[i - 1][0], yol[i][1] - yol[i - 1][1]) / 4, v = [0, uz, 0.38, uz, 0.38, uz + l, 0, uz + l]; Y("Duz").dort(yp(i - 1, -w, 0.12), yp(i - 1, w, 0.12), yp(i, w, 0.12), yp(i, -w, 0.12), v, R.yol); for (const s of [-1, 1]) { const q = [[w, 0.05], [w, 0.145], [w + 0.07, 0.145], [w + 0.07, 0]]; for (let j = 1; j < 4; j++) { const k = [yp(i - 1, s * q[j - 1][0], q[j - 1][1]), yp(i, s * q[j - 1][0], q[j - 1][1]), yp(i, s * q[j][0], q[j][1]), yp(i - 1, s * q[j][0], q[j][1])]; Y("Duz").dort(...(s < 0 ? k : k.reverse()), [0, 0, 0.5, 0, 0.5, 0.03, 0, 0.03], R.kenar); } } uz += l; }
     // Bilgi levhası ve direk
@@ -71,5 +72,7 @@ export function beyceSultan(S) {
     for (let i = 0; i < (cep ? 24 : 70); i++) { const a = -9 + r() * 18, b = 5 + r() * 11; if (!nerede(a, b)) continue; for (let j = 0; j < 3; j++) ot(Y("Ot"), G(a + r() * 0.3, b + r() * 0.3, 0.06), 0.08 + r() * 0.14, r, R.yesil, 4); } for (let i = 0; i < (cep ? 40 : 160); i++) { const a = -10 + r() * 20, b = -8 + r() * 23, p = P(a, b), s = 0.03 + r() * r() * 0.14; if (nerede(a, b)) S.kutu("bycTas", p, [Math.cos(i), Math.sin(i)], h0(...p) + 0.04, s * 1.4, s, s * 0.7, kar(sec(R.blok), 1.1), 0.85); }
   }
   o.yap = () => { aralikAc(S, o, (x, y) => Math.hypot(x, y) < 24); ayikla(S, o, (x, y) => Math.hypot(x, y) > 95); govde(); cevre(); icKur(S, o, T); };
+  // Çorak toprakta tek tük yeşil öbekler
+  cevreEkle(S, o, (q) => { for (const [a, b, R] of [[-0.4, 6.7, 0.24], [-1.4, 8.5, 0.3], [0.9, 8.0, 0.26], [-2.2, 9.9, 0.34], [1.9, 6.3, 0.22], [-6.6, 8.0, 0.36], [-5.6, 6.2, 0.26], [-7.8, 6.0, 0.36], [3.4, 9.2, 0.36], [6.6, 10.4, 0.34], [-7.4, 3.2, 0.36], [8.6, 5.0, 0.4], [-9.8, 8.6, 0.4]]) { const p = P(a, b); yesillik(S, p, S.h(...p), { R, H: R * 0.75, n: 150, boy: 0.05, K: ["#6d7a45", "#58683a", "#84905c"] }, q); } });
   return o;
 }

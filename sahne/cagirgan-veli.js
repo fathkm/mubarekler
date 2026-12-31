@@ -4,6 +4,7 @@
 // Tahmin: yönü (güney sayıldı; yamaç ve ışıktan), ölçeği (kayıttaki taban), arkadaki yüzler (sade), ekin görünmeyen kısmı, kapının yeri. İçi çizilmedi.
 // Sapma: öndeki iki meşe gövdesi pencereyi kapattığı için yana alındı.
 // Yerel eksen: b bakana doğru, a sağa; h = 0 taş gövdenin dibi.
+import { cevreEkle, yesillik } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -25,7 +26,7 @@ export function cagirganVeli(Sh) {
     merkez: P(0, 0), yari: 4, tepe: 5.9, vakit: "ogle", icKat: g, icMalzeme: () => cvMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: 0.03, e: 0.03, d: 11.6, dik: { s: 0.03, e: 0.03, d: 16 } }, yayDar: [-6, 5], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (icK(a, b) < AP + 0.4) return false; if (a > 2.7 && a < 8.6 && b > -6 && b < 0.9) return false; return Math.hypot(a, b) < 16 ? true : undefined; },
     dolu: [X.pol(Array.from({ length: 8 }, (_, i) => { const f = ROT + (i * PI) / 4, e = AP / Math.cos(PI / 8); return [Math.sin(f) * e, Math.cos(f) * e]; })), X.pol([[3.2, -5.4], [8, -5.4], [8, 0.4], [3.2, 0.4]])], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b) < 12; }, alan: [],
-    agac: [["cinar", ...P(-6.4, 2.6), 0.62], ["cinar", ...P(-7.5, -4), 0.7], ["cinar", ...P(7.6, 5.4), 0.55], ["cam", ...P(3.2, -8.5), 1.15], ["cam", ...P(7, -9), 1.2], ["cam", ...P(10.5, -5.5), 1.1], ["cinar", ...P(-3.5, -8.5), 0.7], ["cam", ...P(0, -11), 1.0]], yuru: [...P(-0.3, 9), ...P(0.9, 5)]
+    agac: [["cinar", ...P(-4.5, 3.6), 1.3], ["cinar", ...P(4.9, 2.9), 1.35], ["cinar", ...P(-7.4, 1.6), 0.95], ["cinar", ...P(-7.5, -4), 0.7], ["cinar", ...P(7.6, 5.4), 0.55], ["cam", ...P(3.2, -8.5), 1.15], ["cam", ...P(7, -9), 1.2], ["cam", ...P(10.5, -5.5), 1.1], ["cinar", ...P(-3.5, -8.5), 0.7], ["cam", ...P(0, -11), 1.0]], yuru: [...P(-0.3, 9), ...P(0.9, 5)]
   });
   o.ziyaret = () => [
     { yol: [W(-1.2, 12.6, 1.5), W(-0.4, 10.4, 1.42)], bak: W(0.1, 0, 2.2), ad: "Çağırgan Velî Türbesi", yazi: "Alucra’nın Boyluca köyünde, ağaçların arasında duran sekiz kenarlı türbe. Gövdesi pembe ve gri kaba taştandır, derzleri yeşile boyanmıştır. Geniş saçaklı çatısı turkuaz oluklu sacla kaplıdır." },
@@ -61,12 +62,14 @@ export function cagirganVeli(Sh) {
   }
   const yolU = (a, b) => { let m = 9; for (let i = 0; i + 1 < YOL.length; i++) { const p = YOL[i], q = YOL[i + 1], dx = q[0] - p[0], dy = q[1] - p[1], t = Math.min(1, Math.max(0, ((a - p[0]) * dx + (b - p[1]) * dy) / (dx * dx + dy * dy))); m = Math.min(m, Math.hypot(a - p[0] - dx * t - 0.55, b - p[1] - dy * t - 0.45)); } return m; };
   function cevre() {
-    const A = 17, n = 68; ag(Y("Cim"), (i, j) => { const a = A - (2 * A * i) / n, b = -A + (2 * A * j) / n; return W(a, b, Zd(a, b)); }, n, n, (i, j) => { const q = 0.86 + 0.1 * Math.sin(i * 0.8 + j * 0.5); return [q, q, q]; }, (i, j) => [(A - (2 * A * i) / n) / 2.4, (-A + (2 * A * j) / n) / 2.4]);
+    const A = 17, n = 68; ag(Y("Cim"), (i, j) => { const a = A - (2 * A * i) / n, b = -A + (2 * A * j) / n; return W(a, b, Zd(a, b)); }, n, n, (i, j) => { const q = 0.6 + 0.08 * Math.sin(i * 0.8 + j * 0.5); return [q, q * 0.94, q * 0.86]; }, (i, j) => [(A - (2 * A * i) / n) / 2.4, (-A + (2 * A * j) / n) / 2.4]);
     { const m = 48, at = (t) => { const s = t * (YOL.length - 1), i = Math.min(YOL.length - 2, Math.floor(s)), q = s - i, p = [YOL[Math.max(0, i - 1)], YOL[i], YOL[i + 1], YOL[Math.min(YOL.length - 1, i + 2)]], c = (k) => 0.5 * (2 * p[1][k] + (p[2][k] - p[0][k]) * q + (2 * p[0][k] - 5 * p[1][k] + 4 * p[2][k] - p[3][k]) * q * q + (3 * p[1][k] - p[0][k] - 3 * p[2][k] + p[3][k]) * q * q * q); return [c(0), c(1)]; }; ag(Y("Yol"), (i, j) => { const t = i / m, p = at(t), q = at(Math.min(1, t + 0.01)), v = at(Math.max(0, t - 0.01)), l = Math.hypot(q[0] - v[0], q[1] - v[1]), nn = [-(q[1] - v[1]) / l, (q[0] - v[0]) / l], w = 1.45, k = (j / 6) * w, a = p[0] - nn[0] * 0 + nn[0] * k * 1, b = p[1] + nn[1] * k * 1; return W(a, b, Zd(a, b) + (j % 6 ? 0.05 : -0.05)); }, m, 6, () => [1, 1, 1], (i, j) => [i / 9, j / 9]); }
     { const [a, b] = [0.69, 4.06], y = Y("Tas"), nu = 9, nv = 6; ag(y, (i, j) => { const f = (i / nu) * 2 * PI, t = j / nv, q = 0.2 * Math.sqrt(Math.max(0, 1 - t * t * 0.96)) * (0.8 + 0.3 * Math.sin(f * 2 + 1)); return W(a + Math.sin(f) * q, b + Math.cos(f) * q * 0.7, Zd(a, b) - 0.1 + 0.55 * t); }, nu, nv, (i, j) => kar(R.kaya, 1.1 + 0.2 * Math.sin(i * 2.3 + j)), (i, j) => [i / 9, j / 6]); }
     const M = cep ? 0.2 : 1, bos = (a, b) => icK(a, b) < AP + 0.12 || (a > 2.4 && a < 7.9 && b > -5.4 && b < 0.4) || yolU(a, b) < 0.85; otlar(K, W, Zd, r, 52000 * M, (q) => { const f = q() * 6.28, l = 16 * Math.sqrt(q()), a = Math.cos(f) * l, b = Math.sin(f) * l; return bos(a, b) ? null : [a, b, 0.06 + 0.22 * q() * q()]; }, [...R.ot, ...R.ot, ...R.yesO]);
     otlar(K, W, Zd, r, 9000 * M, (q) => { const a = -6.4 + 4.8 * q(), b = 3.4 + 2.6 * q() - 0.25 * (a + 2); return bos(a, b) ? null : [a, b, 0.3 + 0.6 * q() * q()]; }, R.ot);
   }
   o.yap = () => { turbe(); ek(); cevre(); bosalt(Sh, o, [[-13, 13, -14, 13]]); };
+  // Yolun sağındaki meşe çalısı ile soldaki kuru otların arkasındaki çalılar
+  cevreEkle(Sh, o, (q) => { for (const [a, b, R, H, n] of [[4.0, 4.6, 0.75, 1.5, 900], [4.9, 5.2, 0.6, 1.1, 500], [-5.2, 1.2, 0.8, 1.1, 650], [-6.4, 0.2, 0.9, 1.2, 650]]) yesillik(Sh, P(a, b), g + Zd(a, b) - 0.05, { R, H, n, K: ["#4c6431", "#5f7a3c", "#3a4f27", "#748a4a"] }, q); });
   return o;
 }

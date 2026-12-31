@@ -9,6 +9,7 @@ import { kumbet, eskit, nisCizgi, kar, RLk, PI } from "./ahlat-ortak.js";
 import { yuvarlakOda } from "./ahlat-ic.js";
 import { ahlatMalzeme, RENK, SR, SK, KS, PN } from "./ahlat-doku.js";
 import { mescit, MES } from "./ahlat-bayindir-mescit.js";
+import { sokakK } from "./cevre-k.js";
 
 const D = PI / 180, F0 = 39.1 * D;
 export const A = { R: 3.8, AB: 3.93, AA: 4.55, BH: 0.5, KH: 2.75, N: 12, KOR: 6.62, KUL: 3.75, SR: 4.12, RI: 3.08, FI: -0.16, PAR: 1.72, SUT: 4.0 };
@@ -30,7 +31,7 @@ export function ahlatBayindir(S) {
   const kaldirim = (a, b) => { const p = [], q = []; YD.forEach((v, i) => { const u = YD[Math.max(0, i - 1)], w = YD[Math.min(YD.length - 1, i + 1)], l = Math.hypot(w[0] - u[0], w[1] - u[1]), n = [-(w[1] - u[1]) / l, (w[0] - u[0]) / l]; p.push([v[0] + n[0] * a, v[1] + n[1] * a]); q.unshift([v[0] + n[0] * b, v[1] + n[1] * b]); }); return [...p, ...q]; };
   const o = {
     merkez: C, yari: 7, on: [Math.sin(F0 + PI), Math.cos(F0 + PI)], serbest, T: P, P, W, get icKat() { return kat; }, icMerkez: C, tepe: A.KOR + A.KUL - K.H0, vakit: "ogle", duz: [34, 60], hedefKay: [1.4, 3], dolu: [Q(-A.AA, A.AA, -A.AA, MR.b1), Q(MES.a0, MES.a1, MES.b0, MES.b3)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7 || Math.hypot(b.m[0] - 8.2, b.m[1] - 10.5) < 9,
-    alan: [["toprak", [...YD, P(26, 26), P(26, -24)]], ["kaldirimZ", kaldirim(0.25, 1.9)]], agac: [["cinar", ...P(14, -9), 0.62], ["cinar", ...P(20, -3), 0.7], ["cam", ...P(17, -14), 0.6], ["cinar", ...P(16, 9), 0.7], ["cinar", ...P(28, 12), 0.8]], yayDar: [-11, 14], bakis: { u: [Math.sin(F0 + PI + 20 * D), Math.cos(F0 + PI + 20 * D)], e: 0.06, d: 25 }, yuru: [...P(-3, -14), ...P(0, 0)], icMalzeme: () => ahlatMalzeme(cep)
+    alan: [["toprak", [...YD, P(26, 26), P(26, -24)]], ["kaldirimZ", kaldirim(0.25, 1.9)]], agac: [["cinar", ...P(16, 9), 0.7], ["cinar", ...P(28, 12), 0.8]], yayDar: [-11, 14], bakis: { u: [Math.sin(F0 + PI + 20 * D), Math.cos(F0 + PI + 20 * D)], e: 0.06, d: 25 }, yuru: [...P(-3, -14), ...P(0, 0)], icMalzeme: () => ahlatMalzeme(cep)
   };
   const Z = (a, b, h = 1.7) => { const p = P(a, b); return [...p, S.h(...p) + h]; }; // yerden göz yüksekliği
   o.ziyaret = () => [
@@ -104,5 +105,7 @@ export function ahlatBayindir(S) {
     for (let i = 0; i < 26; i++) { const a = 8 + r() * 15, b = -20 + r() * 38; if (bos(a, b)) K.mezarTasi(...P(a, b), kb + PI / 2 + (r() - 0.5) * 0.5, 0.25 + r() * 0.5, { sus: null }); }
     K.otlar(4800, (z) => { const a = -9 + z() * 32, b = -23 + z() * 46, p = P(a, b); return bos(a, b) && ic(...p) ? p : null; }, { boy: [0.12, 0.38], d: 3 });
   }
+  // Kümbetin yanındaki iri ardıç öbekleri; yazın kurumuş otlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 503); for (const [a, b, R, H] of [[10.6, -1.6, 1.9, 3.1], [12.9, -0.2, 1.7, 2.7], [11.8, -3.6, 1.3, 2.0]]) A2.cali(P(a, b), R, H, { n: 390, boy: 0.29, c: ["#3c4a2b", "#4b5a33", "#2e3a22", "#5d6b3f"] }); A2.otK(P, 260, (q) => [-3 + q() * 27, -22 + q() * 42], ["#b09a5c", "#c4ae70", "#8f8148", "#a08d52"], { boy: [0.12, 0.4], disi: (a, b) => (Math.abs(a) < A.AA + 0.3 && Math.abs(b) < A.AA + 0.3) || (a > -4 && a < 9 && b > 0 && b < 26) || a < 2 + (-b) * 0.05 && b < -8 }); }; }
   return o;
 }

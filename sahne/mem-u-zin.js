@@ -4,6 +4,7 @@
 // Tahmin: ölçeği (kayıttaki taban), arka ve sol yüz (sade), basamak sayısı. Karanlık açıklıkta bir ışık şeridi dışında bir şey görünmez: içi çizilmedi.
 // Sapma: açıklığın önüne gelen nar çalısı sağa alındı.
 // Yerel eksen: b bakana doğru (batı), a sağa; h = 0 setin üstü.
+import { cevreEkle, yesillik, komsuRenk } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -25,7 +26,7 @@ export function memUZin(Sh) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < B + 0.4 && Math.abs(b) < B + 0.4) return false; if (a > A0 && a < A1 && (Math.abs(b - ON(a)) < 0.6 || Math.abs(b - SET(a)) < 0.35) && !(a > 1 && a < 2.7)) return false; return uz(a, b) < 1 ? true : undefined; },
     kamBos: (x, y) => { const [a, b] = ab(x, y); return b > 3.2 && b < 20 && a > A0 && a < A1 ? g + yer0(a, b) + 1.35 : undefined; },
     dolu: [X.pol([[-B, -B], [B, -B], [B, B], [-B, B]])], sil: (q) => { const [a, b] = ab(...q.m), [x, y] = q.m; return Math.hypot(a, b) < 13 || (x > -3 && x < 9.5 && y > -26 && y < 14); }, alan: [],
-    agac: [["cinar", ...P(-6.2, 12.0), 0.6], ["cinar", ...P(-10.5, 11.5), 0.55], ["cinar", ...P(10.6, 9.6), 0.55], ["cinar", ...P(5.5, -7), 0.75], ["cinar", ...P(9, -5), 0.7], ["cinar", ...P(-6, -8), 0.45], ["cinar", ...P(-3.5, -9.5), 0.4], ["cinar", ...P(11.5, 2), 0.6]], yuru: [...P(1.9, 14), ...P(0.1, 4.4)]
+    agac: [["cinar", ...P(-6.2, 12.0), 0.8], ["cinar", ...P(-6.4, 3.4), 0.72], ["cinar", ...P(6.6, 1.6), 0.8], ["cinar", ...P(-10.5, 11.5), 0.55], ["cinar", ...P(10.6, 9.6), 0.55], ["cinar", ...P(5.5, -7), 0.75], ["cinar", ...P(9, -5), 0.7], ["cinar", ...P(-6, -8), 0.45], ["cinar", ...P(-3.5, -9.5), 0.4], ["cinar", ...P(11.5, 2), 0.6]], yuru: [...P(1.9, 14), ...P(0.1, 4.4)]
   });
   o.ziyaret = () => [
     { yol: [W(4.9, 18.7, 0.25), W(3.6, 18.7, 0.25)], bak: W(1.6, 13.5, 0.05), ad: "Bahçe kapısı", yazi: "Bahçenin önünde kapak taşlı alçak bir duvar ve demir bir kapı vardır. Tabelada “Mem û Zîn Türbesi” yazar. Mem ile Zîn’in hikâyesi halk anlatısıdır; 15. yüzyıla yerleştirilir." },
@@ -64,7 +65,7 @@ export function memUZin(Sh) {
   // Boylu bahçe bitkisi: gövde, yaprak kümesi, isteğe bağlı çiçek
   const bitki = (a, b, H, en, n, cic = 0) => { const z = Zd(a, b), ns = 3 + ((r() * 3) | 0), y = Y("Ot"), M = cep ? 0.35 : 1; for (let i = 0; i < ns; i++) { const f = r() * 6.28, e = en * (0.3 + 0.6 * r()), hh = H * (0.7 + 0.35 * r()), uc = (t) => [a + Math.cos(f) * e * t * t, b + Math.sin(f) * e * t * t, z + hh * t]; for (let j = 0; j < 4; j++) cub("DuzB", W(...uc(j / 4)), W(...uc((j + 1) / 4)), 0.008 * (1.3 - j * 0.25), R.dal, 4); for (let j = 0; j < (n * 3 * M) / ns; j++) { const t = 0.12 + 0.86 * r(), p = uc(t), g2 = r() * 6.28, q = en * 0.35 * (1.15 - t) * Math.sqrt(r()) + 0.03, X0 = p[0] + Math.cos(g2) * q, Y0 = p[1] + Math.sin(g2) * q, s = (0.034 + 0.04 * r()) * (cep ? 1.5 : 1), h = r() * 6.28, d = [Math.cos(h) * s, Math.sin(h) * s], e2 = (r() - 0.3) * s * 1.6, u = [-d[1] * 0.45, d[0] * 0.45], z0 = p[2] + (r() - 0.5) * 0.08, k = cic && t > 0.4 && r() < cic ? R.pembe : R.yaprak[(r() * R.yaprak.length) | 0]; y.dort(W(X0 - d[0], Y0 - d[1], z0), W(X0 + u[0], Y0 + u[1], z0 + e2 / 2), W(X0 + d[0], Y0 + d[1], z0 + e2), W(X0 - u[0], Y0 - u[1], z0 + e2 / 2), uv, kar(k, 0.7 + 0.5 * r())); } } };
   function bahce() {
-    const nx = 52, zm = (ad, b0, b1, nb, dh, k = 1, U = 2.4) => ag(Y(ad), (i, j) => { const a = A1 + 4.5 - ((A1 - A0 + 9) * i) / nx, p = b0(a), q = b1(a), b = p + ((q - p) * j) / nb, e = 1e-3; return W(a, b, Zd(a, Math.min(q - e, Math.max(p + e, b))) + dh); }, nx, nb, (i, j) => { const q = k * (0.9 + 0.08 * Math.sin(i * 0.9 + j * 0.6)); return [q, q, q]; }, (i, j) => [(((A1 - A0 + 9) * i) / nx) / U, (b0(0) + ((b1(0) - b0(0)) * j) / nb) / U]); zm("Cim", () => -15, SET, 26, 0, 0.92); zm("Cim", SET, ON, 12, 0, 1.0); zm("Dos", ON, () => 25.5, 8, 0.01, 1.05, 4);
+    const nx = 52, zm = (ad, b0, b1, nb, dh, k = 1, U = 2.4) => ag(Y(ad), (i, j) => { const a = A1 + 4.5 - ((A1 - A0 + 9) * i) / nx, p = b0(a), q = b1(a), b = p + ((q - p) * j) / nb, e = 1e-3; return W(a, b, Zd(a, Math.min(q - e, Math.max(p + e, b))) + dh); }, nx, nb, (i, j) => { const q = k * (0.9 + 0.08 * Math.sin(i * 0.9 + j * 0.6)); return ad === "Cim" ? [q * 0.62, q * 0.68, q * 0.56] : [q, q, q]; }, (i, j) => [(((A1 - A0 + 9) * i) / nx) / U, (b0(0) + ((b1(0) - b0(0)) * j) / nb) / U]); zm("Cim", () => -15, SET, 26, 0, 0.92); zm("Cim", SET, ON, 12, 0, 1.0); zm("Dos", ON, () => 25.5, 8, 0.01, 1.05, 4);
     // Set üstü ve bahçe yolu
     const yolla = (L, w, z) => { for (let i = 0; i + 1 < L.length; i++) { const [p, q] = [L[i], L[i + 1]]; const zp = z ?? yer0(...p) + 0.05, zq = z ?? yer0(q[0], q[1]) + 0.05; Y("Dos").dort(W(p[0] - w, p[1], zp), W(q[0] - w, q[1], zq), W(q[0] + w, q[1], zq), W(p[0] + w, p[1], zp), [0, p[1] / 4, 0, q[1] / 4, (2 * w) / 4, q[1] / 4, (2 * w) / 4, p[1] / 4], [1.08, 1.08, 1.08]); } }; yolla([[2.03, 11.9], ...Array.from({ length: 12 }, (_, i) => [1.96 - i * 0.017, 14 + i * 0.236])], 0.6); yolla([[0.1, 2.9], [0.8, 6], [2.03, 10]], 0.65, 0.03);
     // Sağ arkadaki moloz duvar
@@ -73,5 +74,8 @@ export function memUZin(Sh) {
     const Mo = cep ? 0.2 : 1; otlar(K, W, Zd, r, 34000 * Mo, (q) => { const a = A0 + (A1 - A0) * q(), b = 10 + 9 * q(); if (!ics(a, b) || b < SET(a) + 0.1 || b > ON(a) - 0.3 || (a > 1.1 && a < 2.7)) return null; return [a, b, 0.05 + 0.2 * q() * q()]; }, [...R.ot, ...R.ot, ...R.yesO]); otlar(K, W, Zd, r, 30000 * Mo, (q) => { const a = A0 + (A1 - A0) * q(), b = -10 + 19 * q(); return (Math.abs(a) < B + 0.1 && Math.abs(b) < B + 0.1) || b > SET(a) - 0.5 || (b > 2 && Math.abs(a - 0.1 - Math.max(0, b - 2.9) * 0.27) < 0.75) ? null : [a, b, 0.05 + 0.2 * q() * q()]; }, [...R.ot, ...R.yesO]);
   }
   o.yap = () => { turbe(); set(); onDuvar(); bahce(); bosalt(Sh, o, [[A0 - 2, A1 + 2, -13, 21]]); };
+  // Sarı ve kahverengi apartmanlar, türbenin önünü saran nar ve hatmi çalıları
+  komsuRenk(Sh, (b) => { const l = Math.hypot(...b.m); return l > 12 && l < 90 && ((b.m[0] * 7 + b.m[1]) & 1 ? "#c9ad7c" : "#a8876a"); });
+  cevreEkle(Sh, o, (q) => { for (const [a, b, R, H, n] of [[3.0, 3.6, 0.8, 1.5, 850], [3.9, 4.9, 0.7, 1.2, 600], [-2.7, 3.8, 0.7, 1.0, 550], [-3.6, 4.8, 0.8, 1.3, 700], [-4.4, 2.2, 0.8, 1.6, 700], [4.8, 3.0, 0.8, 1.7, 750], [2.6, 6.2, 0.5, 0.7, 350]]) yesillik(Sh, P(a, b), g + Zd(a, b) - 0.05, { R, H, n, K: ["#54703a", "#678447", "#41592c", "#7d9656"] }, q); });
   return o;
 }

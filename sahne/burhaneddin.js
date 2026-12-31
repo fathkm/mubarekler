@@ -1,6 +1,7 @@
 // SEYYİD BURHÂNEDDİN MUHAKKİK TİRMİZÎ TÜRBESİ (Kayseri, 1892): haç planlı kesme taş yapı, sütunlu alınlıklı giriş, konsollu kasnakta kurşun kubbe, arkada (güneyde) bitişik, alçak tonozlu Emir Erdoğmuş Türbesi (1348).
 // Dayanak: OpenStreetMap'teki bina sınırı, Commons'taki yirmi fotoğraf (2014-2022, CC BY-SA), KÜRE Ansiklopedi. Yükseklikler kapı ve insan boyundan.
 // Yerel eksen P(a, b): a cepheye paralel (batıdan doğuya), b giriş yönüne (kuzey-kuzeybatı); (0, 0) kubbenin ortası.
+import { cevreEkle, bordur, yesillik } from "./bulut-d-cevre.js";
 import { renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -16,7 +17,7 @@ export function burhaneddin(S) {
   const govdede = (a, b, e = 0) => (Math.abs(a) < D.KX + e && Math.abs(b) < D.KY + e) || (Math.abs(a) < D.OX + e && b > 0 && b < D.OB + e) || (Math.abs(a) < D.GX + e && b < 0 && b > D.AB - e);
   const o = {
     P, W, ab, g, T: P, merkez: P(0, 0), yari: 8.5, on: N, tepe: 11, vakit: "ogle", insanOto: 0, duz: [22, 40], hedefKay: [0, 0], dolu: [dk(-D.KX, D.KX, -D.KY, D.KY), dk(-D.OX, D.OX, 0, D.OB), dk(-D.GX, D.GX, D.AB, 0)], engeller: [],
-    alan: [["tasZ", dk(-15, 15, 0, 20)], ["tasZ", dk(-14, -7.5, -9, 4)], ["tasZ", dk(7.5, 12, -6, 4)]], agac: [["cinar", ...P(10.2, 9.2), 0.78], ["cam", ...P(-9.5, -13), 1.1], ["cam", ...P(8.5, -11.5), 1.15], ["cinar", ...P(13.5, -4), 0.9], ["cam", ...P(3.5, -19.5), 1.2], ["cinar", ...P(-6, -19), 0.95], ["cinar", ...P(17, 4), 0.95]],
+    alan: [["tasZ", dk(-15, 15, 0, 20)], ["tasZ", dk(-14, -7.5, -9, 4)], ["tasZ", dk(7.5, 12, -6, 4)]], agac: [["cinar", ...P(5.8, 9.4), 1.3], ["cinar", ...P(-14, -4), 1.15], ["cinar", ...P(-17, 5), 1.1], ["cinar", ...P(13, -12), 1.3], ["cam", ...P(-9.5, -13), 1.1], ["cam", ...P(8.5, -11.5), 1.15], ["cinar", ...P(13.5, -4), 0.9], ["cam", ...P(3.5, -19.5), 1.2], ["cinar", ...P(-6, -19), 0.95], ["cinar", ...P(17, 4), 0.95]],
     yayDar: [-12, 8], bakis: { u: [N[0] - A[0] * 0.62, N[1] - A[1] * 0.62], e: 0.07, d: 24 }, yuru: [...P(0.3, 15), ...P(0, 8)], icMerkez: P(0, 0), icMalzeme: () => buMalzeme(S.cep), icCanli: (K, sahne) => buCanli(o, S, K, sahne), get icKat() { return kat; }, set icKat(k) { kat = k; }
   };
   o.sil = (b) => { const [a, c] = ab(...b.m); return /burhanettin|burhaneddin/i.test(b.ad || "") || govdede(a, c, 0.5); };
@@ -46,7 +47,10 @@ export function burhaneddin(S) {
   const sacak = (M, u0, u1, h, g0 = 1, g1 = 1) => { const n = Math.max(1, Math.round((u1 - u0) / 1.1)); for (let i = 0; i < n; i++) { const a = u0 + ((u1 - u0) * i) / n, b = u0 + ((u1 - u0) * (i + 1)) / n, F = (u, z, d) => M(u + (i === 0 && Math.abs(u - a) < 1e-6 ? -d * g0 : 0) + (i === n - 1 && Math.abs(u - b) < 1e-6 ? d * g1 : 0), z, d); profil(Y("buTas"), F, [[a, h], [b, h]], kesit, kar(sec(R.silme), 0.92 + r() * 0.12)); } };
   const egik = (M, L, sh, mh) => profil(Y("buTas"), M, [[-L - 0.2, sh - 0.2 * ((mh - sh) / L)], [0, mh], [L + 0.2, sh - 0.2 * ((mh - sh) / L)]], kesit.map(([e, d, t]) => [e - 0.02, d, t]), R.silme[0]);
   const pd = (x, w, y0, y1) => ({ u0: x - w, u1: x + w, alt: y0, ust: () => y1 }), td = (x, w, y1) => ({ u0: x - w, u1: x + w, alt: y1 + 0.24, ust: (u) => daire(w, y1 + 0.24)(u - x) });
-  o.yap = () => { duvarlar(); kapi(); revak(); catilar(); kasnak(); avlu(); buIc(S, o); }; return o;
+  o.yap = () => { duvarlar(); kapi(); revak(); catilar(); kasnak(); avlu(); buIc(S, o); };
+  // Büyük ağacın taş çevrili tarhı ve soldaki kabirlerin yeşilliği
+  cevreEkle(S, o, (q) => { const [a, b] = [5.8, 9.4], e = 0.85, L = [P(a - e, b - e), P(a + e, b - e), P(a + e, b + e), P(a - e, b + e), P(a - e, b - e)]; bordur(S, L, () => g + 0.02, { h: 0.34, en: 0.2, K: ["#857d73", "#91887d"], r: q }); yesillik(S, P(a, b), g + 0.1, { R: 0.75, H: 0.45, n: 420 }, q); for (const [x, y] of [[9.4, 9.0], [11.2, 9.1], [13, 8.9], [-9.8, 8.6], [-11.6, 8.8]]) yesillik(S, P(x, y), g, { R: 0.6, H: 0.7, n: 380 }, q); });
+  return o;
 
   /* ================= Duvarlar ================= */
   function duvarY(p, q, { sh = D.SH, mh = 0, delik = [], k0 = 1, k1 = 1, taban = 1 } = {}) {
@@ -128,7 +132,7 @@ export function burhaneddin(S) {
 
   /* ================= Avlu ================= */
   function avlu() {
-    const n = [["buZemin", -12, 12, 6.8, 16]]; for (const [ad, a0, a1, b0, b1] of n) { let b = b0, j = 0; while (b < b1) { const d = 0.42 + r() * 0.16; let a = a0 + r() * 0.5; while (a < a1) { const l = 0.6 + r() * 0.5; Y(ad).dort(W(a + 0.006, b + 0.006, 0.022), W(a + l - 0.006, b + 0.006, 0.022), W(a + l - 0.006, b + d - 0.006, 0.022), W(a + 0.006, b + d - 0.006, 0.022), [a / 4 + j, b / 4, (a + l) / 4 + j, b / 4, (a + l) / 4 + j, (b + d) / 4, a / 4 + j, (b + d) / 4], kar(sec(R.zemin), 0.88 + r() * 0.2)); a += l; if (cep && l) a += 0; } b += d; j++; } }
+    const n = [["buZemin", -12, 12, 6.8, 16]]; for (const [ad, a0, a1, b0, b1] of n) { let b = b0, j = 0; while (b < b1) { const d = 0.42 + r() * 0.16; let a = a0 + r() * 0.5; while (a < a1) { const l = 0.6 + r() * 0.5; Y(ad).dort(W(a + 0.006, b + 0.006, 0.022), W(a + l - 0.006, b + 0.006, 0.022), W(a + l - 0.006, b + d - 0.006, 0.022), W(a + 0.006, b + d - 0.006, 0.022), [a / 4 + j, b / 4, (a + l) / 4 + j, b / 4, (a + l) / 4 + j, (b + d) / 4, a / 4 + j, (b + d) / 4], kar(sec(R.zemin), 0.6 + r() * 0.16)); a += l; if (cep && l) a += 0; } b += d; j++; } }
     // Solda (doğuda) büyük eski lahitler: gülbezekli gövde, volütlü baş, uzun şâhide. Yazıları işlenmedi
     const gul = (M, x, h, q, c) => { for (let i = 0; i < 10; i++) { const t = (i / 10) * PI2, u = (e, k, z) => M(x + e * Math.cos(t + k), h + e * Math.sin(t + k), z); Y("buSutun").dort(M(x, h, 0.045), u(q * 0.6, -0.28, 0.03), u(q * 0.92, 0, 0.012), u(q * 0.6, 0.28, 0.03), [0, 0, 0.03, 0, 0.03, 0.03, 0, 0.03], c); } const L = Array.from({ length: 20 }, (_, i) => [x + q * Math.cos((i / 20) * PI2), h + q * Math.sin((i / 20) * PI2)]); profil(Y("buSutun"), M, L, [[0, 0], [0.02, 0.03], [-0.02, 0.03], [-0.03, 0]], c, { kapali: true }); };
     kt("buTas", (u, h, z) => W(u, z, h), 8.7, 13.6, -0.3, 0.42, 5.6, 8.6, R.tas[0]); for (let i = 0; i < 3; i++) { const a = 9.6 + i * 1.6, c = R.lahit[i], w = 0.66, L = 1.2, b = 7.1, kn = (e, y0, y1, k = 1) => kt("buSutun", (u, h, z) => W(u, z, h), a - w - e, a + w + e, y0, y1, b - L - e, b + L + e, kar(c, k)); kn(0.1, 0.42, 0.56, 0.9); kn(0.04, 0.56, 0.62); kn(0, 0.62, 1.3); kn(0.06, 1.3, 1.36, 0.95); kn(0.1, 1.36, 1.46); const M = yz([a + w, b + L], [a - w, b + L]); gul(M, 0, 0.96, 0.24, kar(c, 0.95)); if (i === 0) { const Q = yz([a - w, b + L], [a - w, b - L]); for (const x of [-0.6, 0.6]) gul(Q, x, 0.96, 0.24, kar(c, 0.95)); }

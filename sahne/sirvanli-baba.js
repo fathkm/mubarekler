@@ -2,6 +2,8 @@
 // Dayanak: Şenay Bakır'ın Commons'taki 2023 tarihli fotoğrafı (CC BY-SA 4.0; bugünkü durum), Kültür ve Turizm Bakanlığı'nın sayfası (iki yapının da kare planlı ve kubbeli, girişin kuzeyde oluşu), OSM'deki bina sınırı.
 // Tahminler: doğu, batı ve güney yüzlerinin pencereleri (fotoğrafı yok, örgü düz sürdürüldü). OSM'de mescidin arkası 3 m kadar daha uzundur; burada kare bırakıldı. İçinin fotoğrafı olmadığı için içi modellenmedi.
 // Yerel eksen: a cepheye bakanın sağına (batıya), b içeri (güneye); (0, 0) mescit cephesinin ortası.
+import { agacEkle } from "./bulut-a-ortak.js";
+import { cevreEkle, yesillik } from "./bulut-d-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -122,7 +124,7 @@ export function sirvanliBaba(S) {
     S.kutu("sbHali", P(0, -1.0), e0, g, 2.1, 1.9, 0.05, R.hali);
   }
   function cevre() {
-    for (let b = -8.6; b < -0.1; b += 0.8) { let a = -4.2; while (a < 8.3) { const w = Math.min(1.2, 8.4 - a); { const h = 0.004 + r() * 0.004, A = a + 0.006, E = a + w - 0.006, z0 = b + 0.006, z1 = b + 0.794; Y("Duz").dort(W(A, z0, h), W(E, z0, h), W(E, z1, h), W(A, z1, h), [A / 4, z0 / 4, E / 4, z0 / 4, E / 4, z1 / 4, A / 4, z1 / 4], kar(sec(R.cit), 0.95 + r() * 0.08)); } a += w; } } S.kutu("sbDuz", P(2.1, -4.3), e0, g - 0.6, 12.6, 8.62, 0.59, kar(R.cit[2], 0.6)); for (let b = -8.6; b < -0.2; b += 1) S.kutu("sbTas", P(-4.32, b + 0.5), n0, g - 0.3, 0.99, 0.16, 0.42, sec(R.kesme)); // bordür
+    for (let b = -8.6; b < -0.1; b += 0.8) { let a = -4.2; while (a < 8.3) { const w = Math.min(1.2, 8.4 - a); { const h = 0.004 + r() * 0.004, A = a + 0.006, E = a + w - 0.006, z0 = b + 0.006, z1 = b + 0.794; Y("Duz").dort(W(A, z0, h), W(E, z0, h), W(E, z1, h), W(A, z1, h), [A / 4, z0 / 4, E / 4, z0 / 4, E / 4, z1 / 4, A / 4, z1 / 4], kar(sec(R.cit), 0.7 + r() * 0.1)); } a += w; } } S.kutu("sbDuz", P(2.1, -4.3), e0, g - 0.6, 12.6, 8.62, 0.59, kar(R.cit[2], 0.6)); for (let b = -8.6; b < -0.2; b += 1) S.kutu("sbTas", P(-4.32, b + 0.5), n0, g - 0.3, 0.99, 0.16, 0.42, sec(R.kesme)); // bordür
     // Solda çim, alçak demir parmaklık ve türbe önündeki çalılar
     const c = R.demir, V = (b, h) => W(-4.32, b, h); for (const h of [0.24, 0.78]) cubuk(S, "sbDemir", V(-8.5, h), V(-1.2, h), 0.016, c, 6); for (let i = 0; i <= 52; i++) { const b = -8.5 + i * 0.1404; if (i % 13 === 0) S.torna("sbDemir", P(-4.32, b), [[0.03, g + 0.1], [0.03, g + 0.86], [0.05, g + 0.9], [0.04, g + 0.96], [0.005, g + 1.0]], 8, c); else cubuk(S, "sbDemir", V(b, 0.24), V(b, 0.78), 0.008, c, 4); }
     const y = Y("Yaprak"), cali = (a, b, q, H) => { for (let i = 0; i < (cep ? 60 : 170); i++) { const t = r() * 2 * PI, f = r() * PI * 0.5, x = a + Math.cos(t) * q * Math.cos(f), z = b + Math.sin(t) * q * Math.cos(f), h = 0.05 + H * Math.sin(f), l = 0.035 + r() * 0.045, d = [Math.cos(t * 5) * l, Math.sin(t * 5) * l], k = kar(sec(R.yaprak), 0.6 + 0.6 * Math.sin(f) + r() * 0.2); y.dort(W(x - d[0], z - d[1], h - l), W(x + d[0], z + d[1], h - l * 0.4), W(x + d[0] * 0.7, z + d[1] * 0.7, h + l), W(x - d[0] * 0.7, z - d[1] * 0.7, h + l * 0.6), [0, 0, 1, 0, 1, 1, 0, 1], k); } }; for (let a = -13; a < -5.3; a += 0.62) cali(a + r() * 0.2, 3.35 + r() * 0.2, 0.42, 0.5 + r() * 0.22);
@@ -134,5 +136,8 @@ export function sirvanliBaba(S) {
     for (const s of [-1, 1]) { const o0 = [s * 0.28, 4.3, MES.h3 + 0.5 + MES.H + 0.33], yn = s < 0 ? [-0.35, -0.93] : [0.25, -0.97], n = 14, K = [[0, 0.05], [0.18, 0.06], [0.3, 0.12], [0.36, 0.21]], nk = (j, i) => { const [t, q] = K[j], f = (i / n) * 2 * PI; return W(o0[0] + yn[0] * t - yn[1] * q * Math.cos(f), o0[1] + yn[1] * t + yn[0] * q * Math.cos(f), o0[2] + q * Math.sin(f)); }; for (let j = 1; j < 4; j++) for (let i = 0; i < n; i++) for (const t of [0, 1]) Y("Duz").dort(...(t ? [nk(j, i), nk(j, i + 1), nk(j - 1, i + 1), nk(j - 1, i)] : [nk(j - 1, i), nk(j - 1, i + 1), nk(j, i + 1), nk(j, i)]), [0, 0, 0.05, 0, 0.05, 0.05, 0, 0.05], kar(R.beyaz, t ? 0.7 : 1)); cubuk(S, "sbDemir", W(o0[0], o0[1], o0[2] - 0.36), W(...o0), 0.025, c, 6); }
   }
   o.yap = () => { yapi(MES, { pen: [-2.55, 2.55], kapi: true }); yapi(TUR, { pen: [-0.2] }); sundurma(); cevre(); };
+  // Parmaklık dibindeki taşkın çalılar
+  agacEkle(S, [["cam", ...P(-10.6, -2.6), 0.75, "ladin"], ["cam", ...P(-4.5, 14), 1.25, "karacam"], ["cam", ...P(12.4, 3.5), 1.05, "karacam"]]);
+  cevreEkle(S, o, (q) => { for (let i = 0; i < 8; i++) { const p = P(-5.0 - (i % 2) * 0.5, -8 + i * 0.95); yesillik(S, p, S.h(...p), { R: 0.55, H: 0.5 + 0.25 * q(), n: 300, K: ["#3d5a2a", "#4f7034", "#2f4822"] }, q); } });
   return o;
 }
