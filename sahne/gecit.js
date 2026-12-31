@@ -4,16 +4,24 @@ const B = 0.15, YUM = /ahsap|ahşap|kapi|demir|tunc|pirinc|bronz|kanat|perde|cam
 const SURE = 12; // ms: plan arka planda parça parça çıkarılır
 const bekle = () => new Promise((r) => setTimeout(r, 0));
 
+/** Durakları göz hizasında verir: bazı modeller durağa göz yerine yer kotu yazmıştır; durakların çoğu öyleyse hepsi insan boyuna kalkar */
+export function duraklar(s) {
+  const D = s.asil.ziyaret(), al = (q) => { const u = q[2] - s.h(q[0], q[1]); return u > -0.35 && u < 0.7; }, A = D.filter((d) => al(d.yol.at(-1)));
+  if (A.length * 2 > D.length) for (const d of A) { const u = 1.65 - d.yol.at(-1)[2] + s.h(...d.yol.at(-1).slice(0, 2)); d.yol = d.yol.map((q) => [q[0], q[1], q[2] + u]); }
+  return D;
+}
 export class Gecit {
   /** s: Sehir (kurulmuş), D: özgün duraklar */
   constructor(s, D, { cep = 0 } = {}) {
     this.s = s; const y = s.asil?.yuru, m = s.merkez, Y = (s.yari || 6) + 16, N = [m]; this.bas = y ? [y[0], y[1]] : [m[0] + s.on[0] * Y, m[1] + s.on[1] * Y]; N.push(this.bas);
+    { // Türbe yüksek bir terasın üstündeyse (durakların çoğu asıl zeminden hep aynı kadar yukarıda) zemin o terastır
+      const Z = D.map((d) => { const p = d.yol.at(-1); return p[2] - 1.65 - s.h(p[0], p[1]); }), en = Z.map((z) => [Z.filter((q) => Math.abs(q - z) < 0.7).length, z]).filter(([n, z]) => n > 2 && z > 5).sort((a, b) => b[0] - a[0])[0]; if (en) this.teras = en[1] + s.h(...D[Z.indexOf(en[1])].yol.at(-1).slice(0, 2)); }
     // Havadan bakılan durak yere iner: türbeye makul uzaklıkta, bakıldığı yönde
-    this.D = D.map((d) => { const p = d.yol.at(-1).slice(), g = s.h(p[0], p[1]), e = Math.hypot(p[0] - m[0], p[1] - m[1]); if (e > Y) { p[0] = m[0] + ((p[0] - m[0]) * Y) / e; p[1] = m[1] + ((p[1] - m[1]) * Y) / e; } N.push(p); return { d, p, hava: p[2] - g > 4.2 && e > (s.yari || 6) * 0.9 }; });
+    this.D = D.map((d) => { const p = d.yol.at(-1).slice(), g = Math.max(this.teras ?? -1e9, s.h(p[0], p[1])), e = Math.hypot(p[0] - m[0], p[1] - m[1]); if (e > Y) { p[0] = m[0] + ((p[0] - m[0]) * Y) / e; p[1] = m[1] + ((p[1] - m[1]) * Y) / e; } N.push(p); return { d, p, hava: p[2] - g > 4.2 && e > (s.yari || 6) * 0.9 }; });
     let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, z] of N) { a = Math.min(a, x); b = Math.min(b, z); c = Math.max(c, x); d = Math.max(d, z); } a -= 7; b -= 7; c += 7; d += 7;
     const q = (this.c = Math.max(cep ? 0.13 : 0.1, Math.max(c - a, d - b) / (cep ? 480 : 680))), nx = (this.nx = Math.ceil((c - a) / q)), ny = (this.ny = Math.ceil((d - b) / q)), n = nx * ny; this.x0 = a; this.y0 = b; this.x1 = c; this.y1 = d;
     this.A = new Uint32Array(n * 2); this.K = new Uint32Array(n * 2); this.yon = new Uint8Array(n); this.gh = new Float32Array(n).fill(NaN); // A: dolu küpler, K: sert (taş) küpler, yon: yüzeyin baktığı yönler
-    const w = (this.w4 = (nx >> 2) + 1), h = (ny >> 2) + 1; this.tab = new Int16Array(w * h); let en = 1e9, ust = -1e9; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const g = s.h(a + (i * 4 + 2) * q, b + (j * 4 + 2) * q); this.tab[j * w + i] = Math.floor((g - 3.3) / B); en = Math.min(en, g); ust = Math.max(ust, g); } this.z0 = en - 3.4; this.z1 = ust + 6.4; this.ucgen = 0;
+    const w = (this.w4 = (nx >> 2) + 1), h = (ny >> 2) + 1; this.tab = new Int16Array(w * h); let en = 1e9, ust = -1e9; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const h0 = s.h(a + (i * 4 + 2) * q, b + (j * 4 + 2) * q), g = this.teras > h0 + 2.5 ? this.teras : h0; this.tab[j * w + i] = Math.floor((g - 3.3) / B); en = Math.min(en, g); ust = Math.max(ust, g); } this.z0 = en - 3.4; this.z1 = ust + 6.4; this.ucgen = 0;
   }
   /** serpistir() sonucundan gövde yerleri [x, y, yarıçap] */
   static agaclar(d) { return ["cinar", "servi", "cam"].flatMap((a) => (d.agac[a] || []).filter((q) => q[3] !== "kaya").map(([x, y, b]) => [x, y, (a === "servi" ? 0.75 : 0.55) * Math.max(0.6, b)])); }
@@ -46,13 +54,13 @@ export class Gecit {
   }
   koy(x, y, z, sert, o) {
     const i = ((x - this.x0) / this.c) | 0, j = ((y - this.y0) / this.c) | 0; if (x < this.x0 || y < this.y0 || i >= this.nx || j >= this.ny) return; const b = Math.floor(z / B) - this.tab[(j >> 2) * this.w4 + (i >> 2)]; if (b < 0 || b > 63) return;
-    const k = j * this.nx + i, q = k * 2 + (b >> 5), m = 1 << (b & 31); this.A[q] |= m; if (sert) this.K[q] |= m; if (o) this.yon[k] |= o;
+    const k = j * this.nx + i, q = k * 2 + (b >> 5), m = 1 << (b & 31); this.A[q] |= m; if (sert) this.K[q] |= m; if (o && sert) this.yon[k] |= o;
   }
   /** İçi boş örülmüş duvarın içini doldurur: birbirine ters bakan iki yüz arasında en çok 1,5 m varsa araları doludur */
   async bitir(ara) {
     const { nx, ny, A, K, yon, c } = this, uz = Math.ceil(1.5 / c), DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1], F = (this.F = new Uint32Array(A.length)); let t0 = performance.now();
     for (let j = 1; j < ny - 1; j++) {
-      for (let i = 1; i < nx - 1; i++) { const k = j * nx + i, o = yon[k]; if (!o) continue; for (let d = 0; d < 8; d++) { if (!(o & (1 << d))) continue; const dx = -DX[d], dy = -DY[d], t = (d + 4) & 7, ter = (1 << t) | (1 << ((t + 1) & 7)) | (1 << ((t + 7) & 7)), son = dx && dy ? (uz * 0.71) | 0 : uz; for (let n = 1; n <= son; n++) { const x = i + dx * n, y = j + dy * n; if (x < 1 || y < 1 || x >= nx - 1 || y >= ny - 1) break; const q = y * nx + x; if (!(yon[q] & ter) || this.taban(q) !== this.taban(k)) continue; const a = K[k * 2] & K[q * 2], b = K[k * 2 + 1] & K[q * 2 + 1]; if (!a && !b) continue; for (let e = 1; e < n; e++) { const h = ((j + dy * e) * nx + i + dx * e) * 2; F[h] |= a; F[h + 1] |= b; } break; } } }
+      for (let i = 1; i < nx - 1; i++) { const k = j * nx + i, o = yon[k]; if (!o) continue; for (let d = 0; d < 8; d++) { if (!(o & (1 << d))) continue; const dx = -DX[d], dy = -DY[d], t = (d + 4) & 7, ter = (1 << t) | (1 << ((t + 1) & 7)) | (1 << ((t + 7) & 7)), son = dx && dy ? (uz * 0.71) | 0 : uz; for (let n = 1; n <= son; n++) { const x = i + dx * n, y = j + dy * n; if (x < 1 || y < 1 || x >= nx - 1 || y >= ny - 1) break; const q = y * nx + x; if (!(yon[q] & ter) || this.taban(q) !== this.taban(k)) continue; const a = K[k * 2] & K[q * 2], b = K[k * 2 + 1] & K[q * 2 + 1]; if (!a && !b) continue; if (n * c > 0.45 && o & ter && yon[q] & (1 << d)) break; /* iki yana birden bakan yüzler kapı pervazıdır: aradaki boşluk duvar değildir */ for (let e = 1; e < n; e++) { const h = ((j + dy * e) * nx + i + dx * e) * 2; F[h] |= a; F[h + 1] |= b; } break; } } }
       if (ara && performance.now() - t0 > SURE) { await bekle(); if (ara() === false) return; t0 = performance.now(); }
     }
     this.yon = null;
@@ -74,7 +82,7 @@ export class Gecit {
   kat(p) {
     const k = this.hucre(p[0], p[1]); if (k < 0) return null; const t = this.taban(k), g = this.zemin(k); let f = g < p[2] - 0.5 && g > p[2] - 3.2 ? g : null;
     for (let b = Math.min(63, Math.floor((p[2] - 0.9) / B) - t), z = Math.max(0, Math.floor((p[2] - 3.2) / B) - t); b >= z; b--) if (this.A[k * 2 + (b >> 5)] & (1 << (b & 31))) { f = Math.max(f ?? -1e9, (b + t + 0.62) * B); break; }
-    return f ?? (g > p[2] + 0.3 ? p[2] - 1.6 : null);
+    return f ?? (g > p[2] + 0.3 || p[2] - g > 8 ? p[2] - 1.6 : null); // ızgaranın görmediği derin ya da yüksek kat
   }
   tavan(k, f) { return this.var(this.A, k, Math.floor((f + 2) / B), 1e4); }
 
@@ -98,12 +106,12 @@ export class Gecit {
 
   /** Bütün ziyaret: her durağın yürüyüş noktaları. */
   async yol(ara) {
-    const { s, D } = this, son = []; for (const v of s.agacNok || []) this.agacKoy(v); let k0 = this.hucre(...this.bas), f0 = this.zemin(k0), r = [];
+    const { s, D } = this, son = []; for (const v of s.agacNok || []) this.agacKoy(v); let k0 = this.hucre(...this.bas), f0 = (this.teras !== undefined ? this.doseme(k0, this.teras + 0.1) : null) ?? this.zemin(k0), r = [];
     const basla = (p) => { const k = this.hucre(p[0], p[1]), t = this.taban(k); let f = this.zemin(k); for (let b = Math.min(63, Math.floor((p[2] - 0.9) / B) - t), z = Math.max(0, Math.floor((p[2] - 3.2) / B) - t); b >= z; b--) if (this.A[k * 2 + (b >> 5)] & (1 << (b & 31))) { f = Math.max(f, (b + t + 0.62) * B); break; } return [k, f]; };
     for (let i = 0; i < D.length; i++) {
       const q = D[i]; if (ara && ara() === false) return null; let hedef = this.hucre(q.p[0], q.p[1]); if (hedef < 0) hedef = k0;
       if (i === 0) { // ziyaret sokaktan başlar: ilk durak yerdeyse oraya sokaktan yürünür
-        const [k1, f1] = q.hava ? [k0, f0] : basla(q.p), [ax, ay] = this.yer(k1), um = Math.hypot(ax - s.merkez[0], ay - s.merkez[1]), bu = [q.d.bak[0] - ax, q.d.bak[1] - ay], bl = Math.hypot(...bu) || 1, puan = (x, y) => { const u = Math.hypot(x, y), c = (x * bu[0] + y * bu[1]) / (u * bl || 1); return c < 0.35 ? -1 : u * (0.4 + c); /* sokaktan durağa, türbeye doğru yürünür */ }, uygun = (k, h) => { const [x, y] = this.yer(k); return !this.engel(k, h) && !s.bina(x, y) && Math.abs(h - this.zemin(k)) < 0.7 && Math.hypot(x - s.merkez[0], y - s.merkez[1]) > um + 1.5 ? puan(ax - x, ay - y) : -1; }; let en = -1, eg = 0;
+        const [k1, f1] = q.hava ? [k0, f0] : basla(q.p), [ax, ay] = this.yer(k1), um = Math.hypot(ax - s.merkez[0], ay - s.merkez[1]), bu = [q.d.bak[0] - ax, q.d.bak[1] - ay], bl = Math.hypot(...bu) || 1, puan = (x, y) => { const u = Math.hypot(x, y), c = (x * bu[0] + y * bu[1]) / (u * bl || 1); return c < 0.35 ? -1 : u * (0.4 + c); /* sokaktan durağa, türbeye doğru yürünür */ }, uygun = (k, h) => { const [x, y] = this.yer(k); return !this.engel(k, h) && !s.bina(x, y) && Math.abs(h - (this.teras ?? this.zemin(k))) < 0.7 && Math.hypot(x - s.merkez[0], y - s.merkez[1]) > um + 1.5 ? puan(ax - x, ay - y) : -1; }; let en = -1, eg = 0;
         await this.ara(k1, f1, -1, ara, (k, g, h) => { const [x, y] = this.yer(k), z = s.yerde(x, y); if ((z === 1 || z === 2) && g < 16) { const u = uygun(k, h); if (u > 4.5 && u > eg) { en = k; eg = u; } } return g > 16; }, 16);
         if (en < 0) await this.ara(k1, f1, -1, ara, (k, g, h) => { const u = uygun(k, h); if (u > eg) { en = k; eg = u; } return g > 9; }, 9);
         const L = en < 0 ? [[...this.yer(k1), f1, 0, k1]] : this.geri(en).reverse(); r = L; k0 = k1; f0 = f1; son.push(this.durak(q, L)); continue; }

@@ -1,6 +1,6 @@
 // Rehberli ziyaret: kamera sokaktan yürür, kapıdan girer; durakta sağa sola bakılır, istenirse yürünür.
 import * as THREE from "three";
-import { Gecit } from "./gecit.js";
+import { Gecit, duraklar } from "./gecit.js";
 const V = (x, y, z) => new THREE.Vector3(x, z, -y), YAK = (a, b, k) => a + (b - a) * k, sar = (a) => a - Math.PI * 2 * Math.round(a / (Math.PI * 2)), kis = (x, a, b) => Math.min(b, Math.max(a, x));
 
 export const Ziyaret = (T) => class extends T {
@@ -8,7 +8,7 @@ export const Ziyaret = (T) => class extends T {
   gecitKur() {
     if (this.gecitS) return this.gecitS; const no = this.sira, s = this.sehir, t0 = performance.now(), ara = () => no === this.sira && performance.now() - t0 < 60000; if (!s?.asil || !this.ziyaretVar) return Promise.resolve(null);
     return (this.gecitS = (async () => { try {
-      const G = new Gecit(s, s.asil.ziyaret(), { cep: this.cep }); if (this.dag) s.agacNok = Gecit.agaclar(this.dag); this.kok.updateMatrixWorld(true);
+      const G = new Gecit(s, duraklar(s), { cep: this.cep }); if (this.dag) s.agacNok = Gecit.agaclar(this.dag); this.kok.updateMatrixWorld(true);
       for (const m of [...this.kok.children]) { if (!m.isMesh || m.isInstancedMesh || m.isSkinnedMesh || !m.geometry?.attributes.normal || m === this.bitkiler?.kartM) continue; let g = m.geometry; if (!m.matrixWorld.equals(BIR)) { if (g.attributes.position.count > 60000) continue; g = g.clone().applyMatrix4(m.matrixWorld); } await G.ekle(m.name || "", g, ara); if (g !== m.geometry) g.dispose(); if (!ara()) return null; }
       await G.bitir(ara); const Y = await G.yol(ara); if (!Y || !ara()) return null; G.G = G.O = G.H = G.S = null; this.gecit = G; return (this.zY = Y); } catch (e) { console.warn("ziyaret yolu", e); return null; } })());
   }
@@ -18,7 +18,7 @@ export const Ziyaret = (T) => class extends T {
   }
   ziyaret() {
     if (!this.ziyaretVar || this.zBekle) return; this.gir = null; this.o.autoRotate = false; this.donHaber?.(false); if (this.kip === "yuru") { this.yuru(false); this.o.autoRotate = false; } const no = this.sira; this.zBekle = true;
-    Promise.race([this.gecitKur(), new Promise((r) => setTimeout(r, 7000))]).then(() => { this.zBekle = false; if (no !== this.sira || this.kip === "ziyaret") return; this.karart(() => { this.o.enabled = false; this.kip = "ziyaret"; this.tus = {}; this.dur = this.sehir.asil.ziyaret(); this.zOto = true; this.golge(); this.durak(0, true); }); });
+    Promise.race([this.gecitKur(), new Promise((r) => setTimeout(r, 7000))]).then(() => { this.zBekle = false; if (no !== this.sira || this.kip === "ziyaret") return; this.karart(() => { this.o.enabled = false; this.kip = "ziyaret"; this.tus = {}; this.dur = duraklar(this.sehir); this.zOto = true; this.golge(); this.durak(0, true); }); });
   }
   durak(i, ilk) {
     if (i < 0 || i >= this.dur.length) return this.ziyaretBitir(true); if (this.karar) return; const d = this.dur[i], once = this.zi, Y = this.zY, y = Y?.[i], p = this.k.position, goz = (j) => { const u = Y[j]; return (u.goz ??= kis(u.q.p[2] - u.N.at(-1)[2], 1.35, 1.82)); };

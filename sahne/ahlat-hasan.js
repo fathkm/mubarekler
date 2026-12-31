@@ -69,7 +69,7 @@ export function ahlatHasan(S) {
   }
   function tac(k, M) {
     if (k) { K.nis(M, { L: LP, SY: [4, 3, 3, 1], p: { w: 0.42, y: 0, u: 1.5 } }); K.cerceve(M, 0.82, 4.5, 0.16, k === 2 ? "Serit" : "Kusak", k === 2 ? SR.yildiz : SK.geo); K.silme(M, 0.85, 4.53, 0.9); K.silme(M, 0.655, 4.335, 0.6); K.sivri(M, 0.5, 0.72, 3.2, 1.8, 0.7); K.gulce(M, 0, 4.12, 0.15, k === 2 ? PN.cark : PN.halka, oyu(k, 1)); return; }
-    K.nis(M, { L: LK, SY: [4, 5, 4, 3, 3, 1], p: { w: 0.4, y: -A.BH, u: 1.35 }, alt: -A.BH, kapi: "ahsap", ahsap: [0.12, 0.07, 0.055], susGoz: true, ND: -0.5 });
+    K.nis(M, { L: LK, SY: [4, 5, 4, 3, 3, 1], p: { w: 0.4, y: -A.BH, u: 1.35 }, alt: -A.BH, kapi: "ahsap", ahsap: [0.12, 0.07, 0.055], ND: -0.5 });
     K.cerceve(M, 1.06, 4.62, 0.15, "Serit", SR.rumi); K.cerceve(M, 0.86, 4.4, 0.24, "Kusak", SK.geo); K.silme(M, 1.09, 4.65); K.silme(M, 0.885, 4.43, 1.1); K.silme(M, 0.6, 4.14, 0.6); K.panoD(M, -0.56, 0.56, 3.88, 4.12, PN.yazi, 0.012, kar(R.oyma, 1.04), { bol: 6, tk: 1 }); K.sivri(M, 0.54, 0.75, 3.0, 1.7, 0.6);
   }
   function kusaklar() {

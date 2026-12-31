@@ -8,7 +8,7 @@ import { T_, D, almasik, orguMat, benek, mermerCiz, eskimeMat } from "./hamza-be
 export const MD = 3.4;
 export const R = {
   tas: T_(["#bcaa93", "#b09d86", "#c4b39d", "#a5937d"]), tugla: T_(["#93604b", "#855340", "#9e6b55", "#7a4b3a"]), dis: T_(["#855543", "#784a39", "#91604d"]), derz: renk("#b39d88"),
-  pul: T_(["#8c6552", "#7e5a49", "#98725f", "#705244", "#866b5c", "#7c6858"]), ic: renk("#a39483"), dip: renk("#8d7f70"), zemin: renk("#b9b0a2"), beton: renk("#b7b0a4"), kiris: renk("#a5957f"), yesil: renk("#23483a"), hali: renk("#2f6b46"), ak: renk("#cfd3cf"), demir: renk("#5f7d74"), pas: renk("#7d5a43")
+  pul: T_(["#a06a4c", "#935f45", "#ad7757", "#86583f", "#9a7058", "#8f6c56"]), ic: renk("#a39483"), dip: renk("#8d7f70"), zemin: renk("#b9b0a2"), beton: renk("#b7b0a4"), kiris: renk("#a5957f"), yesil: renk("#23483a"), hali: renk("#2f6b46"), ak: renk("#cfd3cf"), demir: renk("#5f7d74"), pas: renk("#7d5a43")
 };
 const TG = ["#93604b", "#855340", "#9e6b55", "#7a4b3a"], TS = ["#b7a587", "#aa987b", "#c0af92", "#9f8e73", "#b2a083"], ML = ["#8f7f70", "#7d6f62", "#a08d7c", "#8f7a69", "#a99783", "#75695c", "#9a8570"];
 const CIZ = {

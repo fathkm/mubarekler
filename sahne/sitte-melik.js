@@ -11,15 +11,19 @@ import { gozler, kusakYol } from "./hudavend-hatun-oyma.js";
 import { smMalzeme, SK, KS } from "./sitte-melik-doku.js";
 import { dogaMalzeme } from "./halime-hatun-doga.js";
 import { smCevre } from "./sitte-melik-cevre.js";
+import { yasli } from "./bulut-c-yas.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { smTas: { tane: 0.4, liken: 0.26, iz: 0.4, ton: [0.95, 0.87, 0.78], lk: [0.4, 0.34, 0.25] }, smSilme: { ton: [0.93, 0.85, 0.76], tane: 0.4, liken: 0.3, iz: 0.3, lk: [0.4, 0.34, 0.25] }, smOyma: { ton: [0.95, 0.87, 0.78], tane: 0.35, liken: 0.25, iz: 0.25, lk: [0.4, 0.34, 0.25] } };
 
 const DR = Math.PI / 180, kar = (c, k) => c.map((v) => v * k), C = [0, 0], A0 = 212 * DR, AP = 3.7, T22 = Math.tan(22.5 * DR), SW = AP * T22, IC = 2.95, DN = -0.42, HS = 5.57, HT = 12.45, KP = 0.335;
-const TAS = ["#dac498", "#d2b98a", "#dccaa4", "#cdb282", "#d6be98", "#c9ad7e", "#d4bc92"].map((c) => renk(c)), OZEL = ["#d3ae8f", "#c8bdaa", "#cfac70", "#c9a184", "#ddd6c6", "#b9a68a"].map((c) => renk(c)), KUL = ["#ded0b2", "#d8c8a6", "#e2d7bd", "#d2c09c", "#dccdab"].map((c) => renk(c)), KULO = ["#c4ab7f", "#b7a07a", "#cdb68c", "#b09a78"].map((c) => renk(c));
+const TAS = ["#dac498", "#d2b98a", "#dccaa4", "#cdb282", "#d6be98", "#c9ad7e", "#d4bc92"].map((c) => renk(c)), OZEL = ["#d3ae8f", "#c8bdaa", "#cfac70", "#c9a184", "#ddd6c6", "#b9a68a"].map((c) => renk(c)), KUL = ["#ded0b2", "#d8c8a6", "#e2d7bd", "#d2c09c", "#dccdab"].map((c) => renk(c).map((v, i) => v * [1.06, 1.12, 1.22][i])), KULO = ["#c4ab7f", "#b7a07a", "#cdb68c", "#b09a78"].map((c) => renk(c));
 export function sitteMelik(S) {
   const g0 = S.ham(...C) + 0.12, G = g0 + 0.3, r = rasgele(1196), n0 = yon(A0), t0 = [-n0[1], n0[0]], P = (u, d) => [C[0] + t0[0] * u + n0[0] * d, C[1] + t0[1] * u + n0[1] * d], ud = (x, y) => { const X = x - C[0], Y = y - C[1]; return [X * t0[0] + Y * t0[1], X * n0[0] + Y * n0[1]]; }, w = (u, d, h) => [...P(u, d), G + h];
   const sekizgen = (u, d) => { let m = -9; for (let i = 0; i < 8; i++) { const a = i * 45 * DR; m = Math.max(m, u * Math.sin(a) + d * Math.cos(a)); } return m; };
   const serbest = (x, y) => { const [u, d] = ud(x, y); if (Math.abs(u) < 0.45 && d > 3.75 && d < 4.4) return true; if (sekizgen(u, d) < AP + 0.5) return false; return o.avlu ? o.avlu(u, d) : undefined; };
   const o = {
-    merkez: C, yari: 4.3, on: n0, P, ud, w, G, g0, r, tepe: HT + 0.4, vakit: "ogle", serbest, agac: [["cinar", 13.5, -5, 0.6], ["cinar", 14, 1.5, 0.5], ["cam", 12.5, 7, 0.55], ["cinar", -14, -7, 0.55], ["cam", -13.5, 3, 0.5]].map(([k, a, b, s]) => [k, ...P(a, b), s]), get icKat() { return g0 + 0.04; }, duz: [18, 32], alan: [["tasZ", [[-10, 13.6], [9.5, 13.6], [9.5, -8.6], [-10, -8.6]].reverse().map((q) => P(...q))]], sil: (b) => { if (!b.h && Math.hypot(...b.m) < 170) b.kat = b.A < 120 ? 1 : 2; return Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6; }, /* fotoğraflarda çevredeki evler bir iki katlıdır */ bakis: { u: P(0.15, 1), e: 0.1, d: 13.5 }, yuru: [...P(1.5, 12.5), ...P(0, 5.2)], icMalzeme: () => ({ ...dogaMalzeme(), ...smMalzeme() }),
+    merkez: C, yari: 4.3, on: n0, P, ud, w, G, g0, r, tepe: HT + 0.4, vakit: "ogle", serbest, agac: [["cinar", 13.5, -5, 0.6], ["cinar", 14, 1.5, 0.5], ["cam", 12.5, 7, 0.55], ["cinar", -14, -7, 0.55], ["cam", -13.5, 3, 0.5]].map(([k, a, b, s]) => [k, ...P(a, b), s]), get icKat() { return g0 + 0.04; }, duz: [18, 32], alan: [["tasZ", [[-10, 13.6], [9.5, 13.6], [9.5, -8.6], [-10, -8.6]].reverse().map((q) => P(...q))]], sil: (b) => { if (!b.h && Math.hypot(...b.m) < 170) b.kat = b.A < 120 ? 1 : 2; return Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6; }, /* fotoğraflarda çevredeki evler bir iki katlıdır */ bakis: { u: P(0.15, 1), e: 0.1, d: 17 }, yuru: [...P(1.5, 12.5), ...P(0, 5.2)], icMalzeme: () => yasli(({ ...dogaMalzeme(), ...smMalzeme() }), YAS),
     dolu: [Array.from({ length: 8 }, (_, i) => { const n = yon(A0 + (i + 0.5) * 45 * DR), q = (AP + 0.4) / Math.cos(22.5 * DR); return [C[0] + n[0] * q, C[1] + n[1] * q]; }).reverse()]
   };
   o.ziyaret = () => [

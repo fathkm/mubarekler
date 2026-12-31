@@ -1,6 +1,6 @@
 // NALINCI MİMİ DEDE TÜRBESİ (Üsküplü Caddesi, Unkapanı): kesme küfeki cephe, solda kaş kemerli mermer çeşme, ortada mermer söveli lokmalı pencere, üstünde sivri kemerli küçük pencere; sağda sıvalı duvar içinde kemerli demir kapı.
 // Dayanak: Commons'taki iki serbest fotoğraf (Ali Osman Dilekoğlu: onarım öncesi; Bjelica: onarım sonrası). Onarımdan sonraki hâli çizildi. Ölçüler iki fotoğrafın ortak kamera çözümünden, yer ve yön haritadaki sınırdan.
-// Tahminler: kubbe ve kasnak (sokaktan görünmüyor, kayıttaki tarife göre), arka ve sol yüz, avlu. Kitabe harf harf doğrulanamadığı için yerinde yalın dal bezemesi var. İçi fotoğrafsız olduğundan yapılmadı.
+// Tahminler: kubbe ve kasnak (sokaktan görünmüyor, kayıttaki tarife göre), arka ve sol yüz, avlu. Kitabe harf harf doğrulanamadığı için yeri boş çerçeveli bırakıldı. İçi fotoğrafsız olduğundan yapılmadı.
 // Yerel eksen: a cepheye bakanın sağına (kuzeybatı), b sokağa (kuzeydoğu), h yukarı; (0, 0) cephenin sol dibi.
 import { yum } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
@@ -12,6 +12,11 @@ import { D4, ahsapYuz } from "./vezir-ortak.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { ters, basikF, basikN, kemerYuz, siraOr, asinmaT, saydam, topuzlu, eMalzeme, levhaM, cakilT, dalLevhaT, doseme, izSer, yerM } from "./bulut-e-ortak.js";
+import { yasli } from "./bulut-c-yas.js";
+import { tuval, rasgele } from "./dokular.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { nmTas: { tane: 0.5, liken: 0.4, iz: 0.22, lk: [0.33, 0.32, 0.28] }, nmDuz: { tane: 0.35, liken: 0.2, iz: 0.4, lk: [0.33, 0.32, 0.28] }, nmMermer: { tane: 0.3, liken: 0.18, iz: 0.3, lk: [0.33, 0.32, 0.28] } };
 
 const AZ = 30.4, EN = 5.05, BOY = -5.2, HC = 4.99, KS = 7.3; // cephe eni, arka yüz, silme altı, kapı duvarının ucu
 const R = {
@@ -19,19 +24,21 @@ const R = {
   mermer: T_(["#f6e9d0", "#efe1c7", "#fbf0d9"]), demir: renk("#1d3a36"), ahsap: renk("#8a5a33"), kapi: renk("#6b3417"), siva: renk("#fbf0dc"), kiremit: T_(["#765040", "#665042", "#8a604c", "#5a453a"]),
   moloz: T_(["#cfc2ab", "#bfb29c", "#dcd0ba", "#b0a490", "#c9b8a2"]), tugla: T_(["#8a5a4e", "#7c5046", "#97665a"]), duvHarc: renk("#a98573"), ev: renk("#e9d9a0"), evCer: renk("#e9e4d6"), koyu: renk("#57585a"), sacak: renk("#232529"), kaldirim: T_(["#9b9a97", "#8f8e8b"]), ot: T_(["#5f7a38", "#748c45", "#4e672f"])
 };
-const nmMalzeme = (cep) => eMalzeme("nm", cep, 1592, (Y) => ({ nmYarik: saydam(asinmaT(1593, { n: 420, kuv: 1.9 })), nmCakil: yerM(Y(cakilT())), nmKitabe: levhaM(dalLevhaT("#20261f", "#e3bd4b", { n: 16 }), cep, { roughness: 0.5 }), nmIcAy: Mt({ color: "#c9b27c", roughness: 1, emissive: "#6b5a34", emissiveIntensity: 0.35 }), nmCamY: Mt({ color: "#4a5560", roughness: 0.12, metalness: 0.25 }) }));
+// Okunamayan kitâbenin yeri: koyu zemin, üç bölmeli ince yaldız çerçeve; içi boş
+const bosKitabeT = () => { const [c, x] = tuval(1024, 160), r = rasgele(1598); x.fillStyle = "#232a22"; x.fillRect(0, 0, 1024, 160); for (let i = 0; i < 900; i++) { x.fillStyle = r() < 0.5 ? "rgba(0,0,0,.16)" : "rgba(150,150,120,.08)"; x.fillRect(r() * 1024, r() * 160, 2 + r() * 14, 1 + r() * 3); } x.strokeStyle = "#b08e3c"; x.lineWidth = 7; x.strokeRect(9, 9, 1006, 142); x.lineWidth = 3; for (let i = 0; i < 3; i++) x.strokeRect(24 + i * 327, 24, 322, 112); return c; };
+const nmMalzeme = (cep) => eMalzeme("nm", cep, 1592, (Y) => ({ nmYarik: saydam(asinmaT(1593, { n: 420, kuv: 1.9 })), nmCakil: yerM(Y(cakilT())), nmKitabe: levhaM(bosKitabeT(), cep, { roughness: 0.9 }), nmIcAy: Mt({ color: "#c9b27c", roughness: 1, emissive: "#6b5a34", emissiveIntensity: 0.35 }), nmCamY: Mt({ color: "#4a5560", roughness: 0.12, metalness: 0.25 }) }));
 
 export function nalinciMimi(S) {
   const X = eksen(S, [6.1, 2.3], AZ, [13, 11], 0.05), { P, ab, W, g, hat, pol, Q, n: n0, t: t0 } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 5, tepe: 7.4, icMalzeme: () => nmMalzeme(S.cep), icKat: g, merkez: P(2.6, -2.4), hedefKay: [t0[0] * 0.7 + n0[0] * 2.2, t0[1] * 0.7 + n0[1] * 2.2], bakisAyar: { u: 0.2, e: 0.02, d: 9.2, dik: { s: 0.1, e: 0.05, d: 14 } }, yayDar: [-8, 8], vakit: "sabah",
+    yari: 5, tepe: 7.4, icMalzeme: () => yasli(nmMalzeme(S.cep), YAS), icKat: g, merkez: P(2.6, -2.4), hedefKay: [t0[0] * 0.7 + n0[0] * 2.2, t0[1] * 0.7 + n0[1] * 2.2], bakisAyar: { u: 0.2, e: 0.02, d: 9.2, dik: { s: 0.1, e: 0.05, d: 14 } }, yayDar: [-8, 8], vakit: "sabah",
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b > -7 && b < 0.4 && a > -13 && a < 14) return false; if (b >= 0.4 && b < 9 && a > -9 && a < 11) return true; return undefined; },
     dolu: [Q(0, EN, BOY, 0), Q(EN, KS, -0.4, 0), Q(-9, 0, -0.5, 0)], sil: (b) => { const [a, c] = ab(...b.m); return (a > -2 && a < 18 && c > -9 && c < 2) || (a < -4 && a > -15 && c < 0 && c > -14 && Math.hypot(b.m[0] - 11.6, b.m[1] + 12) < 3); },
     alan: [["tasZ", Q(-10, 11, 0, 8)]], yuru: [...P(4.5, 7), ...P(2.6, 0.9)]
   });
   o.ziyaret = () => [
     { yol: [W(4.6, 8.2, 1.7), W(3.2, 7.2, 1.65)], bak: W(2.7, 0, 2.55), ad: "Nalıncı Mimi Dede Türbesi", yazi: "Unkapanı’nda, Üsküplü Caddesi üzerindedir. Kesme küfeki taşından küçük bir yapıdır. Fatih Belediyesi’nin onarımından sonraki hâliyle çizildi. Kubbesi ile arka ve sol yüzü fotoğraflarda görünmediği için yaklaşıktır." },
-    { yol: [W(3.6, 5, 1.65), W(2.9, 3.3, 1.65)], bak: W(2.52, 0, 2.6), ad: "Pencere ve kitabe", yazi: "Sokağa bakan pencerenin üstünde 1001 (1592-93) tarihli, dokuz beyitlik kitabe vardır; şairi Âsârî’dir. Yazı harf harf doğrulanamadığı için burada yerine sade dal bezemesi konuldu. Kitabe, türbeyi Haseki Sultan’ın yaptırdığını anlatır." },
+    { yol: [W(3.6, 5, 1.65), W(2.9, 3.3, 1.65)], bak: W(2.52, 0, 2.6), ad: "Pencere ve kitabe", yazi: "Sokağa bakan pencerenin üstünde 1001 (1592-93) tarihli, dokuz beyitlik kitabe vardır; şairi Âsârî’dir. Yazı harf harf doğrulanamadığı için burada yeri boş bırakıldı. Kitabe, türbeyi Haseki Sultan’ın yaptırdığını anlatır." },
     { yol: [W(1.9, 3.6, 1.65), W(1.1, 2.7, 1.6)], bak: W(0.76, 0, 1.35), ad: "Çeşme", yazi: "Cephenin sol ucunda mermerden, kaş kemerli bir çeşme durur. Çeşme de türbeyle birlikte onarılmıştır." },
     { yol: [W(4.6, 3, 1.65), W(5.95, 1.7, 1.6)], bak: W(5.35, -1.9, 1.25), ad: "Avlu kapısı", yazi: "Kemerli demir kapının ardında türbenin yan yüzündeki ahşap giriş kapısı görünür. İçinin serbest lisanslı fotoğrafı bulunamadığı için ziyaret burada biter. Burada bir Fâtiha okunur." }
   ];

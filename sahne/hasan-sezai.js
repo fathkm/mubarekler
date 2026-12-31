@@ -21,11 +21,11 @@ export function hasanSezai(S) {
   const o = {
     g, K, ab, P, w, merkez: M0, yari: 9, on: yk(0, -1), tepe: 8.4, vakit: "ogle", duz: [20, 40], T: (a, b) => K(a, b), icMerkez: K(-1.2, 3), s: undefined,
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a + 1) - 15), Math.max(0, Math.abs(b - 6) - 14)); return d > 16 ? h : g - 0.02 + (h - g + 0.02) * yum(0, 16, d); },
-    serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < OD.a - 0.25 && b > OD.b0 + 0.25 && b < OD.b1 - 0.2) { kat = g + F0; return !(a > -0.72 && a < 1.12 && b < 4.05); } if (a > -2.45 && a < -1.85 && b > 4.6 && b < 6.3) { kat = g + F0; return true; } if (Math.abs(a) < W + 0.3 && b > -0.3 && b < D + 0.25) return false; if (a > -6.1 && a < -4.5 && b > -0.5 && b < 1.7) { kat = g + 0.36; return true; } if (a > -13.4 && a < -3.5 && b > -0.3 && b < (a < -7.8 ? 4.7 : 1.2)) return false; if (a > 3.5 && a < 7.5 && b > 2.1 && b < 6.8) return false; if (a > 7 && a < 40 && b > 2.1 && b < 3.1) return false; return undefined; },
+    serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < OD.a - 0.25 && b > OD.b0 + 0.25 && b < OD.b1 - 0.2) { kat = g + F0; return !(a > -0.72 && a < 1.12 && b < 4.05); } if (a > -2.45 && a < -1.85 && b > 4.6 && b < 6.3) { kat = g + F0; return true; } if (Math.abs(a) < W + 0.3 && b > -0.3 && b < D + 0.25) return false; if (a > -6.1 && a < -4.5 && b > -0.5 && b < 1.7) { kat = g + 0.36; return true; } if (a > -13.4 && a < -3.5 && b > -0.3 && b < (a < -7.8 ? 4.7 : 1.2)) return false; if (a > 3.5 && a < 7.9 && b > 2.0 && b < 7.5) return false; if (a > 9.6 && a < 40 && b > 3.3 && b < 4.4) return false; return undefined; },
     get icKat() { return kat; },
-    dolu: [dk(-W, W, 0, D), dk(-13.2, -8.04, -0.1, 4.4), dk(3.63, 7.2, 2.4, 6.5)], engeller: [], sil: (b) => { const [a, c] = ab(...b.m); return (a > -14 && a < 17 && c > -7 && c < 31) || (a > 2 && a < 26 && c < 0 && c > -19); },
-    alan: [["kaldirimZ", dk(-20, 38, -1.75, 2.3)], ["kaldirimZ", dk(-14, 3.7, 0, 24)], ["cim", dk(7.6, 36, 3, 30)]],
-    agac: [["servi", -13.2, 9.5, 1.25], ["servi", -14.6, 10.6, 1.05], ["cinar", 9.2, 8.6, 1.05], ["cinar", 17.5, 7.0, 0.9], ["cinar", 24, 9, 0.95], ["cam", 27, 16, 0.9], ["cinar", -17, 17, 0.8]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
+    dolu: [dk(-W, W, 0, D), dk(-13.2, -8.04, -0.1, 4.4), dk(3.63, 7.5, 2.4, 6.9)], engeller: [], sil: (b) => { const [a, c] = ab(...b.m); return (a > -14 && a < 17 && c > -7 && c < 31) || (a > 2 && a < 26 && c < 0 && c > -19); },
+    alan: [["kaldirimZ", dk(-20, 38, -1.75, 2.3)], ["kaldirimZ", dk(-14, 3.7, 0, 24)], ["kaldirimZ", dk(3.7, 38, 2.2, 3.5)], ["cim", dk(8.2, 36, 4.3, 30)]],
+    agac: [["servi", -10.4, 8.6, 1.75], ["servi", -9.9, 9.2, 1.6], ["cinar", 15.8, 7.6, 0.9], ["cinar", 19.5, 9.0, 0.9], ["cinar", 24, 9, 0.95], ["cam", 27, 16, 0.9], ["cinar", -17, 17, 0.8]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
     yayDar: [-12, 4], bakis: { u: yk(-0.3, -0.954), e: 0.1, d: 17.5 }, hedefKay: d2(K(-2.4, 1.5), M0), yuru: [...K(-5, -9), ...K(-3, 0)], icMalzeme: () => hsMalzeme(cep), icCanli: (Kk, sahne) => hsCanli(o, S, Kk, sahne)
   };
   o.ziyaret = () => [
@@ -44,7 +44,7 @@ export function hasanSezai(S) {
   // Düzensiz sıra yükseklikleri; L zorunlu kotlar
   const kotlar = (L, z = r) => { const Q = [L[0]]; for (let i = 1; i < L.length; i++) { const e = L[i] - L[i - 1], n = Math.max(1, Math.round(e / (cep ? 0.36 : 0.275))), q = Array.from({ length: n }, () => 0.75 + z() * 0.55), t = q.reduce((a, b) => a + b, 0); let h = L[i - 1]; q.forEach((v, k) => { h = k === n - 1 ? L[i] : h + (v / t) * e; Q.push(h); }); } return Q; };
   o.kotlar = kotlar;
-  const tr = (pal, tz) => (j, z, u, h) => { const q = z(), c = q < 0.7 ? sec(pal, z) : q < 0.94 ? sec(R.gri, z) : sec(R.kizil, z), a = 0.09 * Math.max(0, Math.sin(u * 2.7 + tz) * 0.6 + Math.sin(u * 6.1 + tz * 2) * 0.4) * Math.exp(-(H - h) / 0.9); return kar(c, (0.965 + z() * 0.06) * (1 - 0.17 * Math.exp(-Math.max(0, h) / 0.4)) * (1 - a)); };
+  const tr = (pal, tz) => (j, z, u, h) => { const q = z(), c = q < 0.66 ? sec(pal, z) : (tz !== 1.2 || q < 0.88 - (h > 3.4 ? 0.12 : 0)) ? sec(pal === R.duvar ? pal : R.gri, z) : sec(tz === 1.2 ? R.kizil : pal, z), a = 0.09 * Math.max(0, Math.sin(u * 2.7 + tz) * 0.6 + Math.sin(u * 6.1 + tz * 2) * 0.4) * Math.exp(-(H - h) / 0.9); return kar(c, (0.93 + z() * 0.13) * (1 - 0.17 * Math.exp(-Math.max(0, h) / 0.4)) * (1 - a)); };
   o.orgu = (M, KT, X, delik, { pal = R.tas, tz = 1, en = [0.42, 1.15], renk } = {}) => tasDuvar(Y("hsTas"), M, KT, typeof X === "function" ? X : () => X, { r, en: cep ? [0.7, 1.4] : en, g: 0.003, gu: 0.003, dd: 0.008, delik, derz: R.derz, kal: () => (r() - 0.5) * 0.007, renk: renk || tr(pal, tz) });
   const tr1 = (a, b, h0, h1) => [[a, h0], [b, h0], [b, h1], [a, h1]];
   o.kare = tr1;
@@ -81,8 +81,8 @@ export function hasanSezai(S) {
     o.pencere(M, px, 2 * pm, 0.75, 2.55, { f: 0.14, ust: 0.16, alt: 0.12, z: 0.012 }); levha("vKhs", M, -W, W, 4.6, H, 0.014, [0.55, 0.5, 0.45], [0, 0, 3, 1]); dipler(M, W, 0.8);
   }
   function guney() { // u = b - D/2; önde taş, geride sıva
-    const M = DZ([W, 0], [W, D]), x = 2.6 - D / 2; o.orgu(M, kotlar([-0.6, 0, 2.6, H]), [-D / 2, x], [], { pal: R.yan, tz: 7, en: [0.5, 1.4] }); yuzN("hsSiva", M, tr1(x, D / 2, -0.6, H), -0.012, 0.25, kar(R.siva, 0.98)); levha("vKhs", M, -D / 2, D / 2, 4.3, H, 0.012, [0.8, 0.75, 0.66], [0.2, 0, 2.8, 1]); dipler(M, D / 2);
-    const K2 = [[x + 0.1, 4.9], [x - 0.1, 3.9], [x - 0.12, 2.7], [x + 0.05, 2.45]]; for (let i = 1; i < K2.length; i++) cubuk(S, "hsDemir", M(...K2[i - 1], 0.03), M(...K2[i], 0.03), 0.012, R.demir, 5); // kablo
+    const M = DZ([W, 0], [W, D]), x = 2.6 - D / 2; o.orgu(M, kotlar([-0.6, 0, 2.6, H]), [-D / 2, x], [], { pal: R.yan, tz: 7, en: [0.6, 2.1] }); yuzN("hsSiva", M, tr1(x, D / 2, -0.6, H), -0.012, 0.25, kar(R.siva, 0.98)); levha("vKhs", M, -D / 2, D / 2, 3.9, H, 0.012, [0.8, 0.75, 0.66], [0.2, 0, 2.8, 1]); dipler(M, D / 2);
+for (const K2 of [[[x + 0.06, 5.22], [x - 0.02, 5.02], [x - 0.12, 4.5], [x - 0.16, 3.4], [x - 0.13, 2.4], [x - 0.02, 2.02]], [[x + 0.06, 5.22], [x + 0.2, 4.95], [x + 0.36, 4.3], [x + 0.46, 3.5], [x + 0.62, 2.95], [x + 0.82, 2.72]]]) for (let i = 1; i < K2.length; i++) cubuk(S, "hsDemir", M(...K2[i - 1], 0.03), M(...K2[i], 0.03), 0.011, R.demir, 5); // kablo
   }
   function ust() {
     for (const [p, q] of [[[-W, 0], [W, 0]], [[W, 0], [W, D]], [[W, D], [-W, D]], [[-W, D], [-W, 0]]]) { const M = DZ(p, q), l = M.l / 2; cerc(M, [[-l, H], [l, H]], [[-0.02, 0, 0.7], [0, 0.05, 1], [0.05, 0.07, 1.02], [0.1, 0.1, 0.85], [0.16, 0.18, 0.95], [0.22, 0.28, 0.98], [0.26, 0.31, 0.8], [0.35, 0.33, 1]], () => kar(sec(R.yan), 0.9), "hsTas", { gonye: 1 }); for (const [a, h0, b, h1, k] of [[0.33, H + 0.35, 0.4, H + 0.35, 0.3], [0.4, H + 0.35, 0.4, H + 0.44, 0.42]]) Y("hsKursun").dort(M(-l - a, h0, a), M(l + a, h0, a), M(l + b, h1, b), M(-l - b, h1, b), [0, 0, 1, 0, 1, 0.1, 0, 0.1], kar(R.kursunK, k)); }

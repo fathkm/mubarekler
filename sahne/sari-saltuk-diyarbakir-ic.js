@@ -8,7 +8,7 @@ import { ag, duzM } from "./uc-kumbetler-orgu.js";
 import { cokGur } from "./halime-hatun-doga.js";
 import { SD, BZ, bz, yuzAci } from "./sari-saltuk-diyarbakir.js";
 
-const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), BYZ = renk("#dadbd8"), YSL = renk("#4cb679");
+const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), BYZ = renk("#c2dad6"), YSL = renk("#2f9a55");
 export function sdIc(S, o) {
   const { C, IA, A, KAT, FI } = SD, { G } = o, r = rasgele(1602), t8 = Math.tan(PI / 8), h2 = IA * t8, w = (x, y, h) => [C[0] + x, C[1] + y, G + KAT + h], HU = 2.95;
   const FA = (FI * PI) / 180, kose = (k, q) => { const a = FA + ((k + 0.5) * PI) / 4; return [(q / Math.cos(PI / 8)) * Math.cos(a), (q / Math.cos(PI / 8)) * Math.sin(a)]; };

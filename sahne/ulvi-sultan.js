@@ -9,6 +9,10 @@ import { yum, kemerN } from "./bursa-ortak.js";
 import { ot } from "./uc-kumbetler-orgu.js";
 import { takim, dikis, kf, kemerYol, kar, PI2 } from "./tahir-zuhre-orgu.js";
 import { usMalzeme, O, R, T_ } from "./ulvi-sultan-doku.js";
+import { yasli } from "./bulut-c-yas.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { usTas: { tane: 0.4, liken: 0.28, iz: 0.3, lk: [0.33, 0.32, 0.28] }, usDuz: { tane: 0.35, liken: 0.22, iz: 0.3, lk: [0.33, 0.32, 0.28] }, usTugla: { tane: 0.35, liken: 0.22, iz: 0.3, lk: [0.33, 0.32, 0.28] }, usOrgu: { tane: 0.4, liken: 0.25, iz: 0.3, lk: [0.33, 0.32, 0.28] } };
 
 export function ulviSultan(S) {
   const kay = S.t?.kay || [0, 0], C0 = [-4.11 - kay[0], -2.2 - kay[1]], n = [-0.053, 0.9986], e = [0.9986, 0.053], r = rasgele(1924), cep = !!S.cep;
@@ -21,8 +25,7 @@ export function ulviSultan(S) {
     dolu: [dk(0, O.M, 0, O.M), dk(0, 2 * O.TH, T0, 0)], engeller: [], sil: (b) => /ulvi/i.test(b.ad || "") || Math.hypot(b.m[0], b.m[1]) < 6,
     alan: [["kaldirimZ", dk(PW, 0, T0 - 1.5, O.M + 1.5)], ["kaldirimZ", dk(-20, PW - 0.2, -8.5, 13)], ["cim", dk(-8.2, PW - 0.2, -7.6, 0.9)], ["cim", dk(-6.6, PW - 0.2, 5.4, 10.2)]],
     agac: [["cam", ...P(-9.6, 11.6), 1.0]],
-    bakis: { u: [P(-1, -0.18)[0] - C0[0], P(-1, -0.18)[1] - C0[1]], e: 0.12, d: 25 }, yuru: [...P(-6, 3.2), ...P(0, 2)], icMalzeme: () => usMalzeme(S.cep)
-  };
+    bakis: { u: [P(-1, -0.18)[0] - C0[0], P(-1, -0.18)[1] - C0[1]], e: 0.12, d: 25 }, yuru: [...P(-6, 3.2), ...P(0, 2)], icMalzeme: () => yasli(usMalzeme(S.cep), YAS)};
   o.ziyaret = () => [
     { yol: [W(-20, -4, 3.4), W(-15.5, -1.6, 2.4)], bak: W(1, 0.6, 3.6), ad: "Ulvi Sultan Mescidi ve Türbesi", yazi: "Kubbeli bölüm mescit, sivri külahlı bölüm türbedir. Selçuklu devrinden, 13. yüzyılın sonlarından kalan ilk yapı 1924'te meydan açılırken yıkıldı. Bugün gördüğünüz, aynı yerde yeniden yapılan binadır." },
     { yol: [W(-9.5, 3.4, 1.75), W(-6.2, 3.0, 1.7)], bak: W(0, 5.4, 2.0), ad: "Mescit", yazi: "Duvarlar açık renk harçla örülmüş kırmızı tuğladandır. Kubbe ve saçaklar kurşun kaplıdır. İlk yapıdan kalan mermer mihrap İnce Minareli Medrese Müzesi'nde korunur." },

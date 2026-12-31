@@ -10,13 +10,16 @@ import { silmeCok } from "./surici-orgu.js";
 import { ag } from "./uc-kumbetler-orgu.js";
 import { hazireTas } from "./hazire-tas-ortak.js";
 import { arac, egri, kabirB, alemB } from "./bulut-b-ortak.js";
+import { yasli } from "./bulut-c-yas.js";
 import { dhMalzeme, R, YUZ } from "./devlet-hatun-doku.js";
 
 const AZ = 268, A = 2.85, B = 2.88, HP = 0.58, PY = 0.8, HC = 2.72, HR = 3.91, UR = 2.18, HE = 4.8, GK = 0.7, RK = 2.8, HK = 6.78, HD = 7.25; // yarı en, yarı boy, kaide, ayak eni, üzengi, çerçeve üstü, saçak, duvar kalınlığı, kasnak
+// Fotoğraftaki yağmur isli, bozlaşmış mermer
+const MR = { tane: 0.28, liken: 0.2, iz: 0.36, ton: [0.96, 0.97, 0.98], lk: [0.3, 0.29, 0.26] }, YAS = { dhYuz: MR, dhYuz2: MR, dhMermer: MR, dhMermerY: MR, dhKufeki: { tane: 0.4, liken: 0.4, iz: 0.3, ton: [0.85, 0.85, 0.83], lk: [0.16, 0.16, 0.13] }, dhSivaA: { tane: 0.25, liken: 0.14, iz: 0.2, ton: [1.2, 1.2, 1.2], lk: [0.3, 0.27, 0.23] }, dhKaro: { tane: 0.3, liken: 0.25, iz: 0, ton: [0.92, 0.93, 0.95], lk: [0.24, 0.22, 0.2] } };
 export function devletHatun(S) {
   const X = eksen(S, [0.05, -0.05], AZ, [8, 8], 0), { P: PP, ab, W, g, Q } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 9, tepe: 8.4, vakit: "ogle", icMalzeme: () => dhMalzeme(S.cep), icKat: g + HP, merkez: PP(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.62, e: -0.14, d: 13.5, dik: { s: 0.62, e: 0.02, d: 15 } }, yayDar: [-1, 3], yama: { m: PP(1, 0), y: 24 },
+    yari: 9, tepe: 8.4, vakit: "ogle", icMalzeme: () => yasli(dhMalzeme(S.cep), YAS), icKat: g + HP, merkez: PP(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.62, e: -0.14, d: 13.5, dik: { s: 0.62, e: 0.02, d: 15 } }, yayDar: [-1, 3], yama: { m: PP(1, 0), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -4.5 - a, a - 9), Math.max(0, Math.abs(b) - 7.5)); return g - 0.03 + (h - g + 0.03) * yum(0, 4, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < A - PY - 0.3 && Math.abs(b) < B - PY - 0.3 && !(a > -1.2 && a < 0.8 && Math.abs(b + 0.2) < 1.5)) return true; if (Math.abs(a) < A + 0.4 && Math.abs(b) < B + 0.4) return false; return a > -3.4 && a < 9.5 && b > -6.6 && b < 9 ? true : undefined; },
     dolu: [Q(-A, A, -B, B)], sil: (q) => { const [a, b] = ab(...q.m); return Math.abs(a) < 3 && Math.abs(b) < 3; }, alan: [], agac: [], yuru: [...PP(4.5, 5), ...PP(5.5, 3)]

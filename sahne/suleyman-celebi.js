@@ -11,9 +11,12 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { tuval, doku, rasgele } from "./dokular.js";
 import { renk } from "./yapi.js";
 import { aMalzeme, agacEkle, parke, kufekiT, mermerT, siraOrgu } from "./bulut-a-ortak.js";
+import { yasli } from "./bulut-c-yas.js";
 import { cimen, govdeCiz } from "./bulut-a-hazire.js";
 
 const R = { tas: renk("#e6d6b4"), koyu: renk("#cdbc98"), kaide: renk("#cbc4b4"), mermer: renk("#dcdbd6"), kursun: renk("#585e63"), kenar: renk("#2b2f33"), zemin: T_(["#8b8a86", "#949390", "#82817d", "#9b9a95", "#8f8d87", "#b5b2aa"]), kork: renk("#9b9a96"), duvar: T_(["#c2b59c", "#b4a78f", "#cbbfa7", "#ab9f8a", "#bda98a"]), harc: renk("#8f8574"), ot: T_(["#6f9a35", "#86ad42", "#5d862c"]), pas: renk("#6a3f22"), kabuk: renk("#75695f"), servi: T_(["#263a20", "#31482a", "#1f311b", "#3b5531"]), toprak: renk("#6d6048") };
+// Yağmur ve yosun izi: ayak dipleri ile kemer içleri boz, sanduka mat gri
+const YAS = { snK: { tane: 0.5, liken: 0.2, iz: 0.3, ton: [1.08, 1.09, 1.1], lk: [0.34, 0.3, 0.2] }, snDuz: { tane: 0.4, liken: 0.2, iz: 0.3, ton: [0.92, 0.92, 0.9], lk: [0.3, 0.28, 0.22] }, snZem: { tane: 0.45, liken: 0.3, iz: 0, ton: [0.85, 0.85, 0.84], lk: [0.17, 0.17, 0.15] }, snKork: { tane: 0.3, liken: 0.3, iz: 0.3, ton: [0.9, 0.9, 0.88], lk: [0.24, 0.24, 0.2] } };
 const HA = 1.279, L = 5.345, IN = 0.05, W = HA - IN, HP = 0.424, HD = 3.33, T = 0.42, Y0 = 2.45, OB = -2.667; // kaide yarı eni, boyu, duvar geri çekilmesi, duvar yarı eni, kaide üstü, saçak altı, duvar kalınlığı, üzengi, sanduka ortası
 const C0 = [-1.5, -3.5];
 
@@ -44,7 +47,7 @@ export function suleymanCelebi(S) {
   const bx = (a, b, p = 0) => a > A0 - 0.6 - p && a < A1 + 0.3 + p && b > B0 - 0.6 - p && b < B1 + p;
   const o = sahneO(S, X, {
     yari: 4, tepe: 4.2, vakit: "ogle", icKat: g, hedefKay: P(0, -2.3).map((v, i) => v - C0[i]), bakisAyar: { u: -0.62, e: 0.07, d: 7.6, dik: { s: -0.5, e: 0.08, d: 10.5 } }, yayDar: [-5, 6], yama: { m: P(-3, -3), y: 24 },
-    icMalzeme: () => aMalzeme("sn", S.cep, 1422, () => ({ snK: Mt({ map: doku(tasT(), { tam: true }), roughness: 0.93, side: 2 }), snZem: Mt({ map: doku(zeminT(), { tam: true }), roughness: 0.95 }), snKork: Mt({ map: doku(korkT(), { tam: true }), alphaTest: 0.5, side: 2, roughness: 0.95 }), snKus: Mt({ map: doku(kusakT(), { tam: true }), roughness: 0.6 }), snKit: levhaM(kitabeT(), cep), snYap: Mt({ roughness: 0.75, side: 2 }) })),
+    icMalzeme: () => yasli(aMalzeme("sn", S.cep, 1422, () => ({ snK: Mt({ map: doku(tasT(), { tam: true }), roughness: 0.93, side: 2 }), snZem: Mt({ map: doku(zeminT(), { tam: true }), roughness: 0.95 }), snKork: Mt({ map: doku(korkT(), { tam: true }), alphaTest: 0.5, side: 2, roughness: 0.95 }), snKus: Mt({ map: doku(kusakT(), { tam: true }), roughness: 0.6 }), snKit: levhaM(kitabeT(), cep), snYap: Mt({ roughness: 0.75, side: 2 }) })), YAS),
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, A0 - 0.3 - a, a - A1 - 0.3), Math.max(0, B0 - 0.3 - b, b - B1)); return g - 0.05 + (h - g + 0.05) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (!bx(a, b)) return undefined; if (a < A0 + 0.5 || a > A1 - 0.4 || b < B0 + 0.6) return false; if (Math.abs(a) < HA + 0.25 && b < 0.25 && b > -L - 0.25) return Math.abs(a) < 0.72 && b > -0.75 && b < 0.3 ? true : false; return true; },
     dolu: [], alan: [["zemin", pol([[A0, B1], [A1, B1], [A1, B0], [A0, B0]])], ["cim", pol([[A0, B1], [A1, B1], [A1, B0], [A0, B0]])], ["cim", pol([[A0 - 0.5, B1], [A0 - 0.5, B0 - 0.5], [A1, B0 - 0.5], [A1 + 2, B0 - 14], [A0 - 12, B0 - 14], [A0 - 14, B1]])]], agac: [], yuru: [...P(-3, 6), ...P(-4, -2), ...P(0, 3)]

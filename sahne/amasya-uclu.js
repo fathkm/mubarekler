@@ -69,7 +69,7 @@ export function amasyaUclu(S, odak) {
     yama: { m: P(-4, -6), y: 21 }, yer: (X, Y, b) => yerA(X + kay[0], Y + kay[1], b),
     sil: (b) => /Kadılar|Halifet|İltekin|Şadgeldi/i.test(b.ad || "") || (b.tur === "turbe" && Math.hypot(b.m[0] + kay[0], b.m[1] + kay[1]) < 26),
     dolu: [poly(MH, [[-4.6, DP + 0.2], [5.1, DP + 0.2], [3.4, -2], [1.5, -3.4], [-3.6, -3.4], [-4.6, 0]]), kutuPl(KAD, MK), kutuPl(SAD, MS)],
-    alan: [["cim", [P(-14.4, -4.6), P(-11.5, -5.8), P(-9.0, -6.1), P(-9.1, -10.7), P(-14.9, -9.6)]], ["cim", [P(-7.5, -6.4), P(0.3, -7.2), P(-0.4, -13.1), P(-7.6, -10.9)]], ["mezarlik", [P(-15.4, -4.4), P(-20, -2.2), P(-26, 0.5), P(-34, 3.8), P(-44, 6.0), P(-46, -8.6), P(-35, -10.8), P(-22, -14), P(-16.4, -14.2)]], ["cim", [P(-10.5, 1.2), P(-4.6, 0.4), P(-3.8, 7.6), P(-0.5, 12), P(-3, 20), P(-12, 20), P(-11, 8)]]],
+    alan: [["toprak", [P(-14.4, -4.6), P(-11.5, -5.8), P(-9.0, -6.1), P(-9.1, -10.7), P(-14.9, -9.6)]], ["toprak", [P(-7.5, -6.4), P(0.3, -7.2), P(-0.4, -13.1), P(-7.6, -10.9)]], ["mezarlik", [P(-15.4, -4.4), P(-20, -2.2), P(-26, 0.5), P(-34, 3.8), P(-44, 6.0), P(-46, -8.6), P(-35, -10.8), P(-22, -14), P(-16.4, -14.2)]], ["cim", [P(-10.5, 1.2), P(-4.6, 0.4), P(-3.8, 7.6), P(-0.5, 12), P(-3, 20), P(-12, 20), P(-11, 8)]]],
     agac: [["cam", ...P(-21.5, -5.6), 0.62], ["cam", ...P(-28.5, -3.2), 0.6], ["cam", ...P(-32.5, -6.5), 0.75], ["cinar", ...P(-18.4, -12.4), 0.55]],
     bakis: { u: [0.673, -0.74], e: 0.5, d: 25 }, yuru: [...P(-6.2, -4.2), ...P(0.2, 0)], engeller: [], icMalzeme: () => auMalzeme(S.cep)
   };
@@ -216,7 +216,7 @@ export function amasyaUclu(S, odak) {
 const SANDUKA = [[0.6, -2.25, 1.02], [0.22, -2.95, 1.45], [-1.04, -3.95, 0.95], [0.63, -4.15, 1.02], [0.74, -5.1, 1.05], [-0.65, -6.75, 0.75]];
 export { SANDUKA };
 export const AU_ODAK = {
-  "kadilar": ({ P, w, MK }, S) => ({ merkez: P(...MK.at(0, -3.6)), yari: 6.2, on: MK.n, tepe: 9.2, bakis: { u: [-0.415, 0.91], e: 0.18, d: 11 }, yuru: [...P(1.6, -4.4), ...P(4.4, -8)], ziyaret: () => [
+  "kadilar": ({ P, w, MK }, S) => ({ merkez: P(...MK.at(0, -3.6)), yari: 6.2, on: MK.n, tepe: 9.2, bakis: { u: [-0.747, 0.664], e: 0.17, d: 12.5 }, yuru: [...P(1.6, -4.4), ...P(4.4, -8)], ziyaret: () => [
     { yol: [w(-6.5, -2.2, 3.4), w(-3.4, -3.4, 2.3)], bak: w(3.6, -7.6, 3.6), ad: "Kadılar Türbesi", yazi: "Amasya'da ve başka şehirlerde görev yapmış kadıların türbesidir. Büyük bir kemerle sokağa açılan bu tür yapıya eyvan denir. Sokağın karşısında Halîfet Gazi Türbesi durur." },
     { yol: [w(1.6, -4.6, 1.9), MK(-0.3, 2.55, 1.6)], bak: MK(0.1, 2.4, -6), ad: "Kemerin önü", yazi: "Kemer düzgün kesme taştan, yan duvarlar moloz taştandır. Duvarlarda daha eski yapılardan alınmış taşlar da kullanılmıştır." },
     { yol: [MK(-0.4, 2.6, 0.5), MK(-0.5, 2.45, -0.75)], bak: MK(0.1, 1.9, -6), ad: "Eyvanın içi", yazi: "İçeriyi moloz taştan sivri bir tonoz örter. Nizâmeddin Mahmud, Kadı Şemseddin Mehmed ve Konya kadısı İzzeddin Mehmed burada yatanlardandır." },

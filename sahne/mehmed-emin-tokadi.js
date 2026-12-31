@@ -15,6 +15,10 @@ import { ot } from "./uc-kumbetler-orgu.js";
 import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM, sarmal } from "./bulut-k-ortak.js";
 import { mezarTakim, satirT } from "./bulut-k-mezar.js";
+import { yasli } from "./bulut-c-yas.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { metMermer: { tane: 0.4, liken: 0.28, iz: 0.35, lk: [0.33, 0.32, 0.28] }, metBeton: { tane: 0.5, liken: 0.35, iz: 0.4, lk: [0.33, 0.32, 0.28] }, metTas: { tane: 0.5, liken: 0.35, iz: 0.35, lk: [0.33, 0.32, 0.28] }, metSatir: { tane: 0.35, liken: 0.3, iz: 0.3, lk: [0.33, 0.32, 0.28] } };
 
 const AZ = 61, KU = 0.575, KD = -0.8, ZA = -1.25, ZO = -0.38, HW = -0.095; // yön; kafesin ortası; alt zemin, set içi toprak, set üstü
 const KO = [[0, 0], [1.15, 0], [1.87, -0.8], [1.15, -1.6], [0, -1.6], [-0.72, -0.8]]; // kafesin köşeleri
@@ -39,7 +43,7 @@ export function mehmedEminTokadi(S) {
   const alt = (u, d) => (u > P0[0] ? (u - P0[0]) * ic[0] + (d - P0[1]) * ic[1] < 1.1 : d > P0[1] + ((PS[1] - P0[1]) / (PS[0] - P0[0])) * (u - P0[0]) - 1.1) && u > -5.2;
   const yer = (x, y, h) => { const [u, d] = M.ters(x, y), e = Math.hypot(Math.max(0, -5 - u, u - 5.5), Math.max(0, -4.6 - d, d - 8)), q = Math.min(1, e / 7), t = (z) => g - 0.02 + (alt(u, d) ? ZA : z), z = t(d > -4 ? ZO - 0.12 : -0.05); return z + (h - z) * q * q * (3 - 2 * q); };
   const o = {
-    C: Q(KU, KD), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0.6, -0.2), yari: 3.4, on: yonV(AZ + 6), tepe: 2.6, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + 0.9, icMalzeme: () => malz(cep), yama: { m: Q(0.6, 1.5), y: 14 }, yayDar: [-5, 7], yer,
+    C: Q(KU, KD), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0.6, -0.2), yari: 3.4, on: yonV(AZ + 6), tepe: 2.6, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + 0.9, icMalzeme: () => yasli(malz(cep), YAS), yama: { m: Q(0.6, 1.5), y: 14 }, yayDar: [-5, 7], yer,
     serbest: (x, y) => { const [u, d] = M.ters(x, y); if (alt(u, d) && d < 8 && u < 5) return undefined; if (u > -3 && u < 5 && d > -4.8 && d < 5) return false; return undefined; }, dolu: [[Q(-0.8, 0.1), Q(1.95, 0.1), Q(1.95, -1.7), Q(-0.8, -1.7)]], sil: (b) => b.A > 1000 && Math.hypot(b.m[0] - 16.6, b.m[1] + 3.8) < 8, alan: [["mezarlik", [Q(-6, -5), Q(6, -5), Q(6, 8), Q(-6, 8)]]],
     agac: [["cinar", ...Q(-6.5, -4.5), 0.9]], yuru: [...Q(-0.8, 6), ...Q(-0.7, 4)]
   };

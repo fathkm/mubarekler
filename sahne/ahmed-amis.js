@@ -12,6 +12,10 @@ import { mermerM, yerM } from "./pasa-ortak.js";
 import { yonV, kupTasT } from "./dort-turbe-ortak.js";
 import { cali } from "./vezir-ortak.js";
 import { cepheM, sarmal } from "./bulut-k-ortak.js";
+import { yasli } from "./bulut-c-yas.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { aamMermer: { tane: 0.35, liken: 0.22, iz: 0.35, ton: [0.93, 0.93, 0.92], lk: [0.33, 0.32, 0.28] }, aamTas1: { tane: 0.3, liken: 0.16, iz: 0.35, lk: [0.33, 0.32, 0.28] }, aamTas2: { tane: 0.3, liken: 0.16, iz: 0.35, lk: [0.33, 0.32, 0.28] }, aamTas3: { tane: 0.3, liken: 0.16, iz: 0.35, lk: [0.33, 0.32, 0.28] } };
 
 const isit = (L, k) => L.map((c) => [c[0] * k * 1.02, c[1] * k, c[2] * k * 0.95]);
 const R = { m: isit(T_(["#c6c6c1", "#b9bab6", "#d2d2cc"]), 1.2), kum: isit(T_(["#cfc6b2"]), 1.15)[0], gri: T_(["#858a90"])[0], griK: T_(["#7a828b"])[0], mavi: T_(["#2e3a4e"])[0], koyu: T_(["#23282f"])[0], pirinc: T_(["#a58d4e"])[0], cam: T_(["#e2e2d6"])[0], harp: T_(["#9b9689"])[0], yap: T_(["#5f7434", "#7d8f3f", "#48602c", "#93983f"]), sap: T_(["#5d4636"])[0] };
@@ -27,7 +31,7 @@ const malz = (cep) => soMalzeme("aam", cep, 1807, (Y) => ({ aamMermer: mermerM(Y
 export function ahmedAmis(S) {
   const n = yonV(AZ), t = [-n[1], n[0]], O = [t[0] * (EU / 2) + n[0] * (ED / 2), t[1] * (EU / 2) + n[1] * (ED / 2)], g = S.ham(0, 0) + 0.04, r = rasgele(1807), cep = !!S.cep, M = cepheM(O, AZ, g), Q = M.q, W = (u, d, h) => M(u, h, d), BA = AZ - 52;
   const o = {
-    C: O, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: [0, 0], yari: 3.2, on: yonV(BA), tepe: 3.4, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + 0.4, icMalzeme: () => malz(cep), yama: { m: [0, 0], y: 14 }, yayDar: [-8, 8], yer: (x, y, h) => { const q = Math.max(0, Math.min(1, (Math.hypot(x, y) - 6) / 6)); return g - 0.04 + (h - g + 0.04) * q; },
+    C: O, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: [0, 0], yari: 3.2, on: yonV(BA), tepe: 3.4, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + 0.4, icMalzeme: () => yasli(malz(cep), YAS), yama: { m: [0, 0], y: 14 }, yayDar: [-8, 8], yer: (x, y, h) => { const q = Math.max(0, Math.min(1, (Math.hypot(x, y) - 6) / 6)); return g - 0.04 + (h - g + 0.04) * q; },
     serbest: (x, y) => { const [u, d] = M.ters(x, y); return u < 0.4 && u > -EU - 0.4 && d < 0.4 && d > -ED - 0.4 ? false : undefined; },
     dolu: [[Q(0.1, 0.1), Q(-EU - 0.1, 0.1), Q(-EU - 0.1, -ED - 0.1), Q(0.1, -ED - 0.1)]], sil: (b) => Math.hypot(...b.m) < 11, alan: [["tasZ", [Q(3.4, 3.2), Q(-EU - 0.6, 3.2), Q(-EU - 0.6, -ED - 0.5), Q(3.4, -ED - 0.5)]], ["cim", [Q(-EU - 0.7, 3), Q(-9, 3), Q(-9, -10), Q(-EU - 0.7, -10)]], ["cim", [Q(-EU - 0.7, -ED - 0.6), Q(2.5, -ED - 0.6), Q(2.5, -10), Q(-EU - 0.7, -10)]]],
     agac: [["servi", ...Q(-7.4, -1.2), 1.15], ["servi", ...Q(-7.9, -5.2), 1.3], ["servi", ...Q(-3.4, -8.2), 1.2], ["servi", ...Q(-0.4, -9.4), 1.0]], yuru: [...Q(3.4, 3), ...Q(1.2, 1.2)]

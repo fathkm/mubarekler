@@ -10,6 +10,7 @@ import { tasDuvar, duzM, ot } from "./uc-kumbetler-orgu.js";
 import { T_, Mt } from "./bursevi-hayrani-doku.js";
 import { kursunCiz } from "./hamza-bey-orgu.js";
 import { takim, sirala, kf, dikis } from "./tahir-zuhre-orgu.js";
+import { yasli } from "./bulut-c-yas.js";
 import { PI, kar, malzeme, yarim, aralikAc, profil } from "./cimcime-ortak.js";
 
 const AZ = Math.atan2(-0.619, -0.785), A = 4.1, PY = 2.8, PD = 1.9, BH = 5.55, PH = 6.1, AR = 5.2, KA = 3.72, KH = 7.0, TEP = 9.7;
@@ -17,6 +18,8 @@ const R = {
   tas: T_(["#d2c4a9", "#c6b496", "#dacdb5", "#bdaa8b", "#cdbda0", "#b8a485"]), koyu: T_(["#a48f72", "#968062", "#ad9a7c"]), tugla: T_(["#a0654d", "#925842", "#ad7057", "#864e3b", "#9a5f49"]), acik: T_(["#b98a6e", "#ad7d62", "#c29478"]), dz: renk("#b59c86"),
   mermer: T_(["#dedbd2", "#d2cec4", "#e4e1d9"]), demir: renk("#1f2422"), beyaz: renk("#e3e6e6"), sac: renk("#2c2a29"), kursun: T_(["#b9bcbd", "#aeb2b4", "#c3c5c5"]), ahsap: T_(["#7a5237", "#6c4830", "#855b3e"]), siva: renk("#d8c79f"), kiremit: T_(["#b5583c", "#a54e35", "#c0654a", "#99482f"]), tas2: T_(["#b9b7b1", "#aeaca6", "#c3c1bb"])
 };
+// Fotoğraftaki gözenekli küfeki taşı ve yıpranmış tuğla
+const YAS = { abTas: { tane: 0.95, liken: 0.5, iz: 0.24, ton: [0.9, 0.86, 0.79], lk: [0.24, 0.19, 0.14] }, abTugla: { tane: 0.65, liken: 0.24, iz: 0.22, ton: [0.72, 0.74, 0.74], lk: [0.27, 0.2, 0.16] }, abKursun: { tane: 0.2, liken: 0.15, iz: 0.2, ton: [0.95, 0.95, 0.95], lk: [0.42, 0.41, 0.39] } };
 const mlz = (cep) => malzeme("ab", cep, () => ({ abTugla: Mt({ roughness: 0.95 }), abKursun: Mt({ map: doku(yarim(cep)(kursunCiz(4401)), { tam: true }), roughness: 0.6, metalness: 0.25 }), abCam: Mt({ roughness: 0.15, metalness: 0.4 }) }));
 
 export function abdalMehmed(S) {
@@ -28,7 +31,7 @@ export function abdalMehmed(S) {
   const o = {
     A, C, g, P, W, serbest, T: P, merkez: C, yari: 7, on: n, tepe: TEP, vakit: "ogle", duz: [17, 34], dolu: [dk(-A, A, -A, A), dk(-PY, PY, A, ON), [ev(-4.8, -3.7), ev(4.8, -3.7), ev(4.8, 3.7), ev(-4.8, 3.7)]], engeller: [], insanOto: 0,
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6 || Math.hypot(b.m[0] + kay[0] - 16.2, b.m[1] + kay[1] + 9.8) < 8, alan: [["kaldirimZ", dk(-21, 24, -9, 19)], ["cim", dk(-11, -A, -6.6, 3.9)], ["cim", dk(A, A + 1.5, -A, A + 0.6)]],
-    agac: [["cam", ...P(-7.2, 2.2), 1.25], ["cam", ...P(-7.6, -1.6), 1.35], ["cam", ...P(-7, -5.2), 1.2], ["cinar", ...P(-13.5, 8.5), 0.55]], bakis: { u: [-0.1, -0.995], e: 0.06, d: 19 }, hedefKay: [0.6, -0.9], yuru: [...P(3, 17), ...P(0.6, 9)], icMalzeme: () => mlz(S.cep)
+    agac: [["cam", ...P(-7.2, 2.2), 1.25], ["cam", ...P(-7.6, -1.6), 1.35], ["cam", ...P(-7, -5.2), 1.2], ["cinar", ...P(-13.5, 8.5), 0.55]], bakis: { u: [-0.1, -0.995], e: 0.06, d: 19 }, hedefKay: [0.6, -0.9], yuru: [...P(3, 17), ...P(0.6, 9)], icMalzeme: () => yasli(mlz(S.cep), YAS)
   };
   o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) Object.assign(o.bakis, { e: 0.1, d: 27 }); }; o.bakisSec();
   o.ziyaret = () => [

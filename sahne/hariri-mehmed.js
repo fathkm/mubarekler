@@ -15,6 +15,10 @@ import { ag } from "./uc-kumbetler-orgu.js";
 import { Ic, Mt } from "./bursevi-hayrani-doku.js";
 import { eskit } from "./bursa-ortak.js";
 import { cepheM, acikP, acikYan, kiremitYuz, kabaSivaT } from "./bulut-k-ortak.js";
+import { yasli } from "./bulut-c-yas.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { hrrSiva: { tane: 0.3, liken: 0.15, iz: 0.4, lk: [0.33, 0.32, 0.28] } };
 
 const AZ = 159, UB = -9.6, DB = 9.8, KD = 0.62, H = 3.61, HW = 0.98, B = [1, 1, 1], KU = [-3.73, 7.28], KR = 2.4, KY = 1.22; // yön; oda; duvar kalınlığı; tavan; boya sınırı; kubbe
 const PEN = { sol: [[-7.96, 1.0], [-5.1, 1.0], [-2.2, 1.0]], sag: [[1.35, 0.92], [4.2, 0.92], [7.1, 0.92]] }, KAPI = 8.45;
@@ -37,7 +41,7 @@ export function haririMehmed(S) {
   const orta0 = [C0[0] + nu[0] * (UB / 2) + nd[0] * (DB / 2), C0[1] + nu[1] * (UB / 2) + nd[1] * (DB / 2)], g = S.ham(...orta0) + 0.28, M = cepheM(C0, AZ, g), Q = M.q, W = (u, d, h) => M(u, h, d), dikMi = () => globalThis.innerWidth < globalThis.innerHeight * 0.8;
   const engel = [[-5.8, -2.2, 6.15, 8.5], [-6.15, -2.6, 0.45, 4.62], [-6.5, -6.0, 4.5, 5.0], [-3.5, -3.0, 4.5, 5.0]];
   const o = {
-    C: orta0, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: orta0, yari: 7, on: yonV(290), tepe: 6.4, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, icMerkez: orta0, icMalzeme: () => hrrMalzeme(cep), icCanli: (K, s) => canli(K, s), yama: { m: orta0, y: 14 }, yayDar: [-9, 9],
+    C: orta0, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: orta0, yari: 7, on: yonV(290), tepe: 6.4, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, icMerkez: orta0, icMalzeme: () => yasli(hrrMalzeme(cep), YAS), icCanli: (K, s) => canli(K, s), yama: { m: orta0, y: 14 }, yayDar: [-9, 9],
     serbest: (x, y) => { const [u, d] = M.ters(x, y); if (u > UB + 0.3 && u < -0.3 && d > 0.3 && d < DB - 0.3) return !engel.some(([a, b, c, e]) => u > a && u < b && d > c && d < e); if (u > UB - KD - 0.5 && u <= UB + 0.3 && Math.abs(d - KAPI) < 0.4) return true; return u > UB - KD - 0.2 && u < KD + 0.2 && d > -KD - 0.2 && d < DB + KD + 0.2 ? false : undefined; },
     dolu: [[Q(UB - KD, -KD), Q(KD, -KD), Q(KD, DB + KD), Q(UB - KD, DB + KD)]], alan: [], agac: [], sil: (b) => { const [u, d] = M.ters(...b.m); return u > UB && u < 0 && d > 0 && d < DB; }, yuru: [...Q(-13, 8.4), ...Q(-10.6, 8.4)]
   };

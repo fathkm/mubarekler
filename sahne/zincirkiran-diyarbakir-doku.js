@@ -6,10 +6,11 @@ import { doku, rasgele, tuval } from "./dokular.js";
 import { sekizMalzeme } from "./sekiz-ortak.js";
 import { dosemeT, eskiT, molozT } from "./bulut-d-bursa.js";
 import { seritT } from "./iskender-pasa-doku.js";
+import { yasli } from "./bulut-c-yas.js";
 
 const G_ = (h, k = 1) => renk(h).map((v) => v * k);
 export const R = { tas: [1, 1, 1], baz: [1, 1, 1], kir: [1, 1, 1], cat: [1, 1, 1], demir: G_("#1c1b1a"), oyuk: G_("#0c1012"), koyu: G_("#47443f"), silme: G_("#c9b894"), turk: G_("#2f8f88"), levha: G_("#a5752f"), govde: [1, 1, 1], yap: ["#5d7d2f", "#75983a", "#48662a", "#93ad48", "#a9a83e"].map((h) => G_(h)), dos: [0.72, 0.72, 0.72], top: [1, 1, 1], kot: G_("#1f7f8c"),
-  icDuv: G_("#8fb0bb", 0.72), icTas: [0.5, 0.5, 0.48], icHali: [0.55, 0.55, 0.55], icSiyah: G_("#191f1d", 0.75), icSim: G_("#b39a4c", 0.8), cam: [1.15, 1.2, 1.2], icDemir: G_("#1a1a1a") };
+  icDuv: G_("#8fb0bb", 0.72), icTas: [0.5, 0.5, 0.48], icHali: [0.55, 0.55, 0.55], icSiyah: G_("#26332f"), icSim: G_("#c2a95a"), cam: [1.15, 1.2, 1.2], icDemir: G_("#1a1a1a") };
 const nokta = (x, r, w, h, n, L) => { for (let i = 0; i < n; i++) { const [c, k, s] = L[(r() * L.length) | 0]; x.fillStyle = `rgba(${c},${r() * k})`; x.fillRect(r() * w, r() * h, 1 + r() * s, 1 + r() * s); } };
 const SM = "#c2a552", kafes = (x, r, w, h) => { x.fillStyle = "#0d1110"; x.fillRect(0, 0, w, h); nokta(x, r, w, h, (w * h) / 60, [["60,80,72", 0.16, 3], ["0,0,0", 0.3, 3]]); };
 // Kıvrım dal şeridi (kenar bordürü): u boyunca yinelenir
@@ -22,7 +23,9 @@ const catiT = () => { const n = 1024, [c, x] = tuval(n, n), r = rasgele(3207); x
 const kabukT = () => { const w = 512, h = 1024, [c, x] = tuval(w, h), r = rasgele(3208); x.fillStyle = "#6f675d"; x.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const X = r() * w, Y = r() * h, L = 60 + r() * 200, k = r() < 0.55; x.strokeStyle = k ? `rgba(38,32,26,${0.15 + r() * 0.4})` : `rgba(178,168,152,${0.1 + r() * 0.3})`; x.lineWidth = 2 + r() * 7; for (const d of [0, -h]) { x.beginPath(); x.moveTo(X, Y + d); x.quadraticCurveTo(X + (r() - 0.5) * 60, Y + d + L / 2, X + (r() - 0.5) * 30, Y + d + L); x.stroke(); } } return c; };
 const toprakT = () => { const n = 1024, [c, x] = tuval(n, n), r = rasgele(3209); x.fillStyle = "#857a69"; x.fillRect(0, 0, n, n); for (let i = 0; i < 500; i++) { x.fillStyle = `rgba(${["100,90,74", "158,146,126", "96,104,60"][(r() * 3) | 0]},${r() * 0.2})`; x.beginPath(); x.ellipse(r() * n, r() * n, 20 + r() * 80, 14 + r() * 50, r() * 3, 0, 7); x.fill(); } nokta(x, r, n, n, 40000, [["60,52,42", 0.3, 4], ["200,190,168", 0.25, 4]]); for (let i = 0; i < 1500; i++) { x.fillStyle = ["#b59a4c", "#96803f", "#c7b46c", "#7a6a3c", "#8f8d48"][(r() * 5) | 0]; x.beginPath(); x.ellipse(r() * n, r() * n, 4 + r() * 5, 2.5 + r() * 3, r() * 3, 0, 7); x.fill(); } return c; };
 const al = (f) => (typeof f === "function" ? f() : f), M = (f, o = {}) => Mt({ map: doku(al(f)), roughness: 0.95, ...o }), Im = (f, t) => Ic({ map: doku(al(f), { tekrar: t }), roughness: 0.95, side: 2 });
-export const zkdMalzeme = (cep) => sekizMalzeme("zd", cep, 3200, { guc: 0.7 }, () => ({
+const YAS = { zdTas: { tane: 0.42, liken: 0.52, iz: 0.42, lk: [0.14, 0.13, 0.11] }, zdBaz: { tane: 0.42, liken: 0.3, iz: 0.25, lk: [0.28, 0.27, 0.24] }, zdKir: { tane: 0.42, liken: 0.52, iz: 0.42, lk: [0.14, 0.13, 0.11] }, zdCat: { tane: 0.45, liken: 0.45, iz: 0.2, lk: [0.12, 0.12, 0.11] }, zdDos: { tane: 0.4, liken: 0.4, iz: 0, lk: [0.12, 0.12, 0.1] }, zdMol: { tane: 0.5, liken: 0.4, iz: 0.3, lk: [0.14, 0.14, 0.1] }, zdSiva: { tane: 0.4, liken: 0.5, iz: 0.4, lk: [0.2, 0.18, 0.15] }, icZdTas: { tane: 0.35, liken: 0.3, iz: 0.2, lk: [0.1, 0.1, 0.1] } };
+export const zkdMalzeme = (cep) => yasli(zkdMalzeme0(cep), YAS);
+const zkdMalzeme0 = (cep) => sekizMalzeme("zd", cep, 3200, { guc: 0.7 }, () => ({
   zdTas: M(seritT(3201, 0, 0.24)), zdBaz: M(seritT(3202, 1, 0.24)), zdKir: M(seritT(3210, -1, 0.24)), zdCat: M(catiT), zdDos: M(dosemeT(3211, ["#6a6761", "#5c5954", "#75716a", "#625f59"], "#3c3a36")), zdTop: M(toprakT), zdKabuk: M(kabukT, { side: 2 }), zdMol: M(molozT(3212, ["#6e675c", "#5e584f", "#7f776a", "#514c45", "#8d8474"], "#a0988a")), zdSiva: M(eskiT(3213, "#c9c2b4", "92,84,72", 0.45)()), zdDuzB: Mt({ roughness: 0.6, side: 2 }), zdYap: Mt({ roughness: 0.65, side: 2 }), zdYer: isle(Mt({ roughness: 0.98, side: 2 }), "puruzlu", { uv: [1, 1], guc: 0.5, kabart: 0.5, doy: 0.05 }),
   icZdDuv: Im(eskiT(3214, "#eef0f0", "120,132,138", 0.12)()), icZdDuz: Ic({ roughness: 0.9, side: 2 }), icZdTas: Im(seritT(3215, 0, 0.2)), icZdHali: Im(haliT), icZdBor: Im(bordur), icZdDem: Im(demet, false), icZdSem: Im(semse, false), icZdSiy: Im(eskiT(3216, "#8a8a88", "20,20,20", 0.3)())
 }));

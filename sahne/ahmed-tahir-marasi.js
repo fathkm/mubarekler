@@ -16,6 +16,10 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cali } from "./vezir-ortak.js";
 import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim, satirT } from "./bulut-k-mezar.js";
+import { yasli } from "./bulut-c-yas.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { atmMermer: { tane: 0.35, liken: 0.22, iz: 0.35, ton: [0.94, 0.94, 0.93], lk: [0.33, 0.32, 0.28] }, atmSut: { tane: 0.3, liken: 0.16, iz: 0.4, lk: [0.33, 0.32, 0.28] }, atmYazi: { tane: 0.3, liken: 0.16, iz: 0.35, lk: [0.33, 0.32, 0.28] }, atmTas: { tane: 0.5, liken: 0.35, iz: 0.3, lk: [0.33, 0.32, 0.28] } };
 
 const AZ = 62, EU = 1.85, ED = 3.5, ALT = -0.23, KAP = 0.01, YER = -0.34, KU = 0.95, KD = -1.75, PX = -13.9, PY = 16.6; // yön; parmaklığın eni, boyu; döşeme ve kapak üstü; toprak; kabrin ortası; kayıt noktasına göre yeri
 const isit = (Q, k) => Q.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
@@ -33,7 +37,7 @@ export function ahmedTahirMarasi(S) {
   const nd = yonV(AZ), nu = [-nd[1], nd[0]], O = [PX - KU * nu[0] - KD * nd[0], PY - KU * nu[1] - KD * nd[1]], cep = !!S.cep, r = rasgele(1954), g = S.ham(PX, PY) - YER, M = cepheM(O, AZ, g), Q = M.q, Wp = (u, d, h) => M(u, h, d), dikMi = () => globalThis.innerWidth < globalThis.innerHeight * 0.8;
   const yer = (x, y, h) => { const [u, d] = M.ters(x, y), e = Math.hypot(Math.max(0, -5 - u, u - 7), Math.max(0, -10 - d, d - 4)), q = Math.min(1, e / 7), z = g + YER - 0.02; return z + (h - z) * q * q * (3 - 2 * q); };
   const o = {
-    C: Q(KU, KD), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(1.25, -1.0), yari: 4, on: yonV(AZ + 26), tepe: 3, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, icMalzeme: () => malz(cep), yama: { m: Q(1.2, -3), y: 13 }, yayDar: [-8, 5], yer,
+    C: Q(KU, KD), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(1.25, -1.0), yari: 4, on: yonV(AZ + 26), tepe: 3, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, icMalzeme: () => yasli(malz(cep), YAS), yama: { m: Q(1.2, -3), y: 13 }, yayDar: [-8, 5], yer,
     serbest: (x, y) => { const [u, d] = M.ters(x, y); if (u > -0.2 && u < 5.6 && d > -ED - 0.3 && d < 0.95) return false; return undefined; }, dolu: [[Q(-0.1, 0.1), Q(5.3, 0.1), Q(5.3, -ED), Q(-0.1, -ED)]], sil: (b) => Math.hypot(b.m[0] + 14, b.m[1] - 43) < 5 || Math.hypot(b.m[0] + 42, b.m[1] - 29) < 5, alan: [["cim", [Q(-7, -13), Q(9, -13), Q(9, 0.8), Q(-7, 0.8)]], ["tasZ", [Q(-7, 0.75), Q(9, 0.75), Q(9, 3.2), Q(-7, 3.2)]]],
     agac: [["servi", ...Q(-6, -9.5), 0.95], ["servi", ...Q(7.6, -8), 1.05]], yuru: [...Q(2.6, 3.0), ...Q(1.2, 1.5)]
   };

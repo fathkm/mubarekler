@@ -8,7 +8,7 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-  mermer: T_(["#d0cdc6", "#c9c6bf", "#d6d3cb", "#c4c0b8", "#d2cec4"]), sari: T_(["#d0b98e", "#c9b084", "#d6c19a", "#c6ab7c"]), sirt: renk("#d2c8b4"), derz: renk("#8d8678"), gri: T_(["#8f8b82", "#9a958b", "#858178"]), is: renk("#4d4640"),
+  mermer: T_(["#dcd9d2", "#d5d2ca", "#e2dfd8", "#d0ccc4", "#dedad0"]), sari: T_(["#d3af78", "#cba468", "#d9bb87", "#c69c60"]), sirt: renk("#d2c8b4"), derz: renk("#8d8678"), gri: T_(["#8f8b82", "#9a958b", "#858178"]), is: renk("#4d4640"),
   kapi: renk("#6a1222"), demir: renk("#1c1b1b"), kursun: renk("#6c7580"), sacak: renk("#4a5160"), pembe: T_(["#c9a08f", "#c0968a", "#cfa997"]), kal: T_(["#9b9a99", "#8f8f90", "#a5a3a0"]), yaprak: T_(["#4f6b33", "#5f7d3d", "#6f8a4a", "#435b2c", "#7f9560"]), lavanta: T_(["#7c8288", "#8d9190", "#6d7b6c"])
 };
 const tabela = () => { const [c, x] = tuval(1024, 420); x.fillStyle = "#e9e8e2"; x.fillRect(0, 0, 1024, 420); eskit(c, x, 1252, 0.12); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#2b2c2c"; x.font = "700 74px Arial, sans-serif"; x.fillText("ALP EREN HÜSAMEDDİN GAZİ BEY", 512, 110, 940); x.font = "700 66px Arial, sans-serif"; x.fillText("(Ö: 1252)", 512, 215, 500); x.strokeStyle = "#6c6c66"; x.lineWidth = 5; x.strokeRect(20, 20, 984, 380); return c; };

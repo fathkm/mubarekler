@@ -6,6 +6,10 @@ import { ccw } from "./yapi.js";
 import { duz } from "./mihrisah-ortak.js";
 import { P2, UV, kar, cokgen, cubuk, ag, B, renk } from "./barok-ortak.js";
 import { etMalzeme, TAS, OYM, BAZ, AHS, GUM, KAP, ZEM } from "./eyyub-turbe-doku.js";
+import { yasli } from "./bulut-c-yas.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { etTas: { tane: 0.4, liken: 0.28, iz: 0.3, lk: [0.33, 0.32, 0.28] }, etDuz: { tane: 0.35, liken: 0.22, iz: 0.3, lk: [0.33, 0.32, 0.28] }, etSac: { tane: 0.3, liken: 0.08, iz: 0.45, ton: [0.95, 0.9, 0.84], lk: [0.3, 0.26, 0.2] } };
 
 const EN = 5.6, BO = 7.37, DR = BO - 3.7, YK = 4.4, ES = 0.2, GZ = 1.56, SU = 0.36, PT = GZ + SU, KD = [0, DR - 5.45]; // yarı en, yarı boy, revak arkası, duvar üstü, eşik, göz açıklığı, sütun, aralık, kubbe ortası
 const TR = { a0: -10, a1: 10.5, b0: -10.5, b1: 13.4, gap: 1.45 }, MZ = [7.9, 3.6];
@@ -17,7 +21,7 @@ export function eyyubTurbe(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, TR.a0 - a, a - TR.a1), Math.max(0, TR.b0 - b, b - TR.b1)); return d < 0.3 ? Z : Z - 0.12 + (h - Z + 0.12) * yum((d - 2) / 22); }, yama: { m: [0, 0], y: 30 },
     dolu: [dk(-EN, EN, -BO, BO)], alan: [["kaldirimZ", dk(TR.a0, TR.a1, TR.b0, TR.b1)], ["toprak", dk(-1.7, 1.7, TR.b1, 24)]], engeller: [], sil: (b) => Math.hypot(...b.m) < 13,
     agac: [["servi", ...P(9.4, 15.8), 0.95], ["cam", ...P(-9.6, 17), 0.75], ["cam", ...P(-13.5, 6), 0.95], ["cam", ...P(-13, -6), 1.05], ["cinar", ...P(-7.5, -14.5), 0.95], ["cinar", ...P(3, -15.5), 1], ["servi", ...P(12.6, -9), 0.9], ["cinar", ...P(-15, 13.5), 0.8]],
-    yuru: [...P(0, 20), ...P(0, 10)], icMalzeme: () => etMalzeme(S.cep),
+    yuru: [...P(0, 20), ...P(0, 10)], icMalzeme: () => yasli(etMalzeme(S.cep), YAS),
     serbest: (x, y) => { const [a, b] = ab(x, y); kat = Z; if (a > TR.a0 - 0.4 && a < TR.a1 + 0.4 && b > TR.b0 - 0.4 && b < TR.b1 + 0.4) { if (Math.abs(a) < TR.gap - 0.3 && b > TR.b1 - 0.9) return true; if (a < TR.a0 + 0.5 || a > TR.a1 - 0.5 || b < TR.b0 + 0.5 || b > TR.b1 - 0.5) return false; if (Math.abs(a) < EN + 0.4 && Math.abs(b) < BO + 0.4) return false; if (Math.abs(a - MZ[0]) < 1.1 && Math.abs(b - MZ[1]) < 1.7) return false; return true; } return undefined; },
     ziyaret: () => [
       { yol: [Q(-7, 27, 6), Q(-4.5, 22, 3.4), Q(-2.2, 18.4, 2)], bak: Q(0, 2, 4.6), ad: "Hz. Eyyûb Türbesi", yazi: "Viranşehir’in Eyyüp Nebi köyündeki bu türbe Hz. Eyyûb’a nispet edilir. Kabrinin yeri kesin bilinmez; başka yerlere dair rivayetler de vardır. Burası makam olarak ziyaret edilir." },

@@ -9,7 +9,7 @@ import { Mt, Ic, T_, sivaD } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-  tas: T_(["#d4c9bc", "#cfc3b6", "#d8cdc0", "#ccc0b5", "#d5c8bb"]), derz: renk("#a8988c"), is: renk("#2b2926"), silme: renk("#d2c7ba"), demir: renk("#d8d0bd"), ahsap: renk("#7d4b2a"), kapi: renk("#4a1f17"), oluk: renk("#8d979d"),
+  tas: T_(["#c4c0bb", "#bfbbb6", "#c8c4bf", "#bcb8b4", "#c5c0bb"]), derz: renk("#a8988c"), is: renk("#2b2926"), silme: renk("#c7c3be"), demir: renk("#d8d0bd"), ahsap: renk("#7d4b2a"), kapi: renk("#4a1f17"), oluk: renk("#8d979d"),
   kiremit: T_(["#a85d48", "#9a5241", "#b56c54", "#8c4c3e", "#7f5348"]), ic: renk("#f6f5f2"), zemin: renk("#8b8486"), mermer: renk("#ecebe7"), altin: renk("#6f5f33"), kavuk: renk("#1e4a31"), siyah: [0.025, 0.025, 0.028]
 };
 // Düz kûfî "Lâ ilâhe illallah Muhammed resûlullah": çubuklar fotoğraftaki kabartmadan ölçüldü (1500 x 520 birim, y aşağı)

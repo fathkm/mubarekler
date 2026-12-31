@@ -32,8 +32,8 @@ export function sogut(S, x, y, H, r, L = SOGUT, n = 80) { const h = S.h(x, y), Y
 
 /* ---------- Uzak dağ sırtı ---------- */
 // a0..a1: kuzeyden saat yönüne derece; yuk(a): tepe yüksekliği (metre, taban üstünde)
-export function dagSirti(S, C, h0, a0, a1, yuk, { r0 = 2380, r1 = 4300, kar0 = 0.52, N = 150, M = 22, ton = ["#6f7752", "#8a7d62", "#7f756c"], pus = "#a9bbd2", pusk = 0.34, tohum = 1 } = {}) {
-  const t = T_(ton), ps = renk(pus), b = renk("#f3f5f8"), P = (i, j) => { const a = a0 + ((a1 - a0) * i) / N, k = j / M, R = r0 + (r1 - r0) * k, n = yon((a * Math.PI) / 180), Z = yuk(a), sir = cokGur(a * 0.32 + tohum, k * 5, 5), oluk = Math.abs(cokGur(a * 0.62 + 40 + k * 1.2, k * 1.4 + tohum, 4) * 2 - 1); return [n, R, Z * Math.min(1, k * 1.06) ** 1.25 * (0.66 + 0.4 * sir + 0.42 * oluk * (0.35 + k * 0.65)) - (1 - k) ** 8 * 90, k, oluk]; };
+export function dagSirti(S, C, h0, a0, a1, yuk, { r0 = 2380, r1 = 4300, kar0 = 0.52, N = 150, M = 22, ton = ["#6f7752", "#8a7d62", "#7f756c"], pus = "#a9bbd2", pusk = 0.34, tohum = 1, diken = 1 } = {}) {
+  const t = T_(ton), ps = renk(pus), b = renk("#f3f5f8"), P = (i, j) => { const a = a0 + ((a1 - a0) * i) / N, k = j / M, R = r0 + (r1 - r0) * k, n = yon((a * Math.PI) / 180), Z = yuk(a), sir = cokGur(a * 0.32 + tohum, k * 5, 5), oluk = Math.abs(cokGur(a * 0.62 + 40 + k * 1.2, k * 1.4 + tohum, 4) * 2 - 1); return [n, R, Z * Math.min(1, k * 1.06) ** 1.25 * (0.66 + 0.4 * sir + 0.42 * (0.45 + (oluk - 0.45) * diken) * (0.35 + k * 0.65)) - (1 - k) ** 8 * 90, k, oluk]; };
   const F = (i, j) => { const [n, R, z] = P(i, j); return [C[0] + n[0] * R, C[1] + n[1] * R, h0 + z]; };
   ag(S.b("dgDag"), F, N, M, (i, j) => { const [, , z, , ol] = P(i, j), m = z / 640, g = cokGur(i * 0.7, j * 0.9 + 5, 3); let c = m < 0.3 ? kat(t[0], t[1], Math.max(0, m / 0.3)) : kat(t[1], t[2], Math.min(1, (m - 0.3) / 0.3)); c = kar(c, 0.8 + 0.35 * g); const kr = Math.max(0, Math.min(1, (m - kar0 + (g - 0.5) * 0.5 - (ol - 0.35) * 1.1) * 4)); return kat(kat(c, b, kr * 0.92), ps, pusk); });
 }

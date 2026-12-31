@@ -23,7 +23,7 @@ const PA = ["11111111111", "10000000001", "00101011100", "10101010101", "1011101
 
 // Bazalt duvar: açık renk derzli düzgün taş sıraları
 export function bz(S, M, h0, h1, U, { r, sira = 0.34, delik = [], en = [0.42, 0.85], ton = 1, ad = "sdTas", renkler = BZ, derz = 0.88, kaba = 0.006 } = {}) {
-  const n = Math.max(1, Math.round((h1 - h0) / sira)), H = Array.from({ length: n + 1 }, (_, i) => h0 + ((h1 - h0) * i) / n), of = r() * 50; tasDuvar(S.b(ad), M, H, U, { delik, r, en, g: 0.009, gu: 0.009, dd: 0.006, derz: kar(DZ, derz), kal: (j, z) => z() * kaba, renk: (j, z, u, h) => kar(renkler[(z() * renkler.length) | 0], ton * (0.84 + z() * 0.3) * (0.86 + 0.28 * cokGur(u * 0.6 + of, h * 0.7, 3))) });
+  const n = Math.max(1, Math.round((h1 - h0) / sira)), H = Array.from({ length: n + 1 }, (_, i) => h0 + ((h1 - h0) * i) / n), of = r() * 50; tasDuvar(S.b(ad), M, H, U, { delik, r, en, g: 0.009, gu: 0.009, dd: 0.006, derz: kar(DZ, derz), kal: (j, z) => z() * kaba, renk: (j, z, u, h) => kar(renkler[(z() * renkler.length) | 0], ton * (0.7 + z() * 0.3) * (0.86 + 0.28 * cokGur(u * 0.6 + of, h * 0.7, 3))) });
 }
 
 export function sariSaltukDiyarbakir(S) {

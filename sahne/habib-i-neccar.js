@@ -2,7 +2,8 @@
 // Dayanak: Commons'taki tek fotoğraf (Ozlmktv, CC BY-SA 4.0), kabir odasının içi. Kameranın yeri fotoğraftaki kaçışlardan kestirildi.
 // Var olan: boydan sıvalı kabir, uçları kalkık kapitone kırmızı örtü, okunan levha, arkaya doğru alçalan moloz tonoz, tepedeki lamba, önündeki taş sıra.
 // Kaynağın yazısından: yerin yaklaşık dört metre altında oluşu, merdivenle inilmesi.
-// Tahmin: merdivenin yeri ve yönü, avludaki taş korkuluk, odanın görünmeyen ön yarısı, bütün ölçüler. Çizilmeyen: cami, ikinci kabir (fotoğrafı yok).
+// Tahmin: merdivenin yeri ve yönü, avludaki taş korkuluk, odanın görünmeyen ön yarısı, bütün ölçüler. Çizilmeyen: ikinci kabir (fotoğrafı yok).
+// Yer: kayıttaki nokta caddenin karşısındaki apartmana düşer; kaynak kabri caminin kuzeydoğu köşesinin altında gösterdiği için model avlunun içine alındı (yaklaşık 31 m).
 // Yerel eksen: b merdivenin ağzından sokağa, a sağa; h = 0 avlu.
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
@@ -10,26 +11,31 @@ import { ag } from "./uc-kumbetler-orgu.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { D4, duvarSil } from "./vezir-ortak.js";
 import { kut } from "./bulut-d-ahlat.js";
+import { habibCami } from "./habib-i-neccar-cami.js";
 import { hqMalzeme, R, ILK, SON } from "./habib-i-neccar-doku.js";
 
 const FZ = -4.0, SZ = FZ + 0.8, BW = -5.9, B1 = BW + 3.0, BM = 1.5, NB = 17, KW = 0.56, TA = -1.15, uv = [0, 0, 1, 0, 1, 1, 0, 1], yum = (t) => { const q = Math.min(1, Math.max(0, t)); return q * q * (3 - 2 * q); };
 const ara = (T, d) => { if (d <= T[0][0]) return T[0][1]; for (let i = 1; i < T.length; i++) if (d <= T[i][0]) { const [a, b] = [T[i - 1], T[i]], t = (d - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * t; } return T[T.length - 1][1]; };
 // e: arka duvardan uzaklık. Yarım en ve sekiden tepe yüksekliği
 const EN = [[0, 0.96], [0.5, 1.16], [1.0, 1.26], [3.0, 1.3]], TP = [[0, 0.8], [0.2, 1.03], [0.5, 1.26], [0.8, 1.38], [1.4, 1.52], [2.4, 1.6], [3.0, 1.62]];
+// Haritadaki tabanlar: sahne dosyasının ekseninden kabrin eksenine
+const KAY = [7.7, -20.4], YR = [-9.6, 5.9], F = (L) => L.map(([x, y]) => [x - KAY[0], y - KAY[1]]), HB = {
+  oda1: F([[1.6, 7.1], [8.7, 3.9], [11, 9.4], [3.6, 12.2]]), gecit: F([[3.6, 12.2], [11, 9.4], [12.7, 13.6], [5.3, 16.5]]), oda3: F([[5.3, 16.5], [12.7, 13.6], [15.5, 20.5], [8, 23.4]]), kuzey: F([[-14.4, 22.1], [5.3, 16.5], [8, 23.4], [-12, 29.6]]), gecitYon: [11.85, 11.5, 4.45, 14.35] };
 const adim = (b) => { const s = (BM - B1) / NB; return b >= BM ? 0 : b <= B1 ? FZ : -Math.min(NB, Math.floor((BM - b) / s) + 1) * (-FZ / NB); };
 export function habibNeccar(S) {
-  const X = eksen(S, [0, 0], 308.7, [7, 7], 0.12), { ab, W, P, g } = X, cep = !!S.cep, ham = X.yer, AV = [-8, 8, -9, 3.4];
+  const X = eksen(S, F([YR])[0], 345, [7, 7], 0.12), { ab, W, P, g } = X, cep = !!S.cep, ham = X.yer, AV = [-12, 10, -7, 11];
   const uz = (a, b) => Math.hypot(Math.max(AV[0] - a, a - AV[1], 0), Math.max(AV[2] - b, b - AV[3], 0)), Zd = (a, b) => { const q = yum(uz(a, b) / 3); return q * (S.ham(...P(a, b)) - g + 0.05); };
   // Merkezin yüksekliği avludur; alttaki arazi odanın altına iner
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = uz(a, b); if (Math.hypot(a - 0.07, b - 0.05) < 0.002) return g; if (a > -10 && a < 10 && b > -11 && b < 5.6) return g - 7; return q > 3 ? ham(x, y, h) : g + Zd(a, b) - 0.02; };
   const o = sahneO(S, X, {
-    merkez: P(0.07, 0.05), yari: 4, tepe: 1.6, vakit: "ogle", icKat: g + FZ, icMalzeme: () => hqMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: 0.2, e: 0.8, d: 5.4, dik: { s: 0.2, e: 0.8, d: 7.2 } }, yayDar: [-5, 3],
+    merkez: P(0.07, 0.05), yari: 4, tepe: 5, vakit: "ogle", icKat: g + FZ, icMalzeme: () => hqMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.55, e: 0.2, d: 14, dik: { s: -0.5, e: 0.34, d: 24 } }, yayDar: [-5, 3],
     kamBos: (x, y) => { const [a, b] = ab(x, y); return b <= B1 && b > BW && Math.abs(a) < 1.4 ? g + FZ + 0.4 : b > B1 && b < BM && Math.abs(a) < KW ? g + adim(b) + 0.5 : undefined; },
-    serbest: (x, y) => { const [a, b] = ab(x, y); if (b > BW + 1.25 && b < B1 - 0.2 && Math.abs(a) < 1.0) return true; if (b >= B1 - 0.2 && b < BM + 0.4 && Math.abs(a) < KW - 0.2) return true; if (b > BW - 0.5 && b < BM + 0.2 && Math.abs(a) < 1.6) return false; return a > -7 && a < 7 && b > -8.5 && b < 8 ? true : undefined; },
-    dolu: [X.pol([[-0.9, -1.5], [0.9, -1.5], [0.9, 1.5], [-0.9, 1.5]])], sil: (k) => { const [a, b] = ab(...k.m); return a > -26 && a < 9 && b > -13 && b < 4; }, alan: [], agac: [], yuru: [...P(4, 5), ...P(1.4, 3)]
+    serbest: (x, y) => { const [a, b] = ab(x, y); if (b > BW + 1.25 && b < B1 - 0.2 && Math.abs(a) < 1.0) return true; if (b >= B1 - 0.2 && b < BM + 0.4 && Math.abs(a) < KW - 0.2) return true; if (b > BW - 0.5 && b < BM + 0.2 && Math.abs(a) < 1.6) return false; return a > -9 && a < 5 && b > -1.8 && b < 8 ? true : undefined; },
+    dolu: [X.pol([[-0.9, -1.5], [0.9, -1.5], [0.9, 1.5], [-0.9, 1.5]]), X.pol([[-5.2, -14.6], [13.8, -14.6], [13.8, -2.2], [-5.2, -2.2]]), HB.oda1, HB.oda3, HB.kuzey, X.pol([[12.5, -1.2], [2.9, 13.2], [5.9, 15.2], [15.5, 0.8]])], sil: (k) => [HB.oda1, HB.gecit, HB.oda3, HB.kuzey].some((L) => Math.hypot(...[0, 1].map((i) => L.reduce((t, q) => t + q[i] / 4, 0) - k.m[i])) < 3), alan: [], agac: [], yuru: [...P(4, 5), ...P(1.4, 3)]
   });
   o.ziyaret = () => [
-    { yol: [W(2.4, 5.4, 2.4), W(0.75, 3.1, 2.7)], bak: W(0, 0.1, -0.5), ad: "Habîb-i Neccâr Türbesi", yazi: "Kaynağa göre türbe, adını taşıyan caminin kuzeydoğu köşesinde, yerin yaklaşık dört metre altındadır ve merdivenle inilir. Girişin fotoğrafı bulunamadığından merdiven ağzı sade bir korkulukla gösterildi; cami çizilmedi." },
+    { yol: [W(-7.5, 8.2, 1.9), W(-6.2, 7.6, 1.8)], bak: W(2.2, -6, 3.6), ad: "Habîb-i Neccâr Camii", yazi: "Antakya’nın Kurtuluş Caddesi’ndeki cami, 1853 depreminden sonra yeniden yapıldı; 6 Şubat 2023 depreminde büyük bölümü yıkıldı ve onarılıp 27 Aralık 2025’te yeniden ibadete açıldı. Dışının kullanılabilir bir fotoğrafı bulunamadı: tek sahınlı kütlesi, kubbesi, ahşap şerefeli minaresi ve hücreleri yazılı kaynaklara göre sade çizildi; ölçüleri tahminidir." },
+    { yol: [W(2.4, 5.4, 2.4), W(0.75, 3.1, 2.7)], bak: W(0, 0.1, -0.5), ad: "Kabre inen merdiven", yazi: "Kaynağa göre türbe caminin kuzeydoğu köşesinde, yerin yaklaşık dört metre altındadır ve merdivenle inilir. Girişin fotoğrafı bulunamadığından merdiven ağzı sade bir korkulukla gösterildi." },
     { yol: [W(0, 2.6, 1.7), W(0, 1.2, 1.3), W(0, -1.2, -0.85), W(0, B1 - 0.1, FZ + 1.62), W(0.02, BW + 2.35, FZ + 1.55)], bak: W(-0.03, BW + 0.55, FZ + 1.36), ad: "Kabir", yazi: "Moloz taş örgülü alçak tonozun altında, duvardan duvara uzanan sıvalı kabir. Üstünde iki ucu kalkık, kapitone kırmızı bir örtü vardır; arkasındaki levhada “Habib-i Neccâr Hazretleri” yazar. Odanın fotoğrafta görünmeyen yerleri sade bırakıldı." },
     { yol: [W(0.35, BW + 2.0, FZ + 1.6), W(0.62, BW + 1.6, FZ + 1.62)], bak: W(-0.5, BW + 0.45, FZ + 1.15), ad: "Örtü ve tonoz", yazi: "Kur’an-ı Kerim Yâsîn sûresinde şehrin öteki ucundan koşup gelen müminin adını vermez; tefsirlerde onun Habîb-i Neccâr olduğu rivayet edilir. Kabrin ona ait oluşu da kesin bir bilgi değil, köklü bir inanıştır." }
   ];
@@ -86,6 +92,7 @@ export function habibNeccar(S) {
     const ma = cep ? 60 : 110, mt = 26, t0 = 0.235, t1 = 0.86, uc = (t) => 0.93 - 0.02 * t, ku = (i) => t0 + 0.13 * Math.abs(2 * i / ma - 1) ** 3; ag(I("Ortu"), (i, j) => { const s = j / mt, t = ku(i) + (t1 - ku(i)) * s, a = (2 * i / ma - 1) * uc(t); let tt = t; if (j === 0) tt += 0.006 * Math.abs(Math.sin(i * PI * 0.5)); return V(...yk(a, tt, 0.016 + 0.004 * Math.sin(i * 0.9) * Math.sin(j * 1.3))); }, ma, mt, (i, j) => { const s = j / mt, t = ku(i) + (t1 - ku(i)) * s, a = (2 * i / ma - 1) * uc(t), p = yk(a, t); return kar(C.ortu, isik(...p, nrm(a, t)) * 0.66 * (1 - 0.25 * boy(a) / 0.21 * (a < 0 ? 1 : 0.5))); }, (i, j) => [((2 * i / ma - 1) * 1.0 + (j / mt) * 0.62) / 0.19 / 1.414, (-(2 * i / ma - 1) * 1.0 + (j / mt) * 0.62) / 0.19 / 1.414]);
     for (let i = 0; i < ma; i++) { const f = (q) => { const a = (2 * q / ma - 1) * uc(t0); return a; }, a0 = f(i), a1 = f(i + 1), A = yk(a0, ku(i), 0.016), B = yk(a1, ku(i + 1), 0.016), M = yk((a0 + a1) / 2, ku(i + 0.5) - 0.01, 0.014); I("Duz").dort(V(...A), V(...B), V(...M), V(...M), uv, kar(C.ortu, 0.5).map((v, q) => v * [0.24, 0.035, 0.045][q])); }
   }
-  o.yap = () => { avlu(); merdiven(); oda(); kabir(); bosalt(S, o, [[AV[0] - 0.5, AV[1] + 0.5, AV[2] - 0.5, AV[3]]]); };
+  const CK = { ...HB, harim: [-5.2, 13.8, -14.6, -6.2], son: [-2.2, 13.8, -6.2, -2.2], min: [-3.7, -4.7], orta: [-3, 4], sad: [1.6, 9.4], bati: X.pol([[12.5, -1.2], [2.9, 13.2], [5.9, 15.2], [15.5, 0.8]]), duvar: [[P(-5.1, -3.4), P(-11.1, -1.9)], [P(12.6, -1.2), P(13.4, -2.3)]] };
+  o.yap = () => { habibCami(S, X, CK); avlu(); merdiven(); oda(); kabir(); bosalt(S, o, [[AV[0] - 0.5, AV[1] + 0.5, AV[2] - 0.5, AV[3]]]); };
   return o;
 }

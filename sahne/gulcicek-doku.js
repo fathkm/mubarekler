@@ -6,16 +6,16 @@ import { ciz, lekele } from "./fatih.js";
 import { gozenekDoku } from "./uc-kumbetler-orgu.js";
 
 // Ortak ölçüler: a doğu, b kuzey (yapının ekseni); yükseklikler dış zeminden
-export const DA = 4.2, BS = -6.2, BN = 2.2, BR = 6.2, FL = 0.45, FI = 0.65, HE = 5.0, HK = 8.4, IA = 3.2, IS = -5.2, IN = 1.2, BC = -2; // dış yarı en, güney yüz, kapı yüzü, revak ucu, revak ve iç zemin, saçaklar, iç sınırlar, iç orta
+export const DA = 4.2, BS = -6.2, BN = 2.2, BR = 6.2, FL = 0.25, FI = 0.65, HE = 5.0, HK = 8.4, IA = 3.2, IS = -5.2, IN = 1.2, BC = -2; // dış yarı en, güney yüz, kapı yüzü, revak ucu, revak ve iç zemin, saçaklar, iç sınırlar, iç orta
 export const PD = [-3.65, -0.15], PG = [-1.75, 1.75], PK = [-2.15, 2.15], PY = 1.2, PH = 1.72; // pencere yerleri (yan, arka, ön), açıklığın altı ve boyu
 
 // Yuvarlağa yakın, ucu hafif sivri kemer: soldan sağa nokta dizisi
-export const kemerN = (W, H, y = 0, n = 24, x = 0) => Array.from({ length: n + 1 }, (_, i) => { const f = Math.PI * (1 - i / n), s = Math.abs(Math.cos(f)); return [x + W * Math.cos(f), y + H * (0.88 * Math.sqrt(Math.max(0, 1 - s ** 2.2)) + 0.12 * (1 - s))]; });
+export const kemerN = (W, H, y = 0, n = 24, x = 0) => Array.from({ length: n + 1 }, (_, i) => { const f = Math.PI * (1 - i / n), s = Math.abs(Math.cos(f)); return [x + W * Math.cos(f), y + H * (0.82 * Math.sqrt(Math.max(0, 1 - s ** 2.2)) + 0.18 * (1 - s))]; });
 
 // Büyük ölçüde çizilip yarı boyda saklanan kaplama (telefon belleği için)
 const yarim = (w, h, ta, f) => ciz(w / 2, h / 2, ta, (x, a, b, r) => { x.scale(0.5, 0.5); f(x, w, h, r); });
 
-const TG = ["#a07a6a", "#ab8573", "#916a5a", "#b59080"], HR = "#e2ddd1";
+const TG = ["#9c8571", "#a7917d", "#8e7663", "#b19d89"], HR = "#e2ddd1";
 // Tuğla hasır örgü (0,84 m)
 const hasir = () => ciz(512, 512, HR, (x, w, h, r) => { const n = 4, k = w / n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) for (let z = 0; z < 3; z++) { x.fillStyle = TG[(r() * 4) | 0]; const e = 5, t = k / 3; if ((i + j) % 2) x.fillRect(i * k + e, j * k + z * t + e, k - 2 * e, t - 2 * e); else x.fillRect(i * k + z * t + e, j * k + e, t - 2 * e, k - 2 * e); } lekele(x, w, h, 31, 0.25); });
 // Altıgen taşlar, aralarında tuğla (0,9 m)
@@ -38,6 +38,6 @@ export function gcMalzeme() {
     gcTas: isle(Y({ map: gz }), "tas", { uv: [4, 4], guc: 0.85, kabart: 1.2, doy: 0.12, buyut: 0.6 }), gcTugla: isle(Y({ map: gz }), "puruzlu", { uv: [4, 4], guc: 0.5, kabart: 0.6, doy: 0.1 }), gcMermer: isle(Y({ map: gz, roughness: 0.6 }), "puruzlu", { uv: [4, 4], guc: 0.3, kabart: 0.3, doy: 0.05 }),
     gcHasir: Y({ map: doku(hasir()) }), gcAltigen: Y({ map: doku(altigen()) }), gcMoloz: isle(Y({ map: doku(moloz()) }), "tas", { uv: [3, 3], guc: 0.6, kabart: 0.9, doy: 0.1 }), gcNane: isle(Y({ map: doku(nane()) }), "siva", { uv: [4, 4], guc: 0.35, kabart: 0.5, doy: 0.05 }), gcBeton: Y({ map: doku(beton()) }), gcSingil: Y({ map: doku(singil()), roughness: 0.85 }), gcLambri: Y({ map: doku(lambri()) }), gcHali: Y({ map: doku(halic()), roughness: 1 }),
     gcKara: Y({ color: "#0d0e10", roughness: 0.22 }), gcDemir: Y({ color: "#3d2a24", roughness: 0.6, metalness: 0.35 }), gcAhsap: Y({ color: "#8d5a2a", roughness: 0.55 }), gcDuz: Y({ roughness: 0.7 }), gcOt: Y({ roughness: 0.9 }),
-    icGcSiva: ic({ map: doku(sivaI()), roughness: 0.95 }), icGcYer: ic({ map: doku(beton()), roughness: 0.7 }), icGcSanduka: ic({ roughness: 0.42 }), icGcAhsap: ic({ color: "#a5673a", roughness: 0.5 }), icGcMermer: ic({ map: gz, color: "#c3c3c1", roughness: 0.6 }), icGcDemir: ic({ color: "#6d6f72", roughness: 0.6, metalness: 0.3 }), icGcGun: ic({ color: "#ffffff", emissive: "#f1f5fb", emissiveIntensity: 1.25 }), icGcKumas: ic({ color: "#155a49", roughness: 0.45 }), icGcDuz: ic({ roughness: 0.6 }), icGcKure: ic({ color: "#fff6e4", emissive: "#ffe6bd", emissiveIntensity: 1.6 })
+    icGcSiva: ic({ map: doku(sivaI()), roughness: 0.95 }), icGcYer: ic({ map: doku(beton()), roughness: 0.7 }), icGcSanduka: ic({ roughness: 0.72 }), icGcAhsap: ic({ color: "#8f6040", roughness: 0.5 }), icGcMermer: ic({ map: gz, color: "#c3c3c1", roughness: 0.6 }), icGcDemir: ic({ color: "#6d6f72", roughness: 0.6, metalness: 0.3 }), icGcGun: ic({ color: "#ffffff", emissive: "#f1f5fb", emissiveIntensity: 1.25 }), icGcKumas: ic({ color: "#1f5548", roughness: 0.45 }), icGcDuz: ic({ roughness: 0.6 }), icGcKure: ic({ color: "#fff6e4", emissive: "#ffe6bd", emissiveIntensity: 1.6 })
   });
 }

@@ -19,6 +19,9 @@ import { camiCiz, CK } from "./mihrimah-turbe-cami.js";
 import { R as MR } from "./mihrimah-turbe-doku.js";
 import { ieIc, ieCanli, HF, KX } from "./ibrahim-edhem-ic.js";
 import { ieMalzeme, R } from "./ibrahim-edhem-doku.js";
+import { yasli } from "./bulut-c-yas.js";
+// Fotoğraftaki koyu, kirli küfeki ve kurşun
+const YAS = { ieTas: { tane: 0.4, liken: 0.42, iz: 0.5, ton: [0.8, 0.8, 0.76], lk: [0.16, 0.155, 0.12] }, ieDuz: { tane: 0.35, liken: 0.35, iz: 0.42, ton: [0.84, 0.84, 0.81], lk: [0.17, 0.165, 0.13] }, ieHarc: { tane: 0.4, liken: 0.4, iz: 0.3, ton: [0.84, 0.84, 0.8], lk: [0.16, 0.16, 0.12] }, ieKursun: { tane: 0.35, liken: 0.35, iz: 0.4, ton: [0.82, 0.82, 0.83], lk: [0.13, 0.13, 0.12] } };
 
 const T_kapi = [kar(R.silme, 0.92), kar(R.silme, 0.8)], KR = { ...MR, camiTas: MR.camiTas.map((c) => kar(c, 0.6)), harc: kar(MR.harc, 0.7), sutun: kar(MR.sutun, 0.7), petek: kar(MR.petek, 0.75), silme: kar(MR.silme, 0.62), kursun: kar(MR.kursun, 0.82), siva: kar(MR.siva, 0.8), tas: MR.tas.map(([r, g, b]) => [r * 0.62, g * 0.57, b * 0.5]) };
 const AZ = 47, WY = 3.6, F = 1.6, B0 = -5.21, ZK = 1.14, ZS = 5.82, ZC = 6.5, MO = [-7.31, 7.46], ma = 10.44, mb = -0.26; // yönü, yarı en, ön ve arka yüz, kaide ve duvar üstü, saçak üstü; yandaki türbenin noktası ve yerel kayması
@@ -26,7 +29,7 @@ export function ibrahimEdhem(S) {
   const X = eksen(S, [0, 0], AZ, [18, 17], 0.06), { ab, W, P, g } = X, cep = !!S.cep, X2 = eksen(S, MO, AZ, [18, 18], g - S.ham(...MO) - 0.02), mt = (L) => X2.pol(L);
   S.v = { ...S.v, minare: S.v.minare.filter(([x, y]) => { const [a, b] = X2.ab(x, y); return !(a > -20 && a < 0 && b < -8 && b > -48); }) }; // caminin iki minaresi aşağıda çizilir
   const o = sahneO(S, X, {
-    X, yari: 7.6, tepe: 11.4, vakit: "sabah", icKat: g, icMerkez: P(0, -1.8), icMalzeme: () => ieMalzeme(S.cep), icCanli: (K, sahne) => ieCanli(o, S, K, sahne), yama: { m: P(-1, 3), y: 19 }, hedefKay: P(-0.3, 1.0), bakisAyar: { u: -0.42, e: 0.055, d: 14.5, dik: { s: -0.3, e: 0.1, d: 23 } }, yayDar: [-8, 8],
+    X, yari: 7.6, tepe: 11.4, vakit: "sabah", icKat: g, icMerkez: P(0, -1.8), icMalzeme: () => yasli(ieMalzeme(S.cep), YAS), icCanli: (K, sahne) => ieCanli(o, S, K, sahne), yama: { m: P(-1, 3), y: 19 }, hedefKay: P(-0.3, 1.0), bakisAyar: { u: -0.42, e: 0.055, d: 14.5, dik: { s: -0.3, e: 0.1, d: 23 } }, yayDar: [-8, 8],
     yer: (x, y, h) => { const [a, b] = X2.ab(x, y), d = Math.hypot(Math.max(0, -38 - a, a - 15), Math.max(0, -53 - b, b - 19)); return g - 0.05 + (h - g + 0.05) * yum(0, 12, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -11 && a < 7 && b > -6 && b < 13) return false; return undefined; }, dolu: [X.pol([[-WY - 0.2, B0], [WY + 0.2, B0], [WY + 0.2, F + 0.2], [-WY - 0.2, F + 0.2]]), mt([[-4.05, -5.2], [3.95, -5.2], [3.95, 4.15], [2.25, 7.85], [-4.05, 7.85]]), mt(CK), X.pol([[4.2, 2.8], [5.9, 8.8], [6.5, 8.6], [4.8, 2.6]])],
     sil: (b) => { const [a, c] = X2.ab(...b.m), [p, q] = ab(...b.m); return (a > -22 && a < -4 && c < -18 && c > -34) || (Math.abs(p) < 4 && q > -5 && q < 4) || (a > -4.5 && a < 4.4 && c > -5 && c < 8); },

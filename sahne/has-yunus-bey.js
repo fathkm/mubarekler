@@ -12,11 +12,15 @@ import { tuval } from "./dokular.js";
 import { renk } from "./yapi.js";
 import { eskit } from "./bursa-ortak.js";
 import { siraOr, eMalzeme, levhaM, doseme, izSer, saydam, asinmaT, parkeT, yerM } from "./bulut-e-ortak.js";
+import { yasli } from "./bulut-c-yas.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { hybTas: { tane: 0.4, liken: 0.28, iz: 0.4, ton: [1.04, 1.03, 1], lk: [0.33, 0.32, 0.28] }, hybDuz: { tane: 0.35, liken: 0.2, iz: 0.35, lk: [0.33, 0.32, 0.28] }, hybMermer: { tane: 0.35, liken: 0.2, iz: 0.3, lk: [0.33, 0.32, 0.28] } };
 
 const AZ = 353, L = 4.23, HU = 3.82, HO = 4.1; // cephe eni, saçak altı, oluk
 const BANT = [0.27, 0.61, 0.95, 1.33, 1.62, 1.97, 2.3, 2.66, 2.99, 3.27, 3.61], BB = 0.135; // tuğla kuşaklarının alt kotları ve yüksekliği
 const R = {
-  tas: T_(["#fdeed6", "#f6e6cd", "#fff4de", "#ecdcc4", "#f8e7cb"]).map((c) => kar(c, 1.28)), harc: renk("#cfc0a8"), tugla: T_(["#a85c4a", "#9a5140", "#b46a56", "#8a493a"]), tuglaK: T_(["#6d3329", "#5c2b24", "#7a3c30"]), demir: renk("#2d5a3f"), kapi: renk("#335a42"), beyaz: renk("#fbf0dc"), siva: renk("#d8cbb6"), gri: renk("#a9a698"), kafe: renk("#f0e6d5"),
+  tas: T_(["#fdeed6", "#f6e6cd", "#fff4de", "#ecdcc4", "#f8e7cb"]).map((c) => kar(c, 1.28)), harc: renk("#cfc0a8"), tugla: T_(["#b0705f", "#a36453", "#bb7f6e", "#955a4b"]), tuglaK: T_(["#6d3329", "#5c2b24", "#7a3c30"]), demir: renk("#2d5a3f"), kapi: renk("#335a42"), beyaz: renk("#fbf0dc"), siva: renk("#d8cbb6"), gri: renk("#a9a698"), kafe: renk("#f0e6d5"),
   turuncu: renk("#c4552f"), ahsap: renk("#a06a48"), ahsapK: renk("#6a4c38"), boru: renk("#8c9187"), boruB: renk("#dfdacd"), tabela: renk("#4d4a3a"), saksi: renk("#e3d9c6"), set: T_(["#c9bda6", "#bbae97", "#d4c9b3", "#ada18c"]), setH: renk("#a89b86"), cicek: T_(["#a9c4de", "#c8d3ea", "#e7dfe6", "#d8bcd3", "#8fb2d6", "#f0ece4"]), camgobegi: T_(["#5cb6cc", "#7cc6d6", "#a8d2dc", "#c9c7e2"]), yaprak: T_(["#5f7a3f", "#6f8a48"])
 };
 const levhaT = (w, h, satir, boy) => { const [c, x] = tuval(w, h); x.fillStyle = "#d9d3c8"; x.fillRect(0, 0, w, h); eskit(c, x, 77, 0.12); x.fillStyle = "#2b2926"; x.textAlign = "center"; x.textBaseline = "middle"; satir.forEach((t, i) => { if (!t) return; x.font = `600 ${boy}px "DejaVu Sans", Verdana, sans-serif`; x.fillText(t, w / 2, (h * (i + 1)) / (satir.length + 1), w * 0.88); }); x.fillStyle = "#6d675e"; for (const [a, b] of [[18, 18], [w - 18, 18], [18, h - 18], [w - 18, h - 18]]) { x.beginPath(); x.arc(a, b, 6, 0, 7); x.fill(); } return c; };
@@ -25,7 +29,7 @@ const hyMalzeme = (cep) => eMalzeme("hyb", cep, 1952, (Y) => ({ hybYarik: saydam
 export function hasYunusBey(S) {
   const X = eksen(S, [2.4, 2.0], AZ, [10, 9], 0.06), { P, ab, W, g, hat, Q, n: n0, t: t0 } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 4.5, tepe: 5.2, icMalzeme: () => hyMalzeme(cep), icKat: g, merkez: P(2.1, -0.6), hedefKay: [n0[0] * 0.6, n0[1] * 0.6], bakisAyar: { u: -0.12, e: 0.02, d: 8.4, dik: { s: -0.05, e: 0.04, d: 11.5 } }, yayDar: [-8, 8], vakit: "ogle",
+    yari: 4.5, tepe: 5.2, icMalzeme: () => yasli(hyMalzeme(cep), YAS), icKat: g, merkez: P(2.1, -0.6), hedefKay: [n0[0] * 0.6, n0[1] * 0.6], bakisAyar: { u: -0.12, e: 0.02, d: 8.4, dik: { s: -0.05, e: 0.04, d: 11.5 } }, yayDar: [-8, 8], vakit: "ogle",
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b < 1.75 && b > -8 && a > -5 && a < 8) return a > 3.25 && a < 4.1 && b > 0.35; if (b >= 1.75 && b < 11 && a > -7 && a < 9) return true; return undefined; },
     dolu: [Q(-0.6, L, -5.5, 0), Q(-0.6, 2.95, 1.5, 1.8)], sil: (b) => { const [a, c] = ab(...b.m); return a > -5 && a < 8.5 && c > -6 && c < 2; },
     alan: [["tasZ", Q(-7, 9, 0, 9)]], yuru: [...P(0.5, 6), ...P(3.5, 2.6)]
