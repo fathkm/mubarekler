@@ -12,10 +12,11 @@ import { cimen } from "./bulut-a-hazire.js";
 import { cokgenOrgu } from "./bulut-a-orgu.js";
 import { arac, u4 } from "./bulut-a-ege.js";
 import { alMalzeme, ON, YAN } from "./alihan-dede-doku.js";
+import { komsuYapi, direk } from "./bulut-a-cevre.js";
 
 const R = {
   tas: T_(["#7a6552", "#6a5646", "#8b765f", "#5f5044", "#84694f", "#958470"]), har: renk("#6d5a48"), kir: T_(["#a5634a", "#92533f", "#b57654", "#7d4a3c", "#a87f62"]), ahs: renk("#4a3a30"), ahs2: T_(["#5b4a40", "#4c3d35", "#675548", "#54443b"]), bet: renk("#a59c86"), beyaz: renk("#d6d0c1"), koy: renk("#14100d"), dem: renk("#8fa59b"), sari: renk("#a99a6c"),
-  mavi: renk("#73869c"), pembe: renk("#94777a"), kal: T_(["#98917f", "#8c8574", "#a29a88", "#837c6c"]), kd: renk("#716a5b"), top: renk("#8c7a5e"), ot: T_(["#8a8a4c", "#6f7f3c"]), al: renk("#93453b"), tamb: renk("#8a6248"), kasa: renk("#d9d4c8")
+  mavi: renk("#73869c"), pembe: renk("#94777a"), kal: T_(["#8f8f8c", "#838381", "#9a9a96", "#787876"]), kd: renk("#62625f"), top: renk("#8c7a5e"), ot: T_(["#8a8a4c", "#6f7f3c"]), al: renk("#93453b"), tamb: renk("#8a6248"), kasa: renk("#d9d4c8")
 };
 const CX = 0.77, CY = 0.24, D = 4.49, W = 6.78, HT = 4.8, A0 = -7.5, A1 = 11.5, B0 = -21, B1 = 9;
 const zz = (a, b) => 0.028 * Math.max(-3, Math.min(8, a)) + (b > 0 ? 0.045 * Math.min(8, b) : b > -4.73 ? 0.088 * b : -0.416 + 0.17 * (Math.max(-13, b) + 4.73));
@@ -23,10 +24,10 @@ const zz = (a, b) => 0.028 * Math.max(-3, Math.min(8, a)) + (b > 0 ? 0.045 * Mat
 export function alihanDede(S) {
   const X = eksen(S, [-15.3, -3.05], 153, [W / 2, D / 2], 0.1), { P, ab, W: V, g, hat, pol } = X, cep = !!S.cep, CC = [3, -2.3], ev = (a, b, k = 0) => a > -CX - k && a < W + k && b > -CY - D - k && b < k, alan = (a, b, k = 0) => a > A0 - k && a < A1 + k && b > B0 - k && b < B1 + k;
   const o = sahneO(S, X, {
-    merkez: P(...CC), yari: 5.5, tepe: 8.2, alttan: 1, vakit: "ogle", icMalzeme: () => alMalzeme(S.cep), hedefKay: P(2.6, -1.6).map((v, i) => v - P(...CC)[i]), bakisAyar: { u: -0.72, e: 0.05, d: 11.6, dik: { s: -0.72, e: 0.06, d: 15 } }, yayDar: [-2, 2], yama: { m: P(2, -5), y: 36 },
+    merkez: P(...CC), yari: 5.5, tepe: 8.2, alttan: 1, vakit: "ogle", icMalzeme: () => alMalzeme(S.cep), hedefKay: P(1.0, -1.6).map((v, i) => v - P(...CC)[i]), bakisAyar: { u: -0.6, e: 0.05, d: 13, dik: { s: -0.72, e: 0.06, d: 15 } }, yayDar: [-2, 2], yama: { m: P(2, -5), y: 36 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.max(A0 - a, a - A1, B0 - b, b - B1), z = g + zz(a, b) - (d < 0.3 ? 0.12 : 0); return z + (h - z) * yum(0.3, 6, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (ev(a, b, 0.35) || (a > -CX - 0.3 && b < -4)) return false; return alan(a, b) ? true : undefined; },
-    dolu: [pol([[-CX, -CY], [0, 0], [W, 0], [W, -CY - D], [-CX, -CY - D]]), pol([[-CX, -4.8], [4, -4.8], [4, -20], [-CX, -20]])], sil: (q) => { const [a, b] = ab(...q.m); return alan(a, b, 1) || (a < -2 && a > -16 && b > 3 && b < 19) || (a > -4 && a < 9 && b > 3 && b < 13); }, alan: [["zemin", pol([[A0, B1], [A1, B1], [A1, B0], [A0, B0]])]], agac: [], yuru: [...P(-3, 4), ...P(4, 3)]
+    dolu: [pol([[-CX, -CY], [0, 0], [W, 0], [W, -CY - D], [-CX, -CY - D]]), pol([[-CX, -4.8], [4, -4.8], [4, -20], [-CX, -20]])], sil: (q) => { const [a, b] = ab(...q.m); return alan(a, b, 1) || (a < -2 && a > -16 && b > 3 && b < 19) || (a > -4 && a < 9 && b > 3 && b < 13) || (a < -6 && a > -20 && b > -16 && b < 8); }, alan: [["zemin", pol([[A0, B1], [A1, B1], [A1, B0], [A0, B0]])]], agac: [], yuru: [...P(-3, 4), ...P(4, 3)]
   });
   o.ziyaret = () => [
     { yol: [V(-4.4, 7.2, 1.75), V(-3.2, 5.9, 1.75)], bak: V(1.8, -0.6, 2.7), ad: "Köşedeki eski yapı", yazi: "Tire’de, Yeni Cami’nin güneyindeki sokak köşesindeyiz. Bu iki katlı yapı eski bir zaviyedir; Alihan Dede’nin türbesi alt katındadır." },
@@ -79,6 +80,9 @@ export function alihanDede(S) {
     Q.ortu("Harc", A0, A1, B0, B1, 0.5, (a, b, u) => (!u && a > -CX + 0.4 && a < W - 0.4 && b < -0.6 && b > -4.4 ? null : [zz(a, b) - 0.012, yol(a, b) ? R.kd : R.top]), 2);
     cimen(S, "alYap", V, cep ? 150 : 500, (k) => (k() < 0.7 ? [k() * W, 0.04 + k() * 0.12] : [-CX - 0.05 - k() * 0.1, -k() * 4.6]), r, R.ot, [0.03, 0.14], zz); cimen(S, "alYap", V, cep ? 400 : 1400, (k) => [W + 0.3 + k() * 4, -1 - k() * 14], r, R.ot, [0.08, 0.3], zz);
   }
-  o.yap = () => { const ic = (x, y) => alan(...ab(x, y)); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); cephe(); komsu(); zemin(); };
+  o.yap = () => { const ic = (x, y) => alan(...ab(x, y)); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); cephe(); komsu(); zemin();
+    // Sokağın karşı yanındaki iki katlı koyu yeşil ev ile ardındaki kahverengi ev: fotoğrafta yalnız sokağa bakan yüzleri görünür, gerisi yaklaşık
+    const E = (Q, z, H, c, ek) => komsuYapi(S, (p, q) => { const M = hat(p, q); return Object.assign((u, h, d) => M(u, h + z, d), { l: M.l }); }, Q, H, { c: renk(c), kat: [0.9, 3.7], pen: [0.85, 1.35], ara: 2.3, cati: renk("#8a5a47"), h0: -1.5, ...ek });
+    E([[-7.9, 3.2], [-7.9, -5.4], [-15, -5.4], [-15, 3.2]], -0.3, 6.2, "#456b58", { cer: renk("#c9cdbf"), silme: [3.0] }); E([[-7.7, -5.6], [-7.7, -13], [-14, -13], [-14, -5.6]], -1.5, 5.8, "#8a6255", { cer: renk("#d8d0c2"), silme: [3.0] }); direk(S, V, -3.1, -9.5, { H: 6.5, q: 0.05, L: 0.6, h0: zz(-3.1, -9.5), c: renk("#9aa0a2") }); };
   return o;
 }

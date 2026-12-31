@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki tek fotoğraf (Mkurtel). Kamera iki yüzün pencere, saçak ve köşe noktalarından çözüldü (kalan hata çoğu noktada 7 pikselin altında, 1920 genişlikte); ölçek göz yüksekliğinin 1,6 m olduğu varsayımına dayanır.
 // Tahminler: yapının haritadaki yeri ve yönü (haritada sokak çizgisi yok; kaydın noktası, arkadaki büyük binanın girintisine denk geldiği için yapı o girintiye, sokak yüzü batı-güneybatıya bakacak biçimde kondu), görünmeyen arka ve sol yüz. Tabela, klima, çanak anten ve yandaki dairenin levhası çizilmedi. İçinin fotoğrafı yok: içi yapılmadı.
 // Yerel eksen: (0, 0) yapının sokak köşesi; a sokak yüzüne bakanın sağına, b dışarı.
+import { cevreEkle, yama } from "./bulut-d-cevre.js";
 import { ayikla } from "./fatma-hanim-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, aralikAc, profil } from "./cimcime-ortak.js";
@@ -103,5 +104,7 @@ export function zeytinBaba(S) {
     for (const [a, b, q] of [[-7.4, -L2 - 0.0, 0.2], [-3.3, -L2 - 0.1, 0.15]]) govde(S, "zbAhsap", [...P(a, b), g], 9.5, q, r, R.kabuk); calilik(S, "zb", P(-5.2, -L2 + 0.1), g + 2.2, { R: 0.75, H: 5.6, n: 5200, L: R.servi, r, boy: 0.06, sivri: 0.1, koyu: 0.35 });
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a < 12 && b > -17 && b < 12 && a > -20; }; aralikAc(S, o, bos); bosalt(S, o, [[-20, 12, -17, 12]]); ayikla(S, o, (x, y) => !bos(x, y)); duvarlar(); sacak(); giris(); yer(); arka(); };
+  // Kaldırımsız dar sokak: asfalt duvarın kırmızımsı eşiğine kadar gelir
+  cevreEkle(S, o, () => { yama(S, "dcAsfalt", [P(-16, 0.5), P(9, 0.5), P(9, 11), P(-16, 11)], (x, y) => (ab(x, y)[1] < 4.1 ? g + 0.024 : Math.max(g + 0.024, S.h(x, y) + 0.03)), "#5c5d61"); const M = [P(-16, 0.38), P(0.45, 0.38)], u = [M[1][0] - M[0][0], M[1][1] - M[0][1]], l = Math.hypot(...u); for (let k = 0; k < l; k += 0.8) S.kutu("duz", [M[0][0] + (u[0] * (k + 0.4)) / l, M[0][1] + (u[1] * (k + 0.4)) / l], [u[0] / l, u[1] / l], g - 0.1, 0.785, 0.26, 0.19, [0.36, 0.22, 0.18], 0.8); });
   return o;
 }

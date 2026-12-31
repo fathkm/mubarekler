@@ -15,6 +15,7 @@ import { cali } from "./vezir-ortak.js";
 import { yonV } from "./dort-turbe-ortak.js";
 import { zykMalzeme, R } from "./zeynep-kamil-doku.js";
 import { icKur, zykCanli } from "./zeynep-kamil-ic.js";
+import { sokakK, agacKoy, caliKoy } from "./cevre-k.js";
 
 export const C = [1.2, 1.0], AZ = 128.5, A = 3.25, F = 0.76, PW = 0.58, P0 = 1.66, P1 = 3.86, KW = 0.58, KH = 2.7; // merkez, ön yüz yönü, yarım en, iç döşeme, pencere ve kapı ölçüleri
 const CUT = 0.9, ea = yonV(AZ), eb = yonV(AZ - 90);
@@ -31,7 +32,7 @@ export function zeynepKamil(S) {
     serbest: (x, y) => { const [a, b] = ic(x, y), m = Math.max(Math.abs(a), Math.abs(b), (Math.abs(a) + Math.abs(b)) * 0.7071); if (m < 2.4) return !(b < 0.95 && Math.abs(a) < 1.9); if (b > 2.4 && b < 5 && Math.abs(a) < 0.4) return true; if (Math.max(Math.abs(a), Math.abs(b)) < 3.5) return false; return undefined; },
     dolu: [POL], sil: (b) => { const [a, q] = ic(...b.m); return Math.hypot(a, q) < 6 || b.p.some(([x, y]) => { const [u, v] = ic(x, y); return Math.abs(u) < 4 && Math.abs(v) < 4; }); },
     alan: [["cim", [Q(5.4, -14), Q(14, -14), Q(14, 14), Q(5.4, 14)]], ["cim", [Q(-14, -14), Q(3, -14), Q(3, -6.6), Q(-14, -6.6)]], ["tasZ", [Q(-6, -6.4), Q(5.2, -6.4), Q(5.2, 7), Q(-6, 7)]]],
-    agac: [["cam", ...Q(2.2, -9.4), 1.15], ["cinar", ...Q(5.6, 9.2), 0.85], ["cinar", ...Q(-7.6, -8.4), 1], ["cam", ...Q(-8.4, 7.6), 0.95], ["cinar", ...Q(-10.4, 0.6), 1.0], ["cinar", ...Q(1.2, -13.5), 1.1], ["cam", ...Q(-12.8, -4.2), 1.1], ["cinar", ...Q(-12.6, 7.4), 1.05], ["cinar", ...Q(10.4, 11.4), 1.0], ["cam", ...Q(-3.4, 12.6), 1.1], ["cinar", ...Q(-4.6, -13), 0.95]], yuru: [...Q(9.6, -2.4), ...C]
+    agac: [["cinar", ...Q(5.6, 9.2), 0.85], ["cinar", ...Q(-7.6, -8.4), 1], ["cam", ...Q(-8.4, 7.6), 0.95], ["cinar", ...Q(-10.4, 0.6), 1.0], ["cinar", ...Q(1.2, -13.5), 1.1], ["cam", ...Q(-12.8, -4.2), 1.1], ["cinar", ...Q(-12.6, 7.4), 1.05], ["cinar", ...Q(10.4, 11.4), 1.0], ["cam", ...Q(-3.4, 12.6), 1.1], ["cinar", ...Q(-4.6, -13), 0.95]], yuru: [...Q(9.6, -2.4), ...C]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis = { u: yonV(AZ + 14), e: 0.05, d: dikey ? 21 : 14.6 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -91,6 +92,12 @@ export function zeynepKamil(S) {
     for (let i = 0; i < 6; i++) top(5.85 + (i % 2) * 0.12, 1.5 + i * 0.68, 0.42, 0.62 + (i % 3) * 0.08); top(5.9, -5.3, 0.55, 1.15, 460); for (let i = 0; i < 8; i++) top(-5.2 + i * 1.3, -7.25, 0.5, 0.65 + (i % 3) * 0.12, 300); for (const [a, b, h] of [[7.4, 6.2, 1.6], [8.6, 7.6, 1.2], [6.9, 7.9, 1.9]]) top(a, b, 0.75, h, 560);
     for (let i = 0; i < (cep ? 160 : 1100); i++) { const p = r() < 0.6 ? Q(5.6 + r() * 8, -9 + r() * 18) : Q(-10 + r() * 14, -6.8 - r() * 5); ot(Y("Ot"), [...p, z(p)], 0.04 + r() ** 2 * 0.12, r, R.ot, 5); }
   }
-  o.yap = () => { const bos = (x, y) => Math.hypot(x - C[0], y - C[1]) < 11.5; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); govde(); bahce(); icKur(S, o, T); };
+  // Yol kıyısındaki sarmaşık ve çalı öbekleri, dökülmüş yapraklar, siyah lamba direği, soldaki iri sedir
+  function cevre() {
+    const A2 = sokakK(S, 71); agacKoy(S, [["cam", Q(1.6, -9.6), 1.0, "ladin"], ["cinar", Q(6.4, 6.6), 0.8, "ihlamur"], ["cinar", Q(-1.4, 11.2), 1.35, "ihlamur"]]);
+    caliKoy(S, [[Q(6.0, -3.4), 0.42], [Q(6.4, 5.1), 0.75], [Q(7.3, 4.6), 0.6], [Q(6.2, 0.2), 0.34], [Q(6.3, 1.0), 0.36], [Q(6.1, 1.9), 0.38], [Q(6.35, 2.8), 0.4], [Q(6.15, 3.7), 0.45]]);
+    A2.direk(Q(6.9, 5.0), 3.9, { k: 0, c: "#17191a", R: 0.06 }); A2.yaprak(Q, 520, (q) => [5.5 + q() * 6, -7 + q() * 15], ["#8a5a30", "#a4713c", "#6e4a2a", "#b98c4c"], { boy: 0.1 }); A2.yaprak(Q, 90, (q) => [3.6 + q() * 1.7, -6 + q() * 12], ["#8a5a30", "#a4713c", "#6e4a2a"], { boy: 0.08, z: g + 0.01 });
+  }
+  o.yap = () => { const bos = (x, y) => Math.hypot(x - C[0], y - C[1]) < 11.5; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); govde(); bahce(); cevre(); icKur(S, o, T); };
   return o;
 }

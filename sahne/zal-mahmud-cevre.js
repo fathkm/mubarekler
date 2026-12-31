@@ -6,6 +6,7 @@ import { yum, dortN, kemerN, sarma } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { ot } from "./uc-kumbetler-orgu.js";
 import { P2, UV, KUR, KURK, DEM, kar, ters, kemerY, yayY, cerceve, boru, izgara, sove, kursunKubbe, kasa, minareYap, cubuk, yuz, sekilN, ag, ofset, renk, B } from "./barok-ortak.js";
+import { sokakK, caliKoy } from "./cevre-k.js";
 
 const YAP = ["#3f5c30", "#55753d", "#33502a", "#6a8848"].map(renk), TAS = renk("#f3ecdf"), GRI = renk("#ddd4c4"), KOY = renk("#a89d8c"), MER = renk("#ecebe6"), PEM = renk("#dcae96"), KL = renk("#3a3f43"), YES = [renk("#5b7a38"), renk("#7d9850"), renk("#466529")], UK = 4.7, HZ = 1.03; // üst avlu, hazire seti
 const CA = [-4.7, 24.3, 15.7, 41.4], CO = [4.8, 28.55]; // cami sınırı, kubbe ekseni
@@ -21,7 +22,7 @@ zaCevre.hazirla = (S, o) => {
   o.sil = (b) => /Zal Mah|Şah Sultan/i.test(b.ad || "") || Math.hypot(b.m[0], b.m[1]) < 6 || Math.hypot(b.m[0] + 1, b.m[1] + 14.6) < 3;
   const d = o.dolu; d.push(cok([[CA[0], CA[2]], [CA[1], CA[2]], [CA[1], CA[3]], [CA[0], CA[3]]]), ccw(UM.map((q) => P(...q))), ccw(AM.map((q) => P(...q))));
   o.alan.push(["toprak", cok([[-16, -6.2], [-4.4, -11.8], [19.4, -23.4], [19.4, -15.6], [29.8, -15.6], [29.8, 6], [24.2, 9], [20.5, 9.6], [-16, 12]])], ["kaldirimZ", cok([[4, -4.6], [4, 4.6], [8.2, 4.8], [11.8, 7.3], [20.5, 9.3], [24.2, 8.7], [29.6, 5.7], [29.6, -15.4], [19.5, -15.6], [19.5, -23.6], [12.2, -20], [7.4, -17.6], [4.2, -16], [6.8, -13.4], [7.7, -5.4]])], ["kaldirimZ", cok([[-34, 2.6], [-17.2, -7], [-4.8, -12.8], [19.2, -24.6], [39, -30], [42, -44], [22, -31], [-4, -17.4], [-34, -1.2]])]);
-  o.agac.push(["cinar", ...P(5.4, -9.7), 1.15], ["cinar", ...P(-2.6, -10.2), 0.8], ["cinar", ...P(17.6, 6.0), 1.05], ["cinar", ...P(14, 11.9), 0.7], ["cinar", ...P(6.28, -19.06), 1.0], ["cinar", ...P(-5.86, -13.16), 0.8], ["servi", ...P(-2.16, -14.6), 0.42], ["servi", ...P(24.6, -9.4), 0.5], ["servi", ...P(24.2, -2.2), 0.45], ["cinar", ...P(-9.4, 8.6), 0.85], ["cinar", ...P(-14, 3), 0.6], ["cinar", ...P(-24, -10), 0.9]);
+  o.agac.push(["cinar", ...P(5.4, -9.7), 1.5], ["cinar", ...P(-2.6, -10.2), 1.05], ["cinar", ...P(17.6, 6.0), 1.05], ["cinar", ...P(14, 11.9), 0.7], ["cinar", ...P(6.28, -19.06), 1.0], ["cinar", ...P(-5.86, -13.16), 0.8], ["servi", ...P(-2.16, -14.6), 0.42], ["servi", ...P(24.6, -9.4), 0.5], ["servi", ...P(24.2, -2.2), 0.45], ["cinar", ...P(-9.4, 8.6), 0.85], ["cinar", ...P(-14, 3), 0.6], ["cinar", ...P(-24, -10), 0.9]);
   const setD = ccw(HS), md = ccw(AM), dv = [[-4.7, 15.7], [24.3, 15.7], [24.3, 9.4], [27.9, 9.4], [27.9, 6.4], [30, 6.4]];
   o.cevreSerbest = (a, b) => { if (icinde(ofset(setD, 0.45), a, b) || icinde(ofset(md, 0.45), a, b)) return false; if (a > 22.8 && b > 6) return false; if (b > 9) return false; void dv; return undefined; };
 };
@@ -128,6 +129,9 @@ function kur(S, o) {
     const Y = S.b("blDuz"); for (let i = 0; i < (cep ? 60 : 160); i++) { const a = 10 + r() * 19, b = -15 + r() * 22; if (Math.abs(b) < 3 && a < 16) continue; if (Math.sin(a * 0.8) + Math.cos(b * 0.6 + a * 0.3) < -0.2) continue; ot(Y, W(a, b, 0), 0.07 + r() * 0.14, r, YES, 5); }
     // Dökülmüş çınar yaprakları
     for (let i = 0; i < (cep ? 120 : 340); i++) { const a = 9 + r() * 20, b = -15 + r() * 22, t = r() * P2, q = 0.05 + r() * 0.05, c = W(a, b, 0.055 + r() * 0.01), e = (k, s) => [c[0] + q * s * Math.cos(t + k), c[1] + q * s * Math.sin(t + k), c[2] + r() * 0.025]; Y.dort(e(0, 1), e(1.4, 0.7), e(3.14, 0.8), e(4.7, 0.7), UV, renk(["#a4642c", "#8a4f24", "#c08a3c", "#6e4322"][(r() * 4) | 0])); }
+    // Önündeki setin üstünde budanmış yuvarlak çalılar, kapı önünde biriken yapraklar
+    caliKoy(S, [[P(7.0, -7.4), 0.62], [P(6.4, -6.3), 0.5], [P(6.7, -8.5), 0.55], [P(6.6, 7.2), 0.7], [P(9.6, 8.4), 0.6]]);
+    sokakK(S, 51).yaprak(P, 420, (q) => (q() < 0.5 ? [8.0 + q() * 1.6, -5 + q() * 10] : [10 + q() * 7, -11 + q() * 12]), ["#a4642c", "#8a4f24", "#c08a3c", "#6e4322"], { boy: 0.15, z: Z + 0.055 });
     for (const [a, b] of [[22.5, -7.5], [16.8, 9.0]]) feneri(S, P(a, b)); void sarma; void HZ;
   }
 }

@@ -3,6 +3,7 @@
 // Kaynaktaki tarif caddeye bakan yüzde dörder pencere sayar; fotoğrafta üst üste üçer pencere görülür, fotoğrafa uyuldu.
 // Tahminler: arka ve kuzeybatı duvarı, yan duvarın alçak duvar ardında kalan altı, içerisi ve bahçedeki taşlar, komşu konağın ayrıntısı.
 // Yerel eksen: a yüze bakanın sağına (güneydoğu), b sokağa (güneybatı), h kaldırımdan.
+import { cevreEkle, lambaDirek, yama, serit as seritD, yesillik } from "./bulut-d-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI, aralikAc } from "./cimcime-ortak.js";
 import { cubuk } from "./hudayi.js";
@@ -90,5 +91,7 @@ export function caferPasa(S) {
     // İçerideki yazısız dikili taşlar: boyları ve yerleri yaklaşık
     for (let i = 0; i < 11; i++) { const a = AL + 1.6 + (i % 4) * 1.75 + r() * 0.4, b = BF - 2.0 - Math.floor(i / 4) * 2.0 - r() * 0.5, h = 0.8 + r() * 0.5, M = (u, y, z = 0) => W(a + u, b + z, y); pano(me, M, [[-0.17, 0], [0.17, 0], [0.19, h], [0, h + 0.17], [-0.19, h]], 0.04, sec(R.mezar)); yanlar(me, M, [[-0.17, 0], [-0.19, h], [0, h + 0.17], [0.19, h], [0.17, 0]], -0.04, 0.04, kar(R.mezar[1], 0.85)); pano(me, (u, y, z = 0) => M(-u, y, -z), [[-0.17, 0], [0.17, 0], [0.19, h], [0, h + 0.17], [-0.19, h]], 0.04, R.mezar[1]); } void cubuk; }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -18 && a < 17 && b > -13 && b < 18; }; aralikAc(S, o, bos); bosalt(S, o, [[-18, 15, -13, 14]]); duvarSil(S, (x, y) => { const [a, b] = ab(x, y); return a > -9.5 && a < 16 && b > -13 && b < 13; }); agacEkle(S, [["cam", ...bt(-0.6, 0.4), 0.95], ["cam", ...bt(1.4, -4.8), 1.0], ["ihlamur", ...bt(-2.6, 3.4), 0.62], ["ihlamur", ...bt(9.6, -3.4), 0.95], ["ihlamur", ...bt(10.4, -7.6), 1.0]]); onYuz(); yanYuz(); arka(); buyukKapi(); alcak(); kucukKapi(); konak(); cevre(); };
+  // Duvarın üstünden taşan koyu ağaç, caddenin asfaltı ile kırmızı şeridi, soldaki döküm lamba
+  cevreEkle(S, o, (q) => { for (const [a, d, h, R, H] of [[11.0, 1.6, 1.7, 1.9, 2.8], [10.0, 5.2, 1.5, 1.7, 2.6], [10.4, 0.2, 2.2, 1.9, 2.9]]) yesillik(S, bt(a, d), g + h, { R, H, n: 1300, K: ["#3f5228", "#526836", "#2f401d"], boy: 0.1 }, q); yama(S, "dcAsfalt", [bt(8.6, 12.2), bt(12.5, 12.2), bt(12.5, 15), bt(8.6, 15)], () => g + 0.02, "#a5483d"); seritD(S, bt(8.6, 12.1), bt(12.5, 12.1), () => g + 0.02, 0.14, "#e6e4dd"); lambaDirek(S, bt(0.6, 11.6), g, 4.6, X.n, { c: "#1f2422", kol: 0.45, q: 0.055 }); });
   return o;
 }

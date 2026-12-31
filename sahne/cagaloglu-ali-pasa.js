@@ -69,7 +69,7 @@ export function cagalogluAliPasa(S) {
   function zemin() {
     Q.ortu("Harc", -G1, G1, -G1, G1, 0.5, (a, b, u) => (!u && (Math.hypot(a, b) > G1 || icK(a, b, -0.4)) ? null : [zz(a, b), kar(R.top, 0.9 + 0.12 * Math.sin(a * 1.3 + b * 0.7))]), 2);
     const yol = (a, b) => Math.abs(a + 5.4 + 0.25 * (b - 6)) < 0.5 && b > -2; cimen(S, "caglYap", V, cep ? 7000 : 26000, (k) => { const t = k() * 2 * PI, d = Math.sqrt(k()) * G1, a = d * Math.sin(t), b = d * Math.cos(t); return icK(a, b, 0.05) || (yol(a, b) && k() < 0.8) ? null : [a, b]; }, r, R.ot, [0.08, 0.32], zz); cimen(S, "caglYap", V, cep ? 700 : 2600, (k) => { const t = k() * 2 * PI, d = AP + 0.2 + k() * 1.6, a = d * Math.sin(t) * 1.08, b = d * Math.cos(t) * 1.08; return icK(a, b, 0.08) ? null : [a, b]; }, r, R.yes, [0.1, 0.4], zz);
-    agacEkle(S, [["cinar", ...P(-9.6, 2.6), 1.15, "zeytin"], ["cinar", ...P(3.9, 7.4), 1.1, "zeytin"], ["cinar", ...P(8.4, 5.4), 1.25, "zeytin"], ["cinar", ...P(-8.2, -4.6), 1.2, "zeytin"], ["cinar", ...P(6.2, -6.4), 1.15, "zeytin"], ["cinar", ...P(-1.5, -9.2), 1.1, "zeytin"], ["cinar", ...P(10.4, -1.4), 1.05, "zeytin"]]);
+    agacEkle(S, [["cinar", ...P(-9.6, 2.6), 1.75, "zeytin"], ["cinar", ...P(4.4, 7.2), 1.5, "zeytin"], ["cinar", ...P(8.6, 4.6), 1.8, "zeytin"], ["cinar", ...P(-8.2, -4.6), 1.9, "zeytin"], ["cinar", ...P(6.2, -6.4), 1.9, "zeytin"], ["cinar", ...P(-1.5, -9.2), 1.9, "zeytin"], ["cinar", ...P(10.4, -1.4), 1.8, "zeytin"]]);
   }
   o.yap = () => { const ic = (x, y) => alan(...ab(x, y)); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[-G1, G1, -G1, G1]]); duvarlar(); zemin(); };
   return o;

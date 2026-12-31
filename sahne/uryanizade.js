@@ -2,6 +2,7 @@
 // Dayanak: Karakalem'in Commons'taki iki fotoğrafı. Kamera konumu, yandaki Siyavuş Paşa Türbesi'nin bu depoda çözülmüş ölçülerine dayanılarak bulundu; cephenin yeri, yönü ve bütün ölçüleri bu kameradan hesaplandı.
 // Tahminler: görünmeyen sol ve arka yüz (sağ yanın eşi, sade), kubbenin gövdesi (yalnız tepesi görünüyor), soldaki taş duvarla ahşap kulübenin boyu. İçinin fotoğrafı yok: içi yapılmadı. Karşıdaki sokak lambası bakışı kestiği için çizilmedi; duvardaki kâğıt levhalar da.
 // Yerel eksen: a cepheye bakanın sağına, b dışarı; (0, 0) türbenin ortası, 0 kotu avlu kapısının önü.
+import { cevreEkle, yama, yaprakLamba, yesillik } from "./bulut-d-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { ayikla } from "./fatma-hanim-ortak.js";
 import { sivF } from "./ahmed-gazi-becin-ortak.js";
@@ -24,7 +25,7 @@ export function uryanizade(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < E + 0.5 && Math.abs(b) < F + 0.5) return false; if (Math.hypot(x - SY[0], y - SY[1]) < 8.7) return false; return (a < -E && a > -9 && b < F + 0.4 && b > -3) || (a < 5 && a > -10 && b > 0 && b < 11) ? false : undefined; }, dolu: [X.pol([[-E - 0.2, -F], [E + 0.2, -F], [E + 0.2, F + 0.2], [-E - 0.2, F + 0.2]]), X.pol([[-9, F - 1.1], [-E, F - 1.1], [-E, F - 0.3], [-9, F - 0.3]]), Array.from({ length: 16 }, (_, i) => [SY[0] + 8.2 * Math.cos((i * PI) / 8), SY[1] + 8.2 * Math.sin((i * PI) / 8)]), [[-12.1, -5.4], [-6.6, -5.4], [-6.6, -4.1], [-12.1, -4.1]].map(([x, y]) => [SY[0] + x, SY[1] + y])],
     sil: (b) => { const [a, c] = ab(...b.m), [x, y] = [b.m[0] - SY[0], b.m[1] - SY[1]], z = Math.min(...b.p.map(([p, q]) => Math.hypot(p - SY[0], q - SY[1]))); return Math.hypot(a, c) < 5.5 || Math.hypot(x, y) < 7 || (x < 8 && x > -30 && y < -12 && z < 24); }, // karşı sıradaki yapı açılış bakışını kestiği için çizilmez
     alan: [["tasZ", [[2.0, -4.2], [6, -2.4], [17, -6], [17, -20], [-4, -20], [-1.5, -11]].map(([x, y]) => [x, y])], ["mermerZ", X.pol([[-9.5, F], [3.4, F], [3.8, 5.2], [4.2, 9.5], [-9.5, 9.5]])], ["cim", X.pol([[-9.5, 2.2], [-9.5, -9], [6, -9], [6, -3.6], [-3.2, -3.6], [-3.2, 2.2]])]],
-    agac: [["cinar", ...P(-6.5, -6.2), 1.45], ["cinar", ...P(-0.5, -9.5), 1.3], ["servi", ...P(4.6, -3.4), 0.62], ["cinar", ...P(-12, -1.5), 0.95]], yuru: [...P(8.5, 9), ...P(15, 7.5)]
+    agac: [["cinar", ...P(-6.5, -6.2), 1.95], ["cinar", ...P(-0.5, -9.5), 1.7], ["servi", ...P(4.6, -3.4), 0.62], ["cinar", ...P(-12, -1.5), 0.95]], yuru: [...P(8.5, 9), ...P(15, 7.5)]
   });
   const y0 = X.yer; o.yer = (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 10), Math.max(0, b - 10)); return y0(x, y, h) + (kot(a, b) - 0.02 - (b > 3 && b < 9.6 && a > -9.6 && a < 3.6 ? (a > 0 && b > 4 ? (a > 1 ? 0.3 : 0.22) : 0.08) : 0)) * (1 - yum(0, 7, d)) * (b > 3 || a < -2.5 ? 1 : 0); };
   o.ziyaret = () => [
@@ -99,5 +100,8 @@ export function uryanizade(S) {
     otlar(S, o, "ur", 90, (z) => { const a = -E + z() * 2 * E; return [a, F + 0.03 + z() * 0.05, rampa(a) + 0.02]; }, R.ot, { boy: [0.03, 0.11] });
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -11 && a < 27 && b > -9 && b < 17; }; aralikAc(S, o, bos); bosalt(S, o, [[-11, 27, -9, 17]]); ayikla(S, o, (x, y) => !bos(x, y)); cephe(); yanlarCiz(); cevre(); siyavusCiz(S, SY, g); };
-  void dik; return o;
+  void dik;
+  // Yapı ile kapı arasındaki yaprak başlıklı lamba, kapı önünün koyu parkesi, bahçe duvarından taşan yeşillik
+  cevreEkle(S, o, (q) => { yaprakLamba(S, P(3.95, 1.9), S.h(...P(3.95, 1.9)), 6.7); yama(S, "dcParke", [P(3.75, 9.6), P(13, 9.6), P(13, 2.6), P(3.75, 2.6)], (x, y) => S.h(x, y) + 0.03, "#8d8075"); for (const [a, h, R] of [[-8.4, 2.6, 0.9], [-6.9, 2.5, 0.8], [-5.4, 2.6, 0.75], [-4.2, 2.5, 0.6]]) yesillik(S, P(a, F - 1.0), g + h, { R, H: 1.1, n: 600, K: ["#5b7436", "#718a45", "#465c2b"] }, q); });
+  return o;
 }

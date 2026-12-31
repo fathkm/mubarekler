@@ -16,7 +16,7 @@ import { tuval } from "./dokular.js";
 import { renk } from "./yapi.js";
 import { aMalzeme, iz, agacEkle, parke, gurCali, surgunM, igneliAgac, dalBezeme } from "./bulut-a-ortak.js";
 
-const R = { siva: renk("#fff3e6"), mermer: T_(["#f0e2d2", "#e2d3c2", "#f8ebdc"]), kapi: renk("#17452f"), kapiA: renk("#1f5a3d"), ahsap: T_(["#5b4640", "#4d3b36"]), kiremit: T_(["#8c5341", "#7b483a", "#9b624e", "#6c4238"]), demir: renk("#1b1e1f"), yesil: renk("#1e5a40"), tas: T_(["#a89a87", "#978977", "#b6a894"]), parke: T_(["#a8998a", "#978979", "#b5a797"]), derz: renk("#544d46"), yaprak: T_(["#b98a35", "#c79d45", "#8f6a2c", "#a5782f"]), ot: T_(["#566f35", "#6f8843"]), cali: T_(["#5a7a45", "#719052", "#48653a"]), kabuk: renk("#4f4038"), mezar: T_(["#c4c0b6", "#b2ada2", "#d0ccc3"]) };
+const R = { siva: renk("#f3eef0"), mermer: T_(["#f0e2d2", "#e2d3c2", "#f8ebdc"]), kapi: renk("#17452f"), kapiA: renk("#1f5a3d"), ahsap: T_(["#5b4640", "#4d3b36"]), kiremit: T_(["#8c5341", "#7b483a", "#9b624e", "#6c4238"]), demir: renk("#1b1e1f"), yesil: renk("#1e5a40"), tas: T_(["#a89a87", "#978977", "#b6a894"]), parke: T_(["#8d857c", "#7d766e", "#9b938a"]), derz: renk("#544d46"), yaprak: T_(["#b98a35", "#c79d45", "#8f6a2c", "#a5782f"]), ot: T_(["#566f35", "#6f8843"]), cali: T_(["#5a7a45", "#719052", "#48653a"]), kabuk: renk("#4f4038"), mezar: T_(["#c4c0b6", "#b2ada2", "#d0ccc3"]) };
 const HW = 2.68, H = 3.28, TP = 4.38, D = 6.0;
 // Mermer yüzey: zemin, isteğe bağlı yapraklı dal
 const levT = (w, h, sat, th) => { const [c, x] = tuval(w, h); x.fillStyle = "#e3dcd6"; x.fillRect(0, 0, w, h); eskit(c, x, th, 0.14); if (sat) dalBezeme(x, ...sat, "rgba(92,82,74,.8)", "#f2ebe3"); return c; };
@@ -77,11 +77,11 @@ export function aliRizaEfendi(S) {
     // Güz yaprakları
     const y = Y("Yaprak"); for (let i = 0; i < (cep ? 160 : 850); i++) { const s = r(), a = s < 0.35 ? -3.4 + r() * 1.2 : -2.6 + r() * 9 * r(), b = s < 0.35 ? r() * 5 : 0.1 + r() ** 1.5 * 7, f = r() * 6.28, q = 0.02 + r() * 0.03, z = (a < -2.65 ? 0.06 : 0.008) + r() * 0.012, C = Math.cos(f) * q, D2 = Math.sin(f) * q; y.dort(V(a - C, b - D2, z), V(a - D2 * 0.6, b + C * 0.6, z + 0.008), V(a + C, b + D2, z), V(a + D2 * 0.6, b - C * 0.6, z + 0.004), [0, 0, 1, 0, 1, 1, 0, 1], kar(sec(R.yaprak), 0.7 + r() * 0.5)); } for (let i = 0; i < (cep ? 40 : 200); i++) ot(Y("Ot"), V(HW + 0.2 + r() * 3.4, -1.6 - r() * 5, 0.1), 0.1 + r() * 0.2, r, R.ot, 4);
     // Solda alçak dallı sedir (cepheyi kapatmasın diye biraz sola alındı), arkada koyu ağaçlar
-    igneliAgac(S, "ar", P(-3.45, 1.9), g, { H: 4.9, R: 1.2, alt: 0.4, n: 1100, boy: 0.6, r, L: R.cali, kabuk: R.kabuk }); igneliAgac(S, "ar", P(3.4, -8.5), g, { H: 12, R: 3.4, alt: 0.1, n: 3600, boy: 1.1, r, L: R.cali, kabuk: R.kabuk });
+    igneliAgac(S, "ar", P(-4.1, 1.2), g, { H: 9.5, R: 2.3, alt: 0.2, n: 2600, boy: 0.9, r, L: R.cali, kabuk: R.kabuk }); igneliAgac(S, "ar", P(3.4, -8.5), g, { H: 12, R: 3.4, alt: 0.1, n: 3600, boy: 1.1, r, L: R.cali, kabuk: R.kabuk });
     for (const [a, b, h, q, H2, n] of [[-5.2, -2.4, 0, 1.5, 3.2, 2600], [5.6, -6.4, 0, 1.6, 3.4, 2800], [3.9, -7.0, 0, 1.3, 3.2, 2000], [7.0, -4.6, 0, 1.4, 3.6, 2400], [3.4, -5.3, 0, 0.9, 2.0, 1300], [4.8, -5.2, 0, 0.9, 2.0, 1300]]) gurCali(S, "arYaprak", P(a, b), g + h, { R: q, H: H2, n, L: R.cali, r, boy: 0.13 });
   }
   o.yap = () => {
-    aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 7.5 && b > -9 && b < 9.5; }); bosalt(S, o, [[-7.5, 7.5, -9, 9.5]]); agacEkle(S, [["cinar", ...P(-5.5, -5.5), 1.25, "ihlamur"], ["cinar", ...P(6.2, -7.6), 1.05, "ihlamur"], ["cinar", ...P(8.4, -3.4), 0.95, "ihlamur"], ["cinar", ...P(0.5, -12), 1.35, "ihlamur"]]);
+    aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 7.5 && b > -9 && b < 9.5; }); bosalt(S, o, [[-7.5, 7.5, -9, 9.5]]); agacEkle(S, [["cinar", ...P(-5.5, -5.5), 1.25, "ihlamur"], ["cinar", ...P(5.4, -5.6), 1.2, "karacam"], ["cinar", ...P(8.4, -3.4), 1.25, "karacam"], ["cinar", ...P(0.5, -12), 1.35, "ihlamur"]]);
     cephe(); govde(); cevre();
   };
   return o;

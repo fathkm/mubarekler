@@ -26,7 +26,7 @@ export function gaziSiglaBey(S) {
   const X = eksen(S, C0, 240, [6, 8], 0), { P, ab, W: V, g, hat, pol } = X, cep = !!S.cep, kem = yayF(2.52, 2.7, 0.1, 0.16);
   const zz = (a, b) => 0.22 * yum(2, -4, a) - 0.3 * yum(-6, -12, b), icB = (a, b, p = 0) => Math.abs(a) < HW + p && b < 0.1 + p && b > -L - p;
   const o = sahneO(S, X, {
-    yari: 5.5, tepe: 7.4, alttan: 1, vakit: "ogle", icKat: g, hedefKay: P(0.3, -2).map((v, i) => v - C0[i]), bakisAyar: { u: 0.45, e: -0.02, d: 12, dik: { s: 0.42, e: 0.0, d: 16 } }, yayDar: [-2, 2], yama: { m: P(0, -3), y: 18 },
+    yari: 5.5, tepe: 7.4, alttan: 1, vakit: "ogle", icKat: g, hedefKay: P(0.3, -2).map((v, i) => v - C0[i]), bakisAyar: { u: 0.36, e: 0.01, d: 13.6, dik: { s: 0.42, e: 0.0, d: 16 } }, yayDar: [-2, 2], yama: { m: P(0, -3), y: 18 },
     icMalzeme: () => aMalzeme("gs", S.cep, 1307, () => ({ gsYap: Mt({ roughness: 0.85, side: 2 }), gsKabuk: Mt({ map: doku(kabukT(), { tam: true }), roughness: 1 }) })),
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 10), Math.max(0, -15 - b, b - 11)); return g - 0.03 + zz(a, b) + (h - g - zz(a, b) + 0.03) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); return icB(a, b, 0.35) ? Math.abs(a) < 2 && b > -EY + 0.3 : a > -9 && a < 9 && b > -13 && b < 11 ? true : undefined; }, dolu: [pol([[-HW, 0], [HW, 0], [HW, -L], [-HW, -L]])], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b + 5) < 9; }, alan: [["zemin", pol([[-15, 13], [13, 13], [13, -13.5], [-15, -13.5]])]], agac: [], yuru: [...P(2, 6), ...P(0, 3)]
@@ -76,7 +76,7 @@ export function gaziSiglaBey(S) {
     // Fıstık çamları: biri yan yüzün önünde eğik, ötekiler eyvanın solunda ve arkada
     A.cam([[-8.5, -1.6, -0.1, 0.42], [-8.4, -1.7, 0.8, 0.33], [-8.0, -2.5, 3.6, 0.28], [-7.6, -3.3, 6.2, 0.23], [-7.0, -4.2, 8.6, 0.14]], [[-7.6, -7.0, 8.4, 2.0], [-9.4, -3.8, 8.6, 2.1], [-5.4, -6.6, 9.4, 2.1], [-7.0, -3.4, 10.4, 2.4], [-4.8, -3.6, 9.4, 2.0], [-9.4, -6.6, 8.3, 1.8], [-6.6, -5.4, 10.8, 2.2]], { n: 260 });
     for (const [a, b, s, e] of [[-9.6, 4.4, 1.05, 0.7], [-7.6, 8.4, 0.95, -0.5], [-13.0, 1.0, 1.15, 0.6]]) A.cam([[a, b, -0.1, 0.36], [a + 0.1, b, 1.2, 0.27], [a + 0.3 * e, b - 0.2, 4 * s, 0.22], [a + e, b - 0.4, 7.6 * s, 0.12]], [[a + 0.4, b + 1.8, 7.3 * s, 2.0], [a + 2.4 * e + 0.6, b - 1.2, 7.8 * s, 2.1], [a - 1.6, b - 1.2, 7.6 * s, 2.0], [a + 1.0, b - 0.3, 9.4 * s, 2.3], [a - 0.9, b + 0.9, 8.9 * s, 2.0], [a + 2.6 * e, b + 0.8, 8.7 * s, 1.9]], { n: 260 });
-    agacEkle(S, [["zeytin", ...P(8.6, -9.6), 0.7, "zeytin"]]); A.dallan([10.6, 0.6, -0.1], [0.05, 0, 0.99], 3.0, 0.17, cep ? 4 : 5, renk("#8d857a"));
+    agacEkle(S, [["zeytin", ...P(8.6, -9.6), 0.7, "zeytin"], ["cinar", ...P(-9.5, -7), 1.4, "kizilcam"], ["cinar", ...P(-12, -2.5), 1.3, "kizilcam"], ["cinar", ...P(-4, -14.5), 1.25, "kizilcam"]]); A.dallan([10.6, 0.6, -0.1], [0.05, 0, 0.99], 3.0, 0.17, cep ? 4 : 5, renk("#8d857a"));
   }
   o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > -16 && a < 14 && b > -17 && b < 22; }; aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[-16, 14, -17, 22]]); yapi(); cevre(); };
   return o;

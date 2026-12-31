@@ -8,6 +8,7 @@ import { cubuk } from "./hudayi.js";
 import { rasgele } from "./dokular.js";
 import { yuzey, slMalzeme, slCanli, kanuniIc, hurremIc } from "./suleymaniye-ic.js";
 import { suleymaniyeCami, camiDolu, CAMI } from "./suleymaniye-cami.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const EP = [0.742, 0.671], EQ = [-0.671, 0.742], KAT = 0.75, C22 = Math.cos(Math.PI / 8), ks = "slTas", sm = "slMermer";
 const DS = renk("#bdb9b0"), mr = renk("#f3f1ea"), T2 = renk("#ebe6dc"), T3 = renk("#fffdf5"), GUL = renk("#b99888"), AH = renk("#5a2219"), KM = renk("#cfc4b6"), KM2 = renk("#bfb2a2"), GK = renk("#ecdfd0"), DMR = renk("#24272a");
@@ -66,7 +67,17 @@ export function suleymaniye(S, odak) {
     { yol: [[...parP.F.at(parP.x + 1.5, 10), g + 1.75], [...parP.F.at(parP.x + 0.6, 7.6), g + 1.75]], bak: [...parP.F.at(parP.x, 1.6), g + 1.3], ad: S.t.ad, yazi: odak.yazi }, cami ];
   if (!odak || odak.ic) o.insan = () => (odak ? [[...H(3.2, 1.7), g + KAT, H(1, 0.2), "dua", "hanim", 1]] : [[...X(4.7, 1.9), g + KAT, X(-0.4, 0.2), "dua", "amca", 1], [...X(4.9, -2.4), g + KAT, X(-0.4, -0.4), "bagli", "genc", 1], [...X(17.5, 5), g, X(9, 0), "bagli", "genc", 1]]);
   o.yap = () => { kanuniDis(); hurremDis(); hazire(); suleymaniyeCami(S, W, EP, g, KAT); if (!odak || odak.ic) { if (odak?.ic !== "h") kanuniIc(S, X, g + KAT); hurremIc(S, H, g + KAT); if (odak?.ic === "h") kanuniIc(S, X, g + KAT); } };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Kanûnî'nin önündeki mezarların arasında kılıç yapraklı öbekler
+    mezarlar.forEach(([p, q], i) => { if (q > -10 && p < 26 && i % 2 === 0) A.kilic(W(p + 0.75, q + 0.3), { H: 0.62, n: 26, K: YES.simsir }); });
+    if (!odak) for (const [x, y] of [[-2.6, 11.0], [-4.2, 11.6], [-6, 11.9], [-3.4, 9.2], [-5.8, 9.4], [-8.2, 10.4], [-7.4, 12.6]]) A.kilic([kc[0] + x, kc[1] + y], { H: 0.8, n: 30, K: YES.simsir });
+    // Hürrem Sultan Türbesi'nin dibi: alçak çit, kızıl yapraklı çalılar, sarı-yeşil mazı
+    for (const [a, c] of [[-4.6, -1.2], [-0.4, 2.6], [3.4, 5.4]]) A.cit([H(a, 8.35), H(c, 8.35)], { w: 0.42, h: 0.38, sik: 210, b: 0.05 });
+    A.fidan(H(5.0, 7.5), { H: 3.0, R: 1.0, n: 1100, b: 0.06, K: [...YES.bordo.slice(0, 1), ...YES.acik, ...YES.kuru.slice(0, 1)] }); A.fidan(H(2.7, 7.6), { H: 1.5, R: 0.5, n: 300, K: YES.gul }); A.fidan(H(0.6, 7.6), { H: 1.9, R: 0.75, n: 650, K: YES.bordo, b: 0.055 }); A.top(H(-2.5, 7.6), { R: 0.72, H: 2.3, n: 1500, b: 0.065, K: ["#8fa53a", "#a3b548", "#7c9433"].map(A.renk), govde: 0.2 });
+    // Dış duvarın dibindeki uzun çit
+    A.cit([W(67.0, -14.6), W(67.0, -56)], { w: 0.6, h: 1.25, sik: 45, b: 0.13, K: YES.simsir });
+  });
 
   // Kurşun yüzey ve kat silmesi
   function kursunDort(a, b, c, d, u, v) { S.b("kursun").dort(a, b, c, d, [0, 0, u, 0, u, v, 0, v]); }

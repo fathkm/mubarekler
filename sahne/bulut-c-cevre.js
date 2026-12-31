@@ -44,3 +44,15 @@ export function hurma(S, o, gAd, yAd, a, b, h0, H, r, { boy = 2.6, n = 34, c = [
   for (let i = 0; i < N; i++) { const f = i * 2.4 + r() * 0.2, e0 = 1.35 - (i / N) * 1.5, L = boy * (0.82 + r() * 0.3), C = Math.cos(f), D = Math.sin(f), q = (t) => { const e = e0 - t * 1.25; return [p[0] + C * L * t * Math.cos((e0 + e) / 2), p[1] + D * L * t * Math.cos((e0 + e) / 2), z + H + L * t * Math.sin((e0 + e) / 2)]; }, k = S.cep ? 7 : 14, t0 = 0.75 + r() * 0.45;
     for (let j = 1; j < k; j++) { const t = j / k, A = q(t), B2 = q(t + 0.07), w = 0.42 * Math.sin(Math.PI * Math.min(1, 0.18 + t * 0.82)) + 0.06; for (const s of [-1, 1]) { const u = [A[0] - D * s * w + C * w * 0.55, A[1] + C * s * w + D * w * 0.55, A[2] - w * 0.42], cc = kar(c, t0 * (0.8 + r() * 0.4)); Y.dort(A, B2, [u[0] + C * 0.02, u[1] + D * 0.02, u[2]], u, [0, 0, 1, 0, 1, 1, 0, 1], cc); Y.dort(u, [u[0] + C * 0.02, u[1] + D * 0.02, u[2]], B2, A, [0, 0, 1, 0, 1, 1, 0, 1], cc); } } }
 }
+// Komşu yapının düz sıva yüzlerini iki renge böler: h altı A, üstü B; silme ve saçak kendi renginde kalır
+export function ikiRenk(k, Y, h, A, B) {
+  const kes = (L, s) => { const R = []; L.forEach((a, i) => { const b = L[(i + 1) % L.length], x = (a[1] - h) * s, y = (b[1] - h) * s; if (x >= 0) R.push(a); if (x * y < 0) { const t = x / (x - y); R.push(a.map((v, j) => v + (b[j] - v) * t)); } }); return R; };
+  const nok = (i) => [...k.p.slice(i * 3, i * 3 + 3), ...k.n.slice(i * 3, i * 3 + 3), ...k.u.slice(i * 2, i * 2 + 2), ...k.c.slice(i * 3, i * 3 + 3)];
+  const ekle = (L, c) => { if (L.length < 3) return; const b = Y.p.length / 3; for (const q of L) { Y.p.push(q[0], q[1], q[2]); Y.n.push(q[3], q[4], q[5]); Y.u.push(q[6], q[7]); Y.c.push(...(c ? c.map((v, j) => v * Math.min(1.05, q[8 + j] / 0.86)) : q.slice(8, 11))); } for (let i = 2; i < L.length; i++) Y.i.push(b, b + i - 1, b + i); };
+  for (let i = 0; i < k.i.length; i += 3) { const T = [nok(k.i[i]), nok(k.i[i + 1]), nok(k.i[i + 2])], y = T.map((q) => q[1]), a = Math.min(...y), b = Math.max(...y), dik = T.every((q) => Math.abs(q[4]) < 0.02); if (dik && (b - a > 1.2 || b < h + 2)) { ekle(kes(T, -1), A); ekle(kes(T, 1), B); } else ekle(T, null); }
+}
+// o.agac içinde beşinci öğe tür adıysa ağacı o türle çizdirir (çekirdek liste türü taşımaz)
+export function turler(S, o) {
+  const L = o.agac.filter((a) => a[4]), eski = S.serpistir; if (!L.length || !eski) return;
+  S.serpistir = function (bk) { const d = eski.call(this, bk); for (const [t, x, y, , tur] of L) for (const q of d.agac[t] || []) if (Math.abs(q[0] - x) + Math.abs(q[1] - y) < 0.01) q[3] = tur; return d; };
+}

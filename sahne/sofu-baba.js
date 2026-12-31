@@ -3,6 +3,7 @@
 // Tahminler: haritada yapının izi yok; soldaki apartmanın kuzey ucuna bitişik kondu. Fotoğrafta arkada yüksek yapı görünmediği için haritadaki arka blok çizilmedi, yerine ağaçlı set kondu. Camın ardında yalnız seçilebilenler (fayans duvar, kırmızı kenarlı yeşillikli kabir) sade çizildi.
 // Camdaki kâğıtlar okunamadığı için boştur; duvar yazıları, çıkartmalar, uyarı bandı ve camdaki yansımalar çizilmedi.
 // Yerel eksen: (0, 0) camekânın sol kenarı; a bakanın sağına (yokuş yukarı), b dışarı (sokağa).
+import { cevreEkle, yesillik } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -91,5 +92,7 @@ export function sofuBaba(S) {
     otlar(S, o, "sf", 14, (q) => [-0.2 + q() * 4, 0.02 + q() * 0.05, yolZ(2) - 0.03], R.ot, { boy: [0.02, 0.08] });
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -22 && a < 13 && b > -9 && b < GENIS + 0.2; }; aralikAc(S, o, bos); bosalt(S, o, [[-22, 14, -9, 8]]); turbe(); komsu(); sag(); zemin(); };
+  // Sağ köşeyi saran sarmaşık, yanındaki duvara eğik gerilmiş sarı siyah şerit
+  cevreEkle(S, o, (q) => { const z = (a) => yolZ(a), ban = (a0, h0, a1, h1, d) => { const l = Math.hypot(a1 - a0, h1 - h0), m = Math.round(l / 0.11), e = [-(h1 - h0) / l * 0.034, (a1 - a0) / l * 0.034]; for (let i = 0; i < m; i++) { const A = (t, s) => W(a0 + (a1 - a0) * t + e[0] * s, d, h0 + (h1 - h0) * t + e[1] * s); S.b("duz").dort(A(i / m, -1), A((i + 1) / m, -1), A((i + 1) / m, 1), A(i / m, 1), [0, 0, 1, 0, 1, 1, 0, 1], i % 2 ? [0.02, 0.02, 0.02] : [0.8, 0.55, 0.03]); } }, h = z(4.6); ban(4.15, h + 0.5, 4.95, h + 2.5, 0.16); yesillik(S, P(3.95, 0.12), g + z(4) + 2.2, { R: 0.38, H: 1.1, n: 500, K: ["#4d6a2f", "#66833f", "#3a5224"], boy: 0.05 }, q); });
   return o;
 }

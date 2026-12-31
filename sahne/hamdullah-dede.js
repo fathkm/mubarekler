@@ -13,10 +13,11 @@ import { renk } from "./yapi.js";
 import { cimen } from "./bulut-a-hazire.js";
 import { aMalzeme, agacEkle } from "./bulut-a-ortak.js";
 import { arac, u4 } from "./bulut-a-ege.js";
+import { direk } from "./bulut-a-cevre.js";
 
 const R = {
-  yes: renk("#b4e2ac"), yesK: renk("#9ccba4"), koy: renk("#0b5636"), koyK: renk("#083a28"), beyaz: renk("#e8eae4"), dem: renk("#25282a"), ic: renk("#121512"), kir: T_(["#8b7060", "#7b6255", "#9d7f6c", "#6f5a50", "#94705c"]), kub: T_(["#93826f", "#8a7a69", "#9c8a76", "#816f60", "#937b67"]), alem: renk("#5d5a55"),
-  kal: T_(["#a7a29a", "#9c978f", "#b1aca3"]), bor: renk("#b5b0a6"), asf: renk("#6d6c6a"), top: renk("#93876a"), ot: T_(["#7a8c48", "#a49a5c", "#66793c", "#b9a967"]), yap: T_(["#4f7a3a", "#5d8a44", "#3f642f", "#6f9a50"]), mavi: renk("#17418a")
+  yes: renk("#b4e2ac"), yesK: renk("#9ccba4"), koy: renk("#0b5636"), koyK: renk("#083a28"), beyaz: renk("#e8eae4"), dem: renk("#25282a"), ic: renk("#121512"), kir: T_(["#5f4a40", "#54423a", "#6c554a", "#4a3a34", "#645047"]), kub: T_(["#6d6056", "#625750", "#786a5f", "#594f49", "#70635a"]), alem: renk("#5d5a55"),
+  kal: T_(["#a7a29a", "#9c978f", "#b1aca3"]), bor: renk("#b5b0a6"), asf: renk("#5b5c5d"), top: renk("#93876a"), ot: T_(["#7a8c48", "#a49a5c", "#66793c", "#b9a967"]), yap: T_(["#4f7a3a", "#5d8a44", "#3f642f", "#6f9a50"]), mavi: renk("#17418a")
 };
 const L = 6.6, D = 6.4, HW = 2.8, HE = 3.08, KA = 2.88, KH = 3.84, CA = -3.22, CB = -3.15, A0 = -12, A1 = 8, B0 = -11, B1 = 8.4;
 const betonT = () => { const [c, x] = tuval(512), r = rasgele(31); x.fillStyle = "#e4e0d8"; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 7000; i++) { const v = r(); x.fillStyle = v < 0.5 ? "rgba(70,66,60,.13)" : "rgba(255,255,250,.18)"; x.fillRect(r() * 512, r() * 512, 1 + r() * 3, 1 + r() * 2); } for (let i = 0; i < 40; i++) { x.fillStyle = "rgba(80,76,70,.035)"; x.beginPath(); x.ellipse(r() * 512, r() * 512, 20 + r() * 60, 10 + r() * 40, r() * 3, 0, 7); x.fill(); } return c; };
@@ -68,8 +69,8 @@ export function hamdullahDede(S) {
     // Sol köşedeki sarmaşıklı çalı, sağdaki çalılar
     for (const [a, b, q, h] of [[-7.5, -1.2, 0.7, 2.5], [-8.5, -1.5, 0.8, 2.2], [1.1, -1.9, 0.6, 1.0], [2.1, -2.2, 0.75, 1.2], [3.4, -1.9, 0.7, 0.95], [1.7, -4.2, 0.7, 1.4], [4.8, -2.3, 0.8, 1.15]]) Q.cali(a, b, egim(a) - 0.05, q, h, R.yap, cep ? 700 : 1900, 0.075);
     for (let i = 0; i < 26; i++) { const a = -3.6 + r() * 3.3, b = 0.1; cb("Kabuk", [a, b, HE + 0.1], [a + (r() - 0.5) * 0.12, b + 0.1 + r() * 0.05, HE + 0.18 + r() * 0.2], 0.003, sec(R.ot), 3); }
-    agacEkle(S, [["cinar", ...P(-10.5, -4.4), 0.85, "ihlamur"], ["cinar", ...P(-4, -9.6), 0.7, "badem"], ["cinar", ...P(5.8, -6.6), 0.75, "mese"]]);
+    agacEkle(S, [["cinar", ...P(-10.5, -4.4), 1.35, "ihlamur"], ["cinar", ...P(-4, -9.6), 0.7, "badem"], ["cinar", ...P(5.8, -6.6), 1.1, "mese"]]);
   }
-  o.yap = () => { const ic = (x, y) => alan(...ab(x, y), 0.2); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); govde(); cevre(); };
+  o.yap = () => { const ic = (x, y) => alan(...ab(x, y), 0.2); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); govde(); cevre(); direk(S, V, 0.9, 1.35, { H: 7.5, q: 0.055, L: 1.3, kol: [[0, 1]], h0: egim(0.9), c: renk("#a9adaf") }); };
   return o;
 }

@@ -9,9 +9,10 @@ import { takim, kf } from "./tahir-zuhre-orgu.js";
 import { rasgele } from "./dokular.js";
 import { yesil, ot, ayikla, kar, renk } from "./istanbul-dort-ortak.js";
 import { lsMalzeme } from "./lohusa-sultan-doku.js";
+import { sokakK, agacKoy, caliKoy } from "./cevre-k.js";
 
 const PI = Math.PI, A = 5.4, B = 5.6, HW = 3.72, HD = 4.5, HT = 6.55, KS = 1.62, AY = (42.6 * PI) / 180, EY = [Math.sin(AY), Math.cos(AY)], EX = [EY[1], -EY[0]];
-const TAS = ["#cbc8bd", "#c0bdb2", "#d5d2c8", "#b3b0a5", "#c7c1b0", "#bdb8a8"].map(renk), TUG = ["#a3705a", "#96634f", "#ad7f6a", "#8c5d4a", "#b48c79"].map(renk), HAR = renk("#c4aa95"), KIR = ["#a05b46", "#ac6851", "#93513f", "#b5755e", "#9b5d4b"].map(renk), YE = renk("#223733"), KARO = ["#c99a83", "#c08f78", "#d1a48d", "#b88771", "#c79f8b"].map(renk), BEY = renk("#dddbd5");
+const TAS = ["#cbc8bd", "#c0bdb2", "#d5d2c8", "#b3b0a5", "#c7c1b0", "#bdb8a8"].map(renk), TUG = ["#a3705a", "#96634f", "#ad7f6a", "#8c5d4a", "#b48c79"].map(renk), HAR = renk("#c4aa95"), KIR = ["#a05b46", "#ac6851", "#93513f", "#b5755e", "#9b5d4b"].map(renk), YE = renk("#223733"), KARO = ["#c9b0a3", "#bca396", "#d3bdb0", "#b39a8c"].map(renk), BEY = renk("#dddbd5");
 const TASR = ["#dfdad2", "#d4cec5", "#e6e1db", "#cdc4b5", "#d7d0c3", "#c1b9ae"].map(renk), TUGR = ["#896256", "#785349", "#9a7364", "#8e685b", "#6a4c44", "#a68172"].map(renk);
 const ys = (u, h) => Math.sin(u * 1.7 + h * 2.3 + 1) * Math.sin(u * 0.6 - h * 1.4), isl = (h) => (1 - 0.3 * Math.exp(-Math.max(0, h) / 0.16)) * (1 - 0.16 * yum(2.6, 3.7, h) * (h < HW ? 1 : 0.6));
 const KOT = [0, 0.22, 0.46, 0.66, 0.87, 1.11, 1.33, 1.51, 1.73, 1.95, 2.16, 2.37, 2.57, 2.77, 2.98, 3.18, 3.38, 3.53, HW]; // 0-1 tuğla, 1-2 taş, ...
@@ -24,7 +25,7 @@ export function lohusaSultan(S) {
   const D0 = [-2.3, A + 1.7, -1.9, B + 1.5]; // döşemenin sınırı
   const o = {
     merkez: [0, 0], yari: 4.5, on: EY.map((v) => -v), T: P, tepe: 7.2, vakit: "ogle", insanOto: 0, dolu: [dk(0, A, 0, B)], engeller: [], alan: [["cim", dk(-14, 12, -13, 7.3)]], yama: { m: [0, 0], y: 14 }, icMalzeme: lsMalzeme,
-    agac: [["cinar", ...P(-3.0, B + 1.9), 0.95], ["cinar", ...P(-6.4, B + 2.6), 0.9], ["cam", -8.5, 11.5, 1.0], ["cinar", 12.5, -4.5, 0.75], ["cinar", 9.5, -10.5, 0.8], ["cinar", -15, -5, 0.9]],
+    agac: [["cinar", 12.5, -4.5, 0.75], ["cinar", 9.5, -10.5, 0.8], ["cinar", -15, -5, 0.9]],
     yayDar: [-20, 12], bakis: { u: (() => { const a = P(-5.6, -4.4), l = Math.hypot(...a); return [a[0] / l, a[1] / l]; })(), e: 0.13, d: 11.5 }, yuru: [...P(-4.5, -3.8), ...P(-1.4, -1.2)],
     sil: (b) => Math.hypot(...b.m) < 8,
     yer(X, Y, h) { const [x, y] = xy(X, Y), e = Math.hypot(Math.max(0, D0[0] - x, x - D0[1]), Math.max(0, D0[2] - y, y - D0[3])), k = yum(0, 4.5, e); return (g - 0.05) * (1 - k) + h * k; }
@@ -41,7 +42,7 @@ export function lohusaSultan(S) {
     { yol: [W(3.4, -1.55, 1.8), W(3.2, -5.6, 1.4)], bak: W(2.7, 2.0, 4.2), ad: "Kiremit kubbe", yazi: "Kubbeyi eskiden kurşun örterdi. 2020'de kurşunlar çalındı; onarımda üzeri alaturka kiremitle kaplandı." }
   ];
   o.insan = () => [[...P(-1.5, 4.35), g, P(0, 2.9), "dua", "hanim"]];
-  o.yap = () => { cep = !!S.cep; T = takim(S, "id", { r, L: TUG, dz: HAR }); ({ Y, sec, pano, yanlar, kutu } = T); ayikla(S, o, (X, Y0) => Math.hypot(X, Y0) < 13 && Y0 < 9); govde(); kasnak(); kose(); kubbe(); for (const k of ["gb", "gd", "kb"]) pencere(k); kapi(); zemin(); }; return o;
+  o.yap = () => { cep = !!S.cep; T = takim(S, "id", { r, L: TUG, dz: HAR }); ({ Y, sec, pano, yanlar, kutu } = T); ayikla(S, o, (X, Y0) => Math.hypot(X, Y0) < 13 && Y0 < 9); govde(); kasnak(); kose(); kubbe(); for (const k of ["gb", "gd", "kb"]) pencere(k); kapi(); zemin(); cevre(); }; return o;
 
   /* ---- Almaşık örgü ---- */
   // Kaba yontulmuş taş ve elle dökülmüş tuğla: her parçanın kenarı ayrı, yüzü hafif şiş; aralar geniş pembe harç
@@ -111,6 +112,12 @@ export function lohusaSultan(S) {
     for (const [cx, cy, sx, sy] of [[0, 0, 1, 1], [A, 0, -1, 1], [A, B, -1, -1], [0, B, 1, -1]]) { const K = KS + 0.02, s = 0.1; for (const y of [0, 1]) { const G = (u, t) => y ? [cx + sx * (t - s), cy + sy * u] : [cx + sx * u, cy + sy * (t - s)], e = y ? [sx, 0] : [0, sy], n = Math.round((K + s) / 0.225); for (let k = 0; k < n; k++) { const u = -s + ((k + 0.5) * (K + s)) / n, L = Math.min(u + s, K - u + s * 0.6); sutun(G(u, 0), e, L, (t) => HW + 0.05 + t * 0.56, 0.1); } const V = (u, t) => { const q = G(u, t); return W(q[0], q[1], HW + 0.035 + t * 0.56); }; Y("Kiremit").dort(V(-s, 0), V(K, 0), V(K / 2, K / 2 + s), V(K / 2, K / 2 + s), [0, 0, 0.4, 0, 0.2, 0.3, 0.2, 0.3], renk("#6f3a2c")); const Q = (u, h) => { const q = G(u, 0); return W(q[0], q[1], h); }, Q2 = (u, h) => { const q = G(u, s); return W(q[0], q[1], h); }; Y("Duz").dort(Q(-s, HW + 0.035), Q(K, HW + 0.035), Q2(K, HW - 0.01), Q2(0, HW - 0.01), [0, 0, 0.4, 0, 0.4, 0.02, 0, 0.02], kar(HAR, 0.6)); } const N = [], m = 4; for (let k = 0; k <= m; k++) { const t = -s + ((K / 2 + s) * k) / m; N.push([cx + sx * t, cy + sy * t, HW + 0.09 + (t + s) * 0.56]); } mahya(N, 0.09); }
   }
   /* ---- Çevre: karo döşeme, bordür, beyaz alçak duvar, çalılar, kedi evi ---- */
+  // Kapı önündeki yol kıyısı: iki turuncu şerit babası; arkada ince gövdeli iki ağaç, solda koyu ibreliler
+  function cevre() {
+    const A2 = sokakK(S, 31), t = [["cinar", P(-3.0, B + 1.9), 2.0, "badem"], ["cinar", P(-6.2, B + 2.6), 1.85, "badem"], ["cam", P(A + 7.5, B + 0.5), 0.72, "karacam"], ["cam", P(A + 10, B - 3), 0.62, "karacam"], ["cam", P(-13.5, 2), 0.7, "karacam"], ["cinar", P(A + 12, B + 1.4), 0.8, "ihlamur"], ["cinar", P(-10.5, 6.6), 0.75, "ihlamur"]]; agacKoy(S, t);
+    for (const [x, y] of [[-4.4, B + 4.6], [1.6, B + 4.6], [7.6, B + 4.6]]) { const p = P(x, y), z = S.h(...p); for (let i = 0; i < 5; i++) S.torna("duz", p, [[0.042, z + i * 0.15], [0.042, z + (i + 1) * 0.15]], 8, renk(i === 3 ? "#e9e4da" : "#e0562a")); S.torna("duz", p, [[0.1, z], [0.1, z + 0.03], [0.042, z + 0.05]], 8, renk("#d14d24")); }
+    caliKoy(S, [[P(D0[1] + 1.0, D0[2] - 0.5), 0.55], [P(D0[1] + 1.6, 0.6), 0.5], [P(D0[1] + 1.5, 3.4), 0.55], [P(D0[0] - 5, B + 1.8), 0.6]]); void A2;
+  }
   function zemin() {
     const [x0, x1, y0, y1] = D0, a = cep ? 0.8 : 0.4, Z = (u, h, d = 0) => W(u, h, d); pano("idDuz", Z, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], 0.004, renk("#8f7566")); for (let x = x0; x < x1 - 0.05; x += a) for (let y = y0; y < y1 - 0.05; y += a) { const u = Math.min(x1, x + a), v = Math.min(y1, y + a); if (x > 0 && u < A && y > 0 && v < B) continue; const c = kar(sec(KARO), 0.9 + r() * 0.14), h = 0.016 + r() * 0.006, q = 0.006; Y("Duz").dort(W(x + q, v - q, h), W(x + q, y + q, h), W(u - q, y + q, h), W(u - q, v - q, h), [x / 4, y / 4 + 0.1, x / 4, y / 4, x / 4 + 0.1, y / 4, x / 4 + 0.1, y / 4 + 0.1], c); }
     // güneybatıdaki granit bordür

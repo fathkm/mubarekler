@@ -28,7 +28,7 @@ export function cenabiAhmed(S) {
   // Haritadaki komşu küçük yapı (hazîre tarafı; fotoğrafta görünmüyor): tek katlı, sade
   for (const B of S.binalar) { const q = [0, 1].map((k) => B.p.reduce((t, p) => t + p[k], 0) / B.p.length); if (Math.hypot(q[0] - 1.05, q[1] + 10.7) < 2) Object.assign(B, { kat: 1, A: 0 }); }
   const o = sahneO(S, X, {
-    merkez: P(...CC), yari: 5.4, tepe: 13.6, alttan: 1, vakit: "ogle", icMalzeme: () => aMalzeme("ce", S.cep, 1561, () => ({ ceYap: Mt({ roughness: 0.85, side: 2 }), ceKabuk: Mt({ roughness: 0.96 }) })), hedefKay: [0, 0], bakisAyar: { u: 0.2, e: 0.0, d: 17.5, dik: { s: 0.16, e: 0.02, d: 19 } }, yayDar: [-2, 3], yama: { m: P(0, 3), y: 34 },
+    merkez: P(...CC), yari: 5.4, tepe: 13.6, alttan: 1, vakit: "ogle", icMalzeme: () => aMalzeme("ce", S.cep, 1561, () => ({ ceYap: Mt({ roughness: 0.85, side: 2 }), ceKabuk: Mt({ roughness: 0.96 }) })), hedefKay: [0, 0], bakisAyar: { u: 0.2, e: 0.0, d: 18.5, dik: { s: 0.16, e: 0.02, d: 19 } }, yayDar: [-2, 3], yama: { m: P(0, 3), y: 34 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), a2 = Math.max(A0, Math.min(A1, a)), b2 = Math.max(B0, Math.min(B1, b)), d = Math.hypot(a - a2, b - b2), z = g + zz(a2, b2) - (d ? 0.03 : 0.4); return z + (h - z) * yum(0, 10, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (sekiz(a, b, 0.4)) return false; return alan(a, b) ? true : undefined; },
     dolu: [pol(sek(A))], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b) < 4.6; }, alan: [["zemin", pol([[A0, B1], [A1, B1], [A1, B0], [A0, B0]])]], agac: [], yuru: [...P(0.2, 9.6), ...P(7.5, 6)]
@@ -93,7 +93,7 @@ export function cenabiAhmed(S) {
     cm(-5.7, 10.7, 0.2, 9.2); cm(-6.3, 7.5, 0.16, 10); cm(-7.1, 11.9, 0.24, 10.5);
     // Soldaki oyuk devşirme taş
     S.torna("ceTas", P(-4.3, 4.9), [[0.001, g - 0.05], [0.3, g - 0.05], [0.34, g + 0.12], [0.33, g + 0.3], [0.4, g + 0.36], [0.4, g + 0.5], [0.33, g + 0.53], [0.21, g + 0.52], [0.19, g + 0.38], [0.001, g + 0.36]], 11, R.tasG[0], 5);
-    agacEkle(S, [["cam", ...P(-8.8, 3.5), 1.3, "karacam"], ["cam", ...P(-9.5, 9.5), 1.2, "karacam"], ["cam", ...P(-8, -3), 1.3, "karacam"], ["cinar", ...P(8.5, -1.5), 0.9, "ihlamur"], ["cinar", ...P(10.5, 4.5), 0.9, "ihlamur"]]);
+    agacEkle(S, [["cam", ...P(-8.8, 3.5), 1.5, "karacam"], ["cam", ...P(-9.5, 9.5), 1.2, "karacam"], ["cam", ...P(-8, -3), 1.3, "karacam"], ["cinar", ...P(8.7, -1.8), 1.35, "karacam"], ["cinar", ...P(10.8, 4.5), 1.35, "karacam"]]);
   }
   o.yap = () => { const ic = (x, y) => alan(...ab(x, y), 0.2); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); govde(); cevre(); };
   return o;

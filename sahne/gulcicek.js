@@ -25,9 +25,9 @@ export function gulcicek(S) {
     merkez: P(0, -1), yari: 8, on: n, serbest, icKat: G + FI, tepe: 9.4, icMerkez: P(0, BC), dolu: [Q(-DA, DA, BS, BR)], P, ab, T: P, G, W, r, SAN,
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 6), Math.max(0, Math.abs(b) - 8)), t = Math.min(1, d / 15); return G + (h - G) * t * t * (3 - 2 * t); },
     sil: (b) => { const [a, q] = ab(...b.m); return Math.hypot(a, q) < 5 || (a > -2 && a < 9 && q > 10 && q < 19); },
-    alan: [["tasZ", Q(-5.4, 12, BR - 0.2, 8.6)], ["kaldirimZ", Q(DA, 6.6, BS - 1, BR)], ["cim", Q(-10, -DA, -8, 8.4)], ["cim", Q(-10, 3.2, -11, BS)]],
+    alan: [["asfalt", Q(-5.4, 12, BR - 0.2, 8.6)], ["kaldirimZ", Q(DA, 6.6, BS - 1, BR)], ["cim", Q(-10, -DA, -8, 8.4)], ["cim", Q(-10, 3.2, -11, BS)]],
     agac: [["cinar", ...P(-8.2, -7.5), 0.8], ["cinar", ...P(-8.6, 3.5), 0.75], ["cinar", ...P(-6.5, -12.5), 0.7], ["cinar", ...P(9.5, -17.5), 0.95]],
-    vakit: "ogle", bakis: { u: [0.71, -0.7], e: 0.14, d: 20.5 }, yuru: [...P(9, 7.4), ...P(0, 7.5)], engeller: [], icMalzeme: gcMalzeme, icCanli: (K, sahne) => gcCanli(o, S, K, sahne)
+    vakit: "ogle", bakis: { u: [0.71, -0.7], e: 0.07, d: 19 }, yuru: [...P(9, 7.4), ...P(0, 7.5)], engeller: [], icMalzeme: gcMalzeme, icCanli: (K, sahne) => gcCanli(o, S, K, sahne)
   };
   o.ziyaret = () => [
     { yol: [W(13.5, -12.5, 2.6), W(9.6, -10.6, 1.85)], bak: W(0.6, -3.6, 4.4), ad: "Gülçiçek Hatun Türbesi", yazi: "I. Murad'ın eşi, Yıldırım Bayezid'in annesi Gülçiçek Hatun'un türbesi. Padişah anneleri için yapıldığı bilinen türbelerin en eskisidir. Kitâbesi yoktur; 1399-1400 tarihli vakfiyeden 14. yüzyılın sonunda yapıldığı anlaşılır." },

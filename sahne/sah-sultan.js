@@ -29,7 +29,7 @@ export function sahSultan(S) {
     yer(x, y, h) { const [a, b] = ab(x, y), e = Math.max(-19 - a, a - 12, -13 - b, b - 27, 0), k = yum(0, 12, e), ic = (Math.abs(a) < 4.3 && b > -6.6 && b < 7) || (a > -8.3 && a < 5 && b > 15.2 && b < 24); return (ic ? g - 0.3 : g - 0.03) * (1 - k) + h * k; }
   };
   let kat = g, cep = false, T, Y, sec, pano, yanlar, kutu; Object.defineProperty(o, "icKat", { get: () => kat });
-  o.bakisSec = () => { const dar = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, dar ? { u: yon(-0.76, 0.65), e: 0.26, d: 30 } : { u: yon(-0.76, 0.65), e: 0.26, d: 23 }); }; o.bakisSec();
+  o.bakisSec = () => { const dar = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, dar ? { u: yon(0.8, 0.6), e: 0.12, d: 30 } : { u: yon(0.8, 0.6), e: 0.09, d: 24 }); }; o.bakisSec();
   const SA = [[-0.25, -1.45], [-0.25, 0.15], [-0.25, 1.62]]; // sandukaların ortaları (türbe ortasına göre)
   o.serbest = (x, y) => { const [a, b] = ab(x, y), c = b - TV; if (a < -18.5 || a > 12 || b < -12 || b > 14.7) return undefined;
     if (Math.hypot(a, c) < RI - 0.35) { kat = g + FL; return !SA.some(([p, q]) => Math.abs(a - p) < 1.75 && Math.abs(c - q) < 0.85); } if (Math.abs(a) < 0.55 && b > 1 && b < 3) { kat = g + FL; return true; }

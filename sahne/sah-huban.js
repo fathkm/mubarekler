@@ -8,6 +8,7 @@ import { takim, kf, sirala } from "./tahir-zuhre-orgu.js";
 import { rasgele } from "./dokular.js";
 import { shMalzeme } from "./sah-huban-doku.js";
 import { harpusta, lokma, yesil, ot, palmiye, ayikla, kar, renk, B } from "./istanbul-dort-ortak.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const PI = Math.PI, AP = 3.55, T8 = Math.tan(PI / 8), HS = AP * T8, C = [4.4, -7.4], AZ = (k) => ((174 + k * 45) * PI) / 180, SAC = 5.72;
 const TAS = ["#dfdbd1", "#dcd8cd", "#e2ded5", "#d8d3c7", "#ddd9ce", "#dad6cb"].map(renk), KIR = renk("#a3947f"), DERZ = renk("#aaa59a"), KURS = renk("#94989b"), MOL = ["#bfb09f", "#b8a694", "#c6b9a8", "#b29f8e", "#bdac9a", "#cabfb0"].map(renk), TUG = ["#9b5f48", "#8a5240", "#a86b52"].map(renk);
@@ -24,7 +25,7 @@ export function sahHuban(S) {
   const K0 = (a, b) => [C[0] + Math.sin(AZ(a)) * b, C[1] + Math.cos(AZ(a)) * b];
   const o = {
     merkez: C, yari: 5, on: n5, T: P, tepe: 9, vakit: "ogle", insanOto: 0, dolu: [sek(AP), dk(MK.u0, MK.u1, MK.d0, 0)], engeller: [], alan: [["kaldirimZ", dk(AV.u0, AV.u1, AV.d0, 0)], ["kaldirimZ", dk(-9, 20, 0, 9)]], yama: { m: C, y: 26 }, icMalzeme: shMalzeme,
-    agac: [["cinar", ...P(-1.5, 6.6), 0.95], ["cinar", ...P(-9.5, 5.6), 0.9], ["cinar", ...P(1.6, -12.4), 0.72], ["cinar", ...P(6.4, -10.6), 0.66], ["cam", ...P(6.4, -5.2), 0.55]],
+    agac: [["cinar", ...P(-1.5, 6.6), 0.95], ["cinar", ...P(-9.5, 5.6), 0.9], ["cinar", ...P(1.6, -12.4), 0.95]],
     yayDar: [-4, 2], bakis: { u: [Math.sin((163 * PI) / 180), Math.cos((163 * PI) / 180)], e: 0.2, d: 14 }, yuru: [...K0(0.12, 8.6), ...K0(0, 5.2)],
     sil: (b) => { const [u, d] = ud(...b.m); return u > -9 && u < 21 && d > -17.5 && d < 3; },
     yer(x, y, h) { const [u, d] = ud(x, y), e = Math.hypot(Math.max(0, AV.u0 - u, u - AV.u1), Math.max(0, AV.d0 - d, d - 9)), k = yum(0, 12, e); return (g - 0.04) * (1 - k) + h * k - (uzak(x, y) < AP ? 0.3 : 0); }
@@ -42,7 +43,7 @@ export function sahHuban(S) {
     { yol: [W(-4.4, 4.6, 1.8), Dm1(0.5, 1.75, 7.9)], bak: W(0, -3, 5.3), ad: "Kubbe", yazi: "Kurşun kaplı kubbe, geniş saçağın hemen gerisinden yükselir. Fotoğraflarda tepesi kadraja girmediği için alem tahminle konmuştur." }
   ];
   o.insan = () => [[...D3(0.2, 0, 3.6).slice(0, 2), g, D3(0, 0, 0).slice(0, 2), "dua", "hanim"], [...P(4.6, -7.4), g, P(0, -4), "bagli", cep ? "ceketli" : "amca"]];
-  o.yap = () => { cep = !!S.cep; T = takim(S, "id", { r, L: TUG, dz: DERZ }); ({ Y, sec, pano, yanlar, kutu } = T); ayikla(S, o, (x, y) => { const [u, d] = ud(x, y); return u > AV.u0 - 1 && u < AV.u1 + 1 && d > AV.d0 && d < 9.5; }); for (let k = 0; k < 8; k++) yuz(k); sacak(); kubbe(); kapi(); duvar(); tackapi(); mektep(); baraka(); zemin(); palmiye(S, K0(-0.95, 11), g, 7.8, r); }; return o;
+  o.yap = () => { cep = !!S.cep; T = takim(S, "id", { r, L: TUG, dz: DERZ }); ({ Y, sec, pano, yanlar, kutu } = T); ayikla(S, o, (x, y) => { const [u, d] = ud(x, y); return u > AV.u0 - 1 && u < AV.u1 + 1 && d > AV.d0 && d < 9.5; }); for (let k = 0; k < 8; k++) yuz(k); sacak(); kubbe(); kapi(); duvar(); tackapi(); mektep(); baraka(); zemin(); cevre(); palmiye(S, K0(-0.95, 11), g, 7.8, r); }; return o;
 
   // Taş rengi: dipte toprak sıçraması, saçak ve denizlik altında akıntı, tek tük koyu taş
   function tasRenk(k) { return (j, z, u, h) => { const c = kar(sec(TAS, z), 0.975 + z() * 0.035), q = 0.62 * Math.exp(-Math.max(0, h - 0.05) / 0.22), a = 1 - 0.1 * yum(5.1, 5.7, h) - (z() < 0.17 ? 0.04 + z() * 0.1 : 0) - 0.07 * Math.max(0, Math.sin(u * 5 + k * 2)) * yum(2.6, 3.4, h) - 0.06 * Math.max(0, Math.sin(u * 7.3 + k * 1.7)) * yum(1.6, 0.2, h); return c.map((v, i) => (v * (1 - q) + KIR[i] * q) * a); }; }
@@ -139,8 +140,14 @@ export function sahHuban(S) {
   function baraka() {
     const [a, b, d0, d1] = KU, M = duzM(P(0, d1).map((v, i) => v + n5[i] * 0), AZ(5), 0, g), l = b - a, w = renk("#c9cbc9"); kutu("idDuz", M, (a + b) / 2, -0.3, l, 0.55, -3.2, 0, renk("#9b968c")); kutu("idKursun", M, (a + b) / 2, 2.65, l + 0.6, 0.12, -3.3, 0.55, renk("#83817c")); pano("idCam", M, [[a, 0.25], [b, 0.25], [b, 2.65], [a, 2.65]], -0.06); const n = 14; for (let i = 0; i <= n; i++) kutu("idBoya", M, a + (i * l) / n, 0.25, 0.08, 2.4, -0.08, 0, w); for (const h of [0.25, 1.05, 1.9, 2.55]) kutu("idBoya", M, (a + b) / 2, h, l, 0.07, -0.08, 0, w); for (const u of [a, b]) pano("idDuz", (q, h, d = 0) => W(u, d1 + q, h), [[-3.2, 0], [0, 0], [0, 2.65], [-3.2, 2.65]], 0, renk("#bdbab2")); pano("idDuz", (u, h, d = 0) => W(u, d0, h), [[a, 0], [b, 0], [b, 2.65], [a, 2.65]], 0, renk("#a9a59b")); }
   /* ---- Zemin: toprak bordür, bordür taşı, kayrak döşeme, sokak yanında ahşap güverte ---- */
+  // Avluyu gölgeleyen sık ağaçlar, türbe köşesindeki taş oturak, dökülmüş yapraklar
+  function cevre() {
+    const A2 = sokakK(S, 91); agacKoy(S, [["cinar", P(6.4, -10.8), 1.25, "ihlamur"], ["cinar", P(6.6, -5.6), 0.95, "ihlamur"], ["cinar", P(-16.5, -8), 1.2, "cinar"], ["cam", P(12, -20), 0.95, "karacam"], ["cinar", P(-4, -20), 1.15, "cinar"]]);
+    { const M = D0; void M; const q = K0(1.5, AP + 1.0), a = AZ(1.5), u = [Math.cos(a), -Math.sin(a)]; for (const s of [-0.28, 0.28]) A2.blok("duz", A2.git(q, u, s), u, g, 0.12, 0.3, 0.36, "#b9b5aa"); A2.blok("duz", q, u, g + 0.36, 0.86, 0.38, 0.09, "#cbc7bc"); }
+    A2.yaprak(P, 300, (z) => [-9 + z() * 16, -12 + z() * 11], ["#7d6a3a", "#8f7440", "#66562f"], { boy: 0.07, z: g + 0.035, disi: (u, d) => uzak(...P(u, d)) < AP + 0.1 });
+  }
   function zemin() {
-    const TP = renk("#a08c74"), Mz = (u, d) => W(u, d, 0); // gövdenin çevresinde toprak halka, köşeleri türbeyle koşut
+    const TP = renk("#8a7862"), Mz = (u, d) => W(u, d, 0); // gövdenin çevresinde toprak halka, köşeleri türbeyle koşut
     const hal = (n) => Array.from({ length: 9 }, (_, i) => { const a = AZ(0) + PI / 8 + (i * PI) / 4, q = n / Math.cos(PI / 8); return [C[0] + q * Math.sin(a), C[1] + q * Math.cos(a)]; }), ic = hal(AP - 0.05), dis = hal(AP + 2.1); for (let i = 0; i < 8; i++) { const k = i + 1; if (k === 5 || k === 3) continue; const N = cep ? 8 : 18, m = cep ? 3 : 7, a = ic[i], b = ic[i + 1], c = dis[i], d = dis[i + 1]; ag(Y("Toprak"), (p, q) => { const s = 1 - p / N, t = q / m, L = (x, y) => x + (y - x) * s, x = L(a[0], b[0]) * (1 - t) + L(c[0], d[0]) * t, y = L(a[1], b[1]) * (1 - t) + L(c[1], d[1]) * t, e = ud(x, y); const kis = e[1] > -0.72 && Math.abs(e[0]) > 1 ? [x - n5[0] * (e[1] + 0.72), y - n5[1] * (e[1] + 0.72)] : [x, y]; return [...kis, g + 0.03 + 0.035 * Math.sin(x * 3.1 + y) * Math.sin(y * 2.7) + 0.05 * (1 - t)]; }, N, m, (p, q) => kar(TP, 0.85 + 0.2 * Math.abs(Math.sin(p * 1.7 + q * 2.9 + i))), (p, q) => [p * 0.09, q * 0.08]);
       if (k !== 4 && k !== 6) { const M = duzM(C, AZ(k), AP + 2.1, g), hs = (AP + 2.1) * T8, n = 5; for (let j = 0; j < n; j++) kutu("idDuz", M, -hs + ((j + 0.5) * 2 * hs) / n, -0.15, (2 * hs) / n - 0.012, 0.24, 0, 0.14, kar(renk("#a9a69e"), 0.9 + r() * 0.16)); } }
     // kayrak döşeme: düzensiz çokgen taşlar

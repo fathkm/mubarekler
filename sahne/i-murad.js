@@ -1,6 +1,7 @@
 // SULTAN I. MURAD (HÜDÂVENDİGÂR) TÜRBESİ (Çekirge, Bursa): kare planlı sıvalı yapı, dört yanda kurşun beşik tonozlar, ortada basık kubbe; kapıda sütunlu, ahşap camekânlı sundurma, kuzeyde eğik payandalar
 // Dayanak: harita sınırı (OpenStreetMap), Commons'taki serbest lisanslı fotoğraflar, KÜRE Ansiklopedi (17,60 x 17,60 m; dehliz 3,50 m; sekiz sütun). Yükseklikler fotoğraf oranından kestirildi.
 // Yerel eksen: P(a, b) a kapının baktığı yön (doğu), b kuzey. h avlu döşemesinden metre.
+import { agacEkle } from "./bulut-a-ortak.js";
 import { ccw, temel, feneri } from "./yapi.js";
 import { yum, cokTorna } from "./bursa-ortak.js";
 import { ot } from "./uc-kumbetler-orgu.js";
@@ -9,6 +10,7 @@ import { hvMalzeme, LV, HV, CM } from "./i-murad-doku.js";
 import { hvIc, hvCanli } from "./i-murad-ic.js";
 import { hvCevre } from "./i-murad-cevre.js";
 import { UV, KUR, KURK, kar, ters, yayY, cerceve, boru, sove, kursunKubbe, kasa, cubuk, yuz, sekilN, cepheYap, ag, ofset, renk, B } from "./barok-ortak.js";
+import { direk, budanmis } from "./bulut-a-cevre.js";
 
 const { A, KO, H, KP, DP, GP, BP, NP, PW, PY, PH } = HV, SIV = renk("#ddd5b4"), SIVK = renk("#d5ccaa"), TAS = renk("#cfc4b4"), GRI = renk("#bdb7ab"), AHS = renk("#7a4c2a"), BEY = renk("#efece4");
 
@@ -25,7 +27,7 @@ export function iMurad(S) {
   const o = {
     C, merkez: C, yari: 11.5, on: u, P, T: P, ab, G, Z, u, v, yer, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 13.6, vakit: "sabah", insanOto: 0, eskiMezar: true, engel: [], hedefKay: [2.4, 0.6],
     sil: (b) => /Murat|Murad|H[üu]davendig/i.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 9 || Math.hypot(b.m[0] - 34, b.m[1] + 24) < 16,
-    dolu: [ccw(D), ccw(CM), cok([[A, KP - 2.2], [12.2, KP - 2.2], [12.2, KP + 2.2], [A, KP + 2.2]])], alan: [], agac: [], bakis: { u: [0.93, 0.36], e: 0.13, d: 27 }, yuru: [...P(24, 6), ...P(14, KP)], engeller: [], icMalzeme: () => hvMalzeme(S.cep), icCanli: (K, sahne) => hvCanli(o, S, K, sahne)
+    dolu: [ccw(D), ccw(CM), cok([[A, KP - 2.2], [12.2, KP - 2.2], [12.2, KP + 2.2], [A, KP + 2.2]])], alan: [], agac: [], bakis: { u: [0.93, 0.36], e: 0.075, d: 27 }, yuru: [...P(24, 6), ...P(14, KP)], engeller: [], icMalzeme: () => hvMalzeme(S.cep), icCanli: (K, sahne) => hvCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); o.W = W; o.I = I; o.Fy = Fy; hvIc.hazirla(o); hvCevre.hazirla(S, o, cok);
   o.ziyaret = () => [
@@ -38,7 +40,7 @@ export function iMurad(S) {
     { yol: [I(-5.0, 5.2, 1.7), I(-5.9, 1, 1.7), I(-5.6, -4.6, 1.7), I(-3.0, -5.0, 1.7)], bak: I(0.6, -6.6, 2.9), ad: "Mihrap ve kalem işleri", yazi: "Güney duvarındaki mihrabın içine altın zincirli bir kandil resmedilmiştir. Kemerlerde, kubbe eteğinde ve pencere üstlerinde kahve ile altın renkli bezemeler dolaşır." }
   ];
   o.insan = () => [[...P(14.2, 2.4), Z, P(A, KP), "dua", "amca"], [...P(15.0, 3.2), Z, P(A, KP), "bagli", "hanim"], [...P(5.7, 2.4), G, P(0, 0), "dua", "amca", 1]];
-  o.yap = () => { if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !(x > -22 && x < 60 && y > -56 && y < 26)); govde(); cati(); sundurma(); anit(); payandalar(); hvIc(S, o); hvCevre(S, o); for (const q of [[13.6, -9.4], [20.4, 6.0]]) feneri(S, P(...q)); };
+  o.yap = () => { if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !(x > -22 && x < 60 && y > -56 && y < 26)); govde(); cati(); sundurma(); anit(); payandalar(); hvIc(S, o); hvCevre(S, o); for (const q of [[13.6, -9.4], [20.4, 6.0]]) feneri(S, P(...q)); direk(S, W, 12.4, -7.4, { H: 5.2, kol: [[0, 1]], L: 0.5, q: 0.07 }); agacEkle(S, [["cinar", ...P(-9.5, -9.5), 1.35, "karacam"], ["cinar", ...P(10.5, 17.5), 1.2, "karacam"]]); { const c = P(9.4, 15.4); budanmis(S, (x, y, h) => [x, y, h], [...c, S.h(...c)], { H: 11, q: 0.26, k: 4, ince: 0.58, r: S.r.bind(S), c: renk("#5b5048") }); } };
   const F4 = [Fy([A, -A], [A, A]), Fy([A, A], [-A, A]), Fy([-A, A], [-A, -A]), Fy([-A, -A], [A, -A])];
 
   function govde() {

@@ -11,6 +11,7 @@ import { blok, yuz, sekilN, dortN, icKubbe, gul } from "./bursa-ortak.js";
 import { mermer, sacak as sacakN, demir, dograma as dogramaN, sebeke, ortu as ortuN, ayet, ustLevha, duvar } from "./fatih-doku.js";
 import { fmAvize, fmSarik, fmSamdan, fmPerde, fmKapi } from "./fatih-ic.js";
 import { sundurma as sundurmaYap } from "./fatih-sacak.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const R = 7, N = 10, AP = R * Math.cos(Math.PI / N), IA = 6.05, IR = IA / Math.cos(Math.PI / N), H1 = 5.34, H = 9.4, HT = 9.55, HD = 10, W0 = 0.6435;
 const BA = 4.35, BW = 4.4; // sundurma gövdesi: derinlik, en
@@ -30,7 +31,7 @@ export function fatih(S) {
     yer: (x, y, b) => { const d = Math.hypot(x, y), t = Math.min(1, Math.max(0, (d - 17) / 18)); return b + (G - 0.12 - b) * (1 - t * t * (3 - 2 * t)); },
     sil: (b) => b.A < 260 && uz(b.m || [999, 999], C) < 14,
     alan: [["mermerZ", ccw([P(-13, -11.5), P(24, -11.5), P(24, 12.5), P(-13, 12.5)])]],
-    agac: [["servi", ...P(-3, -16), 1.6], ["servi", ...P(6, -19), 1.8], ["servi", ...P(27, -15.5), 1.5], ["servi", ...P(-9, -17.5), 1.7], ["servi", ...P(0, -25), 1.8], ["cinar", ...P(9, -26), 1.1], ["servi", ...P(17, -28), 1.6], ["servi", ...P(6, 14.5), 1.3], ["cinar", ...P(15, 15.5), 0.95], ["servi", ...P(-7, 14.6), 1.4]],
+    agac: [["cam", ...P(13, -18.5), 1.25], ["cam", ...P(2, -18), 1.15], ["servi", ...P(-3, -16), 1.6], ["servi", ...P(6, -19), 1.8], ["servi", ...P(27, -15.5), 1.5], ["servi", ...P(-9, -17.5), 1.7], ["servi", ...P(0, -25), 1.8], ["cinar", ...P(9, -26), 1.1], ["servi", ...P(17, -28), 1.6], ["servi", ...P(6, 14.5), 1.3], ["cinar", ...P(15, 15.5), 0.95], ["servi", ...P(-7, 14.6), 1.4]],
     vakit: "ogle", yayDar: [-3, 3], bakis: { u: [0.98, 0.2], e: 0.19, d: 26 }, yuru: [...P(17, -5), ...P(12.5, 0)], engeller: [], icMalzeme: fmMalzeme, icCanli: (K, sahne) => canli(o, S, K, sahne)
   };
   const W = (q, h) => [...q, G + h];
@@ -43,7 +44,7 @@ export function fatih(S) {
     { yol: [W(TR(3.4, 2.9), 1.6), W(TR(0.6, 3.4), 1.6)], bak: W(P(5.8, 0.1), 3.4), ad: "Kapının üstü", yazi: "Mermer kapının tepeliğinde “Küllü nefsin zâikatü'l-mevt” yazılıdır: Her nefis ölümü tadacaktır (Âl-i İmrân, 185). Üstteki levha okunamadığından bezemeyle gösterildi." },
     { yol: [W(TR(3.2, 2.6), 1.6), W(TR(1.6, 3.5), 1.5)], bak: W(TR(-0.4, 0.4), 10.4), ad: "Kubbenin içi", yazi: "Kubbe turuncu ve altın renkli bezemelerle kaplıdır. Yuvarlak levhalardaki yazılar burada bezemeyle gösterildi." }
   ];
-  o.insan = () => [[...TR(1.9, 2.4), G + 0.05, TR(1.5, 0), "dua", "amca", 1], [...P(13.4, 1.8), S.h(...P(13.4, 1.8)), P(8, 0), "dua", "hanim"], [...P(14.2, 2.6), S.h(...P(14.2, 2.6)), P(8, 0), "bagli", "genc"], [...P(15.5, -7.6), S.h(...P(15.5, -7.6)), P(4, 0), "bagli", "amca"]];
+  o.insan = () => [[...TR(1.9, 2.4), G + 0.05, TR(1.5, 0), "dua", "amca", 1], [...P(13.4, 1.8), S.h(...P(13.4, 1.8)), P(8, 0), "dua", "hanim"], [...P(14.2, 2.6), S.h(...P(14.2, 2.6)), P(8, 0), "bagli", "genc"], [...P(6.5, -10.4), S.h(...P(6.5, -10.4)), P(4, 0), "bagli", "amca"]];
   const KA = [1.75, 1.72, 1.66], T1 = [1.04, 0.965, 0.86], T2 = [0.92, 0.85, 0.75], KU = renk("#8b9095");
   o.yap = () => { if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return cok(a, b) > AP + 2 && !(a > 5 && a < 16 && Math.abs(b) < 7); }); dis(); sundurma(); cevre(); ic(S, o); };
 
@@ -79,7 +80,11 @@ export function fatih(S) {
   function cevre() { // hazirenin yeşil demir parmaklığı ve fenerler
     const yes = "#1c3a34"; bahce(S, "fmTas", [P(-13, -13.6), P(23, -13.6)], 0.55, { par: 1.15, parR: yes, kalin: 0.4, harpusta: "mermer" }); bahce(S, "fmTas", [P(-12, 12.8), P(5, 12.8)], 0.4, { par: 1.05, parR: "#20262a", kalin: 0.35, harpusta: "mermer" }); for (const q of [[17, -11], [-3, -11], [19, 10]]) feneri(S, P(...q));
   }
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    const { P } = o; for (const [a, b, R, H] of [[0, 14.3, 1.3, 4.6], [-5, 14.4, 1.1, 4.0]]) A.fidan(P(a, b), { H, R, n: 1000, b: 0.12, K: YES.gul }); // sağda parmaklığın ardındaki yeşillik
+    A.cit([P(-11, -14.4), P(21, -14.4)], { w: 0.7, h: 1.5, sik: 45, b: 0.13, K: YES.koyu }); // solda parmaklığın ardındaki koyu yeşil sıra
+  });
 }
 
 /* ================= Kaplamalar (tamamı çizim) ================= */

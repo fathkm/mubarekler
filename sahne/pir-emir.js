@@ -46,8 +46,8 @@ export function pirEmir(S) {
   const o = {
     merkez: C, yari: 5, on: u, tepe: 9.1, vakit: "ogle", yer, hedefKay: [0, 0], sil: (b) => b.tur === "turbe" && uz(b.m, C) < 9, dolu: [P0, ccw([K(MA[0], MB[0]), K(MA[0], MB[1]), K(MA[1], MB[1]), K(MA[1], MB[0])])],
     alan: [["cim", ccw([K(-15, -16), K(18, -16), K(18, 15), K(-15, 15)])], ["andezitZ", AV]],
-    agac: [["servi", ...K(-8.2, -4.2), 0.95], ["servi", ...K(-7, -9.6), 1.05], ["servi", ...K(-9.5, 2.5), 1.0], ["servi", ...K(-6.8, 9.4), 1.15], ["servi", ...K(1.5, 11.5), 1.2], ["servi", ...K(5.5, 12.5), 1.0], ["cinar", ...K(9.6, 10.4), 0.62], ["servi", ...K(-12, -2), 1.1], ["servi", ...K(14, 9), 0.95], ["servi", ...K(-1, -13), 0.9]],
-    yama: { m: K(1, -1), y: 14 }, bakis: { u: [Math.cos(-52 * D2), Math.sin(-52 * D2)], e: 0.12, d: 15 }, yuru: [...K(9, -1.5), ...K(6, 0)], icMalzeme: malzeme
+    agac: [["servi", ...K(-8.2, -4.2), 1.25], ["servi", ...K(-7, -9.6), 1.35], ["servi", ...K(-9.5, 2.5), 1.0], ["servi", ...K(-6.8, 9.4), 1.15], ["servi", ...K(1.5, 11.5), 1.45], ["servi", ...K(5.5, 12.5), 1.5], ["servi", ...K(8.6, 11.8), 1.35], ["cinar", ...K(9.6, 10.4), 0.62], ["servi", ...K(-12, -2), 1.1], ["servi", ...K(14, 9), 0.95], ["servi", ...K(-1, -13), 1.35], ["servi", ...K(3.5, -14), 1.2]],
+    yama: { m: K(1, -1), y: 14 }, bakis: { u: [Math.cos(-52 * D2), Math.sin(-52 * D2)], e: 0.1, d: 15.5 }, yuru: [...K(9, -1.5), ...K(6, 0)], icMalzeme: malzeme
   };
   o.insanOto = 0; o.insan = () => [[...K(6.2, 4.6), S.h(...K(6.2, 4.6)), K(0, 0), "dua", cep ? "ceketli" : "amca"], [...K(-0.6, -4.7), S.h(...K(-0.6, -4.7)), K(0, 0), "dua", "hanim"], [...K(8, 5.8), S.h(...K(8, 5.8)), K(0, 0), "bagli", "genc"]];
   o.ziyaret = () => [

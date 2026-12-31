@@ -8,6 +8,7 @@ import { htMalzeme, DU, IC, FL, FY, RA, RI, KB, EY, EV, ORT, UST, ALT, U, V } fr
 import { htIc, htCanli } from "./turhan-ic.js";
 import { htCevre } from "./turhan-cevre.js";
 import { P2, UV, KUR, KURK, DEM, kar, ters, kemerY, cokgen, cerceve, boru, izgara, sove, petekli, kursunKubbe, kasa, cubuk, yuz, sekilN, cepheYap, ag, ofset, renk, B } from "./barok-ortak.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const HT = [-100.32, -25.62], MER = renk("#dedcd6"), GRI = renk("#c9c8c4"), KOY = renk("#a9a7a0"), SIV = renk("#e6e4de"), KURA = kar(renk("#b9b7af"), 2.3), TB = 7.6, SU = 6.2, KT = 8.9, FM = 0.62; // uç duvar iç yüzü, kemer üzengisi, revak kubbe eteği, orta göz döşemesi
 // Köşelikli geçiş: dikdörtgen kenarındaki kemer çizgisinden daireye iner. ze(x, yarı en) kenar yüksekliği
@@ -20,7 +21,7 @@ export function turhan(S, odak) {
   const o = {
     C, merkez: C, yari: 12, on: U, P, T: P, ab, G, Z, u: U, v: V, kay, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 23, vakit: "ogle", insanOto: 0, eskiMezar: true, yer: (x, y, h) => Z + (h - Z) * yum(36, 78, Math.hypot(x - C[0], y - C[1])), duz: [36, 78],
     sil: (b) => { const [a, c] = ab(...b.m); return /Yeni Cami|Mısır Çarşısı/.test(b.ad || "") || (a > -44 && a < 27 && c > -21 && c < 48); },
-    dolu: [D, dk(DU, RA, -DU, DU), dk(6.9, 12.7, DU, 15), dk(-26.3, -11.9, -9, 13.6), dk(-12.2, -DU, -4.3, 4.3)], alan: [], agac: [], yayDar: [-7, 7], bakis: { u: [P(0.93, -0.37)[0] - P(0, 0)[0], P(0.93, -0.37)[1] - P(0, 0)[1]], e: 0.2, d: 33 }, yuru: [...P(23, -5), ...P(RA + 1.2, 0)], engeller: [], icMalzeme: () => htMalzeme(S.cep), icCanli: (K, sahne) => htCanli(o, S, K, sahne)
+    dolu: [D, dk(DU, RA, -DU, DU), dk(6.9, 12.7, DU, 15), dk(-26.3, -11.9, -9, 13.6), dk(-12.2, -DU, -4.3, 4.3)], alan: [], agac: [["cinar", ...P(17.5, 24), 0.85], ["cinar", ...P(20.5, 31), 0.95], ["cinar", ...P(-14, 47), 0.8]], yayDar: [-7, 7], bakis: { u: [P(0.93, -0.37)[0] - P(0, 0)[0], P(0.93, -0.37)[1] - P(0, 0)[1]], e: 0.2, d: 33 }, yuru: [...P(23, -5), ...P(RA + 1.2, 0)], engeller: [], icMalzeme: () => htMalzeme(S.cep), icCanli: (K, sahne) => htCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); Object.assign(o, { W, I, Fy, cok, dk }); htCevre.hazirla(S, o); if (S.v?.cesme?.length) { const c = S.v.cesme, L = []; for (let i = 0; i < c.length; i += 2) { const [a, b] = ab(c[i], c[i + 1]); if (!(a > -40 && a < 24 && b > 19 && b < 52)) L.push(c[i], c[i + 1]); } S.v = { ...S.v, cesme: L }; } // meydandaki havuz ayrıca modellenir
   o.ziyaret = () => [
@@ -132,12 +133,21 @@ export function turhan(S, odak) {
       S.silme("kursun", cok(D8), y1, 0.09, 0.16, KURK); S.b("kursun").duz(ofset(cok(D8), 0.14), null, y1 + 0.085, KURA); kursunKubbe(S, c, y1 + 0.08, 4.55, 2.75, { nk: 40, n: 48, al: 0, r: KURA }); const h = y1 + 2.8; S.torna("kursun", c, [[0.42, h], [0.44, h + 0.1], [0.2, h + 0.22], [0.12, h + 0.34], [0.3, h + 0.5], [0.12, h + 0.66], [0.2, h + 0.8], [0.08, h + 0.94], [0.12, h + 1.04], [0.02, h + 1.4]], 14, renk("#3d443f")); }
   }
   if (odak) Object.assign(o, odak(P, W));
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    const { P } = o, hb = o.hb, orta = (f) => { const L = hb(f); return L.map((p, i) => [p, L[(i + 1) % L.length]]); }, ar = (p, q, t) => P(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t);
+    for (const [p, q] of orta(1.22)) for (const [s, e] of [[0.02, 0.44], [0.56, 0.98]]) A.cit([ar(p, q, s), ar(p, q, e)], { w: 0.82, h: 0.78, K: YES.acik, sik: 150, b: 0.075 }); // havuzu saran budanmış çit
+    for (const [p, q] of orta(1.4)) { for (const [s, e] of [[0, 0.45], [0.55, 1]]) { A.tarh(ar(p, q, s), ar(p, q, e), 0.9, { h: 0.24, sik: 70, by: 0.075, K: YES.simsir }); } } // çitin önünde alçak yer örtüsü
+    for (const [p, q] of orta(1.52)) for (const [s, e] of [[0, 0.44], [0.56, 1]]) A.korkuluk([ar(p, q, s), ar(p, q, e)], { h: 0.5, ara: 0.3, k: 0.012, direk: 1.5 });
+    for (const [a, b, c] of [[-7.6, 41.2, 0.7], [5.2, 42.6, -0.5], [14.4, 36.4, 0], [-1.8, 19.4, 0]]) A.bank(P(a, b), [P(1, c)[0] - P(0, 0)[0], P(1, c)[1] - P(0, 0)[1]], { L: 2.1, c: "#7a3b2e" });
+    A.koni(P(9.6, 19.6), { R: 1.15, H: 4.6, n: 1500, b: 0.09, K: YES.acik }); A.top(P(5.6, 19.5), { R: 1.25, H: 3.6, n: 1300, b: 0.1, K: YES.koyu, govde: 0.7 }); A.top(P(8.0, 20.2), { R: 1.0, H: 1.1, n: 600, b: 0.08, K: YES.acik }); A.fidan(P(-3.4, 19.6), { H: 4.2, R: 1.1, n: 700, b: 0.1 });
+    A.direk(P(-1.2, 21.2), [P(1, 0)[0] - P(0, 0)[0], P(1, 0)[1] - P(0, 0)[1]], { H: 7.2, c: "#3a4142" }); A.saksi(P(3, 20.4), { R: 0.34, H: 0.45 }); A.cali(P(3, 20.4), { R: 0.34, H: 0.5, n: 160, z: S.h(...P(3, 20.4)) + 0.42 });
+  });
 }
 
 // Sultan V. Murad bitişikteki Cedid Havatin Türbesi'ndedir: aynı model, kendi yapısına bakan dış tur. İçinin serbest lisanslı fotoğrafı bulunamadığı için içeri girilmez.
 export const HT_ODAK = {
-  "sultan-v-murad": (P, W) => ({ merkez: P(-19.1, 8.55), yari: 8, tepe: 15, yayDar: [-16, 5], bakis: { u: [-0.5, 0.87], e: 0.6, d: 20 }, yuru: [...P(-7, 38), ...P(-6.6, 16)], ziyaret: () => [
+  "sultan-v-murad": (P, W) => ({ merkez: P(-19.1, 8.55), yari: 8, tepe: 15, yayDar: [-16, 5], hedefKay: [P(8, 0)[0] - P(0, 0)[0], P(8, 0)[1] - P(0, 0)[1]], bakis: { u: [P(0.33, 0.944)[0] - P(0, 0)[0], P(0.33, 0.944)[1] - P(0, 0)[1]], e: 0.1, d: 42 }, yuru: [...P(-7, 38), ...P(-6.6, 16)], ziyaret: () => [
     { yol: [W(4, 52, 1.7), W(1, 47, 1.7), W(-0.4, 44.6, 1.7)], bak: W(-18.6, 9, 7), ad: "Cedid Havatin Türbesi", yazi: "Sultan V. Murad burada, annesi Şevkefzâ Sultan'ın yanında yatar. Yapı 19. yüzyılda Hatice Turhan Sultan Türbesi'nin yanına eklendi." },
     { yol: [W(28, 34, 1.7), W(28.4, 6, 1.7), W(27, -4.8, 1.7), W(21, -4.8, 1.7), W(17.4, 2, 1.7), W(16.6, 16.6, 1.7), W(2, 16.6, 1.7), W(-1.5, 16.7, 1.7)], bak: W(-15, 12.4, 5), ad: "Kurşun kubbe ve sıvalı duvarlar", yazi: "Büyük kubbeli yapının duvarları açık renk sıvalıdır. Yuvarlak kemerli pencereleri mermer levhalarla çevrili ve demir parmaklıklıdır." },
     { yol: [W(0.5, 16.7, 1.7), W(3.2, 16.8, 1.7)], bak: W(-8, 8, 6.6), ad: "Yan yana üç türbe", yazi: "Solda mermer cepheli Hatice Turhan Sultan Türbesi, arkada kesme taştan Havatin Türbesi vardır. Bilgi levhasına göre üç türbede hanedandan 82 kişi yatar." },

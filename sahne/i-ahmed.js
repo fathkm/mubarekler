@@ -9,6 +9,7 @@ import { rasgele } from "./dokular.js";
 import { cali } from "./bursevi-hayrani-doku.js";
 import { iaMalzeme, DU, IC, FL, siv, ORTA, UST } from "./i-ahmed-doku.js";
 import { iaIc, iaCanli } from "./i-ahmed-ic.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const H = 13.0, RA = 15.0, RB = 7.8, RH = 8.6, OA = 18.8, OB = 10.6, KU = renk("#c4c9cc").map((t) => t * 1.35), SL = renk("#d3d2cc"), KY = renk("#8c8a84"), DM = renk("#20292a");
 // Pencere yerleri: orta sıra ve üst sıra, duvar başına
@@ -112,5 +113,11 @@ export function iAhmed(S) {
     { const a0 = -53.2, a1 = -9.1, b0 = -51.9, b1 = -17.1, e = 6.2; for (const q of [[a0, a1, b0, b0 + e], [a0, a1, b1 - e, b1], [a0, a0 + e, b0 + e, b1 - e], [a1 - e, a1, b0 + e, b1 - e]]) { blokY(Q(...q), 5.4); const uz2 = q[1] - q[0] > q[3] - q[2], l = uz2 ? q[1] - q[0] : q[3] - q[2], n = Math.round(l / 5.2); for (let i = 0; i < n; i++) { const s = ((i + 0.5) / n) * l; kubbeD(uz2 ? P(q[0] + s, (q[2] + q[3]) / 2) : P((q[0] + q[1]) / 2, q[2] + s), G + 5.45, 2.1, 1.5, 10); } } }
     const T = blokY(Q(-23.8, -14.7, -14.7, -5.5), 9.0), m = P(-19.25, -10.1); T.forEach((a, i) => { const F = yuz(S, a, T[(i + 1) % 4], G); for (const x of [-2.6, 0, 2.6]) { F.pano("iaGolge", sekilN(siv(0.95, 5.6, 2.2, x)), 0.012); F.pano("iaPetek", sekilN(siv(0.95, 5.6, 2.2, x)), 0.03); F.serit("iaSil", siv(1.15, 5.5, 2.4, x), -0.1, 0.04, { r: SL }); } for (const x of [-2, 2]) { F.dik("iaGolge", x - 0.55, x + 0.55, 1.4, 3.3, 0.012); cer(F, x, 1.1, 1.4, 1.9, 0.14); for (let k = 1; k < 6; k++) F.kutu("demir", x - 0.55 + k * 0.183, 1.4, 0.04, 0.02, 1.9, 0.02, DM); } }); S.torna("iaMer", m, [[4.25, G + 9], [4.25, G + 9.9], [4.4, G + 9.95], [4.4, G + 10.1]], 12, B, 5); kubbeD(m, G + 10.1, 4.0, 3.1, 28); S.torna("iaYaldiz", m, [[0.3, G + 13.15], [0.08, G + 13.5], [0.18, G + 13.8], [0.06, G + 14.1], [0.12, G + 14.4], [0.01, G + 15]], 14);
   }
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Parktaki koni budanmış porsuklar, yelpaze palmiye ve duvar dibinde budanmış çalı sırası
+    const { P } = o; for (const [a, b, R, H] of [[14.2, -16.6, 0.8, 2.9], [10.4, -17.4, 0.62, 2.1], [-1.5, -17.2, 0.95, 3.4]]) A.koni(P(a, b), { R, H, n: 1500, b: 0.07, govde: 0.35, K: YES.koyu });
+    A.palmiye(P(6.6, -18.6), 9.5); A.cit([P(-7.6, -12.35), P(9.6, -12.35)], { w: 0.55, h: 0.62, sik: 150, b: 0.07, K: YES.koyu });
+    for (const [a, R] of [[15.6, 0.5], [12.1, 0.62], [10.2, 0.6]]) A.top(P(a, -12.6), { R, H: R * 1.5, n: 520, b: 0.055, K: YES.koyu });
+  });
 }

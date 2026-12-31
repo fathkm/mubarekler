@@ -13,6 +13,7 @@ import { kursunKubbe } from "./barok-ortak.js";
 import { PI, kar, yayN, aralikAc } from "./cimcime-ortak.js";
 import { renk } from "./yapi.js";
 import { evMalzeme, R } from "./ebul-vefa-doku.js";
+import { agacKoy } from "./cevre-k.js";
 
 const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], LA = 8.84, LB = 9.06, H = 4.15, DV = -7.4, DB = -14, DS = 17.2; // türbenin kenarları, saçak kotu, sokak duvarının yüzü ve uçları
 export function ebulVefa(S) {
@@ -27,7 +28,7 @@ export function ebulVefa(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y), [u, d] = cm(x, y); if (u > -1.6 && u < CU + 0.4 && d < 0.4 && d > -CD - 0.4) return false; if (a > -0.3 && a < LA + 0.3 && b > -LB - 0.3 && b < 0.3) return false; if (a > 3.1 && a < 6.1 && b > 0 && b < 3.5) return false; if (Math.abs(a - DV - 0.35) < 0.7 && b > DB && b < DS) return b > 8 && b < 10; if (a > DV && a < 9) { if (b > YOL[0] && b < YOL[1]) return true; if (a > 3.6 && b > 3.6 && b < YOL[0]) return true; if (b > DB && b < DS && !(a > 7.9)) return false; } return undefined; },
     dolu: [Q(0, LA, -LB, 0)], sil: (b) => { const [a, c] = ab(...b.m), [u, d] = cm(...b.m); return (a > -0.5 && a < LA + 0.5 && c > -LB - 0.5 && c < 0.5) || (u > 4 && u < 22 && d < -3 && d > -15); },
     alan: [["cim", Q(DV + 0.7, 2.6, DB + 1, YOL[0])], ["cim", Q(DV + 0.7, 7.5, YOL[1], DS)], ["kaldirimZ", Q(-9.4, DV, DB - 1, DS)]],
-    agac: [["servi", ...P(-4.6, -11.5), 1.7], ["servi", ...P(6.6, -11.6), 1.05], ["servi", ...P(12, -12.2), 1.15], ["servi", ...P(18, -13.5), 1.0]],
+    agac: [["servi", ...P(-4.6, -11.5), 1.7]],
     yayDar: [-11, 7], bakis: { u: n, e: 0.3, d: 21 }, yuru: [...P(6, 9), ...P(4.5, 6)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = -1.1, u = [n[0] + t[0] * s, n[1] + t[1] * s], l = Math.hypot(...u); Object.assign(o.bakis, { u: u.map((v) => v / l), e: dik ? 0.42 : 0.33, d: dik ? 32 : 21 }); }; o.bakisSec();
@@ -78,7 +79,7 @@ export function ebulVefa(S) {
   function duvar() {
     const SV = (u, h, d = 0) => W(DV - d, u, h), IC = (u, h, d = 0) => W(DV + 0.7 + d, -u, h), HD = 2.85, tk = [-1.5, 4.2], ck = [9, 2.2, 2.55], P1 = [[-11.6, 1.0, 0.45, 1.35], [-8.9, 1.0, 0.45, 1.35], [-4.66, 0.95, 0.2, 1.4], [2.12, 1.6, 0.16, 1.65], [5.4, 1.0, 0.45, 1.35], [12.7, 1.7, 0.6, 1.8], [15.4, 1.7, 0.6, 1.8]], sv = 0.17, kemH = (u) => (Math.abs(u) < 1.1 ? 1.45 + Math.sqrt(1.21 - u * u) : 0);
     const delik = [...P1.map(([x, w, y, h]) => dl(x, w + 2 * sv, y - 0.12, y + h + sv)), dl(tk[0], 3.2, -2, 3.4), { u0: ck[0] - 1.1 - 0.0, u1: ck[0] + 1.1, alt: -2, ust: (u) => kemH(Math.abs(u) > 5 ? Math.abs(u) - ck[0] : u - 1.1) }];
-    const yk = (M, D) => { for (const [a, b] of [[DB, DS]]) { const s = M === IC ? [-b, -a] : [a, b]; tasDuvar(Y("Tas"), M, sirala(-1.3, 0.5, 0.42), () => s, { r, en: [0.5, 1.15], g: 0.009, gu: 0.009, dd: 0.02, delik: D, derz: R.derz, kal: () => (r() - 0.5) * 0.025, renk: (_, z, u, h) => kar(sec(R.tasD, z), (0.84 + z() * 0.2) * (0.72 + 0.28 * Math.min(1, Math.max(0, h + 0.6)))) }); sirali(M, s[0], s[1], 0.5, HD, D, { st: 0.4, nt: 2, en: [0.45, 1.1], K: R.tasD, X: cep ? T2 : T, tk: 0.07, hc: R.derz, KT: R.tuglaD }); } };
+    const yk = (M, D) => { for (const [a, b] of [[DB, DS]]) { const s = M === IC ? [-b, -a] : [a, b]; tasDuvar(Y("Tas"), M, sirala(-1.3, 0.5, 0.42), () => s, { r, en: [0.5, 1.15], g: 0.009, gu: 0.009, dd: 0.02, delik: D, derz: R.derz, kal: () => (r() - 0.5) * 0.025, renk: (_, z, u, h) => kar(sec(R.tasD, z), (0.7 + z() * 0.2) * (0.72 + 0.28 * Math.min(1, Math.max(0, h + 0.6)))) }); sirali(M, s[0], s[1], 0.5, HD, D, { st: 0.4, nt: 2, en: [0.45, 1.1], K: R.tasD, X: cep ? T2 : T, tk: 0.07, hc: R.derz, KT: R.tuglaD }); } };
     yk(SV, delik); yk(IC, delik.map((q) => ({ u0: -q.u1, u1: -q.u0, alt: q.alt, ust: q.ust })));
     const ic = (x, w, y, h) => { for (const s of [-1, 1]) kutu("vfkTas", SV, x + s * (w / 2 + sv / 2), y, sv, h, -0.72, 0.03, kar(R.mermer[1], 0.92 + r() * 0.12)); kutu("vfkTas", SV, x, y + h, w + 2 * sv, sv, -0.72, 0.035, kar(R.mermer[0], 0.95)); kutu("vfkTas", SV, x, y - 0.12, w + 2 * sv, 0.12, -0.72, 0.05, R.mermer[3]); lokma(SV, x - w / 2, x + w / 2, y, y + h, -0.16, 0.16, R.demir); }; for (const q of P1) ic(...q);
     // Harpuşta: iri, eskimiş, beşik biçimli taşlar
@@ -110,6 +111,8 @@ export function ebulVefa(S) {
     { const X = Y("Tas"), V = (u, d, h) => W(7.85 + u, 0.42 - 0.3 * h + d, 0.12 + h), c = kar(R.sahide[2], 0.95), uv = [0, 0, 0.1, 0, 0.1, 0.22, 0, 0.22]; X.dort(V(0.17, 0.05, 0), V(-0.17, 0.05, 0), V(-0.21, 0.05, 0.86), V(0.21, 0.05, 0.86), uv, c); X.dort(V(-0.21, 0.05, 0.86), V(-0.21, -0.05, 0.86), V(0.21, -0.05, 0.86), V(0.21, 0.05, 0.86), uv, c); for (const e of [-1, 1]) X.dort(...(e > 0 ? [V(0.17, -0.05, 0), V(0.17, 0.05, 0), V(0.21, 0.05, 0.86), V(0.21, -0.05, 0.86)] : [V(-0.17, 0.05, 0), V(-0.17, -0.05, 0), V(-0.21, -0.05, 0.86), V(-0.21, 0.05, 0.86)]), uv, kar(c, 0.85)); burma(P(7.85, 0.2), g + 0.97, 0.19, 0.36, c);
       const m = cep ? 12 : 32, f = (i, h) => { const q = (i / m) * 2 * PI, z = 0.115 * (1 + 0.09 * Math.cos(8 * q)) * (h > 0.94 ? 0.75 : 1); return W(8.27 + z * Math.cos(q), 0.44 - 0.26 * h + z * Math.sin(q), 0.12 + h); }; for (const [h0, h1] of [[0, 0.94], [0.94, 0.98]]) for (let i = 0; i < m; i++) X.dort(f(i, h0), f(i + 1, h0), f(i + 1, h1), f(i, h1), [0, 0, 0.02, 0, 0.02, 0.24, 0, 0.24], kar(c, 0.72 + 0.16 * Math.cos((8 * (i + 0.5) * 2 * PI) / m))); }
   }
+  // Hazirenin koyu ibrelileri ve iri gövdeleri (cadde kapısından bakınca duvarın üstünde görünür)
+  function cevre() { agacKoy(S, [["cam", P(6.6, -11.6), 0.75, "karacam"], ["cam", P(12, -12.2), 0.85, "karacam"], ["cam", P(18, -13.5), 0.8, "ladin"], ["cam", P(0.4, 13.6), 0.7, "karacam"], ["cinar", P(1.2, -9.4), 0.9, "ihlamur"]]); }
   function hazire() {
     const set = (p, h = 0.5) => { for (let i = 1; i < p.length; i++) { const [a0, b0] = p[i - 1], [a1, b1] = p[i], l = Math.hypot(a1 - a0, b1 - b0), u = [(a1 - a0) / l, (b1 - b0) / l], M = (s) => (x, y, d = 0) => W(a0 + u[0] * (s > 0 ? x : l - x) - u[1] * s * (d + 0.15), b0 + u[1] * (s > 0 ? x : l - x) + u[0] * s * (d + 0.15), y); for (const s of [-1, 1]) tasDuvar(Y("Tas"), M(s), [-0.3, 0.12, h], () => [0, l], { r, en: [0.6, 1.4], g: 0.006, gu: 0.006, dd: 0.01, derz: R.derz, renk: (_, z, x, y) => kar(sec(R.mermer, z), (0.78 + z() * 0.12) * nem(y + 0.35)) }); const m = P((a0 + a1) / 2, (b0 + b1) / 2), w = P(u[0], u[1]), z = P(0, 0); S.kutu("vfkTas", m, [w[0] - z[0], w[1] - z[1]], g + h, l + 0.3, 0.42, 0.11, kar(R.mermer[1], 0.85), 0.8); } };
     const TZ = 0.92; set([[-6.2, -13.3], [-6.2, 7.3], [3.15, 7.3], [3.15, 0.2]], TZ - 0.06); set([[-6.2, 10.7], [7.7, 10.7], [7.7, 16.8]]);  set([[LA + 0.4, -9.6], [24, -11.6]], 0.6);
@@ -148,6 +151,6 @@ export function ebulVefa(S) {
     // Minare
     { const q = MC(-1.35, 0, -12.6).slice(0, 2), c = kar(R.cami[1], 0.94), X = (l, m = 20) => S.torna("vfkTas", q, l.map(([a, h]) => [a, g + h]), m, c); S.kutu("vfkTas", q, tc, g - 0.6, 2.9, 2.9, 8.2, c, 0.85); X([[1.95, 7.6], [1.1, 9.6]], 8); X([[1.12, 9.5], [1.18, 9.8], [0.96, 10], [0.92, 18.2], [1.05, 18.5], [1.1, 18.7], [1.3, 18.95], [1.36, 19.15], [1.6, 19.4], [1.64, 19.6]]); X([[1.64, 19.6], [1.0, 19.61]]); X([[1.6, 19.6], [1.6, 20.5], [1.66, 20.52], [1.66, 20.62], [1.5, 20.62], [1.5, 19.62]]); X([[0.78, 19.6], [0.76, 23.8], [0.95, 23.95], [0.98, 24.1]]); S.torna("kursun", q, [[1.0, g + 24.1], [0.6, g + 26.2], [0.04, g + 28.7]], 16, R.kurs); S.alem(q, g + 28.6, 0.7); }
   }
-  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > -9.5 && a < 30 && b > -15 && b < 18; }; aralikAc(S, o, ic); ayikla(S, o, (x, y) => !ic(x, y)); turbe(); ek(); duvar(); hazire(); cami(); };
+  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > -9.5 && a < 30 && b > -15 && b < 18; }; aralikAc(S, o, ic); ayikla(S, o, (x, y) => !ic(x, y)); turbe(); ek(); duvar(); hazire(); cevre(); cami(); };
   return o;
 }

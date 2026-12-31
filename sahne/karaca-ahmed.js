@@ -13,6 +13,7 @@ import { palmiye } from "./istanbul-dort-ortak.js";
 import { PI, kar, yayN, profil, aralikAc } from "./cimcime-ortak.js";
 import { renk } from "./yapi.js";
 import { kaMalzeme, R } from "./karaca-ahmed-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], L = 11.75, DR = 15.6, HI = 2.86, HK = 3.93, HC = 4.68, SEB = 4.56; // HI kemer başlangıcı, HK saçak silmesinin altı, HC oluğun altı, SEB sebilin ortası
 export function karacaAhmed(S) {
@@ -23,7 +24,7 @@ export function karacaAhmed(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -5 - a, a - L - 5), Math.max(0, -DR - b, b - 9)), z = g + (b > -0.6 ? -0.24 : -0.06); return z + (h - z) * yum(0, 12, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.3 && a < L + 0.3 && b < 0.45 && b > -DR - 0.3) return false; if (Math.abs(b + 0.4) < 0.4 && a > -6 && a < L + 6) return false; if (Math.hypot(a - 5.6, b - 2.75) < 0.7 || (Math.abs(a - 7.98) < 1 && Math.abs(b - 2.75) < 0.6)) return false; return undefined; },
     dolu: [Q(0, L, -DR, 0)], sil: (b) => { const [a, c] = ab(...b.m); return a > -1 && a < L + 1 && c > -DR - 1 && c < 2; },
-    alan: [["kaldirimZ", Q(-6, L + 6, 0, 1.8)], ["cim", Q(-7, -0.5, -12, -0.8)], ["cim", Q(L + 0.5, L + 5, -9, -0.8)]], agac: [["cam", ...P(-2.6, -5.4), 0.62], ["cam", ...P(-5.2, -7.5), 0.8], ["servi", ...P(-6, -3), 0.8]],
+    alan: [["kaldirimZ", Q(-6, L + 6, 0, 1.8)], ["cim", Q(-7, -0.5, -12, -0.8)], ["cim", Q(L + 0.5, L + 5, -9, -0.8)]], agac: [["cam", ...P(-2.4, -6.4), 0.95], ["cam", ...P(-5.2, -8.5), 1.1], ["cam", ...P(L + 3.6, -7), 0.9], ["servi", ...P(-6, -3), 0.8]],
     yayDar: [-3, 7], bakis: { u: n, e: 0.1, d: 15 }, yuru: [...P(5, 11), ...P(5.5, 5)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 0.02 : 0.16, u = [n[0] + t[0] * s, n[1] + t[1] * s], l = Math.hypot(...u); Object.assign(o.bakis, { u: u.map((v) => v / l), e: dik ? 0.13 : 0.09, d: dik ? 21 : 15.5 }); }; o.bakisSec();
@@ -110,5 +111,10 @@ export function karacaAhmed(S) {
   }
   function calik(p, z, q, H, sari) { const n = cep ? 7 : 20, yp = sari ? ["#6f8a3a", "#b5a53e", "#56743a", "#40592c"] : ["#3d5a38", "#4b6a40", "#5a7a4a", "#36502f"], Yo = S.b("kcaOt"); for (let i = 0; i < n; i++) { const a = r() * 6.283, e = q * Math.sqrt(r()) , u = [p[0] + Math.cos(a) * e * 0.5, p[1] + Math.sin(a) * e * 0.5, z], v = [p[0] + Math.cos(a) * e * 1.2, p[1] + Math.sin(a) * e * 1.2, z + H * (0.55 + r() * 0.45) * (1 - (0.35 * e) / q)]; cubuk(S, "kcaBoya", u, v, 0.006, R.toprak, 3); const m = cep ? 26 : 66; for (let j = 0; j < m; j++) { const f = 0.12 + 0.9 * Math.sqrt(j / m), b = r() * 6.283, s = 0.05 * (1.15 - 0.5 * f) * (sari ? 1.6 : 2.2), l = 0.022 + r() * 0.022, c = kar(renk(yp[Math.min(3, (r() * (f > 0.6 ? 2.4 : 4)) | 0)]), 0.62 + 0.45 * f + r() * 0.2), o1 = [u[0] + (v[0] - u[0]) * f + Math.cos(b) * s * (0.4 + r()), u[1] + (v[1] - u[1]) * f + Math.sin(b) * s * (0.4 + r()), u[2] + (v[2] - u[2]) * f + (r() - 0.5) * 0.05], C = Math.cos(b), E = Math.sin(b), k = (r() - 0.2) * l; Yo.dort([o1[0] - E * l * 0.4, o1[1] + C * l * 0.4, o1[2]], [o1[0] + C * l, o1[1] + E * l, o1[2] + k], [o1[0] + E * l * 0.4, o1[1] - C * l * 0.4, o1[2]], [o1[0] - C * l, o1[1] - E * l, o1[2] - k], [0, 0, 1, 0, 1, 1, 0, 1], c); } } }
   o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > -8 && a < L + 8 && b > -9 && b < 20; }; aralikAc(S, o, ic); ayikla(S, o, (x, y) => !ic(x, y)); duvarlar(); sacak(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    const { P } = o, q = [P(-6, 1.84), P(L + 6, 1.84), P(L + 6, 8.6), P(-6, 8.6)]; A.yama("Toprak", q, { c: A.renk("#5c5d60"), ust: 0.012 }); // koyu, şeritsiz asfalt
+    S.torna("cvoDemir", P(6.1, 4.3), [[0.33, S.h(...P(6.1, 4.3)) + 0.02], [0.33, S.h(...P(6.1, 4.3)) + 0.03], [0.001, S.h(...P(6.1, 4.3)) + 0.031]], 20, A.renk("#5a5048"));
+    A.fidan(P(5.6, 2.75), { H: 1.15, R: 0.34, n: 420, b: 0.045, z: g + 0.12, K: YES.gul }); A.cali(P(8.1, 2.75), { R: 0.42, H: 0.75, n: 420, b: 0.05, z: g + 0.12, K: YES.simsir });
+  });
 }

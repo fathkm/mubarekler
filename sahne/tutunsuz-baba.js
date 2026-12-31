@@ -13,10 +13,11 @@ import { cimen } from "./bulut-a-hazire.js";
 import { aMalzeme, agacEkle } from "./bulut-a-ortak.js";
 import { kubbe } from "./surici-orgu.js";
 import { arac, u4 } from "./bulut-a-ege.js";
+import { budanmis } from "./bulut-a-cevre.js";
 
 const R = {
   tas: T_(["#948879", "#877c6e", "#9f9383", "#7e7266", "#968574", "#8b8072"]), tug: T_(["#8b6859", "#7d5a4c", "#967463", "#735145", "#866253"]), har: renk("#c6b29c"), mer: T_(["#d6cfc0", "#cbc4b5", "#ded8ca"]), hat: renk("#7f8186"), hatK: renk("#64666c"), sil: renk("#cfc7b6"), silK: renk("#a89f90"),
-  kur: renk("#a3a9b1"), kurK: renk("#62666d"), ahs: renk("#4a3428"), kap: renk("#6b2f22"), kapK: renk("#4d2017"), dem: renk("#1c1d1f"), ic: renk("#191b1e"), al: renk("#c9c6bf"), kal: T_(["#bdb6a9", "#b1aa9d", "#c7c0b4"]), top: renk("#5f6336"), ot: T_(["#55702c", "#476226", "#667f38", "#77803c"]), yap: T_(["#b98a3a", "#a4702c", "#c9a24a", "#8d5f2c"]), kab: renk("#5b5148"), lev: T_(["#8b8980", "#7b7a72"])
+  kur: renk("#a3a9b1"), kurK: renk("#62666d"), ahs: renk("#4a3428"), kap: renk("#6b2f22"), kapK: renk("#4d2017"), dem: renk("#1c1d1f"), ic: renk("#191b1e"), al: renk("#c9c6bf"), kal: T_(["#bdb6a9", "#b1aa9d", "#c7c0b4"]), top: renk("#5f6336"), ot: T_(["#48632a", "#3d5722", "#587034", "#66692f"]), yap: T_(["#b98a3a", "#a4702c", "#c9a24a", "#8d5f2c"]), kab: renk("#5b5148"), lev: T_(["#8b8980", "#7b7a72"])
 };
 const A = 6.53, T12 = Math.tan(PI / 12), YZ = A * T12, A0 = -18, A1 = 10.5, B0 = -10, B1 = 23, HK = 7.27;
 
@@ -93,8 +94,8 @@ export function tutunsuzBaba(S) {
     cimen(S, "ttszYap", V, cep ? 20000 : 110000, F, r, R.ot, [0.03, 0.085], (a, b) => zz(a, b)); for (let i = 0; i < (cep ? 500 : 1800); i++) { const q = F(r); if (!q) continue; const t = r() * 6.3, s = 0.03 + r() * 0.03, z = zz(...q) + 0.05 + r() * 0.03, e = (x, y, h) => V(q[0] + x * Math.cos(t) - y * Math.sin(t), q[1] + x * Math.sin(t) + y * Math.cos(t), z + h); Y("Yap").dort(e(-s, 0, 0), e(0, -s * 0.6, 0.012), e(s, 0, 0), e(0, s * 0.6, 0.01), u4, kar(sec(R.yap), 0.85 + r() * 0.3)); }
     // Güz ağaçları: önde yapraksız büyük ağaç
     const dal = cep ? 4 : 5; cb("Kabuk", [-6.82, 9.96, -0.1], [-6.95, 9.9, 1.5], 0.24, R.kab, 10); for (const [x, y, w] of [[-0.75, 0.2, 0.11], [0.7, 0.3, 0.11], [-0.2, -0.7, 0.09], [0.1, 0.7, 0.08], [0.05, 0, 0.1]]) Q.dallan([-6.95, 9.9, 1.4], [x, y, 0.85], 1.9, w * 0.85, dal, R.kab, [], 1.0); cb("Kabuk", [8.4, 6.9, -0.1], [8.45, 6.9, 1.6], 0.11, R.kab, 8); Q.dallan([8.45, 6.9, 1.55], [0.05, 0, 1], 1.7, 0.1, dal, R.kab, [], 0.9);
-    agacEkle(S, [["cinar", ...P(-14.6, 6.6), 0.7, "badem"], ["cinar", ...P(10, 10), 0.8, "mese"], ["cinar", ...P(10.3, 1.5), 0.8, "ihlamur"]]);
+    agacEkle(S, [["cinar", ...P(-14.2, 8.6), 1.35, "badem"], ["cinar", ...P(9.6, 10), 1.15, "mese"], ["cinar", ...P(10, 1.5), 1.2, "ihlamur"]]);
   }
-  o.yap = () => { const ic = (x, y) => alan(...ab(x, y), 0.2); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); govde(); cevre(); };
+  o.yap = () => { const ic = (x, y) => alan(...ab(x, y), 0.2); aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[A0, A1, B0, B1]]); govde(); cevre(); budanmis(S, V, [-8.6, 9.2, 0], { H: 9, q: 0.17, k: 4, ince: 0.56, r, c: R.kab }); };
   return o;
 }

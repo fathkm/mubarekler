@@ -3,6 +3,7 @@
 // Boyalı taşların sırası ve rengi fotoğraftan; aracın kapattığı sol uç tahminidir. Şahidenin yazısı okunamadığı için yüzü boş.
 // Araçlar, kedi kutusu ve kamyon resimli trafik levhası çizilmedi. Tahminler: duvarın görünmeyen iki kenarı, bej binanın öteki yüzleri.
 // Yerel eksen: (0, 0) duvarın köşesi; a boyalı yüze bakanın sağına (güneybatı), b sokağa (kuzeybatı).
+import { cevreEkle, yuvarlak, yesillik } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -64,5 +65,7 @@ export function ayaDede(S) {
     const kat = (V, h) => Y("Parke").dort(...V.map(([a, b]) => W(a, b, h)), V.flatMap(([a, b]) => [a / 0.92, b / 0.92]), R.parke); kat([[-UZ - 1.5, 1.05], [0.02, 1.05], [0.02, -0.02], [-UZ - 1.5, -0.02]], 0.025); kat([[0, 1.05], [2.6, 1.05], [2.6, -9], [0, -9]], 0.025); kat([[-UZ - 1.5, 5.2], [4.2, 5.2], [4.2, 1.02], [-UZ - 1.5, 1.02]], 0.012); { const N = X.hat([-UZ - 1.5, 1.12], [0.3, 1.12]), L = 0.75; for (let u = 0, i = 0; u < N.l - 0.02; u += L, i++) kutu("adEski", N, u + L / 2, -0.1, L - 0.01, 0.16, -0.12, 0, i % 2 ? R.mavi : R.kirmizi); }
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -8 && a < 4 && b > -9 && b < 5.2; }; aralikAc(S, o, bos); bosalt(S, o, [[-8, 4, -9, 5.2]]); duvar(); hazire(); levha(); bina(); zemin(); };
+  // Direğin tepesindeki üçüncü yuvarlak levha (yüzü boş), duvarın üstünden taşan yapraklar
+  cevreEkle(S, o, (q) => { const f = -0.42, n0 = P(0, 0), nw = P(-Math.sin(f), Math.cos(f)), n = [nw[0] - n0[0], nw[1] - n0[1]], p = P(-0.5, -0.62); S.torna("demir", p, [[0.03, g + 2.7], [0.03, g + 3.3]], 9, [0.35, 0.36, 0.37]); yuvarlak(S, [p[0] + n[0] * 0.05, p[1] + n[1] * 0.05], g + 2.99, n, 0.275, "kirmizi"); for (const [a, b, h, R, H] of [[-3.1, -1.6, 1.9, 1.1, 1.5], [-4.3, -1.4, 2.2, 1.2, 1.7], [-1.9, -2.4, 2.4, 1.0, 1.4], [-5.4, -1.8, 2.0, 1.1, 1.6]]) yesillik(S, P(a, b), g + h, { R, H, n: 700, K: ["#5d7040", "#74864e", "#48592f"], boy: 0.075 }, q); });
   return o;
 }

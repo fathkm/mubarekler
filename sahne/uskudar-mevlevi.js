@@ -8,6 +8,7 @@ import { yuz, sekilN, dortN } from "./bursa-ortak.js";
 import { ot } from "./uc-kumbetler-orgu.js";
 import { umMalzeme, AP, BP, DP, KP, FI, TA, FU, HE, HS, FEX, UEX } from "./uskudar-mevlevi-doku.js";
 import { umIc, umCanli } from "./uskudar-mevlevi-ic.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const PI = Math.PI, BEYAZ = renk("#efeeea"), KIRIK = renk("#ece0cb"), OLUK = renk("#3f4549"), MER = renk("#dcdad4"), TASR = renk("#c9c1b2"), KREM = renk("#efe5d2"); // saçak silmesi sıcak krem
 // Açıklık biçimleri; g kadar genişletilmiş dış çizgi
@@ -36,7 +37,7 @@ export function uskudarMevlevi(S) {
     merkez: T(-8.5, 16), yari: 11, on: FE.n, serbest, icKat: G + FI, tepe: 11, icMerkez: FE.at(0.5, -4.4), dolu: [A, Bb, D, Kk, HZ], T, G, E, W_, FE, FN, FW, FS, IA, SAN, DOR, dA, r,
     yer: (x, y, h) => { const t = Math.min(1, uzakP(AV, x, y) / 14); return G + (h - G) * t * t * (3 - 2 * t); }, sil: (b) => { const [x, y] = [b.m[0] - K0[0], b.m[1] - K0[1]]; return icinde([[-28, 8], [-8, -6], [-1, 18], [-8, 40], [-13, 60], [-25, 62], [-29, 26]], x, y); },
     alan: [["tasZ", pp([[-15.3, 10.2], [-7.3, 22.4], [-1.6, 18.2], [3.4, 31.5], [-4, 42], [-12, 41], [-18.6, 41], [-26, 30], [-21, 13]])], ["cim", pp([[-4, 42], [3.4, 31.5], [6, 39], [-1, 55], [-12, 58], [-16.5, 42]])], ["cim", pp([[-27, 27], [-19.8, 37.8], [-20, 41], [-26, 42.6], [-34, 38], [-34, 20]])], ["kaldirimZ", [FE.at(-7.4, 0), FE.at(-7.4, 2.4), FE.at(7.4, 2.4), FE.at(7.4, 0)]]],
-    agac: [["cinar", ...BN.at(4.6, 5.6), 0.72], ["cinar", ...FE.at(8.1, 1.8), 0.36], ["cinar", ...T(-1, 44), 0.7], ["cinar", ...T(-6, 52), 0.8], ["cinar", ...T(-30, 30), 0.75], ["servi", ...T(-29, 19), 0.6], ["cinar", ...W_(12, 14, 0).slice(0, 2), 0.7]],
+    agac: [["cinar", ...BN.at(4.6, 5.6), 0.72], ["cinar", ...T(-1, 44), 0.7], ["cinar", ...T(-6, 52), 0.8], ["cinar", ...T(-30, 30), 0.75], ["servi", ...T(-29, 19), 0.6], ["cinar", ...W_(12, 14, 0).slice(0, 2), 0.7]],
     vakit: "ogle", yayDar: [-8, 0], bakis: { u: [0.985, 0.17], e: 0.09, d: 20 }, yuru: [...T(1, 9.5), ...T(-3, 13)], engeller: [], icMalzeme: umMalzeme, icCanli: (K, sahne) => umCanli(o, S, K, sahne)
   };
   o.ziyaret = () => [
@@ -49,7 +50,7 @@ export function uskudarMevlevi(S) {
     { yol: [E(-2.4, -6.2, FU + 1.65), E(-1.6, -5.0, FU + 1.65)], bak: E(4.2, -4.3, FU + 1.5), ad: "Maksûre", yazi: "Ahşap parmaklığın ve üç kemerin arkası mutrip heyeti ile ziyaretçilere ayrılmıştı. Kuzeydeki kapı, yarım daire planlı ahşap mükebbireye açılır." }
   ];
   o.insan = () => [[...E(-1.4, -6.6, 0).slice(0, 2), G + FI, E(-0.6, -2.4, 0).slice(0, 2), "dua", "amca", 1], [...FE.at(-3.9, 5.2), S.h(...FE.at(-3.9, 5.2)), FE.at(-1, 0), "bagli", "genc"], [...W_(1.2, 13.4, 0).slice(0, 2), G, W_(5, 13.6, 0).slice(0, 2), "dua", "hanim"]];
-  o.yap = () => { if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => uzakP(AV, x, y) > 1.5 && Math.hypot(x - T(3, 11)[0], y - T(3, 11)[1]) > 15); semahane(); merdiven(); selamlik(); dedegan(); hazire(); avlu(); komsu(); umIc(S, o, acik); };
+  o.yap = () => { if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => uzakP(AV, x, y) > 1.5 && Math.hypot(x - T(3, 11)[0], y - T(3, 11)[1]) > 15); semahane(); merdiven(); selamlik(); dedegan(); hazire(); avlu(); komsu(); kaldirim(); umIc(S, o, acik); };
 
   /* ================= Ortak parçalar ================= */
   const cizgi = (F, ad, p, z, q, c, m = 5) => { for (let i = 1; i < p.length; i++) cubuk(S, ad, F.V(...p[i - 1], z), F.V(...p[i], z), q, c, m); };
@@ -186,6 +187,13 @@ export function uskudarMevlevi(S) {
     for (const [q, s] of [[K[1], 1], [K[2], -1]]) { const d = [FE.n[0] * -1, FE.n[1] * -1], e = [q[0] + d[0] * 1.9, q[1] + d[1] * 1.9]; void s; for (let i = 0; i <= 13; i++) { const z = [q[0] + (e[0] - q[0]) * (i / 13), q[1] + (e[1] - q[1]) * (i / 13)]; cubuk(S, "umDemir", [...z, G + 0.1], [...z, G + 1.95 + 0.25 * Math.sin((i / 13) * PI * 0.5)], 0.012, B, 5); } for (const h of [0.15, 1.1, 1.9]) cubuk(S, "umDemir", [...q, G + h], [...e, G + h], 0.018, B, 5); }
   }
   // Güneydeki bitişik komşu: beyaz ahşap kaplamalı ev, altı dükkân
+  // Cadde kaldırımı: bordür, küçük alıç, genç ladin, uçta çınar ve sokak lambası (yan yana duran arabalar çizilmedi)
+  function kaldirim() {
+    const A2 = sokakK(S, 61), z = (q) => S.h(q[0], q[1]); A2.bordur([FE.at(-FE.l / 2 - 7, 2.45), FE.at(FE.l / 2 + 1.5, 2.45)], { w: 0.16, h: 0.12, c: "#b0aca4" });
+    agacKoy(S, [["cinar", FE.at(-4.1, 1.75), 0.92, "badem"], ["cam", FE.at(1.55, 1.75), 0.4, "karacam"], ["cinar", FE.at(10.8, 1.75), 1.35, "badem"]]);
+    for (const x of [-4.1, 1.55, 10.8]) { const q = FE.at(x, 1.75); kt("duz", q, FE.d, z(q) - 0.1, 0.9, 0.9, 0.125, renk("#8f8a80")); kt("toprakK", q, FE.d, z(q) - 0.1, 0.74, 0.74, 0.14, B); }
+    A2.direk(FE.at(FE.l / 2 + 6.4, 2.1), 8.2, { u: FE.n, k: 1.6 }); { const q = FE.at(-FE.l / 2 + 0.6, 2.0), y = z(q); S.torna("duz", q, [[0.17, y], [0.17, y + 0.03], [0.11, y + 0.05], [0.08, y + 0.2]], 10, renk("#d9512a")); S.torna("duz", q, [[0.08, y + 0.2], [0.055, y + 0.34]], 10, renk("#eee9df")); S.torna("duz", q, [[0.055, y + 0.34], [0.025, y + 0.52], [0.004, y + 0.53]], 10, renk("#d9512a")); }
+  }
   function komsu() {
     const H = 7.3; Kk.forEach((a, i) => { const b = Kk[(i + 1) % 5], F = yuz(S, a, b, G), l = F.l / 2; if (i === 3) return; F.yuzey("umSiva", sekilN(dortN(-l, l, -1.4, 3.7)), 0, 0.25, renk("#b58a76")); F.yuzey("umLambri", sekilN(dortN(-l, l, 3.7, H)), 0.06, 1 / 2.4); F.kutu("umBoya", 0, 3.6, 0.06, F.l + 0.1, 0.2, 0.16, BEYAZ); for (const s of [-1, 1]) F.kutu("umBoya", s * (l - 0.09), 3.7, 0.08, 0.18, H - 3.7, 0.06, BEYAZ); const n = Math.max(1, Math.round(F.l / 2.4)); for (let k = 0; k < n; k++) { const x = -l + ((k + 0.5) * F.l) / n; F.sek("umBoya", sekilN(acik("duz", x, 4.7, 0.95, 1.75, 0.11), [acik("duz", x, 4.7, 0.95, 1.75)]), 0.06, 0.05, BEYAZ); dogra(F, "duz", x, 4.7, 0.95, 1.75, 0.11, { kat: [0.5] }); if (i < 3) { F.kutu("umCam", x, 0.35, 0.03, F.l / n - 0.5, 2.3, 0.06); F.kutu("umDuz", x, 2.72, 0.05, F.l / n + 0.02, 0.86, 0.16, renk("#1f4a38")); F.kutu("umBoya", x, 2.62, 0.05, F.l / n + 0.02, 0.07, 0.62, BEYAZ); for (const s of [-1, 1]) F.kutu("umDuz", x + s * (F.l / n / 2 - 0.24), 0.1, 0.05, 0.4, 2.5, 0.09, renk("#1f4a38")); for (const s of [-1, 0, 1]) F.kutu("umBoya", x + s * (F.l / n - 0.5) * 0.5, 0.35, 0.07, 0.07, 2.3, 0.05, KIRIK); } } });
     Kk.forEach((a, i) => { if (i === 3) return; const F = yuz(S, a, Kk[(i + 1) % 5], G), l = F.l / 2, m = Math.max(2, Math.round(F.l / 1.1)); F.kutu("umBoya", 0, H - 0.42, 0.06, F.l, 0.1, 0.1, BEYAZ); for (let k = 0; k < m; k++) { const x = -l + ((k + 0.5) * F.l) / m; F.kutu("umBoya", x, H - 0.34, 0.06, 0.09, 0.3, 0.16, BEYAZ); F.kutu("umBoya", x, H - 0.16, 0.06, 0.09, 0.12, 0.32, BEYAZ); } });

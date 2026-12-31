@@ -12,6 +12,7 @@ import { D4, mermerM, yerM } from "./pasa-ortak.js";
 import { cali } from "./vezir-ortak.js";
 import { yonV, kupTasT } from "./dort-turbe-ortak.js";
 import { cepheM, acikP, acikYan, zeminK, kiremitYuz } from "./bulut-k-ortak.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const isit = (L, k) => L.map((c) => [c[0] * k * 1.02, c[1] * k, c[2] * k * 0.95]); // karşı evlerin gölgesinde kalan cepheyi fotoğraftaki aydınlığa getirir
 const R = { m: isit(T_(["#dedcd9", "#d3d1ce", "#e6e4e0"]), 1.18), yesil: T_(["#6f7a66"])[0], altin: T_(["#c9a23e"])[0], krem: isit(T_(["#dccdb8", "#d3c4b0", "#e3d5c1"]), 1.2), pembe: isit(T_(["#c28f7b", "#b8836f", "#cb9b88"]), 1.08), pembeA: isit(T_(["#c39482"]), 1.08)[0], koyuT: T_(["#a8705c", "#9a624f"]), kursun: T_(["#4d4c4c"])[0], kursunA: T_(["#a3a6aa"])[0], ahsap: T_(["#4a291c"])[0], tahta: T_(["#7a604c"])[0], sari: T_(["#d8c8a4"])[0], sariK: T_(["#a5694f"])[0], siva: T_(["#dcd7cb"])[0], kir: T_(["#a4553c", "#b4634a", "#94482f", "#a86a52"]), demir: T_(["#23272a"])[0], tas: T_(["#a3a29d", "#94948f"]), ot: T_(["#6b7d42", "#58692f", "#7f8f4d"]), yap: T_(["#4a5d33", "#5b7040", "#3e4f2c"]), beyaz: T_(["#e8e9e8"])[0] };
@@ -33,7 +34,7 @@ export function mehmedMurad(S) {
   const o = {
     C: G, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0.5, -0.3), yari: 5, on: yonV(AZ - 8), tepe: 4.4, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, icMalzeme: () => malz(cep), yama: { m: Q(1, 1), y: 12 }, yayDar: [-3, 7], yer,
     serbest: (x, y) => { const [u, d] = M.ters(x, y), [a, b] = N.ters(x, y), [e, f] = K.ters(x, y); if (d < 0.35 && d > -17 && u > -9 && u < 2) return false; if (b < 0.4 && b > -4 && a > -0.3 && a < 10) return false; return f < 0.35 && f > -3 && e < 0.2 && e > -2.4 ? false : undefined; },
-    dolu: [camiP, [[6, -24.2], [14, -24.5], [15, -1], [9, -0.8]], [N.q(0, 0), N.q(9.6, 0), N.q(9.6, -0.4), N.q(0, -0.4)], [Q(U0, 0), Q(U1, 0), Q(U1, -0.6), Q(U0, -0.6)]], sil: (b) => icB(...b.m) || (Math.abs(b.m[0] - 11) < 2.5 && Math.abs(b.m[1] + 13) < 5) || b.p.some((p) => icB(...p) && M.ters(...p)[0] < 12), alan: [["tasZ", [Q(-1.3, 0), Q(-1.3, -8.2), Q(8.5, -8.2), Q(8.5, -5.2)]]],
+    dolu: [camiP, [[6, -24.2], [14, -24.5], [15, -1], [9, -0.8]], [N.q(0, 0), N.q(9.6, 0), N.q(9.6, -0.4), N.q(0, -0.4)], [Q(U0, 0), Q(U1, 0), Q(U1, -0.6), Q(U0, -0.6)]], sil: (b) => icB(...b.m) || (Math.abs(b.m[0] - 11) < 2.5 && Math.abs(b.m[1] + 13) < 5) || b.p.some((p) => icB(...p) && M.ters(...p)[0] < 12), alan: [["kaldirimZ", [Q(-12, 1.7), Q(8, 0.2), Q(14, -3), Q(16, 14), Q(-12, 14)]], ["tasZ", [Q(-1.3, 0), Q(-1.3, -8.2), Q(8.5, -8.2), Q(8.5, -5.2)]]],
     agac: [["cam", ...Q(9.2, -8.6), 0.55]], yuru: [...Q(1, 6), ...Q(0.3, 0)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis = { u: yonV(AZ - 8), e: 0.03, d: dikey ? 12.5 : 8.2 }; }; o.bakisSec();
@@ -98,11 +99,14 @@ export function mehmedMurad(S) {
   function alcakEv() { // fotoğrafta sağ arkada yalnız alçak kiremit çatılar görünür; haritadaki yapı izine alçak ev
     const k = [[6, -24.2], [14, -24.5], [15, -1], [9, -0.8]], e = g + 0.9, u = g + 2.4, p = [[10, -20.4], [12, -4.6]], z = (q, h) => [q[0], q[1], h]; for (let i = 0; i < 4; i++) { const a = k[i], b = k[(i + 1) % 4], l = Math.hypot(b[0] - a[0], b[1] - a[1]); Y("Siva").dort(z(a, g - 7), z(b, g - 7), z(b, e), z(a, e), [0, 0, l / 4, 0, l / 4, 2, 0, 2], R.siva); } for (const [a, b, c, d] of [[0, 1, 0, 0], [1, 2, 1, 0], [2, 3, 1, 1], [3, 0, 0, 1]]) kiremitYuz(S, "mmnKiremit", z(k[a], e), z(k[b], e), z(p[c], u), z(p[d], u), R.kir, r, { en: 0.34, q: 0.09 });
   }
+  const SARI = [0.75, 0.45, 0.024];
+  // Bordürdeki sarı babalar, duvarın arkasındaki koyu ağaç; cadde açık gri parke
+  function cevre() { const A2 = sokakK(S, 81); for (const a of [3.5, 5.7, 8.2]) { const q = N.q(a, 1.42), z = yer(...q, S.ham(...q)) + 0.05; S.kutu("duz", q, N.t, z, 0.26, 0.17, 0.14, SARI); S.torna("duz", q, [[0.11, z + 0.13], [0.085, z + 0.2], [0.004, z + 0.225]], 10, SARI); } agacKoy(S, [["cam", N.q(7.4, -2.6), 0.32, "karacam"], ["cinar", N.q(10.8, -3.4), 0.7, "zeytin"]]); void A2; }
   function sokak() { // tuğla kaldırım ve bordür
     const z = (F, u, d) => { const q = F.q(u, d); return [...q, yer(...q, S.ham(...q)) + 0.03]; }, ser = (F, a, b, d0, d1) => { const n = Math.ceil((b - a) / 0.8), m = 3; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const p = a + ((b - a) * i) / n, q = a + ((b - a) * (i + 1)) / n, e = d0 + ((d1 - d0) * j) / m, f = d0 + ((d1 - d0) * (j + 1)) / m; Y("Yol").dort(z(F, p, f), z(F, q, f), z(F, q, e), z(F, p, e), [p / 4, f / 4, q / 4, f / 4, q / 4, e / 4, p / 4, e / 4], [1, 1, 1]); } }; ser(N, -0.5, 9.8, -0.02, 1.35); ser(M, -1.4, 1.75, -0.05, 1.65);
     const bor = (F, a, b, d) => { const n = Math.round((b - a) / 0.8); for (let i = 0; i < n; i++) { const p = z(F, a + ((b - a) * i) / n, d), q = z(F, a + ((b - a) * (i + 1)) / n, d), l = Math.hypot(q[0] - p[0], q[1] - p[1]); S.kutu("mmnTas", [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], [(q[0] - p[0]) / l, (q[1] - p[1]) / l], (p[2] + q[2]) / 2 - 0.35, l - 0.012, 0.16, 0.37, kar(sec(R.tas), 0.95), 0.8); } }; bor(N, 0.4, 9.8, 1.42); bor(M, -1.3, 1.3, 1.72);
     for (let i = 0; i < (cep ? 30 : 130); i++) { const s = r() * 9.4; ot(Y("Ot"), z(N, s, 0.03 + r() * 0.08), 0.05 + r() ** 2 * 0.16, r, R.ot, 5); }
   }
-  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -8 && u < 13 && d > -17 && d < 13; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); kapi(); sacakU(); sagDuvar(); solDuvar(); arka(); alcakEv(); sokak(); };
+  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -8 && u < 13 && d > -17 && d < 13; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); kapi(); sacakU(); sagDuvar(); solDuvar(); arka(); alcakEv(); sokak(); cevre(); };
   return o;
 }

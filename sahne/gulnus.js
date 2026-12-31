@@ -7,6 +7,7 @@ import { glMezar } from "./gulnus-mezar.js";
 import { glCevre } from "./gulnus-cevre.js";
 import { rasgele } from "./dokular.js";
 import { P2, kar, ters, cokgen, boru, cubuk, yuz, sekilN, ag, kemerY, ofset, renk, B } from "./barok-ortak.js";
+import { cevre30, YES } from "./cevre30.js";
 
 export const AP = 3.8, KD = 0.4, C = [-1.2, 4.4], W1 = [-0.658, 0.753], N1 = [0.753, 0.658], F0 = Math.atan2(N1[1], N1[0]);
 export const MER = renk("#ffffff"), GRI = renk("#d9d9d5"), KOY = renk("#a9aaa4");
@@ -18,7 +19,7 @@ export const sivri = (x, w, y0, h, dik) => kemerY(x, w, y0, h, dik, 16);
 export function gulnus(S) {
   const Z = S.ham(...C) + 0.06, D = cokgen(8, AP, F0).map(([x, y]) => [x + C[0], y + C[1]]), I = cokgen(8, AP - KD, F0).map(([x, y]) => [x + C[0], y + C[1]]), Q = (s, t, h) => [...T(s, t), Z + h], uzak = (x, y) => { let m = -1e9; for (let k = 0; k < 8; k++) m = Math.max(m, (x - C[0]) * Math.cos(F0 + (k * P2) / 8) + (y - C[1]) * Math.sin(F0 + (k * P2) / 8)); return m; };
   const hu = [Math.cos(3.86), Math.sin(3.86)], hv = [-hu[1], hu[0]], KB = (a, b) => [C[0] + hu[0] * a + hv[0] * b, C[1] + hu[1] * a + hv[1] * b], kb = (x, y) => [(x - C[0]) * hu[0] + (y - C[1]) * hu[1], (x - C[0]) * hv[0] + (y - C[1]) * hv[1]]; // mezar ekseni: baş güneybatıda
-  const o = { C, merkez: C, yari: 7, on: N1, T: (a, b) => [a, b], Z, Q, W: (u, d, h) => [...KB(-u, d), Z + h], uzak, D, I, tepe: 11, vakit: "ogle", insanOto: 0, engeller: [], dolu: [], alan: [], agac: [], hedefKay: [0, 0], yayDar: [-13, 8], bakis: { u: [Math.cos(F0 - 0.25), Math.sin(F0 - 0.25)], e: 0.13, d: 19 }, yuru: [...T(16, -4), ...T(11, -2)], icMalzeme: () => glMalzeme(S.cep), get cep() { return !!S.cep; } };
+  const o = { C, merkez: C, yari: 7, on: N1, T: (a, b) => [a, b], Z, Q, W: (u, d, h) => [...KB(-u, d), Z + h], uzak, D, I, tepe: 11, vakit: "ogle", insanOto: 0, engeller: [], dolu: [], alan: [], agac: [["cam", ...T(17.5, -10.4), 0.8]], hedefKay: [0, 0], yayDar: [-13, 8], bakis: { u: [Math.cos(F0 - 0.25), Math.sin(F0 - 0.25)], e: 0.13, d: 19 }, yuru: [...T(16, -4), ...T(11, -2)], icMalzeme: () => glMalzeme(S.cep), get cep() { return !!S.cep; } };
   glCevre.hazirla(S, o);
   o.serbest = (x, y) => { const [s, t] = st(x, y), u = uzak(x, y), [a, b] = kb(x, y); if (Math.abs(a) < 1.8 && Math.abs(b) < 0.95) return false; if (u < AP - KD - 0.3) return true; if (s > 2.9 && s < 5 && t > -0.72 && t < 0.42) return true; if (u < AP + 0.35) return false; return o.cevreSerbest(s, t, x, y); };
   o.ziyaret = () => [
@@ -32,7 +33,12 @@ export function gulnus(S) {
     { yol: [[...KB(-2.4, -1.5), Z + 1.62], [...KB(-2.4, 1.1), Z + 1.6], [...KB(-0.9, 2.3), Z + 1.58], [...KB(-0.35, 2.6), Z + 1.55]], bak: [...KB(0.8, -0.3), Z + 0.95], ad: "Huzurda", yazi: "Çiçekli kabrin iki ucunda, Lâle Devri'nin en güzel örneklerinden sayılan işlemeli iki taş yükselir. Baş taşının yeşil satırlarındaki şiirin yeri burada dal bezemesiyle gösterildi. Ziyaret burada bir Fâtiha ile tamamlanır." }
   ];
   o.insan = () => [[...KB(2.1, -1.75), Z, C, "dua", "hanim"], [...T(11.4, -4.0), Z, T(4, 0), "bagli", "amca", 1], [...T(4.2, 9.4), Z, T(6.4, 5), "bagli", "genc", 1], [...T(2.3, 7.7), Z, T(0, 0), "dua", "ceketli", 1]];
-  o.yap = () => { govde(); kafesKubbe(); kabir(); glSebil(S, o); glCevre(S, o); }; return o;
+  o.yap = () => { govde(); kafesKubbe(); kabir(); glSebil(S, o); glCevre(S, o); }; // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Avluda sararmış genç ağaç, sokakta yazısı okunmayan yön levhası ve aydınlatma direği
+    A.fidan(T(13.5, 2.5), { H: 3.1, R: 1.05, n: 900, b: 0.07, K: ["#c79a2c", "#b98a26", "#8f8a34"].map(A.renk) }); A.cali(T(16.8, -3.9), { R: 0.7, H: 0.8, n: 420, K: YES.simsir }); A.cali(T(9.2, 2.3), { R: 0.5, H: 0.9, n: 300, K: YES.kuru });
+    A.levha([-1.6, 16.4], [0.75, 0.66], { w: 1.15, h: 0.42, alt: 2.35, c: "#1f5fa8" }); A.direk([7.6, -1.4], [-0.75, -0.66], { H: 7.2, c: "#6f7577" });
+  });
 
   function govde() {
     const cep = !!S.cep, L0 = 2 * AP * Math.tan(Math.PI / 8), pal = (n, w) => { const P = [[0, 0]], y = [[0, 0.1], [0.12, 0.12], [0.1, 0.2], [0.24, 0.24], [0.3, 0.33], [0.5, 0.45]]; for (let k = 0; k < n; k++) { const X = k * w; for (const [a, b] of cep ? [[0, 0.1], [0.24, 0.26], [0.5, 0.45]] : y) P.push([X + a * w, b]); for (const [a, b] of ters(cep ? [[0, 0.1], [0.24, 0.26]] : y.slice(0, 5))) P.push([X + (1 - a) * w, b]); } P.push([n * w, 0]); return ters(P); };

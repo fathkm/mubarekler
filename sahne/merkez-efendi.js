@@ -7,6 +7,7 @@ import { meIc, meCanli } from "./merkez-efendi-ic.js";
 import { meCevre } from "./merkez-efendi-cevre.js";
 import { cevre, duz } from "./mihrisah-ortak.js";
 import { kar, kursunKubbe, cubuk, renk, B } from "./barok-ortak.js";
+import { budanmis } from "./bulut-a-cevre.js";
 
 export const A0 = -5, A1 = 6.3, B0 = -6.66, B1 = 5.2, FL = 0.14, SY = 3.35, KUB = [-1, -3.72], DV = 0.35; // sınırlar, iç zemin, saçak, kubbe ortası, duvar kalınlığı
 const kem = (x, w, y, h) => ({ x, w, y, h, dik: w / 2, p: 2 }), dik = (x, w, y, h) => ({ x, w, y, h, dik: 0.001, p: 40 });
@@ -20,7 +21,7 @@ export function merkezEfendi(S) {
   const Q = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], X = (x, y, h) => [x, y, Z + h];
   const o = {
     C: [0, 0], merkez: [0, 0], yari: 6.6, on: f, P, T: P, ab, Q, I, Z, G, e, f, get cep() { return !!S.cep; }, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: P(-1, 1.6), tepe: 7.2, vakit: "ogle", insanOto: 0, eskiMezar: true,
-    dolu: [ccw([P(A0, B0), P(A1, B0), P(A1, B1), P(A0, B1)])], alan: [], agac: [], yayDar: [-13, 1], bakis: { u: P(-0.62, 0.78), e: 0.16, d: 17 }, yuru: [...P(-4, 11), ...P(-2.4, 4)], engeller: [], icMalzeme: () => meMalzeme(S.cep), icCanli: (K, sahne) => meCanli(o, S, K, sahne)
+    dolu: [ccw([P(A0, B0), P(A1, B0), P(A1, B1), P(A0, B1)])], alan: [], agac: [], yayDar: [-13, 1], bakis: { u: P(-0.62, 0.78), e: 0.1, d: 17 }, yuru: [...P(-4, 11), ...P(-2.4, 4)], engeller: [], icMalzeme: () => meMalzeme(S.cep), icCanli: (K, sahne) => meCanli(o, S, K, sahne)
   };
   o.serbest = (x, y) => {
     const [a, b] = ab(x, y); kat = Z; if (Math.abs(a - KAPI.x) < 0.36 && b > 4.4 && b < 6) { kat = b < 5.3 ? G : Z + 0.08; return true; }
@@ -40,7 +41,7 @@ export function merkezEfendi(S) {
     { yol: [I(-3.85, 0.2, 1.6), I(-3.1, -0.85, 1.6), I(-0.6, -0.9, 1.66), I(0.15, -1.12, 1.68)], bak: I(-1.35, -3.55, 1.28), ad: "Huzurda", yazi: "Merkez Efendi'nin sandukası çinili, kubbeli odadadır. Üstünde siyah bir örtü, çevresinde sedef kakmalı ahşap bir korkuluk vardır. Kapısı kapalı tutulduğundan ziyaret yeşil demirlerin önünden yapılır." }
   ];
   o.insan = () => [[...P(-3.75, 0.9), G, P(-1, 0.8), "dua", "ceketli"], [...P(-6.6, 8.6), Z, P(-2.3, 5), "bagli", "amca", 1], [-9.2, 5.8, Z, P(-2, 0), "dua", "hanim", 1], [-17, 1, Z, [-17, -9], "bagli", "genc", 1]];
-  o.yap = () => { govde(); cati(); meCevre(S, o); if (o.oda !== "yok") meIc(S, o); }; return o;
+  o.yap = () => { govde(); cati(); meCevre(S, o); for (const [x, y, H, q] of [[6.5, -19, 12, 0.3], [1, -24, 11, 0.26], [13, -20.5, 10.5, 0.24]]) budanmis(S, (a, b, h) => [a, b, Z + h], [x, y, 0], { H, q, k: 4, ince: 0.56, r: S.r.bind(S), c: renk("#7b6f65") }); if (o.oda !== "yok") meIc(S, o); }; return o;
 
   /* Baklava örgülü yeşil demir, kemerde ışınlar */
   function lokma(F, q, z) { const D = "meDemir", cep = !!S.cep, ys = q.y + q.h - (q.p === 2 ? q.dik : 0), n = 5, d = q.w / n, x0 = q.x - q.w / 2, k = Math.max(1, Math.round((ys - q.y) / (d * 1.25))), dy = (ys - q.y) / k; F.boru(D, cevre(q, cep ? 8 : 14), z, 0.018, YSL, true, 4); F.boru(D, [[x0, ys], [x0 + q.w, ys]], z, 0.016, YSL); for (let j = 0; j < k; j++) for (let i = 0; i < n; i++) for (const s of [0, 1]) cubuk(S, D, F.V(x0 + (i + s) * d, q.y + j * dy, z + s * 0.012), F.V(x0 + (i + 1 - s) * d, q.y + (j + 1) * dy, z + s * 0.012), 0.012, YSL, 4); if (q.p === 2) { const m = cep ? 9 : 15; F.boru(D, Array.from({ length: 9 }, (_, i) => [q.x + 0.12 * Math.cos((i / 8) * Math.PI), ys + 0.12 * Math.sin((i / 8) * Math.PI)]), z, 0.014, YSL, false, 4); for (let i = 1; i < m; i++) { const t = (i / m) * Math.PI; cubuk(S, D, F.V(q.x + 0.12 * Math.cos(t), ys + 0.12 * Math.sin(t), z), F.V(q.x + q.dik * 0.97 * Math.cos(t), ys + q.dik * 0.97 * Math.sin(t), z), 0.013, YSL, 4); } } }

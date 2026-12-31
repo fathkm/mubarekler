@@ -5,13 +5,14 @@ import { yum, dortN } from "./bursa-ortak.js";
 import { ot } from "./uc-kumbetler-orgu.js";
 import { kar, ters, boru, cubuk, sekilN, renk, B, P2 } from "./barok-ortak.js";
 import { gulce, lokma, kucukMezar, lahitT, akar, nemli, YES } from "./fatma-sultan-mezar.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const A = 4.45, TAS = renk("#d6ccba"), GRI = renk("#c8beac"), KOY = renk("#7d7466"), DW = -4.2, KP = [-18.55, -15.35], YL = [-18.2, -15.75]; // duvarın cadde yüzü, kapı, yol
 const KA = 9.2, KE = 11.8; // arka yol (revak önü)
 
 export function nkCevre(S, o) {
   const { P, V, Fy, Z, u, v } = o, r = rasgele(1622), g = (a, b) => S.h(...P(a, b)), hat = (...L) => (S.duvarHat ||= []).push(L.map((q) => P(...q)));
-  duvarSira(-15.35, -A - 0.1, 6); duvarSira(A + 0.1, 17.0, 7); kapi(); medDuvar(); demirKapi(); yol(); mezarlar(); arka(); cadde();
+  duvarSira(-15.35, -A - 0.1, 6); duvarSira(A + 0.1, 17.0, 7); kapi(); medDuvar(); demirKapi(); yol(); mezarlar(); arka(); cadde(); sokak();
 
   // Yaşlılık lekesi: L dış çizgi, D boşluklar
   function yas(F, x0, x1, y0, y1, D = [], z = 0.012) { F.pano("nkLeke", sekilN(dortN(x0, x1, y0, y1), D), z, B, [(x1 - x0) / 4, (y1 - y0) / 4]); }
@@ -76,8 +77,14 @@ export function nkCevre(S, o) {
   function arka() { // revakın gerisindeki alçak bahçe duvarı
     const F = Fy([15.6, YL[0]], [15.6, 12]); hat([15.8, YL[0]], [15.8, 12]); F.sek("mzEski", sekilN(dortN(-F.l / 2, F.l / 2, -1, 1.7)), -0.35, 0.35, renk("#e9e2d6")); F.kutu("mzDuz", 0, 1.7, -0.17, F.l, 0.12, 0.5, KOY); { const G = Fy([-3.9, 17.4], [15.6, 17.4]); void G; }
   }
+  // Kapının iki yanında siyah sarı bantlı üçlü babalar, direk dibinde mavi boyalı lastik saksı, duvarın arkasında koyu ağaçlar
+  function sokak() {
+    const A2 = sokakK(S, 41); for (const b of [-13.2, -20.9]) { const L = [-1, 0, 1].map((i) => P(-6.35, b + i * 0.85)), z = g(-6.35, b) + 0.04; S.kutu("duz", P(-6.35, b), v, z - 0.05, 2.2, 0.16, 0.11, renk("#26282a")); for (const p of L) A2.baba(p, { H: 0.78, R: 0.045, tip: "serit", c: "#1f2122", c2: "#e3b51f", z: z + 0.05 }); }
+    { const p = P(-6.5, 11.5), z = g(-6.5, 11.5) + 0.04; S.torna("duz", p, [[0.24, z + 0.02], [0.34, z], [0.38, z + 0.1], [0.35, z + 0.22], [0.24, z + 0.24], [0.2, z + 0.14]], 18, renk("#2f6f9e")); S.torna("duz", p, [[0.2, z + 0.1], [0.23, z + 0.32], [0.19, z + 0.32], [0.004, z + 0.29]], 14, renk("#e6e2d8")); for (let i = 0; i < 9; i++) { const a = i * 0.7; cubuk(S, "duz", [...p, z + 0.29], [p[0] + 0.13 * Math.cos(a), p[1] + 0.13 * Math.sin(a), z + 0.62 + (i % 3) * 0.08], 0.008, renk("#4d6b34"), 4); } }
+    agacKoy(S, [["cinar", P(1.5, 15.2), 1.5, "ihlamur"], ["cinar", P(5.6, 18), 1.35, "ihlamur"], ["cinar", P(6.8, -9), 1.3, "ihlamur"], ["cinar", P(2.2, -13.4), 1.15, "badem"], ["cam", P(9, -20), 0.8, "karacam"]]);
+  }
   function cadde() { // kaldırım taşı ve cadde döşemesi
-    const n = 24, b0 = -30, b1 = 24, y = (a, b) => g(a, b) + 0.03; for (let i = 0; i < n; i++) { const p = b0 + ((b1 - b0) * i) / n, q = b0 + ((b1 - b0) * (i + 1)) / n, f = (a, b, h = 0) => [...P(a, b), y(a, b) + h]; S.b("nkKaldirim").dort(f(-11.6, q), f(-11.6, p), f(-5.35, p), f(-5.35, q), [q / 2, 0, p / 2, 0, p / 2, 3.1, q / 2, 3.1], B); S.kutu("mzEski", P(-5.12, (p + q) / 2), v, y(-5.1, (p + q) / 2) - 0.3, (b1 - b0) / n + 0.01, 0.44, 0.4, GRI); S.b("mzEski").dort(f(-4.95, q, 0.09), f(-4.95, p, 0.09), f(-3.9, p, 0.09), f(-3.9, q, 0.09), [q / 2, 0, p / 2, 0, p / 2, 0.5, q / 2, 0.5], KOY); }
+    const n = 24, b0 = -30, b1 = 24, y = (a, b) => g(a, b) + 0.03; for (let i = 0; i < n; i++) { const p = b0 + ((b1 - b0) * i) / n, q = b0 + ((b1 - b0) * (i + 1)) / n, f = (a, b, h = 0) => [...P(a, b), y(a, b) + h]; S.b("nkKaldirim").dort(f(-11.6, q), f(-11.6, p), f(-5.35, p), f(-5.35, q), [q / 2, 0, p / 2, 0, p / 2, 3.1, q / 2, 3.1], kar(B, 0.8)); S.kutu("mzEski", P(-5.12, (p + q) / 2), v, y(-5.1, (p + q) / 2) - 0.3, (b1 - b0) / n + 0.01, 0.44, 0.4, GRI); S.b("mzEski").dort(f(-4.95, q, 0.09), f(-4.95, p, 0.09), f(-3.9, p, 0.09), f(-3.9, q, 0.09), [q / 2, 0, p / 2, 0, p / 2, 0.5, q / 2, 0.5], KOY); }
     // Cadde lambası ve ferforje kol
     { const c = P(-5.5, 11.5), h = g(-5.5, 11.5), D = renk("#8f9498"); S.torna("mzMermer", c, [[0.09, h], [0.09, h + 1.1], [0.055, h + 1.15], [0.05, h + 7.6]], 10, D); cubuk(S, "mzMermer", [...c, h + 7.55], [...P(-7.2, 11.5), h + 7.9], 0.04, D, 6); S.kutu("mzMermer", P(-7.4, 11.5), u, h + 7.85, 0.6, 0.22, 0.09, D); S.lambaNok?.push([...P(-7.4, 11.5), h + 7.8]); }
   }

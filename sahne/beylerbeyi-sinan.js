@@ -1,6 +1,7 @@
 // BEYLERBEYİ TÜRBESİ (Edirne, Beylerbeyi Camii haziresi, 1429 dolayı): sekizgen kesme taş gövde, kaburgalı kurşun kubbe, kuzeybatıda mukarnaslı kapı, kıble yüzünde tuğla dolgulu pencere.
 // Dayanak: Commons'taki yedi serbest fotoğraf (Sadrettin, CC BY-SA 4.0). Ölçüler iki fotoğrafa birlikte oturtulan kamerayla bulundu; ölçek haritadaki sekizgenden.
 // K(a, b): (0,0) türbenin ortası; b içeri doğru (kıble, güneydoğu), a kapıya bakana göre sağ (güneybatı). h: güneydoğu dibinden metre.
+import { renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { yum } from "./bursa-ortak.js";
 import { tasDuvar, ag } from "./uc-kumbetler-orgu.js";
@@ -10,6 +11,7 @@ import { sivF, sivN, kemerTas } from "./ahmed-gazi-becin-ortak.js";
 import { minareYap, cubuk } from "./barok-ortak.js";
 import { bsMalzeme, R } from "./beylerbeyi-sinan-doku.js";
 import { ayikla, dikTas, otlar, ikiTas } from "./fatma-hanim-ortak.js";
+import { budanmis } from "./bulut-a-cevre.js";
 
 // Bursa kemeri: yuvarlak omuz, tepeye düz çıkan kollar (ikinci fotoğraftan okunan eğri)
 const KE = [[1, 0], [0.985, 0.1], [0.94, 0.2], [0.86, 0.32], [0.74, 0.46], [0.57, 0.62], [0.4, 0.75], [0.2, 0.88], [0, 1]], KN = (W, H, y) => [...KE.map(([a, b]) => [-a * W, y + b * H]), ...KE.slice(0, -1).reverse().map(([a, b]) => [a * W, y + b * H])], KF = (W, H, y) => (x) => { const u = Math.min(1, Math.abs(x) / W); let i = 1; while (i < 8 && KE[i][0] > u) i++; const [a, b] = KE[i - 1], [c, d] = KE[i]; return y + H * (b + ((d - b) * (a - u)) / (a - c)); };
@@ -25,8 +27,8 @@ export function beylerbeyiSinan(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.max(0, Math.hypot(a, b) - 9); return d > 15 ? h : g + zm(a, b) + (h - g - zm(a, b)) * yum(0, 15, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); kat = S.h(x, y); if (Math.abs(a) < 1.6 && b < -A && b > -A - 1.2) { kat = g + 0.3; return true; } return uz8(a, b) > A + 0.45 ? undefined : false; }, get icKat() { return kat; },
     dolu: [sek(A + 0.1).map((p) => K(...p))], engeller: [], sil: (b) => Math.hypot(b.m[0] - O[0], b.m[1] - O[1]) < 5, alan: [["mezarlik", [[25.4, -14.8], [25.6, 18], [-18, 27], [-26, 15], [-44, -7], [-43.6, -28.6]].map((q) => K(...q))], ["kaldirimZ", [[4, -8], [26, -2.4], [26, -0.6], [4, -6]].map((q) => K(...q))]],
-    agac: [["cinar", -8.5, -4.5, 0.85], ["cinar", -11, 9, 1.0], ["cinar", 9, 13, 0.9], ["cinar", -17, -3, 0.9], ["cinar", -5.4, -19.4, 1.05], ["cam", 22, 24, 0.95], ["cam", 18, 27, 0.85], ["cam", 26, 21, 0.9]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
-    yayDar: [-15, 8], bakis: { u: [K(0.62, -0.79)[0] - O[0], K(0.62, -0.79)[1] - O[1]], e: 0.1, d: 21 }, insanOto: 0, yuru: [...K(17, -3.7), ...K(0, -4)], icMalzeme: () => bsMalzeme(cep)
+    agac: [["cinar", 9, 13, 0.9], ["cinar", -17, 9, 0.9], ["cam", 22, 24, 0.95], ["cam", 18, 27, 0.85], ["cam", 26, 21, 0.9]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
+    yayDar: [-15, 8], bakis: { u: [K(0.93, -0.36)[0] - O[0], K(0.93, -0.36)[1] - O[1]], e: 0.085, d: 24 }, insanOto: 0, yuru: [...K(17, -3.7), ...K(0, -4)], icMalzeme: () => bsMalzeme(cep)
   };
   o.ziyaret = () => [
     { yol: [w(20.5, -2.9, 1.4), w(16.5, -3.9, 1.35)], bak: w(0, 0, 4.6), ad: "Beylerbeyi Türbesi", yazi: "Türbe, Sinâneddin Yûsuf Paşa'nın 1429'da yaptırdığı Beylerbeyi Camii'nin haziresindedir. Kitabesi yoktur; camiyle aynı yılda yapıldığı düşünülür." },
@@ -38,7 +40,9 @@ export function beylerbeyiSinan(S) {
   o.insan = () => [[...K(-2.4, -7.6), S.h(...K(-2.4, -7.6)), K(0, -4), "dua", "amca"], [...K(7.6, -8.4), S.h(...K(7.6, -8.4)), K(0, 0), "bagli", "hanim"]];
   // Beylerbeyi Camii'nin tek minaresini aşağıda biz çiziyoruz; genel cami ikincisini eklemesin
   if (!S.bsMinare) { S.bsMinare = 1; const asıl = S.minare; S.minare = function (c, ...r) { return Math.hypot(c[0] + 2.5, c[1] + 44.4) < 26 ? undefined : asıl.call(this, c, ...r); }; }
-  o.yap = () => { for (let i = 0; i < 8; i++) yuz8(i); kapi(); ust(); kaide(); hazire(); yol(); duvar(); minare(); S.cimenSay = cep ? 1400 : 2400; ayikla(S, o, (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a, b) > 14 && !(b < -3 && a > -6 && a < 30 && b > -30) && !(a > 5 && a < 28 && b > -9 && b < 6); });
+  o.yap = () => { for (let i = 0; i < 8; i++) yuz8(i); kapi(); ust(); kaide(); hazire(); yol(); duvar(); minare();
+    // Kışın yapraksız ağaçlar: türbenin arkasında iki uzun, hazirenin yol tarafında taçları yuvarlak budanmış üç ağaç
+    for (const [a, b, H, q] of [[-9, 3.5, 13, 0.26], [-11.5, 1.2, 12, 0.24], [-8.5, -12.5, 6.4, 0.2], [-13, -15.5, 6.8, 0.22], [-3.5, -17, 6.2, 0.2]]) { const c = K(a, b); budanmis(S, (x, y, h) => [x, y, h], [...c, S.h(...c)], { H, q, k: 4, ince: 0.58, r, c: renk("#6d625a") }); } S.cimenSay = cep ? 1400 : 2400; ayikla(S, o, (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a, b) > 14 && !(b < -3 && a > -6 && a < 30 && b > -30) && !(a > 5 && a < 28 && b > -9 && b < 6); });
     // hazirede fotoğraflarda servi yok; genel yerleşim eklemesin
     const el = new Set(o.agac.map((q) => q[1] + "_" + q[2])), es = S.serpistir; S.serpistir = function (q) { const d = es.call(this, q); for (const t in d.agac || {}) d.agac[t] = d.agac[t].filter((p) => { const [a, b] = ab(p[0], p[1]); return el.has(p[0] + "_" + p[1]) || b < DV(a) - 1 || Math.hypot(a, b) > 34; }); return d; }; };
   const DR = [[0.35, -7.6], [7.2, -6.4], [9.4, -1.2], [7.6, 7.2], [1, 9.4], [-6, 10.5], [-11.5, 7], [9.4, 3], [4.5, 9]]; // durak yerleri: taşla kapanmasın

@@ -44,8 +44,8 @@ export function timurtas(S) {
   const o = {
     merkez: C, yari: 5.4, on: [-u[0], -u[1]], tepe: 5.4, vakit: "sabah", yer, hedefKay: [0, 0], sil: (b) => b.tur === "turbe" && uz(b.m, C) < 12, dolu: [P0, TR],
     alan: [["cim", ccw([K(-18, -15), K(2.4, -15), K(2.4, 19), K(-18, 19)])], ["molozZ", ccw([K(-7.6, -7.6), K(HB + 0.2, -7.6), K(HB + 0.2, -HB + 0.1), K(-HB + 0.1, HB - 0.2), K(-7.6, HB + 0.6)])], ["andezitZ", ccw([K(HB - 0.05, -13), K(HB + 3.9, -13), K(HB + 3.9, 16), K(HB - 0.05, 16)])]],
-    agac: [["cam", ...K(-6.5, 12.5), 1.15], ["cinar", ...K(-12, 6), 1.0], ["cinar", ...K(-3, 16), 0.95], ["cam", ...K(-13, -9), 1.05], ["cinar", ...K(-7, -14.5), 0.9], ["cinar", ...K(-1, 21), 0.9]],
-    yama: { m: K(1.5, 1), y: 10 }, bakis: { u: [Math.cos(FAZ + 0.62), Math.sin(FAZ + 0.62)], e: 0.07, d: 14.5 }, yuru: [...K(-8, -3), ...K(-4.8, 0)], icMalzeme: malzeme
+    agac: [["cinar", ...K(-9.5, -4.5), 1.35], ["cinar", ...K(-12, 3), 1.3], ["cinar", ...K(-3, 16), 0.95], ["cam", ...K(-13, -9), 1.05], ["cinar", ...K(-7, -14.5), 0.9], ["cinar", ...K(-1, 21), 0.9]],
+    yama: { m: K(1.5, 1), y: 10 }, bakis: { u: [Math.cos(FAZ + 1.3), Math.sin(FAZ + 1.3)], e: 0.06, d: 13 }, yuru: [...K(-8, -3), ...K(-4.8, 0)], icMalzeme: malzeme
   };
   o.serbest = (x, y) => { const [a, b] = yerel(x, y); if (Math.abs(b) < 0.42 && a > -HB - 0.7 && a < -HB + KAL + 0.35) return true; if (a > -HB + KAL + 0.2 && a < HB - KAL - 0.3 && Math.abs(b) < HB - KAL - 0.3) return !(a > -1.35 && a < 1.2 && b > -0.15 && b < 1.25) && !kok.some((q) => Math.hypot(a - q[0], b - q[1]) < q[2] + 0.28); return undefined; };
   o.insanOto = 0; o.insan = () => [[...K(-5.8, 1.5), S.h(...K(-5.8, 1.5)), K(0, 0), "dua", cep ? "ceketli" : "amca"], [...K(-3, -4.7), S.h(...K(-3, -4.7)), K(0, 0), "dua", "hanim"], [...K(6.2, -4.6), S.h(...K(6.2, -4.6)), K(3.3, 0), "bagli", "genc"]];

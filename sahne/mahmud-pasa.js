@@ -6,6 +6,7 @@ import { kemerN, dortN } from "./bursa-ortak.js";
 import { mpMalzeme, MP } from "./mahmud-pasa-doku.js";
 import { mpCevre } from "./mahmud-pasa-cevre.js";
 import { UV, KUR, KURK, kar, ters, kemerY, yayY, cokgen, cerceve, boru, izgara, sove, kursunKubbe, kasa, cubuk, yuz, sekilN, ag, ofset, renk, B } from "./barok-ortak.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AP = 4.86, H = 10.05, KO = 0.44, W0 = 1.7209, TAS = renk("#e6dfd3"), GRI = renk("#cfc7ba"), KOY = renk("#9b9284"), MER = renk("#dfe2e6"), DEMR = renk("#1e3a3c"), KRS = [1.02, 0.95, 0.86]; // KRS: güneşte ağarmış kurşun
 const { X0, X1, Y0, Y1, XP, YP, PW, PY, PH } = MP, uzak = (a, b) => { let m = -1e9; for (let k = 0; k < 8; k++) m = Math.max(m, a * Math.cos((k * Math.PI) / 4) + b * Math.sin((k * Math.PI) / 4)); return m; };
@@ -68,5 +69,10 @@ export function mahmudPasa(S) {
     for (let i = 0; i < 32; i++) { const t = W0 + ((i + 0.5) / 32) * 6.283185, c = Math.cos(t), s = Math.sin(t); let m = 1e9; for (let k = 0; k < 8; k++) { const e = c * Math.cos(W0 + (k * Math.PI) / 4) + s * Math.sin(W0 + (k * Math.PI) / 4); if (e > 0.1) m = Math.min(m, (AP + 0.34) / e); } cubuk(S, "kursun", [C[0] + c * m, C[1] + s * m, y + 0.02], [C[0] + c * R, C[1] + s * R, y + 0.25], 0.022, KURK, 4); }
     kursunKubbe(S, C, y + 0.22, R, 3.7, { nk: 32, n: 64, al: 0, kal: 0.026, r: KRS }); S.torna("kursun", C, [[0.16, y + 3.9], [0.1, y + 3.95], [0.04, y + 3.99], [0.06, y + 4.05], [0.03, y + 4.11], [0.012, y + 4.21], [0.003, y + 4.35]], 10, KURK);
   }
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Hazireyi dolduran gür yeşillik ve türbenin sağ yüzüne yaslanan koyu servi
+    const T = (x, y) => [x + C[0], y + C[1]]; for (const [x0, y0, x1, y1, w] of [[-10.2, -0.4, -12.2, -6.2, 2.0], [-13.6, 0.6, -15.4, -5.4, 2.0], [-6.9, 9.6, -0.4, 11.6, 1.3], [-6.4, 11.6, -1.2, 13.4, 1.1]]) A.tarh(T(x0, y0), T(x1, y1), w, { h: 0.62, sik: 75, by: 0.09, K: YES.acik, z: o.Z });
+    A.top(T(-5.0, -7.6), { R: 1.0, H: 6.4, n: 2200, b: 0.12, K: YES.koyu, govde: 0.3, z: o.Z });
+  });
 }

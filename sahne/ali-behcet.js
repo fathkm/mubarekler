@@ -20,7 +20,7 @@ export function aliBehcet(S) {
     merkez: mer, yari: 9, tepe: 19.5, vakit: "ogle", icKat: g, icMalzeme: () => abhcMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: 0.02, e: 0.02, d: 28, dik: { s: 0.02, e: 0.03, d: 31 } }, yayDar: [-3, 1],
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > SL - 2.4 && a < 9.8 && b > -UZ - 0.3 && b < 1.5 ? (a > YS + 0.4 && b > -9.2 ? undefined : false) : undefined; },
     dolu: [X.pol([[SL, -UZ], [YS, -UZ], [YS, 0.2], [SL, 0.2]]), X.pol([[YS, -UZ], [9.4, -UZ], [9.4, -9.4], [YS, -9.4]]), X.pol([[MA - MK, MB - MK], [MA + MK, MB - MK], [MA + MK, MB + MK], [MA - MK, MB + MK]])], sil: (b) => { const [a, c] = ab(...b.m); return (a > -7 && a < 9 && c > -20 && c < 1) || Math.hypot(b.m[0] + 27.7, b.m[1] + 28.6) < 4; }, alan: [["tasZ", X.pol([[-10, 9], [8, 9], [8, 0], [-10, 0]])]],
-    agac: [["servi", ...P(9.3, -5.6), 1.1], ["servi", ...P(12.2, -1.5), 1.15], ["cinar", ...P(10.4, 0.8), 0.55], ["cinar", ...P(9.6, -3), 0.5]], yuru: [...P(6.7, 5), ...P(6.6, -4)]
+    agac: [["servi", ...P(9.3, -5.6), 1.3], ["servi", ...P(9.6, 1.6), 1.6], ["servi", ...P(12.4, 0.2), 1.5], ["servi", ...P(-8.8, 1.2), 1.65], ["servi", ...P(-11.2, -0.6), 1.45], ["cinar", ...P(9.6, -3), 0.5]], yuru: [...P(6.7, 5), ...P(6.6, -4)]
   });
   o.ziyaret = () => [
     { yol: [W(8.8, 8.6, 1.65), W(8.57, 7.37, 1.6)], bak: W(-1.4, -0.4, 4.1), ad: "Küçük Selimiye Camii", yazi: "Nakşî şeyhi Ali Behçet Efendi 1822’de vefat etti; kabri Selimiye Tekkesi’nin haziresindedir. Fotoğraf tekkenin camisini gösterir. Öndeki iki servi yapıyı kapattığı için çizilmedi." },

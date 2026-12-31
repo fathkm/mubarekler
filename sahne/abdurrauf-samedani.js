@@ -2,6 +2,7 @@
 // Dayanak: Karakalem'in Commons'taki iki fotoğrafı. İki kameranın yeri tek modelle birlikte çözüldü; ölçek, haritadaki 3,7 metrelik yapı eniyle bağlandı. Yön, haritadaki yapı (174°) ile fotoğrafta arkada görünen taş binanın köşeleri (166°) arasında alındı.
 // Tahminler: görünmeyen arka ve sol yüz, damın üstü, arkadaki taş binanın fotoğrafta görünmeyen yüzleri. Güvenlik kulübesinin ve belediyenin levhaları, karekod, koni, bariyer ve direk çizilmedi. İçinin fotoğrafı yok: içi yapılmadı.
 // Yerel eksen: (0, 0) ön yüzün sağ köşesi; a kapıya bakanın sağına, b dışarı; 0 kotu kapının önündeki döşeme.
+import { cevreEkle, levha as levhaA } from "./bulut-d-cevre.js";
 import { ayikla } from "./fatma-hanim-ortak.js";
 import { yaprakla } from "./sahabe-ortak.js";
 import { cubuk } from "./hudayi.js";
@@ -77,7 +78,7 @@ export function abdurraufSamedani(S) {
     yaprakla(S, "abOt", (z) => { const [a, h] = L[(z() * L.length) | 0], f = z() * 6.28, k = z() ** 0.6 * 0.62; return [W(a + Math.cos(f) * k, -0.95 + Math.sin(f) * k, 0.66 + h * (0.98 + z() * 0.2 - k * k * 0.5)), [Math.sin(f), Math.cos(f)]]; }, 1100, r, R.kizil, 0.042, true); yaprakla(S, "abOt", (z) => [W(0.1 + z() * 8.3, -0.15 - z() * 0.1, 0.8 + z() ** 0.8 * 1.3), X.n], 300, r, R.kizil, 0.038, true);
   }
   function yer() {
-    const en = 0.4, boy = 0.62; for (let j = 0; j < (cep ? 6 : 10); j++) for (let a = -12 - (j % 2) * 0.05; a < 10; a += en) { const b = j * boy; Y("Yer").dort(W(a + 0.005, b + boy - 0.005, 0), W(a + en - 0.005, b + boy - 0.005, 0), W(a + en - 0.005, b + 0.005, 0), W(a + 0.005, b + 0.005, 0), [a, b + boy, a + en, b + boy, a + en, b, a, b], kar(sec(R.yer), 0.84 + r() * 0.1)); } Y("Yer").duz(X.pol([[-12.4, -2.4], [10.2, -2.4], [10.2, 6.2], [-12.4, 6.2]]), null, g - 0.008, R.yerH, 4);
+    const en = 0.4, boy = 0.62; for (let j = 0; j < (cep ? 6 : 10); j++) for (let a = -12 - (j % 2) * 0.05; a < 10; a += en) { const b = j * boy; Y("Yer").dort(W(a + 0.005, b + boy - 0.005, 0), W(a + en - 0.005, b + boy - 0.005, 0), W(a + en - 0.005, b + 0.005, 0), W(a + 0.005, b + 0.005, 0), [a, b + boy, a + en, b + boy, a + en, b, a, b], kar(sec(R.yer), 0.5 + r() * 0.12)); } Y("Yer").duz(X.pol([[-12.4, -2.4], [10.2, -2.4], [10.2, 6.2], [-12.4, 6.2]]), null, g - 0.008, R.yerH, 4);
     // Yağmur suyu ızgarası
     const p = [-0.56, 0.02], q = [1.1, 3.6], M = X.hat(p, q), l = M.l; Y("Boya").dort(...[[0, 0.09], [l, 0.09], [l, -0.09], [0, -0.09]].map(([u, d]) => M(u, 0.006, d)), [0, 0, 1, 0, 1, 1, 0, 1], [0.01, 0.01, 0.01]); for (let u = 0.03; u < l; u += cep ? 0.1 : 0.05) kutu("abBoya", M, u, 0.0, 0.022, 0.014, -0.085, 0.085, R.izgara); for (const d of [-0.1, 0.085]) kutu("abBoya", M, l / 2, 0, l, 0.016, d, d + 0.018, R.izgara);
     otlar(S, o, "ab", 60, (z) => [-1.98 + z() * 0.2, 0.03 + z() * 0.09, 0], R.ot, { boy: [0.03, 0.1] }); otlar(S, o, "ab", 46, (z) => [0.1 + z() * 5, 0.02 + z() * 0.04, 0], R.ot, { boy: [0.03, 0.09] });
@@ -101,5 +102,7 @@ export function abdurraufSamedani(S) {
     { const M = X.hat(E(3), E(4)), u0 = 6.0, u1 = 10.5, d = 1.25, y0 = Z[1] - 0.1, y1 = Z[2] - 0.2; pano("abDuzS", M, D4(u0, u1, y0, y1), d, R.tas[1]); for (const [u, s] of [[u0, 1], [u1, -1]]) { const V = [M(u, y0, 0), M(u, y0, d), M(u, y1, d), M(u, y1, 0)]; Y("DuzS").dort(...(s > 0 ? V : [V[1], V[0], V[3], V[2]]), [0, 0, 0.5, 0, 0.5, 2, 0, 2], R.tas[0]); } Y("DuzS").dort(M(u0, y0, d), M(u0, y0, 0), M(u1, y0, 0), M(u1, y0, d), [0, 0, 0, 0.5, 2, 0.5, 2, 0], kar(R.silme, 0.8)); for (const h of [y0, y1 - 0.2]) kutu("abDuzS", M, (u0 + u1) / 2, h, u1 - u0 + 0.3, 0.28, 0, d + 0.16, R.silme); for (const u of [u0 + 0.9, (u0 + u1) / 2, u1 - 0.9]) { pano("abCam", M, D4(u - 0.42, u + 0.42, 11.9, 14.5), d + 0.01, [1, 1, 1]); for (const s of [-0.42, 0.42]) kutu("abBoya", M, u + s, 11.9, 0.1, 2.6, d, d + 0.05, R.dograma); for (const h of [11.9, 13.2, 14.4]) kutu("abBoya", M, u, h, 0.9, 0.1, d, d + 0.05, R.dograma); } for (const u of [u0 + 0.2, u1 - 0.2]) for (let k = 0; k < 6; k++) kutu("abDuzS", M, u, y0 - 0.22 * (k + 1), 0.26, 0.225, 0, d * Math.cos((k / 6) * 1.5) * 0.95, kar(R.silme, 0.97)); }
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 12 && b > -7 && b < 9; }; aralikAc(S, o, bos); bosalt(S, o, [[-13, 12, -7, 9]]); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); sol(); sag(); yer(); arka(); };
+  // Soldaki binanın yazısız kırmızı levhası, sarı bariyer babası ve sağda çitin üstünden görünen kırmızı levha
+  cevreEkle(S, o, () => { const n = X.n; levhaA(S, P(-5.05, 0.75), g + 1.35, n, 0.85, 1.0, "#b3202a", { cer: "#e9e6e0" }); levhaA(S, P(4.6, -0.75), g + 2.35, n, 0.95, 0.42, "#a92630", { cer: "#e9e6e0" }); const p = P(-4.35, 1.7), t = [-n[1], n[0]]; S.kutu("duz", p, t, g, 0.42, 0.42, 0.1, [0.5, 0.49, 0.46], 1); S.torna("duz", p, [[0.1, g + 0.1], [0.1, g + 0.62], [0.13, g + 0.64], [0.13, g + 0.78], [0.02, g + 0.82]], 12, [0.72, 0.47, 0.06]); });
   return o;
 }

@@ -9,6 +9,7 @@ import { byIc, byCanli } from "./ii-bayezid-ic.js";
 import { byCevre, YER } from "./ii-bayezid-cevre.js";
 import { SL, RS, selMalzeme, selIc, selCanli, resMalzeme, resIc, resCanli } from "./bayezid-komsu-ic.js";
 import { UV, KUR, KURK, kar, ters, kemerY, yayY, cokgen, cerceve, boru, izgara, petekli, sove, kursunKubbe, kasa, cubuk, yuz, sekilN, cepheYap, ag, ofset, renk, B } from "./barok-ortak.js";
+import { budanmis } from "./bulut-a-cevre.js";
 
 const KO = 0.55, AP = 6.46, AE = 9.25, BE = 3.51, HE = 4.58, H = 9.25, TAS = renk("#dcdcc6"), GRI = renk("#c3c3ad"), KOY = renk("#afae98"), HOL = renk("#bcb5a2"), BORDO = renk("#3a1a16");
 const W0 = Math.atan2(0.773, -0.634), K8 = Math.cos(Math.PI / 8), { IA } = BY;
@@ -24,7 +25,7 @@ export function iiBayezid(S, odak) {
     C, merkez: C, yari: 9.6, on: u, P, T: P, ab, uzak, G, Z, u, v, kay, Kn, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 18, vakit: "ogle", insanOto: 0, eskiMezar: true, yer: YER(Z, C, kay), duz: [80, 120],
     sil: (b) => { const x = b.m[0] + kay[0], y = b.m[1] + kay[1], q = (X, Y, r) => Math.hypot(x - X, y - Y) < r; return /Bayez[ıi]d|Beyaz[ıi]t Cami|Selçuk|Reşi[dt]/.test(b.ad || "") || q(-17.3, -6.9, 8) || q(0.1, -0.75, 5) || q(-37.9, -25.8, 5) || q(-39.6, -8, 5) || q(-51, -6.5, 5) || q(-44.5, 48.5, 32) || q(-74.4, 23.6, 6) || q(-13.5, 77.3, 6); },
     dolu: [D, cok([[5, -BE], [AE + 0.3, -BE], [AE + 0.3, BE], [5, BE]])], alan: [], agac: [],
-    yayDar: [-3, 6], bakis: { u: [u[0] * 0.42 + v[0] * 0.91, u[1] * 0.42 + v[1] * 0.91], e: 0.17, d: 28 }, yuru: [...P(13.5, 9), ...P(AE + 1.4, 0)], engeller: [], ne: null, icMalzeme: () => byMalzeme(S.cep, o.ne?.malz), icCanli: (K, sahne) => (o.ne ? o.ne.canli(o, S, K, sahne, byMalzeme(S.cep, o.ne.malz)) : byCanli(o, S, K, sahne))
+    yayDar: [-3, 6], bakis: { u: [u[0] * 0.62 - v[0] * 0.785, u[1] * 0.62 - v[1] * 0.785], e: 0.1, d: 27 }, yuru: [...P(13.5, 9), ...P(AE + 1.4, 0)], engeller: [], ne: null, icMalzeme: () => byMalzeme(S.cep, o.ne?.malz), icCanli: (K, sahne) => (o.ne ? o.ne.canli(o, S, K, sahne, byMalzeme(S.cep, o.ne.malz)) : byCanli(o, S, K, sahne))
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); byCevre.hazirla(S, o, cok);
   o.ziyaret = () => [
@@ -37,7 +38,9 @@ export function iiBayezid(S, odak) {
     { yol: [I(-0.8, -3.9, 1.65), I(1.2, -3.8, 1.6)], bak: I(-0.3, 0.6, 11), ad: "Kubbe", yazi: "Kubbenin eteğini siyah ovaller içinde Esmâ-i hüsnâ dolaşır. Ortadaki göbekten sekiz çiçekli kol iner. Aşağıda billur bir avize asılıdır." }
   ];
   o.insan = () => [[...P(12.6, 2.6), Z, P(4, 0), "dua", "amca", 1], [...P(13.4, 3.7), Z, P(4, 0), "bagli", "hanim"], [...P(-3.4, 1.9), G, P(0, 0), "dua", "amca"]];
-  o.yap = () => { cep = !!S.cep; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => Math.hypot(x - C[0], y - C[1]) > 24); govde(); cati(); hol(); byCevre(S, o); (o.ne ? o.ne.ic : byIc)(S, o); for (const q of [[16.4, 10.5], [15.8, -12]]) feneri(S, P(...q)); };
+  o.yap = () => { cep = !!S.cep; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => Math.hypot(x - C[0], y - C[1]) > 24); govde(); cati(); hol(); byCevre(S, o); (o.ne ? o.ne.ic : byIc)(S, o);
+    // Türbenin solunda dalları budanmış ağaç, arkada kışın yaprağını döken ağaçlar
+    for (const [a, b, H, q] of [[-7.4, -13.4 + 2.2, 7.5, 0.2], [-11.5, 5.5, 12, 0.24], [-9.5, 12.5, 12.5, 0.26], [-13, -1.5, 11, 0.22]]) budanmis(S, W, [a, b, 0], { H, q, k: H > 9 ? 4 : 3, ince: 0.56, r: S.r.bind(S), c: renk("#6e6459") }); for (const q of [[16.4, 10.5], [15.8, -12]]) feneri(S, P(...q)); };
 
   function govde() {
     temel(S, "blTas", ofset(D, 0.62), Z + 0.02, GRI); for (const [d, y, h] of [[0.62, 0, 0.24], [0.42, 0.24, 0.2], [0.3, 0.44, 0.1], [0.36, 0.54, 0.08], [0.24, 0.62, 0.1], [0.12, 0.72, 0.1]]) S.silme("blTas", D, Z + y, h, d, GRI);

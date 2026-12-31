@@ -1,6 +1,7 @@
 // HADIM İBRAHİM PAŞA TÜRBESİ (Silivrikapı, Fatih/İstanbul; 1563): Sinan'ın 1551 tarihli camisinin avlusunda mermer direkli, üstü açık türbe; demir ağlı mermer çerçevelerle çevrili
 // Dayanak: Commons'taki serbest fotoğraflar (Özgür Arda Bayram, Dosseman, CC BY-SA 4.0) ve haritadaki bina sınırları (OpenStreetMap). Ölçüler fotoğraf oranından kestirildi.
 // Yerel eksen: P(a,b) a kuzeydoğu (cami yönü), b kuzeybatı (sokak yönü).
+import { agacEkle } from "./bulut-a-ortak.js";
 import { ccw } from "./yapi.js";
 import { yum, dortN } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
@@ -17,7 +18,7 @@ export function hadimIbrahim(S) {
   const W0 = Math.atan2(0.733, 0.68), u = [Math.cos(W0), Math.sin(W0)], v = [-u[1], u[0]], P = (a, b) => [u[0] * a + v[0] * b, u[1] * a + v[1] * b], ab = (x, y) => [x * u[0] + y * u[1], x * v[0] + y * v[1]], Z = S.ham(...P(2, 5)) + 0.1, V = (a, b, h) => [...P(a, b), Z + h], cok = (L) => ccw(L.map((q) => P(...q))), Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g), W = V, r = rasgele(1563), KP = 2.72; // KP: kapı ortası
   const o = {
     merkez: [0, 0], yari: 5.6, on: v, P, T: P, ab, V, Fy, Z, u, v, W0, cok, icKat: Z + TB, icMerkez: [0, 0], tepe: 3.6, vakit: "ogle", insanOto: 0, eskiMezar: true, dolu: [cok([[-AX - 0.4, -BX - 0.4], [AX + 0.4, -BX - 0.4], [AX + 0.4, BX + 0.9], [-AX - 0.4, BX + 0.9]]), cok(hiCamiCokgen)], alan: [], agac: [], engeller: [], hedefKay: [0, 0],
-    yayDar: [-9, 4], bakis: { u: [u[0] * 0.62 + v[0] * 0.78, u[1] * 0.62 + v[1] * 0.78], e: 0.09, d: 11.6 }, yuru: [...P(7.4, 9.6), ...P(4.6, 6.4)], icMalzeme: () => hiMalzeme(S.cep),
+    yayDar: [-9, 4], bakis: { u: [u[0] * 0.62 + v[0] * 0.78, u[1] * 0.62 + v[1] * 0.78], e: 0.07, d: 11.6 }, yuru: [...P(7.4, 9.6), ...P(4.6, 6.4)], icMalzeme: () => hiMalzeme(S.cep),
     serbest: (x, y) => { const [a, b] = ab(x, y); o.icKat = Z; if (Math.abs(a - KP) < 0.42 && b > BX - 0.6 && b < BX + 1.6) { o.icKat = Z + TB * Math.min(1, Math.max(0, (BX + 1.2 - b) / 0.9)); return true; } if (Math.abs(a) < AX - 0.42 && Math.abs(b) < BX - 0.42) { o.icKat = Z + TB; return !(Math.abs(a) < 2.85 && Math.abs(b + 0.25) < 1.95); } if (Math.abs(a) < AX + 0.55 && Math.abs(b) < BX + 0.55) return false; return o.cevreSerbest(a, b); }
   };
   hiCevre.hazirla(S, o);
@@ -31,7 +32,7 @@ export function hadimIbrahim(S) {
     { yol: [W(10.5, 10.5, 1.75), W(6.2, 7.6, 1.7)], bak: W(0, 0, 1.9), ad: "Dua", yazi: "Paşa 1563'te doksan yaşlarındayken vefat etti. Dürüstlüğü ve mütevazı yaşayışıyla tanınırdı. Ziyaret bir Fâtiha ile tamamlanır." }
   ];
   o.insan = () => [[...P(-3.1, 5.4), S.h(...P(-3.1, 5.4)), P(0, 0), "dua", "amca"], [...P(-3.2, 1.9), Z + TB, P(0, 0), "bagli", "ceketli", 1]];
-  o.yap = () => { if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return !(a > -6 && a < 41 && b > -24 && b < 37); }); taban(); cerceveler(); turbe(); hiCami(S, o); hiCevre(S, o); };
+  o.yap = () => { if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return !(a > -6 && a < 41 && b > -24 && b < 37); }); taban(); cerceveler(); turbe(); hiCami(S, o); hiCevre(S, o); agacEkle(S, [["cinar", ...P(-7.6, -7.4), 1.25, "karacam"], ["cinar", ...P(1.6, -9.5), 1.25, "karacam"], ["cinar", ...P(-9.6, 1.4), 1.2, "karacam"], ["cinar", ...P(6.6, -9.2), 1.2, "karacam"]]); };
 
   function taban() {
     const D = cok([[-AX - 0.28, -BX - 0.28], [AX + 0.28, -BX - 0.28], [AX + 0.28, BX + 0.28], [-AX - 0.28, BX + 0.28]]); S.duvar("mzKara", D, Z - 0.6, Z + TB - 0.18, { genis: 4, aralik: 1, kat: 1, katYuk: 4, duzAd: "mzKara", r: renk("#e4ded4") }); S.duvar("hiMer", cok([[-AX - 0.2, -BX - 0.2], [AX + 0.2, -BX - 0.2], [AX + 0.2, BX + 0.2], [-AX - 0.2, BX + 0.2]]), Z + TB - 0.2, Z + TB, { genis: 4, aralik: 1, kat: 1, katYuk: 4, duzAd: "hiMer", r: MER }); S.b("mzKara").duz(D, null, Z + TB - 0.181, B); S.b("hiDoseme").duz(cok([[-AX - 0.2, -BX - 0.2], [AX + 0.2, -BX - 0.2], [AX + 0.2, BX + 0.2], [-AX - 0.2, BX + 0.2]]), null, Z + TB, B, 2.6);
