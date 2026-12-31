@@ -7,13 +7,13 @@ import { T_, D, almasik, orguMat, benek, mermerCiz, kursunCiz, eskimeMat } from 
 
 export const MD = 3.2; // örgü resminin duvardaki boyu (metre)
 export const R = {
-  tugla: T_(["#ac5f40", "#9f5437", "#b86b4a", "#934d33", "#b06545"]), kemTas: T_(["#b3a07c", "#a6936f", "#c0ae8a", "#998765"]), dis: T_(["#b06a48", "#a05c3e", "#bd7752"]),
-  mer: renk("#f3f0e8"), demir: renk("#23211f"), derz: renk("#c8a077"), ahsap: renk("#5e3524"), kursun: renk("#eef1f3"), alci: renk("#f0ebdf"), dip: renk("#8f8271"), oluk: renk("#4b5054")
+  tugla: T_(["#8c634a", "#815a42", "#966e53", "#77523d", "#8f694f"]), kemTas: T_(["#947f69", "#8a7560", "#9f8a72", "#80705c"]), dis: T_(["#8c654b", "#805b43", "#967055"]),
+  mer: renk("#f3f0e8"), demir: renk("#23211f"), derz: renk("#a08a6c"), ahsap: renk("#5e3524"), kursun: renk("#eef1f3"), alci: renk("#f0ebdf"), dip: renk("#8f8271"), oluk: renk("#4b5054")
 };
-const TG = ["#a5614a", "#99563f", "#ae6b52", "#8f4f3a"], MOLOZ = ["#7e8172", "#928d70", "#a89a70", "#63685c", "#b8a578", "#979079", "#565b50", "#b0996c", "#a08c62"], KUF = ["#a8946c", "#b8a47c", "#998660", "#b09b74", "#c2b08a"];
+const TG = ["#88624a", "#7d5941", "#916b52", "#74513c"], MOLOZ = ["#74756b", "#85806d", "#968a6e", "#5d6059", "#a59676", "#8a8473", "#52564f", "#9c8b6b", "#8f7f62"], KUF = ["#a8946c", "#b8a47c", "#998660", "#b09b74", "#c2b08a"];
 const CIZ = {
-  moloz: () => almasik({ tohum: 1461, kat: 8, tasP: 0.6, tug: 2, tas: MOLOZ, tugla: TG, derz: "#c49c70", kaba: 1, dikT: 0.95, w0: 74, w1: 168, tugK: 0.42, yakin: 0.18, cesit: 0.72 }),
-  kufeki: () => almasik({ tohum: 1462, kat: 8, tasP: 0.6, tug: 2, tas: KUF, tugla: TG, derz: "#c29a70", kaba: 0.22, dikT: 1, w0: 105, w1: 180, delik: 3, tugK: 0.46 }),
+  moloz: () => almasik({ tohum: 1461, kat: 8, tasP: 0.6, tug: 2, tas: MOLOZ, tugla: TG, derz: "#a18a6b", kaba: 1, dikT: 0.95, w0: 74, w1: 168, tugK: 0.42, yakin: 0.18, cesit: 0.72 }),
+  kufeki: () => almasik({ tohum: 1462, kat: 8, tasP: 0.6, tug: 2, tas: KUF, tugla: TG, derz: "#a18a6b", kaba: 0.22, dikT: 1, w0: 105, w1: 180, delik: 3, tugK: 0.46 }),
   zikzak() { // cami bitişiğindeki türbenin kemer üstü: yatay tuğlalar arasında zikzak dizili tuğla
     const n = 1024, [c, x] = tuval(n), [h, y] = tuval(n), r = rasgele(1463); x.fillStyle = "#c49c72"; x.fillRect(0, 0, n, n); y.fillStyle = "#6e6e6e"; y.fillRect(0, 0, n, n); const N = 9, P = n / N, a = 64;
     for (let j = 0; j < N; j++) { for (const e of [8, P * 0.5]) for (let i = 0; i < n / a; i++) for (const s of [0, 1]) { const Y = j * P + e + 8, x0 = i * a + s * 32, d = s ? -1 : 1, yy = [Y + 26, Y], k = TG[(r() * 4) | 0]; for (const [q, f] of [[x, k], [y, "#c0c0c0"]]) { q.strokeStyle = f; q.lineWidth = 9; q.lineCap = "butt"; q.beginPath(); q.moveTo(x0 + 1.5, d > 0 ? yy[0] : yy[1]); q.lineTo(x0 + 30.5, d > 0 ? yy[1] : yy[0]); q.stroke(); } }

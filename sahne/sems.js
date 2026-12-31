@@ -36,8 +36,8 @@ export function sems(S) {
     { yol: [W(2, -13.5, 1.8), W(17, -9.5, 1.8)], bak: W(11, 1, 3), ad: "Camekânlı giriş", yazi: "Taş duvarların önüne ahşap doğramalı bir giriş eklenmiştir. Türbeye bu kapıdan, caminin içinden geçilir." },
     { yol: [W(16.6, KAPI, 1.75), W(12.6, KAPI, 1.7), W(9.4, KAPI, 1.68)], bak: W(5.4, -5.6, 2.1), ad: "Camide", yazi: "Harim sade ve küçüktür. Kıble duvarında ahşap mihrap, iki yanında alçak pencereler, üstte renkli camlar vardır." },
     { yol: [W(6, KAPI + 0.3, 1.68), W(1.7, GEC + 0.05, 1.66)], bak: W(-3.4, 3.4, 1.25), ad: "Huzura giriş", yazi: "Mevlânâ'nın gönül dostu Şems, 1244'te Konya'ya geldi. Bu buluşma Mevlânâ'nın hayatını değiştirdi." },
-    { yol: [W(-0.4, GEC, 1.66), W(-1.3, 1.45, 1.64)], bak: W(-3.9, 3.7, 1), ad: "Şems-i Tebrîzî", yazi: "Yeşil örtülü sanduka onun makamıdır. 1247'den sonra ortadan kayboldu. Konya'da vefat ettiği de şehirden ayrıldığı da rivayet edilir." },
-    { yol: [W(-2.6, 1.3, 1.62), W(-5.5, 1.5, 1.66)], bak: W(-3, 4.4, 1.35), ad: "Sandukanın ayak ucu", yazi: "Sohbetleri Makâlât adıyla yazıya geçirildi. İran'daki Hoy şehrinde de ona ait olduğu kabul edilen bir kabir vardır." }
+    { yol: [W(-0.4, GEC, 1.66), W(-1.1, 1.6, 1.64)], bak: W(-4.3, 3.7, 1.35), ad: "Şems-i Tebrîzî", yazi: "Sırma işlemeli koyu yeşil örtünün altındaki sanduka onun makamıdır. Duvardaki levhada “Yâ Hazret-i Şems-i Tebrîzî” yazar. 1247'den sonra ortadan kayboldu. Konya'da vefat ettiği de şehirden ayrıldığı da rivayet edilir." },
+    { yol: [W(-2.6, 1.3, 1.62), W(-5.5, 1.5, 1.66)], bak: W(-3.2, 4.2, 1.2), ad: "Sandukanın yanı", yazi: "Sohbetleri Makâlât adıyla yazıya geçirildi. İran'daki Hoy şehrinde de ona ait olduğu kabul edilen bir kabir vardır." }
   ];
   o.insan = () => [[...P(-0.95, 5.2), G + 0.05, P(-3.4, 3.6), "dua", "amca", 1], [...P(4.2, 1.5), G + 0.05, P(5.4, -6), "bagli", "genc", 1], [...P(-7, -8), S.h(...P(-7, -8)), P(-3, 2), "dua", "hanim"]];
   o.yap = () => { if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !dus(x, y)); dis(); giris(); minare(); cevre(); semsIc(S, o); };
@@ -92,10 +92,4 @@ export function sems(S) {
     for (const q of [[-9, -9], [6, -13], [19, -12], [20, 16]]) feneri(S, P(...q)); for (const [a, b, d] of [[19.5, -2, v], [19.5, 4, v], [-3, -12, u]]) { const c = P(a, b), h = S.h(...c); for (let i = 0; i < 3; i++) S.kutu("smAhsap", [c[0] - d[1] * (i - 1) * 0.15, c[1] + d[0] * (i - 1) * 0.15], d, h + 0.42, 1.8, 0.12, 0.045, renk("#8a5230")); for (const e of [-0.7, 0.7]) S.kutu("demir", [c[0] + d[0] * e, c[1] + d[1] * e], d, h, 0.06, 0.42, 0.42, ir); }
   }
   return o;
-}
-
-// Aynı parktaki İshak Paşa (Emir İshak Bey) Türbesi kendi modeliyle, arkasında caminin aslıyla açılır
-export function semsKomsu(S, o) {
-  if (!o?.yap) return o; const m = sems(S), sil = o.sil, yap = o.yap, mz = o.icMalzeme;
-  o.sil = (b) => sil?.call(o, b) || m.sil(b); o.yap = function () { yap.call(o); m.yap(); }; o.dolu = [...(o.dolu || []), ...m.dolu]; o.alan = [...(o.alan || []), ...m.alan]; o.agac = [...(o.agac || []), ...m.agac]; o.icMalzeme = () => ({ ...m.icMalzeme(), ...(mz ? mz() : {}) }); return o;
 }

@@ -12,10 +12,10 @@ export function veyselIc(S, o) {
   // Duvarlar: pencere üstüne kadar çini, yukarısı kalem işi
   for (let i = 0; i < 4; i++) {
     const F = yuz(S, Q[(i + 1) % 4], Q[i], G), h = F.l / 2, kz = i === 2, D = []; for (const x of kz ? [0] : [-4.3, 0, 4.3]) D.push({ ...PEN, x }); if (kz) for (const x of [-KAPI, KAPI]) D.push({ ...KP, x, kapi: 1 });
-    F.yuzey("icVkCini", sekilN(dortN(-h, h, 0.75, HC), D.map((d) => kem(d.w, d.kapi ? 0.76 : d.y0, d.y1, d.h, 14, d.x).reverse())), 0.012, 0.5); const par = kz ? [[-h, -KAPI - KP.w], [-KAPI + KP.w, KAPI - KP.w], [KAPI + KP.w, h]] : [[-h, h]];
+    F.yuzey("icVkCini", sekilN([[-h, 0.75], ...D.filter((d) => d.kapi).flatMap((d) => [[d.x - d.w, 0.75], ...kem(d.w, 0.75, d.y1, d.h, 14, d.x).slice(2).reverse(), [d.x + d.w, 0.75]]), [h, 0.75], [h, HC], [-h, HC]], D.filter((d) => !d.kapi).map((d) => kem(d.w, d.y0, d.y1, d.h, 14, d.x).reverse())), 0.012, 0.5); const par = kz ? [[-h, -KAPI - KP.w - 0.13], [-KAPI + KP.w + 0.13, KAPI - KP.w - 0.13], [KAPI + KP.w + 0.13, h]] : [[-h, h]];
     for (const [x0, x1] of par) { F.kutu("icVkMermer", (x0 + x1) / 2, KAT, 0.02, x1 - x0, 0.6, 0.05, renk("#e6e0d4")); F.serit("icVkKenar", [[x0, 0.76], [x1, 0.76]], 0.22, 0.02, { kapali: false }); }
     F.serit("icVkKenar", [[-h, HC], [h, HC]], 0.3, 0.02, { kapali: false }); F.dik("icVkKalem", -h, h, HC + 0.3, TAV, 0.012, [0, 0, F.l / 3, (TAV - HC - 0.3) / 3]); F.kutu("icVkSiva", 0, TAV - 0.12, 0.05, F.l, 0.12, 0.1, ACIK);
-    for (const d of D) { const L = kem(d.w, d.kapi ? KAT : d.y0, d.y1, d.h, 16, d.x); for (let j = d.kapi ? 2 : 1; j < L.length + (d.kapi ? 0 : 1); j++) cubuk(S, "icVkMermer", F.V(...L[(j - 1) % L.length], 0.02), F.V(...L[j % L.length], 0.02), 0.045, renk("#efe9dc"), 6); if (!d.kapi) F.pano("icVkGun", sekilN(kem(d.w, d.y0, d.y1, d.h, 14, d.x)), -0.38); }
+    for (const d of D) { const L = kem(d.w + (d.kapi ? 0.08 : 0), d.kapi ? KAT : d.y0, d.y1, d.h, 16, d.x); for (let j = d.kapi ? 2 : 1; j < L.length + (d.kapi ? 0 : 1); j++) cubuk(S, "icVkMermer", F.V(...L[(j - 1) % L.length], 0.02), F.V(...L[j % L.length], 0.02), 0.045, renk("#efe9dc"), 6); if (!d.kapi) F.pano("icVkGun", sekilN(kem(d.w, d.y0, d.y1, d.h, 14, d.x)), -0.38); }
   }
   // Halı ve düz tavan (ortası sekizgen açık)
   S.b("icVkHali").dort(t(-a, -b, KAT), t(a, -b, KAT), t(a, b, KAT), t(-a, b, KAT), [0, 0, 7, 0, 7, 7.65, 0, 7.65]);

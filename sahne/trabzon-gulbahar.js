@@ -9,7 +9,7 @@ import { tgMalzeme } from "./trabzon-gulbahar-doku.js";
 import { tgCevre } from "./trabzon-gulbahar-cevre.js";
 import { P2, KURK, kar, ters, yayY, cokgen, cerceve, boru, izgara, sove, cubuk, yuz, sekilN, ag, ofset, renk, B } from "./barok-ortak.js";
 
-const AP = 4.39, H = 5.45, AK = 3.58, F0 = (106 * Math.PI) / 180, KREM = renk("#fff3dc"), SIL = renk("#cdb68c"), KOYU = renk("#7d7264"), ACIK = renk("#dcc69c"), KUR = renk("#ffffff"), KENAR = renk("#3b3d3e"), DEM = renk("#1d1d1f"), YES = [renk("#5b7a38"), renk("#7d9850"), renk("#466529")];
+const AP = 4.39, H = 5.45, AK = 3.58, F0 = (106 * Math.PI) / 180, KREM = renk("#fff6e4"), SIL = renk("#c2b189"), KOYU = renk("#7b6d5c"), ACIK = renk("#d8c8a0"), KUR = renk("#ffffff"), KENAR = renk("#3b3d3e"), DEM = renk("#1d1d1f"), YES = [renk("#5b7a38"), renk("#7d9850"), renk("#466529")];
 // Kemerli açıklık: dik kenarlar spring'e, sonra sivri kemer
 export const nis = (w, y0, sp, tepe, n = 16) => [[w / 2, y0], ...kemerN(w / 2, tepe - sp, sp, n).reverse(), [-w / 2, y0]];
 // İki renkli kemer taşları: iç ve dış eğri arasını n dilime böler
@@ -19,20 +19,20 @@ export function trabzonGulbahar(S) {
   const C = [0, 0], Z = S.ham(0, 0) + 0.05, D = cokgen(8, AP, F0), D3 = (x, y, h) => [x, y, Z + h], yon = (a) => [Math.cos(a), Math.sin(a)], uzak = (x, y) => { let m = -1e9; for (let k = 0; k < 8; k++) m = Math.max(m, x * Math.cos(F0 + (k * P2) / 8) + y * Math.sin(F0 + (k * P2) / 8)); return m; };
   const nk = yon(F0), tk = [-nk[1], nk[0]], W = (a, b, h) => D3(nk[0] * a + tk[0] * b, nk[1] * a + tk[1] * b, h);
   const o = {
-    C, merkez: C, yari: 8, on: nk, T: (a, b) => [a, b], Z, D3, W, uzak, tepe: 10, vakit: "ogle", insanOto: 0, eskiMezar: true, engeller: [], dolu: [D], alan: [], agac: [], hedefKay: [0, 0], yama: { m: [-1, 9], y: 20 },
+    C, merkez: C, yari: 8, on: nk, T: (a, b) => [a, b], Z, D3, W, uzak, tepe: 10, vakit: "ogle", insanOto: 0, eskiMezar: true, engeller: [], dolu: [D], alan: [], agac: [], hedefKay: [0, 0], yayDar: [-9, 3], yama: { m: [-1, 9], y: 20 },
     bakis: { u: yon((121 * Math.PI) / 180), e: 0.05, d: 16.5 }, yuru: [-1.6, 14, 0, 0], icMalzeme: () => tgMalzeme(S.cep)
   };
   tgCevre.hazirla(S, o); o.serbest = (x, y) => (uzak(x, y) < AP + 0.5 ? false : o.serbest2(x, y));
   o.ziyaret = () => [
-    { yol: [D3(-14.6, 22.5, 3.6), D3(-10.6, 17.4, 2.9), D3(-7.6, 13.4, 2.4)], bak: D3(0, 0, 4.4), ad: "Gülbahar Hatun Türbesi", yazi: "Yavuz Sultan Selim'in annesi Gülbahar Hatun burada yatar. Türbe sekizgendir; kapısının üstündeki kitabe 911, yani 1505-06 yılına aittir. O yıllarda Yavuz, Trabzon'da sancak beyiydi." },
+    { yol: [D3(-14.6, 22.5, 2.4), D3(-10.6, 17.4, 2.4), D3(-7.6, 13.4, 2.4)], bak: D3(0, 0, 4.4), ad: "Gülbahar Hatun Türbesi", yazi: "Yavuz Sultan Selim'in annesi Gülbahar Hatun burada yatar. Türbe sekizgendir; kapısının üstündeki kitabe 911, yani 1505-06 yılına aittir. O yıllarda Yavuz, Trabzon'da sancak beyiydi." },
     { yol: [D3(-5.6, 11.0, 2.3), D3(-6.4, 7.8, 2.3)], bak: D3(-3.0, 2.9, 3.6), ad: "Renkli taşlar ve besmele", yazi: "Pencere kemerleri açık ve koyu taşlarla nöbetleşe örülmüştür. Kemerin üstündeki oyma levhada besmele yazılıdır; harflerin arasını kıvrık dallar doldurur." },
-    { yol: [D3(-6.6, 3.4, 2.5), D3(-9.2, 0.6, 2.7)], bak: D3(-3.4, -0.6, 4.6), ad: "Oyma madalyonlar", yazi: "Yüzlerin üst kısmında taşa oyulmuş madalyonlar görülür. Gövdenin üstünde sekizgen kasnak bir adım geri çekilir, onu kurşun kaplı ve hafifçe sivri kubbe örter." },
-    { yol: [D3(-6.2, 11.6, 3.2), D3(-3.6, 21.6, 3.0), D3(-8.4, 24.6, 3.0)], bak: D3(-22, 8, 4.6), ad: "Hatuniye Camii", yazi: "Yanındaki cami de Gülbahar Hatun'un adını taşır. Son cemaat yerini altı mermer sütunun taşıdığı beş kubbe örter; geniş saçak bu bölümü yağmurdan korur." },
+    { yol: [D3(-6.6, 3.4, 2.4), D3(-9.2, 0.6, 2.35)], bak: D3(-3.4, -0.6, 4.6), ad: "Oyma madalyonlar", yazi: "Yüzlerin üst kısmında taşa oyulmuş madalyonlar görülür. Gövdenin üstünde sekizgen kasnak bir adım geri çekilir, onu kurşun kaplı ve hafifçe sivri kubbe örter." },
+    { yol: [D3(-6.2, 11.6, 2.4), D3(-3.6, 21.6, 2.4), D3(-8.4, 24.6, 2.35)], bak: D3(-22, 8, 4.6), ad: "Hatuniye Camii", yazi: "Yanındaki cami de Gülbahar Hatun'un adını taşır. Son cemaat yerini altı mermer sütunun taşıdığı beş kubbe örter; geniş saçak bu bölümü yağmurdan korur." },
     { yol: [D3(-15.2, 26.2, 2.7), D3(-19.8, 25.6, 2.5)], bak: D3(-27.6, 18.6, 3.2), ad: "Şadırvan ve minare", yazi: "Avludaki sekiz sütunlu şadırvan, eski kalıntıların üzerine tamamlanmıştır. Minarenin gövdesinde açık ve koyu taş sıraları birbirini izler." },
-    { yol: [D3(-9.0, 19.0, 2.6), D3(-1.9, 13.6, 2.1), W(9.4, 0, 1.75)], bak: W(AP, 0, 2.7), ad: "Türbe kapısı", yazi: "Kapı, iki renkli sivri kemerin içindedir. Üstünde siyah taşa yazılmış inşa kitabesi, çevresinde geçme desenli üç madalyon yer alır." },
-    { yol: [W(8.0, -0.2, 1.65), W(7.0, 0, 1.65)], bak: W(AP, 0, 1.75), ad: "Kapı önünde dua", yazi: "Türbenin içini gösteren serbest lisanslı bir fotoğraf bulunamadı. Bu yüzden ziyaret kapının önünde, bir Fâtiha ile tamamlanır." }
+    { yol: [D3(-9.0, 19.0, 2.4), D3(-1.7, 16.4, 2.1), D3(-1.0, 12.4, 1.9), W(8.8, -1.15, 1.75)], bak: W(AP, 0, 2.7), ad: "Türbe kapısı", yazi: "Kapı, iki renkli sivri kemerin içindedir. Üstünde siyah taşa yazılmış inşa kitabesi, çevresinde geçme desenli üç madalyon yer alır." },
+    { yol: [W(8.0, -0.8, 1.7), W(7.0, -0.1, 1.68)], bak: W(AP, 0, 1.75), ad: "Kapı önünde dua", yazi: "Türbenin içini gösteren serbest lisanslı bir fotoğraf bulunamadı. Bu yüzden ziyaret kapının önünde, bir Fâtiha ile tamamlanır." }
   ];
-  o.insan = () => [[...W(5.7, 0.95, 0), W(AP, 0, 0).slice(0, 2), "dua", "amca"], [...D3(-4.5, 6.4, 0.62), [0, 0], "bagli", "hanim"]];
+  o.insan = () => [[...W(5.7, 0.95, 0), W(AP, 0, 0).slice(0, 2), "dua", "amca"], [...D3(-5.9, 3.9, 0.62), [0, 0], "bagli", "hanim"]];
   o.yap = () => { cep = o.cep = !!S.cep; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !(x > -56 && x < 22 && y > -22 && y < 38)); govde(); kasnak(); kubbe(); tgCevre(S, o); };
   let cep = !!S.cep; const r = rasgele(911);
 
@@ -80,12 +80,12 @@ export function trabzonGulbahar(S) {
     S.duvar("tgTas", K, Z + 5.6, Z + 6.6, { genis: 4, aralik: 1, kat: 1, katYuk: 4, duzAd: "tgTas", r: renk("#efe6d2") }); for (const [y, h, d] of [[6.53, 0.05, 0.05], [6.58, 0.07, 0.09], [6.65, 0.05, 0.15], [6.7, 0.06, 0.22]]) S.silme("tgDuz", K, Z + y, h, d, kar(SIL, 0.95)); S.silme("kursun", K, Z + 6.76, 0.045, 0.31, KENAR);
   }
   function kubbe() { // sekizgen saçaktan yuvarlağa dönen, hafif sivri kurşun örtü
-    const P = [[3.89, 6.8], [3.6, 7.04], [3.28, 7.31], [2.9, 7.61], [2.46, 7.94], [1.95, 8.28], [1.4, 8.62], [0.84, 8.94], [0.4, 9.17]], n = 64, sek = (t) => 1 / Math.cos(((t - F0 + Math.PI / 8 + 4 * P2) % (P2 / 8)) - Math.PI / 8), nk2 = (t, j, e = 0) => { const k = Math.max(0, 1 - j / 3.2) ** 1.4, q = P[j][0] * (1 + (sek(t) - 1) * k) + e; return [q * Math.cos(t), q * Math.sin(t), Z + P[j][1] + e]; };
+    const P = [[3.89, 6.800], [3.6, 7.074], [3.28, 7.382], [2.9, 7.725], [2.46, 8.102], [1.95, 8.490], [1.4, 8.878], [0.84, 9.244], [0.4, 9.507]], n = 64, sek = (t) => 1 / Math.cos(((t - F0 + Math.PI / 8 + 4 * P2) % (P2 / 8)) - Math.PI / 8), nk2 = (t, j, e = 0) => { const k = Math.max(0, 1 - j / 3.2) ** 1.4, q = P[j][0] * (1 + (sek(t) - 1) * k) + e; return [q * Math.cos(t), q * Math.sin(t), Z + P[j][1] + e]; };
     ag(S.b("tgKursun"), (i, j) => nk2((i / n) * P2 + F0, j), n, P.length - 1, KUR, (i, j) => [i / 5, j / 2.4]);
-    for (let i = 0; i < 28; i++) { const t = F0 + ((i + 0.5) / 28) * P2; for (let j = 0; j < P.length - 1; j++) cubuk(S, "tgKursun", nk2(t, j, 0.012), nk2(t, j + 1, 0.012), 0.024, KUR, 5); }
-    for (const [j, f] of [[2, 0], [4, 0.5], [6, 0]]) for (let i = 0; i < 28; i += 1) { const a = F0 + ((i + 0.5) / 28) * P2, b = a + P2 / 28; void f; cubuk(S, "tgKursun", nk2(a, j, 0.004), nk2(b, j, 0.004), 0.011, KURK, 4); }
-    S.torna("tgKursun", C, [[0.46, Z + 9.13], [0.42, Z + 9.20], [0.26, Z + 9.28], [0.2, Z + 9.30]], 18, KUR); S.torna("tgDuz", C, [[0.17, Z + 9.28], [0.15, Z + 9.42], [0.1, Z + 9.50]], 12, renk("#b9b48f")); const T = renk("#59635c"); S.torna("demir", C, [[0.09, Z + 9.48], [0.05, Z + 9.55], [0.12, Z + 9.63], [0.05, Z + 9.71], [0.09, Z + 9.78], [0.035, Z + 9.85], [0.06, Z + 9.90], [0.03, Z + 9.94]], 12, T);
-    { const y = Z + 10.07, R = 0.12, L = Array.from({ length: 15 }, (_, k) => { const t = Math.PI / 2 + 0.42 + (k / 14) * (P2 - 0.84); return [R * Math.cos(t) * tk[0], R * Math.cos(t) * tk[1], y + R * Math.sin(t)]; }); for (let k = 1; k < 15; k++) cubuk(S, "demir", L[k - 1], L[k], 0.014, T, 5); }
+    for (let i = 0; i < 24; i++) { const t = F0 + ((i + 0.5) / 24) * P2; for (let j = 0; j < P.length - 1; j++) cubuk(S, "tgKursun", nk2(t, j, 0.012), nk2(t, j + 1, 0.012), 0.024, KUR, 5); }
+    for (const [j, f] of [[2, 0], [4, 0.5], [6, 0]]) for (let i = 0; i < 24; i += 1) { const a = F0 + ((i + 0.5) / 24) * P2, b = a + P2 / 24; void f; cubuk(S, "tgKursun", nk2(a, j, 0.004), nk2(b, j, 0.004), 0.011, KURK, 4); }
+    S.torna("tgKursun", C, [[0.46, Z + 9.460], [0.42, Z + 9.550], [0.26, Z + 9.652], [0.2, Z + 9.678]], 18, KUR); S.torna("tgDuz", C, [[0.17, Z + 9.652], [0.15, Z + 9.831], [0.1, Z + 9.934]], 12, renk("#b9b48f")); const T = renk("#59635c"); S.torna("demir", C, [[0.09, Z + 9.908], [0.05, Z + 9.998], [0.12, Z + 10.100], [0.05, Z + 10.202], [0.09, Z + 10.292], [0.035, Z + 10.382], [0.06, Z + 10.446], [0.03, Z + 10.497]], 12, T);
+    { const y = Z + 10.663, R = 0.15, L = Array.from({ length: 15 }, (_, k) => { const t = Math.PI / 2 + 0.42 + (k / 14) * (P2 - 0.84); return [R * Math.cos(t) * tk[0], R * Math.cos(t) * tk[1], y + R * Math.sin(t)]; }); for (let k = 1; k < 15; k++) cubuk(S, "demir", L[k - 1], L[k], 0.014, T, 5); }
   }
   void icinde; void yum; void B; return o;
 }

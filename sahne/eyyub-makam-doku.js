@@ -4,11 +4,11 @@ import { isle, unutulacak } from "./foto.js";
 import { blok, yaz } from "./bursa-ortak.js";
 import { malzemeler, cz, leke, renk } from "./barok-ortak.js";
 
-export const TAS = [1.42, 1.29, 1.04], KUZ = [1.42, 1.34, 1.14], BEY = [0.9, 0.86, 0.77], KOY = renk("#25272b"), KUR = renk("#7f8a94"), KURK = renk("#3a4048"), DOG = renk("#8a4f22"), MRM = renk("#dcd8d0"), KAYA = [0.98, 0.84, 0.68], KUYU = [1.2, 0.99, 0.74], DEM = renk("#17181a"), BOR = renk("#6b3230"), CEP = renk("#1f3a2b");
+export const TAS = [1.27, 1.13, 0.96], KUZ = [1.27, 1.17, 1.04], BEY = [0.9, 0.86, 0.77], KOY = renk("#25272b"), KUR = renk("#7f8a94"), KURK = renk("#3a4048"), DOG = renk("#8a4f22"), MRM = renk("#dcd8d0"), KAYA = [0.98, 0.8, 0.64], KUYU = [1.2, 0.99, 0.74], DEM = renk("#17181a"), BOR = renk("#6b3230"), CEP = renk("#1f3a2b");
 const zemin = () => cz(1024, 1024, "#9b9488", (x, w, h, r) => { const n = 12, e = h / n; for (let j = 0; j < n; j++) { const L = []; let X = 0; while (X < w - 70) { const l = 90 + r() * 80; L.push(l); X += l; } const k = w / X; X = 0; for (const l of L) { x.fillStyle = ["#d3cabb", "#cbc2b3", "#dad2c4", "#c5bbab", "#d6cbb9", "#bfb6a9"][(r() * 6) | 0]; x.fillRect(X + 1.5, j * e + 1.5, l * k - 3, e - 3); X += l * k; } } leke(x, w, h, 41, 0.22); }, 44);
 // Kızıl-kahve mıcır üstünde beyaz taşlarla yazılı ad
-const micir = () => cz(2048, 512, "#3d2523", (x, w, h, r) => {
-  const t = (X, Y, c, s) => { x.fillStyle = c; x.beginPath(); x.ellipse(X, Y, s, s * (0.6 + r() * 0.4), r() * 3, 0, 7); x.fill(); }; for (let i = 0; i < 26000; i++) t(r() * w, r() * h, ["#5a3633", "#4a2c2a", "#6b4340", "#331f1e", "#7a524c"][(r() * 5) | 0], 3 + r() * 4);
+const micir = () => cz(2048, 512, "#241614", (x, w, h, r) => {
+  const t = (X, Y, c, s) => { x.fillStyle = c; x.beginPath(); x.ellipse(X, Y, s, s * (0.6 + r() * 0.4), r() * 3, 0, 7); x.fill(); }; for (let i = 0; i < 26000; i++) t(r() * w, r() * h, ["#3a2523", "#2e1c1b", "#4a302d", "#1f1312", "#573c37"][(r() * 5) | 0], 3 + r() * 4);
   const [c, y] = [document.createElement("canvas"), null]; void y; c.width = 1024; c.height = 256; const q = c.getContext("2d", { willReadFrequently: true }); q.font = "700 168px Arial, sans-serif"; q.textAlign = "center"; q.textBaseline = "middle"; q.fillText("SABIR MAKAMI", 512, 132, 900); const d = q.getImageData(0, 0, 1024, 256).data; for (let i = 0; i < 90000; i++) { const X = r() * w, Y = r() * h; if (d[(((Y / 2) | 0) * 1024 + ((X / 2) | 0)) * 4 + 3] > 128) t(X, Y, ["#e9e7e2", "#d6d3cc", "#f4f3f0", "#bdb9b1"][(r() * 4) | 0], 4 + r() * 3.5); }
 }, 744);
 // Sâd sûresi 44. âyetin sonu ve Türkçesi; altta yapının adı (fotoğrafta tam okunuyor)

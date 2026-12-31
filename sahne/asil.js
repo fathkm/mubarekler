@@ -212,6 +212,7 @@ const HEPSI = {
   "seyh-abdurrauf-samedani": ["abdurrauf-samedani", "abdurraufSamedani"],
   "uyku-dede": ["uyku-dede", "uykuDede"],
   "ekmek-yemez-tekkesi": ["ekmek-yemez", "ekmekYemez"],
+  "ishak-pasa-meram": ["ishak-pasa", "ishakPasa"],
   "evranos-dede": ["evranos-dede", "evranosDede"],
   "oglan-seyh-ibrahim-efendi": ["oglan-seyh", "oglanSeyh"],
   "mehmed-murad-naksibendi": ["mehmed-murad", "mehmedMurad"],
@@ -504,9 +505,13 @@ const HEPSI = {
   "karakurt": ["karakurt", "karakurt"],
   "kesikbaslar": ["kesikbaslar", "kesikbaslar"],
   "havariler": ["havariler", "havariler"],
+  "sokullu-mehmed-pasa": ["sokullu-mehmed", "sokulluMehmed"],
+  "nureddin-cerrahi": ["nureddin-cerrahi", "nureddinCerrahi"],
+  "atik-ali-pasa-camii-haziresi": ["atik-ali-haziresi", "atikAliHaziresi"],
+  "canfeda-hatun": ["canfeda-hatun", "canfedaHatun"],
   "haci-ahmed-pasa": ["haci-ahmed-pasa", "haciAhmedPasa"], "hubbi-hatun": ["hubbi-hatun", "hubbiHatun"], "mihrimah-sultan-camii-turbesi-uskudar": ["mihrimah-turbe", "mihrimahTurbe"], "sehzadeler-turbesi-ayasofya": ["sehzadeler-ayasofya", "sehzadelerAyasofya"]
 };
-const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"], "ishak-pasa-meram": ["sems", "semsKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler
+const KOMSU = { "eflaki-dede": ["mevlana", "mevKomsu"], "adi-bilinmeyen-turbe-konya": ["mevlana", "mevKomsu"] }; // ortak kalıpla çizilen, çevresi elle modellenen türbeler
 const yuklu = new Map();
 const al = async (f, kez = 0) => { if (yuklu.has(f)) return; try { yuklu.set(f, await import(`./${f}.js${kez ? "?" + kez : ""}`)); } catch (e) { if (kez > 1) throw e; await new Promise((r) => setTimeout(r, 600 * (kez + 1))); return al(f, kez + 1); } };
 /** Türbenin model dosyalarını indirir; asilAl'dan önce beklenmelidir */

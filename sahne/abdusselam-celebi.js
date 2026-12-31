@@ -16,8 +16,8 @@ import { ters, kemerYuz, siraOr, sirala, topuzlu, eMalzeme, levhaM, doseme, izSe
 
 const AZ = 177.4, W2 = 2.22, DJ = 3.81, KN = 4.57, OB = -DJ - 0.866 * KN, HG = 4.26, HE = 3.66, HA = 4.31; // giriş yarı eni, giriş derinliği, altıgen kenarı ve ortası, gövde, saçak, alın tepesi
 const R = {
-  tas: T_(["#bfae95", "#b8a88f", "#c6b499", "#aea48f", "#b3a992", "#c1a88d", "#a9a28f"]), harc: renk("#8b7f6d"), mermer: T_(["#c4bdb0", "#bab3a6", "#ccc5b8"]), pembe: renk("#a07c6c"), moloz: T_(["#c2a78f", "#b59a83", "#cbb39b", "#a98f7a", "#a2937f"]), molozH: renk("#94705c"),
-  kursun: renk("#6d7480"), kursunK: renk("#454a52"), demir: renk("#1f5a43"), kapi: renk("#8a3f22"), cami: renk("#ad9f9c"), camiAlt: renk("#777071"), silme: renk("#bdb6b0"), beton: renk("#a79c8c"), bordur: T_(["#989184", "#8b8478"]), ot: T_(["#7d7a45", "#6f7a3c", "#8a8350"])
+  tas: T_(["#bfae95", "#b8a88f", "#c6b499", "#aea48f", "#b3a992", "#c1a88d", "#a9a28f"]), harc: renk("#8b7f6d"), mermer: T_(["#c4bdb0", "#bab3a6", "#ccc5b8"]), pembe: renk("#957c71"), moloz: T_(["#c2a78f", "#b59a83", "#cbb39b", "#a98f7a", "#a2937f"]), molozH: renk("#937d6e"),
+  kursun: renk("#6d7480"), kursunK: renk("#5b616a"), demir: renk("#1d4639"), kapi: renk("#6e3a26"), cami: renk("#ae9f97"), camiAlt: renk("#777071"), silme: renk("#bdb6b0"), beton: renk("#a79c8c"), bordur: T_(["#989184", "#8b8478"]), ot: T_(["#7d7a45", "#6f7a3c", "#8a8350"])
 };
 const alin = (u) => { const t = Math.min(1, Math.abs(u) / 1.74); return HE + (HA - HE) * 0.5 * (1 + Math.cos(PI * t)); };
 /* ---------- Dokular ---------- */
@@ -40,8 +40,8 @@ export function abdusselamCelebi(S) {
   o.ziyaret = () => [
     { yol: [W(-5.4, 12.5, 1.6), W(-4.4, 10, 1.5)], bak: W(-0.6, -3, 2.7), ad: "Abdüsselâm Çelebi Türbesi", yazi: "Küçükçekmece’deki külliyenin bir parçasıdır, caminin kıble duvarının hemen önünde durur. Altı kenarlı, kesme taş, kurşun kubbeli sade bir yapıdır. Mimar Sinan’ın eseri sayılır." },
     { yol: [W(-1.6, 6, 1.55), W(-0.4, 3.6, 1.55)], bak: W(0, 0, 2.5), ad: "Giriş yüzü", yazi: "Dalgalı alınlıklı giriş bölümü pembe sıvalı, köşeleri ve kapı çerçevesi mermerdir. Alınlıkta bir kitabe levhası vardır; fotoğrafta okunamadığı için burada yerine sade dal bezemesi konuldu." },
-    { yol: [W(-6.2, 3.4, 1.55), W(-7.2, -1.6, 1.55)], bak: W(-2.9, -5.6, 2.5), ad: "Gövde ve pencere", yazi: "Gövdenin her yüzünde mermer çerçeveli, yeşil demir parmaklıklı bir pencere olduğu kabul edildi; fotoğrafta yalnız bu yüz görünüyor. Yaslandığı giriş bölümünün yan duvarı moloz taştır." },
-    { yol: [W(-1.4, 3.2, 1.6), W(-0.1, 2.0, 1.75)], bak: W(0.05, -1, 1.7), ad: "Kapı", yazi: "Yanlarında iki dar kemerli pencere bulunan kapı, demir parmaklıklı bir kanatla kapalıdır. İçinin serbest lisanslı fotoğrafı bulunamadığı için ziyaret kapıda biter. Burada bir Fâtiha okunur." }
+    { yol: [W(-6.2, 3.4, 1.4), W(-7.2, -1.6, 1.4)], bak: W(-2.9, -5.6, 2.5), ad: "Gövde ve pencere", yazi: "Gövdenin her yüzünde mermer çerçeveli, yeşil demir parmaklıklı bir pencere olduğu kabul edildi; fotoğrafta yalnız bu yüz görünüyor. Yaslandığı giriş bölümünün yan duvarı moloz taştır." },
+    { yol: [W(-1.4, 3.2, 1.45), W(-0.1, 2.0, 1.55)], bak: W(0.05, -1, 1.7), ad: "Kapı", yazi: "Yanlarında iki dar kemerli pencere bulunan kapı, demir parmaklıklı bir kanatla kapalıdır. İçinin serbest lisanslı fotoğrafı bulunamadığı için ziyaret kapıda biter. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   takimla(S, "asc", o, R.tas, R.harc, 1526); const { r, T_: T } = o, { Y, sec, pano, yanlar, kutu } = T, mer = (k = 1) => kar(sec(R.mermer), k * (0.96 + r() * 0.06));
@@ -92,7 +92,7 @@ export function abdusselamCelebi(S) {
       pano("ascMermer", M, dy, 0.018, mer(0.98), undefined, [y]); yanlar("ascMermer", M, [...dy, dy[0]].reverse(), 0, 0.018, mer(0.8)); yanlar("ascMermer", M, [...y, y[0]], 0.018, -0.5, mer(0.82)); kutu("ascMermer", M, x, 0.31, 2 * cw + 0.04, 0.12, -0.1, 0.05, mer()); pano("ascIc", M, y, -0.5); topuzlu(S, "ascBoya", M, x - w, x + w, 0.54, 3.06, -0.12, R.demir, { a: 0.18, b: 0.195, q: 0.0105, k: 0.024, ust: f });
       pano("ascYarik", M, D4(0, L, 0, HG), 0.02, [1, 1, 1], (u, h) => [(u + i * 3) / 2.3, h / 2.3], [dy]); izSer(T, "ascIz", M, 0, L, 2.4, HG, { d: 0.022, w: 5.6, kay: i * 1.3 }); izSer(T, "ascNem", M, 0, L, -0.3, 1.1, { d: 0.022, w: 6, kay: i });
     }
-    const p = ters(pol(V)); silmeCok(Y("Duz"), p, g, [[0, HG - 0.03, 0.8], [0.03, HG, 0.7], [0.03, HG + 0.05]], R.tas[1]); silmeCok(Y("Kursun"), p, g, [[0.03, HG + 0.04, 0.4], [0.08, HG + 0.09, 0.6], [0.16, HG + 0.18, 0.75], [0.24, HG + 0.24, 0.9], [0.25, HG + 0.28, 1.15], [0.05, HG + 0.33, 1.4], [-0.62, HG + 0.62, 1.5]], R.kursunK, kar(R.kursun, 0.8));
+    const p = ters(pol(V)); silmeCok(Y("Duz"), p, g, [[0, HG - 0.03, 0.8], [0.03, HG, 0.7], [0.03, HG + 0.05]], R.tas[1]); silmeCok(Y("Kursun"), p, g, [[0.03, HG + 0.04, 0.4], [0.08, HG + 0.09, 0.6], [0.16, HG + 0.18, 0.75], [0.24, HG + 0.215, 0.9], [0.25, HG + 0.24, 1.15], [0.05, HG + 0.33, 1.4], [-0.62, HG + 0.62, 1.5]], R.kursunK, kar(R.kursun, 0.8));
     if (!cep) for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) { const M = hat(V[(i + 1) % 6], V[i]), u = ((j + 0.5) / 5) * M.l; cubuk(S, "ascKursun", M(u, HG + 0.06, 0.05), M(u, HG + 0.26, 0.25), 0.014, kar(R.kursun, 0.6), 5); }
     kubbe(S, "ascKursun", P(0, OB), g + 4.72, 3.66, 2.3, 28, R.kursun, { ara: 1 }); S.torna("ascBoya", P(0, OB), [[0.05, 6.98], [0.03, 7.05], [0.022, 7.3], [0.008, 7.62]].map(([a, h]) => [a, g + h]), 8, R.kursunK);
   }
@@ -108,7 +108,7 @@ export function abdusselamCelebi(S) {
   }
   /* ---------- Zemin: asfalt yol, bordür, kilit taşlı kaldırım ---------- */
   function zemin() {
-    const n = 46, b0 = -15, b1 = 9, m = 16, yol = -0.32; doseme(Y("Asfalt"), W, -13.5, 13, -15, 13, (a, b) => yol - 0.02 * yum(6, 13, b), 4, [0.6, 0.57, 0.55], 6);
+    const n = 46, b0 = -15, b1 = 9, m = 16, yol = -0.32; doseme(Y("Asfalt"), W, -13.5, 13, -15, 13, (a, b) => yol - 0.02 * yum(6, 13, b), 4, [0.36, 0.35, 0.345], 6);
     for (let j = 0; j < n; j++) { const p = b0 + ((b1 - b0) * j) / n, q = b0 + ((b1 - b0) * (j + 1)) / n, A = (b, i) => ken(b) + ((12.5 - ken(b)) * i) / m; for (let i = 0; i < m; i++) { const L = [[A(p, i), p], [A(q, i), q], [A(q, i + 1), q], [A(p, i + 1), p]], ad = L[0][0] < -2.3 && p < 1.3 ? "Duz" : "Kilit"; Y(ad).dort(...L.map(([a, b]) => W(a, b, zem(a, b))), L.flatMap(([a, b]) => [a / 4, b / 4]), ad === "Duz" ? R.beton : [1, 1, 1]); } }
     // Bordür taşları
     for (let i = 1; i < KEN.length; i++) { const [p, a0] = KEN[i - 1], [q, a1] = KEN[i], M = hat([a0, p], [a1, q]), l = M.l, k = Math.max(1, Math.round(l / 0.8)); for (let z = 0; z < k; z++) { const f = (z + 0.5) / k, ust = zem(a0 + (a1 - a0) * f + 0.1, p + (q - p) * f) + 0.02; kutu("ascDuz", M, f * l, yol - 0.12, l / k - 0.015, ust - yol + 0.12, -0.2, 0.02, kar(sec(R.bordur), 0.92 + r() * 0.12)); } }
