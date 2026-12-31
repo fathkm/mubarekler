@@ -9,7 +9,7 @@ import { renk } from "./yapi.js";
 import { duvarT } from "./beyce-sultan-duvar.js";
 
 export const R = {
-  blok: T_(["#a98d69", "#9a7f5c", "#b69a75", "#8d7452", "#bfa27c", "#a38862"]), koyu: T_(["#84694b", "#766046"]), mermer: T_(["#ddd2c0", "#d3c6b2", "#e4dbcb"]), tugla: T_(["#a57a63", "#97705a", "#b0876f", "#8a6551"]), harc: renk("#b39480"), ahsapH: renk("#5a4433"), beton: renk("#dcd8cf"), kubbe: renk("#dbb79f"), kapi: renk("#42291c"),
+  blok: T_(["#8d7e6d", "#807161", "#998a78", "#756757", "#a0917f", "#887967"]), koyu: T_(["#746353", "#685b4c"]), mermer: T_(["#ddd2c0", "#d3c6b2", "#e4dbcb"]), tugla: T_(["#8f7162", "#836759", "#9a7c6d", "#785d50"]), harc: renk("#988a7e"), ahsapH: renk("#5a4433"), beton: renk("#dcd8cf"), kubbe: renk("#d2c6bd"), kapi: renk("#42291c"),
   yol: renk("#d6d3cb"), kenar: renk("#77726b"), pano: renk("#e9e9e6"), kuru: T_(["#b89a5e", "#c7ab72", "#a5894f", "#d0b985"]), yesil: T_(["#6d7a45", "#7d8a55", "#5d6a3b"]), toprak: T_(["#d9cbb8", "#cdbea9", "#e0d3c1"]),
   icSiva: renk("#b3aa9d"), zemin: T_(["#95857b", "#8c7c72", "#9e8f85", "#84756c"]), zeminD: renk("#75645b"), kasa: renk("#ece6dc"), cakil: renk("#8f877d"), direk: renk("#d8c9ab"), bas: renk("#cfc3ae")
 };

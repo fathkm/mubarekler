@@ -7,7 +7,7 @@ import { sekizMalzeme } from "./sekiz-ortak.js";
 import { kirM } from "./bulut-d-ortak.js";
 
 export const R = {
-  tas: T_(["#b8ada0", "#c4b8a9", "#a59d93", "#cbbfae", "#aca297", "#c9ba9c", "#bdaa9b", "#9c968e", "#cfc2b1"]), sari: renk("#c4b083"), derz: renk("#74351f"), derzK: renk("#5c2a1b"), kahve: renk("#73321f"), yesil: renk("#a4be70"), yesilK: renk("#7c9058"), beyaz: renk("#dcdcda"), krem: renk("#d8d0bd"),
+  tas: T_(["#c8bbaf", "#d5c7b9", "#b4a9a0", "#ddcebe", "#bbafa5", "#dac8ad", "#cdb8aa", "#aaa29b", "#e1d1c2"]), sari: renk("#c4b083"), derz: renk("#74351f"), derzK: renk("#5c2a1b"), kahve: renk("#73321f"), yesil: renk("#a4be70"), yesilK: renk("#7c9058"), beyaz: renk("#dcdcda"), krem: renk("#d8d0bd"),
   traverten: T_(["#c2a48f", "#b99a85", "#cbb09b"]), kaldirim: T_(["#96918b", "#a19b94", "#8b8681"]), tretuvar: renk("#8d8a86"), harc: renk("#8f867a"), izgara: renk("#e6e7e4"), kapi: renk("#6d3122"), duvarB: renk("#d9dade"), duvarK: renk("#c9b79f"), duvarG: renk("#b9bac4"), taban: renk("#8a7f7c"), koyu: renk("#33302d"),
   zeytin: T_(["#5f6b50", "#75806a", "#4c5740", "#8a947d"]), servi: T_(["#2c4424", "#38542c", "#24391d"]), ot: T_(["#6d8f3c", "#86a34a", "#567430"]), kabuk: renk("#75685a"), cakil: T_(["#e4e2dc", "#d5d2ca", "#efeeea"])
 };

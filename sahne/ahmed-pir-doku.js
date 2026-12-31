@@ -10,7 +10,7 @@ import { tasYuz } from "./hazire-tas-ortak.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-  tas: T_(["#c6c0b0", "#bfb8a7", "#cbc5b6", "#b9b2a0", "#c2bbab"]), harc: renk("#948d7e"), tugla: T_(["#9c5e4a", "#91543f", "#a56853", "#884c3a"]), tuglaH: renk("#a87e6b"), sove: T_(["#a5a39c", "#9b9992", "#aeaca5"]), silme: renk("#b5b2a8"), petek: renk("#dcdbd5"),
+  tas: T_(["#c6c0b0", "#bfb8a7", "#cbc5b6", "#b9b2a0", "#c2bbab"]), harc: renk("#948d7e"), tugla: T_(["#8a4d3c", "#7f4433", "#935645", "#763d2f"]), tuglaH: renk("#8f6757"), sove: T_(["#a5a39c", "#9b9992", "#aeaca5"]), silme: renk("#b5b2a8"), petek: renk("#dcdbd5"),
   kursun: renk("#8d9298"), kursunK: renk("#33363a"), demir: renk("#23282a"), ahsap: renk("#3e241b"), duvar: T_(["#9c9686", "#958f7f", "#a49e8e", "#8d8778"]), duvarH: renk("#756f62"), harp: renk("#75716a"),
   kaldirim: renk("#84858a"), sahide: T_(["#a9a79f", "#9a9890", "#b5b3ab"]), koyu: T_(["#75736b", "#696760"]), pirinc: renk("#8a7440"), ot: T_(["#5f7a3a", "#728a46", "#4f6a33"]), toprak: renk("#5f5646")
 };

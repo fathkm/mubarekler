@@ -11,7 +11,7 @@ import { genelM } from "./bulut-b-ortak.js";
 
 const isik = (L, k = [1.42, 1.32, 1.17]) => L.map((c) => c.map((v, i) => v * k[i]));
 export const R = {
-  tas: isik(T_(["#d6cfc0", "#cdc5b5", "#ded7c8", "#c3bbab", "#d8ccb6"])), derz: isik([renk("#b3ab9c")])[0], mermer: isik(T_(["#dcdcdc", "#cfcfd0", "#e8e7e5"])), kursun: renk("#5d6066"), ahsap: renk("#3a261d"), demir: renk("#1f1f20"), kablo: renk("#e8e8e6"), yer: isik(T_(["#c4beb2", "#b9b2a6", "#cfc8bc"])), siva: renk("#d9d2c4"),
+  tas: isik(T_(["#dcd9d2", "#d2cec6", "#e3e0d9", "#c8c4bc", "#d9d3c7"])), derz: isik([renk("#b3ab9c")])[0], mermer: isik(T_(["#dcdcdc", "#cfcfd0", "#e8e7e5"])), kursun: renk("#5d6066"), ahsap: renk("#3a261d"), demir: renk("#1f1f20"), kablo: renk("#e8e8e6"), yer: isik(T_(["#c4beb2", "#b9b2a6", "#cfc8bc"])), siva: renk("#d9d2c4"),
   icMer: renk("#b9bcc0"), dog: renk("#9c5a38"), yesil: renk("#1c3a33"), sarik: renk("#f2f1ee"), fes: renk("#b8202a"), saten: renk("#0f7a34"), sirma: renk("#c9a84c"), perde: renk("#6d5a48"), hali: renk("#cfc4b2"), kirmizi: renk("#7d1f2a"), tavan: renk("#ebe8e2")
 };
 const icTasT = () => { const n = 1024, [c, x] = tuval(n), r = rasgele(3011), K = ["#b3a897", "#a69c8c", "#bcb2a2", "#9f9687", "#b9ab95"], S = 11, h = n / S; x.fillStyle = "#8f8779"; x.fillRect(0, 0, n, n); for (let j = 0; j < S; j++) { const L = [0]; let u = 0; while (u < n - 300) { u += 130 + r() * 200; L.push(u); } L.push(n); const k = r() * n; for (let i = 0; i + 1 < L.length; i++) for (const e of [-n, 0]) { x.fillStyle = K[(((i * 7 + j * 3) % 5) + 5) % 5]; x.fillRect(L[i] + k + e + 1.5, j * h + 1.5, L[i + 1] - L[i] - 3, h - 3); } }
