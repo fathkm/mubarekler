@@ -11,12 +11,17 @@ import { yuz, yum, sekilN, dortN, cokTorna } from "./bursa-ortak.js";
 import { tilloMalzeme, T_, kar, kemN, basN, sacakT, etek, sahide, yaprakYig } from "./tillo-doku.js";
 import { fkIc, fkCanli } from "./tillo-fakirullah-ic.js";
 
-const PI = Math.PI, T8 = Math.tan(PI / 8), ACI = (-20.8 * PI) / 180, DEM = renk("#93a0a2"), AHS = renk("#7a4b2a"), KUR = [0.86, 0.86, 0.86];
+const PI = Math.PI, T8 = Math.tan(PI / 8), ACI = (-20.8 * PI) / 180, DEM = renk("#93a0a2"), AHS = renk("#7a4b2a"), KUR = [0.4, 0.4, 0.42];
 export const sekP = (ap, c = [0, 0]) => Array.from({ length: 8 }, (_, i) => { const t = PI / 8 + (i * PI) / 4, q = ap / Math.cos(PI / 8); return [c[0] + q * Math.cos(t), c[1] + q * Math.sin(t)]; });
 /* Odaların iç sınırları (a, b), iç zemin ve tavan yükseklikleri */
 export const OD = { sek: sekP(3.5), kor: [[4.7, -1.75], [14, -1.75], [14, 2], [4.7, 2]], gir: [[12.12, -5.85], [14.5, -5.85], [14.5, -3.05], [12.12, -3.05]], sal: [[12.5, -9.65], [16.6, -9.65], [16.6, -6.3], [12.5, -6.3]], ZS: 0.15, ZK: -0.3 };
 export const KAPI = { bat: [0, 0], gb: -4.6 };
 
+// Fotoğrafta taş koyu bal rengi, kurşun örtü neredeyse siyah. Ortak malzemenin kopyası boyanır, öteki Tillo türbeleri değişmez.
+function fkMalzeme() {
+  const m = { ...tilloMalzeme() }, boya = (ad, r, g, b) => { const e = m[ad], k = e.clone(); k.onBeforeCompile = e.onBeforeCompile; k.customProgramCacheKey = e.customProgramCacheKey; k.color.multiply(new THREE.Color(r, g, b)); m[ad] = k; };
+  boya("tlTas", 0.6, 0.49, 0.37); boya("tlKur", 0.17, 0.16, 0.18); boya("tlDuz", 0.72, 0.6, 0.48); return m;
+}
 export function tilloFakirullah(S) {
   const kay = S.t?.kay || [0, 0], ca = Math.cos(ACI), sa = Math.sin(ACI), C0 = [-4.9 - kay[0], -0.9 - kay[1]], K = (a, b) => [C0[0] + a * ca - b * sa, C0[1] + a * sa + b * ca], ab = (x, y) => { const X = x - C0[0], Y = y - C0[1]; return [X * ca + Y * sa, -X * sa + Y * ca]; }, kp = (L) => L.map((q) => K(...q));
   const u = [ca, sa], v = [-sa, ca], g = S.ham(...K(6, -4.5)), w = (a, b, h) => [...K(a, b), g + h], cep = S.cep, r = rasgele(1734);
@@ -37,7 +42,7 @@ export function tilloFakirullah(S) {
     sil: (b) => { const x = b.m[0] + kay[0], y = b.m[1] + kay[1]; return /Fakirullah/i.test(b.ad || "") || Math.hypot(x + 1, y + 2) < 13; }, dolu: TOP.map((p) => ccw(kp(p))),
     alan: [["mezarlik", ccw(kp([[-34, -30], [30, -34], [34, 10], [20, 14], [-34, 18]]))], ["tuglaZ", kp([[-30, -15.6], [-4, -14.2], [10, -15.6], [27, -17], [27, -15.2], [10, -13.9], [-4, -12.5], [-30, -13.9]])], ["kaldirimZ", kp([[9.9, -13.9], [11.6, -14], [11.7, -9.6], [11.6, -2.4], [9.3, -2.4], [9.8, -5.6]])], ["kaldirimZ", kp([[11.6, -12.2], [19.2, -12.2], [19.2, 5.4], [6, 5.4], [6, 3.9], [17.7, 3.9], [17.7, -10.8], [11.6, -10.8]])]],
     agac: [["cinar", ...K(-13, -9.5), 0.62], ["cinar", ...K(-14.6, 8.6), 0.62], ["cam", ...K(-6.4, 6.2), 0.42], ["cinar", ...K(-22, -25), 0.85], ["cinar", ...K(-20, -11), 0.95], ["cinar", ...K(-22, 8), 0.9], ["cinar", ...K(23, -10), 0.72], ["cinar", ...K(25, 7), 0.85], ["servi", ...K(33, -9), 1.35], ["cinar", ...K(1.5, 13), 0.8], ["cinar", ...K(-9, 13), 0.85], ["cinar", ...K(12, 13.5), 0.75], ["cinar", ...K(28, -24), 0.95]],
-    bakis: { u: [K(0.14, -1)[0] - K(0, 0)[0], K(0.14, -1)[1] - K(0, 0)[1]], e: 0.095, d: 29 }, yuru: [...K(6, -12), ...K(6, 0)], icMalzeme: tilloMalzeme, icCanli: (Q, sahne) => fkCanli(o, S, Q, sahne)
+    bakis: { u: [K(0.14, -1)[0] - K(0, 0)[0], K(0.14, -1)[1] - K(0, 0)[1]], e: 0.095, d: 29 }, yuru: [...K(6, -12), ...K(6, 0)], icMalzeme: () => fkMalzeme(), icCanli: (Q, sahne) => fkCanli(o, S, Q, sahne)
   };
   o.ziyaret = () => [
     { yol: [w(-4, -21, 4.2), w(1.2, -16.4, 1.75)], bak: w(6, 0, 4.2), ad: "İsmâil Fakîrullah Türbesi", yazi: "Burada İsmâil Fakîrullah Hazretleri ile talebesi Erzurumlu İbrâhim Hakkı Hazretleri yan yana yatar. Büyük kubbenin altı türbedir. Yanındaki koridor küçük kubbeli iki bölüme ve kuleye bağlanır." },
@@ -131,8 +136,8 @@ export function tilloFakirullah(S) {
     // alçak taş duvar
     const D = { harpusta: "tlHarp", kalin: 0.4 }; bahce(S, "tlMoloz", kp([[-16, 9.6], [-6, 9], [4, 9.4], [21.4, 7.6]]), 0.85, D); bahce(S, "tlMoloz", kp([[22, 7.4], [22.6, -2.6]]), 0.95, D); bahce(S, "tlMoloz", kp([[22.8, -5.8], [23.4, -26]]), 0.95, D);
     // kuru ot, süsen yaprakları, sakız fidanları
-    const KO = T_(["#d8b87a", "#c4a064", "#e6ca90", "#b08c52", "#cfae6e"]), YS = T_(["#6d7f45", "#58703a", "#7f8c52"]), Yp = S.b("tlYap"), NO = cep ? 4200 : 13000;
-    for (let i = 0; i < NO; i++) { const t = r() * 6.283, q = 3 + Math.sqrt(r()) * 27, c = K(5, -4), x = c[0] + Math.cos(t) * q, y = c[1] + Math.sin(t) * q; if (!bos(x, y)) continue; const z = S.h(x, y), yes = Math.sin(x * 0.7) + Math.cos(y * 0.55 + x * 0.2) > 1.45, H = (yes ? 0.32 : 0.22) + r() * 0.36, e = r() * 3.14, f = [Math.cos(e), Math.sin(e)], c2 = (yes ? YS : KO)[(r() * (yes ? 3 : 5)) | 0]; for (let k = 0; k < 3; k++) { const o2 = [x + (r() - 0.5) * 0.3, y + (r() - 0.5) * 0.3], W = yes ? 0.024 : 0.015, eg = [(r() - 0.5) * 0.3, (r() - 0.5) * 0.3]; Yp.dort([o2[0] - f[0] * W, o2[1] - f[1] * W, z - 0.03], [o2[0] + f[0] * W, o2[1] + f[1] * W, z - 0.03], [o2[0] + eg[0], o2[1] + eg[1], z + H], [o2[0] + eg[0], o2[1] + eg[1], z + H], [0, 0, 1, 0, 1, 1, 0, 1], c2); } }
+    const KO = T_(["#8a8a56", "#7a8048", "#a29a66", "#6f7a42", "#93895a"]), YS = T_(["#6d7f45", "#58703a", "#7f8c52"]), Yp = S.b("tlYap"), NO = cep ? 4200 : 13000;
+    for (let i = 0; i < NO; i++) { const t = r() * 6.283, q = 3 + Math.sqrt(r()) * 27, c = K(5, -4), x = c[0] + Math.cos(t) * q, y = c[1] + Math.sin(t) * q; if (!bos(x, y)) continue; const z = S.h(x, y), yes = Math.sin(x * 0.7) + Math.cos(y * 0.55 + x * 0.2) > 0.35, H = (yes ? 0.32 : 0.22) + r() * 0.36, e = r() * 3.14, f = [Math.cos(e), Math.sin(e)], c2 = (yes ? YS : KO)[(r() * (yes ? 3 : 5)) | 0]; for (let k = 0; k < 3; k++) { const o2 = [x + (r() - 0.5) * 0.3, y + (r() - 0.5) * 0.3], W = yes ? 0.024 : 0.015, eg = [(r() - 0.5) * 0.3, (r() - 0.5) * 0.3]; Yp.dort([o2[0] - f[0] * W, o2[1] - f[1] * W, z - 0.03], [o2[0] + f[0] * W, o2[1] + f[1] * W, z - 0.03], [o2[0] + eg[0], o2[1] + eg[1], z + H], [o2[0] + eg[0], o2[1] + eg[1], z + H], [0, 0, 1, 0, 1, 1, 0, 1], c2); } }
     const SA = T_(["#4f6a35", "#62803f", "#40582b", "#77924c"]); for (const [a, b, R, H] of [[-5.9, -2.6, 0.5, 2.1], [-6.4, 0.9, 0.42, 1.8], [-8.2, 2.4, 0.6, 2.4], [-4.2, -7.3, 0.55, 2.2], [15.4, -12.6, 0.5, 1.5], [-13.2, -1.9, 0.75, 3], [-10.4, -7.4, 0.6, 2.3]]) { const c = K(a, b), y = S.h(...c); cubuk(S, "tlAhsap", [...c, y - 0.1], [c[0] + 0.06, c[1], y + H * 0.7], 0.028, renk("#6f5a45"), 5); yaprakYig(S, c, y + H * 0.36, R, H * 0.66, cep ? 170 : 420, SA, r, 0.13); }
   }
   return cevre30(S, o, "ismail-fakirullah");

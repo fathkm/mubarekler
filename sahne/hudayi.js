@@ -39,7 +39,7 @@ export function hudayi(S) {
     dolu: [ccw([A, Bk, C, D]), cami, ccw(ev), ccw([[21.1, 16.1], [25.5, 7.9], [28.7, 9.6], [24.3, 17.8]])],
     alan: [["mezarlik", ccw([D, C, [15.2, 3.8], [10.7, 12.4], [2.4, 11.4]])], ["mezarlik", ccw([[-3, 16], [6, 18.6], [12, 22.6], [10, 31], [-6, 28]])], ["mezarlik", ccw([[-30, -5.6], [-38, -9], [-41, -2], [-33, 1]])], ["mermerZ", ccw([[-24.6, -7.4], [-28.4, -0.6], [-20, 11.6], [-13, 14.6], [-4.8, 12.2], [-1.6, 9.8], D, A, [-12.7, 0.2], [-22.6, -7.9]])], ["mermerZ", ccw([L(-0.02, 5.8), L(-0.02, EN), L(-3.6, EN + 0.8), L(-3.6, 5.8)])]],
     agac: [["cinar", 13.2, 3.2, 0.62], ["servi", 3.2, 27, 1.2], ["servi", 9.4, 26, 1.1], ["cinar", -2.5, 21.5, 0.9], ["servi", 8.4, 21.4, 0.9], ["servi", -36, -6, 1.1], ["cinar", -33.5, -3, 0.8], ["servi", 11.6, 11, 0.42]],
-    vakit: "sabah", yayDar: [-10, 6], bakis: { u: [0.8, 0.6], e: 0.36, d: 30 }, yuru: [11.4, 17.6, 4, 14.4], cicek: { p: ccw([L(3, 9.5), L(15.5, 9.4), L(14, 11.6), L(4, 11.8)]), n: 420, renk: ["#e06a2c", "#d8483a", "#f0c14a", "#e8b33a"] },
+    vakit: "sabah", yayDar: [-10, 6], hedefKay: [-3, 12], alttan: 1, bakis: { u: [0.93, 0.368], e: -0.1, d: 13 }, yuru: [11.4, 17.6, 4, 14.4], cicek: { p: ccw([L(3, 9.5), L(15.5, 9.4), L(14, 11.6), L(4, 11.8)]), n: 420, renk: ["#e06a2c", "#d8483a", "#f0c14a", "#e8b33a"] },
     engeller, T, P, s, n, EN, BOY, camekan, icMalzeme, icCanli: (K, sahne, birlestir) => icCanli(o, S, K, sahne, birlestir)
   };
   // Rehberli ziyaret: [kamera p,q,h] [bakış p,q,h] türbe ekseninde; "d" ile başlayanlar dünya koordinatı

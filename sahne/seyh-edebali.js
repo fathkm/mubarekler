@@ -38,7 +38,7 @@ export function seyhEdebali(S) {
     sil: (b) => Math.hypot(b.m[0] - 13, b.m[1] - 10) < 17 || Math.hypot(b.m[0] + 45, b.m[1] + 52) < 12 || b.ad === "Orhangazi Cami",
     dolu: [ccw(DIS.map((q) => K(...q))), dk(17, 21.4, 15.6, 20), dk(-14, 23.5, -1.7, -0.6), [[-49.8, -62.8], [-34.8, -56.7], [-41.3, -40.9], [-56.3, -47]]],
     alan: [["andezitZ", dk(BT, 14, 11, 14)], ["andezitZ", dk(-1, 0.6, -0.8, 14)], ["andezitZ", dk(13.8, DB, 9.4, 13.9)], ["andezitZ", dk(18.2, DB, -0.8, 9.6)]],
-    agac, bakis: globalThis.innerWidth < globalThis.innerHeight * 0.8 ? { u: [0.557, 0.831], e: 0.3, d: 42 } : { u: [-0.441, 0.898], e: 0.3, d: 30 }, yuru: [...K(21, 12.4), ...K(6, 12.4)], icMalzeme: edMalzeme, icCanli: (Q, sahne) => edCanli(o, S, Q, sahne)
+    agac, bakis: globalThis.innerWidth < globalThis.innerHeight * 0.8 ? { u: [-0.83, 0.558], e: 0.1, d: 27 } : { u: [-0.83, 0.558], e: 0.08, d: 20 }, yuru: [...K(21, 12.4), ...K(6, 12.4)], icMalzeme: edMalzeme, icCanli: (Q, sahne) => edCanli(o, S, Q, sahne)
   };
   o.ziyaret = () => [
     { yol: [[...K(-15, 10.6), yer(...K(-15, 10.6), S.ham(...K(-15, 10.6))) + 1.7], [...K(-6.5, 15.5), yer(...K(-6.5, 15.5), S.ham(...K(-6.5, 15.5))) + 1.7]], bak: w(5, 10, 2.2), ad: "Kayalık tepe", yazi: "Yapılar Bilecik'in eski yerleşiminin kenarında, kayalık bir tepededir. Batıdan doğuya türbe, mescit ve şeyh odaları yan yana dizilir." },

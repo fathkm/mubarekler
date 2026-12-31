@@ -7,8 +7,8 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-moloz: T_(["#d0c3a8", "#d5cab2", "#c6baa2", "#dacfb7", "#c0b49d", "#d2c0a0", "#cbc1ad", "#dcd2bb"]), kesme: T_(["#cdc0a5", "#d5c9b0", "#c1b59c", "#d9cdb6", "#baae96"]), harc: renk("#d6c9b0"), derz: renk("#b0a48c"), silme: renk("#d0c5ae"),
-  tugla: T_(["#c8a588", "#cfb095", "#be997d", "#d4b79c", "#c5a184"]), sacak: T_(["#ba8f6c", "#c59f7e", "#ab7f5f", "#d0ad8e"]), kiremit: T_(["#93594a", "#875044", "#a06554", "#784539", "#986051", "#71483d", "#a67364", "#8c5446"]), acik: T_(["#c2a48e", "#b9907a", "#8e8a80"]),
+moloz: T_(["#c9c1b1", "#cfc8ba", "#c0b8aa", "#d4cdbf", "#bab3a5", "#c9beab", "#c6c0b4", "#d6d0c2"]), kesme: T_(["#c5beaf", "#cec7b9", "#bab3a5", "#d2cbbf", "#b3ac9f"]), harc: renk("#d6c9b0"), derz: renk("#b0a48c"), silme: renk("#d0c5ae"),
+  tugla: T_(["#c89475", "#cf9e80", "#be8a6c", "#d4a586", "#c59172"]), sacak: T_(["#ba8f6c", "#c59f7e", "#ab7f5f", "#d0ad8e"]), kiremit: T_(["#93594a", "#875044", "#a06554", "#784539", "#986051", "#71483d", "#a67364", "#8c5446"]), acik: T_(["#c2a48e", "#b9907a", "#8e8a80"]),
   ahsap: renk("#4a2418"), koyu: renk("#2c1711"), lambri: renk("#7a3e28"), cati: renk("#5d2f27"), demir: renk("#1a1a1c"), beyaz: renk("#d9d9d4"), pirinc: renk("#8c7434"), hali: renk("#a3161f"), cit: T_(["#a59b8f", "#b0a699", "#9b9186"]), cam: [1, 1, 1],
   yaprak: T_(["#4d6b2f", "#5d7d39", "#3f5a28", "#6f8c46"]), kuru: T_(["#b3a067", "#c2b07a", "#9d9158", "#7f8a4c"])
 };

@@ -39,7 +39,7 @@ export function hamzaBey(S) {
     { yol: [wq(12.5, 3, 0.2), wq(12.6, 5.6, -0.3)], bak: w(4, -3, 4.5), ad: "Külliye", yazi: "Külliyede cami, medrese ve imaret vardı. Bugün cami ile üç türbe ayaktadır, medreseden ise yalnız bazı duvarlar kalmıştır." }
   ];
   o.yap = () => { turbe(); eyvan(); bitisik(); cami(); minare(); mustafaPasa(); cevre(); };
-  const T3 = [[0.17, R.kemTas], [0.052, R.tugla], [0.052, R.tugla], [0.052, R.tugla]], F_ = (a, b, z = g) => yuzS(S, yuz(S, a, b, z)), dv = (F, ad, sh, z, kal, c = B) => F.sek(ad, sh, z, kal, c, UV);
+  const T3 = [[0.15, R.kemTas], [0.036, R.tugla], [0.036, R.tugla]], sivK = (W, H, y = 0, n = 20) => { const Q = W * 1.4, t = Math.sqrt(Q * Q - (Q - W) ** 2); return Array.from({ length: n + 1 }, (_, i) => { const x = -W * Math.cos((Math.PI * i) / n); return [x, y + (H / t) * Math.sqrt(Math.max(0, Q * Q - (Math.abs(x) + Q - W) ** 2))]; }); }, F_ = (a, b, z = g) => yuzS(S, yuz(S, a, b, z)), dv = (F, ad, sh, z, kal, c = B) => F.sek(ad, sh, z, kal, c, UV);
   // Üst pencere: alçı şebeke, sivri kemerli taş-tuğla çerçeve
   function ustP(F, x, W, y0, h, z, { halka = 1, ad = "hbKufeki" } = {}) {
     const k = sivri(W, W * 1.12, y0 + h - W * 1.12, 14, x); F.sek("hbMermer", sekilN(boslukN(sivri(W, W * 1.12, y0 + h - W * 1.12, 14, x), y0), [boslukN(sivri(W - 0.055, (W - 0.055) * 1.12, y0 + h - W * 1.12, 14, x), y0 + 0.055)]), z - 0.12, 0.06, R.alci); F.pano("hbAlci", sekilN(boslukN(k, y0)), z - 0.1);
@@ -54,11 +54,11 @@ export function hamzaBey(S) {
       akinti(F, "hbEski", -h2, h2, H1, 1.5); for (const s of [-1, 1]) nem(F, "hbEski", s < 0 ? -h2 : 1.28, s < 0 ? -1.28 : h2, 0.22, 0.85);
       if (i === KIBLE) { dv(F, "hbMoloz", sekilN(dortN(-h2, h2, 0, H1)), -0.4, 0.4); return; }
       // Kat kat içeri çekilen pencere nişi: düz pano, dış halka, iç halka, ayna
-      const Wd = 1.17, ys = 2.02, dis = sivri(Wd, 1.32, ys, 24), e1 = 0.84, k1 = sivri(e1, 0.98, ys, 24), e2 = 0.57, k2 = sivri(e2, 0.68, ys, 20); void dis;
-      dv(F, "hbMoloz", sekilN(dortN(-h2, h2, 0, H1), [dortN(-1.27, 1.27, 0.22, 3.47)]), -0.09, 0.09); dv(F, "hbMoloz", sekilN(dortN(-1.27, 1.27, 0.22, 3.47), [boslukN(k1, 0.23)]), -0.2, 0.11); dv(F, "hbKufeki", sekilN(boslukN(sivri(e1 + 0.02, 1.0, ys, 24), 0.22), [boslukN(k2, 0.23)]), -0.31, 0.11);
+      const Wd = 1.17, ys = 2.02, dis = sivK(Wd, 1.32, ys, 24), e1 = 0.84, k1 = sivK(e1, 0.98, ys, 24), e2 = 0.57, k2 = sivK(e2, 0.68, ys, 20); void dis;
+      dv(F, "hbMoloz", sekilN(dortN(-h2, h2, 0, H1), [dortN(-1.27, 1.27, 0.22, 3.47)]), -0.09, 0.09); dv(F, "hbMoloz", sekilN(dortN(-1.27, 1.27, 0.22, 3.47), [boslukN(k1, 0.23)]), -0.2, 0.11); dv(F, "hbKufeki", sekilN(boslukN(sivK(e1 + 0.02, 1.0, ys, 24), 0.22), [boslukN(k2, 0.23)]), -0.31, 0.11);
       kemerTasli(F, "hbTas", k1, 0.32, -0.09, T3, r, { derz: R.derz, kal: 0.014 }); kemerTasli(F, "hbTas", k2, 0.255, -0.2, T3, r, { derz: R.derz, kal: 0.014 });
-      F.serit("hbTas", sivri(Wd + 0.035, 1.36, ys, 24).reverse(), 0.035, -0.075, { kapali: false, r: R.tugla[0] });
-      dv(F, "hbKufeki", sekilN(boslukN(sivri(e2 + 0.02, 0.7, ys, 20), 0.22), [dortN(-0.37, 0.37, 0.36, 1.77)]), -0.46, 0.13);
+      F.serit("hbTas", sivK(Wd + 0.035, 1.36, ys, 24).reverse(), 0.035, -0.075, { kapali: false, r: R.tugla[0] });
+      dv(F, "hbKufeki", sekilN(boslukN(sivK(e2 + 0.02, 0.7, ys, 20), 0.22), [dortN(-0.37, 0.37, 0.36, 1.77)]), -0.46, 0.13);
       altPencere(F, { W: 0.37, y0: 0.36, y1: 1.77, z: -0.31, sov: 0.1, der: 0.17, merR: R.mer, c: R.demir, ax: 0.125, ay: 0.165, k: 0.0115 });
     });
     let [y, d] = kirpiSacak(S, "hbTas", P0, g + H1, { sira: 2, dis: 0.19, h: 0.085, cik: 0.09, derz: R.derz, renkler: R.dis, r }); S.silme("hbKursun", P0, y, 0.09, d + 0.07, R.oluk); y += 0.09;

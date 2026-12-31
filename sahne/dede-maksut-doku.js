@@ -9,7 +9,7 @@ import { dosemeT, eskiT } from "./bulut-d-bursa.js";
 
 const G_ = (h, k) => renk(h).map((v) => v * k);
 export const R = {
-  yuz: [1.2, 1.08, 0.96], yan: [1.1, 1.03, 0.95], silme: G_("#8d7b6e", 1.08), silmeU: G_("#86705f", 1.08), dam: G_("#7c736b", 1), kitabe: [1.3, 1.2, 1.08], supur: G_("#aca49e", 1.05), dos: [1, 0.97, 0.95], soge: G_("#807975", 1), ahsap: G_("#54301f", 1), ahsapK: G_("#331d14", 1), kenar: G_("#8d9a92", 1), oyuk: G_("#171310", 1), kol: G_("#c9c9c4", 1),
+  yuz: [0.86, 0.82, 0.78], yan: [0.82, 0.79, 0.76], silme: G_("#8d7b6e", 1.08), silmeU: G_("#86705f", 1.08), dam: G_("#7c736b", 1), kitabe: [1.3, 1.2, 1.08], supur: G_("#aca49e", 1.05), dos: [1, 0.97, 0.95], soge: G_("#807975", 1), ahsap: G_("#54301f", 1), ahsapK: G_("#331d14", 1), kenar: G_("#8d9a92", 1), oyuk: G_("#171310", 1), kol: G_("#c9c9c4", 1),
   tabela: G_("#231d1b", 1), pano: G_("#d9b870", 1.03), zemin: [0.86, 0.86, 0.8], kir: G_("#3e3830", 1), harc: G_("#8f857c", 1),
   cali: T_(["#5d7a38", "#6f8c45", "#4b6630", "#83944f"]),
   kuru: T_(["#b79a62", "#c4a870", "#a4854f", "#8f8a4e"]), ot: T_(["#6d8a3f", "#7f9a4a", "#5b7434"])

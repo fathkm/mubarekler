@@ -8,7 +8,7 @@ import { renk } from "./yapi.js";
 
 export const R = {
   gri: T_(["#bcbab5", "#b3b2af", "#c4c1ba", "#bdb6ab", "#aeadac"]), koyu: T_(["#77756c", "#6b6960", "#85827a", "#8d8573"]), kizil: T_(["#a8685a", "#9c5e52", "#b17566", "#94594e"]), tugla: T_(["#a87a5f", "#9b6b52", "#b48a6e", "#8f5f49", "#b9987c"]), soluk: T_(["#b9ae95", "#aea38a", "#c4b9a0", "#a3977f"]), derz: renk("#a79d8d"),
-  moloz: T_(["#a1675a", "#8f5a4e", "#b07a68", "#9a948b", "#a59f96", "#aea291", "#87817a", "#94705f", "#b3a392"]), kirik: T_(["#b37d6d", "#a56c5c", "#c39685", "#c4bfb6", "#aeaaa5", "#cdc2b2", "#c09a76", "#a09a92", "#b08271", "#c8ae9d", "#bd9a8a"]), ust: T_(["#b9b1a3", "#ada596", "#c3bbac", "#a9a399"]), harc: renk("#7a6a5d"), beton: T_(["#b5b1a8", "#aca89f"]), karo: T_(["#6a6865", "#625f5c", "#73706c", "#5b5956"]), karoD: renk("#8b8984"),
+  moloz: T_(["#946c62", "#835e56", "#a37e71", "#98948d", "#a39f98", "#aaa296", "#85817c", "#8b7266", "#aea397"]), kirik: T_(["#a27f75", "#946f65", "#b5978b", "#c1bbb4", "#aca6a2", "#c8bdb2", "#b19781", "#9d9790", "#a18378", "#bfaca0", "#b2998f"]), ust: T_(["#b9b1a3", "#ada596", "#c3bbac", "#a9a399"]), harc: renk("#7a6a5d"), beton: T_(["#b5b1a8", "#aca89f"]), karo: T_(["#6a6865", "#625f5c", "#73706c", "#5b5956"]), karoD: renk("#8b8984"),
   yesil: renk("#3f7466"), yesilK: renk("#356356"), sac: renk("#e9ece6"), ahsap: T_(["#8f4f2e", "#83462a", "#9b5935"]), kapi: renk("#a55f2f"), siva: renk("#f2f1ee"), harcI: renk("#8d7d6c"), yer: T_(["#a35f45", "#97563f", "#ae6b50", "#8d5140", "#a9694f"]), fistik: renk("#b9c561"), toprak: renk("#8d7b62")
 };
 // İç sıva: yukarısı beyaz, altta nem lekeleri ve dökülmüş yerler (5,77 x 4,7 m)

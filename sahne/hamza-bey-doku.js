@@ -7,12 +7,12 @@ import { T_, D, almasik, orguMat, benek, mermerCiz, kursunCiz, eskimeMat } from 
 
 export const MD = 3.2; // örgü resminin duvardaki boyu (metre)
 export const R = {
-  tugla: T_(["#8c634a", "#815a42", "#966e53", "#77523d", "#8f694f"]), kemTas: T_(["#947f69", "#8a7560", "#9f8a72", "#80705c"]), dis: T_(["#8c654b", "#805b43", "#967055"]),
+  tugla: T_(["#9a5c42", "#8d5139", "#a5674b", "#824832", "#9d6148"]), kemTas: T_(["#947f69", "#8a7560", "#9f8a72", "#80705c"]), dis: T_(["#9a5e44", "#8c523a", "#a4684c"]),
   mer: renk("#f3f0e8"), demir: renk("#23211f"), derz: renk("#a08a6c"), ahsap: renk("#5e3524"), kursun: renk("#eef1f3"), alci: renk("#f0ebdf"), dip: renk("#8f8271"), oluk: renk("#4b5054")
 };
-const TG = ["#88624a", "#7d5941", "#916b52", "#74513c"], MOLOZ = ["#74756b", "#85806d", "#968a6e", "#5d6059", "#a59676", "#8a8473", "#52564f", "#9c8b6b", "#8f7f62"], KUF = ["#a8946c", "#b8a47c", "#998660", "#b09b74", "#c2b08a"];
+const TG = ["#985a40", "#8b4f37", "#a3654a", "#7f4631"], MOLOZ = ["#65675c", "#777361", "#877c62", "#50544d", "#948768", "#7b7665", "#464a43", "#8b7c5f", "#80725a"], KUF = ["#a8946c", "#b8a47c", "#998660", "#b09b74", "#c2b08a"];
 const CIZ = {
-  moloz: () => almasik({ tohum: 1461, kat: 8, tasP: 0.6, tug: 2, tas: MOLOZ, tugla: TG, derz: "#a18a6b", kaba: 1, dikT: 0.95, w0: 74, w1: 168, tugK: 0.42, yakin: 0.18, cesit: 0.72 }),
+  moloz: () => almasik({ tohum: 1461, kat: 8, tasP: 0.54, tug: 2, tas: MOLOZ, tugla: TG, derz: "#a18a6b", kaba: 1, dikT: 0.95, w0: 74, w1: 168, tugK: 0.42, yakin: 0.18, cesit: 0.72 }),
   kufeki: () => almasik({ tohum: 1462, kat: 8, tasP: 0.6, tug: 2, tas: KUF, tugla: TG, derz: "#a18a6b", kaba: 0.22, dikT: 1, w0: 105, w1: 180, delik: 3, tugK: 0.46 }),
   zikzak() { // cami bitişiğindeki türbenin kemer üstü: yatay tuğlalar arasında zikzak dizili tuğla
     const n = 1024, [c, x] = tuval(n), [h, y] = tuval(n), r = rasgele(1463); x.fillStyle = "#c49c72"; x.fillRect(0, 0, n, n); y.fillStyle = "#6e6e6e"; y.fillRect(0, 0, n, n); const N = 9, P = n / N, a = 64;
