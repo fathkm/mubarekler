@@ -30,7 +30,7 @@ export function nisanciHamzaPasa(S) {
   o.ziyaret = () => [
     { yol: [V(2.0, 8.4, 1.75), V(1.0, 6.9, 1.65)], bak: V(0, 0, 2.2), ad: "Nişancı Hamza Paşa Türbesi", yazi: "Üsküdar’da, Karacaahmet Mezarlığı’ndadır. Altı sütun üstünde, yanları açık ve kubbeli bir türbedir. Hamza Paşa, III. Murad ve III. Mehmed devirlerinin nişancısıydı. 1606-1607 yıllarında vefat etti." },
     { yol: [V(1.4, 5.6, 1.7), V(0.57, 4.9, 1.8)], bak: V(0.05, 1.2, 2.0), ad: "Yivli sütunlar ve tuğla kemerler", yazi: "Gri granit sütunların gövdesi boydan boya yivlidir. Kemerler tuğladan, duvar bir sıra taş ve birkaç sıra tuğladan örülüdür. Yapının yönü fotoğraftan anlaşılamadı. Görünmeyen yüzler, görünenlerin eşi sayılarak yaklaşık çizildi." },
-    { yol: [V(-1.6, 4.4, 1.65), V(-1.35, 3.0, 1.65)], bak: V(0.1, -0.1, 0.55), ad: "Kabrin başında", yazi: "Yeşil demir parmaklığın ardında toprak zeminde alçak kenarlı bir kabir görünür. Öndeki yeşil sac kutu mum yakmak için konmuştur. Burada bir Fâtiha okunur." },
+    { yol: [V(1.6, 4.4, 1.65), V(2.3, 2.5, 1.65)], bak: V(0.0, -0.1, 0.55), ad: "Kabrin başında", yazi: "Yeşil demir parmaklığın ardında toprak zeminde alçak kenarlı bir kabir görünür. Öndeki yeşil sac kutu mum yakmak için konmuştur. Burada bir Fâtiha okunur." },
     { yol: [V(-1.5, 3.2, 1.6), V(-1.2, 2.55, 1.6)], bak: V(0.3, -0.4, 2.95), ad: "Kubbenin içi", yazi: "Kemerlerin içi pembe sıvalıdır. Kubbenin içi fotoğrafta görünmediği için sade ve yaklaşık çizildi." }
   ];
   o.insan = () => [];

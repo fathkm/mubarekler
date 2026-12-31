@@ -21,7 +21,7 @@ export function hamzaBey(S) {
   const w = (a, b, h) => [...K(a, b), g + h], wm = (a, b, h) => [...M(a, b), g + h], wq = (a, b, h) => [...Q(a, b), g3 + h];
   const YOL1 = ccw([K(6.8, -3.4), K(10.8, -3), K(12.6, 4), K(17, 18), K(14.8, 19), K(9.6, 5.4), K(6.8, 4.6)]), AVL = ccw([M(-1.2, -0.05), M(33.6, -0.05), M(33.6, -5.2), M(10, -5.4), M(-1.2, -3.2)]);
   const o = {
-    merkez: C, yari: 7.6, on: u, tepe: 11.2, vakit: "ogle", yer, hedefKay: K(1.6, -1.2).map((q, i) => q - C[i]), sil: (b) => b.tur === "turbe" && Math.hypot(...b.m) < 32 || /hamzabey/i.test(b.ad || ""), dolu: [P0, giris, bit, camP, kmp, kmG],
+    merkez: C, yari: 28, on: u, tepe: 11.2, vakit: "ogle", yer, hedefKay: K(1.6, -1.2).map((q, i) => q - C[i]), sil: (b) => b.tur === "turbe" && Math.hypot(...b.m) < 32 || /hamzabey/i.test(b.ad || ""), dolu: [P0, giris, bit, camP, kmp, kmG],
     alan: [["cim", ccw([[-13.5, 12], [-15.5, 3], [-9.5, -7], [-1, -8.4], [0.4, -4], [16.5, 4], [18, 14], [4, 16]])], ["cim", ccw([[1, 32], [3.5, 14], [22, 15], [20, 31]])], ["andezitZ", YOL1], ["andezitZ", AVL], ["kaldirimZ", ccw(ofset(P0, 1.15))], ["kaldirimZ", ccw(ofset(kmp, 1))]],
     agac: [["cam", ...K(-7, 12.6), 1.0], ["cinar", ...K(18.6, 9.6), 0.8], ["servi", ...M(-1.7, 9.2), 1.0], ["servi", ...M(3.2, 11), 1.15], ["cinar", ...M(30.5, -7.5), 1.0], ["cinar", ...M(36.5, -3), 0.9], ["servi", ...M(9.6, 19), 1.2], ["servi", ...M(26.8, 20), 1.1], ["cam", ...K(-11.5, 5.5), 0.9], ["cinar", ...Q(-8.5, 2), 0.8], ["servi", ...Q(-6.8, -5.5), 0.95]],
     yama: { m: K(3, 2), y: 17 }, bakis: { u: [Math.cos(95 * D2), Math.sin(95 * D2)], e: 0.11, d: 22 }, yayDar: [-2, 4], yuru: [...K(13, 6.5), ...K(8.6, 0)], icMalzeme: hbMalzeme
@@ -35,7 +35,7 @@ export function hamzaBey(S) {
     { yol: [w(10.5, 7, 2.2), wm(9.6, -4, 1.75)], bak: wm(3.3, 0, 3), ad: "Camiye bitişik türbe", yazi: "Burada Hamza Bey'in hanımı ile iki kızı yatar. Alt duvarı taş ve tuğla, kemerlerin üstü ise zikzak dizilmiş tuğladır. Kubbesi kasnaksızdır." },
     { yol: [wm(15, -6.5, 2.2), wm(23.5, -7.6, 1.0)], bak: wm(15.5, 2, 4.8), ad: "Hamza Bey Camii", yazi: "15. yüzyılın ortasında mescit olarak yapıldı. Eksende art arda iki büyük kubbe, yanlarda birer kubbeli oda, önde beş kubbeli son cemaat yeri vardır. 1614'te minber konarak camiye çevrildi. Modelde caminin yükseklikleri tahminîdir." },
     { yol: [wm(20, -13, 4), wq(11.5, 2.2, 1.65)], bak: wq(3, 0, 3.6), ad: "Kara Mustafa Paşa Türbesi", yazi: "Hamza Bey'in torunu Kara Mustafa Paşa burada yatar. Kare gövdenin üstünde yüksek sekizgen bir kasnak vardır. Kapısı doğu yüzdeki derin eyvanın içindedir. Serbest fotoğrafı bulunmadığı için bu yapı tarife göre kuruldu." },
-    { yol: [wq(12.5, 3, 1.75), wq(12.6, 5.6, 2.0)], bak: w(4, -3, 4.5), ad: "Külliye", yazi: "Külliyede cami, medrese ve imaret vardı. Bugün cami ile üç türbe ayaktadır, medreseden ise yalnız bazı duvarlar kalmıştır." }
+    { yol: [wq(12.5, 3, 1.75), wq(12.6, 5.6, 2.0)].map((p) => [p[0], p[1], Math.min(p[2], S.h(p[0], p[1]) + 1.75)]), bak: w(4, -3, 4.5), ad: "Külliye", yazi: "Külliyede cami, medrese ve imaret vardı. Bugün cami ile üç türbe ayaktadır, medreseden ise yalnız bazı duvarlar kalmıştır." }
   ];
   o.yap = () => { turbe(); eyvan(); bitisik(); cami(); minare(); mustafaPasa(); cevre(); };
   const T3 = [[0.17, R.kemTas], [0.052, R.tugla], [0.052, R.tugla], [0.052, R.tugla]], F_ = (a, b, z = g) => yuzS(S, yuz(S, a, b, z)), dv = (F, ad, sh, z, kal, c = B) => F.sek(ad, sh, z, kal, c, UV);

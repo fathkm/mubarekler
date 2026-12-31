@@ -41,8 +41,8 @@ export function gazanfer(S) {
   };
   o.ziyaret = () => [
     { yol: [W(4, -19, 3.4), W(7, -14, 2)], bak: W(17, 4, 4.6), ad: "Gazanfer Ağa Külliyesi", yazi: "Bâbüssaâde ağası Gazanfer Ağa 1596'da türbe, medrese ve sebilden oluşan bu küçük külliyeyi yaptırdı. Arkada dördüncü yüzyıldan kalma Bozdoğan Kemeri yükselir." },
-    { yol: [W(2.0, -7.4, 1.0), W(1.5, -5.7, 0.9)], bak: W(1.6, 1, 2.6), ad: "Sebil", yazi: "Köşede caddeye taşan sebilden gelip geçene su dağıtılırdı. Mermer sütunları, kırmızı-beyaz kemerleri ve tunç şebekeleri vardır." },
-    { yol: [W(12.9, -4.2, 1.7), W(12.9, 0.3, 1.65), W(12.6, 3.4, 1.7)], bak: w(AP, 0, 3.6), ad: "Avlu", yazi: "Kapıdan küçük ön avluya girilir. Sağda türbe, karşıda medrese vardır. Avluda birkaç eski mezar da durur." },
+    { yol: [W(2.0, -7.4, 1.0), W(0.6, -5.7, 0.9)], bak: W(1.6, 1, 2.6), ad: "Sebil", yazi: "Köşede caddeye taşan sebilden gelip geçene su dağıtılırdı. Mermer sütunları, kırmızı-beyaz kemerleri ve tunç şebekeleri vardır." },
+    { yol: [W(12.9, -4.2, 1.7), W(12.9, 0.3, 1.65), W(12.4, 1.6, 1.7)], bak: W(12.9, 12, 3.4), ad: "Avlu", yazi: "Kapıdan küçük ön avluya girilir. Sağda türbe, karşıda medrese vardır. Avluda birkaç eski mezar da durur." },
     { yol: [w(11.8, 0.9, 1.7), w(10.4, 0.4, 1.7)], bak: w(AP, 0, 4.2), ad: "Onikigen türbe", yazi: "Türbe on iki cephelidir. Köşelerdeki yuvarlak sütunçeler saçakta dalgalı bir korniş oluşturur. Altta demir şebekeli, üstte petek şebekeli pencereler bulunur." },
     { yol: [w(7.9, 0, 2.2), w(6.3, 0, FL + 1.65)], bak: w(AP, 0, FL + 1.5), ad: "Ahşap kapı", yazi: "Dört mermer sütunlu sundurmanın arkasındaki kapının kanatları, birbirine geçen ahşap parçalarla süslüdür." },
     { yol: [w(4.2, 0, FL + 1.65), w(2.75, 0.2, FL + 1.7)], bak: w(-1.4, 0, FL + 0.9), ad: "Türbenin içi", yazi: "İçeride üç sanduka vardır. Biri Gazanfer Ağa'nındır. Öteki ikisinin kim olduğu bilinmeyen iki hanıma ait olduğu söylenir." },

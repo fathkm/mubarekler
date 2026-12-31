@@ -35,7 +35,7 @@ export function sultanResad(S) {
     if (a >= 14 && a < 48 && Math.abs(b) < 1.5) return true; return undefined;
   };
   const o = {
-    merkez: C, yari: 8.4, on: U, P, T: P, ab, G, W, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 27, kutu, Fs, dort, cok,
+    merkez: C, yari: 34, on: U, P, T: P, ab, G, W, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 27, kutu, Fs, dort, cok,
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -12 - a, a - 16), Math.max(0, -13 - b, b - 12)); return G + (h - G) * yum(0, 10, d); },
     sil: (b) => { const [a, c] = ab(...b.m); return uzak8(a, c) < 9 || rsSil(b, a, c); },
     dolu: [cok(ofsetA(TER, 0.2)), dort(10.5, 14.1, -3.1, 3.1), dort(-6, 28, -35.5, -13.6), dort(-3.5, 11, -42, -35), dort(30.5, 43.5, -28.5, -15.5), dort(-19.6, -12.8, -5, 14)],
@@ -44,7 +44,7 @@ export function sultanResad(S) {
     yayDar: [-12, 5], bakis: { u: [Math.cos(PI / 6 + 0.42), Math.sin(PI / 6 + 0.42)], e: 0.13, d: 38 }, yuru: [...P(30, 6), ...P(12, -6)], engeller: [], icMalzeme: () => ({ ...rsMalzeme(S.cep), rsKir: (rsKirM[S.cep ? 1 : 0] ||= kirM(!!S.cep, 1918, { ust: 0.6, ustB: 0.14, akinti: 0.27, leke: 0.6, dip: 0.6, dipB: 0.25, renk: [58, 50, 42], yosun: [64, 60, 44] })) }), icCanli: (K, sahne) => rsCanli(o, S, K, sahne)
   };
   o.ziyaret = () => [
-    { yol: [W(50.5, 5, 2.4), W(48.6, 0, 1.9)], bak: W(6, 0, 8), ad: "Haliç kıyısındaki kapı", yazi: "Sultan V. Mehmed Reşad bu türbeyi hayattayken yaptırdı. Mimarı Kemaleddin Bey'dir. Osmanlı hanedanı için yapılan son türbedir." },
+    { yol: [W(50.5, 5, 2.4), W(48.6, 0, 1.9)].map((p) => [p[0], p[1], Math.min(p[2], S.h(p[0], p[1]) + 1.75)]), bak: W(6, 0, 8), ad: "Haliç kıyısındaki kapı", yazi: "Sultan V. Mehmed Reşad bu türbeyi hayattayken yaptırdı. Mimarı Kemaleddin Bey'dir. Osmanlı hanedanı için yapılan son türbedir." },
     { yol: [W(42, 0, 1.75), W(29, 0.6, 1.75)], bak: W(16, -14, 4.2), ad: "Reşadiye Mektebi", yazi: "Solda, türbeyle birlikte tasarlanan okul uzanır. Sultanın, çocuk seslerini duymak için okulun yanına gömülmek istediği anlatılır." },
     { yol: [W(22, 5.5, 1.75), W(12.5, 13.6, 1.75), W(-6, 18.6, 1.75), W(-15, 19.8, 1.75), W(-20.6, 17.4, 1.75)], bak: W(-5, 4, 4.6), ad: "Şehzade mezarları", yazi: "Türbenin arkasındaki bahçede hanedandan kimselerin mezarları bulunur." },
     { yol: [W(-15, 19.8, 1.75), W(-6, 18.6, 1.75), W(12.5, 13.6, 1.75), W(20, 5, 1.75), W(16.6, 0, 1.75)], bak: W(8.9, 0, 6.6), ad: "Taçkapı", yazi: "On basamaklı mermer merdiven taçkapıya çıkar. Kapının üstünde Sâd sûresinden, Adn cennetlerinin kapılarının açıldığını bildiren âyet altın harflerle, aynalı yazılmıştır." },

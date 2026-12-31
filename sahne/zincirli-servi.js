@@ -49,12 +49,12 @@ function kur(S, nur) {
     { yol: [V(5.2, 23.4, 1.7), V(3.2, 20.2, 1.68)], bak: V(3.4, 6, 2.2), ad: "Şeyh Nureddin Efendi", yazi: "Seyyid Nureddin Efendi, bu avludaki Sünbül Efendi Dergâhı’nın şeyhlerindendir. Kaynağa göre hicrî 1160’ta, yani 1747’de vefat etti." },
     { yol: [V(1.2, 16.4, 1.68), V(-1.4, 12.6, 1.68)], bak: V(-3.4, -6, 2.6), ad: "Avlunun içi", yazi: "Kabri avludaki küçük türbelerdendir. Elimizdeki fotoğrafta seçilmediği için çizilmedi, burada avlunun kendisi gösterilir. Yeri de yaklaşıktır." },
     { yol: [V(1.6, 19.4, 1.68), V(1.9, 18.6, 1.68)], bak: V(4.7, 11, 1.2), ad: "Parmaklıklı tarh", yazi: "Taş kenarlı, yeşil demir parmaklıklı bu uzun tarhın kime ait olduğu fotoğraftan anlaşılmıyor. İçinde bir ağaç ve otlar vardır." },
-    { yol: [V(-4.0, 11, 1.68), V(-4.6, 6.4, 1.68)], bak: V(-2.5, -36, 4.2), ad: "Dergâhın pîri", yazi: "Avlunun öbür ucunda Sümbül Efendi’nin kubbeli türbesi durur. Dergâhın şeyhlerini tanıtan Silsiletü’n-Nûr adlı manzum eser, Nureddin Efendi ile biter. Burada bir Fâtiha okunur." }
+    { yol: [V(-6.4, 9.4, 1.68), V(-9.9, 4.5, 1.68)], bak: V(-2.5, -36, 4.2), ad: "Dergâhın pîri", yazi: "Avlunun öbür ucunda Sümbül Efendi’nin kubbeli türbesi durur. Dergâhın şeyhlerini tanıtan Silsiletü’n-Nûr adlı manzum eser, Nureddin Efendi ile biter. Burada bir Fâtiha okunur." }
   ] : [
     { yol: D.dis, bak: V(0.9, 1.2, 4.6), ad: "Zincirli Servi", yazi: "Avluda duran bu ağaç kuru bir servidir. Adını dallarına sarılmış zincirden alır; zincir müzeye kaldırılmıştır." },
     { yol: [V(-3.4, 7.6, 1.68), V(-2.2, 6.4, 1.68)], bak: V(-0.6, 2.4, 2.0), ad: "Dâye Hatun makamı", yazi: "Yaygın inanca göre Dâye Hatun bu ağacın altında yatar. Başka bir rivayete göre kabri, avludaki demir parmaklıklı, üstü açık mezardır. Burası bir makam kabul edilir." },
     { yol: [V(-1.4, 11.6, 1.68), V(-1.2, 11.2, 1.68)], bak: V(1.1, 5.8, 4.2), ad: "Demir ayaklar", yazi: "Kuru gövdenin öne eğilen kolunu iki demir ayak taşır. Önündeki mermer sütunun başında bir taş tekne vardır." },
-    { yol: [V(-4.4, 4.2, 1.68), V(-4.4, 1.0, 1.68)], bak: V(-0.4, -9.6, 3.0), ad: "Çifte Sultanlar’a doğru", yazi: "Menkıbeye göre Dâye Hatun, arkadaki demir kafeste anılan Çifte Sultanlar’ın cenazesini yıkamıştır. Sünbül Efendi’nin bu avluda Hızır’la görüştüğü de anlatılır. Burada bir Fâtiha okunur." }
+    { yol: [V(-5.4, 4.2, 1.68), V(-6.8, 0.4, 1.68)], bak: V(-0.4, -9.6, 3.0), ad: "Çifte Sultanlar’a doğru", yazi: "Menkıbeye göre Dâye Hatun, arkadaki demir kafeste anılan Çifte Sultanlar’ın cenazesini yıkamıştır. Sünbül Efendi’nin bu avluda Hızır’la görüştüğü de anlatılır. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   takimla(S, "zs", o, R.kesme, R.harc, 1131); const { r, T_: T } = o, { Y, sec, pano, yanlar } = T, T2 = { Y, r, cep }, u4 = [0, 0, 1, 0, 1, 1, 0, 1], cb = (ad, p, q, k, c, n = 6) => cubuk(S, "zs" + ad, V(...p), V(...q), k, c, n);

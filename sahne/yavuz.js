@@ -33,7 +33,7 @@ export function yavuz(S) {
   };
   const W = (q, h) => [...q, G + h];
   o.ziyaret = () => [
-    { yol: [W(P(14.6, 6.4), 2.4), W(P(13.6, 4.6), 1.1)], bak: W(P(3, 0.6), 4.6), ad: "Haziredeki türbe", yazi: "Türbeyi oğlu Kanûnî Sultan Süleyman yaptırdı. Caminin kıble tarafında, sekiz kenarlı ve dilimli kubbelidir." },
+    { yol: [W(P(20.4, 9.0), 2.4), W(P(18.4, 7.4), 1.1)], bak: W(P(2, 0.6), 6.6), ad: "Haziredeki türbe", yazi: "Türbeyi oğlu Kanûnî Sultan Süleyman yaptırdı. Caminin kıble tarafında, sekiz kenarlı ve dilimli kubbelidir." },
     { yol: [W(P(11.6, 0), 1), W(P(8.4, -0.9), 1.6), W(P(8.5, -2.1), 1.62)], bak: W(P(5.9, 1.3), 2), ad: "Çini panolar", yazi: "Kapının iki yanını renkli sır tekniğiyle yapılmış 16. yüzyıl çinileri kaplar. Desen fotoğraftan çizildi; üstteki levhada Şuarâ sûresinin 88 ve 89. âyetleri yazılıdır." },
     { yol: [W(P(7.4, 0), 1.64), W(P(4.35, 0), 1.68)], bak: W(P(0, 0), 1.4), ad: "Huzura giriş", yazi: "Dokuzuncu Osmanlı padişahı Yavuz Sultan Selim burada tek başına yatar." },
     { yol: [W(P(3.2, -2.6), 1.66), W(TR(-0.3, -3.35), 1.64)], bak: W(TR(0.3, 0), 1.2), ad: "Sandukası", yazi: "Siyah örtüsü sırma işlemelidir; yan yüzlerin deseni görülmediği için sade bırakıldı. Parmaklığı cam bir bölme çevreler." },

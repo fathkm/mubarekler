@@ -39,7 +39,7 @@ export function veliDede(S) {
     { yol: [w(1.3, -3.4, 1.7), w(3.4, -4.4, 1.8)], bak: w(2.2, 0, 2.0), ad: "Dalgalı duvar", yazi: "Avlu duvarının kiremitli üst kenarı kapının üzerinde yükselip pencereye doğru alçalır. Taş söveli pencerenin demirleri lokmalıdır." },
     { yol: [w(7.6, -6.2, 1.8), w(10.6, -6.0, 1.9)], bak: w(6.6, 0, 2.3), ad: "Ahşap çatkılı yapı", yazi: "Beyaz duvarların arasında koyu ahşap dikmeler ve geniş bir saçak görülür. İçeriyi gösteren serbest bir fotoğraf bulamadığımız için ziyaret dışarıda biter." }
   ];
-  o.insanOto = 0; o.insan = () => [[...K(3.9, -1.9), S.h(...K(3.9, -1.9)), K(4.4, 3), "dua", "amca"], [...K(9.4, -3.0), S.h(...K(9.4, -3.0)), K(6, 0), "bagli", "hanim"]];
+  o.insanOto = 0; o.insan = () => [[...K(4.7, -1.4), S.h(...K(4.7, -1.4)), K(4.9, 3), "dua", "amca"], [...K(11.7, -2.4), S.h(...K(11.7, -2.4)), K(10, 0), "bagli", "hanim"]];
   o.yap = () => { kapi(); harpusta(); ev(); avlu(); komsu(); sokak(); ayikla(S, o, (x, y) => { const [a, b] = ab(x, y); return !(a > -14 && a < 15 && b > -9.5 && b < 9); }); };
 
   function kapi() {

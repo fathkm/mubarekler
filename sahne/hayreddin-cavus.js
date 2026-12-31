@@ -45,9 +45,9 @@ export function hayreddinCavus(S) {
   });
   o.ziyaret = () => [
     { yol: [V(-2.6, 3.0, 1.65), V(-1.5, 2.2, 1.62)], bak: V(1.0, -1.2, 0.85), ad: "Hayreddin Çavuş", yazi: "Kanûnî Sultan Süleyman devrinde saray çavuşlarındandı. Üsküdar’da bir mescit yaptırdı, 1556’da vefat etti ve mescidinin yanına gömüldü. Türbenin duvarları 1945’te yıktırıldı, mezar açıkta kaldı." },
-    { yol: [V(-0.6, 1.5, 1.62), V(0.42, 0.42, 1.66)], bak: V(T1[0], T1[1], 0.98), ad: "Mezar taşı", yazi: "Yuvarlak tepeli silindir taşta “Sâhibü’l-hayrât, merhum Hayreddin Çavuş” yazılıdır. Alt satırlar fotoğrafta okunamadığı için boş bırakıldı. Kaynağa göre taşta hicrî 964 tarihi vardır." },
+    { yol: [V(-0.6, 1.5, 1.62), V(0.46, 0.4, 1.8)], bak: V(T1[0], T1[1], 0.98), ad: "Mezar taşı", yazi: "Yuvarlak tepeli silindir taşta “Sâhibü’l-hayrât, merhum Hayreddin Çavuş” yazılıdır. Alt satırlar fotoğrafta okunamadığı için boş bırakıldı. Kaynağa göre taşta hicrî 964 tarihi vardır." },
     { yol: [V(1.2, 1.35, 1.62), V(2.35, 0.75, 1.68)], bak: V(T2[0], T2[1], 0.8), ad: "İkinci taş", yazi: "Aynı setin içinde silindir biçimli, sade bir taş daha durur. Kime ait olduğu bilinmediği için üzerine yazı konmadı. Setin arka ve sağ ucu fotoğrafta görünmez, yaklaşık çizildi." },
-    { yol: [V(-1.9, 0.9, 1.6), V(-1.95, -1.2, 1.6)], bak: V(0.9, -1.75, 0.9), ad: "Ağaçların altında", yazi: "Kabri iki yaşlı ağaç gölgeler. Mescitten iz kalmamış, yerini küçük bir park almıştır. Burada durup bir Fâtiha okunur." }
+    { yol: [V(-1.9, 0.9, 1.6), V(-1.95, -0.75, 1.6)], bak: V(0.9, -1.75, 0.9), ad: "Ağaçların altında", yazi: "Kabri iki yaşlı ağaç gölgeler. Mescitten iz kalmamış, yerini küçük bir park almıştır. Burada durup bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   takimla(S, "hc", o, R.tas, R.tasK, 1556); const { r, T_: T } = o, { sec, pano } = T, bir = [1, 1, 1], yp = S.b("hcYap");

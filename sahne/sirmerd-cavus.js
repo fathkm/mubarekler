@@ -35,7 +35,7 @@ export function sirmerdCavus(S) {
     { yol: [V(-7.2, 12, 1.8), V(-6.2, 10.2, 1.65)], bak: V(0, 0, 2.35), ad: "Şirmerd Çavuş Türbesi", yazi: "Aksaray’da, Murad Paşa Camii’nin avlusundadır. Dört taş ayak üstünde kubbeli, yanları açık bir türbedir. Şirmerd Çavuş klasik devir askerlerindendir; mescidi de aynı adı taşır." },
     { yol: [V(-4.6, 7.6, 1.7), V(-1.2, 5.2, 1.6)], bak: V(0.1, 1.9, 2.5), ad: "Sivri kemerler", yazi: "Kesme taş ayakları sivri kemerler bağlar. Kemerleri demir çubuklar gerer. Taş yüzler yüzyılların yağmuruyla kararmıştır. Fotoğrafta görünmeyen arka yüzler, görünen yüzlerin eşi sayılarak yaklaşık çizildi." },
     { yol: [V(-3.6, 3.4, 1.65), V(-2.9, 1.0, 1.6)], bak: V(0.2, -0.1, 1.05), ad: "İki sanduka", yazi: "Kubbenin altında iki mermer sanduka yan yana durur. Baş ve ayak uçlarında uzun şahideler vardır. Yazıları fotoğraftan okunamadığı için burada yerine sade dal bezemesi çizildi. Burada ayakta, sessizce bir Fâtiha okunur." },
-    { yol: [V(-3.0, 0.4, 1.6), V(-1.75, 0.0, 1.55)], bak: V(0.75, 0.55, 3.35), ad: "Kubbenin içi", yazi: "Kare yapıdan yuvarlak kubbeye köşelerdeki üçgen kavislerle geçilir. Kubbenin içinin yalnız alt parçası fotoğrafta görünür; üstü yaklaşık çizildi. Şirmerd Çavuş’un hayatı hakkında güvenilir bilgi bulunamadı." }
+    { yol: [V(-3.0, 0.4, 1.6), V(-1.75, 0.0, 1.55)], bak: V(0.55, 0.45, 3.35), ad: "Kubbenin içi", yazi: "Kare yapıdan yuvarlak kubbeye köşelerdeki üçgen kavislerle geçilir. Kubbenin içinin yalnız alt parçası fotoğrafta görünür; üstü yaklaşık çizildi. Şirmerd Çavuş’un hayatı hakkında güvenilir bilgi bulunamadı." }
   ];
   o.insan = () => [];
   takimla(S, "sc", o, R.tas, R.harc, 1520); const { r, T_: T } = o, { Y, sec, pano, kutu } = T, ko = { K: R.tas, harc: R.harc };
@@ -65,7 +65,7 @@ export function sirmerdCavus(S) {
     for (let i = 0; i < 4; i++) yuz(i);
     const w = W + 0.045, z = HY - PD, S1 = SIRA.filter((h) => h <= YS + 0.01), on = eskime(r, { H: 3, ak: 0.1, nem: 0.2, leke: 0.1, nemH: 0.8 });
     for (const x of [-1, 1]) for (const y of [-1, 1]) { const ek = { K: R.tas, harc: R.harc, ton: on, en: [0.4, 0.7] }, A = [[x * w, y * IC], [x * w, y * z]], B = [[x * z, y * w], [x * IC, y * w]]; for (const [p, q] of [x * y > 0 ? (x > 0 ? A : A) : [A[1], A[0]], x * y > 0 ? B : [B[1], B[0]]]) { const Z = x > 0 ? hat(p, q) : hat(p, q); siraOrgu(T, Z, 0, Z.l, S1, ek); } }
-    pandantif(S, "scKav", V, { q: IC, yb: YS, H: 1.56, HK: 1.2, renk: (f, k) => kar(R.ic[(Math.floor(f * 3.2) + Math.floor(k * 5)) % 3], (k > 1 ? 1.2 : 1.12) + 0.05 * Math.sin(f * 9 + Math.floor(k * 6) * 2)) });
+    pandantif(S, "scKav", V, { q: IC, yb: YS, H: 1.56, HK: 0.9, renk: (f, k) => kar(R.ic[(Math.floor(f * 3.2) + Math.floor(k * 5)) % 3], (k > 1 ? 1.2 : 1.12) + 0.05 * Math.sin(f * 9 + Math.floor(k * 6) * 2)) });
     const p = pol(KY); silmeCok(Y("Duz"), p, g, [[0, 4.03, 0.8], [0.015, 4.05, 0.86], [0.03, 4.1, 0.84], [0.07, 4.15, 0.8], [0.125, 4.18, 0.78], [0.13, 4.2, 0.7], [0.17, 4.21, 0.62], [0.172, 4.285, 0.95], [0.13, HT, 0.9]], R.silme, kar(R.kubbe, 0.95)); for (let i = 0; i < 4; i++) iz(T, "sc", hat(KY[i], KY[(i + 1) % 4]), 0, 2 * HY, 3.3, 4.035, { d: 0.009, kay: 2 + i * 2.1, w: 7, delik: [[[0.27, 3.31], [2 * HY - 0.27, 3.31], [2 * HY - 0.27, HP], [0.27, HP]]] });
   }
   function kubbe() {

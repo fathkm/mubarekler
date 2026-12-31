@@ -57,7 +57,7 @@ export function seyyidNizam(S) {
     kutu("snBoya", GE, 0.42, 0.3, 0.42, 0.74, 0, 0.16, R.ahsapK);
   }
   function kapi(kp) {
-    const x = 9.46, w = 0.82, d = -0.3, c = R.ahsap; yanlar("snBoya", ON, [...kp, kp[0]], 0.015, d - 0.25, kar(R.ahsapK, 0.9)); const dis = kem(x, w + 0.02, 0.17, 2.62, 0.32), ic = kem(x, w - 0.07, 0.17, 2.6, 0.24); pano("snBoya", ON, dis, 0.02, R.ahsapK, undefined, [ic]); pano("snCam", ON, kp, d - 0.24, [0.25, 0.22, 0.2]);
+    const x = 9.46, w = 0.82, d = -0.3, c = R.ahsap; yanlar("snBoya", ON, [...kp, kp[0]], 0.015, d - 0.25, kar(R.ahsapK, 0.9)); const dis = kem(x, w + 0.02, 0.17, 2.62, 0.32), ic = kem(x, w - 0.07, 0.17, 2.6, 0.24); pano("snBoya", ON, dis, 0.02, R.ahsapK, undefined, [ic]); /* açık kanattan hol görünür: arkada kapak yok */
     // Sol kanat kapalı, sağ kanat içeri açık
     const yk = (u) => 2.6 + 0.24 * Math.sqrt(Math.max(0, 1 - ((u - x) / (w - 0.07)) ** 2)), kn = [[x - w + 0.07, 0.19], [x - 0.02, 0.19], [x - 0.02, yk(x - 0.02)], ...Array.from({ length: 7 }, (_, i) => { const u = x - 0.02 - ((w - 0.09) * (i + 1)) / 7.02; return [u, yk(u)]; })]; pano("snAhsap", ON, kn, d, c); yanlar("snAhsap", ON, [...kn, kn[0]], d, d - 0.05, kar(c, 0.7));
     const tb = (u0, u1, h0, h1) => { for (const [q, z, k] of [[0, 0.02, 0.62], [0.025, 0.03, 1.12], [0.06, 0.012, 0.68], [0.09, 0.02, 1.04]]) kutu("snAhsap", ON, (u0 + u1) / 2, h0 + q, u1 - u0 - 2 * q, h1 - h0 - 2 * q, d - 0.01, d + z, kar(c, k)); }; tb(x - 0.66, x - 0.1, 0.3, 0.86); tb(x - 0.66, x - 0.1, 0.94, 1.34); tb(x - 0.66, x - 0.1, 1.44, 2.55); kutu("snBoya", ON, x - 0.38, 1.38, 0.2, 0.03, d, d + 0.05, R.sari);

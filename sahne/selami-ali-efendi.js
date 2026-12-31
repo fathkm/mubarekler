@@ -34,7 +34,7 @@ export function selamiAliEfendi(S) {
   o.ziyaret = () => [
     { yol: [V(3.0, 2.9, 1.75), V(1.95, 1.85, 1.7)], bak: V(-1.2, -1.2, 1.5), ad: "Selâmî Ali Efendi", yazi: "Celvetî yolunun Selâmiyye kolunun kurucusudur. Üsküdar’da Aziz Mahmud Hüdâyî Tekkesi’nin şeyhliğini yaptı. 1691’de vefat etti ve Kısıklı’daki tekkesinin haziresine defnedildi." },
     { yol: [V(0.6, 1.9, 1.7), V(-0.4, 1.3, 1.7)], bak: V(0.05, -0.75, 1.4), ad: "Silindir taşlı lahit", yazi: "Parmaklığın hemen arkasında iki yüksek silindir taşlı bir mermer lahit durur. Eldeki fotoğraftan Selâmî Ali Efendi’nin kabrinin hangisi olduğu kesin anlaşılmadı. Taşların yazısı da okunamadığından yerine dal bezemesi çizildi." },
-    { yol: [V(-1.6, 1.7, 1.7), V(-3.1, 1.15, 1.7)], bak: V(-3.4, -2.6, 1.3), ad: "Hazire", yazi: "Tekkenin ahşap binaları günümüze ulaşmadı, geriye hazire kaldı. Taşların sırası ve hazirenin haritadaki tam yeri yaklaşık çizildi." },
+    { yol: [V(-1.4, 1.7, 1.7), V(-2.1, 1.2, 1.7)], bak: V(-3.4, -2.6, 1.3), ad: "Hazire", yazi: "Tekkenin ahşap binaları günümüze ulaşmadı, geriye hazire kaldı. Taşların sırası ve hazirenin haritadaki tam yeri yaklaşık çizildi." },
     { yol: [V(-1.2, 1.9, 1.7), V(1.6, 1.25, 1.68)], bak: V(0.4, -1.7, 1.2), ad: "Parmaklık önü", yazi: "Kabir ziyareti yol kenarındaki demir parmaklığın önünden yapılır. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];

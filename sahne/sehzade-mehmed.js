@@ -34,7 +34,7 @@ export function sehzadeMehmed(S) {
   o.ziyaret = () => [
     { yol: [W(20.5, 1.6, 1.9), W(18.2, 1.2, 1.2)], bak: W(4, 0, 5.4), ad: "Avludan", yazi: "Kanûnî Sultan Süleyman, 1543’te yirmi iki yaşında vefat eden oğlu için yaptırdı. Mimar Sinan’ın külliyede bitirdiği ilk yapıdır." },
     { yol: [W(13.5, 5.6, 1.4), W(9.6, 11.2, 1.7)], bak: W(3.4, 5.2, 5.6), ad: "Renkli taş cephe", yazi: "Her cephede altlı üstlü dörder pencere vardır. Kırmızı taş kakmalar ve dilimli kubbe, onu öteki türbelerden ayırır." },
-    { yol: [W(12.2, 0.3, 1.2), W(8.7, 0, 1.62)], bak: W(6.6, 1.35, 2.3), ad: "Çinili giriş", yazi: "Kapının iki yanında renkli sır çini panolar bulunur. Üstlerinde “Lâ ilâhe illallah el-Melikü’l-Hakku’l-Mübîn” yazar." },
+    { yol: [W(12.2, 0.3, 1.2), W(9.0, -0.55, 1.62)], bak: W(6.6, 0.75, 2.4), ad: "Çinili giriş", yazi: "Kapının iki yanında renkli sır çini panolar bulunur. Üstlerinde “Lâ ilâhe illallah el-Melikü’l-Hakku’l-Mübîn” yazar." },
     { yol: [W(7.2, 0, 1.75), W(4.3, 0.2, 1.95)], bak: W(-0.5, 0.75, 1.5), ad: "Huzura giriş", yazi: "Ortada Şehzade Mehmed yatar. Sağında kardeşi Şehzade Cihangir, solunda kızı Hümâşah Sultan vardır; dördüncü kabrin sahibi bilinmiyor." },
     { yol: [W(3, 3.2, 1.95), W(1.4, 4.2, 1.9)], bak: W(-0.6, 0.7, 2.2), ad: "Taht biçimli ahşap", yazi: "Şehzadenin sandukası üstünde, sedef kakmalı dört ayak üzerinde kafesli bir ahşap taht durur." },
     { yol: [W(-1.6, 4.1, 1.95), W(-2.9, 1.8, 1.9)], bak: W(-3.2, -3.6, 4.1), ad: "Çini duvarlar", yazi: "Duvarları baştan başa sarı, yeşil ve lacivert renkli sır çiniler kaplar. Pencere alınlıklarında Âyetü’l-Kürsî, kuşakta esmâ-i hüsnâ yazılıdır." },

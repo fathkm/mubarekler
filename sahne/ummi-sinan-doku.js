@@ -8,7 +8,7 @@ import { soMalzeme } from "./surici-orgu.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-  siva: renk("#98ca84"), sivaA: renk("#a2d28e"), tas: T_(["#a59278", "#b3a188", "#95836a", "#c0b098", "#8a7a64", "#ab997f"]), harc: renk("#8d7c66"), kiremit: ["#8d5a47", "#9b6a55", "#a5705a", "#7d4f40", "#b08069"].map((c) => renk(c)), oluk: renk("#b9b5b2"), demir: renk("#1d2220"), fener: renk("#20211f"), altin: renk("#c9ad5a"), perde: renk("#d9d6cd"),
+  siva: renk("#94bd90"), sivaA: renk("#9ec69a"), tas: T_(["#a59278", "#b3a188", "#95836a", "#c0b098", "#8a7a64", "#ab997f"]), harc: renk("#8d7c66"), kiremit: ["#8d5a47", "#9b6a55", "#a5705a", "#7d4f40", "#b08069"].map((c) => renk(c)), oluk: renk("#b9b5b2"), demir: renk("#1d2220"), fener: renk("#20211f"), altin: renk("#c9ad5a"), perde: renk("#d9d6cd"),
   parkeA: renk("#94807a"), parkeB: renk("#aca797"), bordur: renk("#77767a"), sari: renk("#d9a43a"), pas: renk("#8f7d72"), kufeki: T_(["#cfc8ba", "#c4bcab", "#d8d1c4"]), ahsap: renk("#4a2f26"), ot: T_(["#5f7a3a", "#728a46", "#4f6a33"]), toprak: renk("#8a7a64"), dami: renk("#5a3a34")
 };
 // Dalgalı kenarlı kilit parke (2 m, döşenir)

@@ -21,7 +21,7 @@ export function yaVedud(S) {
     { yol: [Q(6.6, 0.6, 1.72), Q(5.2, 2.3, 1.75)], bak: Q(3, 2.4, 3.4), ad: "Kapı kitabesi", yazi: "Yaldızlı iki satır, türbeyi annesinin Sultan Abdülaziz'in ruhu için tamamlattığını bildirir. Altındaki tarih 1293, yani 1876'dır." },
     { yol: [Q(4.55, 2.36, 1.68)], bak: Q(3, 2.35, 1.5), ad: "Kapının önünde dua", yazi: "İçeride Yâ Vedûd Hazretleri'nin ahşap sandukasıyla üç kabir daha bulunur. İçerinin serbest lisanslı bir fotoğrafı bulunamadı; ziyaret kapının önünde, bir Fâtiha ile tamamlanır." }
   ];
-  o.insan = () => [[...Q(5.4, 1.1, 0), P(3, 2.2), "dua", "amca"], [...Q(6.4, -2.6, 0), P(3, -1.5), "dua", "hanim"]];
+  o.insan = () => [[...Q(4.6, 0.75, 0), P(3, 0.6), "dua", "amca"], [...Q(6.4, -2.6, 0), P(3, -1.5), "dua", "hanim"]];
   o.yap = () => { govde(); cati(); yvCevre(S, o); }; return o;
 
   // Keskin kenarlı silme: her kademe ayrı yüzey

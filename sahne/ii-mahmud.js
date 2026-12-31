@@ -19,7 +19,7 @@ export function iiMahmud(S) {
     if (q < IA - 0.45) return !sandikta(a, b, 0.25); if (q < AP + 1.7) return a > 0 && q > AP + 0.5 ? undefined : false; if (a > 9 && a < 26.4 && b > -13.9 && b < 14.5 && (Math.abs(b - 0.5) < 4 || (a > 14.9 && a < 22.9))) return false; return undefined;
   };
   const o = {
-    merkez: C, yari: 12, on: P(1, 0), serbest, icKat: G + KUR, tepe: 21.6, duz: [60, 80], icMerkez: C, dolu: [ofset(D, 0.6), kol, ...SEBIL_DOLU(P)], eskiMezar: true, P, ab, T: P, G, cok,
+    merkez: C, yari: 17, on: P(1, 0), serbest, icKat: G + KUR, tepe: 21.6, duz: [60, 80], icMerkez: C, dolu: [ofset(D, 0.6), kol, ...SEBIL_DOLU(P)], eskiMezar: true, P, ab, T: P, G, cok,
     // Avlu düz; Divanyolu avludan alçak, doğuya doğru biraz daha iner
     yer: (x, y, h) => { const [a, b] = ab(x, y), yum = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }, cad = G + ZS - 0.45 * yum((-b - 8) / 30), tb = cok(a, b) < 11.6 ? 1 : 0, av = b > 10 && a < 12 ? 0 : 1, n = av && !tb ? yum((-3.55 - a) / 0.9) : 1, k = cad * n + (G + ZR) * (1 - n), d = Math.max(-a - 14, a - 32, b - 16, -b - 58, 0); return h + (k - h) * (1 - yum(d / 14)); },
     sil: (b) => { const [a, c] = ab(...b.m); return a > -9 && a < 31 && c > -58 && c < 15; },
@@ -31,7 +31,7 @@ export function iiMahmud(S) {
   o.ziyaret = () => [
     { yol: [W(-24, -20, 2.4), W(-21, -14.5, 1.6)], bak: W(-3, -2.5, 6.6), ad: "Divanyolu’ndan", yazi: "Sultan Abdülmecid, 1839’da vefat eden babası II. Mahmud için yaptırdı. Ampir üsluplu, sekizgen mermer türbe 1840’ta tamamlandı." },
     { yol: [W(-13.5, -23.8, 1.3), W(-9.4, -21.3, 1.3)], bak: W(-3.9, -20.4, 2.9), ad: "Hazire kapısı", yazi: "Kemerli mermer duvar Divanyolu boyunca uzanır. Demir kapının iki kanadında dallı armalar, üstünde güneş ışınlı yelpaze vardır." },
-    { yol: [W(-3.6, -20.4, 1.7), W(12, -20.7, 1.85), W(24.6, -21.6, 2.05)], bak: W(10.5, -15.5, 2.6), ad: "Hazire", yazi: "Türbenin avlusu 1861’de hazireye dönüştü. Sütunlu ve lahitli mermer kabirler taş yolun iki yanında sıralanır." },
+    { yol: [W(-3.6, -20.4, 1.7), W(12, -20.7, 1.85), W(24.6, -21.6, 2.05)], bak: W(12, -31, 1.6), ad: "Hazire", yazi: "Türbenin avlusu 1861’de hazireye dönüştü. Sütunlu ve lahitli mermer kabirler taş yolun iki yanında sıralanır." },
     { yol: [W(28.6, -14.5, 1.8), W(30.2, -6.2, 1.75)], bak: W(24.5, 1.6, 3.1), ad: "Giriş", yazi: "Türbeye bir sofadan geçilir. Müze levhasına göre bir yanda Nevfidan Kadın Türbesi, öbür yanda ihtisas kütüphanesi bulunur." },
     { yol: [W(24, 0.5, 2.65), W(11.4, 0.1, 2.65)], bak: W(4, 0.1, 3.6), ad: "Huzura giriş", yazi: "Levhada on dokuz isim yazılıdır. Üç padişah burada yatar: II. Mahmud, oğlu Abdülaziz ve torunu II. Abdülhamid." },
     { yol: [W(7.9, -0.3, 2.65), W(6.7, -0.85, 2.65), W(-0.7, -1.9, 2.95), W(-6.3, -0.9, 2.75)], bak: W(-3.4, -1.7, 2.1), ad: "Üç padişah", yazi: "II. Mahmud’un sandukası basamaklı mermer kaide üstündedir. Yanında Abdülaziz, en doğuda II. Abdülhamid yatar." },

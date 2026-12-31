@@ -35,7 +35,7 @@ export function hudayi(S) {
   };
   const L = (p, q) => T(p, q);
   const o = {
-    merkez: [0, 0], yari: 8.4, on: n, sil: (b) => b.tur === "turbe" || b.ad === "Aziz Mahmut Hüdayi Camii" || (b.d < 15 && b.A < 100), tepe: P - S.h0 + 7, yer, serbest, icKat: P, yama: { m: [-5, 2], y: 36 },
+    merkez: [0, 0], yari: 14, on: n, sil: (b) => b.tur === "turbe" || b.ad === "Aziz Mahmut Hüdayi Camii" || (b.d < 15 && b.A < 100), tepe: P - S.h0 + 7, yer, serbest, icKat: P, yama: { m: [-5, 2], y: 36 },
     dolu: [ccw([A, Bk, C, D]), cami, ccw(ev), ccw([[21.1, 16.1], [25.5, 7.9], [28.7, 9.6], [24.3, 17.8]])],
     alan: [["mezarlik", ccw([D, C, [15.2, 3.8], [10.7, 12.4], [2.4, 11.4]])], ["mezarlik", ccw([[-3, 16], [6, 18.6], [12, 22.6], [10, 31], [-6, 28]])], ["mezarlik", ccw([[-30, -5.6], [-38, -9], [-41, -2], [-33, 1]])], ["mermerZ", ccw([[-24.6, -7.4], [-28.4, -0.6], [-20, 11.6], [-13, 14.6], [-4.8, 12.2], [-1.6, 9.8], D, A, [-12.7, 0.2], [-22.6, -7.9]])], ["mermerZ", ccw([L(-0.02, 5.8), L(-0.02, EN), L(-3.6, EN + 0.8), L(-3.6, 5.8)])]],
     agac: [["cinar", 13.2, 3.2, 0.62], ["servi", 3.2, 27, 1.2], ["servi", 9.4, 26, 1.1], ["cinar", -2.5, 21.5, 0.9], ["servi", 8.4, 21.4, 0.9], ["servi", -36, -6, 1.1], ["cinar", -33.5, -3, 0.8], ["servi", 11.6, 11, 0.42]],

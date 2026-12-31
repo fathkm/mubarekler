@@ -26,7 +26,7 @@ export function lalaMustafaPasa(S) {
   const kot = (a, b) => { const s = yum(-1.4, 0.7, b); return -0.1 * (1 - s) + (Z0 - 0.06) * s; };
   const o = sahneO(S, X, {
     yari: 2.6, tepe: 4.4, vakit: "ogle", icMalzeme: () => aMalzeme("lm", S.cep, 1580, () => ({ ...tasYuz("lm", S.cep), lmYazi: levhaM(oyT(1024, 650, "#8f9396", [["KIBRIS FATİHİ", 270, 84], ["LALA MUSTAFA PAŞA", 400, 84]], "#33363a", 1), S.cep, { roughness: 0.7 }), lmLevha: levhaM(oyT(1024, 190, "#33261d", [["EYÜP SULTAN CAMİİ C KAPISI", 62, 56], ["Eyüp Sultan Mosque C Gate", 136, 46]], "#d9cdb4"), S.cep) })), icKat: g + Z0,
-    hedefKay: [0, 0], bakisAyar: { u: 1.85, e: 0.0, d: 9.4, dik: { s: 1.85, e: 0.03, d: 11.5 } }, yayDar: [-1, 2], yama: { m: P(0, 1), y: 13 },
+    hedefKay: [0, 0], bakisAyar: { u: 1.85, e: 0.0, d: 10.3, dik: { s: 1.85, e: 0.03, d: 11.5 } }, yayDar: [-1, 2], yama: { m: P(0, 1), y: 13 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 8), Math.max(0, -9 - b, b - 9)), k = g + kot(a, b); return k + (h - k) * yum(0, 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); return b > B2 + 0.3 && b < 4.7 && a > -6 && a < 8 ? true : b <= B2 + 0.3 && b > -10 && Math.abs(a) < 9 ? false : undefined; },
     dolu: [pol([[-A, B], [A, B], [A, -B], [-A, -B]])], sil: (b) => Math.hypot(...b.m) < 3, alan: [["toprak", pol([[-8, 0.5], [9, 0.5], [9, -12], [-8, -12]])], ["mermerZ", pol([[-8, 9], [9, 9], [9, 1], [-8, 1]])]], agac: [], yuru: [...P(4.5, 3.6), ...P(-1.2, 3.8)]

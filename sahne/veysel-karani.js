@@ -23,7 +23,7 @@ export function veyselKarani(S) {
   const yer = (x, y, h) => { const u = Math.max(-34 - x, x - 50, -18 - y, y - 78, 0); return G + (h - G) * yum(0, 34, u); };
   const serbest = (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) > A + 0.35 || Math.abs(b) > Bn + 0.35) return Math.hypot(x - SD[0], y - SD[1]) < 1.6 ? false : undefined; if (Math.abs(Math.abs(a) - KAPI) < 0.42 && b > 6.6) return true; if (Math.abs(a) < 6.45 && Math.abs(b) < 7.1) return !(Math.abs(a) < 2.75 && Math.abs(b) < 2.05); return false; };
   const o = {
-    merkez: C, T, t, G, yari: 11, on: N, serbest, icKat: G + KAT, icMerkez: C, tepe: 14.6, yer, sil: (b) => EK.some((p) => icinde(p, ...b.m)) || (b.tur === "turbe" || b.tur === "cami") && Math.hypot(b.m[0] - 14, b.m[1] - 6) < 30,
+    merkez: C, T, t, G, yari: 40, on: N, serbest, icKat: G + KAT, icMerkez: C, tepe: 14.6, yer, sil: (b) => EK.some((p) => icinde(p, ...b.m)) || (b.tur === "turbe" || b.tur === "cami") && Math.hypot(b.m[0] - 14, b.m[1] - 6) < 30,
     dolu: [TP, CP, ...EK, cokgenP(SD, 1.6, 12)], alan: [["mezarlik", mez], ["mermerZ", meydan], ...bah.map((p) => ["cim", p])], yama: { m: [-2, 24], y: 26 },
     agac: [["cinar", -8.2, 30.5, 0.62], ["cam", -17.4, 14.8, 0.8], ["cinar", -22, 52, 0.75], ["cam", -24.5, 46, 0.85], ["cinar", 9, 50, 0.7], ["cinar", 17, 47, 0.65], ["cam", -13, -17, 0.9], ["cinar", -3, -19, 0.9], ["cinar", 8, -18, 0.85], ["cam", 19, -19, 1], ["servi", -17, -6, 0.8], ["cinar", -19, -13, 0.8]],
     vakit: "ogle", bakis: { u: [-0.36, 0.93], e: 0.1, d: 27 }, yuru: [...T(-9, 26), ...T(-KAPI, Bn)], icMalzeme: vkMalzeme, icCanli: (K, sahne) => veyselCanli(o, S, K, sahne)

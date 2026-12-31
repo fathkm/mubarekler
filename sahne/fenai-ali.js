@@ -33,7 +33,7 @@ export function fenaiAli(S) {
     { yol: [W(1.0, 21.5, 1.9), W(-0.2, 19.4, 1.85)], bak: W(-0.1, 6, 1.9), ad: "Fenâî Ali Efendi Dergâhı", yazi: "Fenâî Ali Efendi 1714’te Üsküdar Pazarbaşı’nda cami ve tevhidhânesini kurdu, vefatına kadar burada irşad etti. Türbesi caminin yanındadır." },
     { yol: [W(1.4, 18.6, 1.85), W(2.2, 19.0, 1.9)], bak: W(5.9, 12.3, 2.1), ad: "Yaldızlı şebeke", yazi: "Hazirede Mehmed Ali Paşa’nın eşi Şemînur Hanım ile gelini Vicdan Hanım’ın yaldızlı şebekelerle çevrili mezarları vardır. Bu yüzden dergâha Yaldızlı Tekke de denirdi." },
     { yol: [W(0.16, 16.6, 1.75), W(0.16, 13.6, 1.75), W(-0.9, 9.2, 1.75)], bak: W(0.1, B, 1.7), ad: "Türbe", yazi: "Altı metreye beş metre kadar, köşeleri kesik, kâgir duvarlı ve çatılı bir yapıdır. Son onarımda dış yüzü traverten levhalarla kaplanmıştır." },
-    { yol: [W(-1.9, 7, 1.7), W(-1.75, 5.1, 1.65)], bak: W(-0.86, B, 1.3), ad: "Pencerenin karşısında", yazi: "İçerideki ahşap sandukasına Prut Seferi’nde taşıdığı bayrağın örtüldüğü, sancağının da başucuna dikildiği kaydedilir. İçinin fotoğrafı bulunamadığı için ziyaret burada biter. Burada bir Fâtiha okunur." }
+    { yol: [W(-1.9, 7, 1.7), W(-2.5, 4.3, 1.65)], bak: W(-1.0, B, 1.5), ad: "Pencerenin karşısında", yazi: "İçerideki ahşap sandukasına Prut Seferi’nde taşıdığı bayrağın örtüldüğü, sancağının da başucuna dikildiği kaydedilir. İçinin fotoğrafı bulunamadığı için ziyaret burada biter. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   const T = takim(S, "fn", { r, L: R.karo, dz: R.derz }), { Y, sec, pano, yanlar, kutu } = T, HT = hazireTas(S, "fn", T, r), F = duzM(C, AZ, B, g);

@@ -12,7 +12,7 @@ import { renk } from "./yapi.js";
 import { cubuk } from "./barok-ortak.js";
 import { D4, B1, cev, eksen, sahneO, bosalt, takimla, yaprakla, cimen, nem, yuzey, delikli, gulce } from "./sahabe-ortak.js";
 
-const R = { boya: renk("#6b7b58"), yanBoya: renk("#597059"), icBoya: renk("#8fa376"), harpusta: renk("#73835f"), demir: renk("#0f5143"), kapi: renk("#0e5434"), tas: renk("#256b58"), mermer: T_(["#d8d6ce", "#cbc9c0"]), altin: renk("#c9a440"), ahsap: T_(["#a04a1f", "#8c3c18", "#b05a2a", "#7a3214"]), kara: renk("#1b1b1c"), yaprak: T_(["#3f6a2c", "#558036", "#6b9440", "#33592a"]), ot: T_(["#5a7f35", "#6d9040"]), cic: T_(["#d8d06a", "#c9c24f"]) };
+const R = { boya: renk("#6b7766"), yanBoya: renk("#596c5e"), icBoya: renk("#8f9f82"), harpusta: renk("#757f70"), demir: renk("#0f5143"), kapi: renk("#0e5434"), tas: renk("#256b58"), mermer: T_(["#d8d6ce", "#cbc9c0"]), altin: renk("#c9a440"), ahsap: T_(["#a04a1f", "#8c3c18", "#b05a2a", "#7a3214"]), kara: renk("#1b1b1c"), yaprak: T_(["#3f6a2c", "#558036", "#6b9440", "#33592a"]), ot: T_(["#5a7f35", "#6d9040"]), cic: T_(["#d8d06a", "#c9c24f"]) };
 const L = 8.5, A = L / 2, BB = 3.1, H = 3.95, D = 0.32, PEN = [[1.0, 2.12], [2.92, 3.99], [4.77, 5.86]], PY0 = 1.13, PY1 = 3.13, K0 = 6.66, K1 = 7.64, KY = 0.15, KH = 2.15, BZ = 0.92, KOR = 6.35; // BZ bahçe toprağı; KOR geçidin sol duvarı
 
 const boyaT = () => { const n = 1024, [c, x] = tuval(n, n); x.drawImage(sivaD(1851, 0.05), 0, 0, n, n); const r = ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(1851); lekele(x, n, n, 1852, 0.12);
@@ -48,7 +48,7 @@ export function ebudDerda(S) {
     { yol: [F(6.0, 5.7, 1.72), F(5.3, 4.5, 1.75)], bak: F(4.7, 0.6, 1.55), ad: "Pencereler", yazi: "Yeşil demir parmaklıkların ardında, yeşillikler içindeki kabirler görünür." },
     { yol: [F(6.7, 4.9, 1.7), F(7.15, 3.4, 1.7), F(7.2, 1.6, 1.75), F(7.2, -0.6, 2.1), F(7.05, -1.7, 2.55)], bak: F(4.5, 0.6, 1.5), ad: "Kabirlerin yanında dua", yazi: "Taşı yazısız iki kabirden biri Ebü’d-Derdâ'nın makamı, öteki bir türbedarın kabri sayılır. Burada sessizce Fâtiha okunur." }
   ];
-  o.insan = () => [[...F(4.5, 5.7, 0).slice(0, 2), X.g, P(4.1 - A, 0), "dua", "hanim", 1]];
+  o.insan = () => [[...F(8.0, 1.5, 0).slice(0, 2), X.g, P(4.1 - A, 0), "dua", "hanim", 1]];
   bosalt(S, o, [[-10, 12, -4, 16]]);
   takimla(S, "sed", o, T_(["#8d9b76"]), renk("#77835f"), 1835); const { r, T_: T } = o, { Y, pano, yanlar, kutu } = T, [On, Sag, Arka, Sol] = yuzler(-A, A, -BB, BB);
   const ton = (c, u, h) => kar(c, nem(h, H, u)), KP = [K0, K1, -0.3, KH];
