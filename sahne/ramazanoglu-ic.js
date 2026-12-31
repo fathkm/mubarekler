@@ -38,7 +38,7 @@ export function rhIc(S, o) {
         kutu("icRhAhsap", M, 0, 3.0, 2 * wa, 0.17, -0.02, 0.05, renk("#241712")); kutu("icRhAhsap", M, 0, 3.17, 0.5, 0.12, -0.02, 0.06, renk("#241712")); }
       if (ad === "b") o.ablak(T, M, 0, y0, 0.96, y1 - y0, 1.75, 0.012, { ad: "Dis" }), [[-0.875 - 0.17, -0.875], [0.875, 0.875 + 0.17]].forEach(([a]) => su(M, [a + 0.17, F + 0.17], [a + 0.17, CH - 0.17], 0.17, 0.014, SU.firuze));
       if (ad === "g") sancak(M);
-      if (ad === "k") kutu("icRhDis", M, x, 2.45, 1.5, 0.3, -0.02, 0.05, R.beyaz[1]);
+      if (ad === "k") kutu("icRhKapiDis", M, x, 2.45, 1.5, 0.3, -0.02, 0.05, R.beyaz[1]);
     }
     kasnak();
   }
@@ -65,7 +65,7 @@ export function rhIc(S, o) {
   function giris() {
     const b0 = 3.5, b1 = 6.55, H = 4.9; S.b("icRhHali2").duz([L(-E, b0), L(E, b0), L(E, b1 + 0.55), L(-E, b1 + 0.55)], null, g + F, BR); kutu("rhTas", o.yuz([1.6, O.K], [-1.5, O.K]), 1.55, 0.2, 3.1, F - 0.2, -0.05, 0.02, R.beyaz[1]);
     const MG = icY([E, b0], [-E, b0]), xm = -0.75, xk = 1.35, mw = 1.02, mh = 3.35, Mw = icY([-E, b0], [-E, b1]), Md = icY([E, b1], [E, b0]), MK = icY([-E, b1], [E, b1]); // güney yüz: u batıya artar
-    { const D = d4(xk - 0.47, xk + 0.47, F + 0.002, 2.45); pano("icRhAltigen", MG, d4(-E, E, F, CH), 0, BR, aUv, [d4(xm - mw - 0.3, xm + mw + 0.3, F + 0.002, CH - 0.002), D]); for (const [a, b] of [[-E, xm - mw - 0.3], [xm + mw + 0.3, xk - 0.47], [xk + 0.47, E]]) { su(MG, [a, CH - 0.17], [b, CH - 0.17], 0.17, 0.006, SU.firuze); su(MG, [a, F], [b, F], 0.17, 0.006, SU.firuze); } pano("icRhTas", MG, d4(-E, E, CH, H), 0); kutu("icRhDis", MG, xk, 2.45, 1.3, 0.34, -0.02, 0.06, renk("#a99d8a")); for (let i = 0; i < 5; i++) kutu("icRhDuz", MG, xk, 2.79 + i * 0.05, 0.95 - i * 0.2, 0.05, 0, 0.035, R.ic[2]);
+    { const D = d4(xk - 0.47, xk + 0.47, F + 0.002, 2.45); pano("icRhAltigen", MG, d4(-E, E, F, CH), 0, BR, aUv, [d4(xm - mw - 0.3, xm + mw + 0.3, F + 0.002, CH - 0.002), D]); for (const [a, b] of [[-E, xm - mw - 0.3], [xm + mw + 0.3, xk - 0.47], [xk + 0.47, E]]) { su(MG, [a, CH - 0.17], [b, CH - 0.17], 0.17, 0.006, SU.firuze); su(MG, [a, F], [b, F], 0.17, 0.006, SU.firuze); } pano("icRhTas", MG, d4(-E, E, CH, H), 0); kutu("icRhKapiDis", MG, xk, 2.45, 1.3, 0.34, -0.02, 0.06, renk("#a99d8a")); for (let i = 0; i < 5; i++) kutu("icRhDuz", MG, xk, 2.79 + i * 0.05, 0.95 - i * 0.2, 0.05, 0, 0.035, R.ic[2]);
       const K = (u, h, d = 0) => MG(xk - 0.45 + d, h, -0.06 - u); for (const h of [0, 0.75, 1.4]) kutu("icRhAhsap", K, 0.42, F + 0.06 + h, 0.72, h ? 0.58 : 0.66, 0.02, 0.045, renk("#42271a")); kutu("icRhAhsap", K, 0.42, F + 0.02, 0.86, 2.02, 0, 0.03, renk("#2f1b13"));
       // mihrabiye: siyah, beyaz ve sarı taş sıraları, ortası hafif içe kavisli
       pano("icRhDis", MG, d4(xm - mw - 0.1, xm + mw + 0.1, F, mh), -0.2, renk("#4b463e")); const n = 10, s = (mh - F) / (n + 0.0), nis = (u, h) => { const t = Math.abs(u) / 0.42; return t < 1 && h < 2.5 ? -0.16 * Math.sqrt(1 - t * t) * Math.min(1, (2.5 - h) / 0.25) : 0; }; for (let j = 0; j < n; j++) { const h0 = F + j * s, K1 = j % 2 ? R.siyah : j % 4 ? R.sari : R.beyaz, c = sec(K1), m = cep ? 14 : 26; ag(Y("Dis"), (i, k) => { const u = -mw + 0.12 + ((2 * mw - 0.24) * i) / m, h = h0 + 0.004 + (s - 0.008) * k / 3; return MG(xm + u, h, 0.02 + nis(u, h)); }, m, 3, c); }

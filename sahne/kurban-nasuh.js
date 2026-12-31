@@ -26,7 +26,7 @@ export function kurbanNasuh(S) {
     dolu: [Q(-0.6, WG + 0.1, -L2, 0.1)], sil: (q) => { const [a, b] = ab(...q.m); return a > -1.5 && a < WG + 0.5 && b > -L2 - 0.5 && b < 1; }, alan: [], agac: [], yuru: [...PP(-6, 6), ...PP(3, 5)]
   });
   o.ziyaret = () => [
-    { yol: [W(-9.2, 12.4, 1.75), W(-7.4, 10.4, 1.7)], bak: W(1.6, -2.6, 4.4), ad: "Kurban Nasuh Baba Camii", yazi: "Kurban Nasuh Baba’nın adını taşıyan mescit 1586-87 tarihlidir; bugünkü yapı 1973-74’te yenilendi. Kesme taş duvarları ve mukarnaslı şerefeli minaresi fotoğrafından çizildi; arka yüzler yaklaşıktır." },
+    { yol: [((q) => [q[0], q[1], S.h(q[0], q[1]) + 1.7])(W(-9.2, 12.4, 0)), ((q) => [q[0], q[1], S.h(q[0], q[1]) + 1.7])(W(-7.4, 10.4, 0))], bak: W(1.6, -2.6, 4.4), ad: "Kurban Nasuh Baba Camii", yazi: "Kurban Nasuh Baba’nın adını taşıyan mescit 1586-87 tarihlidir; bugünkü yapı 1973-74’te yenilendi. Kesme taş duvarları ve mukarnaslı şerefeli minaresi fotoğrafından çizildi; arka yüzler yaklaşıktır." },
     { yol: [W(6.6, 7.4, 1.7), W(5.6, 5.9, 1.68)], bak: W(4.8, 0, 2.5), ad: "Mihrap yüzü ve kabir", yazi: "Bir kaynağa göre Nasuh Baba’nın kabri mihrabın önündeki set üzerinde, bir başkasına göre yandaki türbenin pencereleri önündedir. Kabrin fotoğrafı bulunamadığı için çizilmedi. Burada bir Fâtiha okunur." },
     { yol: [W(-6.6, 1.5, 1.7), W(-5.9, -0.6, 1.68)], bak: W(0.2, -7.2, 4.6), ad: "Yan yüz ve minare", yazi: "Üç pencereli yüzün ucunda, şerefesinin altı mukarnaslı minare yükselir. Rivayete göre Nasuh Baba, Mimar Sinan’la çalışan bir kalfaydı." }
   ];

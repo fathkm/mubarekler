@@ -53,7 +53,7 @@ export function hudayi(S) {
     { yol: [I(9.4, 5.45, 1.65), I(11.8, 5.35, 1.6), I(13, 4.55, 2.15)], bak: I(13.05, 3.25, 5.6), ad: "On üç dilimli kubbe", yazi: "Dört mermer sütuna oturan ahşap kubbe on üç dilimdir. Bu, Celvetî tacının on üç dilimini temsil eder." },
     { yol: [I(13, 5.2, 1.7), I(12.7, 5.65, 1.85)], bak: I(13.05, 2.3, 1.3), ad: "Aziz Mahmud Hüdâyî Hazretleri", yazi: "Altın yaldızlı şebekenin içindeki sanduka Hüdâyî Hazretleri'ne aittir. 1628'de vefat etti. Sandukasını koyu yeşil bir Celvetî tacı süsler." },
     { yol: [I(11.6, 5.45, 1.75), I(9, 5.45, 1.8)], bak: I(9.95, 2.3, 1.05), ad: "Evliya Mehmed ve yakınları", yazi: "Dökme demir şebekenin içinde, küçük yaşta vefat eden oğlu Evliya Mehmed yatar. Türbede Hüdâyî Hazretleri ile birlikte on bir sanduka vardır." },
-    { yol: [I(8.6, 5.55, 1.7), I(7.1, 5.6, 1.7), I(4.6, 5.1, 1.7), I(1, 4.82, 1.7), I(-0.9, 4.82, 1.7), I(-1.9, 5.4, 1.75), I(-2, 8.6, 1.9), W(0.6, 13, 5.2), W(9.5, 13.6, 7.5)], bak: I(8, 6, 2.6), ad: "Hazire", yazi: "Türbenin bahçesinde dergâh mensuplarının kabirleri vardır. Yapıyı yukarıdan incelemek için sürükleyebilir ya da ziyareti bitirebilirsiniz." }
+    { yol: [I(8.6, 5.55, 1.7), I(7.1, 5.6, 1.7), I(4.6, 5.1, 1.7), I(1, 4.82, 1.7), I(-0.9, 4.82, 1.7), I(-1.9, 5.4, 1.75), I(-2, 8.6, 1.9), W(-0.4, 13.1, 1.65), W(1.6, 14.1, 1.65)], bak: W(9.5, 9.5, 3.4), ad: "Hazire", yazi: "Türbenin bahçesinde dergâh mensuplarının kabirleri vardır. Ziyaret, hazirenin sokağa bakan duvarının önünde biter." }
   ];
   // İçerideki ziyaretçiler: tur kamerasının yolunu kesmeyen köşeler
   o.insan = () => [[14.75, 5.3, 13.1, 2.3, "dua", "amca"], [14.2, 5.95, 13.05, 2.3, "bagli", "genc"], [5.5, 2.75, 10, 2.3, "dua", "hanim"]].map(([p, q, a, b, d, k]) => [...T(p, q), P, T(a, b), d, k, 1]);

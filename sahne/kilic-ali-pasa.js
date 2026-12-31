@@ -27,11 +27,11 @@ export function kilicAliPasa(S) {
   };
   o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) Object.assign(o.bakis, { e: 0.27, d: 36 }); }; o.bakisSec();
   o.ziyaret = () => [
-    { yol: [W(5, 12, 4), W(3.2, 12.2, 3.4)], bak: W(0.1, 3, 4), ad: "Kılıç Ali Paşa Türbesi", yazi: "Türbe, Mimar Sinan’ın Tophane’de kurduğu külliyenin haziresindedir. Gövdesi sekiz kenarlıdır, bütünüyle kesme küfeki taşındandır. Üstünü basık bir kurşun kubbe örter." },
-    { yol: [W(2.2, 10.6, 3.4), W(1, 10, 3.6)], bak: W(0, A, 4.9), ad: "Kapı yüzü", yazi: "Yüzü geniş bir sivri kemer kuşatır. İçindeki üç pencerenin alçı şebekelerinde petek gibi yuvarlak gözler vardır. Altındaki mermer kitabenin yazısı fotoğraflardan okunamadığı için burada yerine bezeme çizildi." },
+    { yol: [W(5, 12, 1.8), W(3.2, 12.2, 1.75)], bak: W(0.1, 3, 4), ad: "Kılıç Ali Paşa Türbesi", yazi: "Türbe, Mimar Sinan’ın Tophane’de kurduğu külliyenin haziresindedir. Gövdesi sekiz kenarlıdır, bütünüyle kesme küfeki taşındandır. Üstünü basık bir kurşun kubbe örter." },
+    { yol: [W(2.2, 10.6, 1.75), W(1, 10, 1.75)], bak: W(0, A, 4.9), ad: "Kapı yüzü", yazi: "Yüzü geniş bir sivri kemer kuşatır. İçindeki üç pencerenin alçı şebekelerinde petek gibi yuvarlak gözler vardır. Altındaki mermer kitabenin yazısı fotoğraflardan okunamadığı için burada yerine bezeme çizildi." },
     { yol: [W(7.4, 8.4, 2.6), W(9.6, 2.4, 2.8)], bak: W(2.6, -1.6, 3.7), ad: "Yan yüzler", yazi: "Altta beyaz mermer söveli, demir lokmalı pencereler; üstte ince silmelerle çerçevelenmiş petekli pencereler dizilir. Sinan gösterişi değil, ölçüyü ve taşın kendisini öne çıkarır." },
     { yol: [W(11.6, 9.4, 2.3), W(10.2, 8.3, 1.95)], bak: W(9.3, 3.4, 1.3), ad: "Denizcilerin haziresi", yazi: "Türbenin çevresinde denizciler ve topçular yatar. Öndeki taşlarda kıvrık dallar, burmalı kavuk ve yelpaze biçimli tepelik işlenmiştir. Arkadaki mermer mezarda kırık bir direk, sarılı yelken ve halat görülür: burası kaptanların mezarlığıdır." },
-    { yol: [W(2, 13, 9.5), W(-6, 14, 13)], bak: [...hm(-24, 17), g + 11], ad: "Sinan’ın camisi", yazi: "Batıdaki cami, orta kubbesi ve iki yarım kubbesiyle küçük bir Ayasofya’yı andırır. Caddenin karşısında, 1732’de yapılan Tophane Çeşmesi durur." },
+    { yol: [W(2, 13, 1.75), W(-6, 14, 1.75)], bak: [...hm(-24, 17), g + 11], ad: "Sinan’ın camisi", yazi: "Batıdaki cami, orta kubbesi ve iki yarım kubbesiyle küçük bir Ayasofya’yı andırır. Caddenin karşısında, 1732’de yapılan Tophane Çeşmesi durur." },
     { yol: [W(0.9, 9.4, 1.75), W(0.2, 7.9, 1.65)], bak: W(0, 3.5, 1.7), ad: "Kapının önünde", yazi: "Türbenin içini gösteren serbest bir fotoğraf bulamadık; içeriyi uydurmamak için ziyaret kapıda biter. Burada sessizce Fâtiha okunur." }
   ];
   o.insan = () => [[...P(-2.4, 8.6), S.h(...P(-2.4, 8.6)), P(0, 4), "dua", cep ? "ceketli" : "amca", 1], [...P(3.6, 9.4), S.h(...P(3.6, 9.4)), P(0, 5), "bagli", "hanim"]];

@@ -23,14 +23,14 @@ export function bursevi(S) {
   // Ziyaretçinin girebildiği yerler: kabrin çevresindeki dar yol
   const serbest = (x, y) => { const [a, b] = ab(x, y); if (a > G.a0 - 0.45 && a < G.a1 + 0.45 && b > G.b0 - 0.45 && b < G.b1 + 0.6) return false; if (Math.abs(a) < HA + 0.3 && b > -HB - 0.25 && b < HB + 2.1) return false; if (b < -12.75 && b > -13.7 && a > -9 && a < 9) return false; return undefined; };
   const o = {
-    GP, merkez: K(...GM), yari: 5, on: E, yer, serbest, K, ab, T: K, g, tepe: 5, vakit: "sabah", hedefKay: [0, 0], engeller: [], dolu: [gov, dk(-8.5, 8.5, -13.6, -13)],
+    GP, merkez: K(...GM), yari: 13, on: E, yer, serbest, K, ab, T: K, g, tepe: 5, vakit: "sabah", hedefKay: [0, 0], engeller: [], dolu: [gov, dk(-8.5, 8.5, -13.6, -13)],
     sil: (b) => /Bursev/i.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 8, alan: [["andezitZ", dk(-8.6, 8.6, -13, 15)], ["andezitZ", dk(-3, 3, 14, 24)]],
     agac: [["cinar", ...K(-6.3, -15.6), 0.75], ["cinar", ...K(9.6, -14.8), 0.62], ["servi", ...K(-8.4, -11.2), 0.6], ["cinar", ...K(-10.6, 14), 0.7], ["servi", ...K(8.2, 13.4), 0.6]],
     bakis: { u: [E[0] - N[0] * 0.03, E[1] - N[1] * 0.03], e: 0.12, d: 7.8 }, yuru: [...K(4.6, -11.6), ...K(1, -11.4)], icMalzeme: buMalzeme,
     insan: () => [[...K(2.75, -10.35), GP, K(0, -11.4), "dua", "amca", 1], [...K(7.4, -12), GP, K(0, -11.4), "bagli", "hanim"]]
   };
   o.ziyaret = () => [
-    { yol: [w(3.2, 21.5, 0), w(1.8, 18.4, 0)].map((p) => [p[0], p[1], S.h(p[0], p[1]) + 1.65]), bak: w(0, 9.6, 3.7), ad: "Tekke camisi", yazi: "İsmail Hakkı Bursevî, 1723'te kendi birikimiyle burada bir tekke ve cami yaptırdı. Bugünkü cami 1964'te, eski semâhânenin yerine yeniden yapıldı. İki yandan on altışar basamakla çıkılır." },
+    { yol: [w(3.8, 18, 1.7), w(3.4, 15.9, 1.65)], bak: w(0, 9.6, 3.7), ad: "Tekke camisi", yazi: "İsmail Hakkı Bursevî, 1723'te kendi birikimiyle burada bir tekke ve cami yaptırdı. Bugünkü cami 1964'te, eski semâhânenin yerine yeniden yapıldı. İki yandan on altışar basamakla çıkılır." },
     { yol: [w(1.2, 14.4, 2.6), w(0, 13.4, 2.4)], bak: w(0, 9.8, 1.3), ad: "Merdiven altındaki çeşme", yazi: "Tuğla kemerli çeşme, külliyenin ilk hâlini koruyan tek yapısıdır. Kitabesindeki beyitleri İsmail Hakkı Bursevî yazmıştır." },
     { yol: [w(1.4, 15.4, 1.7), w(1.6, 16.2, 1.65)], bak: w(0, 9.8, 4.95), ad: "Kapı kitabesi", yazi: "Altı mısralık Arapça manzume Bursevî'nindir. Son mısra tarih düşürür: “Allah'ın evi tamamlandı; namaz kılın ve ibadet edin.” Hicrî 1135, milâdî 1723." },
     { yol: [w(9.5, 10, 4.4), w(9.4, -2, 4.4), wp(7.4, -10.6, 2.3), wp(4.6, -11.2, 1.7)], bak: wp(0.4, -11.45, 1.75), ad: "Bursevî Hazretleri'nin kabri", yazi: "Kabir caminin kıble tarafındadır. 1900'de onarıldı; mermer mezarın çevresine yeşil boyalı demir şebeke kondu. Burada ayakta, sessizce Fâtiha okunur." },

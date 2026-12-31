@@ -34,7 +34,7 @@ export function keykavusKonya(S) {
     { yol: [W(-9.5, 13, 3.2), W(-7.6, 11.6, 2.3)], bak: W(0, 0, 4.4), ad: "Yarım kalan kümbet", yazi: "Alâeddin Camii’nin avlusundaki bu sekizgen kümbet, Sultan I. İzzeddin Keykâvus zamanında başlanmış, yarım kalmıştır. Üstündeki sac çatı, külahı hiç yapılmamış yapıyı korumak için sonradan konmuştur." },
     { yol: [W(-1.4, 11.4, 1.75), W(-0.5, 9.8, 1.75)], bak: W(0, 5.4, 3.9), ad: "Taç kapı", yazi: "Kapının kemeri, ak ve boz mermerden dilim dilim yivlidir. İki yanında zikzaklı ince sütunlar durur; çevresini oyma geçmeler dolanır." },
     { yol: [W(-3.6, 10.8, 1.7), W(-2.6, 10.2, 1.55)], bak: W(1.2, 7.5, 0.6), ad: "Devşirme taşlar", yazi: "Kapının önündeki sekide daha eski yapılardan alınmış oymalı mermerler kullanılmıştır. Ortadaki küçük açıklık alt kata iner." },
-    { yol: [W(-9.4, 5.6, 1.8), W(-9.0, 3.2, 1.75)], bak: W(-4.6, 0.6, 3.6), ad: "Mermer duvarlar", yazi: "Duvarlar iri mermer levhalarla kaplıdır. Köşelerde zincir gibi örülen oyma şeritler, ortada koyu renkli bir taş sırası vardır." },
+    { yol: [W(-8.3, 6.3, 1.72)], bak: W(-4.6, 0.6, 3.6), ad: "Mermer duvarlar", yazi: "Duvarlar iri mermer levhalarla kaplıdır. Köşelerde zincir gibi örülen oyma şeritler, ortada koyu renkli bir taş sırası vardır." },
     { yol: [W(-3.6, 12.6, 1.75)], bak: W(0, 4, 3.0), ad: "Kabri Sivas’tadır", yazi: "Bu kümbetin içinde sanduka yoktur. I. İzzeddin Keykâvus 1220’de vefat etmiş, Sivas’ta kendi yaptırdığı dârüşşifânın içindeki türbeye defnedilmiştir." }
   ];
   o.bakisSec = () => { const dar = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis.d = dar ? 28 : 22; o.bakis.e = dar ? 0.3 : 0.22; }; // dar telefon ekranında yapının tamamı sığsın

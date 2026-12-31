@@ -16,7 +16,7 @@ export function ssIc(S, o) {
   for (let i = 0; i < 10; i++) {
     const F = duzM(C1, SS.A1 + i * 36 * DR, IC, G), M = (u, h, d = 0) => F(-u * (1 - d / IC), h, -d), dl = [];
     if (i === 0) dl.push({ u0: -0.55, u1: 0.55, alt: Z0, ust: kapi }, { u0: -0.3, u1: 0.3, alt: 6.76, ust: () => 7.61 }); if (i === 8) dl.push({ u0: -0.25, u1: 0.25, alt: 7.2, ust: () => 8 }); if (i === 4) dl.push({ u0: -0.72, u1: 0.72, alt: 2.95, ust: () => 4.1 });
-    tasDuvar(Y, M, H, () => [-w, w], { r, en: [0.35, 0.8], g: 0.002, dd: 0.008, delik: dl, renk: (j, z) => ts(z() < 0.12 ? 0.72 : z() < 0.1 ? 1.15 : 1) });
+    tasDuvar(i === 0 ? S.b("icSsTasKapi") : Y, M, H, () => [-w, w], { r, en: [0.35, 0.8], g: 0.002, dd: 0.008, delik: dl, renk: (j, z) => ts(z() < 0.12 ? 0.72 : z() < 0.1 ? 1.15 : 1) });
     // Üst pencerelerin pahlı içi
     if (i === 0 || i === 8) { const q = i ? 0.25 : 0.3, [a, b] = i ? [7.2, 8] : [6.76, 7.61], L = [[-q, a], [q, a], [q, b], [-q, b], [-q, a]]; for (let k = 1; k < 5; k++) Y.dort(M(...L[k - 1]), M(...L[k]), M(L[k][0] * 0.6, L[k][1], IC - AP + 0.1), M(L[k - 1][0] * 0.6, L[k - 1][1], IC - AP + 0.1), [0, 0, 0.1, 0, 0.1, 0.3, 0, 0.3], ts(0.8)); S.b("isikCam").dort(M(-q, a, -0.7), M(q, a, -0.7), M(q, b, -0.7), M(-q, b, -0.7), [0, 0, 1, 0, 1, 1, 0, 1]); }
     // Güneydeki ahşap kanatlı, tül perdeli pencere

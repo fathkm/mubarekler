@@ -23,7 +23,7 @@ export function alemdarAhmedBaba(S) {
   });
   o.ziyaret = () => [
     { yol: [W(1.5, 2.9, 1.62), W(0.95, 2.1, 1.58)], bak: W(TU - 0.03, TD, 1.4), ad: "Alemdar Ahmed Baba’nın kabri", yazi: "“Alemdar”, sancak taşıyan kişi demektir. Halk arasında Ahmed Baba’nın, IV. Murad’ın Bağdat Seferi’nde sancaktarlık yaptığı söylenir. Kabir 26 Temmuz 1988’de bugünkü yerine taşındı; modeldeki yeri yaklaşıktır." },
-    { yol: [W(0.94, 0.85, 1.45), W(0.875, 0.42, 1.42)], bak: W(TU + 0.01, TD, 1.365), ad: "Şâhide", yazi: "Yeşil boyalı taşın başında âlimlerin giydiği örfî denilen kavuk vardır. Ön yüzünde Kelime-i Tevhid yazılıdır. Alttaki satırlar fotoğrafta çalıların ardında kaldığı için boş bırakıldı. Burada bir Fâtiha okunur." },
+    { yol: [W(0.94, 1.6, 1.55), W(0.91, 1.3, 1.5)], bak: W(TU + 0.01, TD, 1.365), ad: "Şâhide", yazi: "Yeşil boyalı taşın başında âlimlerin giydiği örfî denilen kavuk vardır. Ön yüzünde Kelime-i Tevhid yazılıdır. Alttaki satırlar fotoğrafta çalıların ardında kaldığı için boş bırakıldı. Burada bir Fâtiha okunur." },
     { yol: [W(-3.4, 3.6, 1.66), W(-2.7, 3.0, 1.64)], bak: W(0.7, -0.7, 1.35), ad: "Bahçe duvarı", yazi: "Kabir, Kara Davud Paşa Camii’nin yanındaki dar bahçede, beyaz duvarın demir parmaklığı arkasındadır. Duvarın üstü ve devamı ile caminin gövdesi yaklaşık çizildi." }
   ];
   o.insan = () => []; takimla(S, "al", o, R.tas, R.derz, 5541); const T = arac(S, o, "al"), { r, Y, pano, yanlar, kutu, tel } = T, dm = "alDuzM", bo = "alBoya", sv = "alSivaA", u3 = (u, h) => [u / 3, h / 3], u4 = (u, h) => [u / 4, h / 4], dizi = (a, b, n, f) => Array.from({ length: n + 1 }, (_, i) => f(a + ((b - a) * i) / n)), duzey = (ad, L4, h, c, uv = 3) => pano(ad, (u, z, k = 0) => W(u, z, h + k), L4, 0, c, (u, z) => [u / uv, z / uv]);

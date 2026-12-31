@@ -23,7 +23,7 @@ export function ahmedPasa(S) {
   o.ziyaret = () => [
     { yol: [W(-1.6, 9.2, 1.66), W(-1.3, 6.9, 1.7)], bak: W(0.1, 0, 3.6), ad: "Şair Ahmed Paşa Türbesi", yazi: "Fatih’in veziri ve hocası şair Ahmed Paşa, Muradiye Medresesi yakınında kendi yaptırdığı bu türbede yatar. Duvarlar bir sıra taş, iki sıra tuğla ile örülüdür." },
     { yol: [W(-0.4, 4.2, 1.8), W(-0.25, 2.3, 2.2)], bak: W(0, -1.1, 2.55), ad: "Kapı", yazi: "Beş basamakla çıkılan beyaz eyvanın içinde taş söveli kapı bulunur. Üstündeki kitabe eldeki fotoğrafta okunmadığı için boş bırakıldı. Türbenin içi görülmediğinden çizilmedi; Fâtiha kapının önünde okunur." },
-    { yol: [W(3.0, 9.2, 1.7), W(3.6, 9.6, 1.8)], bak: W(0.2, -0.6, 6.4), ad: "Saçaklar", yazi: "Kapı çıkmasının ve gövdenin saçağında ikişer sıra kirpi tuğla vardır. Gövde altı kenarlıdır. Yan ve arka yüzler ile kubbe fotoğrafta görünmediği için yaklaşık çizildi." }
+    { yol: [W(1.6, 7.6, 1.7), W(3.2, 7.6, 1.7)], bak: W(0.2, -0.6, 6.4), ad: "Saçaklar", yazi: "Kapı çıkmasının ve gövdenin saçağında ikişer sıra kirpi tuğla vardır. Gövde altı kenarlıdır. Yan ve arka yüzler ile kubbe fotoğrafta görünmediği için yaklaşık çizildi." }
   ];
   o.insan = () => []; takimla(S, "ap", o, R.tas, R.derz, 8171); const T = arac(S, o, "ap"), { r, Y, pano, yanlar, kutu, tel, kure } = T, HT = hazireTas(S, "ap", T, r), K = kabirB(S, "ap", W, T, HT), { M2, boru, bulut, duzey, kutuW } = K, dm = "apDuzM", u2 = (u, h) => [u / 2, h / 2], wh = [1, 1, 1];
   const n = cep ? 12 : 28, kem = (a, b, z = HB) => Array.from({ length: n + 1 }, (_, i) => { const f = PI - (i / n) * PI; return [Math.cos(f) * a, z + Math.sin(f) * b]; }), IC = [[-NW, 1.0], [-NW, HB], ...kem(NW, KY).slice(1, -1), [NW, HB], [NW, 1.0]];

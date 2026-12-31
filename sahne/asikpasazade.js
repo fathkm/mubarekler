@@ -29,10 +29,10 @@ export function asikpasazade(S) {
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ + ((dikey ? 4 : 8) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: dikey ? 0.5 : 0.46, d: dikey ? 20 : 14.5 }); }; o.bakisSec();
   o.ziyaret = () => [
-    { yol: [W(-9, 8, 2.6), W(-6.4, 6.4, 1.75)], bak: W(-4.4, -4.5, 1.2), ad: "Âşık Paşa Camii haziresi", yazi: "Âşıkpaşazâde’nin kabrinin, büyük dedesi Âşık Paşa’nın adına yaptırdığı bu caminin haziresinde bulunduğu kabul edilir. Cami yangından sonra 1783’te yeniden yapıldı, 1971’de onarıldı." },
-    { yol: [W(-1.0, 1.3, 3.3), W(-1.0, -0.15, 3.0), W(-1.0, -0.15, 1.62)], bak: W(-2.1, -5.4, 1.35), ad: "Caminin duvarı boyunca", yazi: "Haziredeki levhaya göre Âşıkpaşazâde’nin soyundan gelen dokuz kişi ile Fatma Sultan ve âlim Niksârîzâde Mustafa Efendi de burada yatar." },
-    { yol: [W(-2.3, -0.15, 1.62), W(-3.6, -0.15, 2.25)], bak: W(-3.3, -4.6, 1.3), ad: "Mermer mezarlar", yazi: "Âşıkpaşazâde’nin “Tevârîh-i Âl-i Osmân” adlı eseri ilk Osmanlı tarihlerindendir. Eserini bitirdiği 1484’te seksen beş yaşlarındaydı ve büyük ihtimalle bundan sonra vefat etti." },
-    { yol: [W(-5.2, -0.15, 1.62), W(-6.8, -0.15, 2.25)], bak: W(-8.6, -5.2, 1.0), ad: "Eski taşlar", yazi: "Fotoğraflarda hangi kabrin Âşıkpaşazâde’ye ait olduğu görünmediği için model bir taşı ayırmaz. Damadı Seyyid Velâyet’in türbesi sokağın karşısındadır. Burada bir Fâtiha okunur." }
+    { yol: [W(-9, 8, 1.7), W(-6.4, 6.4, 1.7)], bak: W(-4.4, -4.5, 1.2), ad: "Âşık Paşa Camii haziresi", yazi: "Âşıkpaşazâde’nin kabrinin, büyük dedesi Âşık Paşa’nın adına yaptırdığı bu caminin haziresinde bulunduğu kabul edilir. Cami yangından sonra 1783’te yeniden yapıldı, 1971’de onarıldı." },
+    { yol: [W(-2.4, 2.6, 1.68), W(-1.0, 1.1, 1.66)], bak: W(-2.1, -5.4, 1.35), ad: "Caminin duvarı boyunca", yazi: "Haziredeki levhaya göre Âşıkpaşazâde’nin soyundan gelen dokuz kişi ile Fatma Sultan ve âlim Niksârîzâde Mustafa Efendi de burada yatar." },
+    { yol: [W(-2.3, 1.6, 1.67), W(-3.6, 1.1, 1.66)], bak: W(-3.3, -4.6, 1.3), ad: "Mermer mezarlar", yazi: "Âşıkpaşazâde’nin “Tevârîh-i Âl-i Osmân” adlı eseri ilk Osmanlı tarihlerindendir. Eserini bitirdiği 1484’te seksen beş yaşlarındaydı ve büyük ihtimalle bundan sonra vefat etti." },
+    { yol: [W(-5.2, 1.6, 1.67), W(-6.8, 1.1, 1.66)], bak: W(-8.6, -5.2, 1.0), ad: "Eski taşlar", yazi: "Fotoğraflarda hangi kabrin Âşıkpaşazâde’ye ait olduğu görünmediği için model bir taşı ayırmaz. Damadı Seyyid Velâyet’in türbesi sokağın karşısındadır. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   const T = takim(S, "aq", { r, L: R.tugla, dz: R.tuglaH }), { Y, sec, pano, yanlar, kutu } = T, HT = hazireTas(S, "aq", T, r), GB = duzM(C, AZ + PI / 2, 0, g), GD = duzM(C, AZ, 0, g), Z = g + HZ; // GB: güneybatı yüz (u = b), GD: güneydoğu yüz (u = a)

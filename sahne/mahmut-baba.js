@@ -56,8 +56,8 @@ export function mahmutBaba(S) {
   });
   o.ziyaret = () => [
     { yol: [V(1.2, 6.2, 1.62), V(-0.9, 3.5, 1.6)], bak: V(-1.5, -0.4, 1.5), ad: "Mahmud Baba", yazi: "Kapıdaki levha onu “Kadirî Mahmut Baba” diye anar ve vefat yılını 1850 olarak verir. Hayatı hakkında bundan başka bilinen azdır. Levhanın okunamayan satırı ve mavi levhanın yazısı boş bırakıldı." },
-    { yol: [V(-0.6, -2.4, 1.75), V(-1.12, -1.75, 1.62)], bak: V(K0[0], K0[1], 1.4), ad: "Kavuklu taş", yazi: "Parmaklığın ardında yeşil boyalı, yaldız çizgili iri bir kavuk durur; kuşağında kelime-i tevhid yazılıdır. Fotoğrafta okunmayan üst satır yazılmadı. Burada bir Fâtiha okunur." },
-    { yol: [V(1.0, -2.2, 2.2), V(2.2, -2.6, 2.15)], bak: V(5.2, -6.6, 1.0), ad: "Eski mezarlık", yazi: "Kaynağa göre tren istasyonu yapılırken mezarlığın büyük bölümü kaldırıldı, bu kabirler yerinde kaldı. Eğik sütunlar, kırık taşlar ve tuğla sıralar fotoğraftaki gibidir; tek tek yerleri yaklaşıktır." }
+    { yol: [V(-1.3, 2.2, 1.65), V(-1.75, 1.0, 1.62)], bak: V(K0[0], K0[1], 1.4), ad: "Kavuklu taş", yazi: "Parmaklığın ardında yeşil boyalı, yaldız çizgili iri bir kavuk durur; kuşağında kelime-i tevhid yazılıdır. Fotoğrafta okunmayan üst satır yazılmadı. Burada bir Fâtiha okunur." },
+    { yol: [V(-1.6, 1.4, 1.65), V(-1.15, 1.15, 1.62)], bak: V(0.3, -6.6, 0.95), ad: "Eski mezarlık", yazi: "Kaynağa göre tren istasyonu yapılırken mezarlığın büyük bölümü kaldırıldı, bu kabirler yerinde kaldı. Eğik sütunlar, kırık taşlar ve tuğla sıralar fotoğraftaki gibidir; tek tek yerleri yaklaşıktır." }
   ];
   o.insan = () => []; takimla(S, "mb", o, R.tas, renk("#8f8a80"), 1850); const { r, T_: T } = o, { Y, sec, pano, yanlar, kutu } = T, ton = (c, k = 0.05) => kar(c, 1 - k + r() * 2 * k), cz = (M, p, q, k, c = R.yes, n = 5) => cubuk(S, "mbDemir", M(p[0], p[1], p[2] ?? 0), M(q[0], q[1], q[2] ?? 0), k, c, cep ? 4 : n), F = hat([-20, 0], [20, 0]), U = (a) => a + 20;
   const cizgi = (M, L, k, c) => { for (let i = 1; i < L.length; i++) cz(M, L[i - 1], L[i], k, c, 5); };

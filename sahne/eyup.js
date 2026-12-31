@@ -107,7 +107,7 @@ export function eyup(S) {
       for (const [p, q, k] of alt) pano(p, q, 0.5, 1.84, k); for (const [p, q, k] of us) pano(p, q, 2.07, 3.42, k);
       const dik2 = (L, y0, y1, u0, u1) => { let p = u0; for (const [a0, a1] of [...L, [u1]]) { if (a0 - p > 0.04) bant("eyBord", X(p), X(a0), y0, y1); p = a1; } }; dik2(alt.slice(0, 6), 0.46, 1.86, -9.44, -2.78); dik2(alt.slice(6, 8), 0.46, 1.86, -1.05, 0.86); dik2(alt.slice(8), 0.46, 1.86, 2.34, w1); dik2(us.slice(0, 5), 2.05, 3.46, -9.44, -2.78); dik2(us.slice(5, 7), 2.05, 3.46, -1.05, 1.02); dik2(us.slice(7), 2.05, 3.46, 4.58, w1);
       for (const [p, q] of [[-9.44, -2.78], [-1.05, 0.86], [4.58, w1]]) bant("eyBord", X(p), X(q), 1.86, 2.05); for (const [p, q] of [[-9.44, -2.78], [-1.05, 1.02], [4.58, w1]]) { bant("eyBord", X(p), X(q), 3.44, 3.58); bant("eyPalmet", X(p), X(q), 3.58, 3.7, 0.012, 1.4); } bant("eyPalmet", X(2.34), X(4.58), 2.04, 2.25, 0.013, 1.35); bant("eyBord", X(2.34), X(4.58), 1.88, 2.05, 0.013); bant("eyBord", X(2.34), X(4.58), 1.84, 1.9, 0.014); bant("eyBord", X(-2.78), X(w1), 3.72, 3.92, 0.016); }
-    F.kutu("eyMermer", 0, 0, 0.06, l, 0.46, 0.14, T1); F.kutu("eyMermer", 0, 0.44, 0.08, l, 0.05, 0.2, T2);
+    { const kx = X(DUV.kapi); for (const [p, q] of [[-hw, kx - 0.74], [kx + 0.74, hw]]) { F.kutu("eyMermer", (p + q) / 2, 0, 0.06, q - p, 0.46, 0.14, T1); F.kutu("eyMermer", (p + q) / 2, 0.44, 0.08, q - p, 0.05, 0.2, T2); } } /* kaide kapı önünde kesilir */
     // Üst pencereler: beyaz alçı kafes
     for (const p of PN) { F.pano("eyPen", sekilN(p), 0.034); F.pano("eyPen", sekilN(p), 0.004, renk("#c9c8c2")); F.pano("eyCam", sekilN(p), -0.06); F.serit("eyBeyaz", p, 0.03, 0.036); F.serit("eyBord", p, -0.11, 0.024, { oran: 8 }); }
     // Avlunun batı ucundaki petek kafesli açıklık

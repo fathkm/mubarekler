@@ -77,7 +77,7 @@ export function seyhGarip(S) {
   }
   function dis() {
     // Dışı bilinmiyor: düz taş kütle, geniş kemerli açıklık, düz dam
-    const F = hat([D0, B1], [D1, B1]), w = D1 - D0, ka = kemer(w / 2, 1.05, -0.75, 1.05), U = (u, h) => [u / 1.7, h / 1.35]; pano("sgDis", F, D4(0, w, -0.9, HD), 0, R.dis, U, [ka]); yanlar("sgDis", F, kapa(ka), 0, -0.75, R.dis); kirSer(K, "sgKir", F, [0, w, -0.55, HD], [ka], 0.1, 0.006, 5);
+    const F = hat([D0, B1], [D1, B1]), w = D1 - D0, ka = kemer(w / 2, 1.05, -0.75, 1.05), U = (u, h) => [u / 1.7, h / 1.35]; pano("sgDis", F, D4(0, w, -0.9, HD), 0, R.dis, U, [ka]); yanlar("sgDis", F, kapa(ka), 0, -0.75, R.dis); kirSer(K, "sgKir", F, [0, w, -0.8, HD], [ka], 0.1, 0.006, 5);
     for (const [p, q] of [[[D1, B1], [D1, B0]], [[D1, B0], [D0, B0]], [[D0, B0], [D0, B1]]]) { const N = hat(p, q); pano("sgDis", N, D4(0, N.l, -1.2, HD), 0, R.dis, U); kirSer(K, "sgKir", N, [0, N.l, -0.55, HD], undefined, 0.4, 0.006, 5); }
     for (const [p, q] of [[[D0, B1], [D1, B1]], [[D1, B1], [D1, B0]], [[D1, B0], [D0, B0]], [[D0, B0], [D0, B1]]]) { const N = hat(p, q); kutu("sgTas", N, N.l / 2, HD, N.l + 0.16, 0.13, -0.3, 0.08, R.silme); } Y("Yer").dort(W(D0, B1, HD + 0.06), W(D1, B1, HD + 0.06), W(D1, B0, HD + 0.06), W(D0, B0, HD + 0.06), uv, R.dam);
     // İçeriden görünen ön duvar

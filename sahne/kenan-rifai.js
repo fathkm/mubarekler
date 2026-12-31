@@ -51,8 +51,8 @@ export function kenanRifai(S) {
   o.ziyaret = () => [
     { yol: [V(-0.6, 5.0, 1.7), V(0.6, 3.9, 1.65)], bak: V(2.0, -1.2, 1.5), ad: "Kenan Rifâî", yazi: "Mutasavvıf, eğitimci ve şairdir. Uzun yıllar okul müdürlüğü ve öğretmenlik yaptı. Annesinin Hırkaişerif’te yaptırdığı Ümmü Kenan Dergâhı’nda şeyhlik etti. 7 Temmuz 1950’de vefat edince Merkez Efendi Camii’nin avlusundaki bu hazireye defnedildi." },
     { yol: [V(0.55, 2.0, 1.6), V(0.55, 0.85, 1.6)], bak: V(0.95, 0, 1.45), ad: "Lale ve karanfil", yazi: "Üstü açık mermer çerçevenin gözlerini yeşil demir parmaklıklar doldurur. Kıvrımların arasına sıra ile lale ve karanfil yerleştirilmiştir." },
-    { yol: [V(2.6, 0.75, 1.62), V(3.0, 0.45, 1.62), V(2.15, -0.75, 1.62)], bak: V(W, -2.5, 1.45), ad: "Altın yaldızlı levha", yazi: "Levhada Kenan Rifâî ile birlikte annesi Hatice Cenân Sultan’ın, kızı Hayriye Hanım’ın ve Muallime Semiha Cemal Hanım’ın adları okunur. Üstteki istif fotoğrafa tam girmediği için yerine dal bezemesi çizildi." },
-    { yol: [V(3.0, 0.5, 1.62), V(0.3, 1.6, 1.65), V(-0.75, -0.6, 1.62)], bak: V(1.8, -2.8, 0.7), ad: "Kabirler", yazi: "Kabir, caminin avlusunda şadırvan ile kabristan duvarı arasındadır. Haziredeki tam yeri ve içindeki yatakların düzeni yaklaşık çizildi. Burada bir Fâtiha okunur." }
+    { yol: [V(0.3, 1.1, 1.62), V(-0.62, 0.5, 1.62), V(-0.6, -2.5, 1.62)], bak: V(W, -2.5, 1.45), ad: "Altın yaldızlı levha", yazi: "Levhada Kenan Rifâî ile birlikte annesi Hatice Cenân Sultan’ın, kızı Hayriye Hanım’ın ve Muallime Semiha Cemal Hanım’ın adları okunur. Üstteki istif fotoğrafa tam girmediği için yerine dal bezemesi çizildi." },
+    { yol: [V(-0.9, -3.0, 1.65), V(-1.3, -3.9, 1.7)], bak: V(1.5, -1.9, 0.5), ad: "Kabirler", yazi: "Kabir, caminin avlusunda şadırvan ile kabristan duvarı arasındadır. Haziredeki tam yeri ve içindeki yatakların düzeni yaklaşık çizildi. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   takimla(S, "kr", o, R.mermer, R.harc, 1950); const { r, T_: T } = o, { Y, sec, pano, yanlar, kutu } = T, mr = "krMermer", dm = "krDemir", G = G_(S, "krYaprak", P, g, r);
