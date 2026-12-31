@@ -50,7 +50,7 @@ export function konyaIkili(S, odak) {
   const o = {
     A, KB, kay, D, K, CA, CB, GA, GB, PA, PB, WA, WB, QA, abA, abB, nA, tA, nB, tB, ST, arka, r, serbest, yer, get icKat() { return kat; }, get cep() { return !!S.cep; },
     yama: { m: K(24, 34.6), y: 49 }, T: PA, odakta: "kalender-baba", dolu: [[[3, 36], [29.1, 59.8], [14, 75], [-12, 48]].map((q) => K(...q)), QA(-4.05, 4.05, -4.3, A.ON), sek(PB, KB.AP)], engeller: [], vakit: "ogle", insanOto: 0,
-    merkez: CA, yari: 7, on: nA, tepe: A.TEP, bakis: { u: [-0.74, -0.67], e: 0.2, d: 20.5 }, yuru: [...PA(4.4, 12.4), ...PA(0, 4)],
+    merkez: CA, yari: 7, on: nA, tepe: A.TEP, bakis: { u: [-0.74, -0.67], e: 0.24, d: 17 }, yuru: [...PA(4.4, 12.4), ...PA(0, 4)],
     sil: (b) => { const x = b.m[0] + kay[0], y = b.m[1] + kay[1]; return /Kalender Baba|Kesikba/.test(b.ad || "") || Math.hypot(x - A.C[0], y - A.C[1]) < 13 || Math.hypot(x - KB.C[0], y - KB.C[1]) < 9 || (x > -52 && x < -26 && y > -27 && y < 2) || (b.ek && x > -75 && x < -48 && y > -40 && y < -18); }, // son iki bölge: lokanta ve haritaya sonradan eklenmiş eski yapı
     icMalzeme: () => kiMalzeme(S.cep)
   };
@@ -99,7 +99,7 @@ export function konyaIkili(S, odak) {
       if (!k) { serit("kiEski", M, -s, s, A.TB, A.SIL, 0, [0.84, 0.8, 0.75], 2); kutu("kiTas", M, 0, A.SIL - 0.03, A.S + 0.1, 0.1, -0.05, 0.07, renk("#a99a90")); }
       else if (y1 || y7) { // kapının iki yanındaki yüzler: taş örgü, dış köşede tuğla şerit
         const e = y1 ? -1 : 1, u0 = Math.min(e * s, e * (s - 0.36)), u1 = u0 + 0.36; tugla(t, M, A.TB, A.SIL, () => [u0, u1], { ...bt, ton: is });
-        const v = y1 ? [u1, s] : [-s, u0]; tasDuvar(Y("kiTas"), M, sirala(A.TB, A.SIL, 0.196), () => v, { r, en: [0.24, 0.56], g: 0.024, gu: 0.022, dd: 0.012, derz: R.harcA, renk: (j, z, u, h) => kar(sec(z() < 0.72 ? R.kahve : R.sari, z), (0.9 + z() * 0.2) * is(u, h)) });
+        const v = y1 ? [u1, s] : [-s, u0]; tasDuvar(Y("kiTas"), M, sirala(A.TB, A.SIL, 0.196), () => v, { r, en: [0.24, 0.56], g: 0.024, gu: 0.022, dd: 0.034, kal: () => (r() - 0.3) * 0.024, derz: R.harcA, renk: (j, z, u, h) => kar(sec(z() < 0.72 ? R.kahve : R.sari, z), (0.9 + z() * 0.2) * is(u, h)) });
         profil(Y("kiTugla"), M, [[y1 ? u1 : u0, A.TB], [y1 ? u1 : u0, A.SIL]], [[-0.02, 0], [-0.02, 0.012], [0.02, 0.012], [0.02, 0]], kar(R.dzA, 0.8));
       } else { // kör kemerli yüzler
         const W = s - 0.37, H = 1.5, y0 = 3.72, d = -0.075, ust = kf(W, H, y0); tugla(t, M, A.TB, A.SIL, () => [-s, s], { ...bt, ton: is, delik: [{ u0: -W, u1: W, alt: A.TB, ust }] }); kemerTugla(M, W, H, y0, 0.17, R.tugA);
@@ -117,7 +117,7 @@ export function konyaIkili(S, odak) {
   function is(u, h) { return 1 - 0.24 * Math.exp(-(((h - 2.35) / 0.55) ** 2)) * (0.7 + 0.3 * Math.sin(u * 5)); }
 
   function kapiA() {
-    const M = duzM(CA, A.az, A.ON, GA), E = A.ES, GE = A.ON - A.AP, U1 = 2.35, U2 = 3.3, H1 = E + 3.55, H2 = E + 1.65, AW = 1.86, AH = 2.12, AY = E + 1.42, ust = yarK(AW, AH, AY), byz = (j, z) => kar(R.beyaz[(z() * 5) | 0], 0.93 + z() * 0.1), bz = { r, g: 0.003, gu: 0.003, dd: 0.008, renk: byz, en: [0.42, 0.95] };
+    const M = duzM(CA, A.az, A.ON, GA), E = A.ES, GE = A.ON - A.AP, U1 = 2.35, U2 = 3.3, H1 = E + 3.55, H2 = E + 1.65, AW = 1.86, AH = 2.12, AY = E + 1.42, ust = yarK(AW, AH, AY), byz = (j, z) => kar(R.beyaz[(z() * 5) | 0], 0.93 + z() * 0.1), bz = { r, g: 0.007, gu: 0.006, dd: 0.022, kal: () => (r() - 0.5) * 0.012, renk: byz, en: [0.42, 0.95] };
     // Yeni kesme taştan kademeli duvar; ortası kemerin içi için boş
     const oyuk = [{ u0: -AW, u1: AW, alt: -1, ust }]; tasDuvar(Y("kiBeyaz"), M, sirala(0, H2, 0.31), () => [-U2, U2], { ...bz, delik: oyuk }); tasDuvar(Y("kiBeyaz"), M, sirala(H2, H1, 0.317), () => [-U1, U1], { ...bz, delik: oyuk });
     for (const e of [-1, 1]) { const N = (u) => (q, h, d = 0) => M(e * (u + d), h, -GE / 2 - q * e); tasDuvar(Y("kiBeyaz"), N(U2), sirala(A.POD, H2, 0.31), () => [-GE / 2, GE / 2], bz); tasDuvar(Y("kiBeyaz"), N(U1), sirala(H2, H1, 0.317), () => [-GE / 2, GE / 2], bz); kutu("kiBeyaz", M, e * 1.9, H1, 1.08, 0.1, -GE, 0.06, R.beyaz[2]); kutu("kiBeyaz", M, e * 2.85, H2, 1.04, 0.1, -GE, 0.06, R.beyaz[2]);
@@ -125,7 +125,7 @@ export function konyaIkili(S, odak) {
     // Kemerin içi: eski duvar, tepede yeni taş
     const nw = 0.5, cw = 0.42, cu = yarK(cw, 0.42, 0.9), YT = E + 2.72, eT = [0.98, 0.96, 0.92], dol = (u) => Math.min(YT, ust(u)); serit("kiEski", M, -AW, -nw, 0, dol, 0.004, eT, 14); serit("kiEski", M, nw, AW, 0, dol, 0.004, eT, 14); serit("kiEski", M, -nw, -cw, 0, E, 0.004, eT, 1); serit("kiEski", M, cw, nw, 0, E, 0.004, eT, 1); serit("kiEski", M, -cw, cw, cu, E, 0.004, eT, 10); serit("kiEski", M, -nw, nw, (u) => Math.min(YT, nisUst(u)), YT, 0.004, eT, 40);
     tasDuvar(Y("kiBeyaz"), M, sirala(YT, AY + AH + 0.02, 0.3), (h) => { let u = AW; while (u > 0.02 && ust(u) < h - 0.02) u -= 0.01; return [-u, u]; }, { ...bz, delik: [{ u0: -0.23, u1: 0.23, alt: YT - 1, ust: nisUst }] });
-    { const p = yarN(AW, AH, AY, 21); profil(Y("kiBeyaz"), M, p, [[0, -0.02, 0.7], [0, 0.075, 0.95], [0.28, 0.075, 1.02], [0.28, -GE, 0.9]], (i) => kar(R.beyaz[(i * 3) % 5], 0.98 + (i % 2) * 0.05)); for (const e of [-1, 1]) Y("kiBeyaz").dort(M(e * AW, AY, -0.02), M(e * (AW + 0.28), AY, -0.02), M(e * (AW + 0.28), AY, 0.075), M(e * AW, AY, 0.075), [0, 0, 0.07, 0, 0.07, 0.02, 0, 0.02], kar(R.beyaz[1], 0.7)); }
+    { const p = yarN(AW, AH, AY, 21); profil(Y("kiBeyaz"), M, p, [[0, -0.06, 0.6], [0.03, 0.03, 0.85], [0.05, 0.03, 0.7], [0.07, 0.12, 0.95], [0.21, 0.13, 1.04], [0.23, 0.08, 0.7], [0.28, 0.08, 1.0], [0.28, -GE, 0.9]], (i) => kar(R.beyaz[(i * 3) % 5], 0.98 + (i % 2) * 0.05)); for (const e of [-1, 1]) Y("kiBeyaz").dort(M(e * AW, AY, -0.02), M(e * (AW + 0.28), AY, -0.02), M(e * (AW + 0.28), AY, 0.075), M(e * AW, AY, 0.075), [0, 0, 0.07, 0, 0.07, 0.02, 0, 0.02], kar(R.beyaz[1], 0.7)); }
     // Beyaz dikdörtgen çerçeve
     profil(Y("kiBeyaz"), M, [[-0.7, E + 0.5], [-0.7, E + 2.98], [0.7, E + 2.98], [0.7, E + 0.5]], [[0, 0, 0.6], [0, 0.03, 0.85], [0.045, 0.035, 0.95], [0.05, 0.06, 1], [0.13, 0.06, 1.04], [0.13, 0, 0.75]], R.beyaz[2]);
     // Niş: yanlar, arka duvar ve kapı kanadı

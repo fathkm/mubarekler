@@ -30,7 +30,7 @@ export function melikeHatun(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y); if (a > A0 - 0.22 && a < A1 + 0.2 && b > B0 - 0.22 && b < B1 + 0.2) return g - 0.09; if (a > KP[0] - 0.2 && a < KP[1] + 0.2 && b > B0 - 1 && b < 0) return Math.min(h, g - 0.12); return h; },
     dolu: [dk(MA, 3.3, MB, 4.95), dk(-3.9, MA, B1, 5.3)], engeller: [], sil: (b) => b.tur === "turbe" || (b.m[0] > -9 && b.m[0] < 4 && b.m[1] > 4 && b.m[1] < 20) || (b.m[0] > 8 && b.m[0] < 20 && b.m[1] > 0 && b.m[1] < 12.5),
     alan: [["andezitZ", dk(A0, A1, B0, B1)]], agac: [["cinar", ...K(8.0, 0.2), 0.42]],
-    bakis: { u: K(-0.426, -0.909), e: 0.42, d: 13 }, yuru: [...K(-9, -3), ...K(-2.7, -2.4)], icMalzeme: mhMalzeme,
+    bakis: { u: K(-0.426, -0.909), e: 0.3, d: 9.6 }, yuru: [...K(-9, -3), ...K(-2.7, -2.4)], icMalzeme: mhMalzeme,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a < A0 - 0.8 || a > A1 + 0.8 || b < B0 - 0.8 || b > B1 + 0.8) return undefined; if (a > KP[0] + 0.2 && a < KP[1] - 0.2 && b < 0) return true; if (!ic(a, b, -0.3)) return false; return !(a > SD[0] - 0.35 && a < SD[1] + 0.3 && b > SD[2] - 0.35 && b < SD[3] + 0.3); }, icKat: g
   };
   o.ziyaret = () => [
@@ -68,7 +68,7 @@ export function melikeHatun(S) {
     for (let i = 0; i < (cep ? 60 : 150); i++) { const t = r(); ot(Y("mhOt"), w(...(t < 0.55 ? [MA + 0.1 + r() * 0.45, MB + 0.1 + r() * 3.2] : [MA + 0.1 + r() * 2.4, MB + 0.12 + r() * 0.4]), h1 - 0.1), 0.18 + r() * 0.42, r, R.ot, 5); }
     for (let i = 0; i < 9; i++) cubuk(S, "mhAhsap", w(MA + 0.4 + i * 0.27, 4.9, h1 - 0.1 + r() * 0.25), w(MA + 0.2 + i * 0.3 + r() * 0.3, 2.6 + r() * 0.5, h1 - 0.35 - r() * 0.7), 0.05, kar(R.ahsap, 0.8 + r() * 0.4), 5);
   }
-  function yuzTas(p, q, h0, h1, pal, s = 0.34, d = 0.017, kr = true) { const M = DZ(p, q), l = M.l / 2; levha("mhHarc", M, -l, l, h0, h1, 0, pal === R.acik ? R.derz : R.derzK, [0, 0, l / 2, (h1 - h0) / 4]); for (const L of mozaik(-l, l, h0, h1, s, r, pal === R.acik ? 0.02 : 0.013)) ML.tas(M, L, d * (0.6 + r() * 0.8), kar(sec(pal), 0.92 + r() * 0.12)); if (kr) kirOrt(S, "vKmh", M, -l, l, h0, h1, d + 0.022, [], B, r()); return M; }
+  function yuzTas(p, q, h0, h1, pal, s = 0.34, d = 0.017, kr = true) { const M = DZ(p, q), l = M.l / 2; levha("mhHarc", M, -l, l, h0, h1, 0, pal === R.acik ? R.derz : R.derzK, [0, 0, l / 2, (h1 - h0) / 4]); for (const L of mozaik(-l, l, h0, h1, s, r, pal === R.acik ? 0.028 : 0.018)) ML.tas(M, L, d * (1.0 + r() * 1.5), kar(sec(pal), 0.92 + r() * 0.12)); if (kr) kirOrt(S, "vKmh", M, -l, l, h0, h1, d + 0.022, [], B, r()); return M; }
   function harpusta(a0, a1, b0, b1, h) { const x = a1 - a0 > b1 - b0, L = x ? a1 - a0 : b1 - b0, n = Math.max(1, Math.round(L / 0.62)); for (let i = 0; i < n; i++) { const e = L / n, t = (i + 0.5) * e; kutK("mhTas", x ? a0 + t : (a0 + a1) / 2, x ? (b0 + b1) / 2 : b0 + t, h, x ? e - 0.006 : a1 - a0 + 0.1, x ? b1 - b0 + 0.1 : e - 0.006, 0.065, kar(sec(R.harp), 0.95 + r() * 0.1)); } }
   function avluDuvari() {
     // Güney duvarı: kapıdan doğuya, 0,35'te bir basamak yükselir
@@ -78,7 +78,7 @@ export function melikeHatun(S) {
     // Batı (ön) duvar
     yuzTas([A0, B0], [A0, B1], -0.1, 1.2, R.acik, 0.36); yuzTas([A0 - T, B1 + 0.4], [A0 - T, B0 - T], -1.2, 1.2, R.koyu, 0.42, 0.045); harpusta(A0 - T, A0, B0 - T, B1, 1.2); yuzTas([A0 - T, B0 - T], [KP[0] - 0.02, B0 - T], -0.9, 1.2, R.kose, 0.36); { const M = DZ([KP[0] - 0.02, B0 - T], [KP[0] - 0.02, B0]); levha("mhTas", M, -M.l / 2, M.l / 2, -0.4, 1.2, 0, R.kose[0]); } yuzTas([KP[0] - 0.02, B0], [A0, B0], -0.1, 1.2, R.kose, 0.3, 0.02, false); harpusta(A0, KP[0] - 0.02, B0 - T, B0, 1.2);
     // Kuzeydeki yüksek kaplama duvar ve köşesindeki kesme taş paye
-    yuzTas([MA, B1], [A0 - T, B1], -0.1, HN, R.acik, 0.4, 0.016); harpusta(A0 - T, MA, B1, B1 + 0.45, HN); { const pz = [[A0 - T - 0.55, B1 + 0.5], [A0 - T - 0.55, B1 - 0.25], [A0 - T + 0.1, B1 - 0.25], [A0 - T + 0.1, B1 + 0.5]]; for (let i = 0; i < 4; i++) { const M = DZ(pz[i], pz[(i + 1) % 4]), l = M.l / 2; tasDuvar(Y("mhTas"), M, Array.from({ length: 16 }, (_, k) => -1.2 + k * 0.385), () => [-l, l], { r, en: [0.36, 0.7], g: 0.006, dd: 0.014, derz: R.derz, kal: () => r() * 0.012, renk: (j, z) => kar(sec(R.acik), 0.9 + z() * 0.12) }); kirOrt(S, "vKmh", M, -l, l, -0.6, 4.55, 0.03, [], B, r()); } kutK("mhTas", A0 - T - 0.225, B1 + 0.125, 4.57, 0.85, 0.95, 0.08, R.harp[1]); }
+    yuzTas([A0 - T, B1 - 0.03], [MA, B1 - 0.03], -0.1, HN, R.acik, 0.4, 0.016); harpusta(A0 - T, MA, B1, B1 + 0.45, HN); { const pz = [[A0 - T - 0.55, B1 + 0.5], [A0 - T - 0.55, B1 - 0.25], [A0 - T + 0.1, B1 - 0.25], [A0 - T + 0.1, B1 + 0.5]]; for (let i = 0; i < 4; i++) { const M = DZ(pz[i], pz[(i + 1) % 4]), l = M.l / 2; tasDuvar(Y("mhTas"), M, Array.from({ length: 16 }, (_, k) => -1.2 + k * 0.385), () => [-l, l], { r, en: [0.36, 0.7], g: 0.006, dd: 0.014, derz: R.derz, kal: () => r() * 0.012, renk: (j, z) => kar(sec(R.acik), 0.9 + z() * 0.12) }); kirOrt(S, "vKmh", M, -l, l, -0.6, 4.55, 0.03, [], B, r()); } kutK("mhTas", A0 - T - 0.225, B1 + 0.125, 4.57, 0.85, 0.95, 0.08, R.harp[1]); }
     // Demir parmaklıklar
     const c = -T / 2; cit([KP[1] + 0.12, B0 + c], [0.3, B0 + c], 1.245, 1.0); cit([0.42, B0 + c], [A1 + T / 2, B0 + c], 1.565, 0.95); cit([A1 + T / 2, B0 + c], [A1 + T / 2, MB - 0.05], 1.785, 0.9); cit([A0 - T / 2, B1 - 0.35], [A0 - T / 2, B0 + c], 1.265, 1.0);
   }

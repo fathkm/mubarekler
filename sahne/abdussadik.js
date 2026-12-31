@@ -39,7 +39,7 @@ const M_ = (cep) => malzeme("sas", cep, () => { const Y = yarim(cep); return {
 export function abdussadik(S) {
   const X = eksen(S, [0, 0], 225, [7, 6]), { P, W, ab, hat, yuzler, Q } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 3.4, tepe: 3.4, yayDar: [-12, 7], bakisAyar: { u: 0.62, e: 0.14, d: 8.8, dik: { s: 0.5, e: 0.24, d: 11.5 } }, icMalzeme: () => M_(S.cep), yuru: [...P(1.6, 7.6), ...P(1.0, 4.4)],
+    yari: 3.4, tepe: 3.4, yayDar: [-12, 7], bakisAyar: { u: 0.62, e: 0.11, d: 7.2, dik: { s: 0.5, e: 0.24, d: 11.5 } }, icMalzeme: () => M_(S.cep), yuru: [...P(1.6, 7.6), ...P(1.0, 4.4)],
     dolu: [Q(-A, A, -BB, BB)], alan: [["mezarlik", Q(-12, 9, -13, 1.2)], ["kaldirimZ", Q(-0.62, 5.6, -5.2, 6.4)], ["mezarlik", Q(-9, -0.62, 2.5, 6.4)]], agac: [["cam", ...P(-1.35, 4.0), 0.95], ["servi", ...P(-5.2, 0.4), 0.95], ["cam", ...P(-4.4, -3.4), 1], ["cinar", ...P(-7.4, -6), 0.85], ["cinar", ...P(-1.6, -8.2), 0.8], ["cam", ...P(3.1, -9.6), 0.95], ["cinar", ...P(5.4, -8.2), 0.75], ["servi", ...P(8.8, -7), 0.9], ["cinar", ...P(-9.5, 1), 0.8]],
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < A + 0.35 && Math.abs(b) < BB + 0.35) return false; if (a < -0.4 && a > -8 && b > 2.2 && b < 6.6) return false; return undefined; }
   });
@@ -59,7 +59,7 @@ export function abdussadik(S) {
   // Kesişmelerinde köşeli düğüm bulunan demir parmaklık
   function demir(M, x0, x1, h0, h1, nx, ny) {
     const X = Array.from({ length: nx - 1 }, (_, i) => x0 + ((x1 - x0) * (i + 1)) / nx), H = Array.from({ length: ny - 1 }, (_, j) => h0 + ((h1 - h0) * (j + 0.8)) / (ny - 0.6)); for (const u of X) cubuk(S, "sasDemir", M(u, h0, -0.13), M(u, h1, -0.13), 0.0125, R.demir, 6); for (const h of H) { cubuk(S, "sasDemir", M(x0, h, -0.13), M(x1, h, -0.13), 0.0125, R.demir, 6); for (const u of [x0, x1]) cubuk(S, "sasDemir", M(u, h, -0.13), M(u + (u === x0 ? 0.03 : -0.03), h, -0.13), 0.021, R.demir, 6); }
-    for (const u of X) for (const h of H) { const q = 0.034, E = [[u - q, h], [u, h - q], [u + q, h], [u, h + q]]; for (const z of [-0.107, -0.153]) pano("sasDemir", M, E, z, kar(R.demir, z > -0.12 ? 1.15 : 1)); if (!cep) yanlar("sasDemir", M, cev(E), -0.107, -0.153, R.demir); }
+    for (const u of X) for (const h of H) { const q = 0.042, E = [[u - q, h], [u, h - q], [u + q, h], [u, h + q]]; for (const z of [-0.107, -0.153]) pano("sasDemir", M, E, z, kar(R.demir, z > -0.12 ? 1.15 : 1)); if (!cep) yanlar("sasDemir", M, cev(E), -0.107, -0.153, R.demir); }
   }
   function yuz(M, i) {
     const L = M.l, kisa = i % 2 === 0, G = kisa ? ON : YAN, t0 = 0.86, t1 = L - 0.86, del = G.map((q, k) => (kisa && k === 1 ? omuz(q) : dort4(q))), UST = kisa ? [[L, H2], [t1, H2], [t1, HT], [t0, HT], [t0, H2], [0, H2]] : [[L, H2], [0, H2]], ic = [[0, -0.3], [L, -0.3], ...UST], p0 = 0.43, p1 = 2.12, e = 0.08;
@@ -68,7 +68,7 @@ export function abdussadik(S) {
     pano("sasTas", M, dis, 0, kar(R.tas, k), uv, del); pano("sasTas", M, ic, -KAL, kar(R.tas, k * 0.96), uv, del); for (const p of del) { yanlar("sasTas", M, cev(p), 0, -KAL, kar(R.tas, 0.9), (a, b) => [0, 0.1 + a / 4, 0, 0.1 + b / 4, 0.07, 0.1 + b / 4, 0.07, 0.1 + a / 4]); }
     { const c = kar(R.tas, 1.06), a = (h) => M(L - PAH, h), b = (h) => N(PAH, h), B = S.b("sasTas"); for (let j = 0; j < 4; j++) { const h0 = p0 + e + ((p1 - p0 - 2 * e) * j) / 4, h1 = p0 + e + ((p1 - p0 - 2 * e) * (j + 1)) / 4; B.dort(a(h0), b(h0), b(h1), a(h1), [0, h0 / 4, 0.03, h0 / 4, 0.03, h1 / 4, 0, h1 / 4], c); } B.dort(M(L, p0), b(p0 + e), a(p0 + e), a(p0 + e), [0, 0.1, 0.02, 0.13, 0, 0.13, 0, 0.13], c); B.dort(a(p1 - e), b(p1 - e), M(L, p1), M(L, p1), [0, 0.5, 0.02, 0.5, 0.02, 0.53, 0, 0.53], c); }
     // Harpuşta, derz çizgileri
-    const hp = (u0, u1, h) => { const n = Math.max(1, Math.round((u1 - u0) / 1.2)); for (let j = 0; j < n; j++) kutu("sasTas", M, u0 + ((j + 0.5) * (u1 - u0)) / n, h, (u1 - u0) / n - 0.006, 0.125, -KAL - 0.03, 0.035, kar(R.harp, 0.72 + r() * 0.16), 0.9); };
+    const hp = (u0, u1, h) => { const n = Math.max(1, Math.round((u1 - u0) / 1.2)); for (let j = 0; j < n; j++) kutu("sasTas", M, u0 + ((j + 0.5) * (u1 - u0)) / n, h, (u1 - u0) / n - 0.006, 0.125, -KAL - 0.03, 0.085, kar(R.harp, 0.72 + r() * 0.16), 0.9); };
     if (kisa) { hp(-0.035, t0, H2); hp(t1, L + 0.035, H2); hp(t0, t1, HT); for (const u of [t0 + 0.02, t1 - 0.02]) kutu("sasTas", M, u, H2, 0.05, HT + 0.15 - H2, -KAL - 0.035, 0.04, kar(R.harp, 0.74)); } else hp(0, L, H2);
     for (const [, b] of G.slice(0, 2)) for (const h of [H0, H1]) kutu("sasKara", M, b + (kisa ? 0.115 : 0.14), h, kisa ? 0.23 : 0.28, 0.006, -0.001, 0.0015, kar(R.tas, 0.35)); for (const u of [0.145, L - 0.145]) kutu("sasKara", M, u, H1 + 0.02, 0.29, 0.006, -0.001, 0.0015, kar(R.tas, 0.35));
     G.forEach((q, g) => { const o1 = kisa && g === 1; demir(M, q[0], q[1], H0, H1, kisa ? (o1 ? 7 : 3) : 7, 10); if (o1) for (let i = 1; i < 7; i++) { const u = q[0] + (i * (q[1] - q[0])) / 7; cubuk(S, "sasDemir", M(u, H1 - 0.04, -0.13), M(u, H1 + (i % 2 ? 0.1 : 0.16), -0.13), 0.0125, R.demir, 5); } });

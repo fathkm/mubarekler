@@ -6,7 +6,7 @@ import { amMalzeme, AB, SH } from "./abdulmecid-doku.js";
 import { SE } from "./abdulmecid-cevre.js";
 import { P2, UV, kar, ters, yayY, cerceve, boru, izgara, sove, sandik, kasa, canliYap, billurAvize, cubuk, yuz, sekilN, ag, renk, B } from "./barok-ortak.js";
 
-const K8 = Math.cos(Math.PI / 8), kos = (q, k) => { const t = ((k + 0.5) * Math.PI) / 4; return [(q / K8) * Math.cos(t), (q / K8) * Math.sin(t)]; }, KREM = renk("#e6dcc0"), AK = renk("#e9e6de"), AHS = renk("#7a3f22");
+const K8 = Math.cos(Math.PI / 8), kos = (q, k) => { const t = ((k + 0.5) * Math.PI) / 4; return [(q / K8) * Math.cos(t), (q / K8) * Math.sin(t)]; }, KREM = renk("#e6dcc0"), AK = renk("#e9e6de"), AHS = renk("#7a3f22"), AHK = renk("#4a2a1c");
 const ustP = (w, y0, h) => { const r = w / 2, k = [[1, 0], [1, h - 0.42], [0.96, h - 0.28], [0.82, h - 0.17], [0.6, h - 0.13], [0.38, h - 0.12], [0.2, h - 0.07], [0, h + 0.03]]; return [...k.map(([a, b]) => [a * r, y0 + b]), ...k.slice(0, -1).reverse().map(([a, b]) => [-a * r, y0 + b])]; };
 const cam = (S, F, w, y, h, z = -0.3) => { F.dik("icBlGun", -w / 2, w / 2, y, y + h, z); for (const x of [-w / 2 + 0.04, 0, w / 2 - 0.04]) F.kutu("icBlAhsap", x, y, z + 0.1, 0.08, h, 0.06, AHS); for (const e of [0, 0.62, 0.965]) F.kutu("icBlAhsap", 0, y + h * e, z + 0.1, w, 0.08, 0.06, AHS); izgara(S, F, 0, w, y, h, z + 0.04, 5, 9, B, "icBlDemir", 0.012); };
 
@@ -51,7 +51,7 @@ export function shIc(S, o) {
   for (let k = 0; k < 8; k++) {
     const F = yuz(S, P(...kos(IA, k)), P(...kos(IA, k + 7)), G), kapi = !k, ac = kapi ? yayY(0, 1.24, 0.001, 2.5, 0.4) : [[-0.55, 0.42], [0.55, 0.42], [0.55, 2.29], [-0.55, 2.29]], ust = yayY(0, 1.18, 4.72, 2.66, 0.5);
     F.pano("icShDuvar", sekilN([[-w, 0], [w, 0], [w, H], [-w, H]], [ters(ac), ters(ust)]), 0); if (kapi) F.pano("icBlDuz", sekilN(ust), -0.05, renk("#b9b8b2")); else F.pano("icShCam", sekilN(ust), -0.3); sove(S, "icBlDuz", F, ust, 0, -0.32, AK);
-    if (kapi) { sove(S, "icBlMermer", F, ac, 0, -1.6, B, ac.length - 1); cerceve(F, -0.86, 0.86, -0.14, 2.8, [[0, 0.14, 0.06]], "icBlMermer"); F.kutu("icBlAhsap", 0, 2.95, 0.03, 0.72, 0.46, 0.05, AHS); for (const s of [-1, 1]) Y("icShKanat").dort(F.V(s * 0.62, 0.02, 0), F.V(s * 0.72, 0.02, 0.56), F.V(s * 0.72, 2.1, 0.56), F.V(s * 0.62, 2.1, 0), UV); continue; }
+    if (kapi) { sove(S, "icBlMermer", F, ac, 0, -1.6, B, ac.length - 1); cerceve(F, -0.86, 0.86, -0.14, 2.8, [[0, 0.14, 0.06]], "icBlMermer"); F.kutu("icBlAhsap", 0, 2.95, 0.03, 0.72, 0.46, 0.05, AHK); for (const s of [-1, 1]) Y("icShKanat").dort(F.V(s * 0.62, 0.02, 0), F.V(s * 0.72, 0.02, 0.56), F.V(s * 0.72, 2.1, 0.56), F.V(s * 0.62, 2.1, 0), UV); continue; }
     cerceve(F, -0.86, 0.86, 0.12, 2.57, [[0, 0.3, 0.035]], "icBlMermer", kar(B, 0.92)); sove(S, "icBlMermer", F, ac, 0.02, -0.3, kar(B, 0.93)); if (k % 3 === 1) { for (const s of [-1, 1]) F.dik("icShKanat", s > 0 ? 0.01 : -0.55, s > 0 ? 0.55 : -0.01, 0.42, 2.29, -0.1); } else { cam(S, F, 1.1, 0.42, 1.87); for (const s of [-1, 1]) Y("icShKanat").dort(F.V(s * 0.54, 0.44, -0.03), F.V(s * 0.5, 0.44, -0.27), F.V(s * 0.5, 2.27, -0.27), F.V(s * 0.54, 2.27, -0.03), UV); }
   }
   { const n = 64; ag(Y("icBlDuz"), (i, j) => { const t = (i / n) * P2, z = Math.PI / 4, f = ((((t + z / 2) % z) + z) % z) - z / 2, r = j ? RK : IA / Math.cos(f); return q3(r * Math.cos(t), r * Math.sin(t), H + j * 0.12); }, n, 1, renk("#8d8e92")); S.torna("icBlDuz", c, [[RK + 0.02, G + H + 0.1], [RK - 0.08, G + H + 0.13], [RK - 0.06, G + H + 0.22]], 64, SIY); icKubbe(S, "icShKubbe", c, G + H + 0.16, RK - 0.02, KH, B, S.cep ? 48 : 72, 14); }
@@ -74,5 +74,5 @@ export function shIc(S, o) {
 }
 export function shCanli(o, S, K, sahne) {
   const g = o.G, c = o.C, at = (a, b, h) => [c[0] - a, g + h, -(c[1] - b)];
-  return canliYap(S, K, sahne, amMalzeme(S.cep, "seh"), { at, spot: [1.6, -1.2, 8.4], hedef: [-1, 0.3, 0], guc: 10, isik: [["#f6f3ea", [0, 0, 5.6], 9, 18], ["#f4ead8", [3.2, 0, 2.6], 1.6, 9]], gun: ["icBlGun"], vitray: ["icShCam"], kam: [2.7, 0, 2.4], icerde: (x, y, h) => { const a = c[0] - x, b = c[1] - y; return h > g - 0.4 && h < g + 12.8 && (o.uzak(a, b) < SH.IA + 0.05 || (Math.abs(b) < 0.62 && a > 0 && a < SE.A2 - 3.0)); } });
+  return canliYap(S, K, sahne, amMalzeme(S.cep, "seh"), { at, spot: [1.6, -1.2, 8.4], hedef: [-1, 0.3, 0], guc: 10, isik: [["#f3f5f8", [0, 0, 5.6], 9, 18], ["#f1eee6", [3.2, 0, 2.6], 1.6, 9]], gun: ["icBlGun"], vitray: ["icShCam"], kam: [2.7, 0, 2.4], icerde: (x, y, h) => { const a = c[0] - x, b = c[1] - y; return h > g - 0.4 && h < g + 12.8 && (o.uzak(a, b) < SH.IA + 0.05 || (Math.abs(b) < 0.62 && a > 0 && a < SE.A2 - 3.0)); } });
 }

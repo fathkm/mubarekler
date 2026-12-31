@@ -1,6 +1,7 @@
 // KARA AHMED PAŞA TÜRBESİ (Topkapı, Fatih/İstanbul; Mimar Sinan, 1555 sonrası): altıgen küfeki gövde, köşelerde saçağı aşan yuvarlak kuleler, on iki kenarlı kasnak, kurşun kubbe
 // Dayanak: harita konumu (OpenStreetMap), Commons'taki serbest lisanslı fotoğraflar, Dijital İstanbul (İstanbul Valiliği), KÜRE Ansiklopedi. Ölçüler fotoğraf oranından kestirildi.
 // D3(x,y,h): türbe ortasından doğu, kuzey, yukarı (metre). İçinin serbest fotoğrafı yoktur; kapı kapalı, ziyaret dışarıdadır.
+import { tasKab, diz } from "./bulut-d-tas32.js";
 import { cevreEkle, yesillik, yama } from "./bulut-d-cevre.js";
 import { temel, icinde } from "./yapi.js";
 import { yum, dortN, kemerN } from "./bursa-ortak.js";
@@ -19,7 +20,7 @@ export function karaAhmed(S) {
   const nk = yon(F0 + Math.PI), tk = [-nk[1], nk[0]], W = (a, b, h) => D3(nk[0] * a + tk[0] * b, nk[1] * a + tk[1] * b, h);
   const o = {
     C, merkez: C, yari: 9, on: nk, T: (a, b) => [C[0] + a, C[1] + b], Tn: T, Z, G: Z, D3, W, uzak, tepe: 16, vakit: "ogle", insanOto: 0, eskiMezar: true, engeller: [], dolu: [D], alan: [], agac: [["cinar", 8.6, 6.4, 0.9]], hedefKay: [0.8, -0.8],
-    bakis: { u: yon((214 * Math.PI) / 180), e: 0.035, d: 22.5 }, yuru: [...D3(-9.6, -10.4, 0).slice(0, 2), ...C], icMalzeme: () => kaMalzeme(S.cep)
+    bakis: { u: yon((214 * Math.PI) / 180), e: 0.02, d: 17.5 }, yuru: [...D3(-9.6, -10.4, 0).slice(0, 2), ...C], icMalzeme: () => kaMalzeme(S.cep)
   };
   kaCevre.hazirla(S, o); o.serbest = (x, y) => (uzak(x, y) < AP + 0.55 ? false : o.serbest2(x, y));
   o.ziyaret = () => [
@@ -35,12 +36,14 @@ export function karaAhmed(S) {
   o.yap = () => { cep = o.cep = !!S.cep; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => Math.hypot(x, y) > 17 && !(x > 16 && x < 122 && y > -30 && y < 62)); govde(); cati(); D.forEach((c, i) => kule(c, i)); kaCevre(S, o); };
   let cep = !!S.cep; const r = rasgele(1555);
 
+  const gor = [0, 5, 1].filter((i) => i !== KAPI).slice(0, cep ? 2 : 3); // caddeden görünen yüzler: taşlar tek tek taşar
   function govde() {
     temel(S, "kaTas", ofset(D, 0.12), Z, KOY); S.silme("kaTas", D, Z - 0.1, 0.42, 0.12, kar(GRI, 0.9)); S.silme("kaDuz", D, Z + 0.32, 0.07, 0.06, GRI);
     DV.forEach((p, i) => {
       const F = yuz(S, D[i], D[(i + 1) % 6], Z), l = F.l / 2, kapi = i === KAPI, U = kemerY(0, 1.06, 5.5, 1.92, 0.66, 18), OW = 1.12, OY = 0.68, OH = 1.94, del = [ters(U)]; del.push(kapi ? ters(yayY(0, 1.02, 0.08, 2.3, 0.17)) : ters(dortN(-OW / 2, OW / 2, OY, OY + OH)));
       F.sek("kaTas", sekilN(dortN(-l, l, -0.2, H), del), -0.6, 0.6, kar(TAS, 0.97 + 0.05 * Math.sin(i * 3.1)));
-      kirYay(S, F, -l + 0.25, l - 0.25, 0.32, H - 0.3, [[-0.72, 0.72, 5.3, 8.1], kapi ? [-0.82, 0.82, 0, 3.75] : [-0.8, 0.8, 0.4, 3.9], [-0.82, 0.82, 4.1, 4.84]], i * 0.29);
+      kirYay(S, F, -l + 0.25, l - 0.25, 0.32, H - 0.3, [[-0.72, 0.72, 5.3, 8.1], kapi ? [-0.82, 0.82, 0, 3.75] : [-0.8, 0.8, 0.4, 3.9], [-0.82, 0.82, 4.1, 4.84]], i * 0.29, "kaKir", 0.027);
+      if (gor.includes(i)) tasKab(S.b("kaTas"), (u, h, d = 0) => F.V(u - l, h, d), diz(2 * l, Array.from({ length: cep ? 20 : 30 }, (_, k) => 0.4 + (k * (H - 0.78)) / (cep ? 19 : 29)), cep ? [1.0, 1.9] : [0.55, 1.35], r, [[l - 0.76, l + 0.76, 5.3, 7.75], kapi ? [l - 1.2, l + 1.2, 0, 4.6] : [l - 0.84, l + 0.84, 0.4, 4.85]], () => (r() < 0.16 ? 0.8 : 0.9 + r() * 0.16)), (u, h) => [u / 4, h / 4], kar(TAS, 1), r, { d: [0.004, 0.03], e: 0.004, pah: 0.012 });
       for (const [a, b, h, L] of [[-0.8, 0.8, 5.28, 1.0], [-0.72, 0.72, 4.12, 0.42], [-1.26, 1.26, 8.02, 0.5]]) kirYay(S, F, a, b, h - L, h, [], 0.17 + i * 0.41 + h, "kaKir", 0.032, 0.6);
       // Üst pencere: delikli dışlık, taş kemer, iç çerçeve
       sove(S, "kaDuz", F, U, 0.02, -0.42, GRI); F.pano("blGolge", sekilN(U), -0.4, renk("#39403f")); F.pano("kaPetek", sekilN(U), -0.17); F.sek("kaDuz", sekilN(kemerY(0, 1.46, 5.46, 2.22, 0.62, 18), [ters(kemerY(0, 1.06, 5.501, 1.92, 0.66, 18))]), 0, 0.028, TAS); boru(S, "kaDuz", F, kemerY(0, 1.48, 5.42, 2.28, 0.62, 18).slice(1, -1), 0.012, 0.022, KOY, false, 5);
@@ -77,6 +80,7 @@ export function karaAhmed(S) {
     S.duvar("kaTas", K, Z + H - 0.1, Z + HK, { genis: 4, aralik: 1, kat: 1, katYuk: 4, duzAd: "kaTas", r: kar(TAS, 0.9) }); K.forEach((p, i) => { const F = yuz(S, p, K[(i + 1) % 12], Z); kirYay(S, F, -F.l / 2, F.l / 2, H + 0.05, HK - 0.18, [], i * 0.23, "kaKirD", 0.012, 0.5); }); for (const [y, h, d] of [[HK - 0.2, 0.07, 0.05], [HK - 0.13, 0.13, 0.12]]) S.silme("kaDuz", K, Z + y, h, d, kar(GRI, 0.84)); S.silme("kursun", K, Z + HK, 0.05, 0.19, renk("#4c5053"));
     const n = 72; ag(S.b("kursun"), (i, j) => { const t = (i / n) * P2, c = Math.cos(t), s = Math.sin(t); let m = 1e9; for (let k = 0; k < 12; k++) { const e = Math.cos(t - F0 - (k * Math.PI) / 6); if (e > 0.1) m = Math.min(m, (AK + 0.17) / e); } const q = m + (AK - 0.02 - m) * j; return [C[0] + c * q, C[1] + s * q, Z + HK + 0.05 + 0.2 * j]; }, n, 1, KURK, (i, j) => [i / 6, j / 3]);
     kursunKubbe(S, C, Z + HK + 0.22, AK, 4.0, { nk: cep ? 28 : 36, n: 72, al: 0, r: [0.6, 0.54, 0.47], kal: 0.028 }); for (const e of [0.36, 0.78]) { const R = (AK + 0.014) * Math.cos(e), y = Z + HK + 0.22 + 4.014 * Math.sin(e); S.torna("kursun", C, [[R + 0.012, y - 0.03], [R + 0.014, y + 0.012], [R - 0.02, y + 0.03]], 72, KURK); }
+    for (let i = 0; i < 28; i++) { const t = (i / 28) * P2, m = cep ? 5 : 10, q = (f) => [C[0] + (AK + 0.01) * Math.cos(f) * Math.cos(t), C[1] + (AK + 0.01) * Math.cos(f) * Math.sin(t), Z + HK + 0.22 + 4.01 * Math.sin(f)]; for (let k = 0; k < m; k++) cubuk(S, "kursun", q((k / m) * 1.4), q(((k + 1) / m) * 1.4), 0.05 - 0.018 * (k / m), kar(KURK, 1.15), cep ? 3 : 5); } // kalın kenetler
     const y = Z + HK + 4.19; S.torna("kursun", C, [[0.34, y - 0.02], [0.2, y + 0.16], [0.09, y + 0.4]], 16, KUR); S.alem(C, y + 0.36, 0.42);
   }
   void icinde; void yum; void UV;

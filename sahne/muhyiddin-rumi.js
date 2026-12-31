@@ -27,7 +27,7 @@ export function muhyiddinRumi(S) {
     agac: [["cinar", ...P(-14, 11.5), 0.75]],
     bakis: { u: n, e: 0.12, d: 15 }, yuru: [...P(1.5, 11), ...P(1.2, 5.6)]
   };
-  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 0.02 : 0.1; Object.assign(o.bakis, { u: [n[0] + t[0] * s, n[1] + t[1] * s], e: dik ? 0.16 : 0.11, d: dik ? 21 : 14.5 }); }; o.bakisSec();
+  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 0.02 : -0.45; Object.assign(o.bakis, { u: [n[0] + t[0] * s, n[1] + t[1] * s], e: dik ? 0.16 : 0.11, d: dik ? 21 : 13 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(3.2, 13.2, 1.7), W(2.8, 11.8, 1.7)], bak: W(1.3, 0, 2.8), ad: "Muhyiddin-i Rumi Türbesi", yazi: "Türbe Burhaniye'de, binaların arasındaki küçük bir avludadır. Kare gövdesi kaba moloz taştan örülmüştür. Üstünü yeşile boyanmış bir kubbe örter." },
     { yol: [W(3.1, 7.4, 1.65), W(2.4, 5.35, 1.6)], bak: W(1.95, K, 0.85), ad: "Tanıtım levhası", yazi: "Muhyiddin-i Rumi hakkında bilinenler bu mermer levhadan gelir. Levhaya göre Yanya doğumludur, Emir Sultan'ın öğrencilerindendir ve Burhaniye'deki Koca Cami'yi yaptırmıştır." },

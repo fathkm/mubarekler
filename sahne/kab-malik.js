@@ -7,13 +7,15 @@ import { doku, tuval } from "./dokular.js";
 import { isle } from "./foto.js";
 import { blok } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
-import { tasDuvar } from "./uc-kumbetler-orgu.js";
+import { tasDuvar as tasDuvarDuz } from "./uc-kumbetler-orgu.js";
 import { malzeme, yarim, levhaM, yayN, kar, PI } from "./cimcime-ortak.js";
 import { Mt, T_, sivaD } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { molozT } from "./kab-malik-doku.js";
 import { kirM } from "./bulut-d-ortak.js";
 import { D4, B1, cev, eksen, sahneO, bosalt, takimla, kirmaCati, yaprakla, cimen, nem, yuzey } from "./sahabe-ortak.js";
+import { kabaOrgu } from "./bulut-d-tas32.js";
+const tasDuvar = kabaOrgu(tasDuvarDuz, 0.04, { T: 0.12 }); // taşlar tek tek taşar
 
 const R = {
   tas: T_(["#b9ab92", "#a89a81", "#c4b69c", "#9c8e76", "#b1a289", "#968b79"]), tugla: T_(["#7c5345", "#6c473b", "#86604f", "#634237", "#755043"]), derz: renk("#8a6b5c"), sove: T_(["#b5b1a4", "#aaa698", "#bdb9ad"]), silme: T_(["#b4ab99", "#a89f8d", "#bdb5a4"]),

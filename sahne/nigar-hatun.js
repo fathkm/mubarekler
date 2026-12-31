@@ -3,6 +3,7 @@
 // Tahminler: yapının yönü (haritada izi yok; kapı camiye bakar kabul edildi, set duvarı ve arkadaki yapı fotoğraftaki yerine böyle oturuyor), arka üç yüz, set duvarının uzunluğu. İçi çizilmedi (fotoğraf yok).
 // Tanıtım levhası, masa, sandalye, elektrik direği çizilmedi; setin üstündeki beyaz kubbeli yapı haritadaki sade hacmiyle durur.
 // Yerel eksen: ön yüzün ortası; u bakanın sağına, d camiye (güneye), h kapı önünden.
+import { izTakim, yelpaze } from "./bulut-k-iz.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla } from "./sahabe-ortak.js";
@@ -10,7 +11,7 @@ import { egik, kiremit, mahya } from "./ahmed-gazi-becin-ortak.js";
 import { agacEkle, arac, citCali } from "./bulut-b-ortak.js";
 import { D4 } from "./vezir-ortak.js";
 import { kemerY, kutuK } from "./bulut-b9-ortak.js";
-import { nigMalzeme, R, SY, HY } from "./nigar-hatun-doku.js";
+import { nigMalzeme, R, SY, HY, OLCU } from "./nigar-hatun-doku.js";
 
 const AZ = 206, s = SY, ap = s * Math.sqrt(3) / 2, HK = [[-s / 2, 0], [s / 2, 0], [s, -ap], [s / 2, -2 * ap], [-s / 2, -2 * ap], [-s, -ap]], TP = 5.42, HE = 3.87, SE = 0.2, ZE = -0.25;
 // Set duvarı: [u, d] iki ucu; arkası 4,1 m yüksek teras
@@ -30,6 +31,10 @@ export function nigarHatun(S) {
   o.insan = () => []; takimla(S, "nig", o, R.tas, R.derz, 15103); const T = arac(S, o, "nig"), { r, pano, yanlar, kutu, tel, kure } = T, kt = kutuK(S, W), hat = X.hat, ds = "nigDuz", dm = "nigDuzM", mr = "nigMermer", uvY = (u, h) => [u / s, h / HY], mv = (u, h) => [u / 2, h / 2], rk = (z) => kar(R.kiremit[(z() * R.kiremit.length) | 0], 0.8 + z() * 0.35);
   function govde() { const c1 = [1, 1, 1], M = HK.map((p, i) => hat(p, HK[(i + 1) % 6])), ad = ["nigOn", "nigSag", "nigArk", "nigArk", "nigArk", "nigSol"], x0 = s / 2, oc = x0 - 0.037, ow = 0.336, fc = x0 + 0.051, fw = 0.654, sl = 0.46, ft = 2.607, dr = -0.42;
     M.forEach((m, i) => pano(ad[i], m, D4(0, s, -0.35, 3.66), 0, i === 1 || i === 5 || !i ? c1 : [0.95, 0.95, 0.95], uvY, i ? [] : [D4(fc - fw + 0.02, fc + fw - 0.02, sl, ft - 0.03)]));
+    // Fotoğraftan ölçülen iri taşlar duvardan taşar; kenarları kırık, aralarına kabarık harç sıvanmış
+    { const iz = izTakim({ pano, r, cep }), onalt = (h) => { const v = parseInt(h.slice(1), 16); return [v >> 16, (v >> 8) & 255, v & 255].map((q) => ((q / 255) ** 2.2)); }, KP = (u, h) => u > fc - fw - 0.02 && u < fc + fw + 0.02 && h < ft + 0.1; for (const [i, k] of [[0, "on"], [1, "sag"], [5, "sol"]]) { const m = M[i];
+        for (const [a, b, d0, e0, q] of OLCU[k]) { const zz = 0.014 + r() * 0.02, L = [], ko = [[a, d0], [b, d0], [b, e0], [a, e0]]; for (let j = 0; j < 4; j++) { const p = ko[j], w = ko[(j + 1) % 4], n = Math.max(2, Math.round(Math.hypot(w[0] - p[0], w[1] - p[1]) / 0.14)); for (let t = 0; t < n; t++) { const f = (t + (t ? (r() - 0.5) * 0.4 : 0.12)) / n, ic2 = 0.004 + r() * 0.014; L.push([p[0] + (w[0] - p[0]) * f - (j % 2 ? (j === 1 ? ic2 : -ic2) : 0), p[1] + (w[1] - p[1]) * f + (j % 2 ? 0 : j ? -ic2 : ic2)]); } } const c = kar(onalt(q), 0.86 + r() * 0.2), mx = (a + b) / 2, my = (d0 + e0) / 2, IC = L.map(([u, h]) => [u + (mx - u) * Math.min(0.25, 0.016 / (b - a)), h + (my - h) * Math.min(0.25, 0.014 / (e0 - d0))]), Yt = S.b(mr); pano(mr, m, IC, zz, c, mv); L.forEach((p, t) => { const w = (t + 1) % L.length; Yt.dort(m(...p, 0.001), m(...L[w], 0.001), m(...IC[w], zz), m(...IC[t], zz), [0, 0, 0.1, 0, 0.1, 0.02, 0, 0.02], kar(c, 0.72)); }); for (let t = 0; t < (cep ? 1 : 3); t++) { const w = 0.008 + r() * 0.03; iz.leke(mr, m, a + 0.05 + r() * (b - a - 0.1), d0 + 0.03 + r() * (e0 - d0 - 0.06), w, w * 0.5, zz + 0.0012, kar(c, 0.6 + r() * 0.3)); } }
+        iz.harc("nigDuz", m, [0.05, s - 0.05], [0.72, 1.03, 1.34, 1.58, 1.82, 2.14, 2.4, 2.64, 2.95, 3.12, 3.4], cep ? 12 : 26, 0.011, () => kar(R.harc, 0.62 + r() * 0.4), { boy: [0.1, 0.5], en: [0.006, 0.018], bos: (u, h) => (!i && KP(u, h)) || OLCU[k].some(([a, b, d0, e0]) => u > a - 0.02 && u < b + 0.02 && h > d0 + 0.01 && h < e0 - 0.01) }); } }
     // Saçak altı: dışa eğimli harç kuşağı, sonra kiremit külah
     const ex = (e) => HK.map(([a, b]) => { const k = (ap + e) / ap; return [a * k, -ap + (b + ap) * k]; }), dn = [ex(0), ex(0.05), ex(0.13), ex(SE - 0.03)], hh = [3.6, 3.68, 3.77, 3.85], Y = S.b("nigArk"); for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) { const k = (i + 1) % 6; Y.dort(W(...dn[j][i], hh[j]), W(...dn[j][k], hh[j]), W(...dn[j + 1][k], hh[j + 1]), W(...dn[j + 1][i], hh[j + 1]), [0, 0.7 + j * 0.03, 1, 0.7 + j * 0.03, 1, 0.73 + j * 0.03, 0, 0.73 + j * 0.03], kar([0.85, 0.8, 0.74], 1 - j * 0.1)); }
     const E = ex(SE), TT = W(0, -ap, TP), K = S.b("nigKiremit"); E.forEach((p, i) => { const q = E[(i + 1) % 6], m = egik(W(...p, HE), W(...q, HE), TT), l = m.l / 2; kiremit(K, m, m.L, (u) => l * Math.max(0.012, 1 - u / m.L), r, rk, cep ? { en: 0.32, boy: 0.5, k: 4 } : { en: 0.215, boy: 0.32, q: 0.055, k: 6 }); mahya(S, "nigKiremit", W(...p, HE + 0.05), TT, r, rk, 0.08); }); S.torna("nigKiremit", PP(0, -ap), [[0.17, g + TP - 0.03], [0.16, g + TP + 0.06], [0.09, g + TP + 0.12], [0.001, g + TP + 0.14]], 10, kar(R.kiremit[3], 1));

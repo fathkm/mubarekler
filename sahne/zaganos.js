@@ -20,7 +20,7 @@ export function zaganosPasa(S) {
   const P = (a, b) => [C[0] + a * e[0] + b * f[0], C[1] + a * e[1] + b * f[1]], ab = (x, y) => { const X = x - C[0], Y = y - C[1]; return [X * e[0] + Y * e[1], X * f[0] + Y * f[1]]; }, Z = S.ham(...P(3, -30)), Q = (a, b, h) => [...P(a, b), Z + h], TQ = (x, y, h) => Q(T0[0] + x, T0[1] + y, h), sek = (ap) => cokgen(8, ap, -Math.PI / 2).map(([x, y]) => P(T0[0] + x, T0[1] + y)); let kat = Z, sonIc = P(...T0);
   const o = {
     P, ab, Q, TQ, Z, e, f, C, sek, T: P, merkez: P(...T0), yari: 22, on: [-f[0], -f[1]], tepe: 7.6, vakit: "ogle", insanOto: 0, eskiMezar: true, get cep() { return !!S.cep; }, get icKat() { return kat; }, set icKat(k) { kat = k; }, get icMerkez() { return sonIc; }, set icMerkez(q) { sonIc = q; },
-    bakis: { u: [0.16 * e[0] - f[0], 0.16 * e[1] - f[1]], e: 0.08, d: 19.5 }, yayDar: [-3, 1], yuru: [...P(3.3, -36), ...P(3.3, -30)], dolu: [ccw([P(-YR, -YR), P(YR, -YR), P(YR, YR), P(-YR, YR)]), sek(3)], alan: [], agac: [], engeller: [], icMalzeme: () => zgMalzeme(S.cep), icCanli: (K, sahne) => zgCanli(o, S, K, sahne)
+    bakis: { u: [0.16 * e[0] - f[0], 0.16 * e[1] - f[1]], e: 0.05, d: 13 }, yayDar: [-3, 1], yuru: [...P(3.3, -36), ...P(3.3, -30)], dolu: [ccw([P(-YR, -YR), P(YR, -YR), P(YR, YR), P(-YR, YR)]), sek(3)], alan: [], agac: [], engeller: [], icMalzeme: () => zgMalzeme(S.cep), icCanli: (K, sahne) => zgCanli(o, S, K, sahne)
   };
   zgCevre.hazirla(S, o);
   o.serbest = (x, y) => {

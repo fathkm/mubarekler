@@ -23,7 +23,7 @@ export function evhaduddin(S) {
     P, W, T: P, merkez: C, yari: 4.6, on: n, tepe: A.TEP, vakit: "ogle", insanOto: 0, duz: [15, 30], hedefKay: [0, 0], dolu: [dk(-A.AX, A.AX, -A.AD, A.AD)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6,
     alan: [["toprak", dk(-4.86, X1 + 0.7, -V1 - 10.5, V1 + 1.6)], ["andezitZ", [P(-6.9, -13), P(-4.9, -13), P(-4.75, 0), P(-4.9, 9), P(-7.1, 9), P(-6.8, 0)]]],
     agac: [["cam", ...P(-8.6, 8.2), 0.8], ["cam", ...P(7.6, 9.4), 0.95], ["cam", ...P(1.5, 12.5), 0.85], ["servi", ...P(-3.6, 13), 0.85], ["cam", ...P(-10.6, 1.5), 0.75], ["servi", ...P(12.4, 5.5), 0.8]],
-    yayDar: [-12, 7], bakis: { u: [n[0] - t[0] * 0.36, n[1] - t[1] * 0.36], e: 0.05, d: 13.5 }, yuru: [...P(-0.6, -11), ...P(0, -5.2)], icMalzeme: () => evMalzeme(S.cep)
+    yayDar: [-12, 7], bakis: { u: [n[0] - t[0] * 0.36, n[1] - t[1] * 0.36], e: 0.05, d: 11.6 }, yuru: [...P(-0.6, -11), ...P(0, -5.2)], icMalzeme: () => evMalzeme(S.cep)
   };
   o.serbest = (x, y) => { const [u, v] = uv(x, y); return Math.abs(u) < X1 + 0.35 && v > -V1 - (Math.abs(u) < NW ? ND : 0) - 0.35 && v < V1 + 0.35 ? false : undefined; };
   o.yer = (x, y, h) => { const [u, v] = uv(x, y), d = Math.hypot(Math.max(0, Math.abs(u) - 7), Math.max(0, Math.abs(v) - 10)), k = Math.min(1, d / 15); return g + (h - g) * k * k * (3 - 2 * k); };
@@ -49,7 +49,7 @@ export function evhaduddin(S) {
   function duvarlar() {
     YZ.forEach(([M, L], k) => { const bos = k ? [] : [[-0.98, 0.95, -0.3, KP.y + KP.h], [-0.86, 0.86, KP.y + KP.h, KP.y + KP.h + 0.07]];
       if (k) harcYuz(M, L, -0.3, A.H); else { const D = (a, b, c, e) => Y("evHarc").dort(M(a, c), M(b, c), M(b, e), M(a, e), [a / 4, c / 4, b / 4, c / 4, b / 4, e / 4, a / 4, e / 4], R.harc), w = KP.w / 2; D(-L, -w, -0.3, A.H); D(w, L, -0.3, A.H); D(-w, w, KP.y + KP.h, A.H); }
-      orgu(M, L, -0.06, A.H, { bos, renkler: k ? R.tas.map((c) => [c[0] * 0.94, c[1] * 0.86, c[2] * 0.76]) : R.tas, boy: k ? [0.1, 0.25] : [0.085, 0.2], ara: k ? [0.006, 0.016] : [0.009, 0.022], kab: 0.034, tasma: k ? [0.008, 0.03] : [0.005, 0.02], en: k ? 0.95 : 1.2, ton: (h) => (h < 0.35 ? 0.86 : 1) }); });
+      orgu(M, L, -0.06, A.H, { bos, renkler: k ? R.tas.map((c) => [c[0] * 0.94, c[1] * 0.86, c[2] * 0.76]) : R.tas, boy: k ? [0.1, 0.25] : [0.085, 0.2], ara: k ? [0.006, 0.016] : [0.009, 0.022], kab: 0.06, tasma: k ? [0.01, 0.055] : [0.008, 0.04], en: k ? 0.95 : 1.2, ton: (h) => (h < 0.35 ? 0.86 : 1) }); });
   }
   function kapi() {
     const M = YZ[0][0], w = KP.w / 2, y0 = KP.y, y1 = KP.y + KP.h, kt = (ad, a, b, c, e, z0, z1, rk) => { const q = [[a, c], [b, c], [b, e], [a, e]]; q.forEach((p, i) => { const s = q[(i + 1) % 4]; Y(ad).dort(M(...p, z0), M(...s, z0), M(...s, z1), M(...p, z1), [0, 0, 0.3, 0, 0.3, 0.05, 0, 0.05], kar(rk, i === 0 ? 0.7 : 0.9)); }); Y(ad).dort(...q.map((p) => M(...p, z1)), q.flatMap(([u, h]) => [u, h]), rk); };

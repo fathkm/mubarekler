@@ -13,6 +13,7 @@ import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { otlar } from "./sekiz-ortak.js";
 import { kirSer } from "./bulut-d-ortak.js";
 import { obek } from "./bulut-d-bursa.js";
+import { altigenOrgu } from "./bulut-d-tas32.js";
 import { kpMalzeme, R, EY, H0, H1 } from "./kesis-kumbeti-doku.js";
 
 const RG = 3.57, RE = 3.8, KA = 3.58, HB = 2.45, HS = 8.86, HT = 13.52, uv = [0, 0, 1, 0, 1, 1, 0, 1], yum = (t) => { const q = Math.min(1, Math.max(0, t)); return q * q * (3 - 2 * q); };
@@ -22,7 +23,7 @@ export function kesisKumbeti(S) {
   const Z = (a, b) => { const [x, y] = P(a, b), q = Math.hypot(a, b), k = yum((q - 4) / 11); return (S.ham(x, y) - g - 0.04) * k - 0.02 * (1 - k); };
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = Math.hypot(a, b), z = ham(x, y, h); return q > 21 ? z : g + Z(a, b) - 0.26 * yum((21 - q) / 3); };
   const o = sahneO(S, X, {
-    merkez: P(0, 0), yari: 6, tepe: 13.8, vakit: "ogle", icKat: g, icMalzeme: () => kpMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.55, e: 0.02, d: 19.5, dik: { s: -0.5, e: 0.03, d: 22 } }, yayDar: [-6, 10], alttan: 1,
+    merkez: P(0, 0), yari: 6, tepe: 13.8, vakit: "ogle", icKat: g, icMalzeme: () => kpMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.55, e: 0.02, d: 18.7, dik: { s: -0.5, e: 0.03, d: 22 } }, yayDar: [-6, 10], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); return Math.max(Math.abs(a), Math.abs(b)) < 4 ? false : Math.hypot(a, b) < 21 ? true : undefined; },
     dolu: [X.pol([[-3.9, 3.9], [3.9, 3.9], [3.9, -3.9], [-3.9, -3.9]].map((p) => [...p]))], sil: (k) => { const [a, b] = ab(...k.m); return Math.hypot(a, b) < 9; }, alan: [],
     agac: [["cinar", -10.8, 2.6, 0.85], ["cinar", 11, -9, 1.05], ["cinar", -13, -8, 1.1], ["uzak", 14, -13, 1], ["cinar", 3, -16, 0.7], ["uzak", -7, -18, 1], ["cam", 19, -3, 0.7], ["uzak", -19, -14, 1.1], ["uzak", 20, -15, 1.1]].map(([t, a, b, k]) => [t, ...P(a, b), k]), yuru: [...P(-8, 12), ...P(3, 9)]
@@ -46,7 +47,7 @@ export function kesisKumbeti(S) {
       for (const [u0, u1] of [[0, 0.055], [l - 0.055, l]]) { pano("kpBurma", N, D4(u0, u1, 3.0, 8.24), 0.012, R.yuz, (u, h) => [((u - u0) / 0.055) * (u0 ? 1 : -1), h / 0.11]); const e = u0 ? u0 : u1; Y("Eski").dort(...(u0 ? [N(e, 3, 0), N(e, 3, 0.012), N(e, 8.24, 0.012), N(e, 8.24, 0)] : [N(e, 3, 0.012), N(e, 3, 0), N(e, 8.24, 0), N(e, 8.24, 0.012)]), uv, R.silmeK); }
     }
     // Bel kuşağı ve silmesi
-    const d = (e) => RG + e / Math.cos(PI / 12); halka("kpOrgu".slice(2), [[d(0.03), HB], [d(0.03), 2.86]], R.yuz, (i, k, e, h) => [k * 4, (h - HB) / 0.41]); halka("Eski", [[d(0), HB], [d(0.03), HB]], R.silmeK); halka("Eski", [[d(0.03), 2.86], [d(0.085), 2.885], [d(0.085), 2.915], [d(0.055), 2.93], [d(0.055), 2.95], [d(0.075), 2.965], [d(0.075), 2.995], [d(-0.08), 3.0]], (i) => kar(R.silme, [0.6, 1, 0.8, 0.7, 0.9, 1.05, 1.02][i]));
+    const d = (e) => RG + e / Math.cos(PI / 12); if (cep) halka("Orgu", [[d(0.03), HB], [d(0.03), 2.86]], R.yuz, (i, k, e, h) => [k * 4, (h - HB) / 0.41]); else { halka("Eski", [[d(0.0), HB], [d(0.0), 2.86]], kar(R.silme, 0.5)); for (let k = 0; k < 12; k++) { const N = hat(ko(k, d(0)), ko(k + 1, d(0))); altigenOrgu(Y("Eski"), N, N.l, [HB + 0.01, 2.85], 4, 3, { D: 0.04, w: 0.036, c: R.silme }); } } halka("Eski", [[d(0), HB], [d(0.03), HB]], R.silmeK); halka("Eski", [[d(0.03), 2.86], [d(0.085), 2.885], [d(0.085), 2.915], [d(0.055), 2.93], [d(0.055), 2.95], [d(0.075), 2.965], [d(0.075), 2.995], [d(-0.08), 3.0]], (i) => kar(R.silme, [0.6, 1, 0.8, 0.7, 0.9, 1.05, 1.02][i]));
     // Saçak altı: silme, kafes kuşak, silme, dilimli kuşak
     halka("Eski", [[d(0), 8.22], [d(0.03), 8.235], [d(0.03), 8.29]], (i) => kar(R.silme, i ? 1 : 0.7)); halka("Kafes", [[d(0.015), 8.29], [d(0.015), 8.55]], R.yuz, (i, k, e, h) => [k * 7, (h - 8.29) / 0.26]); halka("Eski", [[d(0.015), 8.55], [d(0.05), 8.565], [d(0.05), 8.62], [d(0.035), 8.63], [d(0.075), 8.69]], (i) => kar(R.silme, [0.65, 1.02, 0.8, 0.9][i])); halka("Pul", [[d(0.075), 8.69], [d(0.09), 8.8]], R.yuz, (i, k, e, h) => [k * 2, (h - 8.69) / 0.11]);
     halka("Eski", [[d(0.09), 8.8], [d(0.2), 8.82], [RE, 8.86], [RE, 8.93]], (i) => kar(R.silme, i < 2 ? 0.5 : 0.95));

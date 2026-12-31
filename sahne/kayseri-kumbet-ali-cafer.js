@@ -7,6 +7,7 @@ import { acMalzeme } from "./kayseri-kumbet-ali-cafer-doku.js";
 import { kur, beyazLevha, seyrelt, sivriF, sivriN, kemerYolu, cerceveYolu, lekeTon, T_, kar, sirala, yum, renk, B, YESIL, profil, cubuk, ofset, DR } from "./kayseri-kumbet-ortak.js";
 import { tuval } from "./dokular.js";
 import { eskit } from "./bursa-ortak.js";
+import { kabaKal } from "./bulut-d-tas32.js";
 
 const GOVDE = T_(["#947c5c", "#8e7658", "#9a8162", "#897154", "#9e8565", "#91795b"]), KUL = T_(["#73685b", "#796e60", "#6e6356", "#7e7364", "#71665a"]), KACIK = T_(["#a69883", "#9d8f7b"]), KAIDE = T_(["#8e7c67", "#867560", "#97856f", "#826e59", "#7a6c5b", "#93816b"]), EYV = T_(["#8f816e", "#887c6a", "#978975", "#837664", "#928471"]), NEM = T_(["#7c674e", "#756048", "#846d53"]);
 const AP = 4.5, KH = 2.02, KB = 5, PD = 5.88, IU = 1.85, OU = 2.88, FD = 9.35, ET = 5.26, DW = 7.6, TU = 1.14, TH = 1.075, TEP = 17.95;
@@ -15,7 +16,8 @@ const turkuaz = () => { const [c, x] = tuval(512, 256); x.fillStyle = "#4fa9b4";
 const kapiLafz = () => { const [c, x] = tuval(512, 1024); x.fillStyle = "#1c1f20"; x.fillRect(0, 0, 512, 1024); x.fillStyle = "#e4e4df"; x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "rtl"; x.font = "400 190px Amiri, serif"; x.fillText("الله", 262, 250, 210); x.fillStyle = "#c9c9c4"; x.fillRect(336, 392, 40, 24); eskit(c, x, 3852, 0.12); return c; };
 
 export function aliCafer(S) {
-  const C = [5.6, 9.2], A = -10, g = S.ham(...C) + 0.03, K = kur(S, { C, A, g, tohum: 1350, derz: renk("#857a6e"), tas: GOVDE }), { Y, sec, P, r, kenar, orgu, silme, kutu, yanlar, pano, cep, W: N, ic } = K, G = g + KH, p8 = K.cokgen(8, AP), kd = K.kare(KB, KB), gc = (z = r) => kar(sec(GOVDE, z), 0.986 + z() * 0.067);
+  const C = [5.6, 9.2], A = -10, g = S.ham(...C) + 0.03, K = kur(S, { C, A, g, tohum: 1350, derz: renk("#857a6e"), tas: GOVDE }), { Y, sec, P, r, kenar, orgu: orguDuz, silme, kutu, yanlar, pano, cep, W: N, ic } = K, G = g + KH, p8 = K.cokgen(8, AP), kd = K.kare(KB, KB), gc = (z = r) => kar(sec(GOVDE, z), 0.986 + z() * 0.067);
+  const kk = kabaKal(0.045), orgu = (M, H, U, c, a = {}) => orguDuz(M, H, U, (...q) => kar(c(...q), 0.92 + 0.16 * r()), { kal: kk, ...a, dd: Math.max(a.dd || 0, 0.02) }); // taşlar tek tek taşar
   const mal = () => acMalzeme(S.cep, { kyLevha: () => beyazLevha("ALİ CAFER KÜMBETİ", "ALİ CAFER TOMB"), kyTabela: turkuaz, kyLafz: kapiLafz });
   const serbest = (X, Z) => { const [u, d] = ic(X, Z); return (Math.abs(u) < KB + 0.6 && Math.abs(d) < KB + 0.6) || (Math.abs(u) < OU + 0.35 && d > 0 && d < FD + 0.4) ? false : undefined; };
   const o = {
@@ -23,7 +25,7 @@ export function aliCafer(S) {
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 9 || /Ali Cafer/i.test(b.ad || ""),
     alan: [["tasZ", [P(-7.4, 12), P(7.4, 12), P(7.4, -7.2), P(-7.4, -7.2)]], ["tasZ", [P(-1.6, 11.9), P(1.6, 11.9), P(3.4, 29), P(0.4, 29)]], ["tasZ", [P(7.3, 3), P(7.3, 5.2), P(24, 9.5), P(24, 7.3)]]],
     agac: [["cinar", ...P(-11, 6.5), 1.05], ["cinar", ...P(-12.5, -2), 0.95], ["cinar", ...P(11.5, -13), 0.95], ["cinar", ...P(-9, 19), 1.1], ["cam", ...P(-21, 13), 0.85], ["cinar", ...P(21, -10), 0.85], ["cinar", ...P(-15, 12), 1], ["cinar", ...P(6, 31), 0.95], ["cam", ...P(-18, 4), 0.8]],
-    bakis: { u: K.n0.map((v, i) => v * Math.cos(0.86) + K.t0[i] * Math.sin(0.86)), e: 0.05, d: 29 }, yuru: [...P(1, 20), ...P(0, 9.3)], icMalzeme: mal
+    bakis: { u: K.n0.map((v, i) => v * Math.cos(0.86) + K.t0[i] * Math.sin(0.86)), e: 0.05, d: 23 }, yuru: [...P(1, 20), ...P(0, 9.3)], icMalzeme: mal
   };
   seyrelt(S, o, 17);
   o.ziyaret = () => [

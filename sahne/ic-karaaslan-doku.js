@@ -8,7 +8,7 @@ import { gozenekDoku } from "./uc-kumbetler-orgu.js";
 
 export const T_ = (L) => L.map((c) => renk(c));
 // AP: sekizgenin iç teğeti, KE: yarı kenar, PI: köşe ayağının iç kenarı, BU: üst tuğla kuşağın altı, SH: saçak, TEP: külah ucu, AI: iç teğet, F0: iç döşeme
-export const A = { AP: 3.5, PI: 1.19, BU: 5.86, SH: 6.4, TEP: 12.8, AI: 2.72, F0: 0.03, CK: 0.07, OD: 5.5, KS: 6.15, KH: 2.45 };
+export const A = { AP: 3.5, PI: 1.19, BU: 5.86, SH: 6.4, TEP: 12.8, AI: 2.72, F0: 0.03, CK: 0.13, OD: 5.5, KS: 6.15, KH: 2.45 };
 A.KE = A.AP * Math.tan(Math.PI / 8); A.IE = A.AI * Math.tan(Math.PI / 8);
 export const DP = 0.3; // geçme desenin bir dönemi (metre)
 export const R = {

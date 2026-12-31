@@ -7,6 +7,7 @@ import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { tasDuvar as orgu, profil, ag } from "./uc-kumbetler-orgu.js";
 import { gozler, kusakYol } from "./hudavend-hatun-oyma.js";
+import { dalAgi } from "./bulut-d-tas32.js";
 import { toMalzeme, kabartilar, SK, KS, PK, KP } from "./torumtay-doku.js";
 import { toCevre } from "./torumtay-cevre.js";
 import { toIc, toCanli } from "./torumtay-ic.js";
@@ -28,12 +29,12 @@ export function torumtay(S) {
     if (Math.abs(x) < 8.2 && y > -8.3 && y < 8.3) return Math.abs(x) > 7 && x < 0 ? undefined : x > 8 ? undefined : false; return undefined;
   };
   const o = { T: (x, y) => [x, y],
-    G, w, r, SAN, merkez: [0, 0], yari: 8.4, on: [0.2, -1], serbest, icKat: G + FL, tepe: 11, icMerkez: [0, 0], dolu: [[[-6.9, -8.1], [6.9, -8.1], [8.1, 0.3], [8.1, 6.5], [6.9, 8.1], [-6.9, 8.1]], [[-11.4, -50.6], [10.9, -51.8], [12.8, -15.2], [-9.8, -15.0]], [[12, -28.8], [19.6, -28.8], [19.6, -21.2], [12, -21.2]]],
+    G, w, r, SAN, merkez: [0, 0], yari: 8.4, on: [0.2, -1], serbest, icKat: G + FL, tepe: 14.5, icMerkez: [0, 0], dolu: [[[-6.9, -8.1], [6.9, -8.1], [8.1, 0.3], [8.1, 6.5], [6.9, 8.1], [-6.9, 8.1]], [[-11.4, -50.6], [10.9, -51.8], [12.8, -15.2], [-9.8, -15.0]], [[12, -28.8], [19.6, -28.8], [19.6, -21.2], [12, -21.2]]],
     yer: (x, y, b) => { const dx = Math.max(0, -19 - x, x - 22), dy = Math.max(0, -16 - y, y - 9), d = Math.hypot(dx, dy * (y > 0 ? 1.6 : 1)), t = Math.min(1, d / 24); return G0 + (b - G0) * t * t * (3 - 2 * t); },
     sil: (b) => /Torumtay|Gökmedrese/i.test(b.ad || "") || (b.ek && b.m[0] > 11 && b.m[0] < 25 && b.m[1] > -34 && b.m[1] < -18) || Math.hypot(...b.m) < 9,
     alan: [["tasZ", [[-9.4, 9.2], [-9.4, -15.2], [22, -15.2], [22, -9.6], [10, -9.6], [10, 9.2]]], ["cim", [[-19, 9], [-19, -8.4], [-9.4, -8.4], [-9.4, 9]]], ["cim", [[10, 9], [10, -9], [21.6, -9], [21.6, 9]]]],
     agac: [["cinar", 13.5, 11.5, 0.95], ["cam", 18.6, 6.6, 0.8], ["cinar", -16.5, 5, 0.9], ["cinar", -17, -4, 0.7], ["cinar", 23.5, 10.5, 0.6], ["servi", -21, -13, 0.9]],
-    vakit: "ogle", bakis: { u: [0.79, -0.61], e: 0.17, d: 21.5 }, yuru: [9.2, -12, 7.3, 0.6], engeller: [], icMalzeme: () => { const m = toMalzeme(); m.toKapiMer = m.toMer; m.icToKapiSiva = m.icToSiva; return m; }, icCanli: (K, sahne) => toCanli(o, S, K, sahne)
+    vakit: "ogle", hedefKay: [-0.8, -7.6], bakis: { u: [-0.79, -0.613], e: 0.15, d: 12.6 }, yuru: [9.2, -12, 7.3, 0.6], engeller: [], icMalzeme: () => { const m = toMalzeme(); m.toKapiMer = m.toMer; m.icToKapiSiva = m.icToSiva; return m; }, icCanli: (K, sahne) => toCanli(o, S, K, sahne)
   };
   o.ziyaret = () => [
     { yol: [w(8.2, -13.2, 2.3), w(4.4, -13.4, 1.75)], bak: w(0, -7.6, 5.0), ad: "Torumtay Türbesi", yazi: "Amasya'yı yöneten Selçuklu emîri Seyfeddin Torumtay'ın türbesi 1278 tarihlidir. Kendi yaptırdığı Gök Medrese Camii'nin tam karşısında durur." },
@@ -102,7 +103,7 @@ export function torumtay(S) {
     const K = (o.K = kabartilar()), c = renk("#b8a085"), gur = (a, b) => 0.5 + 0.5 * Math.sin(a * 9.1 + 2 * Math.sin(b * 7.3)) * Math.cos(b * 11.7 + a * 3);
     for (const e of [-1, 1]) {
       const pb = e > 0 ? 7.0 : 7.3, a = e > 0 ? 3.1 : -4.74, b = e > 0 ? 4.74 : -3.1, dok = (s, t) => { const z = e > 0 ? 1.0 - 0.42 * Math.abs(s - 0.5) : 0.72 + 0.2 * Math.sin(s * 9); return t > z ? 0.06 : 1; };
-      kabart(MS, [a, b, pb, 8.76], 0.15, K.pano, 116, 116, c, dok); 
+      dalAgi(S, "toSilme", MS, [a, b, pb, 8.76], 4, e > 0 ? 5 : 4, 0.15, c, { kal: (s, t) => dok(s, t) === 1 }); profil(Yb("toSilme"), MS, [[a, pb], [b, pb]], [[-0.05, 0], [-0.05, 0.12], [0, 0.15, 1.05], [0.03, 0.13], [0.04, 0.02, 0.5]], c); 
       // Panoyu üç yandan saran palmetli kuşak; dökülen parçaların yerinde düz taş
       const x0 = a - 0.1, x1 = b + 0.1; oy(MS, [[x1, 8.95], [x1, pb - 0.1], [x0, pb - 0.1], [x0, e > 0 ? 8.1 : 8.7]].reverse(), 0.3, 0.02, "palmetli", (u, h) => kar(h > 8.4 ? OZEL[5] : TAS[2], h > 8 ? 0.95 : 1.05));
       for (const q of [0.02, 0.33]) profil(Yb("toSilme"), MS, [[x0 - q, pb - 0.1 - q], [x1 + q, pb - 0.1 - q]], [[-0.012, 0.01], [-0.012, 0.035], [0.012, 0.035], [0.012, 0.01]], TAS[1]);
@@ -121,7 +122,7 @@ export function torumtay(S) {
     profil(Yb("toSilme"), (u, h, d) => M(u, h, d), Array.from({ length: 41 }, (_, i) => [(i / 40) * tam, 2.78]), [[-0.14, 0.0, 0.5], [-0.1, 0.1, 0.72], [-0.02, 0.17, 0.95], [0.07, 0.15, 1.05], [0.13, 0.08, 1], [0.15, 0.0, 0.9]], (i) => TAS[(i >> 3) % 7]);
     // Bezeme kuşakları: iki ince oyma, üstünde yüksek kabartma
     const c = renk("#b8a085"), son = TR * PI * 0.86; oy(M, Array.from({ length: 25 }, (_, i) => [(i / 24) * son, 6.98]), 0.2, 0.012, "palmetli", TAS[2]); oy(M, Array.from({ length: 25 }, (_, i) => [(i / 24) * son, 7.2]), 0.22, 0.02, "rumi", TAS[0]); oy(M, [[0.02, 8.7], [0.02, 7.42]].reverse(), -0.22, 0.02, "rumi", TAS[5]);
-    kabart(M, [0.26, son, 7.45, 8.72], 0.17, o.K.kule, 190, 72, c, (a, t) => (t > 0.86 + 0.1 * Math.sin(a * 21) ? 0.15 : 1), 0.03);
+    dalAgi(S, "toSilme", M, [0.26, son, 7.45, 8.72], 9, 3, 0.16, c, { kal: (a, t) => t <= 0.9 + 0.12 * Math.sin(a * 21) });
   }
   // Kulenin altı: köşesi pahlı, üç yüzünde küçük kemer; pah aşağıda sarkıtla kapanır
   function kaide(s) {

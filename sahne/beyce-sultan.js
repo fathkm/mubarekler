@@ -12,7 +12,8 @@ import { ayikla } from "./fatma-hanim-ortak.js";
 import { PI, kar, yayN, aralikAc } from "./cimcime-ortak.js";
 import { bycMalzeme, R } from "./beyce-sultan-doku.js";
 import { renk } from "./yapi.js";
-import { DU, duvarUV } from "./beyce-sultan-duvar.js";
+import { DU, DIS, duvarUV } from "./beyce-sultan-duvar.js";
+import { tasKabart } from "./bulut-d-tas32.js";
 import { icKur, bycCanli } from "./beyce-sultan-ic.js";
 
 const AZ = (73.7 * PI) / 180, A = 3.5, T8 = Math.tan(PI / 8), E = A * T8, HD = 2.95, KR = 3.18;
@@ -27,12 +28,12 @@ export function beyceSultan(S) {
   const sek = (a, b) => { let m = -9; for (let k = 0; k < 8; k++) m = Math.max(m, a * Math.sin((k * PI) / 4) + b * Math.cos((k * PI) / 4)); return m; };
   const yerK = (x, y, h) => { const d = Math.hypot(x, y); return g - 0.03 + (h - g + 0.03) * yum(8, 24, d); };
   const o = {
-    C, g, P, W, T: P, merkez: C, yari: 5.2, on: n, tepe: 5.2, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + 0.06, icMerkez: C, icMalzeme: () => bycMalzeme(S.cep), icCanli: (K, s) => bycCanli(o, S, K, s), yama: { m: [0, 0], y: 24 }, yer: yerK,
+    C, g, P, W, T: P, merkez: C, yari: 5.2, on: n, tepe: 5.2, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + 0.06, icMerkez: C, icMalzeme: () => { const m = bycMalzeme(S.cep); for (const a of ["bycOn", "bycSol", "bycRa", "bycRb"]) m[a + "Golge"] = m[a]; return m; }, icCanli: (K, s) => bycCanli(o, S, K, s), yama: { m: [0, 0], y: 24 }, yer: yerK,
     serbest: (x, y) => { const [a, b] = ab(x, y), q = sek(a, b); if (q < 2.6) return !(Math.abs(a + 0.15) < 0.9 && b < 1.05 && b > -2.15); if (q < A + 0.4) return Math.abs(a) < 0.35 && b > 0; if (a > 0.4 && a < 1.3 && b < 4.3 && b > 3) return false; return undefined; },
     dolu: [], sil: (b) => Math.hypot(...b.m) < 8, alan: [["tasZ", Array.from({ length: 24 }, (_, i) => [Math.sin((i / 24) * 2 * PI) * 17.5, Math.cos((i / 24) * 2 * PI) * 17.5])]], agac: [],
-    bakis: { u: n, e: 0.1, d: 13 }, yuru: [...P(-6.4, 10), ...P(0, 5)]
+    bakis: { u: n, e: 0.07, d: 11.2 }, yuru: [...P(-6.4, 10), ...P(0, 5)]
   };
-  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = -0.38; Object.assign(o.bakis, { u: [n[0] + t[0] * s, n[1] + t[1] * s], e: dik ? 0.13 : 0.09, d: dik ? 21 : 13.5 }); }; o.bakisSec();
+  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = -0.38; Object.assign(o.bakis, { u: [n[0] + t[0] * s, n[1] + t[1] * s], e: dik ? 0.1 : 0.05, d: dik ? 17 : 10.6 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(-7.4, 12.6, 1.7), W(-4.6, 8.6, 1.65)], bak: W(0, 0.5, 2.3), ad: "Beyce Sultan Türbesi", yazi: "Türbe, Çivril ovasındaki Beycesultan Höyüğü’nün üzerindedir. Burada kurulan zâviyeden bugüne kalan tek yapı odur. Alçak sekizgen gövdesini sıvalı bir kubbe örter." },
     { yol: [W(-1.7, 6.9, 1.6), W(-0.4, 6.3, 1.55)], bak: W(0, A, 1.5), ad: "Kapı", yazi: "Kapının üstünü, altı kemer biçiminde oyulmuş tek parça bir mermer örter. Duvarda daha eski yapılardan alınmış mermer levhalar ve iri taşlar kullanılmıştır." },
@@ -44,7 +45,8 @@ export function beyceSultan(S) {
   const T = takim(S, "byc", { r, L: R.tugla, dz: R.harc }), { Y, sec, pano, yanlar, kutu } = T, yuz = (k, a = A) => duzM(C, AZ + (k * PI) / 4, a, g);
   function govde() {
     const kd = () => [[-0.38, 0.1], [-0.38, 1.2], ...yayN(0.38, 0.2, 1.2, -0.02, 14).slice(1, -1), [0.38, 1.2], [0.38, 0.1]];
-    for (let k = 0; k < 8; k++) { const M = yuz(k), Yt = Y("Tas"), hat = [-E, E, 1.9, 1.985], dl = k ? k === 1 ? [{ u0: -0.05, u1: 0.12, alt: 2.5, ust: () => 2.75 }] : [] : [{ u0: -0.38, u1: 0.38, alt: -1, ust: () => 1.42 }];
+    for (let k = 0; k < 8; k++) { const r2 = rasgele(900 + k), M = yuz(k), ay = k % 4 > 1 ? -1 : 1, ks = ["on", "sol", "ra", "rb"][k < 2 ? k : 2 + (k % 2)]; // iri taşlar yüzden taşar; ayrı katmandadır, yol planı arkadaki düz duvarı görür
+      if (!cep || k < 2 || k === 7) tasKabart(S.b(["bycOn", "bycSol", "bycRa", "bycRb"][k < 2 ? k : 2 + (k % 2)] + "Golge"), M, DIS[ks].filter(([u, v, a]) => a > -0.4).map(([a, b, p, q]) => (ay > 0 ? [a, b, p, q] : [-b, -a, p, q])).map(([a, b, p, q]) => [Math.max(a, -E + 0.01), Math.min(b, E - 0.01), p, q]), duvarUV(DU, ay), [0.76, 0.82, 0.96], r2, { D: 0.06, n: cep ? 3 : 6, m: cep ? 3 : 5 }); const Yt = Y("Tas"), hat = [-E, E, 1.9, 1.985], dl = k ? k === 1 ? [{ u0: -0.05, u1: 0.12, alt: 2.5, ust: () => 2.75 }] : [] : [{ u0: -0.38, u1: 0.38, alt: -1, ust: () => 1.42 }];
       void dl; pano(["bycOn", "bycSol", "bycRa", "bycRb", "bycRa", "bycRb", "bycRa", "bycRb"][k], M, [[-E, -0.5], [E, -0.5], [E, HD], [-E, HD]], 0, [0.72, 0.78, 0.92], duvarUV(DU, k % 4 > 1 ? -1 : 1), k ? (k === 1 ? [[[-0.05, 2.5], [0.12, 2.5], [0.12, 2.75], [-0.05, 2.75]]] : []) : [kd()]);
       if (!k) { // Tek parça mermer lento: altı basık kemer
         const q = [[-0.62, 1.2], [-0.38, 1.2], ...yayN(0.38, 0.2, 1.2, -0.02, 14).slice(1, -1), [0.38, 1.2], [0.55, 1.2], [0.56, 1.7], [-0.63, 1.71]]; pano("bycTas", M, q, 0.05, R.mermer[2]); yanlar("bycTas", M, [...q, q[0]], 0.05, -0.02, kar(R.mermer[0], 0.8)); for (const h of [1.52, 1.66]) kutu("bycTas", M, -0.03, h, 1.1, 0.012, 0.04, 0.056, kar(R.mermer[0], 0.9));
@@ -69,6 +71,7 @@ export function beyceSultan(S) {
     for (let i = 0; i < (cep ? 45 : 130); i++) { const f = r(), sira = r() < 0.55, a = sira ? 5.6 + f * 6 : 5.4 + r() * 6.5, b = sira ? -1.2 - f * 2.6 + r() * 0.5 : -4.8 + r() * 4.4, p = P(a, b), s = 0.18 + r() * 0.34; S.kutu("bycTas", p, [Math.cos(r() * 3), Math.sin(r() * 3)], h0(...p) - 0.08, s * 1.3, s, s * (0.5 + r() * 0.6) + (sira ? 0.14 * ((r() * 3) | 0) : 0), kar(sec(R.blok), 0.95 + r() * 0.25), 0.8); }
     const nerede = (a, b) => sek(a, b) > A + 1.3 && !yol.some((p, i) => { if (!i) return false; const q = yol[i - 1], d = [p[0] - q[0], p[1] - q[1]], s = Math.max(0, Math.min(1, ((a - q[0]) * d[0] + (b - q[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2))); return Math.hypot(a - q[0] - d[0] * s, b - q[1] - d[1] * s) < 1.15; });
     for (let i = 0; i < (cep ? 260 : 1100); i++) { const f = r() * 2 * PI, q = 8 + Math.sqrt(r()) * 19, a = Math.sin(f) * q, b = Math.cos(f) * q; if (q < 13 && r() < 0.8) continue; if (!nerede(a, b)) continue; const yb = r() < 0.12; ot(Y("Ot"), G(a, b, 0.05), 0.12 + r() * (yb ? 0.16 : 0.34), r, yb ? R.yesil : R.kuru, cep ? 4 : 6); }
+    { const r = rasgele(77), KU = ["#b29a5c", "#a08648", "#8b7a44", "#c4ae74", "#6f6e3c"].map((c) => renk(c)); for (let i = 0; i < (cep ? 70 : 340); i++) { const f = r() * 2 * PI, q = 3.95 + r() ** 1.7 * 2.6, a = Math.sin(f) * q, b = Math.cos(f) * q; if (b > 0 && Math.abs(a) < 1.25) continue; ot(Y("Ot"), G(a, b, 0.0), 0.2 + r() * 0.34, r, KU, cep ? 4 : 5); } } // duvar dibinde kurumuş yüksek ot
     for (let i = 0; i < (cep ? 24 : 70); i++) { const a = -9 + r() * 18, b = 5 + r() * 11; if (!nerede(a, b)) continue; for (let j = 0; j < 3; j++) ot(Y("Ot"), G(a + r() * 0.3, b + r() * 0.3, 0.06), 0.08 + r() * 0.14, r, R.yesil, 4); } for (let i = 0; i < (cep ? 40 : 160); i++) { const a = -10 + r() * 20, b = -8 + r() * 23, p = P(a, b), s = 0.03 + r() * r() * 0.14; if (nerede(a, b)) S.kutu("bycTas", p, [Math.cos(i), Math.sin(i)], h0(...p) + 0.04, s * 1.4, s, s * 0.7, kar(sec(R.blok), 1.1), 0.85); }
   }
   o.yap = () => { aralikAc(S, o, (x, y) => Math.hypot(x, y) < 24); ayikla(S, o, (x, y) => Math.hypot(x, y) > 95); govde(); cevre(); icKur(S, o, T); };

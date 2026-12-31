@@ -5,6 +5,7 @@ import { rasgele, tuval } from "./dokular.js";
 import { sekizMalzeme } from "./sekiz-ortak.js";
 import { M, T1, ortakM } from "./bulut-d-ahlat-doku.js";
 import { orgu } from "./mem-u-zin-doku.js";
+import { karoDiz } from "./bulut-d-tas32.js";
 
 const G_ = (h, k = 1) => renk(h).map((v) => v * k);
 const ISI = (c) => [c[0] * 1.66, c[1] * 1.54, c[2] * 1.4]; // cephe kuzeyde, hep gölgede: gök mavisini dengeler
@@ -16,6 +17,7 @@ const sutunT = () => { const n = 512, [c, x] = tuval(n, n), r = rasgele(4502); x
 const perdeT = () => { const n = 512, [c, x] = tuval(n, n); x.fillStyle = "#c9cbc8"; x.fillRect(0, 0, n, n); for (let i = 0; i < 16; i++) { const X = (i * n) / 16, g = x.createLinearGradient(X, 0, X + n / 16, 0); g.addColorStop(0, "rgba(60,64,66,.6)"); g.addColorStop(0.5, "rgba(255,255,255,.35)"); g.addColorStop(1, "rgba(60,64,66,.6)"); x.fillStyle = g; x.fillRect(X, 0, n / 16 + 1, n); x.strokeStyle = "rgba(255,255,255,.8)"; x.lineWidth = 3; x.beginPath(); for (let y = 0; y <= n; y += 8) x[y ? "lineTo" : "moveTo"](X + n / 32 + (y / 8) % 2 * 7 - 3, y); x.stroke(); } return c; };
 // Kapı üstündeki yazı: fotoğrafta açıkça okunuyor
 const yaziT = () => { const w = 1024, h = 160, [c, x] = tuval(w, h); x.clearRect(0, 0, w, h); x.textAlign = "center"; x.textBaseline = "middle"; x.font = "700 104px Arial, 'Liberation Sans', sans-serif"; x.lineJoin = "round"; x.lineWidth = 16; x.strokeStyle = "#e9e6dc"; x.strokeText("BİLAL-İ HABEŞİ MESCİDİ", w / 2, h / 2 + 4, 980); x.fillStyle = "#a8894a"; x.fillText("BİLAL-İ HABEŞİ MESCİDİ", w / 2, h / 2 + 4, 980); return c; };
+export const KESME = karoDiz(4553, { sira: 11, en: [0.3, 0.75] });
 export const bqMalzeme = (cep) => sekizMalzeme("bq", cep, 4500, { guc: 0.6 }, () => ({
-  bqKesme: M(orgu(4503, { sira: 11, en: [0.3, 0.75], K: ["#d4c1ae", "#c9b5a1", "#dccbb8", "#cdb9a3", "#c2ae9a", "#d9c4ac", "#d2b8a0"], harc: "#b7a590", derz: 0.004, oyna: 0.014, gol: 0.25, leke: 0.9 })), bqParke: M(parkeT), bqSutun: M(sutunT), bqPerde: M(perdeT), bqYazi: T1(yaziT, { transparent: true, roughness: 0.6 }), bqCam: Mt({ color: 0xffffff, transparent: true, opacity: 0.34, roughness: 0.06, metalness: 0.2, depthWrite: false, side: 2 }), ...ortakM("bq", cep, 4510, "#d8c7b5", { renk: [70, 60, 52], ust: 0.35 })
+  bqKesme: M(orgu(4503, { sira: 11, en: [0.3, 0.75], diz: KESME, K: ["#d4c1ae", "#c9b5a1", "#dccbb8", "#cdb9a3", "#c2ae9a", "#d9c4ac", "#d2b8a0"], harc: "#b7a590", derz: 0.004, oyna: 0.014, gol: 0.25, leke: 0.9 })), bqParke: M(parkeT), bqSutun: M(sutunT), bqPerde: M(perdeT), bqYazi: T1(yaziT, { transparent: true, roughness: 0.6 }), bqCam: Mt({ color: 0xffffff, transparent: true, opacity: 0.34, roughness: 0.06, metalness: 0.2, depthWrite: false, side: 2 }), ...ortakM("bq", cep, 4510, "#d8c7b5", { renk: [70, 60, 52], ust: 0.35 })
 }));

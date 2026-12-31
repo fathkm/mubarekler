@@ -31,7 +31,7 @@ export function hzNuh(S) {
     sil: (b) => /Nuh/.test(b.ad || "") || (() => { const [p, q] = ab(...b.m); return p > -9 && p < 40 && q > -16 && q < 28; })(),
     dolu: [dort(-HW, HW, -HW, HW), dort(20.5, 38.5, 9.4, 28.2), dort(20.5, 25, 7.2, 10), dort(34, 38.5, 7.2, 10), dort(-9, 0.4, -15.9, -4.9), dort(0.4, 15, -15.9, -12.4), dort(10.6, 15, -12.4, -10.6), dort(-9.2, -8.7, -4.9, 21.8), dort(26, 33, 7.2, 9.5)],
     alan: [["tasDoseme", cok(AVLU)]], agac: [["cinar", ...P(-5.6, 6.2), 0.55], ["cinar", ...P(-7.2, 8.6), 0.6], ["cinar", ...P(-7, 12.4), 0.5]], yama: { m: C, y: 12 },
-    bakis: { u: [u[0] * 0.96 + v[0] * 0.28, u[1] * 0.96 + v[1] * 0.28], e: 0.1, d: 21 }, yayDar: [-15, 5], yuru: [...P(16, -1.5), ...P(4, -1)], engeller: [], icMalzeme: () => nhMalzeme(S.cep), icCanli: (Kk, sahne) => nhCanli(o, S, Kk, sahne)
+    bakis: { u: [u[0] * 0.96 + v[0] * 0.28, u[1] * 0.96 + v[1] * 0.28], e: 0.1, d: 18.5 }, yayDar: [-15, 5], yuru: [...P(16, -1.5), ...P(4, -1)], engeller: [], icMalzeme: () => nhMalzeme(S.cep), icCanli: (Kk, sahne) => nhCanli(o, S, Kk, sahne)
   };
   o.ziyaret = () => [
     { yol: [W(27, 2.2, 5), W(21, 1.2, 2.2)], bak: W(4, 0.3, 5.2), ad: "Hz. Nûh Türbesi", yazi: "Cizre'de Nûh aleyhisselâma nispet edilen makam. Kabrinin yeri kesin olarak bilinmez; burası rivayetlerden birine dayanan ziyaret yeridir. Külâhlı yapı ile cami aynı avluyu paylaşır." },
@@ -74,6 +74,7 @@ export function hzNuh(S) {
         const D = dortN(s > 0 ? 0.18 : -3.56, s > 0 ? 3.56 : -0.18, -1.2, 4.07); F.yuzey("nhCini", sekilN(D, kn && s > 0 ? [dortN(kn.x0, kn.x1, -1.19, kn.y)] : []), z, 1 / 0.84);
         if (kn && s > 0) { kusak(F, "nhKusak", 0.18, 0.18, kn.x0, 0.18, 0.36, z + 0.006); kusak(F, "nhKusak", kn.x1, 0.18, 3.56, 0.18, 0.36, z + 0.006); } else kusak(F, "nhKusak", s > 0 ? 0.18 : -3.56, 0.18, s > 0 ? 3.56 : -0.18, 0.18, 0.36, z + 0.006);
         kusak(F, "nhKusak", s > 0 ? 0.18 : -3.56, 4.25, s > 0 ? 3.56 : -0.18, 4.25, 0.37, z + 0.004); F.yuzey("nhDuz", sekilN([[Math.min(s * 0.18, s * 3.56), 4.06], [Math.max(s * 0.18, s * 3.56), 4.06], [Math.max(s * 0.18, s * 3.56), SIL + 0.02], [Math.min(s * 0.18, s * 3.56), SIL + 0.02]]), z - 0.002, 0.25, renk("#5a68a8"));
+        for (const x of [0.18, 3.56]) F.kutu("nhDuz", s * x, -0.5, -0.01, 0.045, HC + 0.4, 0.05, renk("#e9edf5")); for (const [a, b, y] of [[0.18, 3.56, 4.05], [0.18, 3.56, 4.43], ...(kn && s > 0 ? [[0.18, kn.x0, 0.37], [kn.x1, 3.56, 0.37]] : [[0.18, 3.56, 0.37]])]) F.kutu("nhDuz", (s * (a + b)) / 2, y, z + 0.012, b - a, 0.035, 0.05, renk("#e9edf5"));
         F.kutu("nhAhsap", s * 1.87, SIL - 0.03, z - 0.02, 3.4, 0.06, 0.2);
         // Köşe üçgeni: zincir, kuşak, ortada geometrik pano
         const U = [[3.56, KY - 0.06], [3.56, 6.9], [KX - 0.1, 6.9]], yon = (L) => { const M = L.map(([x, y]) => [s * x, y]); return s > 0 ? M : M.reverse(); }, T0 = yon(U), T1 = ofset(T0, -0.2), T2 = ofset(T0, -0.42); F.yuzey("nhDuz", sekilN(T0), z - 0.004, 1, renk("#3a4590"));

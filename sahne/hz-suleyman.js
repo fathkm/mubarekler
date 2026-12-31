@@ -40,10 +40,10 @@ export function hzSuleyman(S) {
     if (a > 1.6 && a < 24.2 && b > 3.3) { kat = g; return b > 17.6 ? false : Math.hypot(a - 17.4, b - 23.2) > 5.6; } if (a > -1.6 && a < 1.6 && b > 2.6 && b < 19.6) return false;
   };
   const o = {
-    g, K, ab, w, P, serbest, yer, get icKat() { return kat; }, T: (a, b) => K(a, b), merkez: K(20, 5), yari: 20, on: [-1, 0], tepe: 26, vakit: "ogle", duz: [60, 90], hedefKay: [1, 0.5], icMerkez: K(19.6, 3),
+    g, K, ab, w, P, serbest, yer, get icKat() { return kat; }, T: (a, b) => K(a, b), merkez: K(20, 5), yari: 20, on: [-1, 0], tepe: 9.5, vakit: "ogle", duz: [60, 90], hedefKay: [K(17, 5.4)[0] - K(20, 5)[0], K(17, 5.4)[1] - K(20, 5)[1]], icMerkez: K(19.6, 3),
     dolu: [dk(a0, a1, b0, b1), dk(24.7, 39.5, -4.9, 21.5), dk(-1.4, 1.6, 14.4, 19.4), dk(0.9, 1.5, 3.2, 14.4), dk(1.2, 14.5, 18.4, 20.2), dk(1.2, 11.2, 2.4, 3.2), dk(-8.5, 2.5, 19.6, 30.6), dk(12, 24, 18.4, 28)], engeller: [], sil: (b) => { const [a, q] = ab(...b.m); return a > -10 && a < 44 && q > -8 && q < 33; },
     alan: [["tasZ", dk(1.4, 24.5, 2.6, 18.6)], ["tasZ", dk(-9, 1, 2, 19)], ["cim", dk(3, 40, 24, 34)]], agac: [["cam", ...K(-11.5, 20.5), 1.1], ["cinar", ...K(10.5, 27.5), 0.6], ["cinar", ...K(46.5, 5), 0.7], ["servi", ...K(-12.5, 26), 0.8]],
-    yayDar: [-18, 5], bakis: { u: [-0.8, -0.6], e: 0.15, d: 31 }, yuru: [...K(8, 11), ...K(11.6, 7)],
+    yayDar: [-18, 5], bakis: { u: ((p, q) => { const l = Math.hypot(p[0] - q[0], p[1] - q[1]); return [(p[0] - q[0]) / l, (p[1] - q[1]) / l]; })(K(8, 13.6), K(17, 5.4)), e: 0.02, d: 14.5 }, yuru: [...K(8, 11), ...K(11.6, 7)],
     icMalzeme: () => { const M = dzMalzeme(cep); return Object.assign(M, (lv ||= { hsLevha: levhaDoku(1024, 680, levhaCiz) })); }, icCanli: (Z, sahne) => hsCanli(o, S, Z, sahne)
   };
   const wi = (a, b, h) => w(a, b, kt + h);
@@ -56,7 +56,7 @@ export function hzSuleyman(S) {
     { yol: [wi(20.4, 6.2, 1.64)], bak: wi(22.3, 2.2, 1.0), ad: "Oymalı taşlar", yazi: "Fotoğraflarda görülen kabir taşları çiçek ve yazı kabartmalarıyla süslüdür. Kabirlerin yerini ve sayısını fotoğraflardan çıkaramadık, modeldeki dizi temsilîdir." },
     { yol: [wi(16.3, 6.7, 1.64), w(16.25, 10.6, 1.75), w(10.4, 13.8, 1.9)], bak: w(27, 15.2, 6.6), ad: "Cami ve minare", yazi: "Yanındaki cami 1160 yılında Nisanoğlu Ebü'l-Kāsım Ali tarafından yaptırıldı. Türbe ve çeşme, 1631-1633 yıllarında Silahtar Murtaza Paşa zamanında eklendi." }
   ];
-  o.insan = () => [[...K(13.6, 7.0), g + kt - 0.05, K(17, 5), "dua", "hanim"], [...K(13.65, 8.0), g + kt - 0.05, K(17, 5.6), "dua", "amca"], [...K(9.4, 11.6), g, K(15, 6), "bagli", "genc"]];
+  o.insan = () => [[...K(13.6, 7.0), g + kt - 0.05, K(17, 5), "dua", "hanim"], [...K(13.65, 8.0), g + kt - 0.05, K(17, 5.6), "dua", "amca"], [...K(10.7, 7.2), g, K(15, 5), "bagli", "genc"]];
   o.yap = () => { turbe(); hsIc(S, o); hsCami(S, o, r); if (cep) return; for (let i = 0; i < 160; i++) { const p = K(3 + r() * 9, 21 + r() * 3); ot(Y("dzBitki"), [...p, g + 4.4], 0.2 + r() * 0.35, r, [renk("#4f6a2d"), renk("#6b8440")], 5); } };
 
   function turbe() {

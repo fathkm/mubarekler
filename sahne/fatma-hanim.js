@@ -24,7 +24,7 @@ export function fatmaHanim(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); kat = S.h(x, y); if (Math.abs(a - 3.45) < 0.4 && b > -9 && b < 14) return false; if (plat(a, b)) { kat = g; for (const p of [-A, 0, A]) if (Math.abs(a - p) < 0.45 && Math.abs(Math.abs(b) - C) < 0.45) return false; return !(Math.abs(a) < 1.35 && Math.abs(b) < 0.65); } },
     get icKat() { return kat; }, dolu: [dk(...PA, -PB, PB)], sil: (b) => Math.hypot(b.m[0] - O[0], b.m[1] - O[1]) < 4, alan: [["mezarlik", dk(-11, 3.3, -9, 9)], ["kaldirimZ", dk(3.6, 5.7, -16, 18)]], engeller: [],
     agac: [["cam", -4.6, 1.9, 0.92], ["cam", -2.2, 4.6, 1.0], ["cam", 0.9, 5.6, 1.05], ["cam", 2.0, 10.5, 1.1], ["cam", 1.6, 7.6, 0.95], ["cam", -9.2, -3.6, 0.95], ["cam", -8.6, 5.5, 1.05], ["cinar", -13, 1, 0.75], ["cinar", -12.5, -5, 0.6]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
-    yayDar: [-10, 10], bakis: { u: [K(0.56, -0.83)[0] - O[0], K(0.56, -0.83)[1] - O[1]], e: 0.1, d: 11.5 }, hedefKay: [0, 0], yuru: [...K(4.9, 9.5), ...K(4.7, 5.5)], icMalzeme: () => fhMalzeme(cep)
+    yayDar: [-10, 10], bakis: { u: [K(0.56, -0.83)[0] - O[0], K(0.56, -0.83)[1] - O[1]], e: 0.08, d: 10 }, hedefKay: [0, 0], yuru: [...K(4.9, 9.5), ...K(4.7, 5.5)], icMalzeme: () => fhMalzeme(cep)
   };
   o.ziyaret = () => [
     { yol: [w(6.6, -9.5, 2.1), w(4.3, -7.0, 1.35)], bak: w(-0.1, 0, 1.75), ad: "Fatma Hanım Türbesi", yazi: "Türbe Hacılar Ezanı Mezarlığı'nın yol kıyısındadır. Kitabesine göre burada Mimar Sinan'ın torunu Fatma Hanım yatar; vefatı 1573-74 yıllarına tarihlenir." },
@@ -43,14 +43,14 @@ export function fatmaHanim(S) {
   }
   function ayak(a, b) {
     const V = (x, y, h) => w(a + x, b + y, h), L = [[-0.02, dortgen(w0, w0, 0.012)], [0.14, dortgen(w0, w0, 0.012)], [0.24, dortgen(0.218, 0.218, 0.075)]]; for (let i = 1; i <= 5; i++) L.push([0.24 + (1.72 * i) / 5, dortgen(0.218 - 0.002 * i, 0.218 - 0.002 * i, 0.075)]); const f = r(); katman(Y("fhTas"), V, L, (j, h) => kar(sec(R.tas), (0.86 + 0.12 * Math.min(1, h / 0.6)) * (0.97 + 0.05 * Math.sin(h * 3 + f * 6))), { ust: false });
-    katman(Y("fhTas"), V, [[1.96, dortgen(0.215)], [1.98, dortgen(0.24)], [2.03, dortgen(0.243)], [2.045, dortgen(0.222)], [2.13, dortgen(0.228)], [2.2, dortgen(0.255)], [2.24, dortgen(0.262)], [2.25, dortgen(0.28)], [2.325, dortgen(0.283)]], kar(R.tas[2], 0.98)); katman(Y("fhKursun"), V, [[2.322, dortgen(0.29)], [2.345, dortgen(0.29)]], R.kursun);
+    katman(Y("fhTas"), V, [[1.96, dortgen(0.215)], [1.975, dortgen(0.255)], [2.03, dortgen(0.258)], [2.04, dortgen(0.216)], [2.13, dortgen(0.225)], [2.2, dortgen(0.262)], [2.24, dortgen(0.262)], [2.25, dortgen(0.28)], [2.325, dortgen(0.283)]], kar(R.tas[2], 0.98)); katman(Y("fhKursun"), V, [[2.322, dortgen(0.29)], [2.345, dortgen(0.29)]], R.kursun);
   }
   function ust() {
     const a = A + w0, b = C + w0, y0 = H1 + 0.1, uz_ = [1, -1].map((s) => ({ u0: s * A / 2 - 0.8, u1: s * A / 2 + 0.8, alt: 0, ust: kem(0.8, 0.8, y0, s * A / 2) })), ks = [{ u0: -1.27, u1: 1.27, alt: 0, ust: bur(y0) }], kot = [H1, H1 + 0.48, H1 + 0.95, H2], oz = { ust: 9, en: [0.8, 1.5], kirli: 0, iz: 0.2, ton: 1.16, kaba: 0.002 };
     for (const [p, q, del] of [[[-a, -b], [a, -b], uz_], [[a, -b], [a, b], ks], [[a, b], [-a, b], uz_], [[-a, b], [-a, -b], ks]]) {
       const M = DZ(p, q), l = M.l / 2, N = DZ(q, p), d2 = -2 * w0; orgu(M, kot, () => [-l, l], del, oz); orgu(N, kot, () => [-l + 2 * w0, l - 2 * w0], del, { ...oz, d0: 2 * w0, ton: 1.05, iz: 0 });
       for (const D of del) { const n = cep ? 18 : 30, E = [[D.u0, H1]]; for (let i = 0; i <= n; i++) { const t = -Math.cos((i / n) * PI), u = (D.u0 + D.u1) / 2 + (t * (D.u1 - D.u0)) / 2; E.push([u, D.ust(u + (i === n ? -1e-4 : i ? 0 : 1e-4))]); } if (del === ks) { const s = E.findIndex((e) => e[0] > -0.92), t = E.findIndex((e) => e[0] > 0.92); E.splice(t, 0, [0.919, y0 + 0.6], [0.921, y0 + 0.47]); E.splice(s, 0, [-0.921, y0 + 0.47], [-0.919, y0 + 0.6]); } E.push([D.u1, H1]);
-        yan("fhTas", M, E, 0, d2, (i) => kar(R.tas[i >> 3 & 3], 0.84)); cerc(M, E, [[0, 0, 0.8], [0, 0.022, 1.02], [0.2, 0.022, 1.02], [0.205, 0, 0.62]], (i) => kar(R.tas[((i + 3) >> 3) % 5], 1.0), "fhTas"); } }
+        yan("fhTas", M, E, 0, d2, (i) => kar(R.tas[i >> 3 & 3], 0.84)); cerc(M, E, [[0, 0, 0.6], [0, 0.03, 1.02], [0.05, 0.05, 1.06], [0.07, 0.025, 0.6], [0.2, 0.045, 1.04], [0.22, 0, 0.5]], (i) => kar(R.tas[((i + 3) >> 3) % 5], 1.0), "fhTas"); } }
     Y("fhTas").duz(dk(-a + 0.4, a - 0.4, -b + 0.4, b - 0.4), null, g + H2 - 0.22, kar(R.koyu[0], 0.8));
   }
   function cati() {

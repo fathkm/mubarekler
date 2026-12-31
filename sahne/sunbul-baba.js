@@ -9,6 +9,7 @@ import { cubuk } from "./hudayi.js";
 import { yum } from "./bursa-ortak.js";
 import { tasDuvar, ag, ot } from "./uc-kumbetler-orgu.js";
 import { kusakYol } from "./hudavend-hatun-oyma.js";
+import { molozKabart, molozYer } from "./bulut-d-moloz.js";
 import { mukGoz } from "./bulut-d-mukarnas.js";
 import { arac, PI2, T_ } from "./burmali-minare-ortak.js";
 import { kar, sivF, sivN, kemerTas, egik, kiremit, mahya } from "./ahmed-gazi-becin-ortak.js";
@@ -27,7 +28,7 @@ export function sunbulBaba(S) {
     dolu: [dk(Q.TA, Q.MA, 0, Q.TB), dk(Q.MA, Q.EA, -0.3, Q.MB), dk(-Q.PG, Q.EA, 5, Q.WB)], engeller: [], sil: (b) => Math.hypot(...b.m) < 4 || Math.hypot(b.m[0] + 8.9, b.m[1] - 0.3) < 3,
     alan: [["cim", dk(1.1, 8.4, -6.2, -0.3)], ["cim", dk(-13, -2, -6.2, -0.1)], ["kaldirimZ", dk(-13.4, 8.6, -8.4, -6.2)], ["cim", dk(-13.4, -2.4, Q.MB, 13.5)]],
     agac: [["cam", -14.2, -3.6, 0.42], ["cinar", -13.6, 9.5, 0.55], ["cinar", 9.5, 13.5, 0.5]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
-    yayDar: [-12, 9], bakis: { u: [K(-0.18, -0.98)[0] - O[0], K(-0.18, -0.98)[1] - O[1]], e: 0.13, d: 25.5 }, yuru: [...K(-0.2, -8.4), ...K(0, 0)], icMalzeme: () => sbMalzeme(cep)
+    yayDar: [-12, 9], bakis: { u: [K(-0.18, -0.98)[0] - O[0], K(-0.18, -0.98)[1] - O[1]], e: 0.07, d: 17 }, yuru: [...K(-0.2, -8.4), ...K(0, 0)], icMalzeme: () => sbMalzeme(cep)
   };
   o.ziyaret = () => [
     { yol: [w(-5.5, -15, 4.6), w(-2.6, -12.5, 2.8)], bak: w(-2, 0, 4.3), ad: "Sünbül Baba Zaviyesi", yazi: "Hacı Sünbül'ün 1292'de, Sultan II. Mesud devrinde yaptırdığı zaviyeden taçkapı, mescit ve türbe bölümü ayaktadır. Hacı Sünbül, vezir Muînüddin Pervâne'nin kızının âzatlısıydı." },
@@ -39,7 +40,8 @@ export function sunbulBaba(S) {
   o.insan = () => [[...K(3.4, -4.6), g, K(0, 0), "dua", "amca"], [...K(-6.5, -7.2), S.h(...K(-6.5, -7.2)), K(-10, 1), "bagli", "hanim"]];
   o.yap = () => { tacKapi(); mescit(); turbe(); ev(); arkaKanat(); bahce(); };
 
-  const moloz = (M, h0, H, delik = []) => { const l = M.l / 2; yuzN("sbMoloz", M, [[-l, h0], [l, h0], [l, H], [-l, H]], 0, 0.25, B, delik); }, dort = (x, h, e, b) => [[x - e / 2, h], [x + e / 2, h], [x + e / 2, h + b], [x - e / 2, h + b]];
+  const YER = molozYer(1296, 21, 29); let on1 = null;
+  const moloz = (M, h0, H, delik = []) => { const l = M.l / 2; yuzN("sbMoloz", M, [[-l, h0], [l, h0], [l, H], [-l, H]], 0, 0.25, B, delik); if (M === on1) molozKabart(Y("sbMoloz"), M, YER, [-l + 0.45, l - 0.05, Math.max(h0, -0.6), H], 0.25, B, r, { D: 0.058, bos: delik }); }, dort = (x, h, e, b) => [[x - e / 2, h], [x + e / 2, h], [x + e / 2, h + b], [x - e / 2, h + b]];
   const sacak = (M, H, k = 0) => cerc(M, [[-M.l / 2, H], [M.l / 2, H]], [[-0.02, 0, 0.7], [0.0, 0.05, 0.85], [0.07, 0.11, 1], [0.19, 0.13, 1.05], [0.2, -0.35, 0.95]], () => kar(sec(R.sacak), 0.95 + r() * 0.1), "sbSilme", { gonye: k });
   const kose = (M, s, h0, H, p = R.kesme) => { for (let j = 0, h = h0; h < H - 0.05; j++) { const b = Math.min(0.36 + (j % 3) * 0.05, H - h), e = (j % 2 ? 0.78 : 0.46) + r() * 0.1; kut("sbTas", M, s * (M.l / 2 - e / 2 + 0.005), h, e, b - 0.012, -0.02, 0.016, kar(sec(p), 0.92 + r() * 0.14)); h += b; } };
   // Demir parmaklıklı küçük pencere, düzensiz kesme taş söve
@@ -91,7 +93,7 @@ export function sunbulBaba(S) {
 
   function mescit() {
     const w0 = Q.MA, H = Q.MH, on = DZ([w0, 0], [-Q.PG, 0]), l = on.l / 2, ar = DZ([-Q.PG, Q.MB], [w0, Q.MB]), gn = DZ([w0, Q.MB], [w0, 0]), px = 0.26;
-    moloz(on, -1.2, H, [dort(px, 3.55, 0.92, 1.35)]); parmaklik(on, px, 3.55, 0.92, 1.35); kose(on, -1, -0.8, H); sacak(on, H); levha("sbPirinc", on, 0.5, 1.1, 1.7, 2.12, 0.03); kut("sbPirinc", on, 0.8, 1.68, 0.64, 0.46, 0, 0.025);
+    on1 = on; moloz(on, -1.2, H, [dort(px, 3.55, 0.92, 1.35)]); parmaklik(on, px, 3.55, 0.92, 1.35); kose(on, -1, -0.8, H); sacak(on, H); levha("sbPirinc", on, 0.5, 1.1, 1.7, 2.12, 0.03); kut("sbPirinc", on, 0.8, 1.68, 0.64, 0.46, 0, 0.025);
     const pg = [[2.15, 0.75, 0.5, 0.95], [1.2, 4.9, 0.4, 0.75]]; moloz(gn, -1.2, H, pg.map((p) => dort(...p))); for (const p of pg) parmaklik(gn, ...p); kose(gn, 1, -0.8, H); kose(gn, -1, -0.8, H); sacak(gn, H);
     // arka yüz: küçük kemerli kapı ve yıkılmış bölümden kalan kemer izi
     { const kx = -2.0, W = 0.44, L = [[kx - W, -0.05], ...sivN(W, 0.46, 1.35, 14, kx), [kx + W, -0.05]]; moloz(ar, -1.2, H, [L]); yan("sbTas", ar, L, 0, -0.5, kar(R.kesme[1], 0.72)); yuzN("sbKapi", ar, L, -0.45, 0.4, R.kahve); kemerTas(Y("sbTas"), ar, W, 0.46, 1.35, 0.3, 0.03, 11, () => kar(sec(R.kesme), 0.95 + r() * 0.12), { x: kx }); for (const s of [-1, 1]) for (let j = 0; j < 4; j++) kut("sbTas", ar, kx + s * (W + 0.15 + (j % 2) * 0.05), -0.05 + j * 0.35, 0.3 + (j % 2) * 0.1, 0.34, -0.03, 0.035, sec(R.kesme)); kose(ar, 1, -0.8, H); sacak(ar, H);

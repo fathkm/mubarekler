@@ -6,11 +6,13 @@ import { B, renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { yum } from "./bursa-ortak.js";
-import { tasDuvar, profil, duzM, ag, ot } from "./uc-kumbetler-orgu.js";
+import { tasDuvar as tasDuvarDuz, profil, duzM, ag, ot } from "./uc-kumbetler-orgu.js";
 import { takim } from "./tahir-zuhre-orgu.js";
 import { kusakYol } from "./hudavend-hatun-oyma.js";
 import { sivF, sivN } from "./ahmed-gazi-becin-ortak.js";
 import { stMalzeme, R, SR, KS } from "./nureddin-sentimur-doku.js";
+import { kabaOrgu } from "./bulut-d-tas32.js";
+const tasDuvar = kabaOrgu(tasDuvarDuz, 0.05, { T: 0.14 }); // taşlar tek tek taşar
 
 const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
 const K = 3.75, H = 4.4, AP = 3.64, KS1 = 6.62, TEP = 12.95, SK = AP * Math.tan(PI / 8), PH = 1.72; // üç fotoğraftan çözüldü: yarı en, gövde, kasnağın iç yarıçapı, kasnak üstü, tepe, sekizgen yarı kenarı, köşe pahının yüksekliği
@@ -21,7 +23,7 @@ export function nureddinSentimur(S) {
   const o = {
     C, g, W, serbest, T: (a, b) => [a, b], merkez: C, yari: 8, on: [1, 0], tepe: TEP, vakit: "sabah", duz: [12, 28], hedefKay: [0, 0], engeller: [], dolu: [Q(-K, K, -K, K)], sil: (b) => Math.hypot(b.m[0], b.m[1]) < 6,
     yer: (x, y, h) => { const d = Math.hypot(Math.max(0, Math.abs(x) - 9), Math.max(0, Math.abs(y) - 8)); return g + (h - g) * yum(0, 11, d); }, alan: [["cim", Q(-14, 16, -13, 12)]],
-    agac: [["cinar", -10.4, 7.6, 0.85], ["cinar", -11.6, -3, 0.75], ["cinar", 8.5, 10.2, 0.8], ["servi", 7.0, 3.6, 0.62], ["servi", 9.6, 6.8, 0.6], ["servi", -8.4, -8.8, 0.95]], bakis: { u: [0.86, -0.51], e: 0.07, d: 19 }, yuru: [15.5, -7.5, 5.0, -3.6], icMalzeme: () => stMalzeme(S.cep)
+    agac: [["cinar", -10.4, 7.6, 0.85], ["cinar", -11.6, -3, 0.75], ["cinar", 8.5, 10.2, 0.8], ["servi", 7.0, 3.6, 0.62], ["servi", 9.6, 6.8, 0.6], ["servi", -8.4, -8.8, 0.95]], bakis: { u: [0.86, -0.51], e: 0.05, d: 15.5 }, yuru: [15.5, -7.5, 5.0, -3.6], icMalzeme: () => stMalzeme(S.cep)
   };
   o.ziyaret = () => [
     { yol: [W(15.8, -9.6, 1.8), W(14.2, -8.4, 1.75)], bak: W(0, 0, 5.2), ad: "Nureddin bin Sentimur Türbesi", yazi: "Türbe Tokat'ta, Sivas Caddesi'nin kenarındadır. İlhanlılar devrinde, 1314'te vefat eden Emir Nureddin için yapılmıştır. Halk ona “Sivri Tekke” der." },

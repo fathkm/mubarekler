@@ -19,7 +19,7 @@ const K0 = -0.601, K1 = 0.608, KU = 1.896, S0 = -0.875, S1 = 0.875, SU = 2.151, 
 export function kasgari(S) {
   const X = eksen(S, C0, AZ, [9, 8], 0.03), { ab, W, P, g } = X, cep = !!S.cep, mer = P(0, -1.2);
   const o = sahneO(S, X, {
-    merkez: mer, yari: 4, tepe: 5.4, vakit: "ogle", icKat: g, icMalzeme: () => kgMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.22, e: 0.07, d: 9.6, dik: { s: -0.12, e: 0.1, d: 11 } }, yayDar: [-6, 4],
+    merkez: mer, yari: 4, tepe: 5.4, vakit: "ogle", icKat: g, icMalzeme: () => kgMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.22, e: 0.07, d: 7.6, dik: { s: -0.12, e: 0.1, d: 11 } }, yayDar: [-6, 4],
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > -E - 0.3 && a < E + 0.3 && b > -D - 0.3 && b < 0.35 ? false : undefined; },
     dolu: [X.pol([[-E, -D], [E, -D], [E, 0.05], [-E, 0.05]])], sil: () => false, alan: [["ot", X.pol([[-7, 6], [6, 6], [6, -8], [-7, -8]])]], agac: [], yuru: [...P(0.5, 5), ...P(-2, 4)]
   });
@@ -31,7 +31,7 @@ export function kasgari(S) {
   o.insan = () => []; duvarSil(S, (x, y) => { const [a, b] = ab(x, y); return a > -4 && a < 4 && b > -7 && b < 5; }); takimla(S, "kg", o, R.tas, R.harcK, 1760); const { r, T_: T } = o, { Y, pano, yanlar, kutu, sec } = T, uv = [0, 0, 1, 0, 1, 1, 0, 1];
 
   // Moloz taş: kenarı yuvarlanmış, yüzü bombeli düzensiz çokgen
-  const N = cep ? 8 : 14, tas = (M, [a0, a1, h0, h1], c) => { const cx = (a0 + a1) / 2, cy = (h0 + h1) / 2, w = (a1 - a0) / 2, h = (h1 - h0) / 2, fu = r() * 5, fv = r() * 5, f1 = r() * 6, f2 = r() * 6, q = Array.from({ length: N }, (_, i) => { const f = ((i + 0.5) / N) * 2 * PI, C = Math.cos(f), S_ = Math.sin(f), k = (Math.abs(C) ** 4.5 + Math.abs(S_) ** 4.5) ** (-1 / 4.5) * (0.97 + 0.045 * Math.sin(f * 2 + f1) + 0.04 * Math.sin(f * 3 + f2) + (r() - 0.5) * 0.06); return [C * k * w, S_ * k * h]; }), z = 0.007 + r() * 0.009, e = (r() - 0.5) * 0.012;
+  const N = cep ? 8 : 14, tas = (M, [a0, a1, h0, h1], c) => { const cx = (a0 + a1) / 2, cy = (h0 + h1) / 2, w = (a1 - a0) / 2, h = (h1 - h0) / 2, fu = r() * 5, fv = r() * 5, f1 = r() * 6, f2 = r() * 6, q = Array.from({ length: N }, (_, i) => { const f = ((i + 0.5) / N) * 2 * PI, C = Math.cos(f), S_ = Math.sin(f), k = (Math.abs(C) ** 4.5 + Math.abs(S_) ** 4.5) ** (-1 / 4.5) * (0.97 + 0.045 * Math.sin(f * 2 + f1) + 0.04 * Math.sin(f * 3 + f2) + (r() - 0.5) * 0.06); return [C * k * w, S_ * k * h]; }), z = 0.016 + r() * 0.03, e = (r() - 0.5) * 0.012;
     const H = [[1.01, -0.006], [0.97, 0.004], [0.86, z * 0.8], [0.5, z]], nk = (j, i) => { const [k, d] = H[j], p = q[i % N], n = j === 3 ? (((i * 7) % N) / N - 0.5) * 0.008 : 0; return [cx + p[0] * k, cy + p[1] * k, d + (d > 0.005 ? (p[0] / w) * e + n : 0)]; }, U = (p) => [(p[0] - cx) * 1.6 + fu, (p[1] - cy) * 1.6 + fv], YY = Y("Kaba");
     for (let j = 0; j < 3; j++) for (let i = 0; i < N; i++) { const p = [nk(j, i), nk(j, i + 1), nk(j + 1, i + 1), nk(j + 1, i)]; YY.dort(...p.map((v) => M(...v)), p.flatMap(U), kar(c, j === 0 ? 0.84 : j === 1 ? 0.97 : 1.02)); } const m = [cx, cy, z + 0.003]; for (let i = 0; i < N; i += 2) { const p = [nk(3, i), nk(3, i + 1), nk(3, (i + 2) % N), m]; YY.dort(...p.map((v) => M(...v)), p.flatMap(U), kar(c, 1.03)); } };
   // Sıra sıra moloz: atla(kutu) doğruysa taş konmaz

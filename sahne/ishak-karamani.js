@@ -29,7 +29,7 @@ export function ishakKaramani(S) {
   const X = eksen(S, C0, AZ, [6, 8], 0.0), { P, ab, W: V, g, hat, Q } = X, cep = !!S.cep, bol = (a, b) => a > -9 && a < 9 && b > -9.5 && b < 8, bz = (b) => GZ + (GZ * -0.45) * Math.max(0, Math.min(1, (b + 0.6) / 1.5));
   const zem = (a, b) => (a < 0.16 && b < 1.12 ? bz(b) : a < 0.16 ? Math.max(bz(b), -0.45) + 0.45 * Math.min(1, (b - 1.12) / 0.5) : b > 0 ? 0 : a < E ? GZ : -0.1);
   const o = sahneO(S, X, {
-    yari: 5.5, tepe: 3.4, vakit: "ogle", icMalzeme: () => ikMalzeme(cep), icKat: g, merkez: P(1.9, -1.0), hedefKay: [0, 0], bakisAyar: { u: 0.02, e: 0.1, d: 8.2, dik: { s: 0.02, e: 0.19, d: 9.6 } }, yayDar: [-4, 3], yama: { m: P(1, -1), y: 24 },
+    yari: 5.5, tepe: 3.4, vakit: "ogle", icMalzeme: () => ikMalzeme(cep), icKat: g, merkez: P(1.9, -1.0), hedefKay: [0, 0], bakisAyar: { u: -0.42, e: 0.06, d: 6.6, dik: { s: 0.02, e: 0.19, d: 9.6 } }, yayDar: [-4, 3], yama: { m: P(1, -1), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -9 - a, a - 9), Math.max(0, b - 8, -9.5 - b)), t = Math.min(1, d / 7), k = GZ - 0.35; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.4 && a < E + 0.4 && b < 0.35 && b > -D - 0.4) return false; if (a < -2.6 && b < -5 && b > -14) return false; return bol(a, b) ? true : undefined; },
     dolu: [[P(0, 0), P(E, 0), P(E, -D), P(0, -D)], [P(-9, -5.3), P(-2.9, -5.3), P(-2.9, -13), P(-9, -13)]], sil: (q) => { const [a, b] = ab(...q.m); return a > -14 && a < 9 && b < 9 && b > -13; },

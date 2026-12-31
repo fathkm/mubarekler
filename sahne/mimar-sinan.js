@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { renk, B, ccw, ofset, cepheYap } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
+import { halkaSebeke, demirYol } from "./bulut-d-tas32.js";
 import { yum, yuz, sekilN, dortN, kemerN, cokTorna } from "./bursa-ortak.js";
 import { profil, ag } from "./uc-kumbetler-orgu.js";
 import { msMalzeme } from "./mimar-sinan-doku.js";
@@ -56,6 +57,10 @@ export function mimarSinan(S) {
   // Mermer şebekeli pencere
   function sebeke(F, x, w, y, h, ad) {
     cerceve(F, x - w / 2 - 0.13, x + w / 2 + 0.13, y - 0.13, y + h + 0.13, [[0, 0.045, 0.05], [0.045, 0.085, 0.022]]); F.kutu("msDuz", x, y - 0.17, 0.03, w + 0.34, 0.045, 0.1, AC); F.kutu("msKufeki", x, y + h + 0.13, 0.03, w + 0.38, 0.05, 0.14, kar(ESKI, 0.55)); F.kutu("msKufeki", x, y - 0.185, 0.02, w + 0.34, 0.02, 0.06, kar(ESKI, 0.45)); F.kutu("msKufeki", x, y + h + 0.18, 0.045, w + 0.44, 0.05, 0.17, kar(ESKI, 0.66));
+    if (ad === "msHalka") { // iç içe geçen halkalar: orta sıra ve yarım kaydırılmış iki yan sıra
+      const p = h * 0.3205, R = w * 0.484, L = []; for (let j = -1; j < 5; j++) { L.push([x, y + h - p * (0.5 + j), R]); for (const s of [-1, 1]) L.push([x + (s * w) / 2, y + h - p * (1 + j), R]); }
+      halkaSebeke(S, "msDuz", (a, b, d = 0) => F.V(a, b, d - 0.075), [x - w / 2, x + w / 2, y, y + h], L, { e: w * 0.044, der: 0.085, c: AC, n: 44 }); cerceve(F, x - w / 2, x + w / 2, y, y + h, [[0, 0.03, -0.09]]); return;
+    }
     const K = cep ? 3 : 5; for (let i = 0; i < K; i++) F.dik(ad, x - w / 2, x + w / 2, y, y + h, -0.09 - i * 0.018, [0, 0, 1, 1], i ? kar(AC, i === K - 1 ? 0.85 : 0.62) : AC); cerceve(F, x - w / 2, x + w / 2, y, y + h, [[0, 0.035, -0.17]]);
   }
   // Kir ve yağmur izi: pencere boşluklarını atlayarak duvar yüzüne serilir
@@ -92,6 +97,12 @@ export function mimarSinan(S) {
   }
 
   /* ================= Sebil ================= */
+  // Sebilin dökme demir kafesi: ikişer ikişer yaylanan çubuklar, ortada baklava sırası, altta halkalı kıvrımlar ve küçük ayaklar
+  function kafes3(F, pw, pa, pb) {
+    const c = renk("#77857d"), N = (a, b, d = 0) => F.V(a, b, d - 0.085), n = 4, p = (2 * pw - 0.02) / n, H = pb - pa, ym = pa + H * 0.56, yr = pa + H * 0.14, yl = pa + H * 0.24, yt = pb - 0.05, K = cep ? 4 : 8, yol = (L, r = 0.0075) => demirYol(S, "msDemir", N, L, r, c), yay = (x, s, a, b, g0, g1) => Array.from({ length: K + 1 }, (_, i) => { const t = i / K; return [x + s * (g0 + (g1 - g0) * Math.sin(Math.PI * (0.08 + 0.84 * t)) ** 1.3 + 0.012 * Math.sin(t * Math.PI * 2)), a + (b - a) * t]; });
+    for (let i = 0; i < n; i++) { const x = -pw + 0.01 + (i + 0.5) * p, u = p * 0.42; for (const s of [-1, 1]) { yol(yay(x, s, ym + 0.055, yt, 0.004, u * 0.82)); yol(yay(x, s, yl, ym - 0.055, 0.006, u * 0.82)); yol([[x, ym + 0.055], [x + s * u * 0.62, ym + 0.02], [x + s * p * 0.5, ym]], 0.009); yol([[x, ym - 0.055], [x + s * u * 0.62, ym - 0.02], [x + s * p * 0.5, ym]], 0.009); yol([[x + s * u * 0.7, yl + 0.02], [x + s * u * 0.95, yl - 0.02], [x + s * u * 0.5, yr + 0.05], [x + s * u * 0.12, yr + 0.02]], 0.008); if (!cep) { yol(Array.from({ length: 6 }, (_, k) => { const t = (k / 5) * Math.PI; return [x + s * (0.5 - 0.42 * Math.sin(t)) * p, yr - 0.012 - 0.05 * (1 - Math.cos(t)) * 0.5]; }), 0.007); yol([[x, ym + 0.055], [x + s * 0.016, ym + 0.085], [x + s * 0.026, ym + 0.078]], 0.006); yol([[x, ym - 0.055], [x + s * 0.016, ym - 0.085], [x + s * 0.026, ym - 0.078]], 0.006); } } if (i) S.torna("msDemir", N(x - p / 2, 0).slice(0, 2), [[0.012, Z + pa], [0.014, Z + pa + 0.03], [0.007, Z + pa + 0.05], [0.013, Z + pa + 0.08], [0.007, Z + yr - 0.02], [0.012, Z + yr]], cep ? 4 : 7, c); }
+    F.kutu("msDemir", 0, yr - 0.008, -0.085, 2 * pw, 0.018, 0.016, c); F.kutu("msDemir", 0, yt, -0.085, 2 * pw, 0.014, 0.014, c); for (const s of [-1, 1]) F.kutu("msDemir", s * (pw - 0.012), pa, -0.085, 0.014, H, 0.014, c);
+  }
   function sebil() {
     const A = (ap, h) => [ap / C8, Z + h], T = (ad, L, c = AC) => cokTorna(S, ad, C, L.map(([a, h]) => A(a, h)), 8, TH0 + Math.PI / 8, c), dip = Math.min(...sek8(2.4).map((q) => S.h(...q))) - Z - 0.5;
     // Üç basamak ve kurnaların oturduğu taban
@@ -108,7 +119,7 @@ export function mimarSinan(S) {
       if (!ic) { S.b("msDuz").geo(new THREE.CylinderGeometry(0.04, 0.045, 0.02, 12), F.mat(0, 1.3, D0 - 0.035).multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2)), GRI, 1); cubuk(S, "msPirinc", F.V(0, 1.3, D0 - 0.03), F.V(0, 1.3, D0 + 0.03), 0.01, renk("#8a7648"), 6); cubuk(S, "msPirinc", F.V(0, 1.3, D0 + 0.03), F.V(0, 1.265, D0 + 0.04), 0.009, renk("#8a7648"), 6); }
       // Pencere katı
       const y0 = 2.09, y1 = 3.56, pw = 0.315, pa = 2.13, pb = 3.35; F.sek("msDuz", sekilN([[-l, y0], [l, y0], [l, y1], [-l, y1]], [dortN(-pw, pw, pa, pb).reverse()]), -0.2, 0.2, AC); cerceve(F, -pw - 0.13, pw + 0.13, pa - 0.03, pb + 0.14, [[0, 0.03, 0.035], [0.03, 0.03, 0.018]]); for (const e of [-1, 1]) F.kutu("msDuz", e * (l - 0.035), y0, 0.012, 0.055, y1 - y0, 0.035, AC); kirle(F, -l, l, y0, y1, 0.042, [{ x: 0, w: 2 * pw + 0.02, y: pa, h: pb - pa + 0.01 }], ky, "msKir2", 3);
-      if (i === 0) F.kutu("msYesil", 0, 0.9, 0.05, 0.72, 1.95, 0.07, renk("#2f6a55")); else { F.dik("msKafes", -pw, pw, pa, pb, -0.13); F.dik("msKafes", -pw, pw, pa, pb, -0.14); for (const X of [-pw + 0.035, 0, pw - 0.035]) F.kutu("msAhsap", X, pa, -0.19, 0.06, pb - pa, 0.04, renk("#9a8a7c")); for (const Y of [pa, pa + 0.55, pb - 0.06]) F.kutu("msAhsap", 0, Y, -0.19, 2 * pw, 0.06, 0.04, renk("#9a8a7c")); F.dik("msCam", -pw, pw, pa, pb, -0.215); }
+      if (i === 0) F.kutu("msYesil", 0, 0.9, 0.05, 0.72, 1.95, 0.07, renk("#2f6a55")); else { kafes3(F, pw, pa, pb); for (const X of [-pw + 0.035, 0, pw - 0.035]) F.kutu("msAhsap", X, pa, -0.19, 0.06, pb - pa, 0.04, renk("#c98a55")); for (const Y of [pa, pa + 0.55, pb - 0.06]) F.kutu("msAhsap", 0, Y, -0.19, 2 * pw, 0.06, 0.04, renk("#c98a55")); F.dik("msCam", -pw, pw, pa, pb, -0.215); }
       // Üst pano, saçak altında dışa kavislenen dilim sırası
       F.sek("msDuz", sekilN(dortN(-l, l, y1, 4.4)), -0.12, 0.12, AC); cerceve(F, -l + 0.07, l - 0.07, 3.65, 4.06, [[0, 0.025, 0.03], [0.025, 0.02, 0.015], [0.07, 0.014, 0.014]]); F.dik("msKir2", -l, l, 3.6, 4.1, 0.032, [ky, 0.2, ky + 0.35, 0.8]);
       { const n = 11, m = cep ? 3 : 5, k = cep ? 3 : 5; for (let q = 0; q < n; q++) ag(S.b("msDuz"), (a, b) => { const t = b / k, x = (q + a / m) / n, d = 0.018 + 0.13 * t ** 2.4 + 0.028 * Math.sin((a / m) * Math.PI) ** 0.6; return F.V((-1 + 2 * x) * (l + d * 0.414), 4.11 + 0.24 * t, d); }, m, k, (a) => kar(GRI, a === 0 || a === m ? 0.55 : 0.98), (a, b) => [(q + a / m) / 40, b / 60]); }

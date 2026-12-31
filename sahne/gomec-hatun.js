@@ -34,7 +34,7 @@ export function gomecHatun(S) {
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 9,
     alan: [["mezarlik", Q(-19, 18, -9, 22)], ["cim", Q(-15, 15, -14, 18)], ["toprak", Q(-14.5, -5, -13.5, 9.5)], ["toprak", Q(5, 14.5, -13.5, 9.5)], ["asfalt", yol], ["kaldirimZ", Q(-6.4, 6.4, -7.0, BN + 1)], ["kaldirimZ", Q(-3.4, 3.4, BN + 1, BN + 3.1)], ["kaldirimZ", Q(-1.1, 1.1, BN + 3.1, 19)]],
     agac: [["cam", ...P(9.4, 6.4), 0.62], ["cinar", ...P(-21, 5), 0.8], ["cinar", ...P(15, 13), 0.85], ["cinar", ...P(-15, -21), 0.9], ["cinar", ...P(17, -14), 0.95]],
-    vakit: "ogle", bakis: { u: [e[0] * -0.72 + n[0] * 0.7, e[1] * -0.72 + n[1] * 0.7], e: 0.2, d: 25 }, yuru: [...P(-3, 12), ...P(0, 4)], engeller: [], icMalzeme: () => ghMalzeme(S.cep)
+    vakit: "ogle", bakis: { u: [e[0] * -0.72 + n[0] * 0.7, e[1] * -0.72 + n[1] * 0.7], e: 0.13, d: 22 }, yuru: [...P(-3, 12), ...P(0, 4)], engeller: [], icMalzeme: () => ghMalzeme(S.cep)
   };
   o.ziyaret = () => [
     { yol: [W(-13.5, 14.5, 3.6), W(-8.5, 13.2, 2.0)], bak: W(0.5, 3, 5.6), ad: "Gömeç Hatun Türbesi", yazi: "Selçuklu sultanı IV. Kılıcarslan'ın hanımı ve III. Gıyâseddin Keyhusrev'in annesi Gömeç Hatun'un türbesi. Eyvan biçimli Selçuklu türbelerinin en büyüğüdür. Kitâbesi yoktur; 13. yüzyılın sonlarına tarihlenir." },
@@ -53,10 +53,10 @@ export function gomecHatun(S) {
   // Tuğla: her tuğla ayrı parça; telefonda aynı sıraları taşıyan kaplama
   function tugla(M, H0, H1, U, { delik = [], L = TUG, dz = DZ, renkF = () => 1, en = L === TUG ? [0.17, 0.25] : [0.2, 0.3] } = {}) {
     if (cep) { const s = []; for (let h = H0; h < H1 - 0.01; h += 0.5) s.push(h); s.push(H1); tasDuvar(S.b("ghTugla"), M, s, U, { r: () => 0.5, en: [0.8, 0.8], g: 0, gu: 0, dd: 0.02, delik, renk: (j, z, u, h) => { const k = renkF(u, h), c = L === TUG ? B : [1.12, 1.18, 1.28]; return kar(c, k); } }); return; }
-    tasDuvar(S.b("ghTugla"), M, sira(H0, H1), U, { r, en, g: 0.0115, gu: 0.007, dd: 0.017, delik, derz: dz, kal: () => (r() - 0.5) * 0.013, renk: (j, z, u, h) => { const c = L[z() < 0.86 ? (z() * (L.length - 2)) | 0 : L.length - 1 - ((z() * 2) | 0)]; return kar(c, (L === TUG ? 0.9 + z() * 0.18 : 0.96 + z() * 0.1) * renkF(u, h)); } });
+    tasDuvar(S.b("ghTugla"), M, sira(H0, H1), U, { r, en, g: 0.0125, gu: 0.008, dd: 0.032, delik, derz: dz, kal: () => (r() - 0.5) * 0.028, renk: (j, z, u, h) => { const c = L[z() < 0.86 ? (z() * (L.length - 2)) | 0 : L.length - 1 - ((z() * 2) | 0)]; return kar(c, (L === TUG ? 0.9 + z() * 0.18 : 0.96 + z() * 0.1) * renkF(u, h)); } });
   }
   const tasH = [-0.7, 0, 0.36, 0.72, 1.06, 1.4, 1.74, 2.08, HT], tasRenk = (j, z) => kar(TAS[(z() * 7) | 0], 0.86 + z() * 0.24);
-  const kesme = (M, U, { delik = [], H = tasH } = {}) => tasDuvar(S.b("ghTas"), M, H, U, { r, en: [0.55, 1.05], g: 0.004, gu: 0.004, dd: 0.012, delik, derz: renk("#8e7a68"), kal: () => (r() - 0.5) * 0.008, renk: tasRenk });
+  const kesme = (M, U, { delik = [], H = tasH } = {}) => tasDuvar(S.b("ghTas"), M, H, U, { r, en: [0.55, 1.05], g: 0.008, gu: 0.007, dd: 0.026, delik, derz: renk("#8e7a68"), kal: () => (r() - 0.5) * 0.008, renk: tasRenk });
   // Dikine dizilmiş tuğla kuşak
   const dikine = (M, h0, h1, u0, u1, d = 0.045, L = ICT) => tasDuvar(S.b("ghParca"), (u, h, z = 0) => M(u, h, z + d), [h0, h1], () => [u0, u1], { r, en: [0.062, 0.085], g: 0.004, gu: 0.007, dd: 0.045, derz: IDZ, renk: () => kar(L[(r() * L.length) | 0], 0.75 + r() * 0.3) });
   // Yol boyunca çapraz dizili testere dişli tuğla sırası
@@ -96,7 +96,7 @@ export function gomecHatun(S) {
   /* ================= Kuzey cephesi ================= */
   const kemO = (k = 0, m = 40) => kemerN(JW + k, HA + k, ZS, m), YK = (k, alt) => [[-JW - k, alt], ...kemO(k), [JW + k, alt]];
   function cephe() {
-    const F = F_([KA, BN], [-KA, BN]), M = F.V, X1 = 4.35, X2 = 4.1, X3 = 4.0, X4 = 3.2, T1 = 11.55, T2 = 11.33, T3 = 11.25, T4 = 10.45, D4 = -0.28, SV = SIVA;
+    const F = F_([KA, BN], [-KA, BN]), M = F.V, X1 = 4.35, X2 = 4.1, X3 = 4.0, X4 = 3.2, T1 = 11.55, T2 = 11.33, T3 = 11.25, T4 = 10.45, D4 = -0.42, SV = SIVA;
     // Taş altlık
     for (const s of [-1, 1]) kesme(M, () => (s > 0 ? [JW, KA] : [-KA, -JW])); kesme(M, () => [-JW, JW], { H: [-0.7, 0, 0.36, 0.72, 1.06, FL - 0.04] });
     // Dış tuğla çerçeve

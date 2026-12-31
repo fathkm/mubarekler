@@ -14,6 +14,8 @@ const D = PI / 180;
 const A = { R: 3.85, AB: 3.98, AA: 4.5, BH: 0.42, KH: 2.75, N: 16, KOR: 6.35, KUL: 4.95, SR: 4.12, RI: 3.05, FI: -0.3 }, B = { R: 4.35, AB: 4.49, AA: 5.0, BH: 0.5, KH: 2.8, N: 12, KOR: 6.85, KUL: 5.6, SR: 4.66 };
 const LA = [[2.2, 0.64], [2.72, 0.53], [3.2, 0.32], [3.86, 0]], LB = [[2.5, 0.57], [2.84, 0.5], [3.16, 0.37], [3.46, 0.2], [3.86, 0]];
 
+// Fotoğraftaki derin gölgeli silme: iki yanında oyuk iz, ortada yüksek kaval
+const RLg = (m = 1) => [[-0.03, 0.004, 0.3], [0, 0.004, 0.42], [0.006, 0.05, 0.62], [0.02, 0.062, 1.14], [0.038, 0.05, 1], [0.044, 0.004, 0.5], [0.072, 0.004, 0.3]].map(([e, d, t]) => [e * m, d * (0.55 + 0.45 * m), t]);
 export const AC_ODAK = { "bugatay-aka-ve-sirin-hatun": true };
 
 export function ahlatCifte(S, dogu) {
@@ -26,8 +28,8 @@ export function ahlatCifte(S, dogu) {
     const p = kol(T, MT, A, x, y), q = p === undefined ? kol(K, MK, B, x, y) : p; if (q !== undefined) return q; for (const i of [0, 1, 3, 4, 5]) if (yolda(x, y, i)) return false; return undefined;
   };
   const o = {
-    merkez: [C[0] + 9.6, C[1] + 1.4], yari: 15, on: [0, 1], serbest, T: P, P, W, get icKat() { return kat; }, icMerkez: C, tepe: A.KOR + A.KUL - T.H0, vakit: "sabah", duz: [34, 62], hedefKay: [0, 0], dolu: [Q(-A.AA, A.AA, -A.AA, MT.b1), K.Q(-B.AA, B.AA, -B.AA, MK.b1)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7 || Math.hypot(b.m[0] - CB[0], b.m[1] - CB[1]) < 7,
-    alan: [["#a8904f", [...YD].reverse()]], agac: [["cinar", 38, -8, 0.7], ["cinar", 34, 22, 0.75], ["cinar", 40, 6, 0.7]], yayDar: [-20, 7], bakis: { u: [Math.sin(24 * D), Math.cos(24 * D)], e: 0.08, d: 41 }, yuru: [...P(0, 22), ...P(0, 8)],
+    merkez: [C[0] + 9.6, C[1] + 1.4], yari: 15, on: [0, 1], serbest, T: P, P, W, get icKat() { return kat; }, icMerkez: C, tepe: A.KOR + A.KUL - T.H0, vakit: dogu ? "sabah" : "ogle", duz: [34, 62], hedefKay: [-4, -0.5], dolu: [Q(-A.AA, A.AA, -A.AA, MT.b1), K.Q(-B.AA, B.AA, -B.AA, MK.b1)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7 || Math.hypot(b.m[0] - CB[0], b.m[1] - CB[1]) < 7,
+    alan: [["#a8904f", [...YD].reverse()]], agac: [["cinar", 38, -8, 0.7], ["cinar", 34, 22, 0.75], ["cinar", 40, 6, 0.7]], yayDar: [-20, 7], bakis: { u: [Math.sin(-27 * D), Math.cos(-27 * D)], e: 0.05, d: 30 }, yuru: [...P(0, 22), ...P(0, 8)],
     icMalzeme: () => ahlatMalzeme(cep, true), icCanli: (Z, sahne) => canli(Z, sahne)
   };
   const GK = K.G, WK = K.W;
@@ -42,7 +44,7 @@ export function ahlatCifte(S, dogu) {
     { yol: [ye([29.5, 13]), ye([31, 1]), ye([24.5, -9.5])], bak: GK(0, -4.4, 3.4), ad: "Güney yüzü", yazi: "Pencerelerin ve kapının nişleri mukarnaslıdır, çevrelerini geometrik geçmeler dolanır. Külahı kemer uçlu taş dilimler örter." }
   ];
   if (dogu) { // aynı yapı, doğudaki kümbet ortada
-    const hepsi = o.ziyaret; Object.assign(o, { merkez: CB, yari: 9, tepe: B.KOR + B.KUL - K.H0, yayDar: [-12, 16], bakis: { u: [Math.sin(-12 * D), Math.cos(-12 * D)], e: 0.08, d: 25 }, yuru: [...K.P(-1, 22), ...K.P(0, 8.6)] });
+    const hepsi = o.ziyaret; Object.assign(o, { merkez: CB, yari: 9, tepe: B.KOR + B.KUL - K.H0, yayDar: [-12, 16], hedefKay: [0, 0], bakis: { u: [Math.sin(24 * D), Math.cos(24 * D)], e: 0.05, d: 20 }, yuru: [...K.P(-1, 22), ...K.P(0, 8.6)] });
     o.ziyaret = () => { const h = hepsi(); return [h[0], h[5], h[6]]; };
   }
   o.insan = () => [[...P(2.6, 10.8), S.h(...P(2.6, 10.8)), P(0, 4), "dua", "hanim"], [...K.P(-3, 11), S.h(...K.P(-3, 11)), K.P(0, 4), "bagli", cep ? "ceketli" : "amca"]];
@@ -50,12 +52,12 @@ export function ahlatCifte(S, dogu) {
 
   const altKat = (Z, X, mz0, M) => { const mz = [[1, -0.2], [2, 0], [3, 0]].map(([k, u]) => Z.mazgal(k, u, Z.H0 + mz0, 0.13, 0.42)), kp = Z.mezarKapi(1, X.AA * 0.56, 0.4, 0.85); Z.kaide({ 1: [mz[0].del, kp.del], 2: [mz[1].del], 3: [mz[2].del] }); mz.forEach((m) => Z.mazgalYap(m, PN.gul)); Z.mezarKapiYap(kp); Z.merdiven(M); { const x = X.AA + 0.3, e = M.y + M.n * M.e + 0.05; Z.etek({ 0: [[-x, -e], ...(e < x ? [[e, x]] : [])].filter(([a, b]) => b - a > 0.2), 1: [[-0.9, x]], 2: [[-x, x]], 3: [[-x, x]] }); }
     const x1 = X.AA + 2, y0 = 1.1, y1 = X.AA + 0.35, w = { H: 0.62, en: 0.4, kapak: 0.1 }; Z.duvarci(Z.P(X.AA - 0.1, y0), Z.P(x1, y0), w); Z.duvarci(Z.P(x1, y0 - 0.2), Z.P(x1, y1 + 0.2), w); Z.duvarci(Z.P(x1, y1), Z.P(M.y + M.n * M.e + 0.1, y1), w); };
-  const kapali = (Z, M, x0, x1, h0, h1, m, c) => profil(Z.Y("Duz"), M, [[x1, h0], [x1, h1], [x0, h1], [x0, h0]], RLk(m), c, { kapali: true });
+  const kapali = (Z, M, x0, x1, h0, h1, m, c) => profil(Z.Y("Duz"), M, [[x1, h0], [x1, h1], [x0, h1], [x0, h0]], RLg(m), c, { kapali: true });
 
   /* ================= Hüseyin Timur ve Esen Tekin ================= */
   function timur() {
     altKat(T, A, 0.75, MT); T.kusakN({ sr: SK.hasir, kapi: 0.6, ip: false, boy: 0.27 });
-    const L4 = (PI * A.R) / 4, ZB = 4.86, dl = { u0: -LA[0][1], u1: LA[0][1], alt: -1, ust: nisCizgi(LA) }; for (let k = 0; k < 4; k++) { const az = (k * PI) / 2, M = T.YM(az), sm = (x, y, m) => T.silme(M, x, y, m, 0.06); T.govde(az, L4, 0, ZB, [dl], { k, s: 0.36, en: [0.34, 0.7] });
+    const L4 = (PI * A.R) / 4, ZB = 4.86, dl = { u0: -LA[0][1], u1: LA[0][1], alt: -1, ust: nisCizgi(LA) }; for (let k = 0; k < 4; k++) { const az = (k * PI) / 2, M = T.YM(az), sm = (x, y, m) => profil(T.Y("Duz"), M, [[x, 0.06], [x, y], [-x, y], [-x, 0.06]], RLg(m), T.oyu(x, y)); T.govde(az, L4, 0, ZB, [dl], { k, s: 0.36, en: [0.34, 0.7] });
       T.nis(M, { L: LA, SY: [3, 2, 1], p: k ? { w: 0.5, y: 0.02, u: 1.56 } : { w: 0.46, y: -A.BH, u: 1.56 }, alt: k ? 0 : -A.BH, kapi: k ? null : "ahsapAcik", ahsap: k ? undefined : [0.16, 0.075, 0.045], ND: -0.46, yazi: { h: 1.62, en: 0.36, ad: "Kusak", sr: SK.geo }, sutun: false }); if (!k) T.yanlar("atTas", M, [[0.457, -A.BH], [0.457, 1.56], [-0.457, 1.56], [-0.457, -A.BH]], -0.46, -0.91, [0.36, 0.33, 0.29]);
       T.cerceve(M, 1.18, 4.5, 0.32, "Serit", SR.yildiz, 0.06); sm(1.33, 4.72, 1.5); sm(1.24, 4.62, 1); sm(0.86, 4.17, 0.8); T.sivri(M, 0.76, 1.05, 2.95, 1.9, 0.9);
       // iki yanda silmeli düz panolar, ortalarında yıldızlı şerit
@@ -78,11 +80,11 @@ export function ahlatCifte(S, dogu) {
   /* ================= Buğatay Aka ve Şîrin Hatun ================= */
   function bugatay() {
     altKat(K, B, 0.8, MK); K.kusakN({ sr: SK.hasir, kapi: 0.62, boy: 0.38 });
-    const L4 = (PI * B.R) / 4, ZB = 5.02, dl = { u0: -LB[0][1], u1: LB[0][1], alt: -1, ust: nisCizgi(LB) }, t = K.R.tas[2]; for (let k = 0; k < 4; k++) { const az = (k * PI) / 2, M = K.YM(az), sm = (x, y, m) => K.silme(M, x, y, m, 0.05); K.govde(az, L4, 0, ZB, [dl], { k: k + 4, s: 0.38, en: [0.36, 0.72] });
+    const L4 = (PI * B.R) / 4, ZB = 5.02, dl = { u0: -LB[0][1], u1: LB[0][1], alt: -1, ust: nisCizgi(LB) }, t = K.R.tas[2]; for (let k = 0; k < 4; k++) { const az = (k * PI) / 2, M = K.YM(az), sm = (x, y, m) => profil(K.Y("Duz"), M, [[x, 0.05], [x, y], [-x, y], [-x, 0.05]], RLg(m), K.oyu(x, y)); K.govde(az, L4, 0, ZB, [dl], { k: k + 4, s: 0.38, en: [0.36, 0.72] });
       K.nis(M, { L: LB, SY: [4, 3, 2, 1], p: k ? { w: 0.46, y: 0.02, u: 1.72 } : { w: 0.45, y: -B.BH, u: 1.6 }, alt: k ? 0 : -B.BH, kapi: k ? null : "ahsap", ahsap: [0.14, 0.08, 0.055], ND: -0.48, yazi: { h: 1.86, en: 0.44, ad: "Serit", sr: SR.yildiz } });
       K.cerceve(M, 1.02, 4.62, 0.3, "Serit", SR.rumi, 0.05); sm(1.16, 4.8, 1.3); sm(1.07, 4.69, 0.9); sm(0.72, 4.3, 0.8); K.sivri(M, 0.66, 0.95, 3.1, 1.9, 0.9); K.gulce(M, 0, 4.17, 0.1, PN.gul, K.oyu(k, 1));
       const N = K.YM(az + PI / 4), c = K.oyu(k, 2); kusakYol(K.Y("Serit"), N, [[0.1, 0.1], [0.1, ZB]], 0.2, 0.018, SR.yildiz, KS, K.oyu, { s0: k * 0.4 });
-      for (const s of [-1, 1]) { const x = s * 1.18; for (const [w, m] of [[0.99, 1.4], [0.91, 1], [0.84, 0.9]]) profil(K.Y("Duz"), N, [[x + w, 0.1], [x + w, 3.52], ...kemerN(w, w * 0.98, 3.52, 28, x).reverse().slice(1, -1), [x - w, 3.52], [x - w, 0.1]], RLk(m), c); profil(K.Y("Duz"), N, [[x + 1.05, 0.08], [x + 1.05, 4.86], [x - 1.05, 4.86], [x - 1.05, 0.08]], RLk(1.1), c); for (const q of [0.15, 0.09]) profil(K.Y("Duz"), N, Array.from({ length: 20 }, (_, i) => [x + q * Math.cos((i / 20) * 2 * PI), 4.62 + q * Math.sin((i / 20) * 2 * PI)]), RLk(0.9), c, { kapali: true }); } }
+      for (const s of [-1, 1]) { const x = s * 1.18; for (const [w, m] of [[0.96, 1.7], [0.83, 1.2]]) profil(K.Y("Duz"), N, [[x + w, 0.1], [x + w, 3.52], ...kemerN(w, w * 0.98, 3.52, 28, x).reverse().slice(1, -1), [x - w, 3.52], [x - w, 0.1]], RLg(m), c); profil(K.Y("Duz"), N, [[x + 1.05, 0.08], [x + 1.05, 4.86], [x - 1.05, 4.86], [x - 1.05, 0.08]], RLg(1), c); for (const q of [0.15, 0.09]) profil(K.Y("Duz"), N, Array.from({ length: 20 }, (_, i) => [x + q * Math.cos((i / 20) * 2 * PI), 4.62 + q * Math.sin((i / 20) * 2 * PI)]), RLg(0.8), c, { kapali: true }); } }
     K.kaval(ZB, 0, 0.022, t); K.halka(ZB + 0.03, 0.4, 0.018, "Kusak", SK.geo, K.oyu); K.kaval(ZB + 0.45, 0.01, 0.022, t); K.serit(5.49, 6.08, 0.012, 0.02, K.R.tas, 1, 1); K.kaval(6.09, 0.015, 0.02, t); K.gozSira([[6.1, 6.4, 0.03, 0.12, 3, 0.8], [6.4, 6.7, 0.1, 0.18, 0]], 84); K.kaval(6.715, 0.18, 0.016, t); K.serit(6.73, B.KOR, 0.18, 0.26, t, 0.75);
     K.kulah({ SR: B.SR, KOR: B.KOR, KUL: B.KUL, n: 14, en: 0.6, liken: 0.75, kab: [{ n: 24, t0: 0, t1: 0.36, kemer: 0.07, q: 0.036 }, { n: 24, t0: 0.31, t1: 0.63, kemer: 0.06, q: 0.034, faz: 0.5 }, { n: 12, t0: 0.6, t1: 0.82, kemer: 0.05, q: 0.03 }] });
   }

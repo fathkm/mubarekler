@@ -23,7 +23,7 @@ export function sadreddinKonevi(S) {
     ustte = 0.03; if (Math.abs(a) < 2.85 && Math.abs(b) < 2.8) return false; if (a > KUTU.b0 - 0.3 && a < KUTU.b1 + 0.3 && b > KUTU.k0 - 0.3 && b < KUTU.k1 + 0.3) return false; if (b > 4.2 && b < 9 && a > -3 && a < 3.6) return false; if (a > -2.4 && a < 9 && b > -10.6 && b < 8.5) return true; return undefined; };
   const o = {
     merkez: C, yari: 3.6, on: [-V_[0], -V_[1]], T, ab, w, g, r, tepe: 9.1, vakit: "sabah", serbest, get icKat() { return g + ustte; }, duz: [22, 40], sil: (b) => /Sadrettin Konevi Cam/i.test(b.ad || ""), dolu: [dg(KUTU.b0, KUTU.b1, KUTU.k0, KUTU.k1), dg(-2.6, 2.6, -2.6, 2.6), dg(-2.6, 3.2, 4.6, 8.6)],
-    alan: [["cim", dg(-2.4, 17, -11, 13)], ["kaldirimZ", dg(-2.5, 3.6, -11, 4.6)], ["kaldirimZ", dg(-22, 17.4, -14.6, -11.2)]], bakis: { u: T(0.3, -1).map((q, i) => q - C[i]), e: 0.17, d: 13.5 }, yuru: [...T(0.4, -8.5), ...T(0, -2.6)], icMalzeme: () => ({ ...dogaMalzeme(), ...skMalzeme(), skYahuKapi: skMalzeme().skYahu, skAltinKapi: skMalzeme().skAltin }),
+    alan: [["cim", dg(-2.4, 17, -11, 13)], ["kaldirimZ", dg(-2.5, 3.6, -11, 4.6)], ["kaldirimZ", dg(-22, 17.4, -14.6, -11.2)]], bakis: { u: T(0.3, -1).map((q, i) => q - C[i]), e: 0.12, d: 11.4 }, yuru: [...T(0.4, -8.5), ...T(0, -2.6)], icMalzeme: () => ({ ...dogaMalzeme(), ...skMalzeme(), skYahuKapi: skMalzeme().skYahu, skAltinKapi: skMalzeme().skAltin }),
     agac: [["cam", 5.6, 1.6, 0.62], ["cam", 6.8, -4.6, 0.6], ["cinar", 5.2, 6.8, 0.55], ["cam", 9.5, 5.5, 0.8], ["cam", 12, 1.5, 0.75], ["servi", 7.4, 10.6, 0.8], ["cinar", 12.5, 10, 0.8]].map(([k, a, b, s]) => [k, ...T(a, b), s])
   };
   o.ziyaret = () => [
@@ -41,18 +41,18 @@ export function sadreddinKonevi(S) {
   o.F = F;
 
   /* ================= Mermer revak ================= */
-  function direk(a, b) { const d = U; S.kutu("skMermer", T(a, b), d, g - 0.35, 0.3, 0.3, 0.5, renk("#e4e6e8")); S.kutu("skMermer", T(a, b), d, g + 0.15, 0.24, 0.24, 1.72, renk("#f2f4f6")); S.kutu("skMermer", T(a, b), d, g + 1.84, 0.28, 0.28, 0.06); S.kutu("skMermer", T(a, b), d, g + 1.9, 0.25, 0.25, 0.5); S.kutu("skMermer", T(a, b), d, g + 1.36, 0.262, 0.262, 0.05, renk("#e2e4e6")); }
+  function direk(a, b) { const d = U; S.kutu("skMermer", T(a, b), d, g - 0.35, 0.3, 0.3, 0.5, renk("#e4e6e8")); S.kutu("skMermer", T(a, b), d, g + 0.15, 0.24, 0.24, 1.72, renk("#f2f4f6")); S.kutu("skMermer", T(a, b), d, g + 1.8, 0.27, 0.27, 0.03, renk("#c9cdd0")); S.kutu("skMermer", T(a, b), d, g + 1.84, 0.31, 0.31, 0.06); S.kutu("skMermer", T(a, b), d, g + 0.15, 0.28, 0.28, 0.06, renk("#d3d7da")); S.kutu("skMermer", T(a, b), d, g + 1.9, 0.25, 0.25, 0.5); S.kutu("skMermer", T(a, b), d, g + 1.36, 0.262, 0.262, 0.05, renk("#e2e4e6")); }
   function revak() {
     for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (i % 3 === 0 || j % 3 === 0) direk(-R + i * P, -R + j * P);
     const K = [[-R, -R], [R, -R], [R, R], [-R, R]];
     for (let s = 0; s < 4; s++) {
       const f = F(K[s], K[(s + 1) % 4]), kuzey = s === 2, bati = s === 3;
       // Üstteki silmeli mermer kiriş
-      for (const [y, h, z] of [[2.39, 0.17, 0.27], [2.56, 0.035, 0.31], [2.595, 0.13, 0.35], [2.725, 0.03, 0.4], [2.755, 0.1, 0.46]]) f.kutu("skMermer", 0, y, 0, f.l + z, h, z, renk(z > 0.42 ? "#e9ebec" : "#dadde0"));
+      for (const [y, h, z] of [[2.39, 0.15, 0.27], [2.54, 0.04, 0.35], [2.58, 0.03, 0.3], [2.61, 0.1, 0.38], [2.71, 0.045, 0.48], [2.755, 0.1, 0.56]]) f.kutu("skMermer", 0, y, 0, f.l + z, h, z, renk(z > 0.42 ? "#e9ebec" : "#dadde0"));
       for (let i = 0; i < 3; i++) {
         const m = (i - 1) * P, k = P / 2 - 0.12;
         // İki yandan uzanan kemer parçaları, ortada açık aralık; üçgen ayna oyuğu
-        for (const e of [-1, 1]) { const L = [[m + e * k, 1.86], [m + e * k, 2.4], [m + e * 0.19, 2.4], [m + e * 0.19, 2.36]]; for (let q = 0; q <= 12; q++) { const t = (q / 12) * Math.PI / 2; L.push([m + e * (0.22 + (k - 0.07 - 0.22) * Math.sin(t)), 1.93 + 0.4 * Math.cos(t) ** 0.85]); } L.push([m + e * (k - 0.07), 1.86]); f.sek("skMermer", sekilN(e > 0 ? L : L.slice().reverse()), -0.09, 0.18, renk("#eef0f1")); const A = [[m + e * (k - 0.05), 2.02], [m + e * (k - 0.05), 2.35], [m + e * 0.29, 2.35]]; for (let q = 1; q < 6; q++) { const t = (q / 6) * Math.PI / 2; A.push([m + e * (0.29 + (k - 0.07 - 0.27) * Math.sin(t)), 2.0 + 0.31 * Math.cos(t)]); } for (const z of [0.092, -0.092]) f.yuzey("skMermer", sekilN(A), z, 0.25, renk("#c3c7ca")); }
+        for (const e of [-1, 1]) { const L = [[m + e * k, 1.86], [m + e * k, 2.4], [m + e * 0.19, 2.4], [m + e * 0.19, 2.36]]; for (let q = 0; q <= 12; q++) { const t = (q / 12) * Math.PI / 2; L.push([m + e * (0.22 + (k - 0.07 - 0.22) * Math.sin(t)), 1.93 + 0.4 * Math.cos(t) ** 0.85]); } L.push([m + e * (k - 0.07), 1.86]); f.sek("skMermer", sekilN(e > 0 ? L : L.slice().reverse()), -0.09, 0.18, renk("#eef0f1")); for (let q = 5; q < 17; q++) cubuk(S, "skMermer", f.V(L[q - 1][0] + e * 0.022, L[q - 1][1] + 0.02, 0.095), f.V(L[q][0] + e * 0.022, L[q][1] + 0.02, 0.095), 0.017, renk("#cfd3d6"), 5); const A = [[m + e * (k - 0.05), 2.02], [m + e * (k - 0.05), 2.35], [m + e * 0.29, 2.35]]; for (let q = 1; q < 6; q++) { const t = (q / 6) * Math.PI / 2; A.push([m + e * (0.29 + (k - 0.07 - 0.27) * Math.sin(t)), 2.0 + 0.31 * Math.cos(t)]); } for (const z of [0.092, -0.092]) f.yuzey("skMermer", sekilN(A), z, 0.25, renk("#c3c7ca")); }
         if (kuzey && i === 1) { kapi(f, m, k); continue; }
         // Alt duvar: çerçeveli delik işi levha
         const y0 = 0.14, y1 = 0.7, x0 = m - k + 0.11, x1 = m + k - 0.11; f.sek("skAk", sekilN(dortN(m - k, m + k, -0.35, 0.85), [dortN(x0, x1, y0, y1)]), -0.08, 0.16); f.kutu("skAk", m, 0.8, 0, 2 * k, 0.055, 0.2); for (const z of [0.082, -0.082]) f.serit("skAk", dortN(x0 - 0.03, x1 + 0.03, y0 - 0.03, y1 + 0.03), 0.03, z, { r: renk("#c9c6be") });

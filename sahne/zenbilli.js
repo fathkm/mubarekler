@@ -27,9 +27,9 @@ export function zenbilliAliEfendi(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -5 && a < yanA(b) + 0.35 && b > -5 && b < 5) return false; if (a > -0.2 && a < U1 + 0.3 && b > 0 && b < 5.9) return false; return undefined; },
     dolu: [[P(-A, -A), P(U1 + KAY, -A), P(U1, A), P(-A, A)]], sil: (b) => { const [a, c] = ab(...b.m); return a > -13 && a < 13 && c > -6 && c < 8; },
     alan: [["asfalt", Q(-6, 11.5, 5.2, 11)], ["tasZ", [P(yanA(-9) + 0.9, -9), P(17.5, -9), P(15, 9), P(yanA(5.2) + 0.9, 5.2), P(10.3, 9)]], ["cim", Q(-6, 10.3, 4.6, 6.6)], ["cim", Q(-5, 10, -12, -4.6)]], agac: [["servi", ...P(7.2, -10.4), 0.8], ["cam", ...P(8.4, -10.6), 1.45], ["cam", ...P(6.0, -12.4), 0.9], ["servi", ...P(6.4, -10.8), 0.85]],
-    yayDar: [-11, 5], bakis: { u: n, e: 0.1, d: 17 }, yuru: [...P(14, 8), ...P(3, 9)]
+    yayDar: [-11, 5], bakis: { u: n, e: 0.09, d: 13.5 }, yuru: [...P(14, 8), ...P(3, 9)]
   };
-  o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = (110 * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.12, d: dikey ? 26 : 18.5 }); }; o.bakisSec();
+  o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = (110 * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.1, d: dikey ? 26 : 14.5 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(15.5, 9.5, 1.8), W(13, 8.6, 1.75)], bak: W(6, 2, 3), ad: "Zenbilli Ali Efendi Haziresi", yazi: "Şeyhülislâm Zenbilli Ali Efendi’nin kabri, bu duvarın ardındaki üstü açık hazirededir. Kabrin üzerinde kubbe yoktur." },
     { yol: [W(6, 10.5, 1.8), W(0.5, 11.5, 1.9)], bak: W(0, 0, 4.4), ad: "Sıbyan mektebi", yazi: "Kubbeli yapı türbe değil, onun yaptırdığı kabul edilen küçük mekteptir. Kare gövdesi taştandır; üstünde sekizgen kasnak ve kurşun kubbe vardır." },
@@ -38,7 +38,7 @@ export function zenbilliAliEfendi(S) {
   ];
   o.insan = () => [];
   const T = takim(S, "ze", { r, L: R.tugla, dz: R.harc }), { Y, sec, pano, yanlar, kutu, kemer } = T, yz = (k, d) => duzM(C, AZ + (k * PI) / 2, d, g), BO = cep ? { boy: [0.24, 0.32], en: [0.36, 0.74] } : { boy: [0.17, 0.25], en: [0.2, 0.56] }, KB = cep ? { boy: [0.26, 0.36], en: [0.5, 0.9] } : { boy: [0.17, 0.25], en: [0.28, 0.6] };
-  const or = (M, u0, u1, h0, h1, delik = [], ek = {}) => orgu(Y("Tas"), Y("Harc"), M, { u0, u1, h0, h1, g: 0.006, kose: 0.015, oyn: 0.008, pah: 0.01, ince: !cep, kal: [-0.002, 0.014], K: R.tas, harc: R.harc, ara: 0.2, delik, r, ...BO, ...ek });
+  const or = (M, u0, u1, h0, h1, delik = [], ek = {}) => orgu(Y("Tas"), Y("Harc"), M, { u0, u1, h0, h1, g: 0.011, kose: 0.03, oyn: 0.014, pah: 0.02, ince: !cep, kal: [-0.004, 0.05], K: R.tas, harc: kar(R.harc, 0.82), ara: 0.34, delik, r, ...BO, ...ek });
   // Mermer söveli, lokma parmaklıklı pencere; ic: iç yüzün derinliği (açık havaya bakan duvarda), yoksa koyu cam
   function pencere(M, x, w, y0, y1, { s = 0.17, ust = 0.24, alt = 0.2, ic = 0, dd = 0.03 } = {}) {
     const c = () => kar(sec(R.sove), 0.96 + r() * 0.05), e0 = -0.3; for (const e of [-1, 1]) kutu("zeDuz", M, x + e * (w + s / 2), y0, s, y1 - y0, e0, dd, c()); kutu("zeDuz", M, x, y1, 2 * (w + s) + 0.02, ust, e0, dd + 0.006, c()); kutu("zeDuz", M, x, y0 - alt, 2 * (w + s) + 0.02, alt, e0, dd + 0.004, c());

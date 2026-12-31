@@ -7,13 +7,15 @@ import * as THREE from "three";
 import { renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
-import { tasDuvar as orgu, profil, ag } from "./uc-kumbetler-orgu.js";
+import { tasDuvar as orguDuz, profil, ag } from "./uc-kumbetler-orgu.js";
 import { gozler, kusakYol } from "./hudavend-hatun-oyma.js";
 import { cokGur } from "./halime-hatun-doga.js";
 import { auMalzeme, SK, KS, PK, PX, PY } from "./amasya-uclu-doku.js";
 import { auEyvan } from "./amasya-uclu-eyvan.js";
 import { auCevre } from "./amasya-uclu-cevre.js";
 import { kapiNis } from "./amasya-uclu-kapi.js";
+import { kabaOrgu } from "./bulut-d-tas32.js";
+const orgu = kabaOrgu(orguDuz, 0.04, { T: 0.1 }); // taşlar tek tek taşar
 
 const PI = Math.PI, B = [1, 1, 1];
 export const kar = (c, k) => c.map((v) => v * k), T_ = (L) => L.map((c) => renk(c));

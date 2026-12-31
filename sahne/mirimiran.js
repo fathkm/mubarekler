@@ -48,15 +48,15 @@ export function mirimiran(S) {
   function yuzCiz(k) {
     const az = AZ + 30 * k, M = duzM(C, (az * PI) / 180, A, g), pen = k % 2 === 0, kapi = k === 0, ton = eskime(r, { H, ak: 0.46, nem: 0.55, leke: 0.14, nemH: 0.7, akH: 1.7 }), D = [];
     if (kapi) D.push(dik(0, dw + 0.24, 0, dh + 0.24)); else if (pen) D.push(dik(0, pw + sv, p0 - sv * 0.95, p1 + sv), kemB(0, aw, ay, ay, aH, yayF(aw, aH, 0, 0.1))); D.push(kemB(0, uw, u0, uy, uH, yayF(uw, uH, 0, 0.04), uw));
-    orgu(Y("Tas"), Y("Harc"), M, { u0: -HB, u1: HB, h0: -0.5, h1: H, g: 0.002, kose: 0.007, oyn: 0.0015, pah: 0.004, kal: [-0.001, 0.004], dip: -0.007, K: R.tas, harc: R.harc, ara: 0.035, r, ton, delik: D, ...BO });
+    orgu(Y("Tas"), Y("Harc"), M, { u0: -HB, u1: HB, h0: -0.5, h1: H, g: 0.0055, kose: 0.012, oyn: 0.005, pah: 0.013, kal: [-0.008, 0.012], dip: -0.024, K: R.tas, harc: R.harc, ara: 0.035, r, ton, delik: D, ...BO });
     // Üst bölümü çeviren iki kademeli dikdörtgen silme
-    cerceve(Y("Duz"), M, -0.83, 0.83, 3.95, 6.86, 0.11, 0.04, R.silme, true); kutu("mrmDuz", M, 0, 3.9, 1.72, 0.07, -0.05, 0.05, R.silme);
-    const fu = yayF(uw, uH, uy, 0.04), N = yayN(uw, uH, uy, 0.04, 24), Fk = kapaF(N, u0); yanlar("mrmDuz", M, [...Fk, Fk[0]], 0.0, pen ? -0.3 : -0.1, kar(R.silme, 0.86));
-    pano("mrmDuz", M, [...N, [uw, uy + uH + 0.03], [-uw, uy + uH + 0.03]], -0.004, R.silme); profil(Y("Duz"), M, cevre(yayN(uw + 0.02, uH + 0.02, uy, 0.04, 24), u0), silK(0.1, 0.03), R.silme);
-    if (pen) yuvarPetek(T, "mrm", M, Fk, fu, 0, uw, u0, uy + uH, -0.16, R.petek, { p: 0.186, q: 0.29, a: 0.071, b: 0.071, cam: [1.3, 1.4, 1.5] }); else pano("mrmDuz", M, Fk, -0.09, R.nis);
+    cerceve(Y("Duz"), M, -0.83, 0.83, 3.95, 6.86, 0.12, 0.085, R.silme, true); kutu("mrmDuz", M, 0, 3.86, 1.8, 0.1, -0.05, 0.12, R.silme);
+    const fu = yayF(uw, uH, uy, 0.04), N = yayN(uw, uH, uy, 0.04, 24), Fk = kapaF(N, u0); yanlar("mrmDuz", M, [...Fk, Fk[0]], 0.0, pen ? -0.3 : -0.17, kar(R.silme, 0.86));
+    pano("mrmDuz", M, [...N, [uw, uy + uH + 0.03], [-uw, uy + uH + 0.03]], -0.004, R.silme); profil(Y("Duz"), M, cevre(yayN(uw + 0.02, uH + 0.02, uy, 0.04, 24), u0), silK(0.11, 0.07), R.silme);
+    if (pen) yuvarPetek(T, "mrm", M, Fk, fu, 0, uw, u0, uy + uH, -0.16, R.petek, { p: 0.186, q: 0.29, a: 0.071, b: 0.071, cam: [1.3, 1.4, 1.5] }); else pano("mrmDuz", M, Fk, -0.165, R.nis);
     if (pen && !kapi) {
-      altPencere(S, T, "mrm", M, 0, pw, p0, p1, { sv, cs: R.mermer, demir: R.demir, ahsap: R.ahsap, d: 0.03, silme: 0.03, a: cep ? 0.24 : 0.16 });
-      kemerDolgu(T, "mrmTas", M, 0, aw, aH, ay, 0.07, R.tas[0], -0.004, 0.24); const Na = yayN(aw, aH, ay, 0.1, 28), Fa = [...Na].reverse(); pano("mrmMermer", M, Fa, -0.03, R.alin); yanlar("mrmDuz", M, Fa, 0.004, -0.03, kar(R.silme, 0.8)); profil(Y("Duz"), M, Na, silK(0.045, 0.012), R.silme); for (const h of [ay + 0.3, ay + 0.6]) { const w = aw * Math.sqrt(Math.max(0, 1 - ((h - ay) / aH) ** 2)) * 0.97; kutu("mrmDuz", M, 0, h, 2 * w, 0.006, -0.04, -0.028, kar(R.silme, 0.7)); }
+      altPencere(S, T, "mrm", M, 0, pw, p0, p1, { sv, cs: R.mermer, demir: R.demir, ahsap: R.ahsap, d: 0.06, silme: 0.05, a: cep ? 0.24 : 0.16 });
+      kemerDolgu(T, "mrmTas", M, 0, aw, aH, ay, 0.07, R.tas[0], -0.004, 0.24); const Na = yayN(aw, aH, ay, 0.1, 28), Fa = [...Na].reverse(); pano("mrmMermer", M, Fa, -0.06, R.alin); yanlar("mrmDuz", M, Fa, 0.004, -0.06, kar(R.silme, 0.8)); profil(Y("Duz"), M, Na, silK(0.06, 0.045), R.silme); for (const h of [ay + 0.3, ay + 0.6]) { const w = aw * Math.sqrt(Math.max(0, 1 - ((h - ay) / aH) ** 2)) * 0.97; kutu("mrmDuz", M, 0, h, 2 * w, 0.006, -0.07, -0.056, kar(R.silme, 0.7)); }
     }
     if (kapi) kapiCiz(M);
     // Köşedeki yuvarlak ince ayak

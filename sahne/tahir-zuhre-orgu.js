@@ -16,9 +16,9 @@ export const kemerYol = (x, w, y0, H, y) => [[x + w / 2, y0], ...kemerN(w / 2, H
 export function takim(S, on, { r, L, dz, s = 0.078, en = [0.2, 0.27], g = 0.011, dik = 0.006, orguTon = 1, hepOrgu = false }) {
   const cep = !!S.cep, Y = (ad) => S.b(on + ad), sec = (K, z = r) => K[(z() * K.length) | 0], ort = L.reduce((a, c) => a.map((v, i) => v + c[i] / L.length), [0, 0, 0]);
   // Tek tek tuğla; telefonda aynı örgü dokudan gelir
-  function tugla(M, h0, h1, U, { delik = [], ton = () => 1, sr = s, K = L, dd = 0.014 } = {}) {
+  function tugla(M, h0, h1, U, { delik = [], ton = () => 1, sr = s, K = L, dd = 0.02 } = {}) {
     if (cep || hepOrgu) { const H = sirala(h0, h1, 0.5); tasDuvar(Y("Orgu"), M, H, U, { r: () => 0.5, en: (j) => { const [a, b] = U(H[j] + 1e-3), w = Math.min(0.8, Math.max(0.02, b - a)); return [w, w]; }, g: 0, gu: 0, dd: 0.02, delik, renk: (j, z, u, h) => kar(ort, orguTon * ton(u, h)) }); return; }
-    tasDuvar(Y("Tugla"), M, sirala(h0, h1, sr), U, { r, en, g, gu: dik, dd, delik, derz: dz, kal: () => (r() - 0.5) * 0.012, renk: (j, z, u, h) => kar(sec(K, z), (0.86 + z() * 0.26) * ton(u, h)) });
+    tasDuvar(Y("Tugla"), M, sirala(h0, h1, sr), U, { r, en, g, gu: dik, dd, delik, derz: dz, kal: () => (r() - 0.5) * 0.026, renk: (j, z, u, h) => kar(sec(K, z), (0.8 + z() * 0.36) * ton(u, h)) });
   }
   // Işınsal dizili kemer tuğlaları
   function kemer(M, x, W, H, y, e, { d = 0.016, K = L, ad = "Tugla", a = 0.075, boy = 0 } = {}) {
@@ -37,7 +37,7 @@ export function takim(S, on, { r, L, dz, s = 0.078, en = [0.2, 0.27], g = 0.011,
         u += w; } h += q; }
   }
   // İri kesme (devşirme) taşlar
-  const kesme = (M, H, U, K, o = {}) => tasDuvar(Y("Tas"), M, H, U, { r, en: [0.45, 0.95], g: 0.009, gu: 0.009, dd: 0.014, kal: () => (r() - 0.4) * 0.014, renk: (j, z, u, h) => kar(sec(K, z), (0.84 + z() * 0.28) * (o.ton?.(u, h) ?? 1)), ...o });
+  const kesme = (M, H, U, K, o = {}) => tasDuvar(Y("Tas"), M, H, U, { r, en: [0.45, 0.95], g: 0.009, gu: 0.009, dd: 0.032, kal: () => (r() - 0.4) * 0.036, renk: (j, z, u, h) => kar(sec(K, z), (0.84 + z() * 0.28) * (o.ton?.(u, h) ?? 1)), ...o });
   // Düz çokgen; uvF(u, h) verilmezse 4 m'de bir
   function pano(ad, M, p, d, c = B, uvF = (u, h) => [u / 4, h / 4], delik = []) {
     const V2 = (q) => q.map(([a, b]) => new THREE.Vector2(a, b)), A = V2(p), D = delik.map(V2); if (THREE.ShapeUtils.isClockWise(A)) A.reverse(); for (const q of D) if (!THREE.ShapeUtils.isClockWise(q)) q.reverse(); const T = THREE.ShapeUtils.triangulateShape(A, D), H = [A, ...D].flat(), y = S.b(ad), b = y.p.length / 3, o = M(0, 0, 0), k = M(0, 0, 1), n = [k[0] - o[0], k[2] - o[2], o[1] - k[1]];

@@ -31,7 +31,7 @@ export function sehzadeMahmud(S) {
     dolu: [K6(RK), pol([[-2, 3], [2, 3], [2, 6], [-2, 6]])], sil: (b) => { const z = Math.min(...b.p.map(([x, y]) => Math.hypot(x, y))); return z < 13; }, alan: [["tasZ", [[-13, -15], [17, -15], [17, 9], [-13, 9]]]],
     agac: [["servi", ...P(9.4, -1.2), 0.74], ["servi", ...P(9.8, 1.0), 1.0], ["servi", ...P(9.2, 3.0), 0.92], ["servi", ...P(10.4, 5.0), 1.0], ["servi", ...P(11.2, 2.2), 1.1], ["servi", ...P(11.6, 7.2), 0.74], ["servi", ...P(13.4, 9.6), 0.86], ["servi", ...P(11.2, -3.6), 0.86], ["cinar", ...P(17, 13), 0.66]], bakis: { u: n, e: 0.1, d: 14 }, yuru: [9, -9, 4, 0]
   };
-  o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = 119 * D2; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.075, d: dikey ? 25 : 17.5 }); }; o.bakisSec();
+  o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = 119 * D2; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.065, d: dikey ? 25 : 15.6 }); }; o.bakisSec();
   const MO = duzM([0, 0], 138 * D2, A, g);
   o.ziyaret = () => [
     { yol: [[13.5, -8.5, g + 1.9], [11.5, -7, g + 1.75]], bak: [0.4, -0.2, g + 4.4], ad: "Şehzade Mahmud Türbesi", yazi: "Şehzade Camii haziresindedir; Damad İbrahim Paşa’nın türbesine yakındır. Altı kenarlıdır. Duvarları mermer, kubbesi kurşun kaplıdır." },

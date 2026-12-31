@@ -11,13 +11,15 @@ import { sivN, sivF } from "./ahmed-gazi-becin-ortak.js";
 import { PI, kar, yayN, profil, aralikAc } from "./cimcime-ortak.js";
 import { orgu, kemB, eskime, kubbe } from "./surici-orgu.js";
 import { canliYap } from "./barok-ortak.js";
-import { D4, cerceve, cevre, silK, kemerYuz, rozet, sutun, mukarnasBas, altPencere, kasF, kasN, cubuk } from "./pasa-ortak.js";
+import { D4, cerceve as cerceve0, cevre, silK, kemerYuz, rozet, sutun, mukarnasBas, altPencere, kasF, kasN, cubuk } from "./pasa-ortak.js";
 import { icPencere, ortuluSanduka, pasaKavuk, kordon } from "./pasa-ic.js";
 import { ibMalzeme, R } from "./ibrahim-pasa-doku.js";
 import { turler } from "./bulut-c-cevre.js";
 
 const D2 = PI / 180, AZ = 315 * D2, n = [Math.sin(AZ), Math.cos(AZ)], t = [-n[1], n[0]], A = 4.9, F2 = A * Math.tan(PI / 8), GH = 10.2, RB = 7.3, ARK = 5.06, SK = 0.75, SU = 2.95, BU = 3.42, UST = 4.86, RK = [-2.55, -1.02, 1.02, 2.55];
 const IR = 3.75, IF = IR * Math.tan(PI / 16), IZ = 0.3; // iç on altıgenin iç teğeti, yarım kenarı, döşeme kotu
+// Çerçeve silmesi, iki yanındaki gölge oyuğuyla
+const cerceve = (Y, M, x0, x1, h0, h1, g, k, c, alt = false) => { const e = 0.03; if (k > 0.04) cerceve0(Y, M, x0 - e, x1 + e, h0 - (alt ? e : 0), h1 + e, g + 2 * e, 0.02, c.map((v) => v * 0.55), alt); cerceve0(Y, M, x0, x1, h0, h1, g, k > 0.04 ? k * 1.7 : k, c, alt); };
 export function ibrahimPasa(S) {
   const P = (a, b) => [t[0] * a + n[0] * b, t[1] * a + n[1] * b], ab = (x, y) => [x * t[0] + y * t[1], x * n[0] + y * n[1]], g = S.ham(...P(0, 7)) + 0.02, W = (a, b, h) => [...P(a, b), g + h], r = rasgele(1603), cep = !!S.cep, pol = (p) => p.map((q) => P(...q)), Q = (a0, a1, b0, b1) => pol([[a0, b0], [a1, b0], [a1, b1], [a0, b1]]);
   const K8 = (a, k = 0) => Array.from({ length: 8 }, (_, i) => { const f = (i + 0.5) * (PI / 4) + k, q = a / Math.cos(PI / 8); return [Math.sin(f) * q, Math.cos(f) * q]; }), sek = (x, y) => { let m = -9; for (let k = 0; k < 8; k++) m = Math.max(m, x * Math.sin((k * PI) / 4) + y * Math.cos((k * PI) / 4)); return m; };

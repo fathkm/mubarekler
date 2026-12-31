@@ -10,7 +10,8 @@ import { ag } from "./uc-kumbetler-orgu.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { obek } from "./bulut-d-bursa.js";
-import { yqMalzeme, R } from "./yarim-kumbet-doku.js";
+import { altigenOrgu, tasGul, tasKab } from "./bulut-d-tas32.js";
+import { yqMalzeme, R, BLOK } from "./yarim-kumbet-doku.js";
 
 const Q = 4.9, T = 0.268 * Q, U = 0.732 * Q, H1 = 0.72, HK = 3.77, HB = 4.17, HR = 4.36, HU = 4.5, uv = [0, 0, 1, 0, 1, 1, 0, 1], yum = (t) => { const q = Math.min(1, Math.max(0, t)); return q * q * (3 - 2 * q); };
 const ON2 = Array.from({ length: 12 }, (_, i) => { const f = ((i * 30 + 15) * PI) / 180, k = Q / Math.cos(PI / 12); return [Math.sin(f) * k, Math.cos(f) * k]; });
@@ -19,7 +20,7 @@ export function yarimKumbet(S) {
   const Zd = (a, b) => { const q = yum(uz(a, b) / 9), y = -0.02 + 0.05 * Math.sin(a * 0.9) * Math.sin(b * 0.8) + 0.14 * yum((b - 5.4) / 3); return y + (S.ham(...P(a, b)) - g + 0.05 - y) * q; };
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = uz(a, b); return q > 9 ? ham(x, y, h) : g + Zd(a, b) - 0.35 * yum((9 - q) / 2); };
   const o = sahneO(S, X, {
-    merkez: P(0, 0), yari: 7, tepe: 5.4, vakit: "ogle", icKat: g, icMalzeme: () => yqMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: 0.05, e: 0.1, d: 14.5, dik: { s: 0.05, e: 0.1, d: 21 } }, yayDar: [-8, 8], alttan: 1,
+    merkez: P(0, 0), yari: 7, tepe: 5.4, vakit: "ogle", icKat: g, icMalzeme: () => yqMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: 0.05, e: 0.1, d: 13.8, dik: { s: 0.05, e: 0.1, d: 21 } }, yayDar: [-8, 8], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < Q + 0.4 && Math.abs(b) < Q + 0.4) return false; if (a > -6.6 && a < -2.4 && b > 4 && b < 7) return false; if (a > 5.6 && b < -2.2 && b > -4) return false; return Math.hypot(a, b) < 17 ? true : undefined; },
     dolu: [X.pol([[-Q, -Q], [Q, -Q], [Q, Q], [-Q, Q]])], sil: (k) => { const [a, b] = ab(...k.m); return Math.hypot(a, b) < 9; }, alan: [], agac: [["cinar", ...P(6, -24), 0.8], ["cinar", ...P(11, -21), 0.9], ["cinar", ...P(2, -29), 0.9], ["cinar", ...P(-13, -27), 1], ["cinar", ...P(-18, -24), 0.9], ["cinar", ...P(15, -15), 0.7]], yuru: [...P(1.2, 12), ...P(0.4, 9)]
   });
@@ -39,13 +40,16 @@ export function yarimKumbet(S) {
     for (let i = 0; i < 4; i++) {
       const [tx, ty] = yon[i], nx = -ty, ny = tx, N = (u, h, d = 0) => W(tx * u + nx * (Q + d), ty * u + ny * (Q + d), h), on = i === 0, ad = on ? "yqOn" : "yqYan", k = on ? 1 : 0.95, f = (u, h) => [(u + Q) / (2 * Q) + i * 0.27, uH(h)], c = kar(R.tas, k);
       pano(ad, N, [[-Q, -0.6], [Q, -0.6], [Q, H1], [T, HK], [-T, HK], [-Q, H1]], 0, c, f, on ? [D4(...[PN[0], PN[1], PN[2], PN[3]])] : []);
+      if (on) { const sn = (h) => (h <= H1 ? Q : Q - ((Q - T) * (h - H1)) / (HK - H1)) - 0.03, L = []; for (const [h0, h1, D] of BLOK) for (const [a, b] of D) { const u0 = Math.max(a, -sn(h1)), u1 = Math.min(b, sn(h1)); if (u1 - u0 > 0.15 && !(u0 < CR[1] && u1 > CR[0] && h0 < CR[3] && h1 > CR[2]) && !(h0 > 3.1 && u0 > -0.7 && u1 < 0.4)) L.push([u0, u1, Math.max(h0, -0.3), h1]); }
+        for (const [h0, h1, D] of BLOK) for (const [a, b] of D) for (const [u0, u1] of [[a, Math.min(b, CR[0] - 0.01)], [Math.max(a, CR[1] + 0.01), b]]) if (a < CR[1] && b > CR[0] && h0 < CR[3] - 0.05 && h1 > CR[2] + 0.05 && u1 - u0 > 0.15) L.push([u0, u1, h0, h1]);
+        tasKab(Y("On"), N, L, f, c, r, { d: [0.006, 0.05], e: 0.014, pah: 0.03 }); }
       // Kesik köşe: iki üçgen
       const G = (u, v, h) => [tx * u + nx * v, ty * u + ny * v, h], ko = G(Q, Q, H1), a = G(T, Q, HK), b = G(U, U, HK), e = G(Q, T, HK), w = 0.13; uc("Yan", ko, b, a, kar(R.tas, 0.98), 0.3 + i * 0.2, 0.3 + w + i * 0.2, 0.3 - w + i * 0.2); uc("Yan", ko, e, b, kar(R.tas, 0.94), 0.7 + i * 0.2, 0.7 + w + i * 0.2, 0.7 - w + i * 0.2);
     }
     // Bordür, silmeler ve üst taş sırası
     for (let i = 0; i < 12; i++) {
       const p = ON2[(i + 11) % 12], q = ON2[i], N = hat(p, q), l = N.l, es = (k, a) => [a[0] * k, a[1] * k], hal = (z0, k0, z1, k1, ad, c, u) => { const a = es(k0, p), b = es(k0, q), d = es(k1, q), e = es(k1, p); Y(ad).dort(W(...a, z0), W(...b, z0), W(...d, z1), W(...e, z1), u, c); }, m = 0.035 / Q;
-      hal(HK, 1, HK, 1 + m, "Tas", kar(R.tas, 0.6), [0, 0, 1, 0, 1, 0.05, 0, 0.05]); hal(HK, 1 + m, HB, 1 + m, "Bant", R.tas, [i * 1.25, 0, i * 1.25 + 1.25, 0, i * 1.25 + 1.25, 1, i * 1.25, 1]); hal(HB, 1 + m, HB + 0.04, 1 + 3.2 * m, "Tas", kar(R.tas, 0.75), [0, 0, 1, 0, 1, 0.05, 0, 0.05]); hal(HB + 0.12, 1 + 4.2 * m, HR, 1 + 4.6 * m, "Tas", kar(R.tas, 1.02), [i * 0.4, 0, i * 0.4 + 1, 0, i * 0.4 + 1, 0.06, i * 0.4, 0.06]); hal(HR, 1 + 4.6 * m, HR + 0.02, 1, "Tas", kar(R.tas, 1.15), [0, 0, 1, 0, 1, 0.1, 0, 0.1]); hal(HR, 1.0, HU, 1.0, "Tas", kar(R.tas, 1.08), [i * 0.3, 0.3, i * 0.3 + 1, 0.3, i * 0.3 + 1, 0.36, i * 0.3, 0.36]);
+      hal(HK, 1, HK, 1 + m, "Tas", kar(R.tas, 0.6), [0, 0, 1, 0, 1, 0.05, 0, 0.05]); hal(HK, 1 + m, HB, 1 + m, (altigenOrgu(Y("Tas"), (u, h, d) => { const s = u / l, a = es(1 + m, p), b = es(1 + m, q); return W(a[0] + (b[0] - a[0]) * s + Math.sin((i * PI) / 6) * d, a[1] + (b[1] - a[1]) * s + Math.cos((i * PI) / 6) * d, h); }, l, [HK, HB], 4, 2, { D: 0.035, w: 0.045, c: kar(R.tas, 1.02) }), "Tas"), kar(R.tas, 0.5), [i * 1.25, 0, i * 1.25 + 1.25, 0, i * 1.25 + 1.25, 1, i * 1.25, 1]); hal(HB, 1 + m, HB + 0.04, 1 + 3.2 * m, "Tas", kar(R.tas, 0.75), [0, 0, 1, 0, 1, 0.05, 0, 0.05]); hal(HB + 0.12, 1 + 4.2 * m, HR, 1 + 4.6 * m, "Tas", kar(R.tas, 1.02), [i * 0.4, 0, i * 0.4 + 1, 0, i * 0.4 + 1, 0.06, i * 0.4, 0.06]); hal(HR, 1 + 4.6 * m, HR + 0.02, 1, "Tas", kar(R.tas, 1.15), [0, 0, 1, 0, 1, 0.1, 0, 0.1]); hal(HR, 1.0, HU, 1.0, "Tas", kar(R.tas, 1.08), [i * 0.3, 0.3, i * 0.3 + 1, 0.3, i * 0.3 + 1, 0.36, i * 0.3, 0.36]);
       // Burma silme
       const n = cep ? 50 : 110, k = 1 + 3.0 * m, a0 = es(k, p), b0 = es(k, q), H = hat(a0, b0), L = H.l; ag(Y("DuzB"), (x, j) => { const s = x / n, f = (j / 10) * 2 * PI, z = 0.055 * (1 + 0.24 * Math.sin(f + s * n * 0.9)); return H(L * s, HB + 0.075 + Math.sin(f) * z, Math.cos(f) * z); }, n, 10, (x, j) => kar(R.alem, 0.95 + 0.2 * Math.sin((j / 10) * 2 * PI + (x / n) * n * 0.9)), (x, j) => [x / 20, j / 10]);
       // Üst yüz: geniş taş kenar, içi çukur
@@ -66,7 +70,7 @@ export function yarimKumbet(S) {
     { const sv = [[u0 - 0.02, h1 + 0.01], [u1 + 0.02, h1 + 0.01], [u1 - 0.02, h1 + 0.1], [m + 0.08, h1 + 0.19], [m, h1 + 0.23], [m - 0.08, h1 + 0.19], [u0 + 0.02, h1 + 0.1]]; pano("yqOyma", N, sv, 0.022, kar(R.tas, 1.0), (u, h) => [u / 0.6, h / 0.6]); yanlar("yqTas", N, kapa(sv), 0.034, 0.01, kar(R.tas, 1.0)); }
     for (const s of [-1, 1]) { const a = s > 0 ? u1 + 0.015 : u0 - 0.13, b = s > 0 ? u1 + 0.13 : u0 - 0.015; ser(a, b, C0, hy, "yqOyma", 0.02, 0.9); }
     // Yuvarlak kabartma
-    { const n = 40, u = -0.11, h = 3.46, q = 0.235, L = Array.from({ length: n }, (_, i) => [u + Math.cos((i / n) * 2 * PI) * q, h + Math.sin((i / n) * 2 * PI) * q]); pano("yqGul", N, L, 0.05, kar(R.tas, 1.0), (a, z) => [(a - u) / (2 * q) + 0.5, (z - h) / (2 * q) + 0.5]); yanlar("yqTas", N, kapa(L), 0.05, 0, kar(R.tas, 0.7)); }
+    { const n = 40, u = -0.11, h = 3.46, q = 0.235, L = Array.from({ length: n }, (_, i) => [u + Math.cos((i / n) * 2 * PI) * q, h + Math.sin((i / n) * 2 * PI) * q]); tasGul(Y("Tas"), N, u, h, q, kar(R.tas, 1.08), { n: 12, D: 0.045, z: 0.05 }); yanlar("yqTas", N, kapa(L), 0.05, 0, kar(R.tas, 0.7)); }
     pano("yqOyma", N, [[-0.52, 3.2], [-0.42, 3.24], [-0.45, 3.42], [-0.42, 3.6], [-0.36, 3.72], [-0.52, 3.74]], 0.012, kar(R.tas, 0.8), uo);
   }
   function kayaC(a, b, z, L, don, c, tk) { // köşeli kırık taş

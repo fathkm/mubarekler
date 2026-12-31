@@ -6,6 +6,7 @@
 // Yerel eksen: b bakana doğru (batı), a sağa; h = 0 setin üstü.
 import { cevreEkle, yesillik, komsuRenk } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
+import { tasKabart } from "./bulut-d-tas32.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
@@ -22,7 +23,7 @@ export function memUZin(Sh) {
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = uz(a, b); return q > 5.5 ? ham(x, y, h) : Math.hypot(a, b) < 0.01 ? g : g + Math.min(Zd(a, b), Zd(a, b + 1.2), Zd(a, b - 1.2)) - 0.35 * yum((5.5 - q) / 2); };
   const ics = (a, b) => a > A0 && a < A1 && b > SET(a) && b < ON(a);
   const o = sahneO(Sh, X, {
-    merkez: P(0, 0), yari: 3.6, tepe: 3.7, vakit: "ogle", icKat: g, icMalzeme: () => mnMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: 0.18, e: 0, d: 24.5, dik: { s: 0.12, e: 0, d: 25 } }, yayDar: [-5, 4], alttan: 1,
+    merkez: P(0, 0), yari: 3.6, tepe: 3.7, vakit: "ogle", icKat: g, icMalzeme: () => mnMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: 0.3, e: 0, d: 19.5, dik: { s: 0.12, e: 0, d: 25 } }, yayDar: [-5, 4], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < B + 0.4 && Math.abs(b) < B + 0.4) return false; if (a > A0 && a < A1 && (Math.abs(b - ON(a)) < 0.6 || Math.abs(b - SET(a)) < 0.35) && !(a > 1 && a < 2.7)) return false; return uz(a, b) < 1 ? true : undefined; },
     kamBos: (x, y) => { const [a, b] = ab(x, y); return b > 3.2 && b < 20 && a > A0 && a < A1 ? g + yer0(a, b) + 1.35 : undefined; },
     dolu: [X.pol([[-B, -B], [B, -B], [B, B], [-B, B]])], sil: (q) => { const [a, b] = ab(...q.m), [x, y] = q.m; return Math.hypot(a, b) < 13 || (x > -3 && x < 9.5 && y > -26 && y < 14); }, alan: [],
@@ -40,7 +41,9 @@ export function memUZin(Sh) {
 
   function turbe() {
     for (let i = 0; i < 4; i++) {
-      const n = N0(i), on = i === 0; pano("mnMoloz", n, D4(-B, B, -0.3, 3.38), 0, R.bir, U4(i * 0.31), on ? [AC] : []); kirSer(K, "mnKir", n, [-B, B, 0, 3.38], on ? [AC] : [], i * 0.23, 0.006, 5);
+      const n = N0(i), on = i === 0, kb = on || (i === 1 && !cep); if (kb) { // beyaz derzin içinden taşan bazalt taşlar
+        pano("mnDuzB", n, D4(-B, B, -0.3, 3.38), 0, [0.5, 0.49, 0.465], undefined, on ? [AC] : []); const L = []; let h = -0.25; while (h < 3.3) { const s = Math.min(3.375 - h, 0.17 + r() * 0.1); let u = -B + 0.01; while (u < B - 0.02) { let e = u + 0.17 + r() * r() * 0.3; if (B - e < 0.14) e = B - 0.005; const hs = h + (r() - 0.5) * 0.035; const gen = (y) => (y > 2.12 ? 0 : y < 1.3 ? 0.71 : 0.72 * Math.sqrt(Math.max(0, 1 - ((y - 1.3) / 0.84) ** 2.2))), w = on ? gen(hs + 0.02) : 0, v = u, z = e, it = (a, b) => b - a > 0.07 && L.push([a + 0.007 + r() * 0.006, b - 0.007 - r() * 0.006, hs + 0.006 + r() * 0.008, hs + s - 0.007 - r() * 0.01, kar([R.koyu[0] * 1.06, R.koyu[1], R.koyu[2] * 0.92], 1.3 + r() * 1.0)]); if (w < 0.01 || z < -w || v > w) it(v, z); else { it(v, -w); it(w, z); } u = e; } h += s; } tasKabart(Y("Tas"), n, L, (u, h) => [u / 2, h / 2], [1, 1, 1], r, { D: 0.034, us: 8, tas: 0.6, n: cep ? 3 : 4, m: 3 });
+      } else pano("mnMoloz", n, D4(-B, B, -0.3, 3.38), 0, R.bir, U4(i * 0.31), on ? [AC] : []); kirSer(K, "mnKir", n, [-B, B, 0, 3.38], on ? [AC] : [], i * 0.23, 0.006, 5);
       // Kesme taş saçak sırası
       const bos = i % 2 ? [] : [[-2.06, -1.72], [1.66, 2.0]]; let u = -B - 0.03; while (u < B) { const e = Math.min(B + 0.03, u + 0.42 + 0.25 * r()), ck = bos.some(([p, q]) => e > p && u < q), h1 = HD - (ck ? 0.1 : 0) - 0.015 * r(); kut(Y("Tas"), n, u + 0.004, e - 0.004, 3.38, h1, -0.35, 0.04, kar(R.kapak, 0.68 + 0.16 * r()), 1.4); u = e; }
       for (const [p, q] of bos) { const y = Y("Tas"), k = kar(R.koyu, 1.1); kut(y, n, p, q, 3.0, 3.12, -0.1, 0.3, k, 1); kut(y, n, p, p + 0.09, 3.12, 3.34, -0.1, 0.26, k, 1); kut(y, n, q - 0.09, q, 3.12, 3.34, -0.1, 0.26, k, 1); }

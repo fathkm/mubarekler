@@ -11,7 +11,8 @@ import { eksen, sahneO, bosalt, takimla, yaprakla } from "./sahabe-ortak.js";
 import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { kut } from "./bulut-d-ahlat.js";
 import { tasKab, diz } from "./bulut-d-tas32.js";
-import { fzMalzeme, R } from "./seyh-fethullah-efendi-doku.js";
+import { tasliPano } from "./bulut-d-tas32.js";
+import { fzMalzeme, DUVAR, R } from "./seyh-fethullah-efendi-doku.js";
 
 const HD = 10.6, S2 = Math.SQRT1_2, KA = [3.15, -1.75], SU = 5, yum = (t) => { const q = Math.min(1, Math.max(0, t)); return q * q * (3 - 2 * q); }, uv = [0, 0, 1, 0, 1, 1, 0, 1];
 const YAN = [KA[0] + SU * S2, KA[1] + SU * S2], KIT = [[-3.2, -1.4], [1.65, -1.4], [2.0, -1.75], KA, YAN, [YAN[0] + 1.2, -0.6], [7.0, -8.2], [-3.2, -8.2]], KO = [[1.98, -1.7], [3.13, 5.45]], CUK = [[2.0, -1.75], KA, YAN, [5.4, 3.0], [3.22, 5.9]];
@@ -22,7 +23,7 @@ export function seyhFethullahEfendi(Sh) {
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = uz(a, b); if (ici(CUK, a, b)) return g - 1.3; return q > 7 ? ham(x, y, h) : g + Zd(a, b) - 0.12 * yum((7 - q) / 2); };
   const engel = (a, b) => a < -4.6 || a > 6 || (a < 0.75 && a > -1.4 && b < 3.7) || (a > 0.0 && a < 2.4 && b < 3.7) || a > 1.75 + (b - 3) * 0.02 || (a < -1.4 && b < 0.9);
   const o = sahneO(Sh, { ...X }, {
-    merkez: P(0.6, -0.4), yari: 5, tepe: 4.6, vakit: "ogle", icKat: g, icMalzeme: () => fzMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: 0.05, e: -0.02, d: 8.6, dik: { s: 0.05, e: 0.02, d: 10.5 } }, yayDar: [-4, 3], alttan: 1,
+    merkez: P(0.6, -0.4), yari: 5, tepe: 4.6, vakit: "ogle", icKat: g, icMalzeme: () => fzMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: 0.05, e: -0.02, d: 7.6, dik: { s: 0.05, e: 0.02, d: 10.5 } }, yayDar: [-4, 3], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (ici(KIT, a, b)) return false; return a > -5 && a < 6 && b < 10 ? !engel(a, b) : undefined; },
     dolu: [X.pol(KIT)], sil: (q) => Math.hypot(...q.m) < 5, alan: [], agac: [], yuru: [...P(-1.0, 9.5), ...P(0.2, 5)]
   });
@@ -31,7 +32,7 @@ export function seyhFethullahEfendi(Sh) {
     { yol: [W(0.5, 6.2, 1.55), W(0.62, 4.1, 1.6)], bak: W(0.6, 0, 1.55), ad: "Kabir", yazi: "Beyaz mermer direkler arasında yeşil örtülü şâhide durur; ön taşı siyah beyaz baklavalıdır. Üstteki levhanın yazısı fotoğrafta bütünüyle okunamadığından boş bırakıldı. Kaynağa göre 1564 tarihli bir vakfiyesi vardır; vefatı için 1563 yılı da verilir. Ruhuna bir Fâtiha okunur." },
     { yol: [W(-0.5, 5.6, 1.5), W(-1.75, 2.6, 1.45)], bak: W(-2.3, -0.9, 1.15), ad: "Soldaki şâhide", yazi: "Kabrin solunda, çiçekli çalının yanında eski bir şâhide daha vardır. Kime ait olduğu kaynakta söylenmez; yüzü okunamadığı için sade bırakıldı." }
   ];
-  o.insan = () => []; duvarSil(Sh, (x, y) => { const [a, b] = ab(x, y); return a > -7 && a < 9 && b > -9 && b < 12; }); takimla(Sh, "fz", o, R.tas, R.koyu, 5030); const { r, T_: K } = o, { Y, pano, yanlar } = K, cub = (ad, p, q, k, c, n = 6) => cubuk(Sh, "fz" + ad, p, q, k, c, n);
+  o.insan = () => []; duvarSil(Sh, (x, y) => { const [a, b] = ab(x, y); return a > -7 && a < 9 && b > -9 && b < 12; }); takimla(Sh, "fz", o, R.tas, R.koyu, 5030); const { r, T_: K } = o, { Y, pano: duzPano, yanlar } = K, pano = tasliPano(K, duzPano, { fzDuv: { D: DUVAR, boy: [0.004, 0.045], pah: 0.02 } }), cub = (ad, p, q, k, c, n = 6) => cubuk(Sh, "fz" + ad, p, q, k, c, n);
   // Duvar düzlemi: p → q, dışı solda kalmasın diye normal verilir
   const duz = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), t = [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; return [(u, h, d = 0) => W(p[0] + t[0] * u - t[1] * d, p[1] + t[1] * u + t[0] * d, h), l]; };
   function duvar() {

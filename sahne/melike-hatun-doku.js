@@ -9,7 +9,7 @@ import { kirMalzeme } from "./akdede-orgu.js";
 
 export const R = {
   moloz: T_(["#8c857c", "#7f7870", "#968f86", "#857b70", "#76695d", "#9a9187", "#8a8076", "#6d5c4d", "#807a73"]), kose: T_(["#a0978d", "#92877e", "#7c6b61", "#aaa298", "#83786f"]), harc: renk("#ab9888"), kahve: T_(["#5b493b", "#6a5642", "#4f4138", "#6b5640", "#5f4d44"]), kizil: T_(["#6b4a3e", "#7a5547", "#5c4a38"]),
-  acik: T_(["#a39d99", "#98928e", "#aca6a1", "#9d9691", "#a69f9a"]), koyu: T_(["#7f736b", "#86796f", "#766a62", "#8b7f75", "#7a6d66"]), derz: renk("#d6cfc7"), derzK: renk("#8d8178"), harp: T_(["#a3958d", "#998b83", "#ab9d95"]),
+  acik: T_(["#8d8783", "#7f7975", "#9b9590", "#878079", "#928b86"]), koyu: T_(["#7f736b", "#86796f", "#766a62", "#8b7f75", "#7a6d66"]), derz: renk("#e2dcd4"), derzK: renk("#8d8178"), harp: T_(["#a3958d", "#998b83", "#ab9d95"]),
   zemin: T_(["#8f847d", "#847972", "#978c85", "#8a7e77", "#7e736c"]), granit: T_(["#8f8580", "#978d88"]), pano: renk("#4a3a33"), mermer: renk("#c3c9ca"), demir: renk("#191b1c"), bronz: renk("#4b4338"), ahsap: renk("#3a2f27"), yes: T_(["#5a7a3c", "#6d8c49", "#486632", "#7d9456"]), ot: T_(["#b09a63", "#9c8750", "#c2ad78"])
 };
 const leke = (x, w, h, r, n, c, a) => { for (let i = 0; i < n; i++) { const X = r() * w, Y = r() * h, q = 10 + r() * 46, m = 11, f = r() * 6; x.fillStyle = `rgba(${c},${a * (0.5 + r() * 0.5)})`; x.beginPath(); for (let k = 0; k < m; k++) { const t = (k / m) * 6.283, e = q * (0.65 + 0.5 * Math.abs(Math.sin(k * 2.3 + f))); x.lineTo(X + e * 1.3 * Math.cos(t), Y + e * Math.sin(t)); } x.closePath(); x.fill(); } };

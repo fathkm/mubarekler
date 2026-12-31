@@ -32,7 +32,7 @@ export function fatih(S) {
     sil: (b) => b.A < 260 && uz(b.m || [999, 999], C) < 14,
     alan: [["mermerZ", ccw([P(-13, -11.5), P(24, -11.5), P(24, 12.5), P(-13, 12.5)])]],
     agac: [["cam", ...P(13, -18.5), 1.25], ["cam", ...P(2, -18), 1.15], ["servi", ...P(-3, -16), 1.6], ["servi", ...P(6, -19), 1.8], ["servi", ...P(27, -15.5), 1.5], ["servi", ...P(-9, -17.5), 1.7], ["servi", ...P(0, -25), 1.8], ["cinar", ...P(9, -26), 1.1], ["servi", ...P(17, -28), 1.6], ["servi", ...P(6, 14.5), 1.3], ["cinar", ...P(15, 15.5), 0.95], ["servi", ...P(-7, 14.6), 1.4]],
-    vakit: "ogle", yayDar: [-3, 3], bakis: { u: [0.98, 0.2], e: 0.19, d: 26 }, yuru: [...P(17, -5), ...P(12.5, 0)], engeller: [], icMalzeme: fmMalzeme, icCanli: (K, sahne) => canli(o, S, K, sahne)
+    vakit: "ogle", yayDar: [-3, 3], bakis: { u: [0.98, 0.2], e: 0.15, d: 21 }, yuru: [...P(17, -5), ...P(12.5, 0)], engeller: [], icMalzeme: fmMalzeme, icCanli: (K, sahne) => canli(o, S, K, sahne)
   };
   const W = (q, h) => [...q, G + h];
   o.ziyaret = () => [
@@ -52,14 +52,14 @@ export function fatih(S) {
     for (const [c, y] of [[1.25, 0], [0.9, 0.16], [0.55, 0.32]]) { if (y < 0.1) temel(S, "fmTas", ofset(D, c), G + y, T2); S.silme("fmTas", D, G + y - 0.16, 0.16, c, T2); }
     D.forEach((a, i) => {
       const b = D[(i + 1) % N], kapi = i === N - 1, F = yuz(S, a, b, G), l = F.l;
-      cepheYap(S, "fmTas", a, b, G, H1, kapi ? [{ x: l / 2, w: 1.5, y: 0, h: 3.12, t: "yuvarlak", c: null, iz: "yok" }] : [{ x: l / 2, w: 1.27, y: 1.39, h: 2.29, t: "duz", c: "#eceae5", cm: "fmTas", cg: 0.17, cik: 0.05, iz: "yok" }], { r: T1, kalin: 0.5, cam: false });
-      cepheYap(S, "fmTas", a, b, G + H1, H - H1, [{ x: l / 2, w: 1.08, y: 0.62, h: 2.38, t: "yuvarlak", c: "#eceae5", cm: "fmTas", cg: 0.26, cik: 0.03, iz: "yok" }], { r: T1, kalin: 0.5, cam: false });
+      cepheYap(S, "fmTas", a, b, G, H1, kapi ? [{ x: l / 2, w: 1.5, y: 0, h: 3.12, t: "yuvarlak", c: null, iz: "yok" }] : [{ x: l / 2, w: 1.27, y: 1.39, h: 2.29, t: "duz", c: "#eceae5", cm: "fmTas", cg: 0.17, cik: 0.11, iz: "yok" }], { r: T1, kalin: 0.5, cam: false });
+      cepheYap(S, "fmTas", a, b, G + H1, H - H1, [{ x: l / 2, w: 1.08, y: 0.62, h: 2.38, t: "yuvarlak", c: "#eceae5", cm: "fmTas", cg: 0.26, cik: 0.09, iz: "yok" }], { r: T1, kalin: 0.5, cam: false });
       if (!kapi) {
         const h = 2.29, y = 1.39; F.dik("fmGolge", -0.62, 0.62, y, y + h, -0.24); F.dik("fmSebeke", -0.635, 0.635, y, y + h, -0.1);
-        F.serit("fmTas", yay(1.66, 3.92, 0.83).slice(1), 0.17, 0.05, { kapali: false, r: T2 }); F.serit("fmTas", yay(1.66, 3.92, 0.83).slice(1), 0.03, 0.075, { kapali: false, r: T1 }); F.kutu("fmTas", 0, 3.82, 0.04, 1.86, 0.1, 0.12, T2); F.kutu("fmTas", 0, 1.1, 0.05, 1.72, 0.13, 0.18, T2);
-        for (const [x0, x1, y0, y1] of [[-1.16, 1.16, 4.86, 4.92], [-1.16, -1.1, 1.1, 4.86], [1.1, 1.16, 1.1, 4.86]]) F.kutu("fmTas", (x0 + x1) / 2, y0, 0.012, x1 - x0, y1 - y0, 0.05, T2);
+        F.serit("fmTas", yay(1.66, 3.92, 0.83).slice(1), 0.17, 0.1, { kapali: false, r: T2 }); F.serit("fmTas", yay(1.66, 3.92, 0.83).slice(1), 0.04, 0.15, { kapali: false, r: T1 }); F.kutu("fmTas", 0, 3.76, 0.05, 1.8, 0.07, 0.14, T1); F.kutu("fmTas", 0, 3.83, 0.09, 1.98, 0.1, 0.2, T2); F.kutu("fmTas", 0, 1.13, 0.09, 1.86, 0.11, 0.24, T2); F.kutu("fmTas", 0, 1.04, 0.05, 1.7, 0.09, 0.16, T1);
+        for (const [x0, x1, y0, y1] of [[-1.16, 1.16, 4.86, 4.92], [-1.16, -1.1, 1.1, 4.86], [1.1, 1.16, 1.1, 4.86]]) F.kutu("fmTas", (x0 + x1) / 2, y0, 0.035, x1 - x0, y1 - y0, 0.08, T2);
       }
-      const Y = H1 + 0.62; F.pano("fmGolge", sekilN(yay(1.06, Y, 2.36)), -0.22); F.pano("fmPetek", sekilN(yay(1.08, Y, 2.38)), -0.12, B); F.serit("fmTas", yay(1.62, Y + 1.5, 0.98).slice(1), 0.05, 0.06, { kapali: false, r: T2 });
+      const Y = H1 + 0.62; F.pano("fmGolge", sekilN(yay(1.06, Y, 2.36)), -0.22); F.pano("fmPetek", sekilN(yay(1.08, Y, 2.38)), -0.12, B); F.serit("fmTas", yay(1.62, Y + 1.5, 0.98).slice(1), 0.08, 0.12, { kapali: false, r: T2 }); F.serit("fmTas", yay(1.86, Y + 1.5, 1.1).slice(1), 0.035, 0.07, { kapali: false, r: T1 });
       // Köşe ayakları: altta ve üstte ayrı kaide ve başlıkla
       const c = a, n = [c[0] / R, c[1] / R], t = [-n[1], n[0]], q = (k) => [c[0] + n[0] * k, c[1] + n[1] * k]; for (const [y, h, L, Kk] of [[0.34, 0.92, 1, 0.56], [1.26, 0.1, 1.1, 0.64], [1.36, 0.14, 0.98, 0.56], [1.5, 0.08, 0.86, 0.48], [1.58, 3.12, 0.72, 0.4], [4.7, 0.08, 0.82, 0.46], [4.78, 0.12, 0.74, 0.42], [4.9, 0.12, 0.92, 0.54], [5.02, 0.14, 1.04, 0.64], [H1 + 0.22, 0.62, 0.94, 0.46], [H1 + 0.84, 0.08, 0.84, 0.4], [H1 + 0.92, 2.72, 0.7, 0.32], [H - 0.6, 0.1, 0.8, 0.4], [H - 0.5, 0.12, 0.9, 0.48], [H - 0.38, 0.14, 1.02, 0.58]]) S.kutu("fmTas", q(-0.12), t, G + y, L, Kk, h, T1);
       for (const [y, h, L, Kk, ad] of [[H1 - 0.18, 0.16, 1.2, 0.86, "fmTas"], [H1 - 0.02, 0.1, 1.34, 1.06, "fmTas"], [H1 + 0.08, 0.05, 1.42, 1.14, "kursun"], [H - 0.24, 0.16, 1.2, 0.86, "fmTas"], [H - 0.08, 0.14, 1.36, 1.1, "fmTas"], [H + 0.06, 0.08, 1.5, 1.26, "kursun"]]) S.kutu(ad, q(-0.12), t, G + y, L, Kk, h, ad === "kursun" ? KU : T1);

@@ -7,10 +7,12 @@ import { cevreEkle, yesillik } from "./bulut-d-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
-import { tasDuvar, ot } from "./uc-kumbetler-orgu.js";
+import { tasDuvar as tasDuvarDuz, ot } from "./uc-kumbetler-orgu.js";
 import { takim } from "./tahir-zuhre-orgu.js";
 import { PI, kar, yayN, yayF, kemerTas, kanat, aralikAc } from "./cimcime-ortak.js";
 import { sbMalzeme, R } from "./sirvanli-baba-doku.js";
+import { kabaOrgu } from "./bulut-d-tas32.js";
+const tasDuvar = kabaOrgu(tasDuvarDuz, 0.05, { T: 0.12 }); // taşlar tek tek taşar
 
 const HAM = [2.29, 5.07], TH = PI - 0.123, e0 = [Math.cos(TH), -Math.sin(TH)], n0 = [Math.sin(TH), Math.cos(TH)], D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], K8 = 2 - Math.SQRT2, T22 = Math.tan(PI / 8);
 const MES = { c: [0, 4.85], q: 4.85, p: 0.75, h1: 5.3, q2: 4.2, h2: 6.55, h3: 7.75, R: 3.66, H: 2.74 }, TUR = { c: [-9.0, 8.35], q: 4.15, p: 0.05, h1: 5.15, q2: 3.7, h2: 6.6, q3: 3.4, h3: 7.95, R: 2.5, H: 1.75, pk: 1.17 };
@@ -27,9 +29,9 @@ export function sirvanliBaba(S) {
     dolu: [Dk(-4.85, 4.85, 0, 9.7), Dk(-13.15, -4.85, 4.2, 12.5)], sil: (b) => { const [a, q] = ab(...b.m); return a > -16 && a < 8 && q > -7 && q < 16; },
     alan: [["cim", Dk(-17, 12, -9, 17)], ["tasZ", Dk(-4.3, 8.5, -9, 0.3)]],
     agac: [["cam", ...P(-10.5, 17), 1.25], ["servi", ...P(-6.4, 16), 1.15], ["cam", ...P(10.5, 10.5), 1.2], ["cam", ...P(9.8, 16), 1.05], ["cinar", ...P(-15.6, 0.5), 0.75], ["servi", ...P(-17, 9), 1.1], ["cam", ...P(3, 19), 1.0]],
-    bakis: { u: [-n0[0], -n0[1]], e: 0.1, d: 24 }, yuru: [...P(1.5, -9), ...P(0.4, -3.4)]
+    bakis: { u: [-n0[0], -n0[1]], e: 0.08, d: 18.5 }, yuru: [...P(1.5, -9), ...P(0.4, -3.4)]
   };
-  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 0.5 : 0.14; Object.assign(o.bakis, { u: [e0[0] * s - n0[0], e0[1] * s - n0[1]], e: dik ? 0.2 : 0.09, d: dik ? 40 : 24 }); }; o.bakisSec();
+  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 0.5 : 0.14; Object.assign(o.bakis, { u: [e0[0] * s - n0[0], e0[1] * s - n0[1]], e: dik ? 0.2 : 0.07, d: dik ? 40 : 19 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(1.5, -15, 1.7), W(-1.0, -13.4, 1.7)], bak: W(-3.2, 3, 4.3), ad: "Yukarı Türbe", yazi: "Yan yana iki yapı görülür: sağda mescit, solda biraz geride türbe. İkisi de kare planlıdır; kubbeleri kiremitle kaplıdır. Duvarlarda moloz taş ile ince tuğla sıraları birlikte kullanılmıştır." },
     { yol: [W(0.8, -6.8, 1.65), W(0.3, -4.9, 1.65)], bak: W(0, 0, 2.5), ad: "Mescidin kapısı", yazi: "Yapıya kuzeyden, iki kalın ahşap direğin taşıdığı bir sundurmanın altından girilir. Kitabeye göre yapı 1867 yılında tamamlanmıştır." },

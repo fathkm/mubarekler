@@ -29,7 +29,7 @@ export function izzeddinSifaiye(S) {
   const o = {
     merkez: C, yari: 9, on: [Math.cos(YON), Math.sin(YON)], serbest, icKat: g, tepe: UC, duz: [2, 4], icMerkez: P(-23.6, -0.5), dolu: [], P, T: P, g, XY, vakit: "ogle", sil: (b) => { const [X, Y] = XY(...b.m); return Math.abs(X) < 29 && Math.abs(Y) < 33; },
     yer: (x, y, b) => { const [X, Y] = XY(x, y), d = Math.max(Math.abs(X) - 27, Math.abs(Y) - 30.5, 0); return b + (g - 0.1 - b) * (1 - yum(0, 7, d)); },
-    alan: [], agac: [], yayDar: [-15, 15], bakis: { u: [Math.cos(YON - 0.22), Math.sin(YON - 0.22)], e: 0.2, d: 25 }, yuru: [...P(6, 8), ...P(-12.5, 0)], engeller: [], icMalzeme: izMalzeme, icCanli: (K, sahne) => canli(o, K, sahne)
+    alan: [], agac: [], yayDar: [-15, 15], bakis: { u: [Math.cos(YON - 0.05), Math.sin(YON - 0.05)], e: 0.07, d: 17 }, yuru: [...P(6, 8), ...P(-12.5, 0)], engeller: [], icMalzeme: izMalzeme, icCanli: (K, sahne) => canli(o, K, sahne)
   };
   o.ziyaret = () => [
     { yol: [W(8.8, 12, 5.4), W(7.6, 9.5, 2.6)], bak: W(-17, -1.5, 5.6), ad: "Şifaiye Medresesi", yazi: "Burası 1217'de darüşşifa, yani hastane olarak yapıldı. Yaptıran Selçuklu sultanı I. İzzeddin Keykâvus, avlunun güney eyvanında yatar." },

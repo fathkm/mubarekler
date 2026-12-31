@@ -41,6 +41,7 @@ function yuz(tohum, L, U, h0, h1, ic) {
   if (!ic) { const G = x.createLinearGradient(0, 0, 0, H); G.addColorStop(0, "rgba(58,54,38,.34)"); G.addColorStop(0.16, "rgba(70,62,44,.1)"); G.addColorStop(0.75, "rgba(0,0,0,0)"); G.addColorStop(1, "rgba(120,92,58,.4)"); x.fillStyle = G; x.fillRect(0, 0, W, H); for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(52,44,32,${0.04 + r() * 0.09})`; x.fillRect(r() * W, r() * 40, 5 + r() * 26, 60 + r() * 260); } }
   return [c, b];
 }
+export const DIS = { on: ON, sol: SOL, ra: rastDis(1383), rb: rastDis(1388) };
 export const DU = { U: 1.45, h0: -0.5, h1: 2.95 }, IU = { U: 1.152, h0: 0, h1: 2.5 };
 export const duvarT = { on: () => yuz(1371, ON, DU.U, DU.h0, DU.h1), sol: () => yuz(1372, SOL, DU.U, DU.h0, DU.h1), ra: () => yuz(1373, rastDis(1383), DU.U, DU.h0, DU.h1), rb: () => yuz(1374, rastDis(1388), DU.U, DU.h0, DU.h1), ia: () => yuz(1375, rastIc(1391), IU.U, IU.h0, IU.h1, 1), ib: () => yuz(1376, rastIc(1395), IU.U, IU.h0, IU.h1, 1) };
 export const duvarUV = ({ U, h0, h1 }, ayna = 1) => (u, h) => [(ayna * u + U) / (2 * U), (h - h0) / (h1 - h0)];

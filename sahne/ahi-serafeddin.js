@@ -19,7 +19,7 @@ export const kemP = (w, y0, y1, h, n = 16, x = 0) => [[x - w, y0], [x + w, y0], 
 export const yuvP = (w, y0, y1, n = 16, x = 0) => [[x - w, y0], [x + w, y0], ...Array.from({ length: n + 1 }, (_, i) => [x + w * Math.cos((i / n) * Math.PI), y1 + w * Math.sin((i / n) * Math.PI)])];
 
 // Tek tek örülmüş taşlar: her taşın pahı, rengi ve çıkıntısı ayrıdır. dl: boş bırakılacak dikdörtgenler
-export function orgu(S, F, ad, { x0, x1, y0, y1, sira = [0.3, 0.6], en = [0.4, 1.1], dl = [], ren, tohum = 1, z = 0, kab = 0.03, derz = 0.022, oyn = 0 }) {
+export function orgu(S, F, ad, { x0, x1, y0, y1, sira = [0.3, 0.6], en = [0.4, 1.1], dl = [], ren, tohum = 1, z = 0, kab = 0.06, derz = 0.028, oyn = 0 }) {
   const r = rasgele(tohum), Y = S.b(ad), V = F.V; let y = y0;
   while (y < y1 - 0.06) {
     let h = Math.min(y1 - y, sira[0] + r() * (sira[1] - sira[0])); for (const d of dl) for (const e of [d[2], d[3]]) if (e > y + 0.05 && e < y + h) h = e - y; if (y1 - y - h < 0.16) h = y1 - y;
@@ -65,7 +65,7 @@ export function ahiSerafeddin(S) {
     dolu: [kp([[-HY, -HY], [HY, -HY], [HY, HY], [-HY, HY]]), kp([[-3.2, -5.2], [2.9, -5.2], [2.9, -3.8], [-3.2, -3.8]]), kp([[-3.7, -6.6], [0.7, -6.6], [0.7, -5.2], [-3.7, -5.2]]), mp(0, 25.6, -28.5, 0), mp(3.2, 9.1, 0, 2.7), mp(9, 13.3, 0, 1.5), [[-19, -0.3], [-16.7, -15.6], [-9.8, -13.1], [-12.3, 0.6]], [[-8.6, -11.7], [-8.1, -18], [8.8, -16.6], [8, -10.3]], [[1.6, -16.8], [2.9, -28.6], [10.3, -27.1], [8.8, -16.6]], pp(-3.4, 3.4, -2.6, 2.4)],
     alan: [["andezitZ", avlu], ["molozZ", kp([[-4.6, -9], [-1.4, -9.4], [-1.2, -6.8], [-4.6, -6.8]])], ["cim", ccw([[-17, 29.5], [-3.4, 29.8], [-4, 18], [-5.4, 8.4], [-5.6, 0.9], [-18, 0.4]])], ["andezitZ", onM], ["molozZ", pp(-9, 9, 4.6, 9)], ["#8a6b52", cokgenP([-11, 11], 1.7, 18)], ["#8a6b52", cokgenP([-10.4, 15], 1.25, 18)]],
     yama: { m: [-8, -9], y: 27 }, agac: [["cinar", ...K(-4.2, -8.4), 0.62], ["cinar", 9.9, -5.2, 0.7], ["servi", -7.4, 3.9, 0.9], ["servi", -6.7, 6.6, 0.75], ["cinar", 9.6, 8.8, 0.6], ["cinar", -8.6, 9.4, 0.95], ["cinar", -13.6, 24, 0.7]],
-    yayDar: [-9, 14], kamBos: (x, y) => Math.max(S.h(x, y), S.ham(x, y)) + 1.9, bakis: { u: [0.16, 0.987], e: 0.2, d: 19.5 }, yuru: [...K(4.8, 5.2), ...K(kapiA, 4.6)], icMalzeme: () => { const q = ahiMalzeme(); q.ahMermerKapi ||= q.ahMermer; q.ahHarcKapi ||= q.ahHarc; q.icAhHarcKapi ||= q.icAhHarc; return q; }, icCanli: (Q, sahne) => ahiCanli(o, S, Q, sahne)
+    yayDar: [-9, 14], kamBos: (x, y) => Math.max(S.h(x, y), S.ham(x, y)) + 1.9, bakis: { u: [0.16, 0.987], e: 0.13, d: 17 }, yuru: [...K(4.8, 5.2), ...K(kapiA, 4.6)], icMalzeme: () => { const q = ahiMalzeme(); q.ahMermerKapi ||= q.ahMermer; q.ahHarcKapi ||= q.ahHarc; q.icAhHarcKapi ||= q.icAhHarc; return q; }, icCanli: (Q, sahne) => ahiCanli(o, S, Q, sahne)
   };
   o.ziyaret = () => [
     { yol: [hh(10.5, 19, 2.2), hh(7, 14, 1.8)], bak: w(0, 0, 5.4), ad: "Kale eteğindeki türbe", yazi: "Ahi Şerafeddin, Ankara ahilerinin önde gelen adlarındandı. Türbesi Samanpazarı'nda, kalenin güney eteğindedir." },

@@ -15,6 +15,7 @@ const PI = Math.PI, T12 = Math.tan(PI / 12), L8 = (PI * A.R) / 8, kar = (c, k) =
 // Taçkapı nişinin mukarnas sıraları: alt kot, yarı en. Kapıda (0) daha geniş
 export const MK = (k) => (k ? [[1.86, 0.43], [2.2, 0.4], [2.52, 0.29], [2.82, 0.17], [3.24, 0]] : [[1.66, 0.55], [2.04, 0.47], [2.4, 0.36], [2.74, 0.2], [3.24, 0]]);
 export const nis = (k) => { const L = MK(k), n = L.length - 2; return (u) => { const a = Math.min(L[0][1] - 1e-4, Math.abs(u)); let i = 0; while (i < n && a < L[i + 1][1]) i++; const [h0, w0] = L[i], [h1, w1] = L[i + 1], t = (a - w1) / (w0 - w1); return i === n ? h0 + (h1 - h0) * (1 - a / w0) ** 0.62 : h0 + (h1 - h0) * Math.sqrt(Math.max(0, 1 - t ** 2.2)); }; };
+for (const q of Object.keys(R)) { const z = ["oyma", "derz"].includes(q) ? [R[q]] : ["tas", "kaide", "pah", "kusak", "duvar"].includes(q) ? R[q] : []; for (const c of z) if (!c.kis) { c[0] *= 0.42; c[1] *= 0.5; c[2] *= 0.62; c.kis = 1; } } // fotoğraftaki koyu kahve taş
 export const PEN = (k) => (k ? { w: 0.36, y: 0, u: 1.34 } : { w: 0.41, y: -A.BH, u: 1.5 });
 
 export function ustaSagird(S) {
@@ -29,7 +30,7 @@ export function ustaSagird(S) {
   };
   const o = {
     A, C, g, yk, P, W, G, ab, r, cep, serbest, T: P, get icKat() { return kat; }, icMerkez: C, merkez: C, yari: 8, on: [0, 1], tepe: A.TEP - H0, vakit: "ogle", duz: [20, 44], hedefKay: [0, 0], dolu: [Q(-A.AB, A.AB, -A.AB, MR.b1)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 21,
-    alan: [["#a8904f", Q(-YD, YD, -YD, YD)]], agac: [], yayDar: [-20, 10], bakis: { u: [Math.sin(-1.36), Math.cos(-1.36)], e: 0.05, d: 27 }, yuru: [...P(3, 11), ...P(0, 7)], icMalzeme: () => usMalzeme(S.cep), icCanli: (K, sahne) => usCanli(o, S, K, sahne)
+    alan: [["#a8904f", Q(-YD, YD, -YD, YD)]], agac: [], yayDar: [-20, 10], bakis: { u: [Math.sin(-2.36), Math.cos(-2.36)], e: 0.03, d: 17 }, yuru: [...P(3, 11), ...P(0, 7)], icMalzeme: () => usMalzeme(S.cep), icCanli: (K, sahne) => usCanli(o, S, K, sahne)
   };
   const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden
   o.ziyaret = () => [
@@ -98,7 +99,7 @@ export function ustaSagird(S) {
       for (const s of [-1, 1]) cubukM(M, Array.from({ length: 11 }, (_, i) => { const t = i / 10; return [s * (0.12 - 0.24 * t + 0.05 * Math.sin(t * PI * 2)), 0.35 - 0.27 * t]; }), 0.018, 0.02, oyu(k, 1)); kutu("usDuz", M, 0, 0.03, 0.38, 0.045, 0, 0.03, oyu(k, 2));
       kemerler(k, YZ(k)); }
   }
-  const RL = [[0, 0.002, 0.55], [0.004, 0.022, 0.9], [0.018, 0.032, 1.08], [0.032, 0.022, 0.95], [0.036, 0.002, 0.55]];
+  const RL = [[-0.03, 0.004, 0.32], [0, 0.004, 0.42], [0.006, 0.05, 0.62], [0.02, 0.064, 1.14], [0.038, 0.05, 1], [0.044, 0.004, 0.5], [0.07, 0.004, 0.32]]; // derin gölgeli silme
   const cubukM = (M, L, q, d, c, ad = "usDuz") => { for (let i = 1; i < L.length; i++) cubuk(S, ad, M(...L[i - 1], d), M(...L[i], d), q, c, 5); };
   // Her bölmenin üstünde yan yana iki kemer; aralarında zencirekli sarkıt
   function kemerler(k, M) {
@@ -156,6 +157,8 @@ export function ustaSagird(S) {
   }
   /* ================= Avlu: alçak taş duvar, kuru ot ================= */
   function avlu() {
+    // fotoğraftaki kuru ot örtüsü: araziyi izleyen ince zemin
+    { const a = cep ? 4.4 : 2.2, V = (x, y) => { const p = P(x, y); return [...p, S.h(...p) + 0.03]; }, t = (x, y) => { const k = 0.95 + 0.06 * Math.sin(x * 0.7 + Math.sin(y * 0.5) * 2) + 0.04 * Math.sin(y * 0.9); return [0.33 * k, 0.29 * k, 0.15 * k]; }, n = Math.round((2 * YD - 0.4) / a), w = (2 * YD - 0.4) / n, z = (i) => -YD + 0.2 + i * w; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = z(i), y = z(j); if (Math.max(Math.abs(x + w / 2), Math.abs(y + w / 2)) < A.AB - w) continue; S.b("duz").dort(V(x, y), V(x + w, y), V(x + w, y + w), V(x, y + w), [0, 0, 1, 0, 1, 1, 0, 1], t(x, y)); } }
     const q = YD; for (let k = 0; k < 4; k++) { const n = 14; for (let i = 0; i < n; i++) { const u0 = -q + (2 * q * i) / n, u1 = -q + (2 * q * (i + 1)) / n, um = (u0 + u1) / 2, f = (k * PI) / 2, d = [Math.sin(f), Math.cos(f)], t = [-d[1], d[0]], c = [C[0] + d[0] * q + t[0] * um, C[1] + d[1] * q + t[1] * um]; if (k === 1 && Math.abs(c[1] - C[1] - 7) < 1) continue; const y = Math.min(S.h(...c), S.h(c[0] + d[0], c[1] + d[1])), y1 = S.h(...c) + 0.92;
           for (const e of [1, -1]) { const M = e > 0 ? duzM(C, f, q + 0.22, y1) : (u, h, z = 0) => duzM(C, f, q - 0.22, y1)(-u, h, -z), a = e > 0 ? u0 : -u1, b = e > 0 ? u1 : -u0; tasDuvar(Y("Kaide"), M, [y - y1 - 0.5, -0.64, -0.31, 0], () => [a, b], { r, en: [0.45, 0.8], g: 0.005, dd: 0.012, derz: kar(R.derz, 0.8), renk: (j, z) => kar(sec(R.duvar, z), 0.86 + z() * 0.22) }); } S.kutu("usKaide", c, t, y1, u1 - u0 + 0.01, 0.6, 0.14, kar(sec(R.duvar), 1.08)); } }
     for (const [e, f] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) { const c = P(e * q, f * q), y = S.h(...c); S.kutu("usKaide", c, [1, 0], y - 0.6, 0.62, 0.62, 1.68, R.duvar[0]); S.kutu("usKaide", c, [1, 0], y + 1.08, 0.72, 0.72, 0.12, R.duvar[2]); }

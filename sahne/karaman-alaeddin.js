@@ -30,7 +30,7 @@ export function karamanAlaeddin(S) {
     dolu: [yuz12(A.AP), Q(DV.a0, DV.a1, DV.b0, DV.b1)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 11 || (b.ek && Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 24),
     alan: [["cim", Q(-15, 15, -13, 26)], ["kaldirimZ", yuz12(A.AP + 1.1)], ["kaldirimZ", [P(-0.9, 5.6), P(0.9, 5.6), P(-3.6, 24), P(-5.6, 24)]]],
     agac: [["cinar", -5.6, 8.2, 0.62], ["cinar", -7.4, 1.4, 0.68], ["cinar", -11, 12, 0.7], ["cinar", -12.5, 4, 0.6], ["cinar", 10.8, -3.2, 0.72], ["cinar", 12.5, 2.4, 0.66], ["cam", 9.6, 5.6, 0.6], ["cam", 13.4, -8.6, 0.6], ["cam", 7.2, -9.6, 0.5], ["cinar", -10.4, -7.4, 0.7]].map(([e, a, b, k]) => [e, ...P(a, b), k]),
-    bakis: { u: [Math.sin(A.az - 0.36), Math.cos(A.az - 0.36)], e: 0.12, d: 15.5 }, yuru: [...P(-1.6, 13), ...P(0, 4.2)], icMalzeme: () => alMalzeme(S.cep)
+    bakis: { u: [Math.sin(A.az - 0.36), Math.cos(A.az - 0.36)], e: 0.06, d: 14.2 }, yuru: [...P(-1.6, 13), ...P(0, 4.2)], icMalzeme: () => alMalzeme(S.cep)
   };
   o.ziyaret = () => [
     { yol: [W(4.6, 17, 3.2), W(2.2, 12.4, 1.9)], bak: W(0, 2, 4.6), ad: "Alâeddin Bey Kümbeti", yazi: "Karamanoğulları beyi Alâeddin Bey'in türbesidir. Karaman'ın Hisar Mahallesi'ndedir. Gövdesi içten ve dıştan on iki yüzlüdür, düzgün kesme taştan örülmüştür." },
@@ -53,12 +53,12 @@ export function karamanAlaeddin(S) {
   /* ================= Gövde ================= */
   const PK = 3, PEN = { u0: -0.42, u1: 0.42, alt: 1.75, ust: () => 3.12 }, MZ = { u0: -0.09, u1: 0.09, alt: 6.55, ust: (u) => 6.78 + Math.sqrt(Math.max(0, 0.0081 - u * u)) };
   function govde() {
-    Y("kaDuz").duz(yuz12(A.AP + 0.95), null, g, R.basamak[1]); for (let k = 0; k < 12; k++) { const M = duzM(C, A.az + (k * PI) / 6, A.AP + 0.95, g), e = (A.AP + 0.95) * T12; tasDuvar(Y("kaTas"), M, [-0.75, -A.SET, -0.01], () => [-e, e], { r, en: [0.5, 0.9], g: 0.004, dd: 0.01, renk: (j, z) => kar(sec(R.basamak, z), 0.85 + z() * 0.14) }); }
+    Y("kaDuz").duz(yuz12(A.AP + 0.95), null, g, R.basamak[1]); for (let k = 0; k < 12; k++) { const M = duzM(C, A.az + (k * PI) / 6, A.AP + 0.95, g), e = (A.AP + 0.95) * T12; tasDuvar(Y("kaTas"), M, [-0.75, -A.SET, -0.01], () => [-e, e], { r, en: [0.5, 0.9], g: 0.008, dd: 0.028, kal: () => (r() - 0.5) * 0.02, renk: (j, z) => kar(sec(R.basamak, z), 0.85 + z() * 0.14) }); }
     for (let k = 0; k < 12; k++) {
       const M = YZ(k), dl = k ? [] : [{ u0: -0.51, u1: 0.51, alt: A.E, ust: nis }]; if (k === 1 || k === 5) dl.push(MZ); if (k === PK) dl.push(PEN); if (k === 6) dl.push({ u0: 0.3, u1: 0.44, alt: 0.55, ust: () => 0.95 });
       // yağmur izi ve tabandaki nem
       const kirli = (u, h) => (1 - 0.16 * Math.exp(-h / 0.5)) * (1 - 0.13 * Math.max(0, Math.sin(u * 4.2 + k * 2.4)) * yum(1.4, 6.6, h)), pas = (u, h, c) => (k === 7 && h > 2.7 && h < 3.3 && u < 0.5 ? c.map((v, i) => v * [1.02, 0.8, 0.55][i]) : leke(u, h, c)), leke = (u, h, c) => { const q = Math.max(0, Math.sin(u * 2.6 + k * 1.9) * Math.sin(h * 1.15 + k * 0.8)) * 0.9; return c.map((v, i) => v * (1 - q * [0.04, 0.13, 0.27][i])); };
-      tasDuvar(Y("kaTas"), M, [...sirala(0, A.K1, 0.245), ...sirala(A.K1, A.K2, 0.24).slice(1), ...sirala(A.K2, A.SAC, 0.236).slice(1)], () => [-s - 0.001, s + 0.001], { r, en: [0.3, 0.72], g: 0.0032, gu: 0.0032, dd: 0.011, delik: dl, derz: R.derz, kal: () => (r() - 0.5) * 0.006, renk: (j, z, u, h) => pas(u, h, kar(z() < 0.05 ? sec(R.kir, z) : sec(R.tas, z), (0.92 + z() * 0.14) * kirli(u, h))) });
+      tasDuvar(Y("kaTas"), M, [...sirala(0, A.K1, 0.245), ...sirala(A.K1, A.K2, 0.24).slice(1), ...sirala(A.K2, A.SAC, 0.236).slice(1)], () => [-s - 0.001, s + 0.001], { r, en: [0.3, 0.72], g: 0.006, gu: 0.006, dd: 0.028, delik: dl, derz: R.derz, kal: () => (r() - 0.5) * 0.024, renk: (j, z, u, h) => pas(u, h, kar(z() < 0.05 ? sec(R.kir, z) : sec(R.tas, z), (0.92 + z() * 0.14) * kirli(u, h))) });
       // saçağın altındaki kuşak; kapının sağındaki yüzde büyük bölümü dökülmüş
       const par = k === 11 ? [[-s, -0.62], [0.45, s]] : k === 5 ? [[-s, 0.62]] : [[-s, s]]; for (const [p, q] of par) { kusakYol(Y("kaSerit"), M, [[p, A.Y0], [q, A.Y0]], A.Y1 - A.Y0, 0.012, SR.yazi, KS, (u) => kar(R.oyma, 0.86 + 0.06 * Math.sin(k * 1.9 + u * 3)), { s0: k * 0.37 }); for (const h of [A.Y0 - 0.014, A.Y1]) kutu("kaDuz", M, (p + q) / 2, h, q - p, 0.014, 0, 0.014, kar(R.tas[2], 0.92)); }
       if (k === 1 || k === 5) { yanlar("kaTas", M, [[-0.09, 6.55], ...Array.from({ length: 9 }, (_, i) => { const u = -0.09 + i * 0.0225; return [u, MZ.ust(u)]; }), [0.09, 6.55], [-0.09, 6.55]], 0, -0.3, kar(R.tas[3], 0.5)); levha("kaKara", M, -0.1, 0.1, 6.5, 6.9, -0.28, [0, 0, 1, 1]); }
@@ -90,7 +90,7 @@ export function karamanAlaeddin(S) {
     const M = YZ(0), E = A.E, oy = (u, h) => kar(R.oyma, 0.93 + 0.05 * Math.sin(h * 3.1 + u * 5)), nd = -0.36, bz = kar(R.oyma, 0.96), b0 = E + 0.03;
     // iki kuşak ve aralarındaki silmeler (sağ alttan yukarı, sola, aşağı)
     const yol = (x, y) => [[x, b0], [x, y], [-x, y], [-x, b0]]; kusakYol(Y("kaSerit"), M, yol(0.888, 5.292), 0.142, 0.01, SR.yazi, KS, oy); kusakYol(Y("kaSerit"), M, yol(0.688, 5.078), 0.13, 0.008, SR.rumi, KS, oy);
-    profil(Y("kaDuz"), M, yol(0.945, 5.345), [[0, 0, 0.7], [0, 0.022, 0.9], [0.022, 0.034, 1.04], [0.045, 0.028, 1], [0.057, 0.008, 0.6]], bz); profil(Y("kaDuz"), M, yol(0.746, 5.146), [[0, 0.008, 0.55], [0.004, 0.026, 0.95], [0.028, 0.038, 1.05], [0.05, 0.026, 0.98], [0.058, 0.006, 0.55]], bz); profil(Y("kaDuz"), M, yol(0.558, 4.946), [[0, 0.006, 0.55], [0.002, 0.018, 0.95], [0.016, 0.018, 1.02], [0.018, 0, 0.6]], bz);
+    profil(Y("kaDuz"), M, yol(0.945, 5.345), [[0, 0, 0.5], [0, 0.045, 0.9], [0.022, 0.06, 1.08], [0.045, 0.045, 1], [0.057, 0.008, 0.45]], bz); profil(Y("kaDuz"), M, yol(0.746, 5.146), [[0, 0.008, 0.45], [0.004, 0.045, 0.95], [0.028, 0.06, 1.08], [0.05, 0.04, 0.98], [0.058, 0.006, 0.45]], bz); profil(Y("kaDuz"), M, yol(0.558, 4.946), [[0, 0.006, 0.55], [0.002, 0.018, 0.95], [0.016, 0.018, 1.02], [0.018, 0, 0.6]], bz);
     for (const e of [-1, 1]) { levha("kaPano", M, e * 0.62 - 0.07, e * 0.62 + 0.07, E + 0.02, E + 0.27, 0.014, PN.kapi, bz); // alttaki palmetli taşlar
       const x0 = e * 0.365; levha("kaPano", M, x0 - 0.128, x0 + 0.128, 4.62, 4.885, 0.008, e > 0 ? PN.allah : PN.muh, bz); levha("kaPano", M, e * 0.178 - 0.043, e * 0.178 + 0.043, 4.69, 4.885, 0.007, PN.kapi, bz);
       // dilimli taş topuzlar

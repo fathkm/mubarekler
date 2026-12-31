@@ -1,6 +1,7 @@
 // GÜLBAHAR HATUN TÜRBESİ (Ortahisar/Trabzon; kitabesi 911/1505-06): sekizgen kesme taş gövde, geri çekilmiş sekizgen kasnak, hafif sivri kurşun kubbe
 // Dayanak: harita sınırı (OpenStreetMap), Commons'taki serbest lisanslı fotoğraflar, KÜRE Ansiklopedi. Ölçüler harita ile fotoğraf oranından kestirildi.
 // D3(x,y,h): türbe ortasından doğu, kuzey, yukarı (metre). İçinin serbest fotoğrafı yoktur; kapı kapalı, ziyaret kapının önünde biter.
+import { izTakim, yelpaze } from "./bulut-k-iz.js";
 import { temel, icinde } from "./yapi.js";
 import { yum, dortN, kemerN } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
@@ -55,14 +56,19 @@ export function trabzonGulbahar(S) {
       }
       if (i === 1 || i === 4) levha(F, "tgBes0", SIL); else if (i === 7) levha(F, "tgBes1", renk("#8d8a80")); else if (i === 2 || i === 3) { const e = 0.27; F.dik("tgSemse", -e * 1.25, e * 1.25, 4.29 - e, 4.29 + e, 0.055); } else rozet(F, 0, 4.29, 0.2, "tgRozet" + (i % 2), 0.045);
     });
+    // Kesme taş sıraları: sarıdan griye kayan bloklar, açık derzler, kopmuş kenarlar; dipte nem, silme altında kara iz
+    D.forEach((p, i) => { if (i === 4 || i === 5) return; const F = yuz(S, p, D[(i + 1) % 8], Z), l = F.l / 2, iz = izTakim({ pano: yelpaze(S), r, cep }), N = (u, h, k) => F.V(u, h, k + (i && h > 3.93 ? 0.045 : 0)), HH = [0.34, 0.66, 0.98, 1.3, 1.62, 1.94, 2.26, 2.58, 2.9, 3.22, 3.57, 3.93], bos = (a, b, h0, h1) => { const y = i ? 0.98 : 1.24, t = i ? 3.42 : 3.72; if (i !== 3 && b > -y && a < y && h0 < t) return true; return h1 > 4.0 && b > -0.6 && a < 0.6; };
+      const bl = (h0, h1) => { for (let u = -l + 0.02; u < l - 0.1; ) { const b = Math.min(l - 0.02, u + 0.35 + r() * 0.6), q = r(); if (b - u > 0.15 && !bos(u, b, h0, h1)) { const w = (b - u) / 2, m = (u + b) / 2; if (q < 0.62) yelpaze(S)("tgTas", N, [[u + 0.008, h0 + 0.008], [b - 0.008, h0 + 0.008], [b - 0.008, h1 - 0.008], [u + 0.008, h1 - 0.008]], 0.005, q < 0.14 ? kar([0.86, 0.87, 0.86], 0.62 + r() * 0.12) : q < 0.34 ? kar(KREM, 0.76 + r() * 0.08) : kar([1.08, 1.0, 0.82], 0.94 + r() * 0.14)); if (r() < 0.4) iz.leke("tgDuz", N, m + (r() - 0.5) * w, r() < 0.6 ? h0 + 0.015 : h1 - 0.015, 0.02 + r() * 0.07, 0.008 + r() * 0.02, 0.0065, kar(KOYU, 0.62 + r() * 0.3)); if (r() < 0.55) F.kutu("tgDuz", b, h0, (i && h0 > 3.9 ? 0.045 : 0) + 0.003, 0.008, h1 - h0, 0.004, kar(KOYU, 0.7)); } u = b; } };
+      for (let j = 1; j < HH.length; j++) bl(HH[j - 1], HH[j]); bl(3.95, 4.3); bl(4.31, 4.69); if (!cep) iz.harc("tgDuz", N, [-l, l], [...HH.slice(0, -1), 4.305], 26, 0.0068, kar(KOYU, 0.6), { boy: [0.3, 1.0], en: [0.003, 0.007], bos: (a, h) => bos(a, a, h, h) });
+      for (let k = 0; k < (cep ? 6 : 16); k++) { const u = (r() * 2 - 1) * (l - 0.08), us = r() < 0.6, h = us ? 4.7 : 5.2; const b = 0.08 + r() ** 2 * (us ? 0.7 : 0.35); if (!bos(u, u, h - b, h)) iz.akinti("tgDuz", N, u, h, 0.008 + r() * 0.018, b, 0.0078 + (us ? 0 : 0.09), kar(SIL, 0.62 + r() * 0.2)); } for (let k = 0; k < (cep ? 6 : 18); k++) { const u = (r() * 2 - 1) * (l - 0.2); if (!i && Math.abs(u) < 0.9) continue; iz.leke("tgDuz", F.V, u, 0.36 + r() * 0.14, 0.06 + r() * 0.16, 0.02 + r() * 0.06, 0.0072, kar(YES[r() * 3 | 0], 0.75)); } });
     // Çepeçevre bilezik ve saçak silmesi
-    S.silme("tgTas", D, Z + 4.76, 0.22, 0.09, renk("#efe4c8")); S.silme("tgDuz", D, Z + 4.71, 0.05, 0.045, SIL);
+    S.silme("tgTas", D, Z + 4.76, 0.22, 0.09, renk("#efe4c8")); S.silme("tgDuz", D, Z + 4.71, 0.05, 0.045, SIL); S.silme("tgDuz", D, Z + 4.745, 0.018, 0.075, kar(KOYU, 0.6)); S.silme("tgDuz", D, Z + 4.98, 0.022, 0.07, kar(KOYU, 0.75)); for (const [y, dd] of [[5.262, 0.075], [5.342, 0.12], [5.402, 0.18]]) S.silme("tgDuz", D, Z + y, 0.012, dd, kar(KOYU, 0.45));
     for (const [y, h, d] of [[5.22, 0.05, 0.05], [5.27, 0.08, 0.09], [5.35, 0.06, 0.15], [5.41, 0.07, 0.22]]) S.silme("tgDuz", D, Z + y, h, d, kar(SIL, 0.95)); S.silme("kursun", D, Z + 5.48, 0.045, 0.31, KENAR);
     // Güney ve batı eteklerinde yosun, dipte ot
     const Y = S.b("blDuz"); for (let i = 0; i < (cep ? 40 : 110); i++) { const a = r() * P2, q = (AP + 0.14) / Math.cos(((a - F0 + Math.PI / 8 + 20 * P2) % (P2 / 8)) - Math.PI / 8), x = q * Math.cos(a), y = q * Math.sin(a); if (Math.abs(((a - F0 + 3 * Math.PI) % P2) - Math.PI) < 0.33) continue; ot(Y, [x, y, Math.max(S.h(x, y), x < -3 ? Z + 0.62 : -1e9)], 0.06 + r() * 0.13, r, YES, 4); }
   }
-  function levha(F, ad, c) { F.dik(ad, -0.42, 0.42, 4.09, 4.5, 0.056); cerceve(F, -0.45, 0.45, 4.06, 4.53, [[0, 0.03, 0.07]], "tgDuz", c); }
-  function rozet(F, x, y, q, ad, z = 0) { const L = Array.from({ length: 28 }, (_, k) => [x + q * Math.cos((k / 28) * P2), y + q * Math.sin((k / 28) * P2)]); F.sek("tgDuz", sekilN(L), z, 0.04, SIL); F.pano(ad, sekilN(L), z + 0.042); }
+  function levha(F, ad, c) { F.dik(ad, -0.42, 0.42, 4.09, 4.5, 0.056); cerceve(F, -0.45, 0.45, 4.06, 4.53, [[0, 0.03, 0.085]], "tgDuz", c); cerceve(F, -0.485, 0.485, 4.025, 4.565, [[0, 0.016, 0.058]], "tgDuz", kar(KOYU, 0.75)); }
+  function rozet(F, x, y, q, ad, z = 0) { const L = Array.from({ length: 28 }, (_, k) => [x + q * Math.cos((k / 28) * P2), y + q * Math.sin((k / 28) * P2)]); F.sek("tgDuz", sekilN(L), z, 0.04, SIL); F.pano(ad, sekilN(L), z + 0.042); const h = [...L, L[0]]; boru(S, "tgDuz", F, h, z + 0.046, 0.017, kar(SIL, 1.12), false, 6); boru(S, "tgDuz", F, h.map(([a, b]) => [x + (a - x) * 1.13, y + (b - y) * 1.13]), z + 0.004, 0.011, kar(KOYU, 0.7), false, 4); }
   function kapiYuz(F, ton, koyu, acik) {
     const l = F.l / 2, N = nis(1.34, -0.001, 2.44, 3.26, 20), K = yayY(0, 0.84, 0.05, 1.86, 0.36, 14);
     F.sek("tgTas", sekilN([[-l, -0.3], [-0.67, -0.3], ...ters(N), [0.67, -0.3], [l, -0.3], [l, H], [-l, H]]), -0.36, 0.36, ton); F.sek("tgTas", sekilN([[-l + 0.05, -0.3], [-0.42, -0.3], ...ters(K), [0.42, -0.3], [l - 0.05, -0.3], [l - 0.05, H], [-l + 0.05, H]]), -0.8, 0.44, kar(ton, 0.97));

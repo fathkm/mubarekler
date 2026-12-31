@@ -36,7 +36,7 @@ export function hayrani(S) {
     merkez: [0, 0], yari: 7, on: U, yer, serbest, icKat: g + KAT, P: g + KAT, g, K, ab, eng, T: K, icMerkez: [0, 0], tepe: 15.5, vakit: "sabah", hedefKay: [0, 0], dolu: [gov], engeller: [],
     sil: (b) => Math.hypot(...b.m) < 6.5 || (b.ek && Math.hypot(...b.m) < 17), alan: [["cim", ccw([[-30, -30], [16, -30], [16, 30], [-30, 30]].map((q) => K(...q)))], ["mermerZ", ccw(DUZ.map((q) => K(...q)))], ["mermerZ", dk(-8, 2.6, -10, -7.8)]],
     agac: [[-11, -9, 1.25], [-14, -3, 1.35], [-12.5, 4, 1.2], [-10.5, 10, 1.3], [-4, 12.5, 1.15], [2, 14, 1.2], [1.2, 10.6, 0.95], [-17, 11, 1.4], [-18, -11, 1.35], [-8, -15, 1.3], [-1.5, -17, 1.1], [4, -22, 1.2], [-21, 1, 1.4], [-3, 20, 1.3], [3, 21, 1.1], [-12, 20, 1.35], [-13, -21, 1.3], [-22, -19, 1.4], [-24, 9, 1.4], [3.2, 28, 1.2]].map(([x, y, s]) => ["cam", ...K(x, y), s]),
-    bakis: { u: K(0.9, -0.44), e: 0.1, d: 22 }, yuru: [...K(10, -1.5), ...K(4.2, 0)], icMalzeme: hyMalzeme, icCanli: (Q, sahne) => hyCanli(o, S, Q, sahne),
+    bakis: { u: K(0.9, -0.44), e: 0.08, d: 20 }, yuru: [...K(10, -1.5), ...K(4.2, 0)], icMalzeme: hyMalzeme, icCanli: (Q, sahne) => hyCanli(o, S, Q, sahne),
     insan: () => [[...K(1.5, -0.9), g + KAT, K(-0.6, -0.5), "dua", "amca", 1], [...K(-0.6, 1.75), g + KAT, K(-0.6, -0.4), "bagli", "hanim", 1], [...K(7.6, 2.2), g, K(0, 0), "bagli", "genc"]]
   };
   o.ziyaret = () => [
@@ -102,7 +102,7 @@ export function hayrani(S) {
   const L_ = [0]; for (let i = 1; i < PR.length; i++) L_.push(L_[i - 1] + uz(PR[i - 1], PR[i])); const BOY = L_.at(-1);
   function kes(s) { let i = 1; while (i < PR.length - 1 && L_[i] < s) i++; const l = L_[i] - L_[i - 1], k = (s - L_[i - 1]) / l, a = PR[i - 1], b = PR[i]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, (b[1] - a[1]) / l, -(b[0] - a[0]) / l]; }
   // t: dilim içinde -1..1; son onda birler dilimler arasındaki düz şerittir
-  function nokta(i, t, s, d = 0) { const [R, h, nr, nh] = kes(s), q = Math.min(1, Math.abs(t) / 0.9), a = tetha(i) + (t * PI) / 16, e = R * (0.85 + 0.15 * Math.sqrt(Math.max(0, 1 - q * q))) + d * nr, n = yn(a); return [n[0] * e, n[1] * e, g + h + d * nh]; }
+  function nokta(i, t, s, d = 0) { const [R, h, nr, nh] = kes(s), q = Math.min(1, Math.abs(t) / 0.9), a = tetha(i) + (t * PI) / 16, e = R * (0.78 + 0.22 * Math.sqrt(Math.max(0, 1 - q * q))) + d * nr, n = yn(a); return [n[0] * e, n[1] * e, g + h + d * nh]; }
   // Sırlı tuğla desenleri; j: sıra, c: sıradaki tuğla
   // [dilim içindeki yer, renk, en] listesi döner
   const tekrar = (bas, ara, L = []) => { for (let t = -0.88 + (((bas % ara) + ara) % ara); t < 0.86; t += ara) L.push(t); return L; };

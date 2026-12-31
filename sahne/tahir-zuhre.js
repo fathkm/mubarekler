@@ -30,7 +30,7 @@ export function tahirZuhre(S) {
     dolu: [dk(-O.L, 0, 0, O.MB), dk(O.KS, 0, O.MB, O.B)], engeller: [], sil: (b) => /tahir/i.test(b.ad || "") || Math.hypot(b.m[0], b.m[1]) < 6,
     alan: [["mermerZ", dk(0, AV.a1, 0, AV.b1 + 3)], ["kaldirimZ", dk(-O.L, 0, O.MB, 11.2)], ["cim", dk(AV.a0, -0.6, 11.2, AV.b1)], ["kaldirimZ", dk(-O.L - 1.7, AV.a1, -1.7, 0)], ["kaldirimZ", dk(-O.L - 1.7, -O.L, -1.7, AV.b1)]],
     agac: [["cam", ...P(4.9, 12.6), 0.78], ["cam", ...P(-7.6, 13.2), 0.92], ["cam", ...P(-3.2, 13.6), 0.7], ["cinar", ...P(4.8, 8.8), 0.28]],
-    bakis: { u: [P(0.6, -0.8)[0] - C0[0], P(0.6, -0.8)[1] - C0[1]], e: 0.3, d: 15.5 }, yuru: [...P(3.4, 6.2), ...P(0, 6.2)], icMalzeme: () => tzMalzeme(S.cep), icCanli: (Q, sahne) => tzCanli(o, S, Q, sahne)
+    bakis: { u: [P(0.6, -0.8)[0] - C0[0], P(0.6, -0.8)[1] - C0[1]], e: 0.2, d: 13.5 }, yuru: [...P(3.4, 6.2), ...P(0, 6.2)], icMalzeme: () => tzMalzeme(S.cep), icCanli: (Q, sahne) => tzCanli(o, S, Q, sahne)
   };
   o.ziyaret = () => [
     { yol: [W(9.5, -9, 4), W(6.2, -6.8, 2.9)], bak: W(-3.4, 3, 2.9), ad: "Tahir ile Zühre Mescidi", yazi: "Selçuklu döneminden kalan küçük bir tuğla mescit ve türbe. Kitabesi yoktur. Araştırmacılar 13. yüzyılın ikinci yarısına tarihler ve Sahip Ata ile ilişkilendirir." },

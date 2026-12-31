@@ -40,7 +40,7 @@ export function selcukluSultanlari(S) {
   const LAWN = [[-4, 5.2], [57, 5.2], [58, 20], [30, 34], [-2, 34]].map((q) => P(...q));
   const o = {
     merkez: C1, yari: 6.5, on: n0, serbest, get icKat() { return G + sonKat; }, tepe: 22.8, icMerkez: C1, G, Q, ud, T: Q, teras, dolu: [DIS.map((q) => P(...q)), [[-1.4, 0], [43.2, 0], [43.2, 4.7], [-1.4, 4.7]].map((q) => P(...q))], yer,
-    sil: (b) => /Al[aâ]e?addin|Alaeddin|Alâeddin/i.test(b.ad || "") || Math.hypot(b.m[0] - 26.5, b.m[1] - 98) < 22 || (icinde(DIS, ...ab(...b.m))), alan: [["cim", LAWN]], agac: [], vakit: "sabah", bakis: { u: yon(50 * DR), e: 0.27, d: 31 }, yuru: [...P(33, -8.5), ...C1], engeller: [], icMalzeme: () => { const q = ssMalzeme(); q.ssTasKapi ||= q.ssTas; q.icSsTasKapi ||= q.icSsTas; return q; }, icCanli: (K, sahne) => ssCanli(o, S, K, sahne)
+    sil: (b) => /Al[aâ]e?addin|Alaeddin|Alâeddin/i.test(b.ad || "") || Math.hypot(b.m[0] - 26.5, b.m[1] - 98) < 22 || (icinde(DIS, ...ab(...b.m))), alan: [["cim", LAWN]], agac: [], vakit: "sabah", bakis: { u: yon(50 * DR), e: 0.27, d: 29.5 }, yuru: [...P(33, -8.5), ...C1], engeller: [], icMalzeme: () => { const q = ssMalzeme(); q.ssTasKapi ||= q.ssTas; q.icSsTasKapi ||= q.icSsTas; return q; }, icCanli: (K, sahne) => ssCanli(o, S, K, sahne)
   };
   const Wz = (a, b, h) => [...P(a, b), G + h], Wq = (u, d, h) => [...Q(u, d), G + h];
   o.ziyaret = () => [
@@ -71,12 +71,12 @@ export function selcukluSultanlari(S) {
   function yuz(i) {
     const M = F(i), w = WD, kapi = i === 0, NI = 1.1, SP = 4.5, kem = (R) => (u) => SP + 0.12 + Math.sqrt(Math.max(0, R * R - u * u)), dl = [];
     if (kapi) dl.push({ u0: -NI, u1: NI, alt: -9, ust: kem(NI) }, { u0: -0.52, u1: 0.52, alt: 6.65 - PK, ust: () => 8.3 - PK }); if (i === 8) dl.push({ u0: -0.32, u1: 0.32, alt: 6.85, ust: () => 8.75 }); if (i === 4) dl.push({ u0: -0.45, u1: 0.45, alt: 2.9, ust: () => 3.9 });
-    tasDuvar(Y("ssTas"), M, H, () => [-w, w], { r, en: [0.38, 0.92], g: 0.0022, gu: 0.0025, dd: 0.012, kal: (j, z) => z() * 0.007, delik: dl, renk: (j, z, u, h) => {
+    tasDuvar(Y("ssTas"), M, H, () => [-w, w], { r, en: [0.38, 0.92], g: 0.006, gu: 0.006, dd: 0.03, kal: (j, z) => z() * 0.026, delik: dl, renk: (j, z, u, h) => {
       if (j === HS1 || j === HS2) return kat(ts(MOR), ts(KUM), j === HS1 ? 0.6 : 0.38); const n = g2(i * 7.3 + u * 0.55 + 3, h * 0.42), y = g2(i * 3.1 + u * 0.8 + 40, h * 0.7 + 9), koyu = Math.max(0, 1 - h / 4.6), yan = i === 9 || i === 8 ? 0.13 : 0; if (h > 9.6 && z() < 0.07 + yan * 0.6) return ts(GUL); if (y > 0.7 - (h > 7 && h < 10 ? 0.06 : 0) - yan * 0.3) return ts(ACIK, h < 3 ? 0.86 : 1); if (z() < koyu * 0.75 + (n - 0.55) * 0.7) return ts(KOYU, 0.9 + 0.14 * z()); if (h < 1.4 && z() < 0.6) return ts(KOYU, 0.8); return ts(KUM, h < 5 ? 0.93 : 1.02); } });
     // Silinmiş taş yazı kuşağı, çinili kuşak, saçak silmesi
     if (![5, 6].includes(i)) { const e = [[-w, w], [-w, w * 0.7], [-w * 0.6, w], [-w, w], [-w, w], [0, 0], [0, 0], [-w, 0.3], [-w * 0.2, w], [-w, -w * 0.4]][i]; dar(M, [[e[0], 10.78], [e[1], 10.78]], 0.21, 0.006, "ssDal", ts(KUM, 1.05), { s0: i * 0.9 }); }
     { const s = i % 2, t = 4 - (i >> 1); q4("ssYazi", M, -w, w, 11.26, 11.5, 0.006, B, [s / 2 + 0.0005, t / 5 + 0.004, s / 2 + 0.4995, t / 5 + 0.004, s / 2 + 0.4995, (t + 1) / 5 - 0.004, s / 2 + 0.0005, (t + 1) / 5 - 0.004]); }
-    tasDuvar(Y("ssTas"), M, [11.5, 11.64], () => [-w, w], { r, en: [0.5, 1], g: 0.002, dd: 0.01, renk: (j, z) => (z() < 0.2 ? ts(GUL) : ts(ACIK)) }); profil(Y("ssTas"), M, [[-w, 11.62], [w, 11.62]], [[0, 0, 0.6], [0.01, 0.06, 0.8], [0.07, 0.07, 1], [0.1, 0.14, 0.9], [0.17, 0.2, 1.05], [0.24, 0.21, 1.05], [0.25, -0.1, 0.8]], ts(ACIK, 0.97));
+    tasDuvar(Y("ssTas"), M, [11.5, 11.64], () => [-w, w], { r, en: [0.5, 1], g: 0.002, dd: 0.01, renk: (j, z) => (z() < 0.2 ? ts(GUL) : ts(ACIK)) }); profil(Y("ssTas"), M, [[-w, 11.62], [w, 11.62]], [[0, 0, 0.45], [0.01, 0.09, 0.8], [0.06, 0.1, 1.05], [0.075, 0.05, 0.5], [0.1, 0.15, 0.8], [0.17, 0.22, 1.05], [0.24, 0.21, 1.05], [0.25, -0.1, 0.8]], ts(ACIK, 0.97));
     if (kapi) nis(M, NI, SP, kem, (u, h, z = 0) => M(u, h - PK, z));
     if (i === 8) { cerceve(M, 0.42, 6.7, 8.9, 3); q4("ssTas", M, -0.32, 0.32, 7.95, 8.75, -0.14, ts(KUM)); q4("ssTas", M, -0.32, 0.32, 6.85, 7.3, -0.14, ts(ACIK)); for (const s of [-1, 1]) q4("ssTas", M, s > 0 ? 0.15 : -0.32, s > 0 ? 0.32 : -0.15, 7.3, 7.95, -0.14, ts(KUM)); ref(M, [[-0.15, 7.3], [0.15, 7.3], [0.15, 7.95], [-0.15, 7.95], [-0.15, 7.3]], -0.9, -0.14, KUM[1], 0.55); q4("ssKara", M, -0.2, 0.2, 7.2, 8, -0.9, B); dar(M, [[0.21, 7.3], [0.21, 8.5]], 0.06, -0.13, "ssYumurta", ts(KUM)); }
     if (i === 4) { cerceve(M, 0.6, 2.8, 4.05, 2); ref(M, [[-0.45, 2.9], [0.45, 2.9], [0.45, 3.9], [-0.45, 3.9], [-0.45, 2.9]], SS.IC - AP, 0, KOYU[0], 0.7); }
@@ -91,7 +91,7 @@ export function selcukluSultanlari(S) {
     ref(M, [[NI, 1.5], [NI, SP + 0.12]], D, 0, KUM[1], 0.8); ref(M, [[-NI, SP + 0.12], [-NI, 1.5]], D, 0, KUM[1], 0.8); { const L = yay(NI, 13); for (let k = 1; k < L.length; k++) ref(M, [L[k - 1], L[k]], D, 0, ts(k % 3 ? KUM : MOR), 0.78); }
     tasDuvar(Y("ssTas"), I, [1.5, 1.95, 2.35, 2.75, 3.15, 3.55, 3.95, 4.35, 4.62, 5.05, 5.55, 6.02], () => [-NI, NI], { r, en: [0.35, 0.8], g: 0.002, dd: 0.008, delik: [{ u0: -g, u1: g, alt: 1.95, ust: ks }], renk: () => ts(r() < 0.25 ? ACIK : KUM, 0.95) }); void f;
     // Büyük kemer silmesi ve üzengi taşları
-    profil(Y("ssTas"), M, yay(NI + 0.27), [[0.27, 0, 0.7], [0.25, 0.05, 0.9], [0.15, 0.07, 1.05], [0.12, 0.03, 0.7], [0.07, 0.09, 1.05], [-0.0, 0.1, 1.05], [-0.03, 0, 0.6]].map(([e, d, c]) => [e, d, c]), ts(ACIK, 0.93));
+    profil(Y("ssTas"), M, yay(NI + 0.27), [[0.27, 0, 0.5], [0.25, 0.1, 0.9], [0.15, 0.13, 1.08], [0.12, 0.05, 0.5], [0.07, 0.15, 1.05], [-0.0, 0.17, 1.08], [-0.03, 0, 0.5]].map(([e, d, c]) => [e, d, c]), ts(ACIK, 0.93));
     for (const e of [-1, 1]) { const a = e > 0 ? NI - 0.06 : -NI - 0.5, b = e > 0 ? NI + 0.5 : -NI + 0.06; blok(M, "ssTas", a, b, SP - 0.16, SP - 0.08, D, 0.07, ts(KUM)); blok(M, "ssTas", a - 0.02, b + 0.02, SP - 0.08, SP + 0.12, D, 0.14, ts(ACIK, 0.92)); }
     // Kapı çerçevesi: sütunceler, basık kemer, geçme kuşak, levha
     ref(I, [[g, 1.95], [g, ks(g)], ...Array.from({ length: 11 }, (_, k) => { const u = g - (k + 0.5) * (g / 5.5); return [u, ks(u)]; }), [-g, ks(-g)], [-g, 1.95]].reverse(), SS.IC - AP - D, 0, KUM[3], 0.6); Y("ssTas").dort(I(-g, 1.95, 0.05), I(g, 1.95, 0.05), I(g, 1.95, -0.8), I(-g, 1.95, -0.8), [0, 0, 0.3, 0, 0.3, 0.2, 0, 0.2], ts(BOZ, 1.3));

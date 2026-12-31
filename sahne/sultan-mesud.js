@@ -8,9 +8,11 @@ import { doku, rasgele, tuval } from "./dokular.js";
 import { isle, unutulacak } from "./foto.js";
 import { cubuk } from "./hudayi.js";
 import { yuz, yum, sekilN, dortN, blok, eskit } from "./bursa-ortak.js";
-import { tasDuvar, profil, ag } from "./uc-kumbetler-orgu.js";
+import { tasDuvar as tasDuvarDuz, profil, ag } from "./uc-kumbetler-orgu.js";
 import { tufDoku } from "./bulut-d-ortak.js";
 import { smCevre } from "./sultan-mesud-cevre.js";
+import { kabaOrgu } from "./bulut-d-tas32.js";
+const tasDuvar = kabaOrgu(tasDuvarDuz, 0.05, { T: 0.14 }); // taşlar tek tek taşar
 
 const T_ = (L) => L.map((c) => renk(c)), kar = (c, k) => c.map((v) => v * k), PI = Math.PI;
 export const FD = [-0.98768, 0.15648], FN = [0.15648, 0.98768], ON = 5.5; // cephe boyu, cephe dikmesi, cephe düzlemi
@@ -50,7 +52,7 @@ export function sultanMesud(S) {
   const gov = ccw([K(-5.24, -5.5), K(5.24, -5.5), K(5.24, 5.2), K(4.9, 5.85), K(-4.9, 5.85), K(-5.24, 5.2)]);
   const o = {
     merkez: [0, 0], yari: 7.6, on: FN, yer, g, K, ab, dk, w, T: K, tepe: 8.6, vakit: "ogle", hedefKay: K(0, 2.5), agac: [], alan: [["mermerZ", dk(BAH[0], BAH[1], BAH[2], BAH[3])]], dolu: [gov], duz: [20, 40],
-    sil: (b) => /sultan ?mesud/i.test(b.ad || "") || Math.hypot(...b.m) < 7, yayDar: [-1, 1], bakis: { u: ((q, a = 0.122) => [q[0] * Math.cos(a) - q[1] * Math.sin(a), q[0] * Math.sin(a) + q[1] * Math.cos(a)])(K(-0.03, 1)), e: 0.09, d: 18.4 }, yuru: [...K(0, 19), ...K(0, 6)], icMalzeme: malzeme
+    sil: (b) => /sultan ?mesud/i.test(b.ad || "") || Math.hypot(...b.m) < 7, yayDar: [-1, 1], bakis: { u: ((q, a = 0.122) => [q[0] * Math.cos(a) - q[1] * Math.sin(a), q[0] * Math.sin(a) + q[1] * Math.cos(a)])(K(-0.03, 1)), e: 0.05, d: 14.8 }, yuru: [...K(0, 19), ...K(0, 6)], icMalzeme: malzeme
   };
   smCevre.hazirla(S, o);
   o.ziyaret = () => [

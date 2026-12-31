@@ -5,10 +5,12 @@ import { cevreEkle, bordur, yesillik } from "./bulut-d-cevre.js";
 import { renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
-import { tasDuvar, profil, silM, ag, ot } from "./uc-kumbetler-orgu.js";
+import { tasDuvar as tasDuvarDuz, profil, silM, ag, ot } from "./uc-kumbetler-orgu.js";
 import { buMalzeme, R, PI2 } from "./burhaneddin-doku.js";
 import { kar, UV, B1, D, KP, PN, UP, daire, araclar } from "./burhaneddin-olcu.js";
 import { buIc, buCanli } from "./burhaneddin-ic.js";
+import { kabaOrgu } from "./bulut-d-tas32.js";
+const tasDuvar = kabaOrgu(tasDuvarDuz, 0.04, { T: 0.14 }); // taşlar tek tek taşar
 
 export function burhaneddin(S) {
   const kay = S.t?.kay || [-5.5, 15], C = [-1.53, 3.86], A = [0.931, 0.3645], N = [-0.3645, 0.931], r = rasgele(1892), cep = !!S.cep; void kay;
@@ -41,7 +43,7 @@ export function burhaneddin(S) {
     { yol: [W(-2.5, 0.6, 1.8), W(-1.2, -2.4, 1.68), W(0.9, -3.5, 1.68)], bak: W(1.27, -6.3, 1.62), ad: "Emir Erdoğmuş kapısı", yazi: "Güney duvarındaki taş çerçeveli kapı Emir Erdoğmuş’un odasına açılır. Kemerinin üstünde küçük bir levha, içinde demir kanat vardır." },
     { yol: [W(1.25, -4.8, 1.68), W(1.25, -6.6, 1.66), W(0.6, -7.08, 1.72), W(-0.9, -7.3, 1.72), W(-1.35, -8.2, 1.72)], bak: L[5].bak, ad: "Emir Erdoğmuş’un huzurunda", yazi: "Türbe 1348 tarihlidir. Dört sandukanın yeşil örtülerinde “Her nefis ölümü tadacaktır” âyetinin Arapçası yazılıdır. Burada bir Fâtiha okunur." }
   ]; }; }
-  o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 34 : 24; }; // dar telefon ekranında kanatlar da sığsın
+  o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 30 : 20.5; }; // dar telefon ekranında kanatlar da sığsın
   o.insan = () => [[...P(1.35, 1.95), g + D.F0, P(0, 0), "dua", "amca"], [...P(4.6, 7.6), g, P(0, 5), "bagli", "ceketli", 1], [...P(2.6, 8.6), g, P(0, 5), "bagli", "hanim", 1]];
   const kesit = [[-0.02, 0, 0.6], [0, 0.05, 0.75], [0.05, 0.07, 0.9], [0.09, 0.14, 0.8], [0.14, 0.2, 1], [0.22, 0.22, 1], [0.23, -0.05, 0.95]];
   const sacak = (M, u0, u1, h, g0 = 1, g1 = 1) => { const n = Math.max(1, Math.round((u1 - u0) / 1.1)); for (let i = 0; i < n; i++) { const a = u0 + ((u1 - u0) * i) / n, b = u0 + ((u1 - u0) * (i + 1)) / n, F = (u, z, d) => M(u + (i === 0 && Math.abs(u - a) < 1e-6 ? -d * g0 : 0) + (i === n - 1 && Math.abs(u - b) < 1e-6 ? d * g1 : 0), z, d); profil(Y("buTas"), F, [[a, h], [b, h]], kesit, kar(sec(R.silme), 0.92 + r() * 0.12)); } };

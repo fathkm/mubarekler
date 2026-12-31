@@ -19,7 +19,7 @@ const AZ = 316.8, C0 = [0, 0], A = 4.0, EN = 4.52, YER = -0.1, US = 6.2; // yar�
 export function habesiMehmed(S) {
   const X = eksen(S, C0, AZ, [12, 12], 0.35), { P, ab, W, g, Q, hat, pol } = X, cep = !!S.cep, V = (u, d, h) => W(u, d + A, h), bt = (a, d) => V(a, d, 0).slice(0, 2);
   const o = sahneO(S, X, {
-    yari: 9, tepe: 10.6, vakit: "ogle", icMalzeme: () => haMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.n[0] * 3, X.n[1] * 3], bakisAyar: { u: -0.06, e: 0.17, d: 15.5, dik: { s: -0.06, e: 0.2, d: 20 } }, yayDar: [-4, 2], yama: { m: P(0, 6), y: 20 },
+    yari: 9, tepe: 10.6, vakit: "ogle", icMalzeme: () => haMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.n[0] * 3, X.n[1] * 3], bakisAyar: { u: -0.06, e: 0.14, d: 13, dik: { s: -0.06, e: 0.2, d: 20 } }, yayDar: [-4, 2], yama: { m: P(0, 6), y: 20 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -9 - a, a - 6.4), Math.max(0, -6 - b, b - 19)), z = g + YER - 0.12; return z + (h - z) * yum(0, 8, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y), d = b - A; if (a > -0.8 && a < 1.15 && d > 0.4 && d < 12) return true; if (d > 11 && d < 16 && Math.abs(a) < 5) return true; if (a > -9 && a < 6 && b > -5 && d < 12) return false; return undefined; },
     dolu: [Q(-EN, EN, -A, A)], sil: (b) => { if (b.tur === "cami") return false; const [a, c] = ab(...b.m); return (Math.abs(a) < 5 && Math.abs(c) < 5) || (a > -15 && a < 0 && c > 5 && c < 20); }, alan: [["tasZ", Q(-0.86, 1.25, A, A + 14)]], agac: [], yuru: [...bt(0.2, 12), ...bt(0.2, 3)]
@@ -30,7 +30,7 @@ export function habesiMehmed(S) {
     { yol: [V(0.6, 5.2, 1.65), V(1.05, 4.2, 1.7)], bak: V(3.3, 0, 3.0), ad: "Kemer izi", yazi: "Sağ köşede yarım kalmış tuğla bir kemer görülür. Bu iz, girişin önünde eskiden bir revak bulunduğunu düşündürür." }
   ];
   o.insan = () => []; takimla(S, "ha", o, R.tas, R.derz, 2531); const T = arac(S, o, "ha"), { r, Y, sec, pano, yanlar, kutu, serit, zemin, kure } = T, ta = "haKufeki", me = "haMermer", M0 = (u, h, d = 0) => V(u, d, h), iz = (ad, M, a, b, h0, h1, f, d, k = [1, 1, 1]) => pano(ad, M, D4(a, b, h0, h1), d, k, (u, h) => [f + u / 4, (h - h0) / (h1 - h0)]);
-  const tasO = { g: 0.003, kose: 0.005, oyn: 0.004, pah: 0.005, kal: [-0.002, 0.007], dip: -0.006, harc: R.derz, r, ince: !cep }, orta = (p, q) => { const H = hat(p, q), M = (u, h, d = 0) => H(u + H.l / 2, h, d); M.z = H.l / 2; return M; };
+  const tasO = { g: 0.0055, kose: 0.012, oyn: 0.005, pah: 0.013, kal: [-0.008, 0.012], dip: -0.024, harc: R.derz, r, ince: !cep }, orta = (p, q) => { const H = hat(p, q), M = (u, h, d = 0) => H(u + H.l / 2, h, d); M.z = H.l / 2; return M; };
   /* ---------- Duvarlar ---------- */
   // ust: petekli pencereler [x, eşik]; alt: parmaklıklı pencereler x
   function duvar(M, ust, alt, delik = []) { const Z = M.z, w = 0.455, y = 5.4, H = 0.37, KF = basF(w, H), bos = [...delik.map((d) => [...d.w(d.h0), d.h0, d.h1]), ...ust.map(([x, a]) => [x - w, x + w, a, y + H]), ...alt.map((x) => [x - 0.76, x + 0.76, 0.46, 2.66])];
@@ -54,7 +54,7 @@ export function habesiMehmed(S) {
     kubbe(S, "haKursun", X.C, g + h1 + 0.14, 2.3, 1.62, 20, R.kursunU); alemB(S, "haBoya", X.C, g + h1 + 1.74, 1.3, X.n, R.altin); }
   /* ---------- Kapı ---------- */
   function kapi() { const x = 0.095, w = 0.615, hs = 2.04, hd = 2.41, c = R.mermer[0], kv = Array.from({ length: 15 }, (_, i) => { const t = i / 7 - 1; return [x + t * w, hs + (hd - hs) * Math.sqrt(1 - t * t * 0.96) - 0.0]; }), ka = [[x - w, 0], [x + w, 0], ...kv.slice().reverse()], dis = D4(x - 0.91, x + 0.91, 0, 3.67);
-    pano(me, M0, dis, 0.03, c, undefined, [ka]); yanlar(me, M0, [...ka, ka[0]], -0.22, 0.03, kar(c, 0.72)); for (const [e, k, d, t] of [[0.03, 0.05, 0.1, 1.02], [0.09, 0.03, 0.065, 0.92], [0.13, 0.02, 0.055, 1.0]]) { for (const s of [-1, 1]) kutu(me, M0, x + s * (0.91 - e), 0, k, 3.67 - e, 0.0, d, kar(c, t)); kutu(me, M0, x, 3.67 - e - k / 2, 2 * (0.91 - e) + k, k, 0.0, d, kar(c, t * 1.03)); }
+    pano(me, M0, dis, 0.03, c, undefined, [ka]); yanlar(me, M0, [...ka, ka[0]], -0.22, 0.03, kar(c, 0.72)); for (const [e, k, d, t] of [[0.03, 0.06, 0.17, 1.02], [0.09, 0.04, 0.11, 0.86], [0.14, 0.026, 0.075, 1.0]]) { for (const s of [-1, 1]) kutu(me, M0, x + s * (0.91 - e), 0, k, 3.67 - e, 0.0, d, kar(c, t)); kutu(me, M0, x, 3.67 - e - k / 2, 2 * (0.91 - e) + k, k, 0.0, d, kar(c, t * 1.03)); }
     // Kitabe panosu: altı kapı kemerine uyan levha
     const alt = Array.from({ length: 13 }, (_, i) => { const t = i / 6 - 1; return [x + t * 0.75, 2.5 + 0.28 * Math.sqrt(1 - t * t * 0.94)]; }); pano("haKitabe", M0, [...alt, [x + 0.75, 3.5], [x - 0.75, 3.5]], 0.036, [1, 1, 1], (u, h) => [(u - x + 0.75) / 1.5, (h - 2.72) / 0.78]); serit(me, M0, alt, 0.012, 0.034, kar(c, 0.9), 0.012); kutu(me, M0, x, 3.5, 1.52, 0.02, 0.03, 0.05, kar(c, 0.9));
     // Ahşap kanatlar

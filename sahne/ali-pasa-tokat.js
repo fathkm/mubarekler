@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki tek serbest fotoğraf (batı yüz). Kamera 1,2 piksel hatayla çözüldü; ölçek haritadaki izden (sahanlık 6,2 m, türbe 8,3 m). Haritadaki iz sahanlığı güneye kayık gösteriyor, fotoğrafta ise ortada: fotoğrafa uyuldu.
 // Yan ve arka yüzler, sağ üst köşe ve içerisi fotoğrafta görünmüyor: yanlar sade, kapı kapalı.
 // Yerel eksen: (0,0) sahanlığın önünün ortası, u sağa (güney), d dışarı (batı), h zeminden metre.
+import { izTakim } from "./bulut-k-iz.js";
 import { rasgele, doku } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { takim, dikis } from "./tahir-zuhre-orgu.js";
@@ -63,9 +64,15 @@ export function aliPasaTokat(S) {
     const n = 30, m = 8, K0 = [[-A, 2.08], ...KA.slice(2).reverse(), [A, 2.08]], K1 = [[-WI, 2.08], ...kemerP(0, WI, 0, HI + 0.1, 1.5, 30).slice(2).reverse(), [WI, 2.08]], L = K0.length; void n; for (let j = 0; j < m; j++) for (let i = 0; i + 1 < L; i++) { const p = (k, e) => { const t2 = e / m, q = Math.sin(t2 * PI * 0.5); return M(K0[k][0] + (K1[k][0] - K0[k][0]) * q, K0[k][1] + (K1[k][1] - K0[k][1]) * q, -0.55 + (DP + 0.55) * t2); }; const c = kar(R.siva, 0.94); Y("Siva").dort(p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1), [j / 4, i / 8, j / 4, (i + 1) / 8, (j + 1) / 4, (i + 1) / 8, (j + 1) / 4, i / 8], c); }
     for (const s of [-1, 1]) Y("Siva").dort(M(s * A, 2.08, -0.55), M(s * WI, 2.08, -0.55), M(s * WI, 2.08, DP), M(s * WI, 2.08, DP), UV, kar(R.siva, 0.8));
     // Gergi demirleri
-    cubuk(S, "aptDemir", M(-A, HU - 0.02, -0.3), M(A, HU - 0.02, -0.3), 0.032, R.dem, 6); for (const s of [-1, 1]) cubuk(S, "aptDemir", M(s * (WI + 0.36), 2.36, -0.6), M(s * (WI - 0.03), 2.3, DP), 0.026, R.dem, 6);
+    cubuk(S, "aptDemir", M(-A, HU - 0.02, -0.3), M(A, HU - 0.02, -0.3), 0.02, R.dem, 6); for (const s of [-1, 1]) cubuk(S, "aptDemir", M(s * (WI + 0.36), 2.36, -0.6), M(s * (WI - 0.03), 2.3, DP), 0.017, R.dem, 6);
     // Sarı bilgi levhası: yazısı okunmuyor, boş
     bx("Levha", F0, -2.97, -2.53, 1.72, 2.3, 0.004, 0.03, R.kah); bx("Levha", F0, -2.92, -2.58, 1.77, 2.25, 0.03, 0.036, R.sar); { const P = Array.from({ length: 16 }, (_, i) => [-2.75 + 0.1 * Math.cos((i / 8) * PI), 2.18 + 0.032 * Math.sin((i / 8) * PI)]); pano("aptLevha", F0, P, 0.038, R.dem); }
+    // Aşınmış taş ve tuğla: kabuk atmış yüzler, boşalmış derzler, saçak altında iki kademe tuğla
+    { const iz = izTakim({ pano, r, cep }), bos = (u, h) => Math.hypot(u, (h - HU) * 1.0) < A + 0.68 && h > HU; for (const [y, k] of [[HT - 0.3, 0.03], [HT - 0.245, 0.055]]) for (let u = -W, i = 0; u < W - 0.02; u += 0.2, i++) bx("Tugla", F0, u + 0.004, Math.min(W, u + 0.194), y, y + 0.045, 0, k, kar(R.tug[i % 5], 0.8 + r() * 0.3));
+      const yuzey = (N, u0, u1, h0, h1, n, K, ad) => { for (let i = 0; i < (cep ? n / 3 : n); i++) { const w = 0.012 + r() ** 2.5 * 0.13, b = w * (0.35 + r() * 0.5), u = u0 + w + r() * (u1 - u0 - 2 * w), h = h0 + b + r() * (h1 - h0 - 2 * b); iz.leke(ad, N, u, h, w, b, 0.009, kar(sec(K), w > 0.05 ? 0.68 + r() * 0.5 : 0.45 + r() * 0.3)); } };
+      for (const s of [-1, 1]) { const a = s < 0 ? -W : A, b = s < 0 ? -A : W; yuzey(F0, a + 0.02, b - 0.02, 0.05, HI, 60, R.tas, "aptTas"); iz.harc("aptTas", F0, [a, b], [0.34, 0.62, 1.02, 1.32, 1.68, 2.02], 10, 0.0095, kar(R.derz, 0.5), { boy: [0.15, 0.5], en: [0.004, 0.012] }); const N = s < 0 ? yuzN(M, [-WI, -0.55], [-WI, DP]) : yuzN(M, [WI, DP], [WI, -0.55]); yuzey(N, 0.05, N.l - 0.05, 0.05, 2.05, 60, R.tas, "aptTas"); }
+      for (let i = 0; i < (cep ? 30 : 120); i++) { const u = (r() * 2 - 1) * (W - 0.1), h = HU + 0.1 + r() * (HT - HU - 0.45); if (bos(u, h)) continue; const j = Math.round((h - HU) / 0.095), w = 0.03 + r() * 0.08; pano("aptTas", F0, dg(u - w, u + w, HU + j * 0.095 - 0.03, HU + j * 0.095 + 0.03), 0.007, kar(sec(R.tug), r() < 0.55 ? 0.35 : 1.2)); }
+      const N = (s, h, k = 0) => M(s, h, DP + k); for (const [a, b] of [[-WI, -0.55], [0.55, WI]]) yuzey(N, a, b, 0.05, 2.35, 34, R.tas, "aptTas"); }
     // Döşeme
     dose([[-WI - 0.45, -0.02], [WI + 0.45, -0.02], [WI + 0.45, DP], [-WI - 0.45, DP]], 0.012);
   }

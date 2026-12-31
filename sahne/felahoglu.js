@@ -1,6 +1,7 @@
 // FELÂHOĞLU NUREDDİN TÜRBESİ (Tarsus, 1319/1903): su yeşili boyalı küçük kesme taş yapı; üç kemerli revak, tırtıklı kalkan duvarları ve tek kubbe, çevre zemininden beş basamak aşağıda.
 // Dayanak: Dosseman'ın 2008 tarihli yedi fotoğrafı (Commons, CC BY-SA 4.0). Ölçüler iki fotoğrafın geniş açısı çözülerek bulundu; göz yüksekliği kemer başlangıcıyla çakışıyor.
 // Yerleşim: OSM noktası ile fotoğrafların konum bilgisi. Cephe kuzeyde, mihrap güneyde, cami doğuda, sokak batıda (öğleden önceki ışık ve kıble yönünden).
+import { izTakim } from "./bulut-k-iz.js";
 import { B, renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -56,6 +57,12 @@ export function felahoglu(S) {
       const ic = [[-A.W + 0.02, A.SP], ...KEM.slice().sort((p, q) => p[0] - q[0]).flatMap(([x, w, h]) => yarim(w, h, A.SP, x)), [A.W - 0.02, A.SP], [A.W - 0.02, A.UST - 0.15], [-A.W + 0.02, A.UST - 0.15]]; pano("feGolgeB", F, ic, -A.KL, R.beyaz);
       for (const [x, w, h] of KEM) { yan("feBoya", F, yarim(w, h, A.SP, x), 0, -A.KL, kar(R.boya[0], 0.92)); kemerSer(F, x, w, h); kilit(F, x, A.SP + h + 0.02); }
       for (const a of [-A.W + 0.195, -0.985, 0.985, A.W - 0.195]) ayak(a, A.ON - A.KL / 2, Math.abs(a) > 2 ? 0.39 : A.KL);
+      // Kat kat boyanmış taş: dökülen boya, derz çatlağı, saçak altı su izi; ayak başlığının altında oyuk gölge
+      { const iz = izTakim({ pano, r, cep }), dis = (u, h, e) => h > A.SP + 0.03 && h < 3.55 && KEM.every(([x, w, y]) => Math.hypot((u - x) / (w + 0.2 + e), (h - A.SP) / (y + 0.2 + e)) > 1); for (const M of [F, BT, DG]) { const on = M === F, u0 = on ? -A.W + 0.08 : -0.1; for (let i = 0; i < (cep ? 24 : on ? 130 : 60); i++) { const u = on ? u0 + r() * 2 * (A.W - 0.08) : (M === BT ? -1 : 1) * (A.OD + 0.05 + r() * (A.ON - A.OD - 0.1)), h = A.SP + r() * 1.35, w = 0.008 + r() ** 3 * 0.075, b = w * (0.4 + r() * 0.8); if (on ? !dis(u, h, w) : h < A.SP + 1.25) continue; iz.leke("feBoya", M, u, h, w, b, 0.0075, kar(R.boya[2], 0.55)); iz.leke("feBoya", M, u, h - 0.003, w * 0.82, b * 0.78, 0.008, kar(r() < 0.45 ? R.beyaz : R.boya[0], 0.8 + r() * 0.15)); } }
+        for (let i = 0; i < (cep ? 8 : 34); i++) { const u = (r() * 2 - 1) * (A.W - 0.1), b = 0.08 + r() * 0.4; if (dis(u, 3.55 - b, 0.03)) iz.akinti("feBoya", F, u, 3.57, 0.006 + r() * 0.014, b, 0.0085, kar(R.boya[1], 0.74 + r() * 0.12)); }
+        for (const a of [-A.W + 0.195, -0.985, 0.985, A.W - 0.195]) for (const [h, H, e] of [[2.03, 0.014, 0.012], [2.152, 0.012, 0.03], [0.196, 0.01, 0.06]]) S.kutu("feBoya", P(a, A.ON - A.KL / 2), e0, g + h, (Math.abs(a) > 2 ? 0.39 : A.KL) + e, A.KL + e, H, kar(R.boya[0], 0.42), 1);
+        // Kemer kuşağının dış silmesi ve kilit taşının altındaki kıvrım
+        for (const [x, w, h] of KEM) { const p = yarim(w + 0.17, h + 0.17, A.SP, x, cep ? 14 : 28).reverse(); profil(Y("Boya"), F, p, [[0.012, 0.012, 0.5], [0.004, 0.03, 0.95], [-0.026, 0.034, 1.08], [-0.034, 0.012, 0.5]], R.boya[2]); } }
     },
     yanlar() {
       for (const [M, s] of [[BT, -1], [DG, 1]]) { // s: b yönünün u'daki işareti
@@ -90,6 +97,8 @@ export function felahoglu(S) {
         konsol(M, s * 0.775, 1.89, 0.4); // kıvrımlı konsol
         kutu("feGolge", M, s * 1.08, 0, 0.34, 1.82, 0, 0.09, R.boya[1]); kutu("feGolge", M, s * 1.08, 1.82, 0.38, 0.035, 0, 0.12, R.boya[2]); baslik(M, s * 1.08, 1.855, 0.44);
       }
+      // Başlık ve sövede kat kat boyanın yuvarlattığı çubuk silmeler, konsol altında damla
+      for (const s of [-1, 1]) { for (const [h, z, q] of [[1.668, 0.176, 0.011], [1.752, 0.196, 0.014], [1.86, 0.184, 0.012], [1.83, 0.226, 0.016]]) { cubuk(S, "feGolge", M(s * 0.43, h, z), M(s * 0.93, h, z), q, kar(R.boya[2], 1.06), 6); kutu("feGolge", M, s * 0.68, h - q - 0.007, 0.5, 0.008, 0, z + 0.003, kar(R.boya[0], 0.32)); } kutu("feGolge", M, s * 0.775, 1.872, 0.2, 0.05, 0.1, 0.14, kar(R.boya[2], 1.02)); for (const e of [-0.055, 0.055]) cubuk(S, "feGolge", M(s * 0.775 + e, 1.94, 0.135), M(s * 0.775 + e, 2.2, 0.2), 0.011, kar(R.boya[0], 0.4), 5); }
       // saçaklık: düz kuşak, dişler, kademeli silme
       kutu("feGolge", M, 0, 1.885, 1.3, 0.4, 0, 0.1, R.boya[1]); const cs = [[2.28, 0.025, 0.13], [2.305, 0.045, 0.12], [2.35, 0.03, 0.17], [2.38, 0.05, 0.2], [2.43, 0.03, 0.25], [2.46, 0.035, 0.28], [2.495, 0.02, 0.26]];
       for (const h of [2.281, 2.351, 2.381, 2.431, 2.461]) { kutu('feGolge', M, 0, h - 0.006, 1.24, 0.009, 0, 0.128 + (h - 2.28) * 0.6, kar(R.boya[0], 0.4)); for (const s of [-1, 1]) kutu('feGolge', M, s * 0.75, h - 0.006, 0.36, 0.009, 0, 0.2 + (h - 2.28) * 0.6, kar(R.boya[0], 0.4)); } for (const s of [-1, 1]) for (const [h, z] of [[1.61, 0.133], [1.695, 0.153], [1.745, 0.153], [1.805, 0.193]]) kutu('feGolge', M, s * 0.67, h - 0.004, 0.47, 0.008, 0, z, kar(R.boya[0], 0.4));

@@ -34,12 +34,12 @@ export function ulasBaba(S) {
   ];
   o.insan = () => [[...P(2.6, -7.4), g, P(0, -4), "dua", "amca", 1]];
   agacAc(S, o, 13); duvarAc(S, C, 15);
-  o.yap = () => { for (let k = 0; k < 8; k++) yuz(k); kapi(); basamak(); I.kulah("ubTugla", X, AZ, A.AP + 0.06, A.SAC + 0.02, A.TEP - A.SAC, { renkler: R.kul, derz: R.tugHarc, q: 0.078, koyu: (k, u, s) => (s < 0.5 ? 0.86 : 1) }); alem(); eskit(S, ["ubTas"], { g, cek: 0.2, ust: A.TAS, alt: 1.5, nem: 0.26, akinti: 0.24 }); eskit(S, ["ubTugla"], { g, cek: 0.42, ust: A.SAC, akinti: 0.2, leke: 0.24, solgun: 0.05 }); cevre(); eskit(S, ["ubBeton"], { g, cek: 0.2, ust: 1.2, alt: 0.6 }); };
+  o.yap = () => { for (let k = 0; k < 8; k++) yuz(k); kapi(); basamak(); I.kulah("ubTugla", X, AZ, A.AP + 0.06, A.SAC + 0.02, A.TEP - A.SAC, { renkler: R.kul, derz: R.tugHarc, q: 0.078, koyu: (k, u, s) => (s < 0.5 ? 0.86 : 1) }); sirt(); alem(); eskit(S, ["ubTas"], { g, cek: 0.2, ust: A.TAS, alt: 1.5, nem: 0.26, akinti: 0.24 }); eskit(S, ["ubTugla"], { g, cek: 0.42, ust: A.SAC, akinti: 0.2, leke: 0.24, solgun: 0.05 }); cevre(); eskit(S, ["ubBeton"], { g, cek: 0.2, ust: 1.2, alt: 0.6 }); };
 
   const tasRenk = (h, p) => { const f = h < 1.6 ? 0.8 + h * 0.12 : 1; return kar(r() < p ? sec(R.trav) : sec(h < 1.5 && r() < 0.7 ? R.sillKoyu : R.sille), (0.88 + r() * 0.2) * f); };
   function yuz(k) {
     const M = duzM(C, AZ + k * DR, A.AP, g), ana = k % 2 === 0, kp = k === 0, pn = ana && !kp, ma = { u0: -0.062, u1: 0.062, alt: 3.76, ust: (u) => 4.6 + 0.12 * (1 - Math.abs(u) / 0.062) }, dl = [ma]; if (pn) dl.push({ u0: -0.8, u1: 0.8, alt: 0.55, ust: () => 2.29 }); if (kp) dl.push({ u0: -0.85, u1: 0.85, alt: -1, ust: () => 3.65 });
-    const op = { delik: dl, en: [0.42, 1.05], g: 0.003, gu: 0.003, dd: 0.007, derz: R.harc, kal: () => (r() - 0.5) * 0.007 };
+    const op = { delik: dl, en: [0.42, 1.05], g: 0.007, gu: 0.006, dd: 0.02, derz: R.harc, kal: () => (r() - 0.5) * 0.02 };
     const L = TASLAR[k]?.split("/"), Mo = oynak(M, T, 0.013, k), nr = YK.length - 1; if (L) L.forEach((s, i) => { let a = -T; const j = nr - 1 - i; for (const q of s.split(" ")) { const b = -T + (parseInt(q) / 630) * 2 * T, c = q.at(-1), f = YK[j] < 1.6 ? 0.8 + YK[j] * 0.12 : 1; orgu("ubTas", Mo, [YK[j], YK[j + 1]], [a, b], () => kar(sec(c === "T" ? R.trav : c === "D" ? R.sillKoyu : R.sille), (0.92 + r() * 0.14) * f), { ...op, en: [b - a, b - a] }); a = b; } });
     orgu("ubTas", Mo, L ? YK.slice(0, nr - L.length + 1) : YK, [-T, T], (j, z, u, h) => tasRenk(h, TR[j]), op);
     if (ana) orgu("ubTas", M, [-0.6, 0.02, 0.29, A.KB], [-kare, kare], (j, z, u, h) => tasRenk(h, 0.12), op);
@@ -88,6 +88,8 @@ export function ulasBaba(S) {
     const M = duzM(C, AZ, A.AP, g), B = 0.95, bas = (a, b, y0, y1) => { kutu("ubTas", M, a, b, y0, y1 - 0.05, 0.0, B - 0.03, kar(sec(R.sille), 1.0)); profil(Y("ubTas"), M, [[a, y1 - 0.05], [b, y1 - 0.05]], [[0, B - 0.03, 0.7], [0.012, B, 0.9], [0.035, B + 0.012, 1.05], [0.05, B, 1.05]], sec(R.trav)); kutu("ubTas", M, a, b, y1 - 0.05, y1, 0, B, kar(sec(R.trav), 0.96)); };
     bas(-0.72, 0.72, -0.4, A.ES - 0.005); for (const s of [-1, 1]) for (const [i, y] of [[0, 0.28], [1, 0.14]]) { const a = 0.72 + i * 0.32, b = a + 0.32 + (i ? 0 : 0); bas(s < 0 ? -b : a, s < 0 ? -a : b, -0.4, y); }
   }
+  // Külah ve kasnak köşelerinde dik tuğla sırtlar (33. tur)
+  function sirt() { const K = 1 / Math.cos(PI / 8); for (let k = 0; k < 8; k++) { const f = AZ + (k + 0.5) * DR, q = (a, h) => [Math.sin(f) * a, Math.cos(f) * a, g + h]; I.cubuk("ubTugla", q((A.AP + 0.06) * K, A.SAC + 0.02), q(0.06, A.TEP - 0.1), 0.045, kar(R.kul[1], 1.08), 5); I.cubuk("ubTugla", q((A.AP + 0.01) * K, A.KS), q((A.AP + 0.01) * K, A.SAC - 0.06), 0.035, kar(R.tug[0], 0.95), 5); } }
   function alem() { const y = g + A.TEP; S.torna("ubTugla", C, [[0.12, y - 0.24], [0.1, y - 0.06], [0.03, y + 0.03]], 8, R.kul[1]); S.torna("ubDemir", C, [[0.03, y - 0.05], [0.028, y + 0.12], [0.012, y + 0.14], [0.01, y + 0.75], [0.002, y + 0.8]], 8, kar(R.demir, 2.2));
     // Paratoner iletkeni: uçtan kuzeydoğu köşesine iner
     const f = AZ - (3 * PI) / 8, q = (a, h) => [Math.sin(f) * a, Math.cos(f) * a, g + h], K = 1 / Math.cos(PI / 8); I.cubuk("ubDemir", q(0.05, A.TEP + 0.1), q((A.AP + 0.1) * K, A.SAC + 0.05), 0.012, kar(R.demir, 1.6), 5); I.cubuk("ubDemir", q((A.AP + 0.1) * K, A.SAC + 0.05), q((A.AP + 0.17) * K, A.TAS + 0.2), 0.012, kar(R.demir, 1.6), 5); I.cubuk("ubDemir", q((A.AP + 0.17) * K, A.TAS + 0.2), q((A.AP + 0.03) * K, 0.6), 0.012, kar(R.demir, 1.6), 5); }

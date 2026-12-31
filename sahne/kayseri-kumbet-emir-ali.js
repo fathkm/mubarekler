@@ -6,7 +6,7 @@ import { tuval } from "./dokular.js";
 import { sokakK, agacKoy } from "./cevre-k.js";
 
 const YENI = T_(["#bab5b0", "#afaba7", "#c4c0b9", "#a7a29f", "#bdb9b4", "#b3afaa"]), ESKI = T_(["#a2968f", "#958a83", "#ab9e95", "#9f8f8a", "#a4988e"]), KOYU = T_(["#847978", "#776d6c", "#908481", "#807372"]), SIL = T_(["#a0988f", "#938b83", "#aca39a"]), IC = T_(["#dad7cf", "#c7c5bc", "#e0ddd3", "#bcbcb7"]);
-const W = 3.7, D = 4.3, H0 = 2.02, H1 = 7.36, TEP = 7.74, ES = 2.26, MK = [[4.55, 0.62], [4.84, 0.56], [5.12, 0.45], [5.4, 0.34], [5.68, 0.22], [6.2, 0]], NIS = { w: 0.62, a: ES, h1: 4.55, der: -0.72 }, MH = [[3.98, 0.37], [4.12, 0.29], [4.24, 0.17], [4.34, 0.06], [4.46, 0]], KW = 0.45, KU = sivriFdaire(KW, 4.1, 0.24);
+const W = 3.7, D = 4.3, H0 = 2.02, H1 = 7.36, TEP = 7.74, ES = 2.26, MK = [[4.55, 0.62], [4.72, 0.605], [4.9, 0.54], [5.08, 0.46], [5.26, 0.375], [5.45, 0.28], [5.66, 0.17], [6.2, 0]], NIS = { w: 0.62, a: ES, h1: 4.55, der: -0.72 }, MH = [[3.98, 0.37], [4.12, 0.29], [4.24, 0.17], [4.34, 0.06], [4.46, 0]], KW = 0.45, KU = sivriFdaire(KW, 4.1, 0.24);
 function sivriFdaire(w, y, h) { return (u) => y + h * Math.sqrt(Math.max(0, 1 - (u / w) ** 2)); }
 const ICW = 2.7, ICD = [-3.15, 3.2], TZ = 4.35, TH = 2.35; // iç oda: yarı en, derinlik aralığı, tonoz başlangıcı ve yüksekliği
 // İç fotoğraftaki lacivert zeminli, kırmızı bordürlü halı
@@ -64,10 +64,10 @@ export function emirAli(S) {
     for (const e of [-1, 1]) for (let i = 0; i < 6; i++) kutu("kyKara", M, e * 0.71, ES + 0.36 * (i + 1), 0.18, 0.006, -0.034, -0.026, kar(B, 0.5));
     profil(Y("Duz"), M, kemerYolu(0.8, 0.9, 5.42, 4.86, 40), [[0.15, 0.003, 0.85], [0.13, 0.018, 1], [0.075, 0.022, 1.03], [0.06, 0.008, 0.8], [0.045, 0.02, 1], [0, 0.014, 0.95], [-0.012, -0.03, 0.75]].reverse(), c0);
     K.serit(M, kemerYolu(0.8, 0.9, 5.42, 4.86, 40), 0.1, -0.022, "sik", kar(c0, 1));
-    K.kavsara(M, MK, [6, 5, 4, 3, 2], NIS.der, kar(ESKI[2], 1.5)); const nk = nisAcik(M, (z) => kar(sec(YENI, z), 0.936 + z() * 0.067));
+    K.kavsara(M, MK, [9, 8, 7, 6, 5, 3, 1], NIS.der, kar(ESKI[2], 1.42), { bol: cep ? [5, 4] : [8, 5], ek: 0.04 }); const nk = nisAcik(M, (z) => kar(sec(YENI, z), 0.936 + z() * 0.067));
     for (const e of [-1, 1]) { K.sutunce(M, e * 0.7, 0.0, 0.065, ES + 0.02, 4.46, c0, 12); K.baslik(M, e * 0.72, 0.3, 4.44, 4.86, 0.02, 0.15, c0, 2); }
     // Kademeli dikdörtgen çerçeve
-    for (const [w, y, d] of [[0.98, 7.0, 0.01], [1.27, 7.28, 0.012]]) profil(Y("Duz"), M, cerceveYolu(w, ES + 0.02, y), [[0.03, 0.002, 0.8], [0.02, d], [-0.035, d, 1.02], [-0.05, 0.002, 0.78]], c0);
+    for (const [w, y, d] of [[0.98, 7.0, 0.01], [1.27, 7.28, 0.012]]) profil(Y("Duz"), M, cerceveYolu(w, ES + 0.02, y), [[0.035, 0.002, 0.45], [0.022, d + 0.022, 0.8], [0.0, d + 0.022, 0.92], [-0.008, d - 0.004, 0.5], [-0.018, d + 0.014, 0.88], [-0.04, d + 0.014, 0.9], [-0.055, 0.002, 0.45]], kar(c0, 0.86));
     // Mermer kitabe ve beyaz tanıtım levhası
     kutu("kyDuz", M, 0, 6.5, 0.7, 0.44, -0.02, 0.012, renk("#cfccc6")); K.parcaPano(M, [[-0.33, 6.52], [0.33, 6.52], [0.33, 6.88], [0.27, 6.92], [-0.24, 6.92], [-0.33, 6.82]], 0.016, "kitabe", renk("#e2dfd9"), [-0.33, 0.33, 6.52, 6.92]);
     K.levha("kyLevha", nk.F, 0, 4.345, 0.46, 0.3, 0.03);

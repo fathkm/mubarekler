@@ -33,7 +33,7 @@ const govdeD = (cep) => {
 };
 // Yeşil örtü: aslındaki yazılar fotoğrafta bütünüyle okunmadığından yalnız dal ve çiçek bezemesi
 const ortuD = (cep) => { const [c, x] = tuval(512), r = rasgele(48); x.fillStyle = "#0f3f28"; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 2600; i++) { x.fillStyle = r() < 0.5 ? "rgba(0,12,6,.25)" : "rgba(120,190,140,.08)"; x.fillRect(r() * 512, r() * 512, 2, 5); } x.strokeStyle = x.fillStyle = "#b39f55"; x.lineWidth = 5; for (const y of [486, 230]) { x.beginPath(); x.moveTo(0, y); x.lineTo(512, y); x.stroke(); } for (let i = 0; i < 4; i++) for (const Y of [102, 358]) { const X = 64 + i * 128; for (let k = 0; k < 8; k++) { const t = (k * PI) / 4; x.beginPath(); x.ellipse(X + 21 * Math.cos(t), Y + 21 * Math.sin(t), 12, 6, t, 0, 7); x.fill(); } x.beginPath(); x.arc(X, Y, 5, 0, 7); x.fill(); } return yarim(cep)(c); };
-const mlz = (cep) => malzeme("gm", cep, () => { const [c, k] = govdeD(cep); return { gmGovde: Mt({ map: doku(c, { tam: true }), ...(cep ? {} : { bumpMap: doku(k, { renk: false }), bumpScale: 2.2 }), roughness: 0.88 }), gmTugla: Mt({ roughness: 0.95 }), gmOrgu: Mt({ map: doku(tuglaO(0, { tohum: 1348 })) }), gmSac: Mt({ roughness: 0.5, metalness: 0.35 }), gmOrtu: Mt({ map: doku(ortuD(cep), { tam: true }), roughness: 0.75 }) }; });
+const mlz = (cep) => malzeme("gm", cep, () => { const [c, k] = govdeD(cep); return { gmGovde: Mt({ map: doku(c, { tam: true }), ...(cep ? {} : { bumpMap: doku(k, { renk: false }), bumpScale: 6 }), roughness: 0.88 }), gmTugla: Mt({ roughness: 0.95 }), gmOrgu: Mt({ map: doku(tuglaO(0, { tohum: 1348 })) }), gmSac: Mt({ roughness: 0.5, metalness: 0.35 }), gmOrtu: Mt({ map: doku(ortuD(cep), { tam: true }), roughness: 0.75 }) }; });
 
 export function gudukMinare(S) {
   const kay = S.t?.kay || [0, 0], C = [-1.8 - kay[0], 0.3 - kay[1]], ca = Math.cos(ACI), sa = Math.sin(ACI), P = (a, b) => [C[0] + a * ca - b * sa, C[1] + a * sa + b * ca], ab = (x, y) => { const X = x - C[0], Y = y - C[1]; return [X * ca + Y * sa, -X * sa + Y * ca]; }, z0 = S.ham(...C), g = z0 - CUK, W = (a, b, h) => [...P(a, b), g + h], r = rasgele(1347), cep = !!S.cep;
@@ -47,9 +47,9 @@ export function gudukMinare(S) {
   const o = {
     A, C, g, P, W, serbest, yer, get icKat() { return kat; }, T: P, merkez: C, yari: 8, on: [-0.7, -0.7], tepe: TEP, vakit: "ogle", dolu: [dk(X0, X1, Y0, Y1)], engeller: [], insanOto: 0, yama: { m: C, y: 14 },
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7, alan: [["kaldirimZ", dk(X0 - 2.4, X1 + 1.4, Y0 - 2.6, Y1 + 1.8)]], agac: [["cam", ...P(-10, 4.2), 0.62], ["cam", ...P(-10.2, 2.2), 0.55], ["cinar", ...P(4, 11.6), 0.5]],
-    yayDar: [-7, 0], bakis: { u: [-0.66, -0.751], e: 0.15, d: 31 }, hedefKay: [0, 0], yuru: [...P(-7, -13), ...P(0, 0)], icMalzeme: () => mlz(S.cep)
+    yayDar: [-7, 0], bakis: { u: [-0.66, -0.751], e: 0.13, d: 26 }, hedefKay: [0, 0], yuru: [...P(-7, -13), ...P(0, 0)], icMalzeme: () => mlz(S.cep)
   };
-  o.bakisSec = () => { const dar = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, { e: dar ? 0.26 : 0.15, d: dar ? 34 : 31 }); }; o.bakisSec();
+  o.bakisSec = () => { const dar = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, { e: dar ? 0.24 : 0.13, d: dar ? 31 : 26 }); }; o.bakisSec();
   const w2 = (a, b, h) => W(a, b, h);
   o.ziyaret = () => [
     { yol: [w2(-17, -20, 4.6), w2(-11.5, -15, 3.4)], bak: w2(0, 0, 8), ad: "Güdük Minare", yazi: "Şeyh Hasan Bey'in kümbeti Sivas'ta bu adla bilinir; yuvarlak tuğla gövdesi yarıda kalmış bir minareyi andırır. Babası Alâeddin Eretna, 1347'de kendisinden önce vefat eden büyük oğlu için yaptırdı." },
@@ -68,7 +68,7 @@ export function gudukMinare(S) {
   const tasF = (y, K = R.tas) => (j, z, u, h) => ton(sec(K, z), u, h, y, z), silR = (y, k = 1) => kar(R.tas[1], k * (y.ad === "E" ? 0.82 : y.ad === "N" ? 0.88 : 0.96));
 
   function tasGovde() {
-    for (const y of YZ) { const { M } = y, o2 = { r, g: 0.005, dd: 0.011, derz: R.derz, kal: () => (r() - 0.5) * 0.012 };
+    for (const y of YZ) { const { M } = y, o2 = { r, g: 0.008, dd: 0.026, derz: R.derz, kal: () => (r() - 0.5) * 0.026 };
       if (y.ad === "N") {
         tasDuvar(Y("Tas"), M, sirala(0, 4.75, 0.39), () => [-A, A], { ...o2, en: [0.45, 1], delik: [{ u0: -0.48, u1: 0.48, alt: SIL, ust: () => 4.35 }, { u0: -0.62, u1: 0.62, alt: -1, ust: () => 1.3 }], renk: tasF(y, R.kap) });
         tasDuvar(Y("Tas"), M, sirala(4.75, 6.02, 0.42), (h) => [-A, -3.75], { ...o2, en: [0.5, 0.6], renk: tasF(y, R.kap) }); tasDuvar(Y("Tas"), M, sirala(4.75, 6.02, 0.42), () => [3.85, A], { ...o2, en: [0.5, 0.6], renk: tasF(y, R.kap) }); T.tugla(M, 4.75, 6.02, () => [-3.75, 3.85], { ton: (u, h) => 0.82 + 0.2 * gur(u, h * 0.3), dd: 0.02 }); tasDuvar(Y("Tas"), M, [6.02, TH], () => [-A, A], { ...o2, en: [0.6, 1.2], renk: tasF(y, R.kap) });
@@ -80,13 +80,13 @@ export function gudukMinare(S) {
       const pr = (p, k, c) => profil(Y("Duz"), M, p, k, c, { gonye: 1 }), Kk = [[0, e, 0.6], [0.02, e + 0.05, 0.8], [0.08, e + 0.1, 1], [0.15, e + 0.08, 1.05], [0.2, e, 0.9], [0.26, 0.19, 1.06], [0.5, 0.17, 0.95], [0.54, 0.12, 1.05], [0.76, 0.1, 0.92], [0.79, 0.05, 1.05], [0.9, 0.02, 0.95], [0.94, -0.01, 1.03]]; pr([[-A, 1.02], [A, 1.02]], Kk, silR(y));
       const kn = A - 0.52, dl = [{ u0: -0.98, u1: 0.98, alt: 1.9, ust: () => 4.92 }]; tasDuvar(Y("Tas"), M, sirala(1.94, 5.45, 0.39), () => [-kn, kn], { ...o2, en: [0.5, 1.05], delik: dl, renk: tasF(y) }); tasDuvar(Y("Tas"), (u, h, d = 0) => M(u, h, d + 0.05), [5.78, TH], () => [-A - 0.05, A + 0.05], { ...o2, en: [0.8, 1.6], renk: tasF(y) });
       const ct = kar(R.tas[2], y.ad === "E" ? 0.8 : 0.95); pr([[-A, 5.45], [A, 5.45]], [[0, 0, 0.7], [0.02, 0.05, 0.9], [0.1, 0.06, 1], [0.12, 0.02, 0.6], [0.2, 0.03, 0.85], [0.23, 0.1, 1], [0.31, 0.12, 1.04], [0.34, 0.05, 1]], ct);
-      profil(Y("Duz"), M, [[-3.42, 1.98], [-3.42, 5.22], [3.42, 5.22], [3.42, 1.98]], [[-0.1, 0, 0.6], [-0.08, 0.025, 0.95], [-0.03, 0.025, 1], [-0.02, -0.02, 0.5], [0.03, -0.02, 0.62], [0.04, 0.02, 1], [0.09, 0.02, 1.02], [0.1, 0, 0.7]], ct); pencere(y);
+      profil(Y("Duz"), M, [[-3.42, 1.98], [-3.42, 5.22], [3.42, 5.22], [3.42, 1.98]], [[-0.13, 0, 0.5], [-0.11, 0.055, 0.95], [-0.05, 0.065, 1.05], [-0.03, -0.02, 0.42], [0.03, -0.02, 0.5], [0.05, 0.05, 1], [0.11, 0.045, 1.04], [0.13, 0, 0.6]], ct); pencere(y);
     }
     koseler();
   }
   function pencere(y) {
     const M = y.M, k = y.ad === "E" ? 0.55 : y.ad === "S" ? 0.72 : 0.95, c = (i) => kar(R.mermer[i % 3], k), halka = (w, h, v, z, q, d, cc) => { const D = [[-v, SIL], [v, SIL], [v, q], [-v, q]]; pano("gmTas", M, [[-w, z], [w, z], [w, h], [-w, h]], d, cc, undefined, [D]); };
-    yanlar("gmTas", M, [[-0.98, 1.9], [-0.98, 4.92], [0.98, 4.92], [0.98, 1.9], [-0.98, 1.9]], 0, -0.16, kar(R.tas[3], k * 0.75)); halka(0.98, 4.92, 0.72, 1.9, 4.66, -0.15, kar(R.tas[4], k)); for (const [w, h, d] of [[0.86, 4.79, -0.15], [0.72, 4.66, -0.17]]) profil(Y("Duz"), M, [[-w, 1.95], [-w, h], [w, h], [w, 1.95]], [[-0.05, d - 0.1, 0.7], [-0.05, d + 0.03, 0.95], [0, d + 0.06, 1.05], [0.05, d + 0.03, 1], [0.05, d - 0.02, 0.6]], c(1));
+    yanlar("gmTas", M, [[-0.98, 1.9], [-0.98, 4.92], [0.98, 4.92], [0.98, 1.9], [-0.98, 1.9]], 0, -0.16, kar(R.tas[3], k * 0.75)); halka(0.98, 4.92, 0.72, 1.9, 4.66, -0.15, kar(R.tas[4], k)); for (const [w, h, d] of [[0.86, 4.79, -0.15], [0.72, 4.66, -0.17]]) profil(Y("Duz"), M, [[-w, 1.95], [-w, h], [w, h], [w, 1.95]], [[-0.06, d - 0.1, 0.5], [-0.06, d + 0.05, 0.9], [-0.02, d + 0.11, 1.08], [0.01, d + 0.05, 0.6], [0.045, d + 0.09, 1.05], [0.06, d - 0.02, 0.5]], c(1));
     yanlar("gmDuz", M, [[-0.72, SIL], [-0.72, 4.66], [0.72, 4.66], [0.72, SIL]], -0.15, -0.3, kar(R.mermer[1], k * 0.7)); pano("gmDuz", M, D4(-0.72, 0.72, 1.92, 4.66), -0.29, c(0), undefined, [D4(-0.42, 0.42, SIL, 4.02)]); kutu("gmDuz", M, 0, 4.06, 1.36, 0.34, -0.3, -0.24, kar(c(1), 0.68)); profil(Y("Duz"), M, [[-0.5, SIL], [-0.5, 4.42], [0.5, 4.42], [0.5, SIL]], [[-0.04, -0.29, 0.6], [-0.03, -0.25, 1], [0.03, -0.25, 1], [0.04, -0.29, 0.6]], c(0));
     kutu("gmDuz", M, 0, 1.9, 1.7, 0.2, -0.3, 0.1, kar(R.tas[0], k)); yanlar("gmTas", M, [[-0.42, SIL], [-0.42, 4.02], [0.42, 4.02], [0.42, SIL], [-0.42, SIL]], -0.29, -1.4, kar(R.tas[3], 0.7));
     izgara(M, -0.42, 0.42, SIL, 4.02, -0.36, { a: 0.14, b: 0.32, q: 0.012, c: renk("#40322b") }); for (const u of [-0.38, 0, 0.38]) kutu("gmAhsap", M, u, SIL, 0.07, 1.92, -0.95, -0.88, renk("#5f3423")); for (const h of [SIL, 2.75, 3.95]) kutu("gmAhsap", M, 0, h, 0.84, 0.07, -0.95, -0.88, renk("#5f3423"));
@@ -109,7 +109,7 @@ export function gudukMinare(S) {
     const V = (i) => { const t = ((i + 0.5) * PI) / 6 - ACI; return [C[0] + Math.sin(t) * RV, C[1] + Math.cos(t) * RV]; }, K = (y, u) => y.M(u, 0).slice(0, 2), bu = 2.45, Uc = [];
     YZ.forEach((y, k) => { const i = k * 3, L = [K(y, -A), K(y, -bu), K(y, 0), K(y, bu), K(y, A)], T = [V(i + 1), V(i), V(i - 1), V(i - 2)]; for (let j = 0; j < 4; j++) { Uc.push([L[j], L[j + 1], T[j], 1]); if (j < 3) Uc.push([T[j], T[j + 1], L[j + 1], 0]); } });
     for (const [p, q, s, dik] of Uc) { const H = U1 - U0, l = Math.hypot(q[0] - p[0], q[1] - p[1]), e = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], us = (s[0] - p[0]) * e[0] + (s[1] - p[1]) * e[1], nd = [e[1], -e[0]], sd = (s[0] - p[0]) * nd[0] + (s[1] - p[1]) * nd[1]; // sd: tepe noktasının tabana göre dışa uzaklığı
-      const f = (h) => (dik ? (h - U0) / H : 1 - (h - U0) / H), Uu = (h) => { const t = f(h); return [us * t, l + (us - l) * t]; }, nl = Math.hypot(H, sd), ny = [H / nl, ((dik ? -1 : 1) * sd) / nl]; const M = (u, h, d = 0) => { const t = f(h); let z = d; if (!dik) { const [a, b] = Uu(h), w = b - a; if (w > 0.02) z -= 0.44 * w * 0.5 * (1 - Math.abs((2 * (u - a)) / w - 1)) * Math.min(1, t < 0.12 ? t / 0.12 : 1); } return [p[0] + e[0] * u + nd[0] * (sd * t + z * ny[0]), p[1] + e[1] * u + nd[1] * (sd * t + z * ny[0]), g + h + z * ny[1]]; };
+      const f = (h) => (dik ? (h - U0) / H : 1 - (h - U0) / H), Uu = (h) => { const t = f(h); return [us * t, l + (us - l) * t]; }, nl = Math.hypot(H, sd), ny = [H / nl, ((dik ? -1 : 1) * sd) / nl]; const M = (u, h, d = 0) => { const t = f(h); let z = d; if (!dik) { const [a, b] = Uu(h), w = b - a; if (w > 0.02) z -= 0.66 * w * 0.5 * (1 - Math.abs((2 * (u - a)) / w - 1)) * Math.min(1, t < 0.12 ? t / 0.12 : 1); } return [p[0] + e[0] * u + nd[0] * (sd * t + z * ny[0]), p[1] + e[1] * u + nd[1] * (sd * t + z * ny[0]), g + h + z * ny[1]]; };
       tasDuvar(Y("Duz"), M, sirala(U0, U1, cep ? 0.11 : 0.071), Uu, { r, en: cep ? [0.3, 0.42] : [0.19, 0.25], g: 0.004, gu: dik ? 0.011 : 0.004, dd: 0.02, derz: dik ? kar(R.dz, 0.9) : kar(R.tugla[3], 0.75), kal: () => (r() - 0.5) * (dik ? 0.01 : 0.022), renk: (j, z, u, h) => kar(sec(R.tugla, z), (dik ? 0.92 : 0.7) + z() * 0.2 - (z() < 0.05 ? 0.25 : 0)) });
       if (dik) for (const z of [p, q]) cubuk(S, "gmDuz", [...z, g + U0 + 0.02], [...s, g + U1], 0.06, kar(R.tugla[1], 0.95), 5);
     }

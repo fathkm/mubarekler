@@ -11,7 +11,8 @@ import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { kirSer } from "./bulut-d-ortak.js";
 import { kut, otlar } from "./bulut-d-ahlat.js";
-import { bqMalzeme, R } from "./bilal-i-habesi-makami-tarsus-doku.js";
+import { tasliPano } from "./bulut-d-tas32.js";
+import { bqMalzeme, KESME, R } from "./bilal-i-habesi-makami-tarsus-doku.js";
 
 const A0 = -3.74, A1 = 4.06, DB = 9.3, SP = 2.66, SA = 1.25, HC = (a) => 4.84 - 0.045 * a, uv = [0, 0, 1, 0, 1, 1, 0, 1], yum = (t) => { const q = Math.min(1, Math.max(0, t)); return q * q * (3 - 2 * q); };
 // Kemer: sağ üzengiden sol üzengiye
@@ -22,7 +23,7 @@ export function bilalHabesiTarsus(Sh) {
   const yer0 = (a) => -0.28 + 0.022 * a, Zd = (a, b) => { const q = yum(uz(a, b) / 4), y = yer0(a); return y + (Sh.ham(...P(a, b)) - g + 0.05 - y) * q; };
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = uz(a, b); return q > 4.5 ? ham(x, y, h) : g + Zd(a, b) - 0.25 * yum((4.5 - q) / 2); };
   const o = sahneO(Sh, X, {
-    merkez: P(0.1, -0.6), yari: 5, tepe: 5.2, vakit: "ogle", icKat: g, icMalzeme: () => bqMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: -0.12, e: 0.0, d: 9.6, dik: { s: -0.1, e: 0.02, d: 14 } }, yayDar: [-7, 7], alttan: 1,
+    merkez: P(0.1, -0.6), yari: 5, tepe: 5.2, vakit: "ogle", icKat: g, icMalzeme: () => bqMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: -0.12, e: 0.0, d: 8.2, dik: { s: -0.1, e: 0.02, d: 14 } }, yayDar: [-7, 7], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > A0 - 0.35 && a < A1 + 0.35 && b > -DB - 0.35 && b < 0.55) return false; return uz(a, b) < 1 ? true : undefined; }, dolu: [X.pol([[A0, -DB], [A1, -DB], [A1, 0], [A0, 0]])], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b + 4.6) < 6; }, alan: [],
     agac: [["cinar", ...P(-9.5, -6), 0.6], ["cinar", ...P(9.5, -4), 0.55]], yuru: [...P(0, 8), ...P(0, 2)]
   });
@@ -31,7 +32,7 @@ export function bilalHabesiTarsus(Sh) {
     { yol: [W(-0.3, 4.2, 1.45), W(0.3, 2.7, 1.5)], bak: W(1.05, 0, 2.05), ad: "Sütunlar ve kemerler", yazi: "Üç sivri kemer ortada iki mermer sütuna oturur. Sütunların yaprak oymalı başlıkları, altta ve üstte koyu birer kuşağı vardır. Kemer aralarını koyu ahşap doğramalı camlar kapatır." },
     { yol: [W(-0.9, 3.4, 1.45), W(-0.25, 2.3, 1.5)], bak: W(0, 0, 1.75), ad: "Mescidin kapısı", yazi: "Kapının üstünde “Bilal-i Habeşi Mescidi” yazar. Camdan içeride mavi halı ve taş duvarlar seçilir. Fotoğraf yalnız bu cepheyi gösterir; yan ve arka duvarlar sade bırakıldı, içerisi döşenmedi." }
   ];
-  o.insan = () => []; duvarSil(Sh, (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a, b) < 12; }); takimla(Sh, "bq", o, R.tas, R.ahsap, 4530); const { r, T_: K } = o, { Y, pano, yanlar } = K, cub = (ad, p, q, k, c, n = 6) => cubuk(Sh, "bq" + ad, p, q, k, c, n), n = (u, h, d = 0) => W(u, d, h), U4 = (k = 0) => (u, h) => [u / 4 + k, h / 4 + k * 0.7];
+  o.insan = () => []; duvarSil(Sh, (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a, b) < 12; }); takimla(Sh, "bq", o, R.tas, R.ahsap, 4530); const { r, T_: K } = o, { Y, pano: duzPano, yanlar } = K, pano = tasliPano(K, duzPano, { bqKesme: { D: KESME, boy: [0.004, 0.034], pah: 0.02 } }), cub = (ad, p, q, k, c, n = 6) => cubuk(Sh, "bq" + ad, p, q, k, c, n), n = (u, h, d = 0) => W(u, d, h), U4 = (k = 0) => (u, h) => [u / 4 + k, h / 4 + k * 0.7];
 
   function duvarlar() {
     const bos = [[-2.95, -0.05], [2.94, -0.05], [2.94, SP], ...KM.slice().reverse().flatMap(([a0, a1, t, p]) => kem(a0, a1, t, p)), [-2.95, SP]], ust = (a) => HC(a) - 0.36, ko = [[A0, 0], [A1, 0], [A1, -DB], [A0, -DB]];

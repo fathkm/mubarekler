@@ -23,7 +23,7 @@ const BANT = [[1.14, 1.44], [2.45, 2.74], [3.74, 3.99], [5.05, 5.34]];
 export function sariGazi(S) {
   const X = eksen(S, [0, 0], AZ, [7, 7], 0.12), { ab, W, P, g } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 6, tepe: 11.2, vakit: "ogle", icKat: g, icMalzeme: () => sgMalzeme(S.cep), hedefKay: P(0, 0.4), bakisAyar: { u: 0.02, e: 0.06, d: 17, dik: { s: 0.02, e: 0.1, d: 26 } }, yayDar: [-5, 8],
+    yari: 6, tepe: 11.2, vakit: "ogle", icKat: g, icMalzeme: () => sgMalzeme(S.cep), hedefKay: P(0, 0.4), bakisAyar: { u: 0.02, e: 0.05, d: 13.5, dik: { s: 0.02, e: 0.1, d: 26 } }, yayDar: [-5, 8],
     serbest: (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < A + 0.4 && Math.abs(b) < B + 0.4 ? false : undefined; }, dolu: [X.pol([[-A, -B], [A, -B], [A, B], [-A, B]])],
     sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(a, c) < 3.5; }, alan: [["cim", X.pol([[-9, -8], [9.5, -8], [9.5, 11], [-9, 11]])], ["tasZ", X.pol([[9.5, -9], [13, -9], [13, 13], [9.5, 13]])]],
     agac: [["cam", ...P(-13.5, -13), 1.0]], yuru: [...P(-12, 9.5), ...P(9, 9.5)]
@@ -55,8 +55,8 @@ export function sariGazi(S) {
     const E = L / 2, m = (u, h, d = 0) => M(E + u, h, d), bos = k === 0 ? [bosP] : k === 3 ? [kemB(0, 0.82, -0.2, 2.3, 0.6, (u) => 0.6 * Math.sqrt(Math.max(0, 1 - (u / 0.82) ** 2)), 0.82)] : [], ek = eskime(r, { H: 7.2, ak: 0.12, nem: 0.16, nemH: 0.35, leke: 0.07, akH: 2 }), s = A / E, us = (u) => alinti(u * s);
     // Taş kuşaklar: en alttaki sarımtırak, üsttekiler gri
     const Kn = [[0, BANT[0][0]], [BANT[0][1], BANT[1][0]], [BANT[1][1], BANT[2][0]], [BANT[2][1], BANT[3][0]], [BANT[3][1], 6.44], [6.76, 7.64]];
-    Kn.forEach(([a, b], i) => { const w = i === 5 ? 1.96 / s : E; karisik(T, "sg", m, { u0: -w, u1: w, h0: a, h1: b, goz: cep ? 0.2 : 0.122, K: (h, z) => (i === 0 && z() < 0.95 - h * 0.35 ? R.sari : R.gri), harc: R.harc, bos, ust: i > 3 ? us : null, ton: ek, tas: i === 5 ? { dip: -0.02 } : undefined }); });
-    [...BANT.map((q) => [...q, E]), [6.46, 6.76, 1.96 / s]].forEach(([a, b, w]) => orgu(Y("Tugla"), Y("Harc"), m, { u0: -w, u1: w, h0: a, h1: b, boy: [(b - a) / 4, (b - a) / 4 + 0.001], en: cep ? [0.6, 1] : [0.17, 0.4], g: 0.007, kose: 0.012, oyn: 0.006, pah: 0.01, kal: [0.002, 0.026], dip: -0.012, K: R.tugla, harc: R.derz, ara: 0.24, delik: bos, ton: ek, r, ince: !cep }));
+    Kn.forEach(([a, b], i) => { const w = i === 5 ? 1.96 / s : E; karisik(T, "sg", m, { u0: -w, u1: w, h0: a, h1: b, goz: cep ? 0.2 : 0.122, K: (h, z) => (i === 0 && z() < 0.95 - h * 0.35 ? R.sari : R.gri), harc: R.harc, bos, ust: i > 3 ? us : null, ton: ek, tas: { kal: [0.004, 0.075], pah: 0.024, g: 0.008, kose: 0.02, dip: -0.02 } }); });
+    [...BANT.map((q) => [...q, E]), [6.46, 6.76, 1.96 / s]].forEach(([a, b, w]) => orgu(Y("Tugla"), Y("Harc"), m, { u0: -w, u1: w, h0: a, h1: b, boy: [(b - a) / 4, (b - a) / 4 + 0.001], en: cep ? [0.6, 1] : [0.17, 0.4], g: 0.007, kose: 0.012, oyn: 0.006, pah: 0.01, kal: [0.004, 0.045], dip: -0.018, K: R.tugla, harc: R.derz, ara: 0.24, delik: bos, ton: ek, r, ince: !cep }));
     // Kalkanın arkası ve üst kalınlığı
     const C = []; for (let i = 0; i <= 40; i++) { const u = -E + (2 * E * i) / 40; C.push([u, us(u) - 0.02]); } C.push([1.965 / s, us(1.9 / s) - 0.02], [1.975 / s, us(2.1 / s) - 0.02], [-1.965 / s, us(1.9 / s) - 0.02], [-1.975 / s, us(2.1 / s) - 0.02]); C.sort((p, q) => p[0] - q[0]); yanlar(dz, m, C.slice().reverse(), -0.01, -0.34, kar(R.gri[4], 0.95)); pano(dz, m, [[-E, 5], [E, 5], ...C.slice().reverse()], -0.34, R.siva);
     { const D = []; for (let i = 0; i <= 40; i++) { const u = -E + 0.3 + ((2 * E - 0.6) * i) / 40; D.push([u, KUB(Math.abs(u) * 0.985 + (k % 2 ? A * 0.985 : B) - 0.3) - 0.004]); } pano("sgSiva", m, [[-E + 0.3, 5], [E - 0.3, 5], ...D.reverse()], -0.295, R.siva); }

@@ -21,7 +21,7 @@ export function nasreddinHoca(S) {
   const agac = [["cam", 25, 11.5, 0.95], ["cam", -12, 14.5, 1.15], ["cinar", -48, 12.5, 0.85], ["cam", -80, 15.5, 1.1], ["servi", 52, 13.5, 0.7], ["cam", 78, 16.5, 1], ["cinar", 98, 19, 0.8], ["cinar", 190, 21, 0.75], ["cam", 215, 15, 0.9], ["servi", 236, 12.5, 0.6], ["cam", 5, 22, 1.2], ["cam", -30, 24, 1.1]].map(([k, q, r, s]) => [k, ...G(q, r), s]);
   const o = {
     merkez: C, T, G, yari: 4.4, on, yer, g, tepe: 9, vakit: "ogle", serbest: (x, y) => (Math.hypot(x - C[0], y - C[1]) < 4.75 ? false : undefined), icKat: undefined, sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 3,
-    dolu: [hal(4.4, 24)], alan: [["kaldirimZ", hal(7.6)]], yama: { m: C, y: 14 }, agac, bakis: { u: [-0.985, 0.17], e: 0.2, d: 17.5 }, yuru: [...G(131, 13), ...G(135, 4.2)], icMalzeme: nhMalzeme
+    dolu: [hal(4.4, 24)], alan: [["kaldirimZ", hal(7.6)]], yama: { m: C, y: 14 }, agac, bakis: { u: [-0.985, 0.17], e: 0.12, d: 14.5 }, yuru: [...G(131, 13), ...G(135, 4.2)], icMalzeme: nhMalzeme
   };
   o.ziyaret = () => [
     { yol: [w(118, 15, 1.7), w(124, 11.5, 1.7)], bak: w(0, 0, 3.6), ad: "Akşehir mezarlığında", yazi: "Nasreddin Hoca'nın 1284-85'te Akşehir'de vefat ettiği kabul edilir. Türbesi, ilçenin büyük mezarlığının içinde, yolların buluştuğu yerdedir." },
@@ -51,10 +51,10 @@ export function nasreddinHoca(S) {
     for (let i = 0; i < 12; i++) {
       const F = yuz(S, G(i * 30, RD), G(i * 30 + 30, RD), g), h = F.l / 2, kapi = i === KAPI, q = G(i * 30, RD), d = [Math.cos(BETA + i * 30 * DR), Math.sin(BETA + i * 30 * DR)], tg = [-d[1], d[0]];
       // sütun: taş kaide, pahlı gövde, genişleyen başlık
-      S.kutu("nhTas", q, tg, g + F0 - 0.3, 0.34, 0.34, 1.6, TAS); const K = [[0.25, 0.9], [0.24, 0.96], [0.155, 1.12], [0.15, 1.14], [0.165, 1.17], [0.165, 1.22], [0.125, 1.26], [0.118, 2.58], [0.15, 2.61], [0.15, 2.66], [0.125, 2.69], [0.15, 2.76], [0.225, 2.84], [0.235, 2.86]].map(([a, b]) => [a, g + b]); cokTorna(S, "nhSutun", q, K, 8, BETA + (i * 30 + 22.5) * DR, TAS); S.kutu("nhSutun", q, tg, g + 2.84, 0.4, 0.38, 0.09, TAS);
+      S.kutu("nhTas", q, tg, g + F0 - 0.3, 0.34, 0.34, 1.6, TAS); const K = [[0.25, 0.9], [0.24, 0.96], [0.155, 1.12], [0.15, 1.14], [0.165, 1.17], [0.165, 1.22], [0.125, 1.26], [0.118, 2.58], [0.165, 2.61], [0.165, 2.66], [0.122, 2.69], [0.15, 2.75], [0.24, 2.82], [0.25, 2.86]].map(([a, b]) => [a, g + b]); cokTorna(S, "nhSutun", q, K, 8, BETA + (i * 30 + 22.5) * DR, TAS); S.kutu("nhSutun", q, tg, g + 2.84, 0.4, 0.38, 0.09, TAS);
       // üstte kaş kemerli sıvalı alınlık ve köşe şeridi
       F.sek("nhSiva", sekilN([[-h, 2.92], ...kas(h - 0.17, 0.98, 2.92), [h, 2.92], [h, 4.2], [-h, 4.2]]), -0.11, 0.22, SIVA); S.kutu("nhSiva", G(i * 30, RD + 0.005), tg, g + 2.92, 0.17, 0.3, 1.27, renk("#faf8f3"));
-      { const k = kas(h - 0.17, 0.98, 2.92); for (const z of [0.115]) for (let j = 4; j < k.length - 4; j++) cubuk(S, "nhSiva", F.V(...k[j - 1], z), F.V(...k[j], z), 0.017, renk("#e9e6df"), 4); }
+      { const k = kas(h - 0.17, 0.98, 2.92); for (let j = 4; j < k.length - 4; j++) { cubuk(S, "nhSiva", F.V(...k[j - 1], 0.115), F.V(...k[j], 0.115), 0.026, renk("#e9e6df"), 5); const u = (p) => [p[0] * 1.07, p[1] + 0.055]; cubuk(S, "nhSiva", F.V(...u(k[j - 1]), 0.112), F.V(...u(k[j]), 0.112), 0.014, renk("#d3cfc6"), 4); } }
       cubuk(S, "nhDemir", F.V(-h + 0.1, 2.97), F.V(h - 0.1, 2.97), 0.014, DMR, 5);
       if (kapi) { kapiYap(F, h); continue; }
       // korkuluk duvarı: mermer bloklar, harpuşta; üstünde demir parmaklık

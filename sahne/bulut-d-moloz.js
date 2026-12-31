@@ -14,3 +14,22 @@ export const moloz = (tohum, SU, SR, renkler, harc, koyu, fark = 0.3, kat = 1, p
   }
   x.putImageData(A, 0, 0); y.putImageData(K, 0, 0); return [c, k];
 };
+// Aynı kaplamadaki taşların yeri: moloz() ile aynı sayılar çekilir, her taşın çokgeni kaplama oranında (0…1) döner
+export const molozYer = (tohum, SU, SR, renkSay) => {
+  const n = 512, r = rasgele(tohum), ax = 0.72, T = []; for (let j = 0; j < SR; j++) for (let i = 0; i < SU; i++) { for (let q = 0; q < 2; q++) r(); const x = (i + (j & 1) * 0.5 + 0.12 + r() * 0.76) * (n / SU), y = (j + 0.18 + r() * 0.64) * (n / SR); r(); r(); r(); const k = r() * r() * 7 * 0.6; T.push([x * ax, y, k]); }
+  return T.map((t, s) => { const j0 = (s / SU) | 0, i0 = s % SU; let P = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [t[0] + a * 40, t[1] + b * 40]);
+    for (let dj = -2; dj <= 2; dj++) for (let di = -3; di <= 3; di++) { if (!di && !dj) continue; const i = i0 + di, j = j0 + dj, q = T[((j + SR) % SR) * SU + ((i + SU) % SU)], X = q[0] + Math.floor(i / SU) * n * ax, Y = q[1] + Math.floor(j / SR) * n, vx = X - t[0], vy = Y - t[1], L = Math.hypot(vx, vy), d = L / 2 + (q[2] - t[2]) / 2 - 1.3, f = (p) => ((p[0] - t[0]) * vx + (p[1] - t[1]) * vy) / L - d, O = []; P.forEach((p, m) => { const e = P[(m + 1) % P.length], a = f(p), b = f(e); if (a <= 0) O.push(p); if (a < 0 !== b < 0) { const z = a / (a - b); O.push([p[0] + (e[0] - p[0]) * z, p[1] + (e[1] - p[1]) * z]); } }); P = O; if (P.length < 3) break; }
+    return P.length < 3 ? null : { m: [t[0] / ax / n, 1 - t[1] / n], P: P.map((p) => [p[0] / ax / n, 1 - p[1] / n]) }; }).filter(Boolean);
+};
+// Kaplamadaki moloz taşları dikdörtgen yüzde kabartır. k: metre başına kaplama oranı; D: en çok taşma; bos: [[u,h]…] delikler
+export const molozKabart = (y, N, YER, [u0, u1, h0, h1], k, c, r, { D = 0.05, bos = [], enAz = 0.075 } = {}) => {
+  const ic = bos.map((B) => [Math.min(...B.map((p) => p[0])) - 0.02, Math.max(...B.map((p) => p[0])) + 0.02, Math.min(...B.map((p) => p[1])) - 0.02, Math.max(...B.map((p) => p[1])) + 0.02]);
+  for (let a = Math.floor(u0 * k); a <= Math.floor(u1 * k); a++) for (let b = Math.floor(h0 * k); b <= Math.floor(h1 * k); b++) for (const t of YER) { const g = (p) => [(p[0] + a) / k, (p[1] + b) / k], P = t.P.map(g), us = P.map((p) => p[0]), hs = P.map((p) => p[1]), q = [Math.min(...us), Math.max(...us), Math.min(...hs), Math.max(...hs)]; if (q[0] < u0 || q[1] > u1 || q[2] < h0 || q[3] > h1 || q[1] - q[0] < enAz || q[3] - q[2] < enAz || ic.some((B) => q[0] < B[1] && q[1] > B[0] && q[2] < B[3] && q[3] > B[2])) continue;
+    if (P.reduce((s, p, i) => { const e = P[(i + 1) % P.length]; return s + p[0] * e[1] - e[0] * p[1]; }, 0) < 0) P.reverse();
+    const nP = P.length, m = P.reduce((s, p) => [s[0] + p[0] / nP, s[1] + p[1] / nP], [0, 0]), d = D * (0.35 + 0.65 * r()), eu = (r() - 0.5) * 0.5, eh = (r() - 0.5) * 0.5, s0 = y.p.length / 3;
+    const o = N(...m, 0), fark = (p) => { const v = p.map((x, i) => x - o[i]), l = Math.hypot(...v) || 1; return v.map((x) => x / l); }, U = fark(N(m[0] + 0.1, m[1], 0)), H = fark(N(m[0], m[1] + 0.1, 0)), W = fark(N(m[0], m[1], 0.1));
+    const ko = (x, h, z, e, f) => { const a = x - m[0], b = h - m[1], l = Math.hypot(a, b) || 1, v = [0, 1, 2].map((i) => W[i] + ((U[i] * a + H[i] * b) / l) * e), L = Math.hypot(...v); y.v(...N(x, h, z * (1 + (eu * a) / (q[1] - q[0]) + (eh * b) / (q[3] - q[2]))), [v[0] / L, v[2] / L, -v[1] / L], x * k, h * k, [c[0] * f, c[1] * f, c[2] * f]); };
+    for (const [s, z, e, f] of [[1, -0.004, 2, 0.55], [0.9, d * 0.75, 0.9, 0.95], [0.6, d, 0.25, 1]]) for (const p of P) ko(m[0] + (p[0] - m[0]) * s, m[1] + (p[1] - m[1]) * s, z, e, f); ko(...m, d * 1.02, 0, 1);
+    for (let i = 0; i < nP; i++) { const j = (i + 1) % nP; for (let e = 0; e < 2; e++) { const A = s0 + e * nP; y.i.push(A + i, A + j, A + nP + i, A + j, A + nP + j, A + nP + i); } y.i.push(s0 + 2 * nP + i, s0 + 2 * nP + j, s0 + 3 * nP); }
+  }
+};

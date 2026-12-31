@@ -31,7 +31,7 @@ export function mahperiHunat(S) {
     sil: (b) => /Hunat/.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7,
     dolu: [D(-KA - 0.3, -KA - 0.3, KA + 0.3, KA + 0.3), D(-14.2, -5.4, -12.4, 6.2), D(-14.4, -52.2, 34.2, -5.4), D(6, -5.5, 34.4, 5.8), D(-40, 28.6, 4.9, 38.4), D(-40, 6.1, -30, 20.6), D(-40, 23.6, -30, 28.7), D(-30, 6.1, 4.9, 10.4), D(-7.3, 10.4, 4.9, 28.7), ccw([[-50.8, -24.6], [-37.9, -54.5], [-13.4, -44.1], [-13.3, -35.8], [-22.3, -15.2], [-37.8, -21.9], [-38.9, -19.4]].map((q) => P(...q)))],
     alan: [["tasZ", D(-62, -14, -13, 7)], ["tasZ", D(-62, 7, -39, 46)], ["tasZ", D(-30, 14, -7, 29)]], agac: [["cinar", ...P(-52, 26), 0.75], ["cinar", ...P(-55, 10), 0.7], ["cinar", ...P(-50, 41), 0.8], ["cinar", ...P(-57, -8), 0.7]],
-    bakis: { u: yon(A0 + 3 * DR), e: 0.5, d: 27 }, yuru: [...P(-34, -1.5), ...P(-14.5, 0)], engeller: [], icMalzeme: () => mhMalzeme(S.cep), icCanli: (K, sahne) => mhCanli(o, S, K, sahne)
+    bakis: { u: yon(A0 + 3 * DR), e: 0.5, d: 23 }, yuru: [...P(-34, -1.5), ...P(-14.5, 0)], engeller: [], icMalzeme: () => mhMalzeme(S.cep), icCanli: (K, sahne) => mhCanli(o, S, K, sahne)
   };
   const ig = (a, b, h) => [...P(a, b), G + MH.ZEM + h];
   o.ziyaret = () => [
@@ -58,7 +58,7 @@ export function mahperiHunat(S) {
       const F = duzM(C, A0 + k * 90 * DR, KA, Z0), M = (u, h, d = 0) => F(u * (1 + d / KA), h, d), mc = (z = r) => kar(sec(MER, z), 0.86 + z() * 0.16), y = Y("mhMermer");
       // Kalın kaide duvarının iç yüzü (dışarıdan görünmez; yürüyüş yolu kaideyi dolu sayar)
       Y("mhTas").dort(M(KA, -0.4, -1.1), M(-KA, -0.4, -1.1), M(-KA, 3.7, -1.1), M(KA, 3.7, -1.1), [0, 0, 2, 0, 2, 1, 0, 1], TAS[3]);
-      tasDuvar(Y("mhTas"), M, [-0.4, 0.12, 0.5, 0.9, 1.3, 1.7, 2.1], () => [-KA, KA], { r, en: [0.6, 1.2], g: 0.004, gu: 0.004, renk: (j) => ts(j < 2 ? 0.84 : 0.95) }); profil(y, M, [[-KA, 2.1], [KA, 2.1]], [[0, 0, 0.6], [0.01, 0.03, 0.95], [0.06, 0.035, 1]], mc());
+      tasDuvar(Y("mhTas"), M, [-0.4, 0.12, 0.5, 0.9, 1.3, 1.7, 2.1], () => [-KA, KA], { r, en: [0.6, 1.2], g: 0.007, gu: 0.007, dd: 0.028, kal: () => (r() - 0.5) * 0.02, renk: (j) => ts(j < 2 ? 0.84 : 0.95) }); profil(y, M, [[-KA, 2.1], [KA, 2.1]], [[0, 0, 0.6], [0.01, 0.03, 0.95], [0.06, 0.035, 1]], mc());
       const sira = [[2.15, 2.52, 0.0, 0.14, 0], [2.52, 2.93, 0.12, 0.29, 1], [2.93, 3.35, 0.27, 0.45, 0]], en = 0.58, N = Math.round((2 * KA) / en), b = (2 * KA) / N;
       sira.forEach(([h0, h1, d0, d1, kay], j) => { for (let i = 0; i < N + kay; i++) { const u0 = Math.max(-KA, -KA + (i - kay / 2) * b), u1 = Math.min(KA, -KA + (i + 1 - kay / 2) * b), c = mc(); goz(ag, y, M, u0, u1, h0, h1, d0, d1, c, { ek: 0.11, w: 0.9, n: N0, m: M0, tepe: 0.95, yay: 0.35 }); if (j && u1 - u0 > 0.3) yaprak(y, M, (u0 + u1) / 2, h0 - 0.02, h1 - 0.05, d0 - 0.07, 0.12, kar(c, 0.86), 1.45); } });
       // Üst sıra: küçük sivri nişler, her üçüncüsü iri ve derin
@@ -75,7 +75,7 @@ export function mahperiHunat(S) {
   function yuzey(i) {
     const M = yuzM(i), sl = Y("mhSilme"), kapi = i === 2, mihrapYuzu = i === 6, pen = !kapi && !mihrapYuzu, ic = siv(w1 + 0.1, KY, oth(0.1)), pw = 0.21, pf = siv(pw, 3.0, 0.31), Dp = -0.1;
     const delik = kapi ? [{ u0: -MH.KW, u1: MH.KW, alt: -9, ust: () => 2.1 }] : pen ? [{ u0: -pw, u1: pw, alt: 2.44, ust: pf }] : [], H = [0.48, 0.95, 1.42, 1.9, 2.36, 2.82, 3.28, 3.72, 4.32];
-    tasDuvar(Y("mhTas"), (u, h, d = 0) => M(u, h, d + Dp), H, () => [-w1 - 0.06, w1 + 0.06], { r, en: [0.5, 1.0], g: 0.003, gu: 0.003, delik, derz: renk("#a59c8d"), renk: (j) => ts(1.04 - (j < 2 ? 0.05 : 0)) });
+    tasDuvar(Y("mhTas"), (u, h, d = 0) => M(u, h, d + Dp), H, () => [-w1 - 0.06, w1 + 0.06], { r, en: [0.5, 1.0], g: 0.007, gu: 0.007, dd: 0.026, kal: () => (r() - 0.5) * 0.018, delik, derz: renk("#6f685e"), renk: (j) => ts(1.04 - (j < 2 ? 0.05 : 0)) });
     // Niş dibindeki eşik: duvarla taban silmesi arasını kapatır
     for (const [a, b] of kapi ? [[-w1 - 0.06, -MH.KW], [MH.KW, w1 + 0.06]] : [[-w1 - 0.06, w1 + 0.06]]) sl.dort(M(a, 0.484, 0.03), M(b, 0.484, 0.03), M(b, 0.484, Dp - 0.04), M(a, 0.484, Dp - 0.04), [a / 4, 0, b / 4, 0, b / 4, 0.05, a / 4, 0.05], TAS[2]);
     // İki geçme kuşak: içteki bir kat içeride

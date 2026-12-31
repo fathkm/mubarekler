@@ -4,13 +4,15 @@
 import { cevre30 } from "./bulut-d-cevre30.js";
 import { skMalzeme } from "./kayseri-kumbet-sah-kutlug-doku.js";
 import { kur, seyrelt, kavsaraN, sivriF, sivriN, kemerYolu, cerceveYolu, lekeTon, ag, T_, kar, sirala, yum, renk, YESIL, profil, PI2 } from "./kayseri-kumbet-ortak.js";
+import { kabaKal } from "./bulut-d-tas32.js";
 
 const ACIK = T_(["#9d907f", "#a39685", "#988b7b", "#9b8f81", "#a79a89", "#9f9281"]), KAHVE = T_(["#957860", "#8f725a", "#9b7f68", "#977a62"]), GRI = T_(["#8b8378", "#847c71", "#928a7f"]), KUL = T_(["#7f6f5f", "#867666", "#786859", "#8b7b6b", "#7d6e61"]), OY = T_(["#9a8a77", "#958572", "#9f8f7c", "#91816f"]);
 const W = 4.42, D = 5.84, H1 = 7.3, TEP = 7.86, AP = 3.5, KD = 1.72, KS1 = 9.12, KT = 15.6;
 const MK = [[3.83, 0.7], [4.03, 0.67], [4.3, 0.58], [4.58, 0.4], [4.92, 0.1], [5.23, 0]], NW = 0.7, ND = -0.74, KW = 0.43, KY = 1.98, KU = (u) => KY + 0.3 * Math.sqrt(Math.max(0, 1 - (u / KW) ** 2)), ES = 0.45;
 
 export function sahKutlug(S) {
-  const C = [1.95, 9.8], A = 170, g = S.ham(...C) + 0.03, K = kur(S, { C, A, g, tohum: 1349, derz: renk("#8b7f71"), tas: ACIK }), { Y, sec, P, r, kenar, orgu, silme, kutu, yanlar, pano, cep, W: N, ic } = K, p = K.kare(W, D), oc = (n = 1) => kar(sec(OY), n * (0.95 + r() * 0.1)), FX = W + 2.3, F0 = D + 2.6, F1 = D + 2.1;
+  const C = [1.95, 9.8], A = 170, g = S.ham(...C) + 0.03, K = kur(S, { C, A, g, tohum: 1349, derz: renk("#8b7f71"), tas: ACIK }), { Y, sec, P, r, kenar, orgu: orguDuz, silme, kutu, yanlar, pano, cep, W: N, ic } = K, p = K.kare(W, D), oc = (n = 1) => kar(sec(OY), n * (0.95 + r() * 0.1)), FX = W + 2.3, F0 = D + 2.6, F1 = D + 2.1;
+  const kk = kabaKal(0.045), orgu = (M, H, U, c, a = {}) => orguDuz(M, H, U, (...q) => kar(c(...q), 0.92 + 0.16 * r()), { kal: kk, ...a, dd: Math.max(a.dd || 0, 0.02) }); // taşlar tek tek taşar
   const mal = () => skMalzeme(S.cep);
   const serbest = (X, Z) => { const [u, d] = ic(X, Z); return Math.abs(u) < FX + 0.4 && d < F0 + 0.4 && d > -F1 - 0.4 ? false : undefined; };
   const o = {
@@ -18,7 +20,7 @@ export function sahKutlug(S) {
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 8 || ((q) => Math.abs(q[0]) < 15 && q[1] > 0 && q[1] < 21)(ic(...b.m)) || /Kutlu[gğ]/i.test(b.ad || ""),
     alan: [["tasZ", [P(-FX, F0), P(FX, F0), P(FX, 2), P(W, 2), P(W, D), P(-W, D), P(-W, 2), P(-FX, 2)]], ["cim", [P(-FX, 2), P(-W, 2), P(-W, -D), P(W, -D), P(W, 2), P(FX, 2), P(FX, -F1), P(-FX, -F1)]], ["tasZ", [P(-FX - 2.6, F0 + 4.2), P(FX + 2.6, F0 + 4.2), P(FX + 2.6, F0), P(-FX - 2.6, F0)]], ["tasZ", [P(-FX - 2.4, F0), P(-FX, F0), P(-FX, -F1 - 2.2), P(-FX - 2.4, -F1 - 2.2)]], ["tasZ", [P(FX, F0), P(FX + 2.4, F0), P(FX + 2.4, -F1 - 2.2), P(FX, -F1 - 2.2)]]],
     agac: [["cinar", ...P(-FX - 6, -10.5), 0.85], ["cinar", ...P(-FX - 5, -5), 0.9], ["cinar", ...P(FX + 6, -14), 0.85], ["cinar", ...P(FX + 5.4, -9), 0.8], ["cinar", ...P(-2, -F1 - 7), 0.85], ["cinar", ...P(5, -F1 - 8), 0.8]],
-    bakis: { u: K.n0.map((v, i) => v * Math.cos(0.52) + K.t0[i] * Math.sin(0.52)), e: 0.06, d: 26 }, yuru: [...P(2, 17), ...P(0, D + 1)], icMalzeme: mal
+    bakis: { u: K.n0.map((v, i) => v * Math.cos(0.36) + K.t0[i] * Math.sin(0.36)), e: 0.05, d: 20.5 }, yuru: [...P(2, 17), ...P(0, D + 1)], icMalzeme: mal
   };
   seyrelt(S, o, 17);
   o.ziyaret = () => [

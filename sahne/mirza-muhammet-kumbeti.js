@@ -11,7 +11,8 @@ import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { D4, duvarSil } from "./vezir-ortak.js";
 import { obek } from "./bulut-d-bursa.js";
 import { kesikKumbet, kut, otlar } from "./bulut-d-ahlat.js";
-import { zmMalzeme, R, S0, ILK, SON } from "./mirza-muhammet-kumbeti-doku.js";
+import { tasKab } from "./bulut-d-tas32.js";
+import { zmMalzeme, R, S0, ILK, SON, BLOK } from "./mirza-muhammet-kumbeti-doku.js";
 
 const k = 0.75, S = S0, T = 2.18, HE = 3.9, HA = 12.06, uv = [0, 0, 1, 0, 1, 1, 0, 1], yum = (t) => { const q = Math.min(1, Math.max(0, t)); return q * q * (3 - 2 * q); };
 export function mirzaMuhammetKumbeti(Sh) {
@@ -21,7 +22,7 @@ export function mirzaMuhammetKumbeti(Sh) {
   const Zd = (a, b) => { const e = Math.max(-13 + 7 - a, a - 21, -21 - b, b - 17, 0), q = yum(e / 6), z = duz(a, b); return z + ((Sh.ham(...P(a, b)) - g) / k + 0.06 - z) * q; };
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = kn(a, b); return q > 0 ? ham(x, y, h) : g + (Zd(a, b) - 0.5) * k; };
   const o = sahneO(Sh, X, {
-    merkez: P(0, 0), yari: 6, tepe: 9.6, vakit: "ogle", icKat: g, icMalzeme: () => zmMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: -0.22, e: 0.07, d: 17, dik: { s: -0.1, e: 0.08, d: 24 } }, yayDar: [-8, 8], alttan: 1,
+    merkez: P(0, 0), yari: 6, tepe: 9.6, vakit: "ogle", icKat: g, icMalzeme: () => zmMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: -0.22, e: 0.07, d: 15, dik: { s: -0.1, e: 0.08, d: 24 } }, yayDar: [-8, 8], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -S - 0.5 && a < 9 && b > -S - 0.5 && b < 9) return false; if (a > 7.6 && a < 23 && b < -4.4) return false; if (a > 8 && b > 1 && b < 8) return false; return kn(a, b) <= 0 ? true : undefined; },
     dolu: [X.pol([[-S * k, -S * k], [S * k, -S * k], [S * k, S * k], [-S * k, S * k]]), X.pol([[8 * k, -24 * k], [22.2 * k, -24 * k], [22.2 * k, -5 * k], [8 * k, -5 * k]])], sil: (q) => { const [a, b] = ab(...q.m); return a > -9 && a < 29 && b > -24 && b < 14; }, alan: [], agac: [["cinar", ...P(-9, -10), 1], ["cam", ...P(-6.5, -13), 1], ["cinar", ...P(-3, -17), 1.1], ["cinar", ...P(5, -19), 0.8], ["uzak", ...P(26, -26), 1], ["cam", ...P(25.5, -9), 0.8], ["cam", ...P(27, -14), 0.9]], yuru: [...P(-4, 22), ...P(-2, 13)]
   });
@@ -36,6 +37,7 @@ export function mirzaMuhammetKumbeti(Sh) {
 
   function turbe() {
     kesikKumbet(K, { px: "zm", W, S, T, h0: ILK, h1: 1.5, HK: 3.82, HE, HA, e: 0.32, ILK, SON, tas: R.tas, kesik: R.kesik, kulah: [0.86, 0.83, 0.79] });
+    { const N = N0(S), sn = (h) => (h <= 1.5 ? S : S - ((S - T) * (h - 1.5)) / (3.82 - 1.5)) - 0.2, L = []; for (const [h0, h1, D] of BLOK) for (const [a, b] of D) { const h2 = Math.min(h1, 3.8), u = Math.max(a, -sn(h2)), v = Math.min(b, sn(h2)); if (v - u > 0.12 && h2 - h0 > 0.1) L.push([u, v, h0, h2]); } tasKab(Y("On"), N, L, (u, h) => [(u + S) / (2 * S), (h - ILK) / (SON - ILK)], R.tas, r, { d: [0.005, 0.045], e: 0.013, pah: 0.026 }); } // ön yüzün taşları ayrı ölçüde taşar
     torna("Tas", 0, 0, [[0.36, HA - 0.62], [0.36, HA - 0.25], [0.42, HA - 0.22], [0.42, HA - 0.08], [0.35, HA - 0.05], [0.35, HA + 0.1], [0.42, HA + 0.13], [0.42, HA + 0.27], [0.36, HA + 0.3], [0.36, HA + 0.46], [0.02, HA + 0.5]], 16, kar(R.tas, 0.8), 2, 3);
   }
   function minare() {

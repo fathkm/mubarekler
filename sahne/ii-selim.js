@@ -44,7 +44,7 @@ export function iiSelim(S) {
     sil: (b) => /Selim Türbesi|III\. Murad|III\. Mehmet|Şehzadeler Türbesi/.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 11 || [MURAD, MEHMED, SEHZ].some((q) => { const p = P(...q); return Math.hypot(b.m[0] - p[0], b.m[1] - p[1]) < 5; }),
     dolu: [D, revakP, ...[[MURAD, 11], [MEHMED, 10.4], [SEHZ, 4.9]].map(([q, R]) => Array.from({ length: 8 }, (_, i) => P(q[0] + R * Math.cos((i + 0.5) * 0.7854), q[1] + R * Math.sin((i + 0.5) * 0.7854))))],
     alan: [["tasZ", cok([[-27, -36], [24.5, -36], [24.5, 40], [-27, 40]])], ["cim", cok([[-25, -9], [-14.5, -8], [-14.5, 4], [-25, 9]])], ["cim", cok([[13, 24], [22, 24], [22, 38], [6, 38], [6, 33]])]], agac: [["servi", ...P(-17, -5), 1.6], ["cinar", ...P(-20, 2), 1.2], ["cinar", ...P(15, 33), 1.2], ["servi", ...P(20.6, 27), 1.6], ["cam", ...P(9, 36), 1.2, "karacam"], ["cam", ...P(21, 12), 1.4, "cam"], ["servi", ...P(23, 2), 1.9]],
-    yayDar: [-7, 4], bakis: { u: ((q) => [q[0] * 0.8776 - q[1] * -0.4794, q[0] * -0.4794 + q[1] * 0.8776])(P(0.7, 0.71).map((q, i) => q - C[i])), e: 0.12, d: 26 }, yuru: [...P(20.5, 3), ...P(14, 0)], engeller: [], icMalzeme: () => isMalzeme(S.cep), icCanli: (K, sahne) => isCanli(o, S, K, sahne)
+    yayDar: [-7, 4], bakis: { u: ((q) => { const a = q[0] * u[0] + q[1] * u[1], b = q[0] * v[0] + q[1] * v[1]; return [u[0] * a - v[0] * b, u[1] * a - v[1] * b]; })(((q) => [q[0] * 0.8776 - q[1] * -0.4794, q[0] * -0.4794 + q[1] * 0.8776])(P(0.7, 0.71).map((q, i) => q - C[i]))), e: 0.12, d: 26 }, yuru: [...P(20.5, 3), ...P(14, 0)], engeller: [], icMalzeme: () => isMalzeme(S.cep), icCanli: (K, sahne) => isCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h];
   o.ziyaret = () => [

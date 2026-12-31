@@ -23,7 +23,7 @@ export function safiyeSultan(S) {
   // Revak ekseni: q kapı yüzünden dışa, t kapıya bakanın sağına
   const rv = (q, t) => [s2 * (A + q) + s2 * t, s2 * (A + q) - s2 * t], RP = (q, t) => P(...rv(q, t));
   const o = sahneO(S, X, {
-    yari: 7.2, tepe: 9.6, vakit: "sabah", icKat: g, icMalzeme: () => sfMalzeme(S.cep), hedefKay: P(1.5, 2.2), bakisAyar: { u: 0.0, e: 0.05, d: 15.5, dik: { s: 0.02, e: 0.09, d: 24 } }, yayDar: [-8, 8],
+    yari: 7.2, tepe: 9.6, vakit: "sabah", icKat: g, icMalzeme: () => sfMalzeme(S.cep), hedefKay: P(1.5, 2.2), bakisAyar: { u: 0.0, e: 0.045, d: 13, dik: { s: 0.02, e: 0.09, d: 24 } }, yayDar: [-8, 8],
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.max(Math.abs(a), Math.abs(b), (Math.abs(a) + Math.abs(b)) * s2) < A + 0.5) return false; const q = (a + b) * s2 - A, t = (a - b) * s2; return q > -1 && q < L1 + 0.6 && Math.abs(t) < RW + 0.5 ? false : undefined; }, dolu: [cokgen(8, A + 0.3, AZ), [[0, -RW], [L1, -RW], [L1, RW], [0, RW]].map((v) => RP(...v)), X.pol([[3, 6.8], [2.8, 7.5], [0, 9.1], [-3.8, 9.1], [-4.9, 3.8], [0, 3]])],
     sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(a, c) < 6 || Math.hypot(a - 9.7, c + 14.5) < 5; }, alan: [["andezitZ", X.pol([[-13, 8.9], [-3.7, 8.9], [0, 8.9], [2.7, 7.3], [4.4, 7.6], [8.2, 3.6], [13, 7], [13, 15], [-13, 15]])], ["tasZ", X.pol([[-13, 8.9], [-3.7, 8.9], [-4.8, 3.8], [-4.2, -5], [-13, -5]])]],
     agac: [["cinar", ...P(-9.5, -7.5), 0.9]], yuru: [...P(-11, 12.4), ...P(10.5, 12.0)]
@@ -35,7 +35,7 @@ export function safiyeSultan(S) {
     { yol: [W(7.6, 8.2, 1.65), W(7.0, 7.4, 1.7)], bak: W(3.2, 3.3, 2.5), ad: "Kapının önünde", yazi: "Mermer çerçeveli kapı revakın içindedir, önü demir parmaklıkla kapalıdır. İçinin fotoğrafı bulunmadığı için ziyaret burada biter; türbenin görünmeyen arka yüzleri yaklaşık çizilmiştir. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => []; duvarSil(S, (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 13 && b > -6 && b < 15; }); takimla(S, "sf", o, R.tas, R.harc, 1605); const { r, T_: T } = o, { Y, pano, yanlar, kutu, sec } = T, dz = "sfDuz", E = A * T8, Hz = hazireTas(S, "sf", T, r);
-  const or = orguYap(T, "sf", R.tas, R.harc, { boy: cep ? [0.34, 0.46] : [0.24, 0.42], en: cep ? [0.8, 1.5] : [0.42, 1.15], ara: 0.13, g: 0.002 }), UP = { w: 0.37, a: 4.1, y: 5.1, H: 0.5 }, NW = 0.98, NH = 3.42, PW = 0.37;
+  const or = orguYap(T, "sf", R.tas, R.harc, { boy: cep ? [0.34, 0.46] : [0.24, 0.42], en: cep ? [0.8, 1.5] : [0.42, 1.15], ara: 0.2, g: 0.004, kose: 0.02, oyn: 0.006, pah: 0.016, kal: [-0.004, 0.028], dip: -0.022 }), UP = { w: 0.37, a: 4.1, y: 5.1, H: 0.5 }, NW = 0.98, NH = 3.42, PW = 0.37;
   /* ---------- Sekizgen gövde ---------- */
   function yuz(k) {
     const M = duzM([0, 0], AZ * derece + (k * PI) / 4, A, g), kapi = k === 7, G = UP.w + 0.21, bos = [...(kapi ? [dik(0, 1.0, 0.3, 3.4), kemB(0, 1.0, 3.4, 3.4, 1.35, kemF("siv", 1.0, 1.35))] : [dik(0, G, UP.a - 0.06, UP.y), kemB(0, G, UP.y, UP.y, UP.H + 0.22, kemF("siv", G, UP.H + 0.22)), dik(0, NW, 0.3, NH)])];

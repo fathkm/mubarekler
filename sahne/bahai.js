@@ -4,6 +4,7 @@
 // Tahminler: çeşmenin fotoğrafta levhayla kapanan sol yarısı (sağının eşi), hazirenin arka ve sol duvarı, taşların arka yüzleri. Taşların hangisinin Bahâî Efendi'ye ait olduğu fotoğraftan anlaşılmıyor; okunamayan yüzler boş.
 // Yerel eksen: (0, 0) duvarın sokaktaki sol köşesi; a bakanın sağına, b dışarı (sokağa).
 import { renk as renkD } from "./yapi.js";
+import { tasKab, diz } from "./bulut-d-tas32.js";
 import { cevreEkle, blok, yama } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
@@ -30,7 +31,8 @@ export function bahai(S) {
   const M = (a, h, d) => W(a, d || 0, h), dm = (p, q, k, c = R.demir, n = 5) => cubuk(S, "beDemir", p, q, k, c, n);
 
   function duvar() {
-    pano("beTas", M, D4(0, L, 0, 1.8), 0, R.tas, (a, h) => [a / L, h / 1.8]); pano("beTas", M, D4(0, L, -0.5, 0), 0, kar(R.kapak, 0.9), () => [0.03, 0.1]); kirSer(T, "beKir", M, [0, L, 0, 1.8], undefined, 0.3, 0.004, 5);
+    pano("beTas", M, D4(0, L, 0, 1.8), 0, R.tas, (a, h) => [a / L, h / 1.8]); pano("beTas", M, D4(0, L, -0.5, 0), 0, kar(R.kapak, 0.9), () => [0.03, 0.1]); kirSer(T, "beKir", M, [0, L, 0, 1.8], undefined, 0.3, 0.034, 5);
+    { const B0 = [0.03, 0.1], hs = [0, 0.3, 0.61, 0.9, 1.2, 1.5, 1.8], K = diz(L, hs, [0.42, 0.85], r, [], () => 1).map(([a, b, p, q]) => [a, b, p, q, kar(R.tas, (0.86 + r() * 0.26) * (r() < 0.12 ? 0.8 : 1))]); pano("beTas", M, D4(0, L, 0, 1.8), 0.002, kar(R.kapak, 0.66), () => B0); tasKab(Y("Tas"), M, K, () => B0, R.tas, r, { d: [0.01, 0.034], e: 0.0035, pah: 0.014 }); }
     const Yn = X.hat([0, F - 0.3], [0, 0]); pano("beTas", Yn, D4(0, Yn.l, 0, 1.8), 0, kar(R.tas, 0.95), (a, h) => [(a + 0.25) / L, h / 1.8]); const Sg = X.hat([L, 0], [L, ARKA]); pano("beTas", Sg, D4(0, Sg.l, 0, 1.8), 0, R.tas, (a, h) => [a / L, h / 1.8]);
     // Kapak taşı ve dipteki alçak bordür
     for (let a = -0.06; a < L; a += 1.13) kutu("beEski", M, Math.min(a + 0.565, (a + L + 0.06) / 2), 1.8, Math.min(1.12, L + 0.06 - a), 0.1, -0.42, 0.07, kar(R.kapak, 0.92 + r() * 0.16)); { const N = X.hat([-0.07, F], [-0.07, 0.07]); kutu("beEski", N, N.l / 2, 1.8, N.l, 0.1, -0.4, 0, R.kapak); } kutu("beEski", M, L / 2 - 0.05, -0.3, L + 0.3, 0.38, -0.05, 0.13, R.kapak); { const N = X.hat([-0.02, F], [-0.02, 0.13]); kutu("beEski", N, N.l / 2, -0.3, N.l, 0.38, -0.05, 0.12, R.kapak); }

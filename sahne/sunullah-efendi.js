@@ -17,7 +17,7 @@ const AZ = 218, A = 4.0, D = 1.5, UST = D + 4.56; // ana yüzün yönü, yüz uz
 export function sunullahEfendi(S) {
   const X = eksen(S, [-2.6, -3.3], AZ, [15, 13], 0.05), { ab, W, P, g } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 5.6, tepe: 7.2, vakit: "ogle", icKat: g, icMalzeme: () => suMalzeme(S.cep), hedefKay: P(0.6, 1.0), bakisAyar: { u: 0.18, e: 0.045, d: 11.5, dik: { s: 0.16, e: 0.09, d: 20 } }, yayDar: [-4, 8],
+    yari: 5.6, tepe: 7.2, vakit: "ogle", icKat: g, icMalzeme: () => suMalzeme(S.cep), hedefKay: P(0.6, 1.0), bakisAyar: { u: 0.18, e: 0.035, d: 9.4, dik: { s: 0.16, e: 0.09, d: 20 } }, yayDar: [-4, 8],
     serbest: (x, y) => { const [a, b] = ab(x, y); return Math.max(Math.abs(a), Math.abs(b), (Math.abs(a) + Math.abs(b)) * 0.7071) < A + 0.5 ? false : undefined; }, dolu: [cokgen(8, A + 0.3, AZ, X.C), X.pol([[-20, -23], [-7, -23], [-7, -4.2], [-20, -4.2]])],
     sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(a, c) < 5 || (a > -20 && a < -7 && c < -4 && c > -23) || (Math.abs(b.A - 375) < 25 && a > 0 && a < 20 && c < -4); }, alan: [["tasZ", X.pol([[-14, -4], [16, -4], [16, 9], [8, 9.2], [-3, 9.6], [-14, 9.6]])], ["toprak", X.pol([[4.2, -4.4], [20, -4.4], [20, -24], [4.2, -24]])]],
     agac: [["cinar", ...P(-12.2, 6.8), 0.8]], yuru: [...P(-12, 9), ...P(9, 8.4)]
@@ -27,7 +27,7 @@ export function sunullahEfendi(S) {
     { yol: [W(2.4, 9.2, 1.6), W(1.4, 8.2, 1.6)], bak: W(0.1, 4.0, 4.6), ad: "Yuvarlak pencere", yazi: "Üst sırada, yuvarlak gözlü taş kafesi olan değirmi bir pencere vardır. Duvarlar kesme taştandır; türbe onarım beklediği için yüzünde çatlaklar, akıntı izleri ve dökülmüş taşlar görülür." },
     { yol: [W(0.9, 7.2, 1.62), W(0.3, 6.3, 1.65)], bak: W(0, 4.0, 2.7), ad: "Pencerenin önünde", yazi: "Alt pencereler dikdörtgendir, üstlerinde kör bir kemer bulunur. İçinin fotoğrafı bulunmadığı için ziyaret pencerede biter; arka yüzler görülen yüze göre yaklaşık çizilmiştir. Burada bir Fâtiha okunur." }
   ];
-  o.insan = () => []; duvarSil(S, (x, y) => { const [a, b] = ab(x, y); return a > -14 && a < 19 && b > -8 && b < 11; }); takimla(S, "su", o, R.tas, R.harc, 1612); const { r, T_: T } = o, { Y, pano, yanlar, kutu, sec } = T, or = orguYap(T, "su", R.tas, R.harc, { boy: cep ? [0.34, 0.46] : [0.24, 0.4], en: cep ? [0.9, 1.7] : [0.55, 1.5], ara: 0.09, g: 0.0022 }), dz = "suDuz", E = A * T8;
+  o.insan = () => []; duvarSil(S, (x, y) => { const [a, b] = ab(x, y); return a > -14 && a < 19 && b > -8 && b < 11; }); takimla(S, "su", o, R.tas, R.harc, 1612); const { r, T_: T } = o, { Y, pano, yanlar, kutu, sec } = T, or = orguYap(T, "su", R.tas, R.harc, { boy: cep ? [0.34, 0.46] : [0.24, 0.4], en: cep ? [0.9, 1.7] : [0.55, 1.5], ara: 0.16, g: 0.005, kose: 0.03, oyn: 0.009, pah: 0.018, kal: [-0.008, 0.034], dip: -0.026 }), dz = "suDuz", E = A * T8;
   const PW = 0.42, Pa = D + 0.32, Pb = D + 1.78, KW = 0.62, KH = 0.6, YK = D + 3.36;
   function yuz(k) {
     const M = duzM(X.C, AZ * derece + (k * PI) / 4, A, g), saga = k === 7, daire = !saga, bos = [dik(0, KW, D, Pb), kemB(0, KW, Pb, Pb, KH, (u) => KH * Math.sqrt(Math.max(0, 1 - (u / KW) ** 2)), KW), ...(daire ? [yuvarlakBos(0, YK, 0.335)] : [])], ton0 = eskime(r, { H: UST, ak: 0.3, nem: 0.3, nemH: D + 0.5, leke: 0.07, akH: 1.7 });

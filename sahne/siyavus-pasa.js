@@ -57,7 +57,10 @@ export function siyavusPasa(S) {
     for (let k = 0; k < 16; k++) yuzCiz(k);
     const p = GOV, c = R.silme; silmeCok(Y("Duz"), p, g - 0.3, [[0.2, 0, 0.7], [0.2, 0.42, 0.82], [0.17, 0.47, 0.95], [0.09, 0.52, 0.92], [0.09, 0.62, 0.95], [0.03, 0.7, 1], [0, 0.71]], c);
     silmeCok(Y("Duz"), p, g + H, [[0, 0, 0.72], [0.05, 0.03, 0.8], [0.06, 0.13, 1], [0.1, 0.16, 0.78], [0.18, 0.27, 0.95], [0.2, 0.36, 1.02], [0.22, 0.37, 0.75], [0.36, 0.5, 0.98], [0.38, 0.6, 1.0]], c); silmeCok(Y("Kursun"), p, g + H + 0.6, [[0.38, 0, 0.7], [0.47, -0.02, 0.7], [0.48, 0.08, 1], [0.44, 0.1, 1.2], [-0.4, 0.32, 1.5]], R.kursunK); Y("Kursun").duz(p.map(([x, y]) => [x * 0.97, y * 0.97]), null, g + H + 0.88, kar(R.kursun, 0.7), 4);
-    const z = g + H + 0.72; kubbe(S, "syKursun", C, z, 6.55, 5.85, 60, R.kursun, { ara: 0 }); for (const i of [2.4, 5.2, 8]) { const f = i * 0.165, q = 6.55 * Math.cos(f), h = z + 5.85 * Math.sin(f); S.torna("syKursun", C, [[q + 0.014, h - 0.02], [q + 0.02, h + 0.02]], cep ? 32 : 60, kar(R.kursun, 0.88)); }
+    const z = g + H + 0.72; kubbe(S, "syKursun", C, z, 6.2, 4.4, 60, R.kursun, { ara: 0 });
+    // Kurşun levhaların kenetleri: tepede toplanan sık, kabarık dilimler
+    { const n = 44, m = cep ? 5 : 11; for (let i = 0; i < n; i++) { const t = (i / n) * 2 * PI, u = i % 2 ? 1.2 : 1.45, q = (f) => W(6.215 * Math.cos(f) * Math.cos(t), 6.215 * Math.cos(f) * Math.sin(t), z - g + 4.415 * Math.sin(f)); for (let k = 0; k < m; k++) cubuk(S, "syKursun", q((k / m) * u), q(((k + 1) / m) * u), 0.062 - 0.026 * (k / m), kar(R.kursun, 1.2), cep ? 3 : 5); } }
+    for (const i of [2.4, 5.2, 8]) { const f = i * 0.165, q = 6.2 * Math.cos(f), h = z + 4.4 * Math.sin(f); S.torna("syKursun", C, [[q + 0.014, h - 0.02], [q + 0.02, h + 0.02]], cep ? 32 : 60, kar(R.kursun, 0.88)); }
   }
   function kapiDuvari() {
     const M = duzM([0, WY], PI, 0, g), Mi = duzM([0, WY + 0.62], 0, 0, g), x0 = -12.1, x1 = -6.6, kx = -9.4, kw = 0.98, sl = 0.62, ky = 3.52, kH = 0.44, h1 = 4.62, ek = { K: R.duvar, harc: R.duvarH, g: 0.005, kose: 0.016, oyn: 0.006, kal: [0, 0.016], dip: -0.014, ara: 0.14, ince: !cep, boy: cep ? [0.34, 0.46] : [0.27, 0.42], en: [0.35, 0.95], ton: eskime(r, { H: h1, ak: 0.5, nem: 0.26, leke: 0.1, akH: 1.7 }) }, f = yayF(kw, kH, 0, 0), N = yayN(kw, kH, ky, 0, 24, kx), N2 = yayN(kw + 0.36, kH + 0.36, ky - 0.06, 0, 24, kx);

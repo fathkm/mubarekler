@@ -44,7 +44,7 @@ export function abdurrahmanPasa(S) {
     alan: [["tasZ", [[-14, -17], [15, -17], [14, -6], [9.5, 13], [4.6, 13], [4.8, 3], [-4.6, -2.6], [-14, 0.4]]], ["cim", [[-22, 2.8], [-5, -2], [4.6, 3], [4.4, 11.5], [2, 20], [-22, 20]]]],
     agac: [["servi", 13.6, 4.5, 1.25], ["servi", 13.2, 9.5, 1.15], ["servi", -9.4, 5.6, 1.2], ["servi", -5.5, 9.5, 1.05], ["servi", 0.4, 9.6, 1.0], ["servi", 1.6, 12.6, 1.15], ["servi", -1.4, 14.2, 1.1], ["servi", -3.4, 11.8, 1.05], ["servi", -1.6, 18, 1.2], ["servi", 1.2, 16.4, 1.15], ["servi", -12.5, 7.5, 1.0], ["servi", -10.5, 13.5, 1.1], ["servi", -17, 9, 0.95], ["servi", 0.2, 19.6, 1.15], ["servi", -5.6, 16.5, 1.1], ["servi", -8.6, 15, 1.05], ["cam", -8.5, 3.2, 0.6]], yuru: [13.5, -9, 0, 0]
   };
-  o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis = { u: yonV(dikey ? 130 : 124), e: dikey ? 0.14 : 0.08, d: dikey ? 27 : 19 }; }; o.bakisSec();
+  o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis = { u: yonV(dikey ? 130 : 124), e: dikey ? 0.14 : 0.07, d: dikey ? 27 : 17 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(13.6, -9.4, 2.2), W(12.6, -8.6, 2.0)], bak: W(0, 0, 4.9), ad: "Abdurrahman Paşa Türbesi", yazi: "Sultan İbrahim devrinde sarayın Bâbüssaâde ağası, sonra Mısır valisi olan Abdurrahman Paşa ile Hazine Ağası Hasan Ağa’ya aittir. Kesme taştan, sekiz kenarlı ve kubbelidir. Güney ve doğu yüzleri fotoğraflara göre, görünmeyen arka yüzleri yaklaşık çizildi." },
     { yol: [W(9.4, -9.6, 1.8), W(8.2, -7.9, 1.75)], bak: W(...[yonV(128.5)[0] * A, yonV(128.5)[1] * A], 3.5), ad: "Pencereli yüz", yazi: "Her yüzü ince bir silme çevirir. Altta mermer çerçeveli, demir parmaklıklı dikdörtgen pencere; üstte sivri kemerli, yuvarlak gözlü pencere vardır." },
@@ -55,18 +55,18 @@ export function abdurrahmanPasa(S) {
   const sv = 0.21, pw = 0.59, p0 = 0.52, p1 = 2.54, uw = 0.57, u0 = 3.63, uy = 5.8, uH = 0.58;
   function yuzCiz(k) {
     const M = duzM(C, ((AZ + 45 * k) * PI) / 180, A, g), on = k < 3 || k === 7, f = sivF(uw, uH, uy), ton = eskime(r, { H, ak: 0.3, nem: 0.95, leke: 0.1, nemH: 0.8, akH: 1.6 });
-    orgu(Y("Tas"), Y("Harc"), M, { u0: -HB, u1: HB, h0: -0.5, h1: H, g: 0.0014, kose: 0.006, oyn: 0.0015, pah: 0.004, kal: [-0.001, 0.004], dip: -0.007, K: R.tas, harc: R.harc, ara: 0.03, r, ton, delik: [dik(0, pw + sv, p0 - sv * 0.95, p1 + sv), kemB(0, uw, u0, uy, uH, sivF(uw, uH), uw)], ...BO, ...(on || cep ? {} : { boy: [0.36, 0.48], en: [0.7, 1.4] }) });
+    orgu(Y("Tas"), Y("Harc"), M, { u0: -HB, u1: HB, h0: -0.5, h1: H, g: 0.0055, kose: 0.012, oyn: 0.005, pah: 0.013, kal: [-0.008, 0.012], dip: -0.016, K: R.tas, harc: R.harc, ara: 0.03, r, ton, delik: [dik(0, pw + sv, p0 - sv * 0.95, p1 + sv), kemB(0, uw, u0, uy, uH, sivF(uw, uH), uw)], ...BO, ...(on || cep ? {} : { boy: [0.36, 0.48], en: [0.7, 1.4] }) });
     // Yüzü çeviren çift çizgili ince silme
-    for (const [e, q, d] of [[0, 0.06, 0.03], [0.1, 0.035, 0.016]]) cerceve(Y("Duz"), M, -1.42 + e, 1.42 - e, 0.16 + e, 7.56 - e, q, d, R.silme, true);
-    altPencere(S, T, "aps", M, 0, pw, p0, p1, { sv, cs: R.sove, demir: R.demir, ahsap: R.ahsap, d: 0.03, silme: 0.025, a: cep ? 0.24 : 0.15 });
+    for (const [e, q, d] of [[0, 0.075, 0.075], [0.11, 0.04, 0.04]]) cerceve(Y("Duz"), M, -1.42 + e, 1.42 - e, 0.16 + e, 7.56 - e, q, d, R.silme, true);
+    altPencere(S, T, "aps", M, 0, pw, p0, p1, { sv, cs: R.sove, demir: R.demir, ahsap: R.ahsap, d: 0.06, silme: 0.045, a: cep ? 0.24 : 0.15 });
     const N = sivN(uw, uH, uy), F = kapaF(N, u0); yanlar("apsDuz", M, [...F, F[0]], 0.0, -0.3, kar(R.silme, 0.86)); yuvarPetek(T, "aps", M, F, f, 0, uw, u0, uy + uH, -0.17, R.petek, { p: 0.228, q: 0.262, a: 0.074, b: 0.074, cam: [3.2, 3.2, 3.2] });
     if (!cep) for (let j = 0, h = u0 + 0.118; h < uy + uH - 0.1; h += 0.131, j++) for (let i = -3; i <= 3; i++) { const u = (i + (j % 2) / 2) * 0.228; if (Math.abs(u) > uw - 0.1 || h + 0.075 > f(u) - 0.018) continue; pano("apsBoya", M, Array.from({ length: 8 }, (_, q) => [u + 0.034 * Math.cos((q * PI) / 4), h + 0.034 * Math.sin((q * PI) / 4)]), -0.265, R.kursunK); }
     pano("apsDuz", M, N.concat([[uw, uy + uH + 0.02], [-uw, uy + uH + 0.02]]), -0.004, kar(R.silme, 0.98)); kutu("apsKursun", M, 0, u0 - 0.09, 2 * uw + 0.14, 0.08, -0.16, 0.05, kar(R.kursunK, 1.1));
-    profil(Y("Duz"), M, sivN(0.98, 1.0, 5.72, 28), [[0, 0, 0.8], [0.012, 0.014, 0.95], [0.04, 0.014, 1.02], [0.052, 0, 0.78]], R.silme); // kemerin üstündeki ikinci çizgi
+    profil(Y("Duz"), M, sivN(0.98, 1.0, 5.72, 28), [[-0.02, 0, 0.6], [0, 0.045, 0.95], [0.045, 0.05, 1.04], [0.055, 0.02, 0.6], [0.085, 0.02, 1], [0.1, 0, 0.6]], R.silme); // kemerin üstündeki ikinci çizgi
   }
   function govde() {
     for (let k = 0; k < 8; k++) yuzCiz(k); const p = GOV, c = R.silme;
-    silmeCok(Y("Duz"), p, g + H - 0.02, [[0, 0, 0.8], [0.05, 0.02, 0.82], [0.06, 0.1, 1.0], [0.1, 0.12, 0.78], [0.17, 0.2, 0.92], [0.2, 0.27, 1.0], [0.22, 0.28, 0.7], [0.25, 0.3, 0.85]], c);
+    silmeCok(Y("Duz"), p, g + H - 0.02, [[0, -0.14, 0.6], [0.06, -0.12, 0.95], [0.07, -0.05, 0.75], [0.05, 0.02, 0.6], [0.08, 0.1, 1.0], [0.12, 0.12, 0.7], [0.17, 0.2, 0.92], [0.2, 0.27, 1.0], [0.22, 0.28, 0.7], [0.25, 0.3, 0.85]], c);
     silmeCok(Y("Kursun"), p, g + H + 0.26, [[0.27, 0, 0.55], [0.31, 0.0, 0.5], [0.33, 0.14, 0.62], [0.31, 0.17, 0.85], [-1.2, 0.6, 1.25]], R.kursunK.map((v, i) => v * 0.55 + R.kursun[i] * 0.3)); Y("Kursun").duz(p.map(([x, y]) => [x * 0.8, y * 0.8]), null, g + H + 0.84, kar(R.kursun, 0.8), 4);
     for (let i = 0; i < 8; i++) { const a = p[i], b = p[(i + 1) % 8]; for (let q = 0; q < 7; q++) { const t = (q + 0.5) / 7, e = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], n = Math.hypot(...e); cubuk(S, "apsKursun", W(e[0] * (1 + 0.325 / n), e[1] * (1 + 0.325 / n), H + 0.27), W(e[0] * (1 + 0.325 / n), e[1] * (1 + 0.325 / n), H + 0.41), 0.012, kar(R.kursunK, 0.7), 4); cubuk(S, "apsKursun", W(e[0] * (1 + 0.31 / n), e[1] * (1 + 0.31 / n), H + 0.44), W(e[0] * (1 - 1.15 / n), e[1] * (1 - 1.15 / n), H + 0.86), 0.018, kar(R.kursun, 0.8), 4); } }
     const z = g + 8.55; kubbe(S, "apsKursun", C, z, 3.5, 2.74, 24, R.kursun); S.torna("apsKursun", C, [[3.26, z + 0.98], [3.28, z + 1.005], [3.24, z + 1.03]], cep ? 32 : 60, kar(R.kursun, 0.9)); S.torna("apsKursun", C, [[0.2, z + 2.7], [0.13, z + 2.78], [0.1, z + 2.9], [0.17, z + 2.98], [0.24, z + 3.1], [0.22, z + 3.22], [0.1, z + 3.32], [0.12, z + 3.38], [0.06, z + 3.44], [0.004, z + 3.5]], 16, R.alem);

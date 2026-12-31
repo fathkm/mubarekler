@@ -48,7 +48,7 @@ export function bitlisIhlasiye(S, odak) {
   let kat = Z; const serbest = (X, Y) => { for (const p of dolu) if (icteP(p, X, Y)) return false; if (icteP(BAHCE, X + kay[0], Y + kay[1])) { kat = Z; return true; } };
   const o = {
     Z, w, P, kay, r, MS, MB, MZ, MV, ham, plaza, serbest, get icKat() { return kat; }, vakit: "ogle", eskiMezar: true, engeller: [], dolu, insanOto: 0,
-    merkez: P(...SER.C), yari: 5, on: [0.75, -0.66], tepe: SER.TEP, T: (a, b) => P(SER.C[0] + a, SER.C[1] + b), bakis: { u: [-0.99, -0.157], e: 0.12, d: 15 }, yuru: [...P(-3.5, -4.5), ...P(-8, 2)],
+    merkez: P(...SER.C), yari: 5, on: [0.75, -0.66], tepe: SER.TEP, T: (a, b) => P(SER.C[0] + a, SER.C[1] + b), bakis: { u: [-0.99, -0.157], e: 0.07, d: 12.8 }, yuru: [...P(-3.5, -4.5), ...P(-8, 2)],
     yama: { m: P(-6, 24), y: 46 }, yer: (X, Y, b) => yerA(X + kay[0], Y + kay[1], b), icMalzeme: () => biMalzeme(S.cep),
     sil: (b) => { const x = b.m[0] + kay[0], y = b.m[1] + kay[1]; return /İhlasiye/.test(b.ad || "") || b.tur === "turbe" || (x > -42 && x < 19 && y > 0 && y < 60 && true); },
     alan: [["cim", [[-46, 31], [-20, 27], [-19, 32], [-20, 46], [-48, 46]].map((q) => P(...q))], ["cim", [[8.6, -6.6], [17, 23.4], [16.5, 26], [-20, 28], [-52, 24], [-37, 10], [-31, -4], [-20, -4.3]].map((q) => P(...q))], ["cim", [[-12, 32], [-20, 30], [-50, 34], [-44, 70], [-24, 72], [26, 59], [40, 50], [34, 25], [20, 26], [20, 54], [8, 60], [-10, 57]].map((q) => P(...q))]],
@@ -59,7 +59,9 @@ export function bitlisIhlasiye(S, odak) {
   /* ---------- Taş örgü yardımcıları ---------- */
   const sirala = (a, b, ad = 0.36) => { const H = [a]; while (H.at(-1) < b - ad * 1.3) H.push(H.at(-1) + ad * (0.86 + r() * 0.28)); H.push(b); return H; };
   const tasRenk = (o1 = {}) => (j, z, u, h) => { const { L = R.tas, kz = 0.07, islak = 0.45, k = 1, dg = 0.35 } = o1, c = z() < kz ? R.kizil[(z() * 3) | 0] : h < islak ? R.koyu[(z() * 3) | 0] : L[(z() * L.length) | 0], g = cokGur(u * 0.5 + 7, h * 0.4 + j * 0.02, 3); return kar(c, k * (0.9 + z() * 0.12 + (g - 0.5) * dg)); };
-  const duvar = (M, H, U, delik = [], e = {}) => orgu(Yb(e.ad || "biTas"), e.d ? (u, h, z = 0) => M(u, h, z + e.d) : M, H, U, { delik, r, en: S.cep ? [0.8, 1.3] : [0.5, 0.95], g: 0.004, dd: 0.012, renk: tasRenk(), ...e });
+  const duvar = (M, H, U, delik = [], e = {}) => orgu(Yb(e.ad || "biTas"), e.d ? (u, h, z = 0) => M(u, h, z + e.d) : M, H, U, { delik, r, en: S.cep ? [0.8, 1.3] : [0.5, 0.95], g: 0.007, dd: 0.024, kal: () => (r() - 0.5) * 0.02, renk: tasRenk(), ...e });
+  // Kopmuş taş yüzleri (33. tur): düzensiz kenarlı, içi gölgeli küçük oyuklar; delikler atlanır
+  const kopuk = (M, U, h0, h1, n, bos = [], c = R.koyu) => { for (let i = 0; i < (S.cep ? n / 3 : n); i++) { const h = h0 + r() * (h1 - h0), [a, b] = typeof U === "function" ? U(h) : U, u = a + 0.25 + r() * Math.max(0, b - a - 0.5), p = 0.06 + r() * 0.17, q = 0.035 + r() * 0.07; if (bos.some((d) => u > d.u0 - p && u < d.u1 + p && h > d.alt - q && h < d.ust((d.u0 + d.u1) / 2) + q + 0.25)) continue; const L = Array.from({ length: 12 }, (_, j) => { const t = (j / 12) * 2 * PI, k = 0.72 + r() * 0.42; return [Math.cos(t) * p * k, Math.sin(t) * q * k]; }), z = kar(c[(r() * 3) | 0], 0.62 + r() * 0.2); for (const [k, e, f, dh] of [[1, 0.0135, 1, 0], [0.74, 0.0155, 0.66, 0.012]]) for (let j = 1; j < 11; j++) dortM("biTas", M, [u + L[0][0] * k, h + L[0][1] * k + dh, e], [u + L[j][0] * k, h + L[j][1] * k + dh, e], [u + L[j + 1][0] * k, h + L[j + 1][1] * k + dh, e], [u + L[j + 1][0] * k, h + L[j + 1][1] * k + dh, e], kar(z, f)); } };
   const yan = (ad, M, yol, d0, d1, c, n = 1) => { const t = [0]; for (let i = 1; i < yol.length; i++) t.push(t[i - 1] + Math.hypot(yol[i][0] - yol[i - 1][0], yol[i][1] - yol[i - 1][1]) / 4); ag(Yb(ad), (i, j) => M(yol[i][0], yol[i][1], d0 + ((d1 - d0) * j) / n), yol.length - 1, n, c, (i, j) => [(j * (d0 - d1)) / n / 4, t[i]]); };
   // Köşeli deliğin yan yüzleri: her kenar ayrı düzlem
   const cerc = (ad, M, u0, u1, h0, h1, d0, d1, c) => { const q = [[u0, h0], [u0, h1], [u1, h1], [u1, h0], [u0, h0]]; for (let i = 0; i < 4; i++) yan(ad, M, [q[i], q[i + 1]], d0, d1, kar(c, i === 1 ? 0.7 : 1)); };
@@ -85,24 +87,25 @@ export function bitlisIhlasiye(S, odak) {
   function serefhan() {
     const { A, H, C, rot, TEP } = SER, F = Fk(C, rot, A), e = A * tan8, hs = [-0.7, ...sirala(0, H, 0.33)];
     for (let k = 0; k < 8; k++) { const M = F(k), q = SD[k], dl = q ? [{ u0: q[0] - q[1], u1: q[0] + q[1], alt: q[2], ust: () => q[3] }] : [];
-      duvar(M, hs, () => [-e, e], dl, { renk: tasRenk({ L: k < 3 || k > 6 ? R.tas : R.tas, islak: 0.5 }) });
+      duvar(M, hs, () => [-e, e], dl, { renk: tasRenk({ L: k < 3 || k > 6 ? R.tas : R.tas, islak: 0.5 }) }); kopuk(M, [-e, e], 0.3, H - 0.4, 6, dl);
       if (q) { cerc("biTas", M, q[0] - q[1], q[0] + q[1], q[2], q[3], 0, -(A - SER.ic), kar(R.tas[3], 0.8)); kutuM("biSilme", M, q[0], q[3], -0.12, q[1] * 2 + 0.5, 0.27, 0.25, kar(R.koyu[k % 3], 1.05)); if (k !== 0) parmak(M, q[0] - q[1], q[0] + q[1], q[2], q[3], -0.35, 5, 4); }
       else { // köşe piramidi: karenin köşesinden sekizgene geçiş
         const t = 1.42, a = 0.98, uc = A * 1.414 - A - 0.08, F2 = (u, h, d) => M(u, h, d); for (const s of [-1, 1]) { const m = egik(F2, [s * a, 0], [0, 0.02], [0, uc], [0, 0.02], 0, t); duvar(m, [-0.4, 0.34, 0.68, 1.04, t], m.U_, [], { renk: tasRenk({ L: R.koyu.concat(R.tas), islak: 0.3 }) }); } }
     }
-    const ev = sekiz(C, rot, A); halka("biSilme", ev, [[0, H - 0.2, 0.6], [0.04, H - 0.18, 0.95], [0.05, H - 0.06, 0.9], [0.13, H, 0.6], [0.17, H + 0.02, 0.9], [0.18, H + 0.14, 1.05], [0.1, H + 0.16, 1]], (i) => kar(R.tas[(i * 3) % 8], 0.92));
+    const ev = sekiz(C, rot, A); halka("biSilme", ev, [[0, H - 0.3, 0.5], [0.055, H - 0.28, 0.95], [0.065, H - 0.18, 0.9], [0.03, H - 0.16, 0.5], [0.06, H - 0.06, 0.8], [0.16, H, 0.6], [0.21, H + 0.02, 0.9], [0.22, H + 0.14, 1.08], [0.1, H + 0.17, 1]], (i) => kar(R.tas[(i * 3) % 8], 0.92));
     // Külah: sekiz düz üçgen, ince derzli büyük taşlar
-    const a = A + 0.14, h0 = H + 0.14, G = Fk(C, rot, 0), hk = sirala(h0, TEP - 0.12, 0.42); for (let k = 0; k < 8; k++) { const M0 = G(k), M = (u, h, z = 0) => M0(u, h + z * 0.5, a * (1 - (h - h0) / (TEP - h0)) + z * 0.86); duvar(M, hk, (h) => { const q = a * tan8 * (1 - (h - h0) / (TEP - h0)); return [-q, q]; }, [], { en: [0.55, 1.0], g: 0.0025, dd: 0.006, renk: (j, z, u, h) => kar(R.kulah[(z() * 4) | 0], (0.86 + z() * 0.14) * (0.9 + 0.3 * cokGur(u * 0.7 + k * 3, h * 0.5, 3))) }); }
+    const a = A + 0.14, h0 = H + 0.14, G = Fk(C, rot, 0), hk = sirala(h0, TEP - 0.12, 0.42); for (let k = 0; k < 8; k++) { const M0 = G(k), M = (u, h, z = 0) => M0(u, h + z * 0.5, a * (1 - (h - h0) / (TEP - h0)) + z * 0.86); duvar(M, hk, (h) => { const q = a * tan8 * (1 - (h - h0) / (TEP - h0)); return [-q, q]; }, [], { en: [0.55, 1.0], g: 0.006, dd: 0.02, kal: () => (r() - 0.5) * 0.016, renk: (j, z, u, h) => kar(R.kulah[(z() * 4) | 0], (0.86 + z() * 0.14) * (0.9 + 0.3 * cokGur(u * 0.7 + k * 3, h * 0.5, 3))) }); }
+    for (let k = 0; k < 8; k++) { const q = (a * 1) / Math.cos(PI / 8), t = rot + ((k + 0.5) * PI) / 4; cubuk(S, "biSilme", w(C[0] + Math.cos(t) * q, C[1] + Math.sin(t) * q, h0 + 0.02), w(C[0] + Math.cos(t) * 0.05, C[1] + Math.sin(t) * 0.05, TEP - 0.12), 0.042, kar(R.kulah[k % 4], 1.05), 6); }
     S.torna("biSilme", P(...C), [[0.09, Z + TEP - 0.2], [0.05, Z + TEP - 0.04], [0.005, Z + TEP + 0.02]], 8, R.kulah[0]);
   }
   /* ================= Üç Bacılar ================= */
   function bacilar() {
     const { C, rot, W, L, H, kal } = BAC, hs = [-0.7, ...sirala(0, H, 0.38)], G = Fk(C, rot, 0), kw = 0.62, ky = 0.95, kr = 0.92; o.BK = { kw, ky, kr };
     for (const k of [0, 2, 4, 6]) { const dar = k === 2 || k === 6, a = dar ? L : W, g = dar ? W : L, M0 = G(k), M = (u, h, d = 0) => M0(u, h, a + d); M.U = M0.U; M.at = (u, d) => M0.at(u, a + d); const uc = dar ? [0] : [-1.25, 1.25], alt = dar ? 0.02 : 0.22, dl = uc.map((q) => { const f = kemer(kw, ky, kr); return { u0: q - kw, u1: q + kw, alt, ust: (u) => f(u - q) }; });
-      duvar(M, hs, () => [-g, g], dl, { renk: (j, z, u, h) => { const c = tasRenk({ kz: 0.06, islak: 0 })(j, z, u, h), t = Math.max(0, 1 - Math.abs(Math.abs(u) - g) / 0.7) * yum(1.9, 0.3, h) * (z() < 0.6 ? 1 : 0.3); return h > H * 0.72 ? kar(c, 1.08) : c.map((v, i) => v + (R.beyaz[1][i] - v) * t * 0.42); } });
-      for (const q of uc) { const yol = [[q - kw, alt], ...kemerYol(kw, ky, kr, 20).map(([u, h]) => [u + q, h]), [q + kw, alt]]; yan("biTas", M, yol, 0, -kal, (i) => kar(R.tas[(i * 3) % 8], 0.86), 2); dortM("biTas", M, [q - kw, alt, 0], [q + kw, alt, 0], [q + kw, alt, -kal], [q - kw, alt, -kal], kar(R.tas[2], 1.1)); kemerTas(M, q, kw, ky, kr, 0.2, 0, R.tas, 0.03, 0.0); profil(Yb("biSilme"), M, kemerYol(kw + 0.2, ky, kr + 0.24, 24).map(([u, h]) => [u + q, h]), [[0, 0, 0.6], [0, 0.055, 1], [0.05, 0.055, 1.05], [0.06, 0, 0.7]], R.tas[2]); }
+      duvar(M, hs, () => [-g, g], dl, { renk: (j, z, u, h) => { const c = tasRenk({ kz: 0.06, islak: 0 })(j, z, u, h), t = Math.max(0, 1 - Math.abs(Math.abs(u) - g) / 0.7) * yum(1.9, 0.3, h) * (z() < 0.6 ? 1 : 0.3); return h > H * 0.72 ? kar(c, 1.08) : c.map((v, i) => v + (R.beyaz[1][i] - v) * t * 0.42); } }); kopuk(M, [-g, g], 0.4, H - 0.3, dar ? 7 : 9, dl);
+      for (const q of uc) { const yol = [[q - kw, alt], ...kemerYol(kw, ky, kr, 20).map(([u, h]) => [u + q, h]), [q + kw, alt]]; yan("biTas", M, yol, 0, -kal, (i) => kar(R.tas[(i * 3) % 8], 0.86), 2); dortM("biTas", M, [q - kw, alt, 0], [q + kw, alt, 0], [q + kw, alt, -kal], [q - kw, alt, -kal], kar(R.tas[2], 1.1)); kemerTas(M, q, kw, ky, kr, 0.2, 0, R.tas, 0.05, 0.0); profil(Yb("biSilme"), M, kemerYol(kw + 0.2, ky, kr + 0.24, 24).map(([u, h]) => [u + q, h]), [[0, 0, 0.5], [0, 0.1, 0.95], [0.035, 0.115, 1.08], [0.07, 0.1, 1.05], [0.085, 0, 0.55]], R.tas[2]); for (const s of [-1, 1]) kutuM("biSilme", M, q + s * (kw + 0.13), ky - 0.1, 0.04, 0.3, 0.12, 0.1, kar(R.tas[4], 1.02)); }
     }
-    const cev = (q) => [[-W - q, -L - q], [W + q, -L - q], [W + q, L + q], [-W - q, L + q]].map(([a, b]) => MB.at(a, b)); halka("biSilme", cev, [[0, H - 0.02, 0.6], [0.11, H, 0.7], [0.13, H + 0.02, 0.95], [0.13, H + 0.15, 1.05], [-0.3, H + 0.2, 1]], kar(R.tas[1], 1.05)); Yb("biSilme").duz(cev(-0.3).map((q) => P(...q)), [], Z + H + 0.2, kar(R.tas[1], 0.95));
+    const cev = (q) => [[-W - q, -L - q], [W + q, -L - q], [W + q, L + q], [-W - q, L + q]].map(([a, b]) => MB.at(a, b)); halka("biSilme", cev, [[0, H - 0.16, 0.5], [0.05, H - 0.13, 0.9], [0.06, H - 0.05, 0.75], [0.14, H, 0.65], [0.18, H + 0.02, 0.95], [0.18, H + 0.15, 1.08], [-0.3, H + 0.2, 1]], kar(R.tas[1], 1.05)); Yb("biSilme").duz(cev(-0.3).map((q) => P(...q)), [], Z + H + 0.2, kar(R.tas[1], 0.95));
   }
   /* ================= Ziyaeddin Han ================= */
   const ZD = { 2: [0.15, 0.42, -0.6, 0.72], 0: [0, 0.14, 0.04, 0.4], 4: [0, 0.14, 0.02, 0.36], 6: [0, 0.13, 0.04, 0.4] }; o.ZD = ZD;
@@ -111,12 +114,13 @@ export function bitlisIhlasiye(S, odak) {
     for (const k of [0, 2, 4, 6]) {
       const M = G(k), m = egik(M, [-bk, b], [-tk, t], [bk, b], [tk, t], 0, H), q = ZD[k], mz = [0, 0.06, 1.86, 2.24];
       duvar(m, hs, m.U_, [{ u0: q[0] - q[1], u1: q[0] + q[1], alt: q[2], ust: () => q[3] }, { u0: mz[0] - mz[1], u1: mz[0] + mz[1], alt: mz[2], ust: () => mz[3] }], { renk: tasRenk({ L: [R.ziya[0], R.ziya[4], R.ziya[0], R.ziya[1]], kz: 0.02, islak: 0.35, k: 0.93, dg: 0.18 }), en: S.cep ? [0.8, 1.3] : [0.5, 1.0] });
+      kopuk(m, m.U_, 0.35, H - 0.3, 10, [{ u0: q[0] - q[1], u1: q[0] + q[1], alt: q[2], ust: () => q[3] }, { u0: -0.1, u1: 0.1, alt: 1.8, ust: () => 2.3 }], R.ziya);
       cerc("biTas", m, q[0] - q[1], q[0] + q[1], q[2], q[3], 0, k === 2 ? -1.22 : -0.62, kar(R.sicak[1], 0.72)); cerc("biTas", m, mz[0] - mz[1], mz[0] + mz[1], mz[2], mz[3], 0, -0.5, kar(R.koyu[0], 0.6)); dortM("biKara", m, [mz[0] - 0.1, mz[2], -0.48], [mz[0] + 0.1, mz[2], -0.48], [mz[0] + 0.1, mz[3], -0.48], [mz[0] - 0.1, mz[3], -0.48]); 
       // Köşe: tepesi geniş, dibi dar iki yüz, arada dik kenar
       const M2 = G(k), K0 = [bk, b], K1 = [bu, bu], K2 = [b, bk], T0 = [tk, t], T1 = [tu, tu], T2 = [t, tk]; for (const [a, d, e, f] of [[K0, T0, K1, T1], [K1, T1, K2, T2]]) { const n = egik(M2, a, d, e, f, 0, H); duvar(n, hs, n.U_, [], { renk: tasRenk({ L: R.ziya, kz: 0.03, islak: 0.2, k: 1.02 }), en: S.cep ? [0.8, 1.3] : [0.5, 1.0] }); }
     }
     // Üst silme ve düz dam
-    const cev = (q) => [0, 1, 2, 3].flatMap((i) => { const s = (k) => (v) => { const a = (k * PI) / 2, c = Math.cos(a), z = Math.sin(a), f = 1 + q / 3.2; return MZ.at(...(([x, y]) => [x * c - y * z, x * z + y * c])([v[0] * f, v[1] * f])); }; return [[t, -tk], [t, tk], [tu, tu]].map(s(i)); }); halka("biSilme", cev, [[0, H - 0.03, 0.6], [0.1, H, 0.7], [0.12, H + 0.02, 0.95], [0.12, H + 0.14, 1.05], [-0.4, H + 0.2, 1]], kar(R.ziya[3], 1.05)); Yb("biSilme").duz(cev(-0.4).map((q) => P(...q)), [], Z + H + 0.2, kar(R.sicak[3], 0.95));
+    const cev = (q) => [0, 1, 2, 3].flatMap((i) => { const s = (k) => (v) => { const a = (k * PI) / 2, c = Math.cos(a), z = Math.sin(a), f = 1 + q / 3.2; return MZ.at(...(([x, y]) => [x * c - y * z, x * z + y * c])([v[0] * f, v[1] * f])); }; return [[t, -tk], [t, tk], [tu, tu]].map(s(i)); }); halka("biSilme", cev, [[0, H - 0.12, 0.5], [0.05, H - 0.1, 0.9], [0.055, H - 0.03, 0.7], [0.13, H, 0.65], [0.17, H + 0.02, 0.95], [0.17, H + 0.16, 1.08], [-0.4, H + 0.21, 1]], kar(R.ziya[3], 1.05)); Yb("biSilme").duz(cev(-0.4).map((q) => P(...q)), [], Z + H + 0.2, kar(R.sicak[3], 0.95));
     // Kapı: aşağı inen küçük çukur ve dışa açılmış demir kanat
     const M = G(2), k0 = (u, h, d, en, der, boy, c) => { const N = cerceveM(C, M.U, w); kutuM("biSilme", N, u, h, d, en, der, boy, c); }; for (const s of [-1, 1]) k0(0.15 + s * 0.78, -1.2, b + 0.85, 0.2, 1.75, 1.3, R.metal.map((v) => v * 2)); for (let i = 0; i < 4; i++) k0(0.15, -1.2, b + 0.5 + i * 0.36, 1.36, 0.38, 0.56 + i * 0.18, kar(R.tas[2], 1.1)); k0(0.15, -1.1, b + 0.1, 1.36, 0.5, 0.42, kar(R.tas[1], 0.9));
     { const n = (h, s) => M(0.15 - 0.47 - 0.1 * s, h, b + 0.12 + s * 0.78); for (let i = 0; i <= 6; i++) cubuk(S, "biDemir", n(-0.55, i / 6), n(0.66, i / 6), 0.012, [3, 2, 1.6], 5); for (const h of [-0.55, -0.15, 0.25, 0.66]) cubuk(S, "biDemir", n(h, 0), n(h, 1), 0.016, [3, 2, 1.6], 5); }
@@ -186,7 +190,7 @@ export function bitlisIhlasiye(S, odak) {
 export const BI_ODAK = {
   "ii-serefhan": () => ({}),
   "uc-bacilar": (o) => { const { b_, s_, z_ } = o.nok, { P, MB } = o; return {
-    odakta: "bacilar", merkez: P(...BAC.C), yari: 4.5, on: MB.n, tepe: BAC.H, T: (a, b) => P(...MB.at(a, b)), bakis: { u: [0.55, -0.83], e: 0.1, d: 11.2 }, yuru: [...P(1.5, -5), ...P(-0.5, 1)], icMerkez: P(...BAC.C),
+    odakta: "bacilar", merkez: P(...BAC.C), yari: 4.5, on: MB.n, tepe: BAC.H, T: (a, b) => P(...MB.at(a, b)), bakis: { u: [0.55, -0.83], e: 0.05, d: 9.6 }, yuru: [...P(1.5, -5), ...P(-0.5, 1)], icMerkez: P(...BAC.C),
     ziyaret: () => [
       { yol: [b_(5.5, -9.5, 2.6), b_(3.6, -7.4, 1.9)], bak: b_(0, 0, 1.9), ad: "Üç Bacılar Türbesi", yazi: "Tabelasında 15. yüzyıla tarihlenir. Dikdörtgen planlı, düz damlı, koyu kesme taştan bir yapıdır. II. Şerefhan'ın kızlarına ait sayılır; adları bilinmez." },
       { yol: [b_(-5.4, -2.6, 1.6), b_(-5.2, 0.6, 1.5)], bak: b_(-1.8, 0.2, 1.3), ad: "Sivri kemerler", yazi: "Dar yüzlerinde birer, uzun yüzlerinde ikişer sivri kemer vardır. Hepsi açıktır; içerisi dört yandan görünür." },
@@ -194,7 +198,7 @@ export const BI_ODAK = {
       { yol: [b_(-4.8, 5.6, 1.7), b_(-5.0, 8.4, 1.75)], bak: z_(0, 0, 1.6), ad: "Yandaki türbeler", yazi: "Kuzeyinde eğik duvarlı Ziyaeddin Han, batısında külahlı II. Şerefhan türbesi durur. Hepsi İhlâsiye Medresesi'nin bahçesindedir." }
     ] }; },
   "ziyaettin-han": (o) => { const { z_ } = o.nok, { P, MZ, w } = o; return {
-    odakta: "ziya", yayDar: [-8, 8], merkez: P(...ZIY.C), yari: 5, on: [-0.65, 0.76], tepe: ZIY.H, T: (a, b) => P(...MZ.at(a, -b)), bakis: { u: [-0.68, 0.73], e: 0.13, d: 12.5 }, yuru: [...P(-6, 22), ...P(1, 18.5)],
+    odakta: "ziya", yayDar: [-8, 8], merkez: P(...ZIY.C), yari: 5, on: [-0.65, 0.76], tepe: ZIY.H, T: (a, b) => P(...MZ.at(a, -b)), bakis: { u: [-0.68, 0.73], e: 0.05, d: 10.4 }, yuru: [...P(-6, 22), ...P(1, 18.5)],
     ziyaret: () => [
       { yol: [z_(-9.5, 9.5, 3.4), z_(-6.6, 7.2, 1.9)], bak: z_(0, 0, 1.6), ad: "Ziyaeddin Han Türbesi", yazi: "Şerefhanlar ailesinden Ziyaeddin Han'a verilir. Tabelasında vefatı 1394, yapımı 14. yüzyıl sonu ile 15. yüzyıl başı diye geçer." },
       { yol: [z_(-6.4, 4.6, 1.7), z_(-7.0, 1.6, 1.7)], bak: z_(-3.0, 0.4, 1.8), ad: "Köşe üçgenleri", yazi: "Altta kareye yakın duran duvarlar yukarı doğru çokgene döner. Köşelerde ters duran iri üçgenler belirir. Üstü külahsız, düz damla biter." },

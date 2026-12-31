@@ -24,9 +24,9 @@ export function kilicAliPasa(S) {
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6 || icinde(...b.m, cm) || Math.hypot(b.m[0] + kay[0] + 4, b.m[1] + kay[1] - 56.4) < 8,
     alan: [["tasZ", CESME_ALAN.map((p) => hm(...p))], ["cim", dk(-9.5, 14.5, -11, 12.4)], ["tasZ", sekiz(A + 2.3)], ["tasZ", dk(-1.6, 1.6, 6.5, 11)], ["tasZ", dk(-9.5, 14.5, 9.6, 11.6)]],
     agac: [["servi", ...P(-7.8, 9.6), 0.95], ["cam", ...P(-10.4, -4.2), 1.2], ["servi", ...P(-9.8, 11.2), 0.75], ["cam", ...P(10.4, -4.6), 1.3], ["servi", ...P(9.2, -8.2), 1.1], ["servi", ...P(-8.2, -7.4), 1.1]],
-    yayDar: [-12, 3], bakis: { u: n, e: 0.27, d: 26 }, hedefKay: [0, 0], yuru: [...P(0.4, 12), ...P(0.1, 8.4)], icMalzeme: () => klMalzeme(S.cep)
+    yayDar: [-12, 3], bakis: { u: n, e: 0.25, d: 17.5 }, hedefKay: [0, 0], yuru: [...P(0.4, 12), ...P(0.1, 8.4)], icMalzeme: () => klMalzeme(S.cep)
   };
-  o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) Object.assign(o.bakis, { e: 0.27, d: 36 }); }; o.bakisSec();
+  o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) Object.assign(o.bakis, { e: 0.26, d: 27 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(5, 12, 1.8), W(3.2, 12.2, 1.75)], bak: W(0.1, 3, 4), ad: "Kılıç Ali Paşa Türbesi", yazi: "Türbe, Mimar Sinan’ın Tophane’de kurduğu külliyenin haziresindedir. Gövdesi sekiz kenarlıdır, bütünüyle kesme küfeki taşındandır. Üstünü basık bir kurşun kubbe örter." },
     { yol: [W(2.2, 10.6, 1.75), W(1, 10, 1.75)], bak: W(0, A, 4.9), ad: "Kapı yüzü", yazi: "Yüzü geniş bir sivri kemer kuşatır. İçindeki üç pencerenin alçı şebekelerinde petek gibi yuvarlak gözler vardır. Altındaki mermer kitabenin yazısı fotoğraflardan okunamadığı için burada yerine bezeme çizildi." },

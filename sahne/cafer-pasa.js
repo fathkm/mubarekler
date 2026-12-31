@@ -27,7 +27,7 @@ export function caferPasa(S) {
   const ALAN = [[AL, BF], [...G0], [...G1], [...P1], [...P2], [...P3], [...P4], [...P5], [AL, BE]];
   const icte = (a, b) => { let v = false; for (let i = 0, j = ALAN.length - 1; i < ALAN.length; j = i++) if (ALAN[i][1] > b !== ALAN[j][1] > b && a < ((ALAN[j][0] - ALAN[i][0]) * (b - ALAN[i][1])) / (ALAN[j][1] - ALAN[i][1]) + ALAN[i][0]) v = !v; return v; };
   const o = sahneO(S, X, {
-    yari: 13, tepe: 6, vakit: "ogle", icMalzeme: () => cfMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.n[0] * 5 + X.t[0] * 2.6, X.n[1] * 5 + X.t[1] * 2.6], bakisAyar: { u: 0.92, e: 0.05, d: 15.5, dik: { s: 0.95, e: 0.13, d: 28 } }, yayDar: [-8, 8], yama: { m: PP(3, 2), y: 24 },
+    yari: 13, tepe: 6, vakit: "ogle", icMalzeme: () => cfMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.n[0] * 5 + X.t[0] * 2.6, X.n[1] * 5 + X.t[1] * 2.6], bakisAyar: { u: 0.62, e: 0.04, d: 12, dik: { s: 0.95, e: 0.13, d: 28 } }, yayDar: [-8, 8], yama: { m: PP(3, 2), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a - 2) - 14), Math.max(0, Math.abs(b) - 13)), z = g - 0.05; return z + (h - z) * yum(0, 8, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y), v = icte(a, b); if (b > BF + 0.6 && a > L0[0] && a < G0[0] - 0.2) return true; if (b > BF + 2.6 && a > -7 && a < P1[0]) return true; return v ? false : undefined; },
     dolu: [pol(ALAN)], sil: (q) => { const [a, b] = ab(...q.m); return (a > AL - 1 && a < 15 && b > -9 && b < 10) || (a > -18 && a < -7 && b > -5 && b < 12.5); }, alan: [], agac: [], yuru: [...bt(-2.4, 14), ...bt(2.0, 12.6)]
@@ -39,7 +39,7 @@ export function caferPasa(S) {
     { yol: [at(-6.0, 13.2, 1.6), at(-5.9, 11.8, 1.55)], bak: at((L0[0] + L1[0]) / 2, (L0[1] + L1[1]) / 2, 1.35), ad: "Yandaki küçük kapı", yazi: "Türbe duvarının solundadır. Kesme taştan basık kemeri, sarı topuzlu demir parmaklığı vardır; ardında tuğla ve taş örgülü bir geçit uzanır." }
   ];
   o.insan = () => []; takimla(S, "cf", o, R.tas, R.derz, 3141); const T = arac(S, o, "cf"), { r, Y, sec, pano, yanlar, kutu, serit, levha, zemin, kure, tel, sarmal } = T, me = "cfMermer", ku = "cfKufeki", dm = "cfDuzM", iz = (ad, M, a, b, h0, h1, f, d, k = [1, 1, 1]) => pano(ad, M, D4(a, b, h0, h1), d, k, (u, h) => [f + u / 4, (h - h0) / (h1 - h0)]);
-  const tas = (M, u0, u1, h0, h1, delik = [], K = R.tas, k = 1, ek = {}) => orgu(Y("Tas"), Y("Harc"), M, { u0, u1, h0, h1, boy: [0.17 * k, 0.4 * k], en: [0.35 * k, 1.3 * k], g: 0.004, kose: 0.022, oyn: 0.014, pah: 0.009, kal: [-0.008, 0.012], dip: -0.012, harc: R.derz, r, ince: !cep, K, delik, ...ek });
+  const tas = (M, u0, u1, h0, h1, delik = [], K = R.tas, k = 1, ek = {}) => orgu(Y("Tas"), Y("Harc"), M, { u0, u1, h0, h1, boy: [0.17 * k, 0.4 * k], en: [0.35 * k, 1.3 * k], g: 0.007, kose: 0.05, oyn: 0.024, pah: 0.02, kal: [-0.012, 0.045], dip: -0.024, harc: R.derz, r, ince: !cep, K, delik, ...ek });
   // İç yüz: moloz örgü; M dış yüzün düzlemi, kalınlık içeri doğru
   const icYuz = (M, u0, u1, H, kal, del = []) => { pano("cfMoloz", (u, h, z = 0) => M(u, h, -kal - z), D4(u0, u1, -0.2, H).slice().reverse(), 0, [1, 1, 1], undefined, del); };
   // Kırık, basamaklı duvar tepesi

@@ -5,6 +5,7 @@ import { rasgele, tuval } from "./dokular.js";
 import { sekizMalzeme } from "./sekiz-ortak.js";
 import { M, ortakM } from "./bulut-d-ahlat-doku.js";
 import { orgu } from "./mem-u-zin-doku.js";
+import { karoDiz } from "./bulut-d-tas32.js";
 
 const G_ = (h, k = 1) => renk(h).map((v) => v * k), L_ = (...a) => a.map((h) => G_(h));
 export const R = { bir: [1, 1, 1], sicak: [1.95, 1.65, 1.2], serin: [1.72, 1.66, 1.52], dos: [1.5, 1.36, 1.16], tas: G_("#b3aa96"), koyu: G_("#211e1b"), mermer: [1.35, 1.25, 1.08], saksi: G_("#e8dcb8"), kenar: G_("#ebe6da"), gri: G_("#7d7e79"), sah: G_("#f6e6b8"), siyah: G_("#1c1d1c"), demir: G_("#2b2a28"), tahta: G_("#5e4838"), dograma: G_("#7a5636"), granit: [0.85, 0.84, 0.78], bazalt: G_("#46494a"), yosun: G_("#4a4436"), cuha: [1, 1, 1], dal: G_("#a98660"),
@@ -19,7 +20,8 @@ const kabT = () => { const n = 512, [c, x] = tuval(n, n), r = rasgele(5006); x.f
 // Kabir taşının örtüsü: üstte koyu yeşil, altta açık yeşil işlemeli kumaş
 const cuhT = () => { const n = 1024, [c, x] = tuval(n, n), r = rasgele(5007); x.fillStyle = "#1f5a41"; x.fillRect(0, 0, n, n); x.fillStyle = "#5c7a3c"; x.fillRect(0, n * 0.52, n, n * 0.48); for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(${r() < 0.55 ? "10,34,24" : "120,170,120"},${r() * 0.22})`; x.fillRect(r() * n, r() * n, 4 + r() * 22, 120 + r() * 500); } for (let j = 0; j < 11; j++) for (let i = 0; i < 24; i++) { const X = (i + (j % 2) / 2) * (n / 24), Y = n * 0.55 + j * 42; x.fillStyle = "rgba(196,186,96,.5)"; for (let k = 0; k < 8; k++) { const f = (k / 8) * 2 * PI; x.beginPath(); x.ellipse(X + Math.cos(f) * 9, Y + Math.sin(f) * 9, 5, 2.6, f, 0, 7); x.fill(); } } x.fillStyle = "#c9b36a"; x.fillRect(0, n * 0.51, n, 12); x.fillRect(0, n * 0.965, n, 16); return c; };
 const ahT = () => { const n = 512, [c, x] = tuval(n, n), r = rasgele(5008); x.fillStyle = "#f0e6dc"; x.fillRect(0, 0, n, n); for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(${r() < 0.6 ? "120,96,78" : "255,246,236"},${r() * 0.22})`; x.fillRect(r() * n - 60, r() * n, 60 + r() * 260, 1 + r() * 3); } return c; };
+export const DUVAR = karoDiz(5052, { sira: 11, en: [0.34, 0.85] });
 export const fzMalzeme = (cep) => sekizMalzeme("fz", cep, 5000, { guc: 0.6 }, () => ({
-  fzDuv: M(orgu(5002, { sira: 11, en: [0.34, 0.85], K: ["#b6ac98", "#aea590", "#bcb3a0", "#a79d87", "#b9b1a0", "#a0957f"], harc: "#9b907b", derz: 0.006, oyna: 0.014, gol: 0.6, leke: 2 })),
+  fzDuv: M(orgu(5002, { sira: 11, en: [0.34, 0.85], diz: DUVAR, K: ["#b6ac98", "#aea590", "#bcb3a0", "#a79d87", "#b9b1a0", "#a0957f"], harc: "#9b907b", derz: 0.006, oyna: 0.014, gol: 0.6, leke: 2 })),
   fzDos: M(dosT()), fzMer: M(merT()), fzGra: M(graT()), fzKab: M(kabT()), fzCuh: M(cuhT(), { side: 2 }), fzAhs: M(ahT()), fzMet: Mt({ roughness: 0.55, metalness: 0.35, side: 2 }), ...ortakM("fz", cep, 5012, "#aba18c")
 }));

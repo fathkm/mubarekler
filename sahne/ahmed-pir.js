@@ -31,9 +31,9 @@ export function ahmedPir(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < A + 0.4 && b > -DP - 0.4 && b < 0.45) return false; if (a > SOL && a < SAG && b > -14 && b < 0.45) return false; return undefined; },
     dolu: [Q(-A, A, -DP, 0)], sil: (b) => { const [a, c] = ab(...b.m); return a > SOL && a < SAG && c > -14 && c < 6; },
     alan: [["tasZ", Q(SOL - 2, SAG + 2, 0, 8.5)], ["mezarlik", Q(SOL, SAG, -14, -0.6)]], agac: [["cinar", ...P(-6.6, -4.6), 1.1], ["cinar", ...P(7.4, -5.8), 1.15], ["cinar", ...P(12.4, -8.4), 1.1], ["servi", ...P(5.4, -11.2), 1.0], ["cinar", ...P(-12.5, -6.5), 1.15], ["cinar", ...P(0.5, -12.4), 1.1], ["cinar", ...P(-7.5, -12), 1.1]],
-    yayDar: [-8, 10], bakis: { u: n, e: 0.1, d: 13 }, yuru: [...P(5, 6), ...P(0, 5)]
+    yayDar: [-8, 10], bakis: { u: n, e: 0.07, d: 10.5 }, yuru: [...P(5, 6), ...P(0, 5)]
   };
-  o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ - ((dikey ? 26 : 32) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.08, d: dikey ? 21 : 14.5 }); }; o.bakisSec();
+  o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ - ((dikey ? 26 : 12) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.07, d: dikey ? 21 : 11.8 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(7.4, 8, 1.75), W(5.2, 7.2, 1.7)], bak: W(0, -0.6, 2.4), ad: "Ahmed Pîr Edirnevî Türbesi", yazi: "Hubbî Hatun ve Vusûlî Efendi türbeleri ile Zal Mahmud Paşa Camii arasında, kare planlı küçük bir türbedir. Duvarları üç sıra tuğla, bir sıra kesme taşla örülmüştür." },
     { yol: [W(2.4, 5.8, 1.75), W(0.6, 4.3, 1.8)], bak: W(0.2, 0, 3.0), ad: "Ön yüz", yazi: "Altta demir parmaklıklı iki pencere ile kapı, üstte yuvarlak gözlü üç küçük pencere vardır. Türbe 1957’de onarılmıştır." },
@@ -45,7 +45,7 @@ export function ahmedPir(S) {
   // Bir yüzü taş ve tuğla sıralarıyla örer
   function duvar(M, u0, u1, delik) {
     const E = eskime(r, { H, ak: 0.3, nem: 0.46, leke: 0.08, nemH: 0.55, akH: 1.6 });
-    for (const [a, b, tg] of SIRA) { const m = tg ? { boy: [(b - a) / 3, (b - a) / 3], en: cep ? [0.4, 0.6] : [0.24, 0.42], g: 0.006, kose: 0.006, oyn: 0.0025, pah: 0.004, kal: [0.0, 0.005], dip: -0.006, K: R.tugla, harc: R.tuglaH, ara: 0.16 } : { boy: [Math.min(0.46, b - a), Math.min(0.5, b - a)], en: cep ? [0.7, 1.2] : [0.45, 1.05], g: 0.0028, kose: 0.006, oyn: 0.002, pah: 0.005, kal: [-0.002, 0.004], dip: -0.008, K: R.tas, harc: R.harc, ara: 0.09, ince: !cep }; orgu(Y(tg ? "Tugla" : "Tas"), Y("Harc"), M, { u0, u1, h0: a, h1: b, delik, r, ton: E, ...m }); }
+    for (const [a, b, tg] of SIRA) { const m = tg ? { boy: [(b - a) / 3, (b - a) / 3], en: cep ? [0.4, 0.6] : [0.24, 0.42], g: 0.006, kose: 0.006, oyn: 0.004, pah: 0.008, kal: [-0.012, 0.008], dip: -0.02, K: R.tugla, harc: R.tuglaH, ara: 0.16 } : { boy: [Math.min(0.46, b - a), Math.min(0.5, b - a)], en: cep ? [0.7, 1.2] : [0.45, 1.05], g: 0.0028, kose: 0.006, oyn: 0.004, pah: 0.012, kal: [0.008, 0.034], dip: -0.02, K: R.tas, harc: R.harc, ara: 0.09, ince: !cep }; orgu(Y(tg ? "Tugla" : "Tas"), Y("Harc"), M, { u0, u1, h0: a, h1: b, delik, r, ton: E, ...m }); }
   }
   const sv = 0.23, kSira = (h) => { const q = SIRA.find(([a, b]) => h >= a && h < b) || SIRA.at(-1); return [Math.max(q[0], uy), q[2] ? "Tugla" : "Tas", q[2] ? R.tugla[1] : R.tas[0]]; }, uw = 0.33, uy = 3.375, uH = 0.44, u0 = 3.0;
   const altD = (x, w = 0.46) => dik(x, w + sv, 0.44, 2.33), ustD = (x) => kemB(x, uw + 0.27, 2.85, uy, uH + 0.31, sivF(uw + 0.27, uH + 0.31), uw + 0.01);

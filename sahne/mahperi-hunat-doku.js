@@ -50,7 +50,7 @@ const kusak = (n) => oyma(n, n, (x, W, H, r) => { const h = H / 8; YAZI.forEach(
 const kar = ["#7b7872", "#74716b", "#827e77", "#6c6964", "#88827a", "#77736d", "#898580"];
 let onb = null; unutulacak(() => (onb = null));
 export function mhMalzeme(cep) {
-  if (onb) return onb; const Y = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.94, ...o }), gz = gozenekDoku(), cift = ([c, k], g, tekrar = true) => ({ map: doku(c, { tekrar, tam: true }), bumpMap: doku(k, { renk: false, tekrar }), bumpScale: g }), at = cift(atlas(cep ? 128 : 256), 4);
+  if (onb) return onb; const Y = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.94, ...o }), gz = gozenekDoku(), cift = ([c, k], g, tekrar = true) => ({ map: doku(c, { tekrar, tam: true }), bumpMap: doku(k, { renk: false, tekrar }), bumpScale: g }), at = cift(atlas(cep ? 128 : 256), 9);
   const ic = (o) => { const m = Y(o); m.onBeforeCompile = (h) => { h.fragmentShader = h.fragmentShader.replace("#include <lights_fragment_begin>", THREE.ShaderChunk.lights_fragment_begin.replace("#if ( NUM_HEMI_LIGHTS > 0 )", "#if 0")); }; return m; };
   // Kabartma ile zemin aynı taştandır: renk farkını kıs, derinliği gölge versin
   const yat = (m, a) => { const c = m.map.image, x = c.getContext("2d"); x.fillStyle = `rgba(196,192,186,${a})`; x.fillRect(0, 0, c.width, c.height); return m; }; yat(at, 0.55);

@@ -61,11 +61,13 @@ export function karanlikKumbet(S) {
       } }
   }
   /* ================= Gövde ================= */
+  // Derzden taşan açık renk harç: düzensiz kenarlı ince lekeler (fotoğraf 1 ve 3)
+  const harc = (M, n, X, h0, h1, adim) => { for (let i = 0; i < n; i++) { const dik = r() < 0.12, u = (r() * 2 - 1) * X, h = h0 + Math.round((r() * (h1 - h0)) / adim) * adim + (dik ? adim / 2 : 0), w = dik ? 0.012 + r() * 0.02 : 0.06 + r() * 0.17, b = dik ? 0.08 + r() * 0.08 : 0.01 + r() * 0.02, m = 9, p = Array.from({ length: m }, (_, k) => { const t = (k / m) * 2 * PI, q = 0.6 + r() * 0.55; return [u + w * q * Math.cos(t), h + b * q * Math.sin(t)]; }); if (Math.abs(u) + w > X + 0.06) continue; pano("kkDuz", M, p, 0.018, kar(sec(R.acik), 0.9 + r() * 0.24)); } };
   function govde() {
     const H = sirala(0, 3.96, 0.33);
     for (let k = 0; k < 12; k++) {
       const M = YZ(k), N = k === 0 ? KAP : k % 3 ? null : PEN, dl = N ? [{ u0: -N.cer[2][0], u1: N.cer[2][0], alt: -1, ust: cerU(N) }] : [];
-      tasDuvar(Y("Tas"), M, H, () => [-s2, s2], { r, en: [0.32, 0.8], g: 0.008, dd: 0.016, delik: dl, derz: R.derz, kal: () => (r() - 0.5) * 0.03, renk: (j, z, u, h) => kar(tasR(z), (0.85 + z() * 0.2) * ton(k, u, h)) }); if (N) nis(k, M, N);
+      tasDuvar(Y("Tas"), M, H, () => [-s2, s2], { r, en: [0.32, 0.8], g: 0.008, dd: 0.016, delik: dl, derz: R.derz, kal: () => (r() - 0.5) * 0.03, renk: (j, z, u, h) => kar(tasR(z), (0.85 + z() * 0.2) * ton(k, u, h)) }); if (N) nis(k, M, N); if (k % 3) harc(M, cep ? 8 : 20, 0.72, 0.33, 3.0, 0.33);
       // kemerin üstünde silindire dönen örgü
       const Z = SZ(k), q = (A.RS * PI) / 12, L = kemerN(0.8, 0.86, A.KEM, cep ? 20 : 36); tasDuvar(Y("Tas"), Z, [A.KEM, 3.27, 3.6, 3.93, 4.2, 4.45, A.K0], () => [-q, q], { r, en: [0.4, 0.9], g: 0.008, dd: 0.016, derz: R.derz, delik: [{ u0: -0.8, u1: 0.8, alt: -1, ust: kf(0.8, 0.86, A.KEM) }], kal: () => (r() - 0.5) * 0.008, renk: (j, z, u, h) => kar(tasR(z), (0.84 + z() * 0.24) * ton(k, u, h)) });
       yanlar("kkDuz", Z, L, 0.002, -0.16, kar(R.tas[3], 0.8)); profil(Y("Duz"), Z, L, [[0, -0.02, 0.6], [0, 0.04, 0.95], [0.03, 0.062, 1.05], [0.075, 0.066, 1.08], [0.115, 0.04, 0.9], [0.125, 0.02, 0.6], [0.15, 0.018, 0.9], [0.153, 0, 0.6]], (i) => kar(R.tas[(k * 5 + ((i / 5) | 0)) % 8], 1.02));

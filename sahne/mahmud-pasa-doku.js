@@ -8,7 +8,7 @@ import { cz, leke, yol, malzemeler, bres } from "./barok-ortak.js";
 /* Bezemeli bölge: PE örgü adımı, LN çini şerit eni, X0 dış yarı en; Y0..Y1 zeminden metre; X1 iç şeridin ucu; XP orta pano yarı eni; YP pano üstü; YB pencere takımının altı */
 const PE = 0.585, LN = 0.055, X0 = 3 * PE + LN, X1 = 2 * PE - LN, Y1 = 9.35, Y0 = 3.48, XP = 0.79, YP = 8.33, YB = 5.93;
 export const MP = { PE, LN, X0, X1, Y0, Y1, XP, YP, YB, PW: 0.64, PY: 6.42, PH: 1.26 };
-const R1 = ["#14606f", "#0f5263", "#1f6d7b", "#125868", "#2f7b86"], R2 = ["#232c56", "#1c2449", "#2c3764", "#30406c"], KOYU = ["#14162b", "#1a1d38", "#101222"], TAS = "#c6bcaa", DERZ = "#d0c6b4", BOZ = ["#3a3638", "#2c2a30", "#4a4442", "#35323c"];
+const R1 = ["#0d6f86", "#0a5f78", "#187f94", "#0c667c", "#2a90a0"], R2 = ["#1d2a66", "#172257", "#263679", "#2c4283"], KOYU = ["#14162b", "#1a1d38", "#101222"], TAS = "#d9d1c1", DERZ = "#d0c6b4", BOZ = ["#3a3638", "#2c2a30", "#4a4442", "#35323c"];
 
 // Bir yüzün bütün çinisi. a: 0 firuze ağırlıklı düzen, 1 lacivert ağırlıklı düzen (fotoğrafta komşu yüzlerde yer değiştirir)
 export const yuzey = (a) => cz(1360, Math.round((1360 * (Y1 - Y0)) / (2 * X0)), TAS, (x, w, h, r) => {

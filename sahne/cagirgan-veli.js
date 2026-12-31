@@ -12,7 +12,8 @@ import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { kirSer } from "./bulut-d-ortak.js";
 import { kut, otlar } from "./bulut-d-ahlat.js";
-import { cvMalzeme, R, SIRA, EN } from "./cagirgan-veli-doku.js";
+import { tasKabart, yuzDiz } from "./bulut-d-tas32.js";
+import { cvMalzeme, R, SIRA, EN, TAS } from "./cagirgan-veli-doku.js";
 
 const AP = 3.0, ROT = 0.309, S = AP * Math.tan(PI / 8), HG = 2.45, HS = 2.827, AS = 3.57, HT = 4.95, uv = [0, 0, 1, 0, 1, 1, 0, 1], yum = (t) => { const q = Math.min(1, Math.max(0, t)); return q * q * (3 - 2 * q); };
 const kemer = (w, h0, s, t, n = 12) => { const L = [[-w, h0], [w, h0]]; for (let i = 0; i <= n; i++) { const q = i / n; L.push([w * Math.cos((q * PI) / 2) ** 0.85, s + (t - s) * Math.sin((q * PI) / 2)]); } for (let i = n - 1; i >= 0; i--) { const q = i / n; L.push([-w * Math.cos((q * PI) / 2) ** 0.85, s + (t - s) * Math.sin((q * PI) / 2)]); } return L; };
@@ -23,7 +24,7 @@ export function cagirganVeli(Sh) {
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = uz(a, b); return q > 9.5 ? ham(x, y, h) : g + Zd(a, b) - 0.35 * yum((9.5 - q) / 2); };
   const aci = (i) => ROT + ((i + 0.5) * PI) / 4, icK = (a, b) => Math.max(...Array.from({ length: 8 }, (_, i) => Math.sin(aci(i)) * a + Math.cos(aci(i)) * b));
   const o = sahneO(Sh, X, {
-    merkez: P(0, 0), yari: 4, tepe: 5.9, vakit: "ogle", icKat: g, icMalzeme: () => cvMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: 0.03, e: 0.03, d: 11.6, dik: { s: 0.03, e: 0.03, d: 16 } }, yayDar: [-6, 5], alttan: 1,
+    merkez: P(0, 0), yari: 4, tepe: 5.9, vakit: "ogle", icKat: g, icMalzeme: () => cvMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: 0.03, e: 0.03, d: 10.2, dik: { s: 0.03, e: 0.03, d: 16 } }, yayDar: [-6, 5], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (icK(a, b) < AP + 0.4) return false; if (a > 2.7 && a < 8.6 && b > -6 && b < 0.9) return false; return Math.hypot(a, b) < 16 ? true : undefined; },
     dolu: [X.pol(Array.from({ length: 8 }, (_, i) => { const f = ROT + (i * PI) / 4, e = AP / Math.cos(PI / 8); return [Math.sin(f) * e, Math.cos(f) * e]; })), X.pol([[3.2, -5.4], [8, -5.4], [8, 0.4], [3.2, 0.4]])], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b) < 12; }, alan: [],
     agac: [["cinar", ...P(-4.5, 3.6), 1.3], ["cinar", ...P(4.9, 2.9), 1.35], ["cinar", ...P(-7.4, 1.6), 0.95], ["cinar", ...P(-7.5, -4), 0.7], ["cinar", ...P(7.6, 5.4), 0.55], ["cam", ...P(3.2, -8.5), 1.15], ["cam", ...P(7, -9), 1.2], ["cam", ...P(10.5, -5.5), 1.1], ["cinar", ...P(-3.5, -8.5), 0.7], ["cam", ...P(0, -11), 1.0]], yuru: [...P(-0.3, 9), ...P(0.9, 5)]
@@ -40,6 +41,7 @@ export function cagirganVeli(Sh) {
     for (let i = 0; i < 8; i++) {
       const n = yuz(i), pen = i === 7 || i === 6, H0 = SIRA[0]; // 7: öndeki yüz, 6: soldaki
       pano("cvBlok", n, D4(-S, S, H0, HG), 0, R.tas, (u, h) => [((u + S) / EN + (i % 2) * 0.5) * 0.9999, (h - H0) / (HG - H0)], pen ? [PDI] : []);
+      if (!cep || pen || i === 0) { const U = (u, h) => [((u + S) / EN + (i % 2) * 0.5) * 0.9999, (h - H0) / (HG - H0)], B = TAS.filter(([, t]) => (i % 2 ? t > 0.501 : t < 0.501)).map(([a, b, s]) => [a, b, SIRA[s], SIRA[s + 1]]), L = yuzDiz(B, EN, S / EN + (i % 2) * 0.5, () => [-S, S], [H0, HG], []).flatMap(([u, v, a, b]) => { const g = 0.022, q = (h) => { let w = 0; for (let t = 0; t < PDI.length; t++) { const A = PDI[t], C = PDI[(t + 1) % PDI.length]; if ((A[1] - h) * (C[1] - h) <= 0 && A[1] !== C[1]) w = Math.max(w, Math.abs(A[0] + ((C[0] - A[0]) * (h - A[1])) / (C[1] - A[1]))); } return w; }, w = pen ? Math.max(q(a + 0.02), q(b - 0.02), q((a + b) / 2)) + 0.03 : 0; return (w > 0.04 && u < w && v > -w ? [[u, -w], [w, v]] : [[u, v]]).filter(([p, z]) => z - p > 0.1).map(([p, z]) => [p + g, z - g, a + g, b - g]); }); tasKabart(Y("Blok"), n, L, U, kar(R.tas, 1.05), r, { D: 0.06, us: 5, n: cep ? 4 : 5, m: cep ? 3 : 4, tas: 0.3 }); } // bosaj yüzlü bloklar
       kut(Y("Tas"), n, -S - 0.02, S + 0.02, -0.12, H0, -0.05, 0.05, R.beton, 2); kut(Y("Tas"), n, -S - 0.05, S + 0.05, -0.9, -0.12, -0.05, 0.12, kar(R.beton, 0.92), 2); kirSer(K, "cvKir", n, [-S, S, H0, HG], pen ? [PDI] : [], i * 0.21, 0.006, 5);
       if (pen) {
         pano("cvTas", n, PDI, 0.035, R.pembe, (u, h) => [u / 1.6, h / 1.6], [PIC]); yanlar("cvDuzB", n, kapa(PDI), 0.035, 0, R.koyuY); yanlar("cvTas", n, kapa(PIC), 0.035, -0.26, kar(R.pembe, 0.6)); pano("cvPar", n, PIC, -0.26, R.kara); { const dz = kar(R.pembe, 0.62), hat = (u0, h0, u1, h1) => cub("DuzB", n(u0, h0, 0.036), n(u1, h1, 0.036), 0.005, dz, 4); for (const s of [-1, 1]) { hat(s * 0.27, 1.82, s * 0.51, 1.82); hat(s * 0.27, 1.34, s * 0.51, 1.34); hat(s * 0.27, 1.12, s * 0.51, 1.12); hat(s * 0.2, 2.02, s * 0.4, 2.22); } hat(-0.5, 1.11, 0.5, 1.11); hat(0, 2.15, 0, 2.41); }

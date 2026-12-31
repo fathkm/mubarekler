@@ -2,12 +2,14 @@
 // Dayanak: Bjelica'nın Commons'taki tek fotoğrafı. Kamera kapı, levha, kasnak köşeleri ve kubbeden çözüldü (yapı kameraya göre 15 derece dönük); ölçek kapı eninin yaklaşık 1 m olduğu varsayımına dayanır. Avlunun zemini fotoğrafta görünmüyor.
 // Tahminler: haritada yapının izi yok; sokağa bakan boş arsaya, arkadaki kırmızı ve sağdaki beyaz binanın yerine uyacak biçimde kondu. Yan ve arka yüzler, kasnağın arkası, yeşil komşu yapıların sokak yüzleri sade tahmindir. İpe asılı bayrak kapıyı örttüğü için çizilmedi; içi görünmediği için yapılmadı.
 // Yerel eksen: (0, 0) kasnağın ön yüzünün ortası; a bakanın sağına, b dışarı (sokağa).
+import { renk } from "./yapi.js";
 import { cevre30 } from "./bulut-d-cevre30.js";
 import { ayikla } from "./fatma-hanim-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
 import { orgu } from "./surici-orgu.js";
+import { tasKab, diz } from "./bulut-d-tas32.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { otlar, calilik } from "./sekiz-ortak.js";
@@ -39,7 +41,10 @@ export function neccarMehmed(S) {
   function turbe() {
     const A = X.hat([SL, 0], [SG, 0]), U = (a) => a - SL, x0 = U(KD - KW), x1 = U(KD + KW), s = 0.25, kd = { h0: -1, h1: KH + 0.23, w: () => [x0 - s, x1 + s] }, mol = { h0: 2.0, h1: 2.74, w: () => [-0.1, U(-2.5)] };
     const tas = (M, a, b, h0, h1, delik = []) => orgu(Y("Tas"), Y("Harc"), M, { u0: a, u1: b, h0, h1, boy: [0.215, 0.255], en: [0.5, 1.05], g: 0.003, kose: 0.012, oyn: 0.004, pah: 0.008, kal: [0, 0.01], dip: -0.008, K: R.tas, harc: R.harc, ton: (u, h) => (h < 0.3 ? 0.93 : 1), delik, ince: !cep, r });
-    tas(A, 0, A.l, -0.1, HL, [kd, mol]); { const M = (u, h, d) => A(u, h, (d || 0) - 0.03); const nx = 6, ny = 4, w = U(-2.5) / nx, h = 0.74 / ny, N = Array.from({ length: ny + 1 }, (_, y) => Array.from({ length: nx + 1 }, (_, x) => [x * w + (x > 0 && x < nx ? (r() - 0.5) * w * 0.6 : 0), 2.0 + y * h + (y > 0 && y < ny ? (r() - 0.5) * h * 0.55 : 0)])); pano("neHarc", M, D4(0, nx * w, 2.0, 2.74), 0, R.harc);
+    tas(A, 0, A.l, -0.1, HL, [kd, mol]);
+    // Aşınmış ön yüz: boyu ve taşması değişen sıralar, yer yer kopmuş köşeler
+    { const hs = [0.02]; while (hs.at(-1) < HL - 0.12) hs.push(Math.min(HL - 0.06, hs.at(-1) + 0.15 + r() * 0.1)); tasKab(Y("Tas"), A, diz(A.l, hs, [0.4, 0.95], r, [[x0 - s, x1 + s, -1, KH + 0.24], [-0.1, U(-2.5), 2.0, 2.76], [U(-2.46), U(-1.57), 2.12, 2.65]], (u, h) => kar(sec(R.tas), (0.8 + r() * 0.3) * (h > HL - 0.5 ? 0.86 : 1) * (r() < 0.1 ? 0.8 : 1))), (u, h) => [u / 2, h / 2], R.tas[0], r, { d: [0.012, 0.05], e: 0.004, pah: 0.013 }); }
+    { const M = (u, h, d) => A(u, h, (d || 0) - 0.03); const nx = 6, ny = 4, w = U(-2.5) / nx, h = 0.74 / ny, N = Array.from({ length: ny + 1 }, (_, y) => Array.from({ length: nx + 1 }, (_, x) => [x * w + (x > 0 && x < nx ? (r() - 0.5) * w * 0.6 : 0), 2.0 + y * h + (y > 0 && y < ny ? (r() - 0.5) * h * 0.55 : 0)])); pano("neHarc", M, D4(0, nx * w, 2.0, 2.74), 0, R.harc);
       for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { if (y > 1 && x > 3 && (x + y) % 3 === 0) continue; const q = [N[y][x], N[y][x + 1], N[y + 1][x + 1], N[y + 1][x]], c = [0, 1].map((k) => q.reduce((t, v) => t + v[k] / 4, 0)), V = []; q.forEach((v, k) => { const o1 = q[(k + 3) % 4], o2 = q[(k + 1) % 4], e = 0.12 + r() * 0.2, f = 0.12 + r() * 0.2; for (const [t, z] of [[o1, e], [o2, f]]) { const a = [0, 1].map((d) => v[d] + (t[d] - v[d]) * z); V.push([0, 1].map((d) => c[d] + (a[d] - c[d]) * 0.9)); } }); const z = 0.018 + r() * 0.025, k = kar(sec(R.moloz), 0.88 + r() * 0.2); pano("neTas", M, V, z, k); yanlar("neTas", M, kapa(V), z, 0, kar(k, 0.7)); } }
     kirSer(T, "neKir", A, [0, A.l, 0, HL], [D4(x0 - s, x1 + s, 0.001, KH + 0.23)], 0.1, 0.014, 6); catlak(T, "Harc", A, [[U(-2.45), 2.0], [U(-2.3), 1.5], [U(-2.5), 1.05]], 0.006, R.silmeK, r, 0.013);
     // Söve: iç içe üç silme
@@ -50,7 +55,10 @@ export function neccarMehmed(S) {
     // İsim levhası
     { const u0 = U(-2.44), u1 = U(-1.59), h0 = 2.14, h1 = 2.63, V = D4(u0, u1, h0, h1); pano("neLev", A, V, 0.03, [1, 1, 1], (u, h) => [(u - u0) / (u1 - u0), (h - h0) / (h1 - h0)]); yanlar("neBoya", A, kapa(V), 0.03, 0, kar(R.levha, 0.7)); }
     // Etek silmesi ve üstündeki eğik sıva
-    kutu("neDuz", A, A.l / 2, HL - 0.05, A.l, 0.06, 0, 0.045, R.silme); kutu("neDuz", A, A.l / 2, HL + 0.01, A.l, 0.07, 0, 0.08, R.silme); for (let u = 0; u < U(-1.3); u += 0.42) kutu("neSiva", A, u + 0.21, HL + 0.05, 0.43, 0.05 + r() * 0.03, -0.3, 0.09 + r() * 0.03, kar(R.siva, 0.9 + r() * 0.12));
+    kutu("neDuz", A, A.l / 2, HL - 0.05, A.l, 0.06, 0, 0.045, R.silme); kutu("neDuz", A, A.l / 2, HL + 0.01, A.l, 0.07, 0, 0.08, R.silme); { // solda kıvrılıp kopmuş kurşun etek
+      const Ue = U(-1.2), m = cep ? 22 : 46, dl = (u) => 0.05 + 0.035 * Math.sin(u * 7.1) * Math.sin(u * 2.3 + 1) + 0.02 * Math.sin(u * 19), sr = (u) => 0.17 + 0.05 * Math.sin(u * 5.3) + 0.03 * Math.sin(u * 13.7); const K = Array.from({ length: m + 1 }, (_, i) => { const u = -0.02 + (Ue * i) / m; return [u, dl(u) + (r() - 0.5) * 0.02, sr(u) + (r() - 0.5) * 0.03]; });
+      for (let i = 0; i < m; i++) { const [a, p, q] = K[i], [b, p2, q2] = K[i + 1], c = kar(R.siva, 1.0 + r() * 0.22), y = Y("Boya"); y.dort(A(a, HL + 0.09 - p, q), A(b, HL + 0.09 - p2, q2), A(b, HL + 0.17, -0.2), A(a, HL + 0.17, -0.2), uv, c); y.dort(A(a, HL + 0.055 - p, q - 0.012), A(b, HL + 0.055 - p2, q2 - 0.012), A(b, HL + 0.09 - p2, q2), A(a, HL + 0.09 - p, q), uv, kar(c, 0.72)); y.dort(A(a, HL + 0.05, 0), A(b, HL + 0.05, 0), A(b, HL + 0.055 - p2, q2 - 0.012), A(a, HL + 0.055 - p, q - 0.012), uv, kar(c, 0.4)); } }
+    for (let u = 0; u < U(-1.3); u += 0.42) kutu("neSiva", A, u + 0.21, HL + 0.05, 0.43, 0.05 + r() * 0.03, -0.3, 0.09 + r() * 0.03, kar(R.siva, 0.9 + r() * 0.12));
     for (const [p, q, c] of [[[SG, 0], [SG, -KB], 1], [[SG, -KB], [SL, -KB], 1], [[SL, -KB], [SL, 0], 1]]) { const M = X.hat(p, q); tas(M, 0, M.l, -0.1, HL); kirSer(T, "neKir", M, [0, M.l, 0, HL], undefined, M.l * 0.13, 0.014, 6); kutu("neDuz", M, M.l / 2, HL - 0.05, M.l, 0.13, 0, 0.08, R.silme); void c; } yat("Yer", [[SL, -KB], [SG, -KB], [SG, 0], [SL, 0]], HL + 0.08, R.silmeK);
     // Kasnak ve silmesi
     const pr = [[0.0, 3.4], [0.045, 3.43], [0.05, 3.52], [0.09, 3.56], [0.17, 3.66], [0.2, 3.72], [0.24, 3.74], [0.24, 3.82], [0.27, 3.84], [0.25, 3.88], [-0.25, 3.98]]; for (let i = 0; i < 8; i++) { const M = X.hat(kose(i), kose(i + 1)); orgu(Y("Tas"), Y("Harc"), M, { u0: 0, u1: M.l, h0: HL + 0.04, h1: 3.41, boy: [0.46, 0.5], en: [0.7, 1.3], g: 0.003, kose: 0.01, oyn: 0.003, pah: 0.006, kal: [0, 0.008], dip: -0.008, K: R.tas, harc: R.harc, ince: !cep, r }); kirSer(T, "neKir", M, [0, M.l, HL + 0.04, 3.42], undefined, i * 0.21, 0.012, 5); for (let j = 0; j + 1 < pr.length; j++) { const f = (k, [d, h]) => W(...kose(k, d), h); Y(j > 7 ? "Boya" : "Duz").dort(f(i, pr[j]), f(i + 1, pr[j]), f(i + 1, pr[j + 1]), f(i, pr[j + 1]), [0, pr[j][1], M.l, pr[j][1], M.l, pr[j + 1][1], 0, pr[j + 1][1]].map((v) => v * 0.5), j > 7 ? kar(R.kubbe, 0.9) : kar(R.silme, [0.8, 0.95, 0.8, 0.85, 0.92, 0.95, 0.8, 1][j])); } }
@@ -61,6 +69,14 @@ export function neccarMehmed(S) {
     for (let i = 0; i < (cep ? 160 : 620); i++) { const f = r() * 2 * PI, t0 = 0.05 + r() * 0.05, l = 0.02 + r() ** 3 * 0.17, w = 0.0015 + r() ** 2 * 0.005; Y("Boya").dort(k(f + w, t0, 1.002), k(f - w, t0, 1.002), k(f - w * 0.4, t0 + l, 1.002), k(f + w * 0.4, t0 + l, 1.002), uv, kar(R.kubbeA, 0.6 + r() * 0.4)); }
     // Solda kasnağın yanındaki eski duvar parçası
     for (const [p, q] of [[[SL, -1.25], [-2.7, -1.25]], [[-2.7, -1.25], [-2.7, -KB]], [[SL, -KB], [SL, -1.25]]]) { const M = X.hat(p, q); orgu(Y("Tas"), Y("Harc"), M, { u0: 0, u1: M.l, h0: HL, h1: 4.02, boy: [0.2, 0.3], en: [0.3, 0.7], g: 0.01, kose: 0.03, oyn: 0.012, pah: 0.015, kal: [0, 0.03], dip: -0.02, K: R.moloz, harc: R.harc, ince: !cep, r }); } yat("Yer", [[SL, -KB], [-2.7, -KB], [-2.7, -1.25], [SL, -1.25]], 4.02, R.silmeK);
+  }
+  // Kapının yanında asılı ay yıldızlı bayrak: dikey asılmış, hafif dalgalı bez
+  function bayrak() {
+    const A = X.hat([SL, 0], [SG, 0]), G = 0.92, a0 = KD + KW + 0.33 - SL, h1 = 2.66, dl = (u, v) => 0.16 + 0.03 * Math.sin(u * 7 + v * 2.2) * (0.3 + v / 1.4) + 0.015 * Math.sin(v * 5), N = (u, v, d = 0) => A(a0 + u + 0.05 * v + 0.012 * Math.sin(v * 4), h1 - v - 0.035 * (1 - Math.abs(2 * u / G - 1)) * (1 - v) + 0.04 * u, dl(u, v) + d), kz = renk("#c21f26"), bz = renk("#f1ece6");
+    ag(Y("Boya"), (i, j) => N((G * i) / 12, (1.38 * (14 - j)) / 14), 12, 14, (i, j) => kar(kz, 0.9 + 0.16 * Math.sin(((G * i) / 12) * 7 + j * 0.3)), (i, j) => [i / 12, j / 14]);
+    const m = 28, D = (c, q, f) => [G / 2 + Math.sin(f) * q, c - Math.cos(f) * q], al = 2.42, y = Y("Boya"); for (let i = 0; i < m; i++) { const f = (t) => D(G / 2, G / 4, -al + (2 * al * t) / m), e = (t) => D(G * 0.5625, G / 5, -al * 1.09 + (2 * al * 1.09 * t) / m); const q = [f(i), f(i + 1), e(i + 1), e(i)].map(([u, v]) => N(u, v, 0.012)); y.dort(q[3], q[2], q[1], q[0], uv, bz); y.dort(q[0], q[1], q[2], q[3], uv, bz); }
+    const c0 = [G / 2, G * 0.835], Yd = Array.from({ length: 10 }, (_, i) => { const f = (i * PI) / 5, q = (i % 2 ? 0.382 : 1) * G * 0.125; return [c0[0] + Math.sin(f) * q, c0[1] - Math.cos(f) * q]; }); for (let i = 0; i < 10; i++) { const p = Yd[i], s = Yd[(i + 1) % 10], q = [c0, p, s].map(([u, v]) => N(u, v, 0.012)); y.dort(q[0], q[1], q[2], q[2], uv, bz); y.dort(q[0], q[2], q[1], q[1], uv, bz); }
+    cubuk(S, "neBoya", N(-0.06, -0.01), N(G + 0.06, -0.01), 0.006, R.gri, 4);
   }
   function avlu() {
     yat("Yer", [[SL, 0], [3.65, 0], [3.65, BA], [SL, BA]], 0.0, R.betonD); for (let a = SL; a < 3.64; a += 0.92) for (let b = 0; b < BA - 0.02; b += 0.99) { const p = Math.min(3.65, a + 0.915); Y("Yer").dort(W(a, b + 0.985, 0.006), W(p, b + 0.985, 0.006), W(p, b, 0.006), W(a, b, 0.006), [a, b, p, b, p, b + 1, a, b + 1], kar(R.beton[0], 0.97 + r() * 0.06)); }
@@ -91,6 +107,6 @@ export function neccarMehmed(S) {
     const bina = (B, H, c, cK, cam, kat) => { const L0 = B.map((p) => ab(...p)), al = L0.reduce((s, p, i) => { const q = L0[(i + 1) % 4]; return s + p[0] * q[1] - q[0] * p[1]; }, 0), L = al > 0 ? [...L0].reverse() : L0; L.forEach((p, i) => { const M = X.hat(p, L[(i + 1) % 4]), n = cam(i, M) ? Math.max(2, Math.round(M.l / 3)) : 0, w = M.l / Math.max(1, n), V = []; for (let k = 0; k < n; k++) for (let h = 1.3; h < H - 1.5; h += 3) V.push(D4((k + 0.5) * w - 0.62, (k + 0.5) * w + 0.62, h, h + 1.45)); pano("neSiva", M, D4(0, M.l, -0.5, H), 0, c, undefined, V); kirSer(T, "neKirY", M, [0, M.l, 0, H], V, i * 0.23, 0.01, 9); if (kat) for (let h = 0.5; h < H; h += 0.5) kutu("neBoya", M, M.l / 2, h, M.l, 0.012, 0, 0.004, cK); for (const v of V) { const [[u0, h0], , [u1, h1]] = v; yanlar("neSiva", M, kapa(v), 0, -0.12, cK); pano("neCam", M, v, -0.12, [1, 1, 1]); const d = kat ? R.turuncu : R.beyaz; if (kat) for (const [x, y, a, b] of [[(u0 + u1) / 2, h1, u1 - u0 + 0.2, 0.1], [(u0 + u1) / 2, h0 - 0.1, u1 - u0 + 0.2, 0.1], [u0 - 0.05, h0, 0.1, h1 - h0], [u1 + 0.05, h0, 0.1, h1 - h0]]) kutu("neBoya", M, x, y, a, b, 0, 0.04, d); for (const x of [u0 + 0.03, (u0 + u1) / 2, u1 - 0.03]) kutu("neBoya", M, x, h0, 0.06, h1 - h0, -0.12, -0.07, R.beyaz); for (const y of [h0, h1 - 0.06]) kutu("neBoya", M, (u0 + u1) / 2, y, u1 - u0, 0.06, -0.12, -0.07, R.beyaz); } kutu("neSiva", M, M.l / 2, H, M.l + 0.1, 0.3, -0.25, 0.08, cK); }); Y("Yer").duz(X.pol(L), null, g + H + 0.05, R.gri, 4); };
     bina(KIRMIZI, 17.5, R.kirmizi, R.kirmiziK, (i, M) => M.l > 12 && i !== 0 && i !== 2, 0); bina(BEYAZ, 14.5, R.beyaz, R.beyazK, () => 1, 1);
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -5.6 && a < 6.75 && b > -8.5 && b < 5; }; aralikAc(S, o, bos); bosalt(S, o, [[-5.6, 6.75, -8.5, 5]]); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); avlu(); agaclar(); arka(); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -5.6 && a < 6.75 && b > -8.5 && b < 5; }; aralikAc(S, o, bos); bosalt(S, o, [[-5.6, 6.75, -8.5, 5]]); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); avlu(); bayrak(); agaclar(); arka(); };
   return cevre30(S, o, "neccar-mehmed-efendi");
 }

@@ -54,9 +54,9 @@ const yaziTuval = () => oyma(2048, 1536, (x, w, h, r) => {
 
 let onb = null; unutulacak(() => (onb = null));
 export function hhMalzeme() {
-  if (onb) return onb; const Y = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.94, ...o }), cift = ([c, k], g, tekrar = true) => ({ map: doku(c, { tekrar, tam: true }), bumpMap: doku(k, { renk: false, tekrar }), bumpScale: g }), oy = cift(seritTuval(SER, 256, 1024, 11, { dip: 0.48 }), 3), pn = cift(panoTuval(), 3, false), yz = cift(yaziTuval(), 2.5, false), gz = gozenekDoku();
+  if (onb) return onb; const Y = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.94, ...o }), cift = ([c, k], g, tekrar = true) => ({ map: doku(c, { tekrar, tam: true }), bumpMap: doku(k, { renk: false, tekrar }), bumpScale: g }), oy = cift(seritTuval(SER, 256, 1024, 11, { dip: 0.4 }), 7), pn = cift(panoTuval(), 7, false), yz = cift(yaziTuval(), 2.5, false), gz = gozenekDoku();
   return (onb = {
-    hhTas: isle(Y({ map: gz }), "tas", { uv: [4, 4], guc: 0.7, kabart: 1.1, doy: 0.15, buyut: 0.6 }), hhSilme: isle(Y({ map: gz }), "tas", { uv: [4, 4], guc: 0.55, kabart: 0.9, doy: 0.12, buyut: 0.6 }), hhOyma: Y(oy), hhPano: Y(pn), hhYazi: Y({ ...yz, roughness: 0.75 }), hhMermer: Y({ map: gz, roughness: 0.6 }),
+    hhTas: isle(Y({ map: gz }), "tas", { uv: [4, 4], guc: 0.85, kabart: 2, doy: 0.15, buyut: 0.6 }), hhSilme: isle(Y({ map: gz }), "tas", { uv: [4, 4], guc: 0.55, kabart: 0.9, doy: 0.12, buyut: 0.6 }), hhOyma: Y(oy), hhPano: Y(pn), hhYazi: Y({ ...yz, roughness: 0.75 }), hhMermer: Y({ map: gz, roughness: 0.6 }),
     hhYesil: Y({ color: "#1c5a4b", roughness: 0.5, metalness: 0.2 }), hhDemir: Y({ color: "#1b1d1e", roughness: 0.5, metalness: 0.4 }), hhKara: Y({ color: "#0b0a09", roughness: 1 }), hhOt: Y({ roughness: 1 }), hhKaldirim: isle(Y({ map: gz }), "tas", { uv: [2, 2], guc: 0.6, kabart: 1, doy: 0.1 }), hhCam: Y({ color: "#fff6dd", emissive: "#ffe2a8", emissiveIntensity: 0.25, roughness: 0.4 }), hhSari: Y({ color: "#ddd23a", roughness: 0.5 }), hhBina: Y({ roughness: 0.95 }), ...hhIcMalzeme(oy, yz, gz)
   });
 }
@@ -74,7 +74,7 @@ export function hudavendHatun(S) {
     merkez: C, yari: 6, on: n0, serbest, icKat: G + HH.ZEM, tepe: G - Z0 + 11.9, icMerkez: C, G, P, sek, T: P, dolu: [sek(AK)], yer: (x, y, h) => Z0 + (h - Z0) * yum(30, 70, Math.hypot(x - C[0], y - C[1])),
     sil: (b) => (b.ek && Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 26) || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 9 || /H[uü]d[aâ]ven[dt]/i.test(b.ad || ""), alan: [["andezitZ", sek(12.5)], ["andezitZ", ccw([P(-4.5, 7.5), P(4.5, 7.5), P(4.5, 34), P(-4.5, 34)])], ["tasZ", sek(6.7)], ["andezitZ", ccw([P(4.4, 10.5), P(22, 10.5), P(22, 15), P(4.4, 15)])]],
     agac: [["cam", ...P(11, 5), 0.9], ["cam", ...P(-10.5, 6), 1.05], ["cam", ...P(-13, -9), 1], ["cam", ...P(12, -11), 0.85], ["cinar", ...P(15, 18), 0.8], ["cinar", ...P(-15, 19), 0.75], ["cam", ...P(-8, -16), 0.9], ["cinar", ...P(6, -18), 0.7]],
-    vakit: "sabah", yayDar: [-14, 18], bakis: { u: yon(A0 + 28 * DR), e: 0.12, d: 20 }, yuru: [...P(0.6, 14), ...C], engeller: [], insanOto: 0, icMalzeme: hhMalzeme, icCanli: (K, sahne) => hhCanli(o, S, K, sahne)
+    vakit: "sabah", yayDar: [-14, 18], bakis: { u: yon(A0 + 28 * DR), e: 0.05, d: 16 }, yuru: [...P(0.6, 14), ...C], engeller: [], insanOto: 0, icMalzeme: hhMalzeme, icCanli: (K, sahne) => hhCanli(o, S, K, sahne)
   };
   const W = (u, d, h) => [...P(u, d), Z0 + h], WG = (u, d, h) => [...P(u, d), G + h];
   o.ziyaret = () => [

@@ -11,7 +11,8 @@ import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { D4, kapa, duvarSil } from "./vezir-ortak.js";
 import { kirSer } from "./bulut-d-ortak.js";
 import { kut, otlar } from "./bulut-d-ahlat.js";
-import { sqMalzeme, R } from "./seyyid-mahmud-suzani-doku.js";
+import { tasliPano } from "./bulut-d-tas32.js";
+import { sqMalzeme, MOLOZ, MERMER, TRAV, R } from "./seyyid-mahmud-suzani-doku.js";
 
 const O = 1.2, KA = -3.34, KB = -5.23, KW = 5.98, KD = 7.63, H1 = 3.12, GH = 4.32, AW = 5.0, AD = 4.45, DZ = -2.55, MA = KA - KW / 2, uv = [0, 0, 1, 0, 1, 1, 0, 1], yum = (t) => { const q = Math.min(1, Math.max(0, t)); return q * q * (3 - 2 * q); };
 export function seyyidMahmudSuzani(Sh) {
@@ -22,7 +23,7 @@ export function seyyidMahmudSuzani(Sh) {
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = uz(a, b); if (q > 7.5) return ham(x, y, h); let m = 9; for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) m = Math.min(m, Zd(a + i * 1.1, b + j * 1.1)); const [c, d] = ab(...MR); return g + O * (Math.hypot(a - c, b - d) < 0.01 ? -0.25 : m - 0.3 * yum((7.5 - q) / 2)); };
   const MR = P(-5.6, -5.6), ick = (a, b, p = 0) => a > KA - KW - p && a < KA + p && b > KB - KD - p && b < KB + p, ica = (a, b, p = 0) => a > -AW - 0.35 - p && a < p && b > -AD - 0.35 - p && b < p;
   const o = sahneO(Sh, X, {
-    merkez: MR, yari: 6, tepe: 8.1, vakit: "ogle", icKat: g, icMalzeme: () => sqMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: 0.66, e: 0.05, d: 14.6, dik: { s: 0.66, e: 0.05, d: 19 } }, yayDar: [-6, 5], alttan: 1,
+    merkez: MR, yari: 6, tepe: 8.1, vakit: "ogle", icKat: g, icMalzeme: () => sqMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: 0.52, e: 0.08, d: 17.5, dik: { s: 0.66, e: 0.05, d: 19 } }, yayDar: [-6, 5], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (ick(a, b, 0.35) || ica(a, b, 0.35)) return false; return uz(a, b) < 1 ? true : undefined; },
     kamBos: (x, y) => { const [a, b] = ab(x, y); return uz(a, b) < 3 && b > -4 ? g + 1.75 : undefined; },
     dolu: [X.pol([[KA - KW, KB - KD], [KA, KB - KD], [KA, KB], [KA - KW, KB]].map((p) => p.map((v) => v * O))), X.pol([[-AW, -AD], [0, -AD], [0, 0], [-AW, 0]].map((p) => p.map((v) => v * O)))], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a - MA, b + 9) < 6 || Math.hypot(a, b) < 9; }, alan: [],
@@ -33,7 +34,7 @@ export function seyyidMahmudSuzani(Sh) {
     { yol: [W(-1.4, 4.4, 0.3), W(-1.6, 3.7, 0.1)], bak: W(-2.4, -0.8, -0.9), ad: "Camlı küçük yapı", yazi: "Moloz taş duvarların arasındaki camlardan içeride iki alçak taş kabir seçilir. Üstünü beyaz levhalı basık bir çatı örter. Fotoğraf hangi kabrin kime ait olduğunu göstermez; bu yüzden ad yazılmadı." },
     { yol: [W(-10.0, 0.6, -0.4), W(-8.3, -1.3, 0.35)], bak: W(-6.0, -6.6, 1.75), ad: "Eyvanlı kümbet", yazi: "Kesme taştan geniş bir kemer, içerideki kapı ile demirli pencereyi örter. Alınlık tuğladır; saçağı koyu ahşaptandır. Arkada sekiz köşeli kasnak ile kiremit külah yükselir. Kapı kapalı göründüğünden içi çizilmedi." }
   ];
-  o.insan = () => []; duvarSil(Sh, (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a + 5, b + 6) < 13; }); takimla(Sh, "sq", o, R.mermer, R.kesme, 4430); const { r, T_: K } = o, { Y, pano, yanlar } = K, cub = (ad, p, q, k, c, n = 6) => cubuk(Sh, "sq" + ad, p, q, k * O, c, n), U4 = (k = 0) => (u, h) => [(u * O) / 4 + k, (h * O) / 4 + k * 0.7];
+  o.insan = () => []; duvarSil(Sh, (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a + 5, b + 6) < 13; }); takimla(Sh, "sq", o, R.mermer, R.kesme, 4430); const { r, T_: K } = o, { Y, pano: duzPano, yanlar } = K, pano = tasliPano(K, duzPano, { sqMoloz: { D: MOLOZ, kabarik: 0.05, golge: 1, us: 9 }, sqMermer: { D: MERMER, boy: [0.004, 0.04], pah: 0.022 }, sqTrav: { D: TRAV, boy: [0.003, 0.034], pah: 0.02 } }), cub = (ad, p, q, k, c, n = 6) => cubuk(Sh, "sq" + ad, p, q, k * O, c, n), U4 = (k = 0) => (u, h) => [(u * O) / 4 + k, (h * O) / 4 + k * 0.7];
   const N = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), t = [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; return [(u, h, d = 0) => W(p[0] + t[0] * u - t[1] * d, p[1] + t[1] * u + t[0] * d, h), l]; };
   // Alaturka kiremit yüzey: f(s, t) noktayı verir (s saçak boyunca, t saçaktan yukarı)
   const kiremit = (f, LS, LT, nrm) => { const nk = Math.max(3, Math.round(LS / 0.17)), nt = Math.max(3, Math.round(LT / 0.27)), y = Y("DuzB"), sg = cep ? 4 : 6; for (let j = 0; j < nt; j++) for (let i = 0; i < nk; i++) { const c = kar(R.kiremit[(r() * 5) | 0], 0.82 + 0.3 * r()), P0 = (q, t) => { const s = (i + q) / nk, h = 0.012 + 0.05 * Math.abs(Math.sin(q * PI)) ** 0.8 * (q < 0.5 || 1 ? 1 : 1), p = f(s, (j + t) / nt), k = h + (1 - t) * 0.022; return [p[0] + nrm[0] * k, p[1] + nrm[1] * k, p[2] + nrm[2] * k]; }; for (let m = 0; m < sg; m++) { const q0 = m / sg, q1 = (m + 1) / sg, kk = 0.72 + 0.34 * Math.sin(((m + 0.5) / sg) * PI); y.dort(W(...P0(q0, 0)), W(...P0(q1, 0)), W(...P0(q1, 1)), W(...P0(q0, 1)), uv, kar(c, kk)); } } };

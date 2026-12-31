@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { renk, B } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
+import { tasDal } from "./bulut-d-tas32.js";
 import { yum, kemerN } from "./bursa-ortak.js";
 import { tasDuvar, profil, duzM, ag, ot } from "./uc-kumbetler-orgu.js";
 import { goz, kusakYol } from "./hudavend-hatun-oyma.js";
@@ -28,7 +29,7 @@ export function melikeAdile(S) {
     A, C, g, P, W, ab, serbest, T: P, merkez: C, yari: 12, on: n, tepe: A.KH + A.TEP, vakit: "ogle", duz: [15, 34], hedefKay: [0, 0], dolu: [KN(A.KB)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 9,
     alan: [["cim", Q(-24, 24, -24, 24)], ["kaldirimZ", Q(-5, A.KB + 0.7, 8.6, 12)], ["kaldirimZ", Q(-1.4, 1.4, 12, 25)]],
     agac: [["cinar", C[0] + 8, C[1] - 33, 0.8], ["cinar", C[0] - 32, C[1] - 12, 0.75]],
-    bakis: { u: [Math.sin(AZ0 - 0.4), Math.cos(AZ0 - 0.4)], e: 0.08, d: 25 }, yuru: [...P(3, 19), ...P(1.2, 8.6)], icMalzeme: () => maMalzeme(S.cep)
+    bakis: { u: [Math.sin(AZ0 - 0.4), Math.cos(AZ0 - 0.4)], e: 0.05, d: 21.5 }, yuru: [...P(3, 19), ...P(1.2, 8.6)], icMalzeme: () => maMalzeme(S.cep)
   };
   o.ziyaret = () => [
     { yol: [W(8.5, 20, 1.6), W(6, 16.5, 1.45)], bak: W(0, 1, 5.6), ad: "Çifte Kümbet", yazi: "Kümbette Selçuklu Sultanı I. Alâeddin Keykubad'ın eşi Melike Adile Hatun adına yapılmış mezar anıtını görüyorsunuz. Yapı 1247'de, kızları tarafından yaptırıldı. Yanındaki ikinci kümbet günümüze ulaşmadı." },
@@ -61,7 +62,7 @@ export function melikeAdile(S) {
   /* ================= Gövde ================= */
   function govde() {
     const ton = (k, u, h) => (1 - 0.16 * Math.exp(-h / 0.4)) * (1 - 0.1 * yum(5.6, 7.2, h)) * (0.97 + 0.04 * Math.sin(u * 1.9 + k * 2.3) * Math.sin(h * 1.1 + k)) * (1 - 0.12 * Math.max(0, Math.sin(u * 5 + k)) * yum(3, 6, h)), H = [0, 0.43, ...sirala(0.43, 7.05, 0.44).slice(1)];
-    const dv = (k, M, d, h0, h1, W1, delik) => tasDuvar(Y("Tas"), (u, h, z = 0) => M(u, h, z + d), H.filter((h) => h >= h0 - 0.01 && h <= h1 + 0.45), () => [-W1, W1], { r, en: [0.5, 1.05], g: 0.004, dd: 0.004, derz: R.derz, delik, kal: () => (r() - 0.5) * 0.008, renk: (j, z, u, h) => { const y = k === 3 && h > 0.45 && h < 2.35 + 0.25 * Math.sin(u * 5) && u < 1.25; return kar(y ? sec(R.yama, z) : sec(R.tas, z), (0.965 + z() * 0.06) * ton(k, u, h)); } });
+    const dv = (k, M, d, h0, h1, W1, delik) => tasDuvar(Y("Tas"), (u, h, z = 0) => M(u, h, z + d), H.filter((h) => h >= h0 - 0.01 && h <= h1 + 0.45), () => [-W1, W1], { r, en: [0.5, 1.05], g: 0.006, dd: 0.012, derz: kar(R.derz, 0.8), delik, kal: () => (r() - 0.35) * 0.026 * (r() < 0.12 ? 1.8 : 1), renk: (j, z, u, h) => { const y = k === 3 && h > 0.45 && h < 2.35 + 0.25 * Math.sin(u * 5) && u < 1.25; return kar(y ? sec(R.yama, z) : sec(R.tas, z), (0.965 + z() * 0.06) * ton(k, u, h)); } });
     for (let k = 0; k < 8; k++) {
       const M = YZ(k); if (k === 0) { dv(k, M, 0, 0, 7.05, s2, [{ u0: -1.93, u1: 1.93, alt: -1, ust: () => 7.04 }]); }
       else {
@@ -70,7 +71,7 @@ export function melikeAdile(S) {
         const mk = (u, h, z = 0) => M(u, h, z + D1); kemer(mk, 0, 1.5, 1.53, 4.6, 0.215, { d: 0.004, K: R.tas.map((c) => kar(c, 0.93)), ad: "Tas", a: 0.62 }); if (pn) pencere(M);
       }
       // saçağın altındaki kuşak
-      kusakYol(Y("Kusak"), M, [[-s2, 7.05], [s2, 7.05]], 0.45, 0.006, 0, 1, (u) => kar(sec(R.tas), 0.98), { s0: k * 0.7 }); let u = -s2; while (u < s2) { u += 0.8 + r() * 0.5; if (u < s2 - 0.3) kutu("maKara", M, u, 7.05, 0.009, 0.45, 0, 0.0085); }
+      kusakYol(Y("Kusak"), M, [[-s2, 7.05], [s2, 7.05]], 0.45, 0.006, 0, 1, (u) => kar(sec(R.tas), 0.98), { s0: k * 0.7 }); if (!cep || k < 2 || k === 7) for (let i = 0, m = 10; i < m; i++) { const e = i % 2 ? 1 : -1; tasDal(S, "maDuz", M, -s2 + 0.12 + ((i + 0.1) * 2 * s2) / m, 7.275 - e * 0.13, 1.2 - e * 0.5, 0.44, e, 0.05, kar(sec(R.tas), 1.02), { e: 0.018, tur: 1.1, yap: 3 }); } let u = -s2; while (u < s2) { u += 0.8 + r() * 0.5; if (u < s2 - 0.3) kutu("maKara", M, u, 7.05, 0.009, 0.45, 0, 0.0085); }
     }
   }
   // Dar sivri yarık; çevresinde oyulmuş, köşesi dişli dikdörtgen alan
@@ -82,6 +83,8 @@ export function melikeAdile(S) {
   function sutunceler() {
     const N = cep ? 16 : 26; for (let k = 0; k < 8; k++) { const q = AZ0 + PI / 8 + (k * PI) / 4, e = A.AP / Math.cos(PI / 8) - 0.035, c = [C[0] + Math.sin(q) * e, C[1] + Math.cos(q) * e], Z = (f, w, h) => [c[0] + Math.sin(q + f) * w, c[1] + Math.cos(q + f) * w, g + h], R0 = 0.108, F = (i) => -2.2 + (4.4 * i) / N;
       const boy = 6.12 - 0.17, m = 12; ag(Y("Serit"), (i, j) => Z(F(i), R0, 0.17 + (boy * j) / m), N, m, (i, j) => kar(R.oyma, 0.92 + 0.08 * Math.sin(j * 1.7 + k)), (i, j) => [(SR.gecme + 0.012 + 0.976 * (i / N)) / KS, k * 0.31 + (j / m) * (boy / (4 * 0.36))]);
+      // geçme kabartması: iki kolun birbirini aştığı örgü
+      if (!cep || k === 0 || k === 7) for (const e of [0, 1, 2, 3]) { const L = [], q2 = cep ? 34 : 68, tm = 0.34; for (let i = 0; i <= q2; i++) { const z = (boy * i) / q2, f0 = ((z / tm) * PI * 2 + (e >> 1) * PI) * (e % 2 ? -1 : 1), f = Math.asin(Math.sin(f0)) * 1.12; L.push(Z(f, R0 + 0.006 + 0.007 * Math.cos(f0 * 2 + (e % 2) * PI), 0.17 + z)); } for (let i = 0; i < q2; i++) cubuk(S, "maDuz", L[i], L[i + 1], 0.0125, kar(R.oyma, 1.04), cep ? 3 : 4); }
       const tr = (L, c2, dl = 0) => ag(Y("Duz"), (i, j) => { const f = F(i); return Z(f, L[j][0] * (1 + dl * (L[j][2] || 0) * Math.abs(Math.cos(f * 5))), L[j][1]); }, N * (dl ? 2 : 1) > N ? N : N, L.length - 1, c2); tr([[0.15, 0], [0.15, 0.05], [0.125, 0.06], [0.14, 0.09], [0.125, 0.125], [0.115, 0.13], [0.118, 0.17], [0.108, 0.175]], R.tas[3]); tr([[0.108, 6.1], [0.128, 6.12], [0.128, 6.16], [0.112, 6.17], [0.112, 6.23]], R.tas[4]);
       // yaprak dilimli başlık
       const n2 = cep ? 40 : 88, BL = [[0.112, 6.22, 0], [0.122, 6.27, 0.12], [0.145, 6.34, 0.2], [0.172, 6.41, 0.24], [0.178, 6.46, 0.22], [0.16, 6.495, 0.16], [0.06, 6.5, 0]]; ag(Y("Duz"), (i, j) => { const f = -2.4 + (4.8 * i) / n2, d = Math.abs(Math.sin(f * 5)); return Z(f, BL[j][0] * (1 + BL[j][2] * (d ** 0.6 - 0.5)), BL[j][1] + (j > 3 && j < 6 ? 0.012 * d : 0)); }, n2, BL.length - 1, (i, j) => { const f = -2.4 + (4.8 * i) / n2; return kar(R.baslik, 0.55 + 0.75 * Math.abs(Math.sin(f * 5)) ** 0.7); }); }
