@@ -1,6 +1,7 @@
 // AKŞEMSEDDİN TÜRBESİ (Göynük, Gazi Süleyman Paşa Camii avlusu)
 // Dayanak: OpenStreetMap'teki cami sınırı ve minare, Wikimedia Commons'taki serbest fotoğraflar (dış, iç, tavan) ile onların çekim konumları.
 // Yerel eksen: P(a,b) a kapının baktığı yön (kuzeydoğu), b kapıya bakanın sağı. Ölçüler fotoğraf oranından kestirildi.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import * as THREE from "three";
 import { doku, rasgele, tuval } from "./dokular.js";
 import { isle, unutulacak } from "./foto.js";
@@ -36,7 +37,7 @@ export function aksemseddin(S) {
   o.ziyaret = () => [
     { yol: [W(P(17, 3), 2.8), W(P(12.6, -1), 1.75)], bak: W(P(0, 0.4), 3.6), ad: "Avluya giriş", yazi: "Türbe, Göynük'te Gazi Süleyman Paşa Camii'nin avlusundadır. Çevresinde yüksek çamlar ve eski mezar taşları vardır." },
     { yol: [W(P(11, 5), 1.75), W(P(8.4, 5.6), 1.75)], bak: W(P(0.5, 0.6), 3.4), ad: "Altıgen türbe", yazi: "1464'te kesme taştan yapıldı. Altı kenarlıdır; üst pencerelerinde beyaz alçı kafesler görülür." },
-    { yol: [W(P(8, 0), 1.72), W(P(4.4, 0), 1.7), W(P(2.75, 0.05), 1.66)], bak: W(TR(0.5, 0.4), 1), ad: "Huzura giriş", yazi: "Akşemseddin Hazretleri, Fatih Sultan Mehmed'in hocasıdır. Hacı Bayrâm-ı Velî'nin yanında yetişti." },
+    { yol: [W(P(8, 0), 1.72), W(P(4.4, 0), 1.7), W(P(3.5, 0.02), 1.7)], bak: W(TR(0.5, 0.25), 0.95), ad: "Huzura giriş", yazi: "Akşemseddin Hazretleri, Fatih Sultan Mehmed'in hocasıdır. Hacı Bayrâm-ı Velî'nin yanında yetişti." },
     { yol: [W(TR(-1.95, 1.4), 1.64), W(TR(-1.75, 0.6), 1.62)], bak: W(TR(0.4, 1.25), 0.95), ad: "Akşemseddin", yazi: "Koyu örtülü, ayrı duran sanduka onundur. 1459'da Göynük'te vefat etti. Fetih günlerinde Eyüp Sultan'ın kabrinin yerini gösterdiği anlatılır." },
     { yol: [W(TR(-2.05, 0.25), 1.62), W(TR(-1.95, -0.1), 1.62)], bak: W(TR(0.6, -1.6), 0.9), ad: "Yanındaki sandukalar", yazi: "Bordo örtülü iki sanduka yan yanadır; öndekinin levhasında oğlu Emrullah Çelebi'nin adı yazar." },
     { yol: [W(TR(0.6, 0.25), 1.64), W(TR(1.45, 0.2), 1.62)], bak: W(TR(3.2, 0), 1.25), ad: "Asâsı", yazi: "Camlı ahşap dolapta Akşemseddin Hazretleri'nin asâsı korunur." },
@@ -163,10 +164,10 @@ function ic(S, o) {
 function canli(o, S, K, sahne) {
   const M = akMalzeme(), g = o.G, C = o.merkez, isik = new THREE.SpotLight("#fff3e2", 0, 14, 1.25, 0.85, 1.5); isik.position.set(C[0] + 0.3, g + 6.2, -C[1] + 0.3); isik.target.position.set(C[0], g, -C[1]); isik.castShadow = true; isik.shadow.mapSize.set(1024, 1024); isik.shadow.camera.near = 0.6; isik.shadow.camera.far = 9; isik.shadow.bias = -0.0015; isik.shadow.normalBias = 0.02; isik.shadow.radius = 4; K.add(isik, isik.target);
   const L = [["#fff1df", C, 4.1, 11], ["#e8f1ff", o.TR(-1.6, 0), 2.6, 4]].map(([r, c, h, k]) => { const l = new THREE.PointLight(r, 0, 12, 1.4); l.position.set(c[0], g + h, -c[1]); l.userData.k = k; K.add(l); return l; });
-  return {
+  return gunlu({
     isik, dolgu: L[0], icerde(x, y, h) { const [a, b] = o.ab(x, y); return h > g - 0.5 && h < g + 8 && (Math.hypot(a, b) < 3.35 || (Math.abs(b) < 0.56 && a > 0 && a < AP - 0.2)); },
-    zaman(z) { const e = z.gece > 0.7 ? 1.4 : z.gece > 0.1 ? 1.2 : 1; isik.userData.g = 20 * e; for (const l of L) l.userData.g = l.userData.k * e; M.icGunA.emissiveIntensity = z.gece > 0.7 ? 0.03 : 1.5; M.icDantel.emissiveIntensity = z.gece > 0.7 ? 0.02 : 0.18; },
-    yak(a) { isik.intensity = a ? isik.userData.g ?? 20 : 0; for (const l of L) l.intensity = a ? l.userData.g ?? l.userData.k : 0; },
+    zaman(z) { const e = z.gece > 0.7 ? 1.4 : z.gece > 0.1 ? 1.2 : 1; isik.userData.g = 14 * e; for (const l of L) l.userData.g = l.userData.k * e; M.icGunA.emissiveIntensity = z.gece > 0.7 ? 0.03 : 1.5; M.icDantel.emissiveIntensity = z.gece > 0.7 ? 0.02 : 0.18; },
+    yak(a) { isik.intensity = a ? isik.userData.g ?? 14 : 0; for (const l of L) l.intensity = a ? l.userData.g ?? l.userData.k : 0; },
     ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.15, 80, rt)), c = o.TR(-1.5, 0.2); kam.position.set(c[0], g + 2.7, -c[1]); sahne.s.add(kam); const Q = Object.entries(M).filter(([a, m]) => a.startsWith("ic") && m.isMaterial).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const q of Q) { q.envMap = p.texture; q.envMapIntensity = i ? 1.2 : 1; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
-  };
+  }, K, null, { sahne, cevre: 0.75 });
 }

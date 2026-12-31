@@ -1,4 +1,5 @@
 // Özdemiroğlu Osman Paşa Türbesi'nin içi: giriş odasındaki türbe kapısı, sekiz nişli sıralı taş oda, mermer sanduka. Dayanak: Dosseman'ın 2024 iç fotoğrafları (Commons).
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { renk, B } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
 import { icKubbe } from "./bursa-ortak.js";
@@ -57,5 +58,5 @@ export function ozIc(S, o) {
 }
 export function ozCanli(o, S, Z, sahne) {
   const M = dzMalzeme(S.cep), at = (a, b, h) => { const q = o.K(a, b); return [q[0], o.g + h, -q[1]]; };
-  return canliYap(S, Z, sahne, M, { at, spot: [1.1, 1.5, 4.7], hedef: [-0.3, -0.5, 0.6], guc: 26, isik: [["#ffdfae", [0, -0.3, 3.3], 9, 14], ["#ffc37a", [0.4, 2.0, 0.9], 2.4, 7], ["#f3f5ff", [0, 5.5, 3.3], 7, 9]], kam: [0.9, 1.5, 2.3], gun: ["icDzGun"], bas: [["icDzLamba", 1.6]], icerde(x, y, h) { if (h < o.g - 0.2 || h > o.g + 7.2) return false; const [a, b] = o.ab(x, y); return (Math.hypot(a, b) < 3.35 && Math.abs(b) < 3.3) || (Math.abs(a) < 1.75 && b > 3 && b < 7.5); } });
+  return gunlu(canliYap(S, Z, sahne, M, { at, spot: [1.1, 1.5, 4.7], hedef: [-0.3, -0.5, 0.6], guc: 9, isik: [["#f2e6d2", [0, -0.3, 3.3], 2.6, 14], ["#ffa03c", [1.12, -2.45, 0.42], 2.6, 4.5], ["#ffa03c", [-2.45, 1.12, 0.42], 2.6, 4.5], ["#ffa03c", [-2.45, -1.12, 0.42], 1.6, 4], ["#f3f5ff", [0, 5.5, 3.3], 5, 9]], kam: [0.9, 1.5, 2.3], gun: ["icDzGun"], bas: [["icDzLamba", 1.6]], icerde(x, y, h) { if (h < o.g - 0.2 || h > o.g + 7.2) return false; const [a, b] = o.ab(x, y); return (Math.hypot(a, b) < 3.35 && Math.abs(b) < 3.3) || (Math.abs(a) < 1.75 && b > 3 && b < 7.5); } }), Z, null, { sahne, cevre: 0.4 });
 }

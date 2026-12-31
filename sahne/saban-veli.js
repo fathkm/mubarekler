@@ -2,6 +2,7 @@
 // Dayanak: Wikimedia Commons'un serbest lisanslı fotoğrafları (dış 1, iç 1, müze konağı 3; kapı ve pencere aralığından çekilmiş ayrıntılar) ve OSM bina sınırları.
 // Ölçüler dış fotoğrafın bakış açısı OSM köşeleriyle çözülerek bulundu: alt gövde 3,8 m, kasnak 6,25 m, kubbe tepesi 10,8 m. Doğu ve güney cepheler hiçbir serbest fotoğrafta görünmüyor, sade tutuldu.
 // Yerel eksen T(a, b): başlangıç türbenin ortası, a doğuya, b kuzeye, metre.
+import { icIsik } from "./bulut-k-isik.js";
 import * as THREE from "three";
 import { renk, B, uz, ccw, icinde } from "./yapi.js";
 import { doku, rasgele } from "./dokular.js";
@@ -37,7 +38,7 @@ export function sabanVeli(S) {
     sil: (b) => { const [x, y] = b.m; return (x > -50 && x < 7 && y > -11 && y < 43); },
     dolu: [dk(-Y, Y, -Y, Y), ccw(CAMI), ccw(KA), ccw(KB), ccw(ORTA), Array.from({ length: 8 }, (_, i) => [-14.2 + 2.6 * Math.cos(i * PI / 4), 21.4 + 2.6 * Math.sin(i * PI / 4)]), ...mez.map(([x, y]) => ccw([[x - 1.1, y - 0.5], [x + 1.1, y - 0.5], [x + 1.1, y + 0.5], [x - 1.1, y + 0.5]])), ccw([[-25.4, -7], [-24.6, -7], [-24.6, 7.4], [-25.4, 7.4]])],
     alan: [["andezitZ", ccw(AVLU)], ["cim", ccw([[-23, -9], [-23, -2], [-15.5, -2.2], [-15.5, -9]])], ["cim", dk(8.6, 14.6, -8.6, 20)], ["mezarlik", ccw(HAZ)], ["cim", ccw(SET)], ["tasZ", ccw([[-31, 5.4], [-25, 5.4], [-25, 14], [-31, 13]])], ["#a79c98", dk(-Y - 1.35, Y + 1.35, -Y - 1.35, Y + 1.35)], ...[-8.4, -13.8, -19].map((x) => ["#4e4a49", ccw([[x - 0.16, -2], [x + 0.16, -2], [x + 0.16, 20], [x - 0.16, 20]])]), ["#4e4a49", ccw([[-23, 8.5], [8, 9.2], [8, 9.55], [-23, 8.85]])]],
-    yama: { m: [-2, 4], y: 22 }, agac, bakis: { u: [-0.77, 0.64], e: 0.16, d: 18.5 }, yuru: [-15.5, 11, ...T(-Y - 2.4, SV.KAPI)], icMalzeme: sabanMalzeme, icCanli: (K, sahne) => sabanCanli(o, S, K, sahne)
+    yama: { m: [-2, 4], y: 22 }, agac, bakis: { u: [-0.77, 0.64], e: 0.16, d: 18.5 }, yuru: [-15.5, 11, ...T(-Y - 2.4, SV.KAPI)], icMalzeme: sabanMalzeme, icCanli: (K, sahne) => { const n = K.children.length, q = [...o.T(0, 0), g + 2]; return icIsik(sabanCanli(o, S, K, sahne), K, n, sabanMalzeme(), { orta: [q[0], q[2], -q[1]], cam: ["icSvIsik"], guc: 8, renk: "#eef1f4", noktaRenk: "#fbf0e0", spot: 0.35, nokta: 0.32, ortam: 0.5, taban: 0.055, ton: { icSvSiva: [0.74, 0.72, 0.7], icSvHali: [0.62, 0.66, 0.68], icSvSebeke: [0.45, 0.4, 0.36], icSvSal: [0.9, 0.86, 0.84], icSvOrtu: [0.9, 0.88, 0.86], icSvZikzak: [0.9, 0.88, 0.86] } }); }
   };
   const hm = (x, y, h = 1.75) => [x, y, S.h(x, y) + h];
   o.ziyaret = () => [

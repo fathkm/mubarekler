@@ -4,6 +4,7 @@
 // Kaynak içeride sanduka olmadığını söyler; fotoğrafta yeşil örtülü alçak bir sanduka görünür. Fotoğrafa uyuldu.
 // Tahminler: kapının yönü (kuzey alındı), duvar kalınlığı, revak, kapı, kasnak ve kubbe (fotoğrafı yok), içerinin üst bölümü ve kapı tarafı. Örtüdeki yazılar seçilemediği için boş.
 // Yerel eksen: kapı yüzünün ortası; u bakanın sağına, d bakana doğru, h iç zeminden. İçeride icN(v, q, h): v girenin sağı, q merkezden kapıya.
+import { derinle } from "./bulut-b34-ortak.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { hazireTas } from "./hazire-tas-ortak.js";
@@ -28,7 +29,7 @@ export function seyhHalili(S) {
     { yol: [icN(-0.1, 4.0, 1.6), icN(-0.12, 3.3, 1.6)], bak: icN(0.15, -0.6, 0.85), ad: "Sanduka", yazi: "Yeşil örtülü alçak bir sanduka beton bir kaidenin üstünde durur. Bir kaynak içeride sanduka olmadığını yazar; fotoğrafta ise görünmektedir. Örtünün yazıları seçilemediği için boş bırakıldı. Fâtiha burada okunur." },
     { yol: [icN(-1.6, 2.2, 1.6), icN(-1.7, 1.6, 1.6)], bak: icN(1.9, -1.9, 2.0), ad: "İç duvarlar", yazi: "Duvarlar kaba taş ve ince tuğla sıralarıyla örülüdür. Köşe yüzlerinde ahşap hatılların altında sığ birer niş kalmıştır. Duvarların üst bölümü ile kubbenin içi fotoğrafta olmadığı için yaklaşık çizildi." }
   ];
-  o.insan = () => []; takimla(S, "sh", o, R.tas, R.derz, 10005); const T = arac(S, o, "sh"), { r, pano, yanlar, kutu, tel } = T, HT = hazireTas(S, "sh", T, r), K = kabirB(S, "sh", W, T, HT), { M2, duzey, boru } = K, dz = "shDuz", dm = "shDuzM", wh = [1.13, 1.13, 1.05];
+  o.insan = () => []; takimla(S, "sh", o, R.tas, R.derz, 10005); derinle(o.T_, { L: R.tas, dz: R.derz }); const T = arac(S, o, "sh"), { r, pano, yanlar, kutu, tel } = T, HT = hazireTas(S, "sh", T, r), K = kabirB(S, "sh", W, T, HT), { M2, duzey, boru } = K, dz = "shDuz", dm = "shDuzM", wh = [1.13, 1.13, 1.05];
   // Dış yüz i: 0 kapı, artan i bakanın sağına (+u) döner
   const yuz = (i, A = AP) => { const f = (i * PI) / 4, nx = Math.sin(f), ny = Math.cos(f); return (u, h, z = 0) => W(nx * (A + z) + ny * u, -AP + ny * (A + z) - nx * u, h); };
   const kemer = (w, h0, hs, k, n = 12) => [[-w, h0], ...Array.from({ length: n + 1 }, (_, i) => { const f = PI - (i / n) * PI; return [Math.cos(f) * w, hs + Math.sin(f) * k]; }), [w, h0]];

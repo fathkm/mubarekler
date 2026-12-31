@@ -1,4 +1,5 @@
 // Sarı Saltuk Türbesi'nin içi: sekizgen beyaz oda, kubbe, köşe taşları, yeşil örtülü sanduka (2014 ve 2024 fotoğraflarına göre)
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import * as THREE from "three";
 import { renk, B } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -52,11 +53,11 @@ export function sdIc(S, o) {
 
 export function sdCanli(o, S, K, sahne) {
   const M = o.icMalzeme(), C = SD.C, P = (x, y, h) => [C[0] + x, o.G + h, -(C[1] + y)], isik = new THREE.SpotLight("#fbf3e4", 0, 12, 1.25, 0.9, 1.3); isik.position.set(...P(-0.9, 0.9, 4.7)); isik.target.position.set(...P(0, -0.1, 0)); isik.castShadow = true; isik.shadow.mapSize.set(1024, 1024); isik.shadow.camera.near = 0.2; isik.shadow.camera.far = 9; isik.shadow.bias = -0.0015; isik.shadow.normalBias = 0.02; isik.shadow.radius = 4; K.add(isik, isik.target);
-  const L = [["#fff2dc", -0.1, 0.55, 2.75, 4.2, 9], ["#f2f1ec", 0.4, -1.2, 4.3, 2.6, 8], ["#f4efe6", -2.0, -0.3, 2.3, 1.8, 6]].map(([c, x, y, h, k, m]) => { const l = new THREE.PointLight(c, 0, m, 1.35); l.position.set(...P(x, y, h)); l.userData.k = k; K.add(l); return l; });
-  return {
+  const L = [["#eef4f2", -0.1, 0.55, 2.75, 1.9, 9], ["#e4f0f0", 0.4, -1.2, 4.3, 1.2, 8], ["#f4efe6", -2.0, -0.3, 2.3, 1.0, 6]].map(([c, x, y, h, k, m]) => { const l = new THREE.PointLight(c, 0, m, 1.35); l.position.set(...P(x, y, h)); l.userData.k = k; K.add(l); return l; });
+  return gunlu({
     isik, dolgu: L[0], icerde(x, y, h) { const p = x - C[0], q = y - C[1], on = p * o.N[0] + q * o.N[1], yan = -p * o.N[1] + q * o.N[0]; return h < o.G + 5.9 && (Math.hypot(p, q) < 3.05 || (Math.abs(yan) < 0.55 && on > 2 && on < 3.4)); },
-    zaman(z) { const e = z.gece > 0.7 ? 0.8 : z.gece > 0.1 ? 0.92 : 1; isik.userData.g = 5.5 * e; for (const l of L) l.userData.g = l.userData.k * e; },
+    zaman(z) { const e = z.gece > 0.7 ? 0.8 : z.gece > 0.1 ? 0.92 : 1; isik.userData.g = 4.6 * e; for (const l of L) l.userData.g = l.userData.k * e; },
     yak(a) { isik.intensity = a ? isik.userData.g ?? 5 : 0; for (const l of L) l.intensity = a ? l.userData.g ?? l.userData.k : 0; },
     ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(128, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.12, 60, rt)); kam.position.set(...P(-1.9, 1.2, 2)); sahne.s.add(kam); const Q = Object.entries(M).filter(([a, m]) => a.startsWith("ic") && m.isMaterial).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const q of Q) { q.envMap = p.texture; q.envMapIntensity = i ? 0.55 : 0.8; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
-  };
+  }, K, null, { sahne, cevre: 0.34 });
 }

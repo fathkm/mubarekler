@@ -1,6 +1,7 @@
 // KARAMANOĞLU İBRAHİM BEY KÜMBETİ VE İMARETİ (Karaman, 1432): kare gövdeli, sekizgen kasnaklı, taş külahlı kümbet; çifte merdivenli oymalı taçkapı; bitişiğinde imaret ve firuze çinili kalın minare.
 // Dayanak: Commons'taki on iki Dosseman fotoğrafı (CC BY-SA 4.0), OSM'deki imaret sınırı ve minare noktası. Kümbetin kare ölçüsü (7,4 m) ve bütün yükseklikler fotoğraf oranlarından tahmindir. İçinin serbest fotoğrafı yoktur, içi modellenmedi.
 // Yerel eksen K(a, b): a imaretin kısa kenarı boyunca doğuya, b uzun kenarı boyunca kuzeye; (0,0) kümbetin ortası. Yer ham harita koordinatına bağlıdır, kay değişse de imaretle birlikte durur.
+import { derinle } from "./bulut-b34-ortak.js";
 import { yum } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { rasgele } from "./dokular.js";
@@ -38,7 +39,7 @@ export function karamanogluIbrahim(S) {
     { yol: [W(-9, -8, 2.6), W(-6.6, -8.8, 2.3)], bak: W(-0.4, -1.2, 4.2), ad: "İbrahim Bey'in kabri", yazi: "Kümbetin içinde üç sanduka vardır. Ortadaki İbrahim Bey'e, yanlarındaki ikisi oğulları Kasım ve Alâeddin beylere aittir. Ziyaret dışarıda biter; burada sessizce Fâtiha okunur." }
   ];
   o.insan = () => [[...P(-2.6, 7.6), g, P(0, 4), "bagli", "amca"], [...P(12.2, 25), g, P(14.4, 21), "bagli", "ceketli"], [...P(21.5, 25.4), g, P(16, 21), "bagli", "genc"]];
-  const Tk = takim(S, "ki", { r, L: R.tas, dz: R.derz }), { Y, sec, pano, yanlar, kutu, izgara } = Tk;
+  const Tk = derinle(takim(S, "ki", { r, L: R.tas, dz: R.derz }), { L: R.tas, dz: R.derz }), { Y, sec, pano, yanlar, kutu, izgara } = Tk;
   let kz = [1, 1, 1]; const KZ = [1.75, 1.68, 1.55], kc = (c, k = 1) => c.map((v, i) => v * kz[i] * k), tk = (k = 1) => kc(sec(R.tas), k * (1.18 + r() * 0.08)), dl = (u, h) => { const s = Math.sin(u * 0.9 + h * 0.5) * Math.sin(h * 1.1 - u * 0.4); return (1 + 0.02 * s) * (1 - 0.16 * Math.exp(-Math.max(0, h) / 0.45)); };
   const org = (M, H, U, delik = [], k = 1) => tasDuvar(Y("Tas"), M, H, U, { r, en: cep ? [0.7, 1.2] : [0.45, 1.0], g: 0.006, gu: 0.006, dd: 0.026, kal: () => (r() - 0.5) * 0.022, derz: kc(R.derz), delik, kal: () => (r() - 0.5) * 0.009, renk: (j, z, u, h) => kc(z() < 0.12 ? sec(R.acik, z) : sec(R.tas, z), k * (1.2 + z() * 0.08) * dl(u, h)) }), dy = (h0, h1) => sirala(h0, h1, cep ? 0.46 : 0.31);
   const dk = (u, h, w, b) => ({ u0: u - w / 2, u1: u + w / 2, alt: h, ust: () => h + b });

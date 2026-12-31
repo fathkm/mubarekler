@@ -38,7 +38,7 @@ export function ahmedGaziBecin(S, odak) {
     { yol: [w(0, -1.5, 1.8), w(0, 2.6, 1.8), w(-2.2, 4.4, 1.8)], bak: w(5, 12.5, 2.3), ad: "Avlu", yazi: "Girişten dikdörtgen bir avluya çıkılır. Avlunun çevresinde beşik tonozlu on oda bulunur. Önlerinde revak yoktur." },
     { yol: [w(-3.6, 9.4, 1.8), w(-4.7, 9.6, 1.8)], bak: w(-11.4, 9.55, 1.45), ad: "Öğrenci odası", yazi: "Odaların üstü taş beşik tonozla örtülüdür. Ortalama bir oda böyle bir kapı ve dar bir pencereyle ışık alırdı. Odanın içini gösteren serbest bir fotoğraf bulamadığımız için içeri girilmez; kapıdan görünen bölüm tarife göre yapıldı." },
     { yol: [w(-2, 8.6, 1.85), w(0, 7.0, 1.85)], bak: w(0, 14.3, 3.9), ad: "Türbe eyvanı", yazi: "Medresenin dershanesi olması gereken kubbeli büyük eyvan türbeye çevrilmiştir. Kemerin iki yanındaki mermer levhalarda asıl yapıda sancak tutan iki aslan kabartması vardır. Modelde bu levhalar düz bırakıldı." },
-    { yol: [w(0.6, 13.2, 2.1), w(0.9, 15.4, 2.3), w(1.1, 16.3, 2.3)], bak: w(-0.3, 19.6, 1.1), ad: "İki kabir", yazi: "Yazılı baş ve ayak taşlarından biri Ahmed Gazi'nin 1391 yılının Temmuz ayında vefat ettiğini bildirir. Öteki kabrin kime ait olduğu kesin bilinmez. Halk burayı Beçin Dedesi adıyla ziyaret eder. İç duvarlar, fotoğraflardaki kireç badanalı hâliyle çizildi." },
+    { yol: [w(0.4, 11.4, 1.95), w(0.6, 13.6, 2.2)], bak: w(-0.1, 20, 3.1), ad: "İki kabir", yazi: "Yazılı baş ve ayak taşlarından biri Ahmed Gazi'nin 1391 yılının Temmuz ayında vefat ettiğini bildirir. Öteki kabrin kime ait olduğu kesin bilinmez. Halk burayı Beçin Dedesi adıyla ziyaret eder. İç duvarlar, fotoğraflardaki kireç badanalı hâliyle çizildi." },
     { yol: [w(2.4, 16.4, 2.2)], bak: w(-0.9, 20.2, 8.4), ad: "Kubbe", yazi: "Kare mekândan kubbeye köşelerdeki pandantiflerle geçilir. Kubbenin eteği taş, göbeği tuğla örgüdür." },
     { yol: [w(1.6, 15, 2.3), w(0, 11, 1.9), w(0, 2.6, 1.85), w(0, -3.4, 1.8), w(14.2, -3, 1.7), w(24, -2.5, 1.65)], bak: w(9, 13, 2.6), ad: "Doğu yanı", yazi: "Medresenin doğusunda büyük bir havuz, duvarın ucunda sivri kemerli bir çeşme nişi vardır. Arkada Milas ovası uzanır." }
   ];
@@ -155,7 +155,7 @@ export function ahmedGaziBecin(S, odak) {
 
   /* ---------- Türbenin içi: kare mekân, pandantif, taş etekli tuğla göbekli kubbe ---------- */
   function turbeIc() {
-    const BAD = { alt: ["#f1e5cc", "#f0e4ca", "#f2e7cf", "#efe2c7"].map(renk), ust: ["#e2d2ac", "#e0cfa8", "#e4d5b1", "#ddcca4", "#e1d0aa"].map(renk), pem: ["#dcc3a6", "#d7bc9d", "#dfc8ad"].map(renk), cip: ["#b09a80", "#a48e75", "#b9a48a"].map(renk) };
+    const BAD = { alt: ["#cab997", "#cab995", "#cbbb99", "#c9b793"].map(renk), ust: ["#cabd9f", "#c6b999", "#d0c4a7", "#bfb294", "#cdc0a2"].map(renk), pem: ["#c4b392", "#c9b89a", "#c2b194"].map(renk), cip: ["#b3a285", "#ab9a7d", "#b9a88b"].map(renk) };
     const kabuk = (u, h, e) => 0.5 + 0.28 * Math.sin(u * 2.3 + h * 1.7 + e) + 0.22 * Math.sin(u * 5.1 - h * 3.3 + e * 2.1); // badananın döküldüğü yerler kümelenir
     const A = Z.AI, bC = 19.15, hs = 3.8, pal = [...R.yeni, ...R.eski, ...R.pembe], C = K(0, bC), kos = [[-A, -A], [A, -A], [A, A], [-A, A]], W = 2.86, FO = sivF(W, 3.5, 2.95), to = (h) => 0.8 - 0.012 * h, dz0 = kar(BAD.ust[3], 0.8), KW = 3.08;
     kos.forEach((p, i) => { const q = kos[(i + 1) % 4], M = DZ([q[0], bC + q[1]], [p[0], bC + p[1]]), gn = i === 0, kz = i === 2, H = P.sirala([Z.F, hs, hs + A * 0.985]), yar = (h) => (h < hs ? A : Math.sqrt(Math.max(0.01, A * A - (h - hs) ** 2)));

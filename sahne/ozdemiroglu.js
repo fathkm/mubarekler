@@ -44,7 +44,7 @@ export function ozdemiroglu(S) {
     { yol: [w(-1.2, -7.4, 1.75)], bak: w(-0.4, -3.7, 2.5), ad: "Siyah ve beyaz taş", yazi: "Duvarlar siyah bazalt ile açık renkli taşın sırayla dizilmesiyle örülmüştür. Her yüzde sivri kemerli bir niş, içinde demir parmaklıklı bir pencere vardır." },
     { yol: [w(-5.6, -4.5, 1.9), w(-6.6, 4.6, 1.8), w(-3.4, 9.8, 1.75), w(0, 10.6, 1.72)], bak: w(0, B1, 2.2), ad: "Giriş", yazi: "Kapı kuzeydeki bazalt odaya açılır. Kapının kemerinde siyah ve beyaz taşlar art arda dizilidir." },
     { yol: [w(0, 8.4, 1.75), w(0, 6.75, 1.72)], bak: w(0, 3.75, 2.35), ad: "Türbe kapısı ve kitabe", yazi: "Türbe kapısının üstünde 1585 yılını veren mermer kitabe yer alır. Yazısını fotoğraflardan harf harf doğrulayamadığımız için modelde yerine bezeme kondu." },
-    { yol: [w(0, 5.2, 1.75), wt(0, 3.2, 1.62), wt(1.75, 1.85, 1.72)], bak: wt(-0.55, -0.5, 1.2), ad: "Kabrin başında", yazi: "Kabir, mermer bloklardan yapılmış yüksek bir sandukadır. Baş taşında dilimli bir sarık vardır. Burada sessizce Fâtiha okunur." },
+    { yol: [w(0, 5.2, 1.75), wt(0, 3.2, 1.62), wt(1.95, 2.0, 1.72)], bak: wt(-0.75, -0.55, 1.4), ad: "Kabrin başında", yazi: "Kabir, mermer bloklardan yapılmış yüksek bir sandukadır. Baş taşında dilimli bir sarık vardır. Burada sessizce Fâtiha okunur." },
     { yol: [wt(0.6, 2.2, 1.66), wt(-1.6, 1.85, 1.66)], bak: wt(0.9, -1.8, 2.3), ad: "Sekiz nişli oda", yazi: "İçeride sekiz duvarın her birinde derin bir niş bulunur. Pencerelerin geçme desenli ahşap kepenkleri vardır." }
   ];
   o.insan = () => [[...K(0.9, 2.1), g + KT, K(0, -0.3), "dua", "amca"], [...K(3.2, -6.5), g, K(1, -2), "bagli", cep ? "ceketli" : "genc"]];

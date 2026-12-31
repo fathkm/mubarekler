@@ -67,5 +67,5 @@ export function tcIc(S, o) {
 }
 export function tcCanli(o, S, Kk, sahne) {
   const M = tcMalzeme(), at = (a, b, h) => { const q = o.K(a, b); return [q[0], o.g + YZ + h, -q[1]]; };
-  return canliYap(S, Kk, sahne, M, { at, spot: [2.2, -15.7, 4.0], hedef: [2.9, -17.6, 0.8], guc: 16, isik: [["#ffe2b8", [3.0, -17.3, 2.9], 3.6, 9], ["#ffe6b4", [2.7, -19.35, 2.3], 1.5, 5], ["#fff0dc", [1.3, -15.6, 2.4], 2.4, 7], ["#f2f6ea", [6.8, -17.2, 2.6], 5, 5]], gun: ["icGun"], bas: [["icAlev", 1.6]], kam: [2.4, -15.6, 1.6], icerde: (x, y, h) => { if (h < o.g - 0.4 || h > o.g + 6.5) return false; const [a, b] = o.ab(x, y); return (a > OD.a0 && a < OD.a1 && b > OD.b0 && b < OD.b1) || (Math.abs(b - KP.b) < 0.5 && a > 0.2 && a <= OD.a0); } });
+  return canliYap(S, Kk, sahne, M, { at, spot: [2.2, -15.7, 4.0], hedef: [2.9, -17.6, 0.8], guc: 7.5, isik: [["#ffe6c4", [3.0, -17.3, 2.9], 1.9, 9], ["#ffe2a8", [2.7, -19.35, 2.3], 1.5, 5], ["#f4f1ea", [1.3, -15.6, 2.4], 1.2, 7], ["#f2f6ea", [6.8, -17.2, 2.6], 5, 5]], gun: ["icGun"], bas: [["icAlev", 1.6]], kam: [2.4, -15.6, 1.6], icerde: (x, y, h) => { if (h < o.g - 0.4 || h > o.g + 6.5) return false; const [a, b] = o.ab(x, y); return (a > OD.a0 && a < OD.a1 && b > OD.b0 && b < OD.b1) || (Math.abs(b - KP.b) < 0.5 && a > 0.2 && a <= OD.a0); } });
 }

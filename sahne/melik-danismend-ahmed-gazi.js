@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki iki serbest fotoğraf (türbenin içi; hazire). İçerinin kamerası çözüldü: oda 5,8 m kare, duvarlarıyla harita izine oturuyor.
 // Binanın dıştan fotoğrafı bulunamadı: dış yüzler, giriş bölümü, kubbenin dışı ve hazirenin binaya göre yeri tahmindir. Duvardaki hattın yalnız kesin okunan sonu ("وهو العزيز الحكيم") yazıldı; öncesi çiçekli zemin olarak bırakıldı.
 // Dış eksen (M): güney yüzü d = +3,55, u doğuya. İç eksen (I2): parmaklığın ön köşesi (0, 0), u doğuya, d güneye. Hazire ekseni (H2): bakan batıdadır, derinlik −d.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { rasgele, doku, tuval } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { takim } from "./tahir-zuhre-orgu.js";
@@ -40,7 +41,7 @@ export function melikDanismend(S) {
   const yer = (x, y, h) => { const e = Math.max(0, Math.hypot(x - 5, y + 1) - 14), q = Math.min(1, e / 9), z = g - 0.05; return z + (h - z) * q * q * (3 - 2 * q); };
   const o = {
     C: Q(0.8, 0), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0.8, 0.5), yari: 5.5, on: yonV(AZ - 14), tepe: 7.9, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), icKat: g + FI, icMerkez: I2.q(UC, DC),
-    icCanli: (K, s) => canliK(S, K, s, malz(cep), I2, { spot: [UC, DC + 1.2, 3.2], hedef: [0.6, -1.4, 1.4], guc: 6, isik: [["#fff3de", [UC, DC - 0.1, 2.35], 5.4, 9], ["#fff6ea", [-1.6, 1.4, 2.1], 1.6, 6], ["#dfe9f5", [2.2, -2.9, 1.1], 0.9, 3.5]], kam: [-1.84, 1.23, 1.5], icerde: (u, d, h) => u > IW && u < IE && d > IN && d < IS && h > -0.3 && h < 7 }), yama: { m: Q(3, 0), y: 22 }, yayDar: [-6, 7], yer,
+    icCanli: (K, s) => gunlu(canliK(S, K, s, malz(cep), I2, { spot: [UC, DC + 1.2, 3.2], hedef: [0.6, -1.4, 1.4], guc: 6, isik: [["#fff3de", [UC, DC - 0.1, 2.35], 4.4, 9], ["#fff6ea", [-1.6, 1.4, 2.1], 0.8, 6], ["#dfe9f5", [2.2, -2.9, 1.1], 0.9, 3.5]], kam: [-1.84, 1.23, 1.5], icerde: (u, d, h) => u > IW && u < IE && d > IN && d < IS && h > -0.3 && h < 7 }), K, null, { sahne: s, cevre: 0.5 }), yama: { m: Q(3, 0), y: 22 }, yayDar: [-6, 7], yer,
     serbest: (x, y) => { const [a, b] = it(x, y); if (a > IW + 0.15 && a < IE - 0.15 && b > IN + 0.15 && b < IS - 0.15) return !(a > -0.22 && a < PA + 0.2 && b > -PB - 0.2 && b < 0.22); const [u, d] = ters(x, y); if (a <= IW + 0.15 && a > IW - 0.9 && b > KD[0] + 0.15 && b < KD[1] - 0.15) return true; if (u > -4.0 && u < -2.5 && Math.abs(d) < 2.7) return true; if (u > DK[0] + 0.15 && u < DK[1] - 0.15 && d >= 2.7 && d < V + 0.3) return true; if (Math.abs(u) < U + 0.3 && Math.abs(d) < V + 0.3) return false; const [p, q] = ht(x, y); if (q < -3.4 && q > -16 && Math.abs(p) < 7) return false; return undefined; },
     dolu: [[Q(-U, -V), Q(U, -V), Q(U, V), Q(-U, V)]], alan: [["cim", [Q(-12, -12), Q(24, -12), Q(24, 14), Q(-12, 14)]]], agac: [["cam", ...H2.q(-6.8, -12.5), 1.49, "karacam"], ["cam", ...H2.q(-3.2, -13.5), 1.43, "karacam"], ["cam", ...H2.q(0.4, -14), 1.56, "karacam"], ["cam", ...H2.q(4.2, -17), 1.43, "karacam"], ["cam", ...H2.q(7.5, -18), 1.49, "karacam"], ["cam", ...H2.q(-9, -9), 1.37, "karacam"], ["cam", ...Q(-9, -7), 1.30, "karacam"], ["cam", ...Q(-3, -9.5), 1.43, "karacam"], ["cam", ...Q(5, -9), 1.30, "karacam"]], sil: (b) => Math.hypot(...b.m) < 4.5, yuru: [...Q(-5.5, 8), ...Q(5, 7)]
   };

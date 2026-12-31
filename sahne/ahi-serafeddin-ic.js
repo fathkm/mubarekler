@@ -83,7 +83,7 @@ export function ahiCanli(o, S, Q, sahne) {
   return {
     isik, dolgu,
     icerde(x, y, h) { if (h < g - 0.5 || h > g + 11) return false; const [a, b] = o.ab(x, y); return (Math.abs(a) < 3.05 && Math.abs(b) < 3.05) || (Math.abs(a - o.kapiA) < 0.45 && b > 0 && b < 3.8); },
-    zaman(z) { const n = z.gece > 0.7 ? 1.2 : z.gece > 0.1 ? 1.1 : 1, e = z.gece > 0.7 ? 0.05 : z.gece > 0.1 ? 0.5 : 1; isik.userData.g = 9 * n; dolgu.userData.g = 3.4 * n; yan.userData.g = 3.6 * n; M.icAhCam.emissiveIntensity = 1.3 * e; M.icAhKafes.emissiveIntensity = 0.9 * e; },
+    zaman(z) { const n = z.gece > 0.7 ? 1.2 : z.gece > 0.1 ? 1.1 : 1, e = z.gece > 0.7 ? 0.05 : z.gece > 0.1 ? 0.5 : 1; isik.userData.g = 4.2 * n; dolgu.userData.g = 2.6 * n; yan.userData.g = 1.7 * n; M.icAhCam.emissiveIntensity = 1.3 * e; M.icAhKafes.emissiveIntensity = 0.9 * e; },
     yak(v) { for (const l of [isik, dolgu, yan]) l.intensity = v ? l.userData.g ?? 6 : 0; },
     ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.12, 40, rt)); kam.position.set(...w(-0.6, 2.1, 1.9)); sahne.s.add(kam); const L = Object.values(M); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const q of L) { q.envMap = p.texture; q.envMapIntensity = i ? 1 : 0.8; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
   };

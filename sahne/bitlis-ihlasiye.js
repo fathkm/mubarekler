@@ -170,7 +170,8 @@ export function bitlisIhlasiye(S, odak) {
     { yol: [W(-3.0, -6.4, 2.6), W(-8.0, -5.4, 1.75)], bak: s_(0, 0, 3.6), ad: "II. Şerefhan Türbesi", yazi: "Bitlis'i yöneten Şerefhanlar ailesinden II. Şerefhan'a verilir. Tabelasında vefatı 1421 diye geçer. Kitabesi yoktur; yapının 15. yüzyılın ikinci yarısında kurulduğu söylenir." },
     { yol: [s_(4.6, -4.6, 1.5), s_(4.9, -3.2, 1.3)], bak: s_(2.3, -2.3, 0.8), ad: "Köşe piramitleri", yazi: "Dıştan sekizgendir. Kare tabanın köşeleri küçük taş piramitlerle sekizgene bağlanır. Üstünü iri kesme taştan sivri bir külah örter." },
     medDur,
-    { yol: [s_(4.8, 0.15, 1.6), s_(3.4, 0.1, 1.55), s_(2.4, 0.1, 1.4), s_(1.68, 0.12, 1.2)], bak: s_(-1.1, 0.0, 0.35), ad: "Türbenin içi", yazi: "Dar kapıdan bir basamak aşağı inilir. Dört geniş sivri kemerin taşıdığı küçük, kubbeli bir odadır. Çakıl serili zeminde taş bir çerçevenin içinde alçak mezar taşları sıralanır." }
+    { yol: [s_(4.8, 0.15, 1.6), s_(3.4, 0.1, 1.55), s_(2.4, 0.1, 1.4), s_(1.68, 0.12, 1.2)], bak: s_(-1.1, 0.0, 0.35), ad: "Türbenin içi", yazi: "Dar kapıdan bir basamak aşağı inilir. Dört geniş sivri kemerin taşıdığı küçük, kubbeli bir odadır. Çakıl serili zeminde taş bir çerçevenin içinde alçak mezar taşları sıralanır." },
+    { yol: [s_(1.68, 0.12, 1.2), s_(1.45, 0.1, 1.2)], bak: s_(-0.5, 0.0, 4.2), ad: "Taş kubbe", yazi: "Küçük kubbe, içeriden bakılınca halka halka dizilmiş kesme taşlarla örülüdür; eteğini ince bir silme dolanır." }
   ];
   if (odak) Object.assign(o, odak(o, S));
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar

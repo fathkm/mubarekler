@@ -4,6 +4,7 @@
 // Yön: kaynağa göre giriş kuzeydedir; haritadaki yapının kısa kenarına uyan kuzeybatı yüzü seçildi.
 // Tahminler: yan ve arka yüzler, sağdaki palmiyenin kapattığı yer, külahın eğimi. İçi görülmediği için çizilmedi. Kitabe parçası okunmadığı için boş taştır. Duvar karalamaları ve kapıyı örten palmiye çizilmedi.
 // Yerel eksen: ön yüzün ortası, zemin; u bakanın sağı, d bakana doğru.
+import { derinle } from "./bulut-b34-ortak.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla } from "./sahabe-ortak.js";
@@ -25,7 +26,7 @@ export function revakSultan(S) {
     { yol: [((q) => [q[0], q[1], S.h(q[0], q[1]) + 1.7])(I(6.5, 14.5, 0)), ((q) => [q[0], q[1], S.h(q[0], q[1]) + 1.7])(I(5.4, 12.6, 0))], bak: I(0, -1, 3.6), ad: "Revak Sultan Türbesi", yazi: "Kaynağa göre Revak Sultan, 14. yüzyılda Manisa’da tekke kuran bir şeyhtir; adına 1371 tarihli bir vakfiye vardır. Türbe kare planlıdır; üst köşeleri kesilerek sekizgene geçilir ve sekizgen bir külahla örtülür. Yan ve arka yüzleri fotoğrafta görünmediği için sade çizildi." },
     { yol: [I(2.4, 6.6, 1.65), I(1.3, 4.9, 1.62)], bak: I(0, 0, 2.1), ad: "Giriş", yazi: "Kapı, yuvarlağa yakın kemerli büyük bir nişin içindedir. Kapının üstünde kırık bir kitabe parçası durur, tarihi okunmaz. Kaynağa göre içeride kitabesiz üç mezar vardır; içi görülemediği için çizilmedi. Fâtiha burada okunur." }
   ];
-  o.insan = () => []; takimla(S, "rvk", o, R.tas, R.derz, 21003); const T = arac(S, o, "rvk"), { r, pano, yanlar, kutu, tel, kure } = T, b1 = [1, 1, 1], kt = kutuK(S, I), d1 = "rvkDuz", ua = (x, h) => [x / ALT[0], h / ALT[1]], uu = (x, h) => [x / UST[0], h / UST[1]], bv = (x, h) => [x / 2.6, h / 2.6], F = (x, h, z = 0) => I(x, z, h);
+  o.insan = () => []; takimla(S, "rvk", o, R.tas, R.derz, 21003); derinle(o.T_, { L: R.tas, dz: R.derz }); const T = arac(S, o, "rvk"), { r, pano, yanlar, kutu, tel, kure } = T, b1 = [1, 1, 1], kt = kutuK(S, I), d1 = "rvkDuz", ua = (x, h) => [x / ALT[0], h / ALT[1]], uu = (x, h) => [x / UST[0], h / UST[1]], bv = (x, h) => [x / 2.6, h / 2.6], F = (x, h, z = 0) => I(x, z, h);
   const N = [hat([-E, 0], [E, 0]), hat([E, 0], [E, -DR]), hat([E, -DR], [-E, -DR]), hat([-E, -DR], [-E, 0])], yA = ((HA - H0) / (H1 - H0)) * C; // HA kotunda köşeden kesilen pay
   function govde() { const nis = [[-NW, 0], [NW, 0], ...kemerS(NW, NH, NT - NH, 0, cep ? 8 : 18).slice().reverse()].map(([x, h]) => [x, Math.max(0.0, h)]);
     N.forEach((M, i) => { const l = M.l, c0 = i === 0 ? nis.map(([x, h]) => [x + E, h]) : 0; pano("rvkAlt", M, [[0, -0.5], [l, -0.5], [l, H0], [l - yA, HA], [yA, HA], [0, H0]], 0, R.alt, (x, h) => ua(x + i * 1.7, h), c0 ? [c0] : undefined); pano("rvkUst", M, [[yA, HA], [l - yA, HA], [l - C, H1], [l - C, HS], [C, HS], [C, H1]], 0, R.ust, (x, h) => uu(x + i * 0.9, h + 0.25)); });

@@ -12,7 +12,7 @@ export const AZ0 = (339.5 * Math.PI) / 180;
 export const R = {
   tas: T_(["#bdaf90", "#b6a888", "#c4b798", "#b0a180", "#c0b18f", "#b7ab90", "#c8bb9d", "#b3a588"]), koyu: T_(["#a08f70", "#a69470", "#978a72", "#a89874"]), sari: T_(["#c4a873", "#bb9f6c"]), derz: renk("#8f866f"), beyaz: T_(["#f2e4c0", "#eadbb5", "#f8ecca"]), kirmizi: renk("#b8645f"),
   kornis: renk("#a59d7e"), tugla: T_(["#ab7c5c", "#9c6f54", "#b88865", "#93684f"]), kiremit: T_(["#9b6f55", "#8a624d", "#a57a5d", "#7b5a49", "#946b56"]), cerceve: renk("#a29880"), demir: renk("#1f6b52"),
-  siva: renk("#88a746"), yesil: renk("#15937a"), kaide: renk("#a29a8c"), kavuk: renk("#b5a18b")
+  siva: renk("#587c34"), yesil: renk("#15937a"), kaide: renk("#a29a8c"), kavuk: renk("#b5a18b")
 };
 /* ---------- Levhalar ---------- */
 const tabela = () => { const [c, x] = tuval(768, 420); x.fillStyle = "#dcdbd0"; x.fillRect(0, 0, 768, 420); eskit(c, x, 2201, 0.12); x.fillStyle = "#23241f"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "700 78px Arial, sans-serif"; x.fillText("22", 86, 108, 76); x.font = "700 118px Arial, sans-serif"; x.fillText("SULTANLAR", 432, 100, 560); x.fillText("TÜRBESİ", 390, 232, 400); x.font = "700 58px Arial, sans-serif"; x.fillText("YAPILIŞ T. XV. ASIR", 390, 350, 590); x.fillStyle = "#6b4a34"; for (const X of [22, 746]) { x.beginPath(); x.arc(X, 200, 9, 0, 7); x.fill(); } return c; };

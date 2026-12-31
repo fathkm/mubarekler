@@ -1,6 +1,7 @@
 // FELÂHOĞLU NUREDDİN TÜRBESİ (Tarsus, 1319/1903): su yeşili boyalı küçük kesme taş yapı; üç kemerli revak, tırtıklı kalkan duvarları ve tek kubbe, çevre zemininden beş basamak aşağıda.
 // Dayanak: Dosseman'ın 2008 tarihli yedi fotoğrafı (Commons, CC BY-SA 4.0). Ölçüler iki fotoğrafın geniş açısı çözülerek bulundu; göz yüksekliği kemer başlangıcıyla çakışıyor.
 // Yerleşim: OSM noktası ile fotoğrafların konum bilgisi. Cephe kuzeyde, mihrap güneyde, cami doğuda, sokak batıda (öğleden önceki ışık ve kıble yönünden).
+import { icIsik } from "./bulut-k-isik.js";
 import { izTakim } from "./bulut-k-iz.js";
 import { B, renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -29,14 +30,14 @@ export function felahoglu(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -10 - a, a - 14), Math.max(0, -6 - b, b - 14)), k = yum(0, 14, d); if (a > DU.w0 - 0.25 && a < DU.e0 + 0.15 && b > DU.g0 - 0.2 && b < DU.k1 - 0.35) return g - 0.07; return Z + (h - Z) * k; },
     alan: [["kaldirimZ", Q(-4.9, 5.2, 7.0, 17)], ["cim", Q(-9.4, -4.9, -6, 9)], ["kaldirimZ", Q(-4.9, 5.2, -6.5, 7)]],
     agac: [["cinar", ...P(-7.6, -2.6), 0.42], ["cinar", ...P(-7.2, 1.1), 0.36], ["cinar", ...P(-8.2, -5.2), 0.5]], bakis: { u: [Math.sin(TH - 0.42), Math.cos(TH - 0.42)], e: 0.3, d: 13.5 }, yuru: [...P(0, 5.1), ...P(0, 1)],
-    icMalzeme: () => feMalzeme(S.cep), icCanli: (K, s) => feCanli(o, S, K, s)
+    icMalzeme: () => feMalzeme(S.cep), icCanli: (K, s) => { const n = K.children.length, q = W(0, -1, 1.6); return icIsik(feCanli(o, S, K, s), K, n, feMalzeme(S.cep), { orta: [q[0], q[2], -q[1]], cam: ["icFeGun"], guc: 10, renk: "#f4f2ec", noktaRenk: "#fdf4e8", spot: 0.35, nokta: 0.45, ortam: 0.6, taban: 0.05, ton: { icFeSaten: [0.62, 0.72, 0.78], icFeKilimA: [0.8, 0.72, 0.72], icFeBayrak: [1.1, 0.8, 0.8] } }); }
   };
   o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 21 : 13.5; }; // dar telefon ekranında yapının tamamı sığsın
   o.ziyaret = () => [
     { yol: [W(-5.4, 9.5, 5.4), W(-3.6, 8.4, 4.2)], bak: W(-0.4, 1.2, 2.6), ad: "Felâhoğlu Nureddin Türbesi", yazi: "Türbe Tarsus'ta, Demirkapı Camii'nin bahçesindedir. Bugünkü yapıyı II. Abdülhamid 1903'te yaptırdı. Zemini çevresinden aşağıda kaldığı için revakına birkaç basamakla inilir." },
     { yol: [W(0.1, 7.3, 2.7), W(0, 5.9, 2.1)], bak: W(0, 1.6, 2.0), ad: "Üç kemerli revak", yazi: "Kare ayaklar üç yuvarlak kemer taşır. Ortadaki daha geniştir. Kemerlerin tepesinde küçük birer kilit taşı çıkıntısı vardır. Taş duvarlar su yeşiline boyanmıştır." },
     { yol: [W(0.35, 4.2, 1.7), W(0.15, 3.35, 1.55)], bak: W(0, 1.6, 2.05), ad: "Kapının üstündeki kitabe", yazi: "İlk satırda besmele ve Yûnus sûresinin 62. âyeti yazar: “Biliniz ki Allah'ın dostlarına korku yoktur, onlar üzülmeyeceklerdir.” İkinci satır yapıyı Sultan Abdülhamid devrine bağlar. Sonunda “Mevlâ devletinin günlerini uzatsın, âmin” duası, altta 1319 tarihi vardır. Yazının tamamı fotoğraftan iz sürülerek çizildi." },
-    { yol: [W(0.05, 1.75, 1.65), W(0.0, 0.6, 1.75), W(-0.9, 0.5, 1.9), W(-1.6, 0.7, 1.95)], bak: W(0.45, -1.75, 0.75), ad: "Sanduka", yazi: "Tarsus'u alan ordunun kumandanlarından Felâhoğlu Nureddin burada yatar. Şehrin kapısını açtığı ve çarpışmada şehit düştüğü anlatılır. Sandukası yeşil atlasla örtülüdür. Burada sessizce Fâtiha okunur." },
+    { yol: [W(0.05, 1.75, 1.65), W(0.0, 0.6, 1.75), W(-0.9, 0.5, 1.9), W(-1.6, 0.7, 1.95)], bak: W(0.45, -1.75, 0.9), ad: "Sanduka", yazi: "Tarsus'u alan ordunun kumandanlarından Felâhoğlu Nureddin burada yatar. Şehrin kapısını açtığı ve çarpışmada şehit düştüğü anlatılır. Sandukası yeşil atlasla örtülüdür. Burada sessizce Fâtiha okunur." },
     { yol: [W(0.6, 0.75, 1.8), W(1.65, 0.65, 1.75)], bak: W(-0.5, -3.3, 1.35), ad: "Mihrap ve kemerler", yazi: "Güney duvarında yuvarlak başlı, sade bir mihrap var. Dört duvarda birer geniş kemer görülür, üstlerini kubbe örter. Duvarların alt yarısı koyu yeşil, üstü beyazdır." },
     { yol: [W(0.5, 0.45, 1.75), W(0, 0.6, 1.75), W(0.05, 1.9, 1.7), W(-6.6, 3.6, 3.2), W(-6.4, 0.6, 3.7)], bak: W(-1.5, -1.2, 3.6), ad: "Tırtıklı kalkan duvarı", yazi: "Yan duvar yay biçiminde yükselir ve üstünü üçgen dişli bir silme dolanır. Arkasında ana kubbe durur. Taş sıralarının arasında örülmüş eski bir kemerin izi seçilir." }
   ];

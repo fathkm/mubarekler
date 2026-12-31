@@ -1,6 +1,7 @@
 // ŞEYH SEYYİD KUTBİDDİN CAMİİ VE TÜRBESİ (Samsun, Kökçüoğlu Mezarlığı): pembe sıvalı alçak türbe, köşede ahşap şerefeli kısa minare, ahşap kaplı kemerli pencereli cami kanadı.
 // Dayanak: Elenktra'nın Commons'taki CC0 fotoğrafları (dış, minare, kapılar, hazire, sanduka). Ölçüler kapı ve pencere boyundan, yön OSM bina çizgisinden ve arazinin doğuya inişinden.
 // Yerel eksen: a sağa (kuzeydoğu yamacına doğru), b içeri. Kayıt noktası binanın güneybatısına düştüğü için model binanın kendi yerinde kurulur.
+import { icIsik } from "./bulut-k-isik.js";
 import { B, renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -40,8 +41,8 @@ export function seyyidKutbuddin(S) {
     { yol: [W(7.4, -11, 1.2), W(6.2, -8.6, 1.5)], bak: W(0.6, 0, 2.7), ad: "Türbe, minare ve cami", yazi: "Şeyh Seyyid Kutbiddin'in türbesi Samsun'daki Kökçüoğlu Mezarlığı'nın içindedir. Soldaki alçak bölüm türbedir. Kısa minarenin sağındaki ahşap kaplı bölüm camidir. Türbeyi 1895'te Memduh Bey onartmıştır." },
     { yol: [W(7.3, -6, 1.0), W(7.7, -2.2, 0.95)], bak: W(4.9, 5.2, 2.3), ad: "Kemerli pencereler", yazi: "Caminin yola bakan yüzünde büyük kemerli pencereler sıralanır. Duvarları ince ahşap tahtalarla kaplıdır. Zemin bu tarafa doğru alçaldığı için altta yüksek, pembe bir taban vardır." },
     { yol: [W(7.0, -4.2, 1.2), W(1.7, -3.9, 1.6), W(1.7, -2.1, 1.65), W(5.85, -1.35, 1.7)], bak: W(4.35, -0.1, 2.0), ad: "Türbe kapısı", yazi: "Türbeye, köşedeki pencerenin yanındaki camlı kapıdan girilir. Kapının üstünde “Türbe Kapısı” yazar." },
-    { yol: [W(5.1, -0.38, 1.85), W(3.9, -0.32, 2.0), W(3.2, 1.6, 2.0), W(-0.3, 1.58, 2.0), W(-1.4, 1.55, 2.0), W(-1.65, 0.85, 2.15)], bak: W(-3.35, 2.6, 1.15), ad: "Sanduka", yazi: "Sandukayı lacivert kadife bir örtü kaplar. Yanlarında altın renkli yaprak ve çiçek işlemeleri vardır. Üstünde Hûd sûresinin 56. âyetinden bir bölüm yazar: “Ben, benim de sizin de Rabbiniz olan Allah'a dayandım.” Burada sessizce Fâtiha okunur." },
-    { yol: [W(-1.6, 0.8, 2.1), W(-2.1, 0.8, 2.1)], bak: W(-3.0, 4.1, 1.9), ad: "Duvardaki levha", yazi: "Çini kenarlı levhada Kasas sûresinin 88. âyetinden bir bölüm okunur: “O'nun zâtından başka her şey yok olacaktır.” Odanın üstünü ahşap bir tonoz örter." },
+    { yol: [W(5.1, -0.38, 1.85), W(3.9, -0.32, 2.0), W(3.2, 1.6, 2.0), W(-0.3, 1.58, 2.0), W(-1.4, 1.55, 2.0), W(-2.3, 0.62, 2.0)], bak: W(-3.05, 2.8, 1.0), ad: "Sanduka", yazi: "Sandukayı lacivert kadife bir örtü kaplar. Yanlarında altın renkli yaprak ve çiçek işlemeleri vardır. Üstünde Hûd sûresinin 56. âyetinden bir bölüm yazar: “Ben, benim de sizin de Rabbiniz olan Allah'a dayandım.” Burada sessizce Fâtiha okunur." },
+    { yol: [W(-2.3, 0.62, 2.0), W(-2.1, 0.8, 2.1)], bak: W(-3.0, 4.1, 1.9), ad: "Duvardaki levha", yazi: "Çini kenarlı levhada Kasas sûresinin 88. âyetinden bir bölüm okunur: “O'nun zâtından başka her şey yok olacaktır.” Odanın üstünü ahşap bir tonoz örter." },
     { yol: [W(-9.5, -9, 1.5), W(-8.2, -7.2, 1.55)], bak: W(-4.2, -3.6, 0.7), ad: "Hazire", yazi: "Türbenin çevresi eski ve yeni mezarlarla doludur. Buradaki kurtarma kazısında Selçuklu ve Osmanlı devirlerinden mezar taşları bulunmuştur." }
   ];
   o.insan = () => [[...P(-4.25, 0.95), g + FL, P(-3, 2.5), "dua", "amca", 1]];
@@ -157,7 +158,7 @@ export function seyyidKutbuddin(S) {
     }
   };
   o.yap = () => { for (const ad of ["turbe", "minare", "cami", "cati", "cevre", "ic"]) fn[ad](); };
-  o.icCanli = (K, sahne) => { const at = (a, b, h) => { const q = W(a, b, h); return [q[0], q[2], -q[1]]; }; return canliYap(S, K, sahne, skMalzeme(S.cep), { at, spot: [-2.6, 0.7, 2.9], hedef: [-3.2, 2.8, 0.9], guc: 9, isik: [["#fff3e2", [-3, 2.2, 2.7], 6, 7], ["#f3f7ff", [2.2, 2, 3.4], 9, 8]], gun: ["icSkGun"], bas: [["icSkLamba", 1.5]], kam: [-2.2, 1, 2.0], icerde(x, y, h) { const [a, b] = ab(x, y); return h > g && h < g + 4.35 && ((a > -4.95 && a < -0.9 && b > 0.3 && b < 4.3) || (a >= -0.9 && a < 4.4 && b > (a > 2.3 ? 0.2 - (a - 2.3) * 0.48 : 0.2) && b < 4.3)); } }); };
+  o.icCanli = (K, sahne) => { const at = (a, b, h) => { const q = W(a, b, h); return [q[0], q[2], -q[1]]; }; const n = K.children.length; return icIsik(canliYap(S, K, sahne, skMalzeme(S.cep), { at, spot: [-2.6, 0.7, 2.9], hedef: [-3.2, 2.8, 0.9], guc: 9, isik: [["#fff3e2", [-3, 2.2, 2.7], 6, 7], ["#f3f7ff", [2.2, 2, 3.4], 9, 8]], gun: ["icSkGun"], bas: [["icSkLamba", 1.5]], kam: [-2.2, 1, 2.0], icerde(x, y, h) { const [a, b] = ab(x, y); return h > g && h < g + 4.35 && ((a > -4.95 && a < -0.9 && b > 0.3 && b < 4.3) || (a >= -0.9 && a < 4.4 && b > (a > 2.3 ? 0.2 - (a - 2.3) * 0.48 : 0.2) && b < 4.3)); } }), K, n, skMalzeme(S.cep), { cam: ["icSkGun"], orta: at(-1.5, 2, 1.8), guc: 8, renk: "#eef2f2", noktaRenk: "#fdf5ea", spot: 0.45, nokta: 0.4, ortam: 0.6, taban: 0.05, ton: { icSkLambri: [0.6, 0.55, 0.5], icSkDuz: [0.72, 0.7, 0.7], icSkUst: [0.5, 0.45, 0.42], icSkYan: [0.7, 0.6, 0.55], icSkUc: [0.7, 0.6, 0.55], icSkKadife: [0.6, 0.52, 0.48], icSkHali: [0.8, 0.75, 0.8] } }); };
   // Caminin ardındaki yapraksız büyük ağaçlar, dibinde koyu çalılık, yerde kuru yaprak
   { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 610); for (const [a, b, h] of [[-9.5, 9, 12], [-3, 15.5, 13], [5, 16.5, 12], [12.8, 8, 12], [13.5, -1, 10]]) A2.kuruAgac(P(a, b), h, { c: "#5b534c", dal: 6 }); caliKoy(S, [[P(-10.5, 6), 1.8], [P(-6, 13), 2.0], [P(1, 15), 1.9], [P(-12, 9), 1.8]]); A2.yaprak(P, 300, (q) => [-11 + q() * 22, -13 + q() * 10], ["#8a6a48", "#a08452", "#6f5a3c"], { boy: 0.07 }); }; }
   return o;

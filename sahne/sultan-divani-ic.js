@@ -129,6 +129,6 @@ export function sdIc(S, o) {
 
 export function sdCanli(o, S, G, sahne) {
   const M = sdMalzeme(S.cep), at = (a, b, h) => { const q = o.K(a, b); return [q[0], o.g + KAT + h, -q[1]]; };
-  return canliYap(S, G, sahne, M, { at, spot: [7.2, 19.6, 13.2], hedef: [10.6, 14.6, 0], guc: 78, isik: [["#f7f4ee", [CA, CB, 6.2], 20, 30], ["#fff0dc", [CA, 5.4, 4.6], 11, 18], ["#fff1e4", [9, 29.2, 3.3], 11, 18], ["#f4f3ee", [20.9, 21.2, 3.2], 8, 12]], kam: [CA, CB, 3.4], gun: ["icSdGun"], bas: [["icAlev", 1.6], ["icSdYesilIsik", 0.5]],
+  return canliYap(S, G, sahne, M, { at, spot: [7.2, 19.6, 13.2], hedef: [10.6, 14.6, 0], guc: 30, isik: [["#f3f4f6", [CA, CB, 6.2], 7.5, 30], ["#fbf3e8", [CA, 5.4, 4.6], 4.2, 18], ["#f8f2ea", [9, 29.2, 3.3], 8, 18], ["#f4f3ee", [20.9, 21.2, 3.2], 6, 12]], kam: [CA, CB, 3.4], gun: ["icSdGun"], bas: [["icAlev", 1.6], ["icSdYesilIsik", 0.5]],
     icerde(x, y, h) { if (h < o.g + KAT - 0.4) return false; const [a, b] = o.ab(x, y), z = h - o.g - KAT; return (a > 0.6 && a < 17 && b > 0.6 && b < 25.6 && z < 19.4) || (a >= 17 && a < 24.8 && b > 17.4 && b < 25.4 && z < 11) || (a > 0.4 && a < 17.7 && b >= 25.6 && b < 32.6 && z < 6.4); } });
 }

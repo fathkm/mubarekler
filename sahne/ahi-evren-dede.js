@@ -1,6 +1,7 @@
 // AHÎ EVREN DEDE TÜRBESİ VE CAMİİ (Trabzon, Boztepe; 1887-1891): beyaz sıvalı duvarlar, koyu taş pervaz ve saçak, dilimli kurşun kubbeler, taş minare, kırmızı parke avlu, hazire.
 // Dayanak: Commons'taki dokuz serbest fotoğraf (Dosseman, Tarih, Eyüp Sabri Kartal; CC BY-SA), OSM'deki türbe ve cami sınırları. Yükseklikler kapı önündeki insanlardan, minarenin yeri üç fotoğrafın bakış çizgisinden bulundu.
 // Yerel eksen: x doğu, y kuzey, (0,0) türbenin ortası. Ön yüz kuzeye bakar. Yapı sahne dosyasının ekseninde sabittir. İç mekân ahi-evren-dede-ic.js dosyasında.
+import { icIsik } from "./bulut-k-isik.js";
 import { yum } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { rasgele } from "./dokular.js";
@@ -24,7 +25,7 @@ export function ahiEvrenDede(S) {
   const on0 = duv([XD, YK], [XA, YK]), ON = (u, h, z = 0) => on0(u + (XD - XA) / 2, h, z); ON.l = on0.l;
   const oda = (a, b) => a > -3.0 && a < 3.0 && b > -2.5 && b < 2.5 && !((a > -2.7 && a < -0.1 && b < -0.95) || (a >= -0.1 && a < 2.35 && b < 0.95)), serbest = (x, y) => { const [a, b] = ab(x, y), k = -KAPI - 0.05; if (oda(a, b) || (Math.abs(a - k) < 0.42 && b > 2.2 && b < 4.3)) return true; return a > XB - 3.4 && a < XD + 0.4 && b > YG - 0.4 && b < YK + 0.35 ? false : undefined; };
   const o = {
-    C, g, P, W, ab, duv, ON, r, serbest, T: P, merkez: C, yari: 9, on: [0.1, 1], tepe: 8.3, vakit: "ogle", duz: [14, 34], engeller: [], insanOto: 0, icMerkez: C, icMalzeme: () => aeMalzeme(S.cep), icCanli: (K, sahne) => aeCanli(o, S, K, sahne),
+    C, g, P, W, ab, duv, ON, r, serbest, T: P, merkez: C, yari: 9, on: [0.1, 1], tepe: 8.3, vakit: "ogle", duz: [14, 34], engeller: [], insanOto: 0, icMerkez: C, icMalzeme: () => aeMalzeme(S.cep), icCanli: (K, sahne) => { const n = K.children.length, q = W(0, 0, 2.2); return icIsik(aeCanli(o, S, K, sahne), K, n, aeMalzeme(S.cep), { orta: [q[0], q[2], -q[1]], cam: ["icAeGun"], guc: 9, renk: "#e4ebee", noktaRenk: "#f4f0e8", spot: 0.35, nokta: 0.35, ortam: 0.55, taban: 0.04, ton: { icAeSiva: [0.86, 0.88, 0.88], icAeAtlas: [0.62, 0.72, 0.74], icAeHali: [0.75, 0.78, 0.85], icAeKadife: [0.8, 0.85, 0.85] } }); },
     get icKat() { return g + FL; }, yama: { m: P(0, 0), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -15 - a, a - 9), Math.max(0, -19 - b, b - 24)); return g + (h - g) * yum(0, 16, d); },
     dolu: [[P(XB, YK), P(XB, YG), P(XD, YG), P(XD, YK)]], sil: (b) => { const [a, q] = ab(...b.m); return Math.hypot(a, q) < 4 || (a > -14 && a < 6 && q > -18 && q < 5) || (a > -14 && a < 16 && q > 5 && q < 36); },

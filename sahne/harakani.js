@@ -1,6 +1,7 @@
 // EBÜ'L-HASAN HARAKÂNÎ TÜRBESİ VE EVLİYA CAMİİ (Kars): kesme taş kubbeli cami, beş kemerli son cemaat yeri, alaca taşlı minare; camiye bitişik kubbeli türbe ve ahşap doğramalı giriş.
 // Dayanak: OpenStreetMap sınırı (cami 19,3 m kare), Commons'taki yirmi beş serbest lisanslı fotoğraf, KÜRE Ansiklopedi. Yükseklikler üç fotoğrafın ortak kamera çözümünden, türbenin yeri kestirmeyle.
 // Yerel eksen Q(a, b, h): caminin güneydoğu köşesi (0, 0), a doğuya, b kuzeye; h avludan metre.
+import { icIsik } from "./bulut-k-isik.js";
 import { ccw } from "./yapi.js";
 import { hrMalzeme } from "./harakani-doku.js";
 import { hrIc, hrCanli } from "./harakani-ic.js";
@@ -16,7 +17,7 @@ export function harakani(S) {
   const t0 = (-1.2 * Math.PI) / 180, e = [Math.cos(t0), Math.sin(t0)], f = [-e[1], e[0]], C = [-10.75, -18.7], P = (a, b) => [C[0] + a * e[0] + b * f[0], C[1] + a * e[1] + b * f[1]], ab = (x, y) => { const X = x - C[0], Y = y - C[1]; return [X * e[0] + Y * e[1], X * f[0] + Y * f[1]]; }, Z = S.ham(...P(2, 4)), Q = (a, b, h) => [...P(a, b), Z + h], cep = !!S.cep, r = S.r.bind(S), dk = (a0, a1, b0, b1) => ccw([P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)]); let kat = Z, sonIc = P(...TC); void DUZ;
   const o = {
     P, ab, Q, Z, T: P, merkez: P(-1.5, 11), yari: 16, on: [-f[0], -f[1]], tepe: 20, vakit: "ogle", insanOto: 0, eskiMezar: true, get cep() { return !!S.cep; }, get icKat() { return kat; }, set icKat(k) { kat = k; }, get icMerkez() { return sonIc; }, set icMerkez(q) { sonIc = q; },
-    bakis: { u: [0.78 * e[0] - 0.63 * f[0], 0.78 * e[1] - 0.63 * f[1]], e: 0.06, d: 44 }, hedefKay: [1.5, 1.5], yuru: [...P(KAPI, -14), ...P(KAPI, 3)], dolu: [dk(-W, 0, 0, D), dk(0.2, 12, 10.4, 22.2), dk(MIN[0] - 2.1, MIN[0] + 2.1, MIN[1] - 2.1, MIN[1] + 2.1)], engeller: [], icMalzeme: () => hrMalzeme(S.cep), icCanli: (K, sahne) => hrCanli(o, S, K, sahne),
+    bakis: { u: [0.78 * e[0] - 0.63 * f[0], 0.78 * e[1] - 0.63 * f[1]], e: 0.06, d: 44 }, hedefKay: [1.5, 1.5], yuru: [...P(KAPI, -14), ...P(KAPI, 3)], dolu: [dk(-W, 0, 0, D), dk(0.2, 12, 10.4, 22.2), dk(MIN[0] - 2.1, MIN[0] + 2.1, MIN[1] - 2.1, MIN[1] + 2.1)], engeller: [], icMalzeme: () => hrMalzeme(S.cep), icCanli: (K, sahne) => { const n = K.children.length, q = o.Q(5, 15.5, 3); return icIsik(hrCanli(o, S, K, sahne), K, n, hrMalzeme(S.cep), { orta: [q[0], q[2], -q[1]], cam: ["icBlGun"], guc: 9, renk: "#f3efe6", noktaRenk: "#ffeed8", spot: 0.4, nokta: 0.32, ortam: 0.55, taban: 0.04, ton: { icHrTas: [0.8, 0.78, 0.76], icHrHali: [0.85, 0.75, 0.8], icHrOyma: [0.85, 0.85, 0.86], icHrMezar: [0.85, 0.85, 0.88] } }); },
     alan: [["tasZ", dk(-34, 24, -30, 44)]], agac: [["cam", 27, 21, 0.7], ["servi", 17.5, 22, 0.6], ["cam", -27, 4, 0.75], ["cam", -29, 15, 0.8], ["servi", -26, 27, 0.6], ["cam", 13, 37, 0.8], ["servi", 4, 39, 0.7], ["cam", -16, 40, 0.65], ["servi", -9, 36, 0.4], ["cam", 24, 30, 0.9]].map(([t, a, b, k]) => [t, ...P(a, b), k]),
     sil: (b) => { const [a, y] = ab(...b.m); return (Math.hypot(a - 10, y + 29) < 8) || a > -24 && a < 15 && y > -4 && y < 31 || (b.ek && a > -30 && a < 18 && y > -10 && y < 36); },
     yer(x, y, h) { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -36 - a, a - 25), Math.max(0, -30 - b, b - 42)); return Z + (h - Z) * YUM(d / 24); }, yama: { m: P(-4, 8), y: 46 }

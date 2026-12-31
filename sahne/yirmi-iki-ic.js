@@ -1,5 +1,6 @@
 // Yirmi İki Sultanlar Türbesi, iç mekân: fıstık yeşili sıva, köşe ayakları ve sivri kemerler, dilimli kemer içinde mihrap, dört sıra hâlinde yirmi iki sanduka (doğudan batıya 4, 6, 7, 5).
 // Dayanak: Canercangul'un kapıdan çektiği iç fotoğraf (2024, CC BY-SA 4.0) ve H. Acun, Belleten. Türk üçgenleri, etek çiçekleri ve kubbe yazılı tariften; ölçüleri ve rengi tahmindir.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import * as THREE from "three";
 import { renk, B } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -65,11 +66,11 @@ export function yiIc(S, o) {
 export function yiCanli(o, S, Kk, sahne) {
   const M = yiMalzeme(S.cep), g = o.g + A.F0, w = (a, b, h) => { const q = o.P(a, b); return [q[0], g + h, -q[1]]; }, isik = new THREE.SpotLight("#fff3da", 0, 18, 1.3, 0.85, 1.0), dolgu = new THREE.PointLight("#eef4ff", 0, 16, 1.0), yan = new THREE.PointLight("#fff4de", 0, 14, 1.1);
   isik.castShadow = true; isik.shadow.mapSize.set(1024, 1024); isik.shadow.camera.near = 0.3; isik.shadow.camera.far = 11; isik.shadow.bias = -0.0015; isik.shadow.normalBias = 0.03; isik.shadow.radius = 5; isik.position.set(...w(0.8, 2.6, 5.6)); isik.target.position.set(...w(-0.4, -0.9, 0)); dolgu.position.set(...w(0, 3.2, 2.6)); yan.position.set(...w(-0.1, -1.4, 3.2)); Kk.add(isik, isik.target, dolgu, yan); isik.target.updateMatrixWorld();
-  return {
+  return gunlu({
     isik, dolgu,
     icerde(x, y, h) { if (h < g - 0.4 || h > g + 9) return false; const [a, b] = o.ab(x, y); return o.uzak(a, b) < A.IC + 0.02 || (Math.abs(a) < KAPI.w && b > 0 && b < A.IC + 0.4); },
-    zaman(z) { const n = z.gece > 0.7, e = n ? 0.03 : z.gece > 0.1 ? 0.4 : 1; isik.userData.g = n ? 16 : 14; dolgu.userData.g = 3; yan.userData.g = 4; M.icGun.emissiveIntensity = 1.05 * e; M.icRevzen.emissiveIntensity = 0.85 * e; },
+    zaman(z) { const n = z.gece > 0.7, e = n ? 0.03 : z.gece > 0.1 ? 0.4 : 1; isik.userData.g = n ? 9 : 7; dolgu.userData.g = 1.6; yan.userData.g = 2; M.icGun.emissiveIntensity = 1.05 * e; M.icRevzen.emissiveIntensity = 0.85 * e; },
     yak(a) { for (const l of [isik, dolgu, yan]) l.intensity = a ? l.userData.g ?? 6 : 0; },
     ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.12, 60, rt)); kam.position.set(...w(0, 1.2, 2.4)); sahne.s.add(kam); const L = Object.entries(M).filter(([k]) => k.startsWith("ic")).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const q of L) { q.envMap = p.texture; q.envMapIntensity = i ? 1 : 0.8; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
-  };
+  }, Kk, null, { sahne, cevre: 0.33 });
 }

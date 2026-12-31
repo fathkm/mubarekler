@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki dört serbest fotoğraf (ikisi dıştan, ikisi içten). Dış kameralar 1-1,5 pikselle, iç kameralar 4-6 pikselle çözüldü. Ölçek kapı boyundan alındı.
 // Kapının kuzeye baktığı güneşten, sandukanın yönünden ve haritadaki izden çıkarıldı. Yapının arka yüzleri ile kapı duvarının içi fotoğraflarda görünmez: ötekiler gibi, sade çizildi.
 // Yerel eksen: (0,0) yapının ortası, u kapıya bakana göre sağa, d kapı yönü, h meydandan metre. İç döşeme FI kadar yüksektir.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { rasgele, doku, tuval } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { takim } from "./tahir-zuhre-orgu.js";
@@ -68,7 +69,7 @@ export function seyhYunusEmre(S) {
   const RA = [5.75, 9.84], RY = [0.649, 0.761], RX = [0.761, -0.649], ram = (u, d) => { const a = u - RA[0], b = d - RA[1]; return [a * RX[0] + b * RX[1], a * RY[0] + b * RY[1]]; }, rn = (s, e = -1) => (e > 0 ? 2.85 + s * 0.02 : 2.0 + s * 0.075), rh = (s) => -0.1 - 0.7 * kis(s / 13), RP = (x, s) => [RA[0] + RX[0] * x + RY[0] * s, RA[1] + RX[1] * x + RY[1] * s];
   const o = {
     C: [0, 0], g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: [0, 0], yari: 7.2, on: yonV(AZ - 8), tepe: 7.7, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), icKat: g + FI, icMerkez: Q(0, 3),
-    icCanli: (Kc, s) => canliK(S, Kc, s, malz(cep), MI, { spot: [0.4, 1.5, 4.6], hedef: [-0.5, -1.2, 0.4], guc: 26, isik: [["#fff6ea", [0, 0.6, 3.3], 9, 11], ["#eef4ff", [-1.5, -3.4, 1.9], 5, 8], ["#fff0dc", [0.5, 3.6, 2.4], 5, 8]], gun: ["icYenGun"], kam: [0, 2.6, 1.9], icerde: (u, d, h) => uz8(u, d) < AI && h > -0.7 && h < 7 }), yama: { m: [0, 0], y: 30 }, yayDar: [-4, 6],
+    icCanli: (Kc, s) => gunlu(canliK(S, Kc, s, malz(cep), MI, { spot: [0.4, 1.5, 4.6], hedef: [-0.5, -1.2, 0.4], guc: 20, isik: [["#f4f4f2", [0, 0.6, 3.3], 5, 11], ["#eef4ff", [-1.5, -3.4, 1.9], 5, 8], ["#fff0dc", [0.5, 3.6, 2.4], 5, 8]], gun: ["icYenGun"], kam: [0, 2.6, 1.9], icerde: (u, d, h) => uz8(u, d) < AI && h > -0.7 && h < 7 }), Kc, null, { sahne: s, cevre: 0.6 }), yama: { m: [0, 0], y: 30 }, yayDar: [-4, 6],
     yer: (x, y, h) => { const [u, d] = ters(x, y); if (uz8(u, d) < 5) return g - 0.6; const [a, s] = ram(u, d), q = kis((Math.hypot(u, d) - 24) / 12), z = g - 0.03 + (s > -0.05 && a < rn(s, 1) + 1.2 && a > -rn(Math.max(0, s)) - 1.2 ? rh(s) : 0); return z + (h - z) * q; },
     serbest: (x, y) => { const [u, d] = ters(x, y), e = uz8(u, d); if (e < AI - 0.35) return !icinde(PF.map(([a, b]) => [a * 1.12, b * 1.16]), u, d); if (Math.abs(u) < 0.6 && d > 0 && e < 6.6) return true; if (e < 6.35) return false; const [a, s] = ram(u, d); if (s > -0.2 && s < 13 && (Math.abs(a - rn(s, 1)) < 0.4 || Math.abs(a + rn(s)) < 0.4)) return false; if (Math.abs(u - 6.05) < 1.6 && Math.abs(d - 6.8) < 1) return false; return undefined; },
     dolu: [Array.from({ length: 8 }, (_, k) => { const a = -PI / 8 + (k * PI) / 4; return Q(6.42 * Math.sin(a), 6.42 * Math.cos(a)); })], alan: [["zemin", Array.from({ length: 36 }, (_, i) => { const a = (i / 36) * 2 * PI, q = Math.cos(a) > -0.25 ? 21 : 16; return Q(q * Math.sin(a), q * Math.cos(a)); })], ["zemin", [RP(-2.4, 6), RP(3.3, 6), RP(3.4, 14), RP(-3.4, 14)].map((p) => Q(...p))], ["cim", [Q(-26, -26), Q(26, -26), Q(26, -15.2), Q(-26, -15.2)]]],

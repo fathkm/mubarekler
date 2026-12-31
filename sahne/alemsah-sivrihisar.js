@@ -3,6 +3,7 @@
 // Yön: taçkapının baktığı yön hiçbir kaynakta yazmıyor; kuzey alındı (tahmin). Uzak fotoğrafta arkada kasabanın kuzeyindeki kayalıklar görünür; görünen iki yüzde taçkapı yoktur. Kuzeyindeki bina yakın olduğundan açılış iki bina arasındaki boşluktandır. Uzak fotoğraftaki iki yüz buna göre güney ve doğudur.
 // Tahminler: batı yüzü (yalnız pencere), basamakların iç kısmı. İçi fotoğraflarda yok, çizilmedi. Kitabe ve söve yazıları seçilemediği için satır araları boş; tanıtım levhası, kablo ve çıplak ağaç çizilmedi.
 // Yerel eksen: taçkapının ortası, ön yüz; u bakanın sağına, d bakana doğru, h yan yüzlerin dibinden. Yüzün ortası u = 0,51'dedir.
+import { derinle } from "./bulut-b34-ortak.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { hazireTas } from "./hazire-tas-ortak.js";
@@ -25,7 +26,7 @@ export function alemsahSivrihisar(S) {
     { yol: [W(-0.7, 5.6, 1.35), W(-0.15, 3.7, 1.3)], bak: W(0, 0, 4.5), ad: "Taçkapı", yazi: "Kapıyı iç içe dört taş bordür çevreler: ince bir filiz, iri bir geçme, altıgen bir ağ ve dar bir örgü. Kapı üstündeki kitabenin yazısı fotoğraftan eksiksiz okunamadığı için satır araları boş bırakıldı." },
     { yol: [W(1.4, 5.0, 1.2), W(0.5, 3.6, 0.9)], bak: W(0, 0, 0.45), ad: "Mumyalık kapısı", yazi: "Sahanlığın altındaki alçak kapı mezar odasına açılır. Yukarı kata iki yandan birer sıra basamakla çıkılır. İçerisini gösteren fotoğraf olmadığı için içi çizilmedi. Fâtiha burada okunur." }
   ];
-  o.insan = () => []; takimla(S, "al", o, R.tas, R.derz, 10103); const T = arac(S, o, "al"), { r, pano, yanlar, kutu, tel } = T, HT0 = hazireTas(S, "al", T, r), K = kabirB(S, "al", W, T, HT0), { M2, duzey, boru } = K, dz = "alDuz", dm = "alDuzM", wh = [1.14, 1.07, 0.93], kf = "alKufeki";
+  o.insan = () => []; takimla(S, "al", o, R.tas, R.derz, 10103); derinle(o.T_, { L: R.tas, dz: R.derz }); const T = arac(S, o, "al"), { r, pano, yanlar, kutu, tel } = T, HT0 = hazireTas(S, "al", T, r), K = kabirB(S, "al", W, T, HT0), { M2, duzey, boru } = K, dz = "alDuz", dm = "alDuzM", wh = [1.14, 1.07, 0.93], kf = "alKufeki";
   // Yüz i: 0 taçkapı (kuzey), 1 batı, 2 güney, 3 doğu; u yüzün ortasından
   const yuz = (i) => { const f = (i * PI) / 2, nx = Math.sin(f), ny = Math.cos(f); return (u, h, z = 0) => W(UC + nx * (B + z) + ny * u, -B + ny * (B + z) - nx * u, h); }, M0 = (u, h, z = 0) => W(u, z, h);
   const sivri = (w, h0, k, n = 14, c = 0) => { const L = []; for (let i = 0; i <= n; i++) { const t = i / n, f = (t * PI) / 2; L.push([c - w * Math.cos(f) ** 0.9, h0 + k * (0.84 * Math.sin(f) + 0.16 * t)]); } return [...L, ...L.slice(0, -1).reverse().map(([a, b]) => [2 * c - a, b])]; };

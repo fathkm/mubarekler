@@ -84,7 +84,7 @@ export function cnIc(S, o) {
 }
 export function cnCanli(o, S, K, sahne) {
   const M = cnMalzeme(), at = (x, y, h) => [x, o.G + h, -y], { IB, ID, KP, GC } = CN;
-  const L = canliYap(S, K, sahne, M, { at, spot: [-3.4, -1.0, 6.7], hedef: [-3.6, 0.4, 0], guc: 9, isik: [["#ffe9cf", [-2.8, -1.0, 3.1], 6.5, 13], ["#fff3e2", [5.0, -0.95, 3.0], 5.0, 9], ["#ffe6c8", [-2.8, 0.2, 6.6], 3.6, 9], ["#eaf2ff", [5.0, -0.9, 5.4], 2.2, 7]], kam: [-2.6, -1.6, 2.1], icerde: (x, y, h) => { const k = x > IB[0] && x < IB[1] && y > IB[2] && y < IB[3] || x > ID[0] - 0.1 && x < ID[1] && y > ID[2] && y < ID[3] || Math.abs(y - GC[0]) < GC[1] && x > IB[1] - 0.2 && x < ID[0] + 0.2 || Math.abs(x - KP[0]) < KP[1] && y > -3.9 && y < IB[2] + 0.2; M.cnPerdeBayrak.visible = Math.hypot(x - KP[0], y + 4.4) > 1.7 || h > o.G + 3; return k && h > o.G - 0.4 && h < o.G + 9.4; } });
+  const L = canliYap(S, K, sahne, M, { at, spot: [-3.4, -1.0, 6.7], hedef: [-3.6, 0.4, 0], guc: 5.5, isik: [["#f6f1ea", [-2.8, -1.0, 3.1], 3.7, 13], ["#f8f5ef", [5.0, -0.95, 3.0], 3.2, 9], ["#f8ecdc", [-2.8, 0.2, 6.6], 2.0, 9], ["#eaf2ff", [5.0, -0.9, 5.4], 2.2, 7]], kam: [-2.6, -1.6, 2.1], icerde: (x, y, h) => { const k = x > IB[0] && x < IB[1] && y > IB[2] && y < IB[3] || x > ID[0] - 0.1 && x < ID[1] && y > ID[2] && y < ID[3] || Math.abs(y - GC[0]) < GC[1] && x > IB[1] - 0.2 && x < ID[0] + 0.2 || Math.abs(x - KP[0]) < KP[1] && y > -3.9 && y < IB[2] + 0.2; M.cnPerdeBayrak.visible = Math.hypot(x - KP[0], y + 4.4) > 1.7 || h > o.G + 3; return k && h > o.G - 0.4 && h < o.G + 9.4; } });
   return L;
 }
 void cubuk;

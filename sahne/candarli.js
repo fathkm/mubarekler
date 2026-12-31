@@ -15,7 +15,7 @@ import { cnCevre } from "./candarli-cevre.js";
 const PI = Math.PI, T_ = (L) => L.map((c) => renk(c)), kar = (c, k) => c.map((v) => v * k);
 export const TAS = T_(["#a28a72", "#b49c82", "#8e7c69", "#a8906f", "#877a6c", "#bfa88c", "#78706a", "#a98a68"]), TUG = T_(["#b28572", "#a47463", "#bd9480", "#996757", "#c4a08c", "#ab7c69"]), HARC = renk("#d6c2a9"), KIR = T_(["#5f4646", "#4f4346", "#6e4b47", "#453e43", "#574a4d", "#7d4f49", "#50484d"]), AHS = renk("#6d655b"), MER = renk("#d9d4c8");
 // B: batı odası, D: doğu odası; iç yüzler IB, ID. Kapı KP, odalar arası geçit GC
-export const CN = { B: [-7.4, 1.8, -4.4, 4.8], D: [1.8, 8.2, -4.1, 2.3], IB: [-6.45, 0.85, -3.45, 3.85], ID: [2.65, 7.35, -3.25, 1.45], KP: [-0.6, 0.45, 1.95], GC: [-1.2, 0.46, 1.93], HB: 5.4, HD: 5.0, PEN: [-4.35, 0.5, 0.7, 2.25], KIC: 0.05 };
+export const CN = { B: [-7.4, 1.8, -4.4, 4.8], D: [1.8, 8.2, -4.1, 2.3], IB: [-6.45, 0.85, -3.45, 3.85], ID: [2.65, 7.35, -3.25, 1.45], KP: [-0.6, 0.5, 2.05], GC: [-1.2, 0.46, 1.93], HB: 5.4, HD: 5.0, PEN: [-4.35, 0.5, 0.7, 2.25], KIC: 0.05 };
 const c2 = (L) => [(L[0] + L[1]) / 2, (L[2] + L[3]) / 2];
 
 export function candarli(S) {

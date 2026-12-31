@@ -1,6 +1,7 @@
 // TAHİR İLE ZÜHRE MESCİDİ ve türbesi, Konya (Beyhekim mahallesi): kubbeli tuğla mescit, doğusunda çini kaplı kapılı giriş bölümü ve türbe odası.
 // Dayanak: OpenStreetMap sınırı (yaklaşık 10,7 x 8,3 m) ve Commons'taki otuz sekiz fotoğraf. Yükseklik ve açıklıklar on fotoğrafın ortak kamera çözümünden çıkarıldı.
 // P(a, b): a doğu cephesinden doğuya, b güneydoğu köşesinden kuzeye. h: avlu döşemesinden metre; güney ve batıdaki sokak avludan yüksektir.
+import { derinle } from "./bulut-b34-ortak.js";
 import * as THREE from "three";
 import { renk, B, ccw } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -45,7 +46,7 @@ export function tahirZuhre(S) {
   o.insan = () => [[...WI(-3.4, 4.3, 0), P(-2.2, 3.3), "dua", cep ? "ceketli" : "amca", 1], [...W(3.6, 9.2, 0), P(0, 6.2), "bagli", "hanim"], [...WI(-5.6, 3.2, 0), P(-6.6, 0), "bagli", "genc", 1]];
 
   /* ---------- Yüzler: u dışarıdan bakana göre sağa ---------- */
-  const T = takim(S, "tz", { r, L: R.tug, dz: R.dz, orguTon: 1.25 }), { Y, tugla, kemer, moloz, kesme, pano, kutuUv, yanlar, kutu, gozlu, izgara } = T;
+  const T = derinle(takim(S, "tz", { r, L: R.tug, dz: R.dz, orguTon: 1.25 }), { L: R.tug, dz: R.dz }), { Y, tugla, kemer, moloz, kesme, pano, kutuUv, yanlar, kutu, gozlu, izgara } = T;
   const ME = (u, h, d = 0) => W(d, u, h), MS = (u, h, d = 0) => W(u, -d, h), MW = (u, h, d = 0) => W(-O.L - d, -u, h), MN = (u, h, d = 0) => W(-u, O.MB + d, h), MK = (u, h, d = 0) => W(-u, O.B + d, h), MD = (u, h, d = 0) => W(O.KS - d, -u, h);
   const DK = (u0, u1, alt, ust) => ({ u0, u1, alt, ust: () => ust }), KM = (x, w, alt, H, y) => ({ u0: x - w / 2, u1: x + w / 2, alt, ust: kf(w / 2, H, y, x) });
   // Saçak altında akıntı, dipte nem koyuluğu

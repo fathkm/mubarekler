@@ -4,6 +4,8 @@
 // Yön: baş ucu batıda olmalı; bu yüzden tabelalı duvar batıda, soldaki duvar kıble yanında. Haritadaki izin yönü de buna uyuyor.
 // Tahminler: dışın tamamı, odanın görünmeyen doğu ve kuzey yanı, tavan ve çatı. Doğudaki iki açıklık döşemeye vuran iki ışık şeridinden çıkarıldı.
 // Yerel eksen: (0, 0) güneybatı iç köşe; a tabelalı duvar boyunca kuzeye, b duvardan odanın içine (doğuya), h yukarı (0 = döşeme).
+import { canliYap } from "./barok-ortak.js";
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { kar, PI, aralikAc } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla, bosalt } from "./sahabe-ortak.js";
 import { D4 } from "./vezir-ortak.js";
@@ -36,7 +38,8 @@ export function karamanogluMehmedBey(S) {
   const kay = S.t?.kay || [1.2, 7.1], X = eksen(S, [-1.853 - kay[0], 0.305 - kay[1]], AZ, [7, 6], 0.4), { P, ab, W: V, g, hat } = X, cep = !!S.cep, lr = (a, b, t) => a + (b - a) * t;
   const DA = [-KA, AI + KA], DB = [-KA, BI + KA], OA = AI / 2, OB = BI / 2, K1 = 1.4, icte = (a, b, p = 0) => a > DA[0] - p && a < DA[1] + p && b > DB[0] - p && b < DB[1] + p;
   const o = sahneO(S, X, {
-    yari: 9, tepe: 6.3, vakit: "sabah", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(OA, OB), hedefKay: [0, 0], bakisAyar: { u: -0.45, e: 0.1, d: 23, dik: { s: -0.35, e: 0.12, d: 30 } }, yayDar: [-5, 6], yama: { m: P(3.6, BI + 6), y: 12 },
+    yari: 9, tepe: 6.3, vakit: "sabah", icMalzeme: () => malzeme(cep), icKat: g,
+    icCanli: (K, sahne) => { const at = (a, d, h) => { const q = V(a, d, h); return [q[0], q[2], -q[1]]; }; return gunlu(canliYap(S, K, sahne, {}, { at, spot: [6.0, 6.3, 2.5], hedef: [4.4, 2.6, 0.1], guc: 15, isik: [["#ffe9c8", [3.2, 4.6, 2.3], 0.5, 8]], kam: [3, 5, 1.7], icerde: (x, y, h) => { const [a, d] = ab(x, y); return a > 0 && a < AI && d > 0 && d < BI && h > g - 0.3 && h < g + 4; } }), K, at, { renk: "#fff1cf", leke: [yerLeke(4.9, 3.5, 1.5, 2.6, 0.5, { h: 0.02, g: 0.62, yum: 1 }), yerLeke(2.7, 4.1, 1.4, 2.2, 0.5, { h: 0.02, g: 0.5, yum: 1 })] }); }, merkez: P(OA, OB), hedefKay: [0, 0], bakisAyar: { u: -0.45, e: 0.1, d: 23, dik: { s: -0.35, e: 0.12, d: 30 } }, yayDar: [-5, 6], yama: { m: P(3.6, BI + 6), y: 12 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), q = Math.max(DA[0] - 1.5 - a, a - DA[1] - 1.5, DB[0] - 1.5 - b, b - DB[1] - 5, 0) / 7, t = Math.min(1, q); return lr(g + G - 0.02, h, t * t * (3 - 2 * t)); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (!icte(a, b, 0.3)) return undefined; const kp = b > BI - 0.2 && KP.some(([p, q]) => a > p + 0.2 && a < q - 0.2); return kp || (a > 0.3 && a < AI - 0.3 && b > 0.3 && b < BI - 0.1 && !(b < 2.95 && a < 5.8)); },
     dolu: [], sil: (z) => { const m = z.m || [99, 99]; const [a, b] = ab(...m); return Math.hypot(a - OA, b - OB) < 4; }, alan: [], agac: [["cinar", ...P(-7, 1), 0.7], ["cam", ...P(16.5, 2), 0.7]], yuru: [...P(4, 15), ...P(9, 14)]

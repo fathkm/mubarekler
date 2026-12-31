@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki üç serbest fotoğraf (kuzeydoğu köşesi ile köşk; içeride mihrap duvarı ve sanduka; kapıdaki levha). İki kamera da çözüldü.
 // Tahminler: güney ve batı yüzün dışı, kapının kuzeyde oluşu, kubbe ve kasnak, içeride duvarların üst bölümü. Levhadaki yazı fotoğraftan aynen alındı; örtüde yalnız okunan kelime-i tevhid yazıldı, ince kuşaktaki yazı yerine kıvrım dal konuldu.
 // Dış eksen (M): doğu yüzü d = A, u kuzeye; iç eksen (I2): mihrap duvarı d = 0, u batıya, d kuzeye.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { rasgele, doku, tuval } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { takim } from "./tahir-zuhre-orgu.js";
@@ -40,7 +41,7 @@ export function sehzadeOsmanCelebi(S) {
   const yer = (x, y, h) => { const e = Math.max(0, Math.hypot(x, y) - 8), q = Math.min(1, e / 6), z = g - 0.04; return z + (h - z) * q * q * (3 - 2 * q); };
   const o = {
     C: Q(0, 0), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0.6, 0), yari: 4.5, on: yonV(140), tepe: 6.6, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), icKat: g + FI, icMerkez: Q(0, 0),
-    icCanli: (K, s) => canliK(S, K, s, malz(cep), I2, { spot: [0.3, 2.9, 2.9], hedef: [0.2, 1.6, 0], guc: 8, isik: [["#f7f6f4", [0.2, 2.2, 2.4], 4.2, 8], ["#eef4fb", [-1.4, 0.5, 1.1], 2.6, 5], ["#eef4fb", [1.45, 0.5, 1.1], 2.6, 5]], gun: ["icSocGun"], kam: [0.6, 3.4, 1.5], icerde: (u, d, h) => Math.abs(u) < IY && d > 0 && d < 2 * IY + 0.3 && h > -0.3 && h < 5 }), yama: { m: Q(1, 0), y: 17 }, yayDar: [-9, 2], yer,
+    icCanli: (K, s) => gunlu(canliK(S, K, s, malz(cep), I2, { spot: [0.3, 2.9, 2.9], hedef: [0.2, 1.6, 0], guc: 6, isik: [["#f3f4f4", [0.2, 2.2, 2.4], 2.4, 8], ["#eef4fb", [-1.4, 0.5, 1.1], 2.6, 5], ["#eef4fb", [1.45, 0.5, 1.1], 2.6, 5]], gun: ["icSocGun"], kam: [0.6, 3.4, 1.5], icerde: (u, d, h) => Math.abs(u) < IY && d > 0 && d < 2 * IY + 0.3 && h > -0.3 && h < 5 }), K, null, { sahne: s, cevre: 0.62 }), yama: { m: Q(1, 0), y: 17 }, yayDar: [-9, 2], yer,
     serbest: (x, y) => { const [a, b] = it(x, y); if (Math.abs(a) < IY - 0.2 && b > 0.3 && b < 2 * IY - 0.15) return b > 3.25 || b < 1.9; const [u, d] = ters(x, y); if (a > KAP[0] + 0.1 && a < KAP[1] - 0.1 && b >= 2 * IY - 0.15 && b < 2 * IY + DW + 0.2) return true; if (Math.abs(u) < A + 0.3 && Math.abs(d) < A + 0.3) return false; if (u > 3.75 && u < 7 && d > -2 && d < 1.7) return false; return Math.hypot(u, d) < 13 ? undefined : undefined; },
     dolu: [[Q(-A, -A), Q(A, -A), Q(A, A), Q(-A, A)], [Q(4.0, 1.4), Q(6.6, 0.95), Q(6.2, -1.5), Q(3.6, -1.05)]], alan: [["cim", [Q(-14, -10), Q(-4.6, -10), Q(-4.6, 5.5), Q(-14, 5.5)]]], agac: [["cam", ...Q(8.5, 4.6), 1.01, "karacam"], ["cam", ...Q(-9, -5.5), 1.15, "karacam"], ["cinar", ...Q(-12.5, 1), 0.94, "ihlamur"]], sil: (b) => Math.hypot(...b.m) < 4.2, yuru: [...Q(-6, 6), ...Q(3.3, 3.6)]
   };

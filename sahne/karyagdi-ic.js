@@ -10,7 +10,7 @@ import { takim } from "./tahir-zuhre-orgu.js";
 import { khMalzeme, A, R } from "./karyagdi-doku.js";
 import { PEN, UST, ALT, USTK, AZ } from "./karyagdi.js";
 
-const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), SV = renk("#d9cdb8"), AH = renk("#5e2f20"), KNT = renk("#7a4128"), YS = renk("#17a25c");
+const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), SV = renk("#d9cdb8"), AH = renk("#5e2f20"), KNT = renk("#7a4128"), YS = renk("#149a66");
 
 export function khIc(S, o) {
   const P0 = o.g + A.ICZ, C = o.C, r = rasgele(1577), cep = !!S.cep, e8 = A.IC * Math.tan(PI / 8), w = (a, b, h) => [...o.P(a, b), P0 + h], T = takim(S, "ic", { r, L: [B], dz: B }), { pano, yanlar, kutu } = T, z0 = -A.ICZ, KY = 5.35, KR = 3.0;
@@ -59,7 +59,7 @@ export function khCanli(o, S, Kk, sahne) {
   return {
     isik, dolgu,
     icerde(x, y, h) { if (h < g - 0.4 || h > g + 7.6) return false; const [a, b] = o.ab(x, y); return o.uzak(a, b) < A.IC + 0.02 || (Math.abs(a) < 0.5 && b > 0 && b < A.IC + 0.35); },
-    zaman(z) { const n = z.gece > 0.7, e = n ? 0.03 : z.gece > 0.1 ? 0.4 : 1; isik.userData.g = n ? 12 : 9; dolgu.userData.g = 3.6; yan.userData.g = 4; M.icGun.emissiveIntensity = 1.05 * e; M.icKristal.emissiveIntensity = n ? 1.2 : 0.35; },
+    zaman(z) { const n = z.gece > 0.7, e = n ? 0.03 : z.gece > 0.1 ? 0.4 : 1; isik.userData.g = n ? 9 : 5.6; dolgu.userData.g = 2.7; yan.userData.g = 2.2; M.icGun.emissiveIntensity = 1.05 * e; M.icKristal.emissiveIntensity = n ? 1.2 : 0.35; },
     yak(a) { for (const l of [isik, dolgu, yan]) l.intensity = a ? l.userData.g ?? 6 : 0; },
     ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.12, 60, rt)); kam.position.set(...w(1.3, 0.8, 2.2)); sahne.s.add(kam); const L = Object.entries(M).filter(([k]) => k.startsWith("ic")).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const q of L) { q.envMap = p.texture; q.envMapIntensity = i ? 1 : 0.8; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
   };
