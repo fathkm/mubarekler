@@ -24,7 +24,7 @@ const C = (h) => new THREE.Color(h);
 /** Çevre verisi inerken fotoğraf dokuları ve türbenin modeli de istenir; sahne kurulurken ikisi birbirini beklemez */
 export const onYukle = (t, cep) => { if (cep) fotoOlcu(cep > 1 ? 256 : 512); return Promise.all([fotoYukle(), asilHazirla(t)]); };
 /** Kart okunurken dokular yalnız tarayıcının önbelleğine iner: çözülmez, bellekte yer tutmaz */
-export async function dokuIndir() { const k = new URL("../doku/", import.meta.url).href, b = await (await fetch(k + "bilgi.json")).json(); for (const ad of [...Object.keys(b).flatMap((a) => [a + "_r", a + "_n"]), "y_ot"]) await (await fetch(k + ad + ".webp", { priority: "low" })).blob(); }
+export async function dokuIndir(kucuk) { const d = new URL("../doku/", import.meta.url).href, k = kucuk ? d + "k/" : d, b = await (await fetch(d + "bilgi.json")).json(); for (const ad of [...Object.keys(b).flatMap((a) => [a + "_r", a + "_n"]), "y_ot"]) await (await fetch((ad === "y_ot" ? d : k) + ad + ".webp", { priority: "low" })).blob(); }
 // Dokuların ölçü bilgisi resimlerden çok önce gelir; modeller kurulurken yalnız o gerekir
 const bilgiGelsin = async (y) => { let son = false; y.then(() => (son = true), () => (son = true)); while (!son) { try { zeminBilgi(); return; } catch { await new Promise((r) => setTimeout(r, 10)); } } };
 // az: güneşin yönü (kuzeyden saat yönüne), el: yüksekliği

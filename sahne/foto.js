@@ -4,9 +4,9 @@ import * as THREE from "three";
 const KOK = new URL("../doku/", import.meta.url).href;
 let bilgi = null, soz = null, olcu = 1024;
 export const fotoOlcu = (n) => (olcu = n); // telefonda 512
-const depo = {}, D = {};
+const depo = {}, D = {}, KUCUK = /_[rn]$/; // telefon, doku/k içindeki 512 noktalık kopyaları indirir (6,1 yerine 1,5 MB)
 
-const resim = (ad, kez = 0) => new Promise((tamam, hata) => { const i = new Image(); i.onload = () => tamam(i); i.onerror = () => (kez < 3 ? setTimeout(() => resim(ad, kez + 1).then(tamam, hata), 400 * 2 ** kez) : hata(new Error("doku yok: " + ad))); i.src = KOK + ad + ".webp" + (kez ? "?" + kez : ""); });
+const resim = (ad, kez = 0) => new Promise((tamam, hata) => { const i = new Image(); i.onload = () => tamam(i); i.onerror = () => (kez < 3 ? setTimeout(() => resim(ad, kez + 1).then(tamam, hata), 400 * 2 ** kez) : hata(new Error("doku yok: " + ad))); i.src = KOK + (olcu <= 512 && kez < 2 && KUCUK.test(ad) ? "k/" : "") + ad + ".webp" + (kez ? "?" + kez : ""); });
 async function yap(ad, renk, ek = {}) {
   let r = await resim(ad); if (olcu < 1024 && Math.max(r.width, r.height) > olcu) { const k = olcu / Math.max(r.width, r.height), c = document.createElement("canvas"); c.width = Math.round(r.width * k); c.height = Math.round(r.height * k); const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(r, 0, 0, c.width, c.height); r = c; }
   const t = new THREE.Texture(r); if (renk) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = ek.kart ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = ek.kart ? 4 : 8; t.needsUpdate = true; return t;
