@@ -3,6 +3,7 @@
 // Var olan: dört duvar, saçak döşemesi, kubbe ve alemi, demirli iki pencere ve siperlikleri, sundurma, kapı yeri; içeride örtülü sanduka, pencereler, minderler, halılar, duvar levhaları.
 // Tahmin: cephelerin yönü (çevredeki evlerden ve sokaktan), sandukanın fotoğraf dışında kalan ucu, içeride arkada kalan iki duvar, kapı kanadı, kubbenin içi.
 // Yerel eksen: b = 0 pencereli yan cephe, b sokağa doğru, a sağa. Sundurma a < 0 tarafında.
+import { basitIc, temas, odaTemas } from "./bulut-d-ic34.js";
 import { cevreEkle, komsuRenk, lambaDirek, kablo } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
@@ -24,11 +25,12 @@ export function hzHamzaMakami(S) {
   });
   o.ziyaret = () => [
     { yol: [W(-2.9, 4.4, 1.7), W(-2.6, 2.6, 1.65)], bak: W(0.6, -1.6, 1.9), ad: "Hz. Hamza Makamı", yazi: "Antakya’da, Peygamber Efendimiz’in amcası Hz. Hamza’ya nispet edilen makam. Hz. Hamza, Uhud Gazvesi’nde şehit düşmüştür ve kabri Medine’de Uhud Şehitliği’ndedir; burası onun hatırasına ziyaret edilir." },
-    { yol: [W(-3.2, -1.4, 1.65), W(-0.7, -1.95, F0 + 1.55), W(0.75, -1.95, F0 + 1.55)], bak: W(3.9, -2.9, F0 + 0.7), ad: "Makamın içi", yazi: "Kubbeli küçük odada, örtülerle kaplı sanduka ile duvar diplerinde minderler ve halılar vardır. İç fotoğraf odanın bir köşesini gösterir; fotoğrafta görünmeyen duvarlar sade bırakıldı." },
+    { yol: [W(-3.2, -1.4, 1.65), W(-0.7, -1.95, F0 + 1.55), W(0.75, -1.95, F0 + 1.6), W(1.7, -3.1, F0 + 1.62), W(2.2, -4.2, F0 + 1.62)], bak: W(3.75, -0.9, F0 + 0.95), ad: "Makamın içi", yazi: "Kubbeli küçük odada, örtülerle kaplı sanduka ile duvar diplerinde minderler ve halılar vardır. İç fotoğraf odanın bir köşesini gösterir; fotoğrafta görünmeyen duvarlar sade bırakıldı." },
     { yol: [W(6.6, 3.4, 1.7), W(8.6, 1.4, 1.7)], bak: W(4.2, -2.3, 2.3), ad: "Kubbe", yazi: "Beyaz sıvalı yapının üstünü alçak bir kubbe örter. Pencereler yeşil demirli ve betondan siperliklidir." }
   ];
+  basitIc(o, S, hmMalzeme, "icHm", W, [0.05, 5.3, -5, -0.05, 0, 5], { spot: [1.0, -4.0, F0 + 2.9], hedef: [3.6, -1.4, F0], guc: 9, isik: [["#fbfaf6", [2.4, -2.6, F0 + 2.5], 5.5, 9], ["#fff6ea", [3.4, -1.0, F0 + 1.9], 1.8, 5]], kam: [2.2, -2.6, F0 + 1.6] }); o.icMerkez = P(2.6, -2.6);
   o.insan = () => []; duvarSil(S, (x, y) => { const [a, b] = ab(x, y); return a > -5 && a < 9 && b > -7 && b < 5; }); takimla(S, "hm", o, R.beton, R.yesil, 2930); const { r, T_: K } = o, { Y, pano, yanlar, kutu } = K;
-  const ISI = [2.7, 2.5, 2.15], sic = (c) => c.map((v, i) => v * ISI[i]), I = (n) => S.b("icHm" + n), ikutu = (ad, ...q) => kutu("icHm" + ad, ...q.slice(0, -1), sic(q.at(-1))), ip = (ad, N, L, d, c, f, b) => pano("icHm" + ad, N, L, d, sic(c), f, b), icub = (p, q, k, c, n = 6) => cubuk(S, "icHmDuz", p, q, k, sic(c), n), ido = (ad, L, c, u = uv) => I(ad).dort(...L.map((v) => W(...v)), u, sic(c));
+  const ISI = [1.12, 1.1, 1.06], sic = (c) => c.map((v, i) => v * ISI[i]), I = (n) => S.b("icHm" + n), ikutu = (ad, ...q) => kutu("icHm" + ad, ...q.slice(0, -1), sic(q.at(-1))), ip = (ad, N, L, d, c, f, b) => pano("icHm" + ad, N, L, d, sic(c), f, b), icub = (p, q, k, c, n = 6) => cubuk(S, "icHmDuz", p, q, k, sic(c), n), ido = (ad, L, c, u = uv) => I(ad).dort(...L.map((v) => W(...v)), u, sic(c));
   const uS = (u, h) => [u / 2.6, h / 2.6], PF = D4(2.15, 3.0, 1.7, 2.55), PG = D4(1.99, 2.89, 1.66, 2.53), KP = D4(B - 2.36, B - 1.54, F0, 2.5);
 
   function pencere(M, p, siper = true) {
@@ -57,6 +59,7 @@ export function hzHamzaMakami(S) {
     // Kubbe açıklığı ve kubbe içi
     { const q0 = 2.0, n = 44, dik = [T - 0.02, A - T + 0.02, -B + T - 0.02, -T + 0.02], kes = (f) => { const c = Math.cos(f), s = Math.sin(f); return Math.min(c > 1e-6 ? (dik[1] - CA) / c : c < -1e-6 ? (dik[0] - CA) / c : 99, s > 1e-6 ? (dik[3] - CB) / s : s < -1e-6 ? (dik[2] - CB) / s : 99); }, kos = [[dik[0], dik[2]], [dik[1], dik[2]], [dik[1], dik[3]], [dik[0], dik[3]]].map(([x, y]) => Math.atan2(y - CB, x - CA)), F = [...Array.from({ length: n }, (_, i) => (i / n) * 2 * PI - PI), ...kos].sort((a, b) => a - b), pt = (f, q) => [CA + Math.cos(f) * q, CB + Math.sin(f) * q, HT]; F.forEach((f, i) => { const e = i + 1 < F.length ? F[i + 1] : F[0] + 2 * PI; if (e - f > 1e-6) ido("Ak", [pt(e, q0), pt(f, q0), pt(f, kes(f + 1e-7)), pt(e, kes(e - 1e-7))], kar(R.icAk, 0.85)); const t = (z, j) => { const k = (j / 8) * (PI / 2); return [CA + Math.cos(z) * q0 * Math.cos(k), CB + Math.sin(z) * q0 * Math.cos(k), HT + 1.6 * Math.sin(k)]; }; for (let j = 0; j < 8; j++) ido("Ak", [t(e, j), t(f, j), t(f, j + 1), t(e, j + 1)], kar(R.icAk, 0.95 - 0.02 * j), [0, 0, 0.2, 0, 0.2, 0.2, 0, 0.2]); }); }
     ido("Duz", [[T, -B + T, F0], [A - T, -B + T, F0], [A - T, -T, F0], [T, -T, F0]], R.icYer);
+    odaTemas(S, "icHmTemas", W, [T, A - T, -B + T, -T], F0 + 0.03, 0.5); temas(S, "icHmTemas", W, [3.2, 4.62, -4.45, -2.4], F0 + 0.03, 0.35);
     const hali = (ad, [a0, b0, a1, b1], k, c, don, e = 0) => { const v = (a, b) => [a + (b - b0) * e, b, F0 + k]; ido(ad, [v(a0, b0), v(a1, b0), v(a1, b1), v(a0, b1)], c, don ? [0, 0, 0, 1, 1, 1, 1, 0] : uv); }, C = [0.48, 0.48, 0.48]; hali("Kirmizi", [2.3, -2.5, 3.25, -0.95], 0.004, C); hali("Kirmizi", [3.3, -2.1, 5.1, -0.7], 0.004, C, true); hali("Bej", [3.02, -1.5, 4.3, -1.05], 0.012, C, true); hali("Bej", [2.95, -3.0, 3.75, -1.55], 0.01, C, false, 0.1); hali("Gri", [1.0, -2.9, 2.32, -0.95], 0.01, C); hali("YesilH", [0.75, -2.3, 1.55, -1.25], 0.016, C); hali("Mor", [2.3, -3.6, 3.0, -2.5], 0.006, C); hali("Bej", [2.55, -2.9, 3.02, -2.05], 0.016, C, false, 0.2); hali("Kirmizi", [0.4, -4.6, 2.2, -3.0], 0.005, C, true);
     // Duvardakiler: siyah örtü ve hat levhası
     { const w = 0.66; ip("Siyah", (u, h, d = 0) => fF(2.92 - u, h, d), D4(0, w, 1.18, 1.64), 0.012, [0.85, 0.85, 0.85], (u, h) => [u / w, (h - 1.18) / 0.46]); for (const h of [1.18, 1.64]) icub(fF(2.95, h, 0.02), fF(2.23, h, 0.02), 0.01, R.kapi); const M = (u, h, d = 0) => fF(1.8 - u, h, d); ikutu("Duz", M, 0.25, 1.97, 0.53, 0.47, 0, 0.025, R.kapi); ip("Hat", M, D4(0, 0.5, 1.985, 2.425), 0.028, [0.85, 0.85, 0.85], (u, h) => [u / 0.5, (h - 1.985) / 0.44]); }

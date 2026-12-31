@@ -3,6 +3,7 @@
 // Var olan: ön duvar, kemerli pencere, duvar lambaları, sac kubbe ve ekleri, iki sıra kıvrımlı parmaklık, köşedeki sıvalı duvar ucu, avlu karosu, sağdaki büyük ağaç; içeride sanduka ve örtüleri, kapı, mermer duvarlar, kitaplık, masalar, halılar, kirişler.
 // Tahmin: arka ve sağ yüz, caddeye bakan yüzün ayrıntısı, yapının köşedeki tam yeri ve yönü, odanın solundaki kapalı bölüm (yalnız dıştan görünüyor).
 // Yerel eksen: b = 0 ön duvar, b bakana doğru, a sağa; oda içi (x, y): x sol duvardan, y kapı duvarından.
+import { basitIc, temas, odaTemas, huzme } from "./bulut-d-ic34.js";
 import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
@@ -28,11 +29,12 @@ export function sihMuhammedAbbari(S) {
   const O = (x, y, h) => W(OX + x, OY + y, h);
   o.ziyaret = () => [
     { yol: [W(0.4, 6.6, 1.7), W(1.5, 4.9, 1.65)], bak: W(2.9, 0, 1.45), ad: "Şıh Muhammed Abbârî Türbesi", yazi: "Halk arasında Yeşil Türbe diye bilinir. Kaynağa göre Şıh Muhammed Abbârî’nin 1800’lü yıllarda yaşadığı ve burada imamlık yaptığı söylenir. Türbe Burhan Felek Caddesi üzerinde, küçük bir bahçe içindedir." },
-    { yol: [O(1.68, 5.75, 1.72), O(1.7, 5.45, 1.66)], bak: O(1.85, 2.6, 0.85), ad: "Sanduka", yazi: "Yeşil boyalı kaidenin üstündeki sanduka, işlemeli örtüler ve yeşil atlasla kaplıdır. Duvarlardaki yazılar fotoğraftan okunamadığı için levhalar boş bırakıldı. Ruhuna bir Fâtiha okunur." },
+    { yol: [O(1.68, 5.75, 1.72), O(1.7, 5.45, 1.66)], bak: O(1.85, 2.6, 0.7), ad: "Sanduka", yazi: "Yeşil boyalı kaidenin üstündeki sanduka, işlemeli örtüler ve yeşil atlasla kaplıdır. Duvarlardaki yazılar fotoğraftan okunamadığı için levhalar boş bırakıldı. Ruhuna bir Fâtiha okunur." },
     { yol: [O(0.75, 4.75, 1.62), O(0.66, 4.3, 1.6)], bak: O(1.9, 1.3, 0.8), ad: "Oda ve kapı", yazi: "Oda gri mermer kaplıdır; üstünü yeşil sac kubbe örter. Duvar dibinde kitaplar durur, kapı bahçeye açılır. Kaynağa göre en çok cuma günleri ve ramazan ayında ziyaret edilir; yangın tehlikesi yüzünden içeride mum yakılması yasaktır." }
   ];
+  basitIc(o, S, ytMalzeme, "icYt", O, [0.05, OW - 0.05, 0.05, OD - 0.05, -0.2, 5], { cevre: 0.55, spot: [0.7, 5.3, 2.7], hedef: [2.1, 2.2, 0.5], guc: 13, isik: [["#eef4f2", [2.1, 5.0, 2.1], 3.0, 7], ["#f2f3f6", [2.1, 1.0, 2.0], 2.0, 5]], kam: [2.9, 4.8, 1.5] }); o.icMerkez = P(OX + 2.1, OY + 3);
   o.insan = () => []; duvarSil(S, (x, y) => uz(...ab(x, y)) < 1); takimla(S, "yt", o, R.dam, R.demir, 2718); const { r, T_: K } = o, { Y, pano, yanlar, kutu } = K, hat = X.hat;
-  const ISI = [2.75, 2.5, 2.15], sic = (c) => c.map((v, i) => v * ISI[i]), I = (n) => S.b("icYt" + n), ikutu = (ad, ...q) => kutu("icYt" + ad, ...q.slice(0, -1), sic(q.at(-1))), ohat = ([x0, y0], [x1, y1]) => hat([OX + x0, OY + y0], [OX + x1, OY + y1]), icub = (p, q, k, c, n = 6) => cubuk(S, "icYtDuz", p, q, k, sic(c), n);
+  const ISI = [1.05, 1.03, 1.0], sic = (c) => c.map((v, i) => v * ISI[i]), I = (n) => S.b("icYt" + n), ikutu = (ad, ...q) => kutu("icYt" + ad, ...q.slice(0, -1), sic(q.at(-1))), ohat = ([x0, y0], [x1, y1]) => hat([OX + x0, OY + y0], [OX + x1, OY + y1]), icub = (p, q, k, c, n = 6) => cubuk(S, "icYtDuz", p, q, k, sic(c), n);
   const KP = D4(1.52, 2.44, 0, 1.88); // kapı, oda ekseninde
 
   function duvarlar() {
@@ -110,6 +112,7 @@ export function sihMuhammedAbbari(S) {
     // Plastik koltuk: sırtı sağ duvara
     { const c = R.cam, K0 = (x, y, h) => O(3.32 + x, 1.62 + y, h), T = (p, q, k) => icub(K0(...p), K0(...q), k, c, 8); for (const y of [0.03, 0.5]) { T([0.03, y, 0], [0.07, y, 0.4], 0.026); T([0.52, y, 0], [0.46, y, 0.42], 0.026); T([0.06, y, 0.4], [0.05, y, 0.62], 0.02); T([0.05, y, 0.63], [0.46, y, 0.66], 0.026); T([0.46, y, 0.42], [0.56, y, 0.74], 0.022); } const n = 8; ag(I("Duz"), (i, j) => K0(0.02 + (0.48 * i) / n, 0.02 + (0.49 * j) / n, 0.42 - 0.03 * Math.sin((i / n) * PI) * Math.sin((j / n) * PI)), n, n, () => sic(c), (i, j) => [i, j]); ag(I("Duz"), (i, j) => { const h = j / n, w = 0.25 * (1 - 0.35 * Math.max(0, h - 0.55) ** 1.3 * 2); return K0(0.46 + 0.16 * h + 0.03 * (1 - ((2 * i) / n - 1) ** 2), 0.265 + w * ((2 * i) / n - 1), 0.4 + 0.5 * h); }, n, n, (i) => sic(kar(c, i % 2 ? 0.85 : 1)), (i, j) => [i, j]); T([0.02, 0.02, 0.4], [0.02, 0.51, 0.4], 0.018); }
     // Halılar
+    odaTemas(S, "icYtTemas", O, [0, OW, 0, OD], 0.022, 0.8); temas(S, "icYtTemas", O, [1.3, 2.35, 1.2, 4.1], 0.024, 0.45); for (const [q, w] of [[3.1, 0.34], [3.7, 0.3], [4.35, 0.36]]) huzme(S, "icYtHuzme", O, [[0.25, q], [0.95, q + 0.1], [0.95, q + 0.1 + w], [0.25, q + w]], 0.028);
     const hali = (ad, x0, x1, y0, y1, c, sac) => { I(ad).dort(O(x0, y1, 0.014), O(x1, y1, 0.014), O(x1, y0, 0.014), O(x0, y0, 0.014), uv, sic(c)); if (sac) for (let i = 0; i < 50; i++) icub(O(x0 + ((x1 - x0) * i) / 50, y1, 0.012), O(x0 + ((x1 - x0) * i) / 50 + (r() - 0.5) * 0.015, y1 + 0.09, 0.01), 0.003, kar(R.kitap[4], 0.6), 3); }; hali("Hali", 0.32, 1.27, 1.95, 3.78, [0.6, 0.56, 0.5], true); hali("Hali2", 2.36, 3.4, 2.2, 3.95, [0.42, 0.42, 0.4], false);
   }
   o.yap = () => { duvarlar(); kubbe(); parmaklik(); bahce(); oda(); sanduka(); esya(); bosalt(S, o, [[-2.6, 14.2, -10.4, 6]]); };

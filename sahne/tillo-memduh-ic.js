@@ -1,6 +1,8 @@
+import { tilloMalzeme } from "./tillo-doku.js";
 // SULTAN MEMDÛH TÜRBESİ'nin içi: açık yeşil duvarlı uzun bölüm.
 // Dayanak: Dosseman'ın Commons'taki iki iç fotoğrafı (8842 panorama, 8843; CC BY-SA 4.0). Kapıların yeri ve bölümün uçları kısmen tahmindir.
 // Yeşil örtülü sandukanın levhası tam okunamadı: adı yazılmadı, bezeme kondu.
+import { icIsikla } from "./bulut-d-ic34.js";
 import { renk, B, icinde, ccw } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { yuz, sekilN, dortN } from "./bursa-ortak.js";
@@ -43,5 +45,5 @@ export function mdIc(S, o) {
   avize(S, K(-3.4, -4.4), g + 2.95, g + H, 0.62); avize(S, K(6.1, -4.4), g + 3.2, g + H, 0.4); void PI;
 }
 export function mdCanli(o, S, K, sahne) {
-  return tilloCanli(o, K, sahne, { menzil: 4.9, ort: [-2, -3.6, 2.2], icerde: (a, b, h) => h < 4.8 && (icinde(OY.p, a, b) || (Math.abs(a - OY.KX) < 0.55 && b > -7 && b < -6)), L: [{ p: [-3.2, -3.6, 3.9], g: 11, golge: 1, r: "#fff2e2", m: 14 }, { p: [-7.6, -4.8, 2.6], g: 3.2, m: 9, r: "#fbfff2" }, { p: [3.2, -4.4, 3.4], g: 8, m: 10, r: "#f4f8ff" }] });
+  return icIsikla(tilloCanli(o, K, sahne, { menzil: 4.9, ort: [-2, -3.6, 2.2], icerde: (a, b, h) => h < 4.8 && (icinde(OY.p, a, b) || (Math.abs(a - OY.KX) < 0.55 && b > -7 && b < -6)), L: [{ p: [-3.2, -3.6, 3.9], g: 11, golge: 1, r: "#fff2e2", m: 14 }, { p: [-7.6, -4.8, 2.6], g: 3.2, m: 9, r: "#fbfff2" }, { p: [3.2, -4.4, 3.4], g: 8, m: 10, r: "#f4f8ff" }] }), tilloMalzeme(), "icTl", { cevre: 0.55, dolgu: 0.6, ana: 1 });
 }

@@ -9,7 +9,7 @@ import { kirM } from "./bulut-d-ortak.js";
 const G_ = (h, k) => renk(h).map((v) => v * k); // gölgedeki yüz: renkler fotoğraftaki bulutlu gün ışığına göre açıldı
 export const R = {
   siva: G_("#e3dac5", 1.75), sivaD: G_("#d9d2c0", 1.35), sivaK: G_("#b3ab98", 1.2), pvc: G_("#f4f1ea", 1.35), pvcK: G_("#bdbab2", 1.2), krem: G_("#e2dab0", 1.3), conta: renk("#3a3d3c"), silme: G_("#dfe6d6", 1.05), fayans: ["#e0cfb4", "#d7c6aa", "#e6d7bf"].map((h) => G_(h, 1.25)), fayansY: ["#a3967f", "#9a8d76", "#aa9d85"].map((h) => G_(h, 1.15)), derz: renk("#4a443b"), beton: renk("#8c8c80"), kablo: renk("#7f7b72"), kilit: renk("#2a2c2d"), pirinc: renk("#c9c2a6"),
-  zemin: renk("#7d9152"), ortu: renk("#1f8a62"), seritA: renk("#a99d7a"), seritB: renk("#75684a"), sirma: renk("#d3b04e"), duvar: renk("#a39743"), duvarK: renk("#7d7431"), altin: renk("#bfa052"), hat: renk("#1b1c1c"), gumus: renk("#a9aaa6"), yesilH: renk("#34503a"), bayrak: renk("#b3202a"), bayrakK: renk("#84161f"), beyaz: renk("#ecebe6"), tesbih: renk("#4a2f24"), tesbihY: renk("#1f6b55"), kagit: renk("#d9dcd4"),
+  zemin: G_("#6d8a3e", 0.62), ortu: G_("#1f8a62", 0.85), seritA: renk("#a99d7a"), seritB: renk("#75684a"), sirma: renk("#d3b04e"), duvar: G_("#8f963a", 0.6), duvarK: G_("#6a702b", 0.55), altin: renk("#bfa052"), hat: renk("#1b1c1c"), gumus: renk("#a9aaa6"), yesilH: renk("#34503a"), bayrak: G_("#b3202a", 0.7), bayrakK: renk("#84161f"), beyaz: renk("#ecebe6"), tesbih: renk("#4a2f24"), tesbihY: renk("#1f6b55"), kagit: renk("#d9dcd4"),
   parke: G_("#d6d0c0", 1.05), pencere: renk("#e4e6e7"), kapi: renk("#6b4a35"), ot: T_(["#5d7f3a", "#6f9147", "#4c6d30"]), kuru: T_(["#a08a58", "#b39b66", "#8a7748"])
 };
 // Serpme sıva: kısa kıvrık tümsekler

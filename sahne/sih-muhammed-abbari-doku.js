@@ -1,4 +1,5 @@
 // Şıh Muhammed Abbârî türbesi (Yeşil Türbe): renkler ve kaplamalar (tamamı çizim). Renkler Seyfettin33'ün iki fotoğrafından; gece ışığının sarısı ayıklandı.
+import { icEk } from "./bulut-d-ic34.js";
 import { Mt, Ic } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { isle } from "./foto.js";
@@ -25,7 +26,7 @@ const boyaT = () => { const n = 1024, [c, x] = tuval(n, 512), r = rasgele(2705);
 // Boyalı sac kubbe
 const sacT = () => { const [c, x] = tuval(512, 512), r = rasgele(2706); x.fillStyle = "#64744f"; x.fillRect(0, 0, 512, 512); x.filter = "blur(14px)"; for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(${["82,96,64", "122,134,98", "98,92,62"][(r() * 3) | 0]},.3)`; x.fillRect(r() * 512, r() * 512, 20 + r() * 80, 60 + r() * 200); } x.filter = "none"; nokta(x, r, 512, 512, 9000, [["52,56,38", 0.35, 4], ["156,164,128", 0.25, 3]]); return c; };
 const al = (f) => (typeof f === "function" ? f() : f), M = (f, o = {}) => Mt({ map: doku(al(f)), roughness: 0.95, ...o }), Im = (f, t) => Ic({ map: doku(al(f), { tekrar: t }), roughness: 0.6 });
-export const ytMalzeme = (cep) => sekizMalzeme("yt", cep, 2700, { guc: 0.6 }, () => ({
+export const ytMalzeme = (cep) => sekizMalzeme("yt", cep, 2700, { guc: 0.6 }, () => ({ ...icEk("icYt", { renk: "#ffb878", huzme: 0.75 }),
   ytYap: Mt({ roughness: 0.65, side: 2 }), ytTas: M(mermerT(2707, { en: 256, boy: 170.67, h: 1024, renkler: ["#bda684", "#b39d7c", "#c6b08e", "#ab9474"], damar: ["140,122,98", "206,192,168", "122,104,84"], derz: "#75664f", sasirt: 0, n: 40, kal: 2 })), ytSiva: M(eskiT(2708, "#c3b394", "104,88,62", 0.35)()), ytKubbe: Mt({ map: doku(sacT()), roughness: 0.6, side: 2 }), ytKaro: M(karoT), ytKald: M(eskiT(2709, "#a49c90", "70,64,56", 0.4)()), ytGovde: M(eskiT(2710, "#9a958b", "70,66,58", 0.5)()), ytKir: kirM(cep, 2711, { ust: 0.12, akinti: 0.14, leke: 0.12, dip: 0.35, renk: [92, 78, 58], yosun: [80, 76, 52] }), ytYer: isle(Mt({ roughness: 0.98, side: 2 }), "puruzlu", { uv: [1, 1], guc: 0.5, kabart: 0.5, doy: 0.05 }),
   icYtMermer: Im(mermerT(2712, { en: 204.8, boy: 102.4, renkler: ["#8d8b94", "#807f8b", "#99969d", "#76757f", "#908a92"], damar: ["200,200,214", "92,86,104", "222,222,230", "110,82,96"], derz: "#b5b2ae" })), icYtYer: Im(mermerT(2713, { en: 256, boy: 256, renkler: ["#565c68", "#4c525e", "#606672"], damar: ["130,138,150", "44,48,56", "168,174,184"], derz: "#33363c", sasirt: 0, n: 30 })), icYtOrtu: Ic({ map: doku(ortuT()), roughness: 0.9, side: 2 }), icYtHali: Im(haliT("#cbbd9c", "#a89a74", "#a8402c", 2714), false), icYtHali2: Im(haliT("#8f897a", "#77725f", "#74705c", 2715), false), icYtMasa: Im(haliT("#7a1f28", "#d8c79a", "#d8c79a", 2716), false), icYtBoya: Im(boyaT), icYtAk: Im(eskiT(2717, "#cfd0cd", "120,122,124", 0.2)()), icYtDuz: Ic({ roughness: 0.95, side: 2 }), icYtSaten: Ic({ roughness: 0.6, side: 2 })
 }));

@@ -1,4 +1,5 @@
 // Torumtay Türbesi'nin dokuları: yüksek kabartma yükseklikleri, oyma şeritleri, bezeme levhaları, iç kaplamalar. Tamamı çizim.
+import { icEk } from "./bulut-d-ic34.js";
 import * as THREE from "three";
 import { doku, rasgele, tuval } from "./dokular.js";
 import { isle, unutulacak } from "./foto.js";
@@ -57,7 +58,7 @@ const kucult = (c, k = 0.7) => { const [y, x] = tuval(Math.round(c.width * k), M
 export function toMalzeme() {
   if (onb) return onb; const Y = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.93, ...o }), gz = tufDoku(1.6, 1279), gm = tufDoku(0.5, 1280), [oc, ok] = seritTuval(["palmetli", "rumi", "yildiz", "gecme", "orgu", "burma"], 256, 1024, 1267, { dip: 0.4 }), [pc, pk] = levhalar();
   const ic = (o) => { const m = Y(o); m.onBeforeCompile = (h) => { h.fragmentShader = h.fragmentShader.replace("#include <lights_fragment_begin>", THREE.ShaderChunk.lights_fragment_begin.replace("#if ( NUM_HEMI_LIGHTS > 0 )", "#if 0")); }; return m; };
-  return (onb = { 
+  return (onb = { ...icEk("icTo"), 
     toTas: isle(Y({ map: gz }), "tas", { uv: [4, 4], guc: 0.45, kabart: 1.8, doy: 0.08, buyut: 0.6 }), toMer: isle(Y({ map: gm, roughness: 0.75 }), "puruzlu", { uv: [4, 4], guc: 0.3, kabart: 0.35, doy: 0.06 }), toSilme: isle(Y({ map: gz }), "puruzlu", { uv: [4, 4], guc: 0.4, kabart: 0.55, doy: 0.08 }),
     toOyma: Y({ map: doku(kucult(oc), { tam: true }), bumpMap: doku(ok, { renk: false }), bumpScale: 3 }), toPano: Y({ map: doku(kucult(pc), { tam: true, tekrar: false }), bumpMap: doku(pk, { renk: false, tekrar: false }), bumpScale: 3 }),
     toDuvar: isle(Y({ map: doku(blok(1268, ["#bdb099", "#b0a28b", "#c7bba6", "#a79983", "#b9a892"], { sira: 9, w0: 0.5, w1: 1.1, derz: "#8d8270", dg: 3, yas: 0.3 })) }), "tas", { uv: [4, 4], guc: 0.7, kabart: 1, doy: 0.1 }),

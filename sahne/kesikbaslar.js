@@ -3,6 +3,7 @@
 // Var olan: cephenin taşları ve tuğlaları, bezemeli tuğla köşe, büyük kemerli açıklık, basık kemerli koyu kapı, mazgal, beyaz ayak duvarı, küçük demirli açıklık, cami kemeri, demirli pencere, kırmızı halı.
 // Tahmin: külliyenin dışı (haritadaki taban, sade kütle), girişin yeri, odanın öbür iki duvarı, kubbe. Türbenin içi, iki sanduka ve açıklığa yığılmış eşya çizilmedi.
 // Yerel eksen: b cepheden caminin içine, a cepheye bakanın sağı; h = 0 halı; (0,0) kapının sağ ayağının dibi.
+import { basitIc, temas, odaTemas } from "./bulut-d-ic34.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -31,6 +32,7 @@ export function kesikbaslar(Sh) {
     { yol: [W(-2.5, -3.6, 1.55), W(-2.45, -1.5, 1.6), W(-2.4, 3.6, 1.6), W(-1.4, 4.2, 1.6), W(1.3, 6.2, 1.6)], bak: W(2.0, 0, 2.0), ad: "Türbe cephesi", yazi: "Kaynağa göre iki katlı yapının tuğla süslemeli cephesi Selçuklu dönemindendir. Bugün caminin büyük kemeri altında kalır; kaba taşlar, tuğla sıraları ve üçgen örgülü bezeme yan yana görülür." },
     { yol: [W(1.8, 3.0, 1.55), W(3.5, 2.7, 1.4)], bak: W(3.6, 0, 0.95), ad: "Alt kat", yazi: "Kaynağa göre alt katta iki sanduka vardır. 1958’deki onarımda burada başsız yedi beden bulunduğu için halk bu adı vermiştir; kimlikleri bilinmez. İçini gösteren fotoğraf olmadığından ziyaret küçük açıklığın önünde biter. Ruhlarına bir Fâtiha okunur." }
   ];
+  basitIc(o, Sh, kjMalzeme, "icKj", W, [-3.4, 6, -2.9, 7.6, -0.3, 7], { spot: [5.0, 5.4, 4.6], hedef: [1.6, 0.4, 1.0], guc: 26, isik: [["#f8f5ee", [2.2, 4.2, 4.4], 11, 14], ["#f6f3ec", [4.4, 6.2, 3.4], 6, 11], ["#fff0da", [-2.4, 0.4, 3.4], 5, 8]], kam: [2.2, 4.4, 1.8] }); o.icMerkez = P(2, 3.5);
   o.insan = () => []; duvarSil(Sh, (x, y) => icinde(x, y) || Math.hypot(x, y) < 16); takimla(Sh, "kj", o, R.tas, R.koyu, 4930); const { r, T_: K } = o, { Y, pano, yanlar } = K, C = R.ic, Iy = (n) => Sh.b("icKj" + n), cub = (ad, p, q, k, c, n = 6) => cubuk(Sh, ad, p, q, k, c, n), ip = (ad, ...z) => pano("icKj" + ad, ...z), U3 = (u, h) => [u / 2.4, h / 2.4];
 
   function dis() {
@@ -70,7 +72,7 @@ export function kesikbaslar(Sh) {
       // Demir halka avize
       const av = [4.3, 2.9, 4.15], rr = 1.2, N = cep ? 24 : 48; for (let i = 0; i < N; i++) { const f0 = (i / N) * 2 * PI, f1 = ((i + 1) / N) * 2 * PI; cub("icKjDuz", W(av[0] + Math.cos(f0) * rr, av[1] + Math.sin(f0) * rr, av[2]), W(av[0] + Math.cos(f1) * rr, av[1] + Math.sin(f1) * rr, av[2]), 0.022, C.demir, 6); } for (let i = 0; i < 3; i++) { const f = (i / 3) * 2 * PI; cub("icKjDuz", W(av[0] + Math.cos(f) * rr, av[1] + Math.sin(f) * rr, av[2]), W(av[0], av[1], 6.4), 0.008, C.demir, 4); } cub("icKjDuz", W(av[0], av[1], 6.4), W(av[0], av[1], HT + 3.6), 0.01, C.demir, 4); for (let i = 0; i < 12; i++) { const f = ((i + 0.5) / 12) * 2 * PI, p = [av[0] + Math.cos(f) * rr, av[1] + Math.sin(f) * rr]; cub("icKjDuz", W(...p, av[2]), W(...p, av[2] - 0.2), 0.005, C.demir, 4); Sh.torna("icKjDuz", P(...p), [[0.022, g + av[2] - 0.27], [0.024, g + av[2] - 0.2], [0.012, g + av[2] - 0.19]], 8, C.pirinc, 1, 1); Sh.torna("icKjDuz", P(...p), [[0.002, g + av[2] - 0.41], [0.026, g + av[2] - 0.39], [0.034, g + av[2] - 0.35], [0.024, g + av[2] - 0.29], [0.018, g + av[2] - 0.27]], 10, C.ampul, 1, 1); } }
     // Halı ve bantlar
-    ip("Hali", (u, h) => W(u, h, 0.006), D4(a0, a1, 0, b1), 0, C.hali, (u, h) => [u / 1.05, h / 1.05]); for (const a of [-0.95, 0.515, 1.81, 3.24, 4.76]) Iy("Bant").dort(W(a - 0.085, 0.03, 0.011), W(a + 0.085, 0.03, 0.011), W(a + 0.085, b1, 0.011), W(a - 0.085, b1, 0.011), [0, 0, 1, 0, 1, 22, 0, 22], C.bant); Iy("Hali").dort(W(a0, IK[0], 0.001), W(a0, IK[1], 0.001), W(KO[1], IK[1], 0.001), W(KO[1], IK[0], 0.001), uv, C.hali);
+    Iy("Hali").dort(W(a0, 0, 0.006), W(a1, 0, 0.006), W(a1, b1, 0.006), W(a0, b1, 0.006), [a0 / 1.05, 0, a1 / 1.05, 0, a1 / 1.05, b1 / 1.05, a0 / 1.05, b1 / 1.05], C.hali); for (const a of [-0.95, 0.515, 1.81, 3.24, 4.76]) Iy("Bant").dort(W(a - 0.085, 0.03, 0.011), W(a + 0.085, 0.03, 0.011), W(a + 0.085, b1, 0.011), W(a - 0.085, b1, 0.011), [0, 0, 1, 0, 1, 22, 0, 22], C.bant); Iy("Hali").dort(W(KO[1], IK[0], 0.001), W(a0, IK[0], 0.001), W(a0, IK[1], 0.001), W(KO[1], IK[1], 0.001), uv, C.hali);
     // Giriş yolu (tahmin): sade beyaz
     { const [c0, c1, d1] = KO, d0 = OB + 0.9, z = 2.9, w = kar(C.siva, 0.8); ip("Siva", (u, h) => W(c0, u, h), D4(d0, d1, 0, z), 0, w, U3); ip("Siva", (u, h) => W(c1, u, h), D4(d0, d1, 0, z), 0, w, U3, [D4(IK[0], IK[1], 0, IK[2])]); ip("Siva", (u, h) => W(u, d1, h), D4(c0, c1, 0, z), 0, w, U3); ip("Siva", (u, h) => W(u, d0, h), D4(c0, c1, 0, z), 0, w, U3, [D4(KP[0], KP[1], 0, KP[2])]); ip("Siva", (u, h) => W(u, h, z), D4(c0, c1, d0, d1), 0, kar(w, 0.9), U3); ip("Tas", (u, h) => W(u, h, 0), D4(c0, c1, OB + 0.02, d1), 0, kar(C.tas, 0.9), U3); }
   }

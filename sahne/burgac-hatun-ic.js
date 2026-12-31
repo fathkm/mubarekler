@@ -1,4 +1,5 @@
 // Burgaç Hatun Türbesi'nin içi. Dayanak: Dosseman'ın Commons'taki 2029 ve 2030 numaralı fotoğrafları. Yeşil örtünün yazılı bölümünün yerine sade çiçek dalı işlendi.
+import { icIsikla, temas } from "./bulut-d-ic34.js";
 import { renk } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -33,7 +34,7 @@ export function icKur(S, o, T, r) {
   // Altıgen tuğla döşeme
   const alti = (x, y) => { let m = -9; for (let k = 0; k < 6; k++) m = Math.max(m, x * Math.sin((k * PI) / 3) + y * Math.cos((k * PI) / 3)); return m; }; { const Q = Array.from({ length: 6 }, (_, k) => { const t = ((k + 0.5) * PI) / 3; return [Math.sin(t) * A * 1.1547, Math.cos(t) * A * 1.1547]; }); pano("icBzDuz", (a, b, h) => w(a, b, h), Q, 0, renk("#8c7f70")); const s = 0.17, dx = s * 1.732 + 0.012, dy = s * 1.5 + 0.011; for (let j = -10; j <= 10; j++) for (let i = -9; i <= 9; i++) { const x = (i + (j & 1) * 0.5) * dx, y = j * dy; if (alti(x, y) > A + 0.05) continue; pano("icBzYer", (a, b, h) => w(a, b, h), Array.from({ length: 6 }, (_, k) => [x + s * Math.sin((k * PI) / 3), y + s * Math.cos((k * PI) / 3)]), 0.008 + r() * 0.003, kar(sec(R.yer), 0.85 + r() * 0.25)); } }
   // Sanduka: ahşap kaide, fıstık yeşili saten örtü, üstünde yeşil örtü; baş ucu batıda
-  { const m = P(0, -0.1), x = (a, b, h) => w(a, b - 0.1, h), L = 1.02; S.kutu("icBzAhsap", m, [1, 0], o.g + Z, 2.24, 1.06, 0.13, R.ahsap[0]); S.kutu("icBzAhsap", m, [1, 0], o.g + Z + 0.13, 2.08, 0.86, 0.42, R.ahsap[2]);
+  { const m = P(0, -0.1), x = (a, b, h) => w(a, b - 0.1, h), L = 1.02; temas(S, "icBzTemas", x, [-1.12, 1.12, -0.53, 0.53], 0.012, 0.4); S.kutu("icBzAhsap", m, [1, 0], o.g + Z, 2.24, 1.06, 0.13, R.ahsap[0]); S.kutu("icBzAhsap", m, [1, 0], o.g + Z + 0.13, 2.08, 0.86, 0.42, R.ahsap[2]);
     const K = [[-0.53, 0.25], [-0.5, 0.5], [-0.455, 0.72], [-0.44, 0.76], [-0.22, 0.88], [0, 1], [0.22, 0.88], [0.44, 0.76], [0.455, 0.72], [0.5, 0.5], [0.53, 0.25]], nx = cep ? 26 : 60, F = (t, j, e = 0) => { const [b, h] = K[j], yan = j < 2 || j > 8 ? 1 : j === 2 || j === 8 ? 0.4 : 0, a = -L - 0.03 + t * (2 * L + 0.06), dal = Math.sin(t * 47 + j * 0.3) * 0.5 + Math.sin(t * 21 + 1.3) * 0.5; return x(a, b * (1 + yan * 0.07 * dal) * (1 + e * 0.02), h + (j === 0 || j === 10 ? 0.045 * Math.sin(t * 9 + (j ? 2 : 0)) - 0.09 * Math.exp(-(1 - t) * 14) : 0) + e * 0.01); };
     ag(Y("Saten"), (i, j) => F(i / nx, j), nx, 10, (i, j) => kar(R.fistik, 0.88 + 0.18 * Math.sin((i / nx) * 47 + j * 0.3) * (j < 3 || j > 7 ? 1 : 0.1)));
     for (const s of [-1, 1]) { const n = 16; ag(Y("Saten"), (i, j) => { const t = i / n, b = -0.5 + t, ust = 1 - Math.abs(b) * 0.545, et = 0.3 + 0.05 * Math.sin(t * 16) - 0.08 * Math.abs(b), h = j ? et + (ust - et) * (j / 5) : et; return x(s * (L + 0.03 + (1 - j / 5) * (0.05 + 0.03 * Math.sin(t * 22))), b * (0.92 + (1 - j / 5) * 0.14) * (s > 0 ? 1 : -1), h); }, n, 5, (i) => kar(R.fistik, 0.84 + 0.16 * Math.sin((i / n) * 22))); }
@@ -42,5 +43,5 @@ export function icKur(S, o, T, r) {
 }
 export function bzCanli(o, S, K, sahne) {
   const at = (a, b, h) => { const q = o.W(a, b, h + Z); return [q[0], q[2], -q[1]]; };
-  return canliYap(S, K, sahne, bzMalzeme(S.cep), { at, spot: [1.3, -1.7, 3.5], hedef: [-0.3, 0.5, 0.4], guc: 9, isik: [["#fff6ea", [0, 0.2, 3.4], 4.2, 9], ["#e9f0ff", [0, 1.9, 1.3], 2, 6], ["#fff2df", [-1.2, -0.8, 2.6], 2, 7]], gun: ["icBzGun"], kam: [0.4, 0.7, 1.9], icerde(x, y, h) { const a = x - o.C[0], b = y - o.C[1]; let m = -9; for (let k = 0; k < 6; k++) m = Math.max(m, a * Math.sin((k * PI) / 3) + b * Math.cos((k * PI) / 3)); return m < 2.75 && h > o.g - 0.2 && h < o.g + 6.8; } });
+  return icIsikla(canliYap(S, K, sahne, bzMalzeme(S.cep), { at, spot: [1.3, -1.7, 3.5], hedef: [-0.3, 0.5, 0.4], guc: 9, isik: [["#fff6ea", [0, 0.2, 3.4], 4.2, 9], ["#e9f0ff", [0, 1.9, 1.3], 2, 6], ["#fff2df", [-1.2, -0.8, 2.6], 2, 7]], gun: ["icBzGun"], kam: [0.4, 0.7, 1.9], icerde(x, y, h) { const a = x - o.C[0], b = y - o.C[1]; let m = -9; for (let k = 0; k < 6; k++) m = Math.max(m, a * Math.sin((k * PI) / 3) + b * Math.cos((k * PI) / 3)); return m < 2.75 && h > o.g - 0.2 && h < o.g + 6.8; } }), bzMalzeme(S.cep), "icBz", { cevre: 0.55, dolgu: 0.55, ana: 1.35 });
 }

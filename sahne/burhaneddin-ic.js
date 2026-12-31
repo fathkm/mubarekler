@@ -1,5 +1,6 @@
 // Seyyid Burhâneddin Türbesi'nin içi: dört taş kemer üstünde kalem işli kubbe, siyah mermer kaideli sanduka, doğu kolunda iki kabir, arkada dört sandukalı tonozlu Emir Erdoğmuş Türbesi.
 // Dayanak: Commons'taki yedi iç fotoğraf (2014-2022). Batı kolu ile güney kolun ayrıntısı fotoğraflarda az göründüğünden sadedir. Kısa harim eşyası ve perde konmadı.
+import { icIsikla, temas } from "./bulut-d-ic34.js";
 import { renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -116,5 +117,5 @@ export function buIc(S, o) {
 }
 export function buCanli(o, S, K, sahne) {
   const M = buMalzeme(S.cep), at = (a, b, h) => { const q = o.W(a, b, h); return [q[0], q[2], -q[1]]; };
-  return canliYap(S, K, sahne, M, { at, spot: [0.7, 1.7, 5.6], hedef: [0, 0, 0.9], guc: 16, isik: [["#fff4e6", [-1.9, 1.9, 3.9], 7, 11], ["#f4f7ff", [0, 0.2, 7.2], 5, 8], ["#fff1de", [4.8, -0.9, 3.0], 5, 8], ["#fff0da", [1.4, -9.4, 2.9], 13, 11], ["#fff1de", [-4.6, 0.4, 3.0], 4, 8]], bas: [["icBuGun", 1.05]], kam: [1.7, 1.4, 1.9], icerde: (x, y, h) => { const [a, b] = o.ab(x, y); if (h < o.g || h > o.g + 8.6) return false; return (Math.abs(a) < I.KX && Math.abs(b) < I.K) || (Math.abs(a) < I.OK && b >= I.K && b < I.OB) || (Math.abs(a) < I.K && b <= -I.K && b > I.GB) || (Math.abs(a - 1.25) < 0.5 && b <= I.GB && b >= I.A0) || (Math.abs(a) < I.OK && b < I.A0 && b > I.A1 && h < o.g + 3.7); } });
+  return icIsikla(canliYap(S, K, sahne, M, { at, spot: [0.7, 1.7, 5.6], hedef: [0, 0, 0.9], guc: 16, isik: [["#f7f5ee", [0.4, -4.2, 2.7], 16, 8], ["#fff4e6", [-1.9, 1.9, 3.9], 7, 11], ["#f4f7ff", [0, 0.2, 7.2], 5, 8], ["#fff1de", [4.8, -0.9, 3.0], 5, 8], ["#fff0da", [1.4, -9.4, 2.9], 13, 11], ["#fff1de", [-4.6, 0.4, 3.0], 4, 8]], bas: [["icBuGun", 1.05]], kam: [1.7, 1.4, 1.9], icerde: (x, y, h) => { const [a, b] = o.ab(x, y); if (h < o.g || h > o.g + 8.6) return false; return (Math.abs(a) < I.KX && Math.abs(b) < I.K) || (Math.abs(a) < I.OK && b >= I.K && b < I.OB) || (Math.abs(a) < I.K && b <= -I.K && b > I.GB) || (Math.abs(a - 1.25) < 0.5 && b <= I.GB && b >= I.A0) || (Math.abs(a) < I.OK && b < I.A0 && b > I.A1 && h < o.g + 3.7); } }), M, "icBu", { cevre: 0.6, dolgu: 0.55, ana: 1.35 });
 }

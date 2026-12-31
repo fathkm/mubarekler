@@ -1,4 +1,5 @@
 // Hz. Hamza Makamı (Antakya): renkler ve kaplamalar (tamamı çizim). Renkler Dosseman'ın 2011 ve 2019 tarihli üç fotoğrafından.
+import { icEk } from "./bulut-d-ic34.js";
 import { Mt, Ic } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { isle } from "./foto.js";
@@ -23,7 +24,7 @@ const siyahT = () => { const w = 768, h = 512, [c, x] = tuval(w, h), r = rasgele
 // Çerçeveli hat: fotoğrafta okunan "علي" yazısı
 const hatT = () => { const w = 768, h = 640, [c, x] = tuval(w, h), r = rasgele(2914); x.fillStyle = "#1c1210"; x.fillRect(0, 0, w, h); x.fillStyle = "#93303a"; x.fillRect(34, 34, w - 68, h - 68); x.fillStyle = "#151512"; x.fillRect(104, 100, w - 208, h - 200); x.save(); x.beginPath(); x.rect(108, 104, w - 216, h - 208); x.clip(); for (let i = 0; i < 46; i++) { const f = (i / 46) * 6.283; dalCiz(x, w / 2 + Math.cos(f) * 226, h / 2 + Math.sin(f) * 180, 15, r, "#5c5c44"); } yaz(x, "علي", w / 2 + 30, h / 2 + 6, 300, 230, "#8e8a3a"); x.restore(); return c; };
 const al = (f) => (typeof f === "function" ? f() : f), M = (f, o = {}) => Mt({ map: doku(al(f)), roughness: 0.95, ...o }), Im = (f, t) => Ic({ map: doku(al(f), { tekrar: t }), roughness: 0.95, side: 2 });
-export const hmMalzeme = (cep) => sekizMalzeme("hm", cep, 2900, { guc: 0.6 }, () => ({
+export const hmMalzeme = (cep) => sekizMalzeme("hm", cep, 2900, { guc: 0.6 }, () => ({ ...icEk("icHm"),
   hmSiva: M(eskiT(2901, "#ebe8e0", "160,152,138", 0.12)()), hmBeton: M(eskiT(2902, "#a9a59b", "70,66,58", 0.42)()), hmDuzB: Mt({ roughness: 0.6, side: 2 }), hmYap: Mt({ roughness: 0.7, side: 2 }), hmKir: kirM(cep, 2904, { ust: 0.1, akinti: 0.1, leke: 0.05, dip: 0.3, renk: [96, 90, 78], yosun: [70, 78, 62] }), hmYer: isle(Mt({ roughness: 0.98, side: 2 }), "puruzlu", { uv: [1, 1], guc: 0.5, kabart: 0.5, doy: 0.05 }),
   icHmAk: Im(eskiT(2905, "#dcdcda", "150,146,140", 0.14)()), icHmDuz: Ic({ roughness: 0.95, side: 2 }), icHmSaten: Ic({ roughness: 0.5, side: 2 }), icHmKumas: Im(kumas), icHmSiyah: Im(siyahT, false), icHmHat: Im(hatT, false),
   icHmKirmizi: Im(haliT("#8c1420", "#1f1a1c", ["#cdbfa6", "#7f8a86", "#b3a184"], 2920, { yogun: 60 }), false), icHmBej: Im(haliT("#b79c62", "#a3703f", ["#8c5a34", "#c9b684", "#7c6a3a"], 2921, { yogun: 150, kenar: 40 }), false), icHmGri: Im(haliT("#8d7f78", "#5c524e", ["#4c4441", "#a3968c", "#3f3a3a"], 2922, { yogun: 170 }), false), icHmYesilH: Im(haliT("#a3a283", "#3d4d38", ["#5c6a48", "#c0bc9c", "#6a5a48"], 2923, { yogun: 60, gobek: "#5a6a48" }), false), icHmMor: Im(haliT("#5a1c4a", "#22201f", ["#b9a13f", "#8a6a8a", "#c7bfae"], 2924, { yogun: 70 }), false), icHmUst: Im(haliT("#5c2a24", "#2a2420", ["#a3442c", "#7a8a4c", "#b89a5a"], 2925, { yogun: 160, kenar: 30 }), false), icHmMinder: Im(haliT("#6d1a24", "#2c2420", ["#a8884a", "#3f5a3a", "#8a4a5a"], 2926, { yogun: 130, kenar: 26 }), false), icHmMavi: Im(haliT("#232c5c", "#171a2c", ["#5a6a8a", "#8a8a80", "#3a4a7c"], 2927, { yogun: 150, kenar: 0 }), false)

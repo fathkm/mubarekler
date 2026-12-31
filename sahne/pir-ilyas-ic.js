@@ -1,4 +1,5 @@
 // Yukarı Pîrler Türbesi'nin içi: üç göz, ortada turkuaz parmaklıklı kabirler, batıda mescit. Dayanak: Commons'taki dört iç fotoğraf (Dosseman, CC BY-SA 4.0).
+import { icIsikla, temas, odaTemas } from "./bulut-d-ic34.js";
 import * as THREE from "three";
 import { renk, B } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
@@ -100,5 +101,5 @@ export function piIc(S, o) {
 
 export function piCanli(o, S, Z, sahne) {
   const M = piMalzeme(S.cep), at = (a, b, h) => { const q = o.K(a, b); return [q[0], o.g + KAT + h, -q[1]]; };
-  return canliYap(S, Z, sahne, M, { at, spot: [-3.4, 1.7, 4.3], hedef: [-1.2, -1.6, 0], guc: 13, isik: [["#f5f3ff", [0.2, 2.3, 3.0], 5, 12], ["#fff0d9", [-4.3, 1.2, 2.5], 5, 11], ["#f2f4ff", [4.3, 0.6, 3.0], 5.5, 12]], kam: [-0.6, 2.4, 1.9], gun: ["icPiGun"], bas: [["icAlev", 1.6]], icerde(x, y, h) { if (h < o.g - 0.3 || h > o.g + 6.6) return false; const [a, b] = o.ab(x, y); return Math.abs(a) < IA + 0.4 && b > -IB - 0.4 && b < IB + 0.55; } });
+  return icIsikla(canliYap(S, Z, sahne, M, { at, spot: [-3.4, 1.7, 4.3], hedef: [-1.2, -1.6, 0], guc: 13, isik: [["#f5f3ff", [0.2, 2.3, 3.0], 5, 12], ["#fff0d9", [-4.3, 1.2, 2.5], 5, 11], ["#f2f4ff", [4.3, 0.6, 3.0], 5.5, 12]], kam: [-0.6, 2.4, 1.9], gun: ["icPiGun"], bas: [["icAlev", 1.6]], icerde(x, y, h) { if (h < o.g - 0.3 || h > o.g + 6.6) return false; const [a, b] = o.ab(x, y); return Math.abs(a) < IA + 0.4 && b > -IB - 0.4 && b < IB + 0.55; } }), M, "icPi", { cevre: 0.6, dolgu: 0.55, ana: 1.4 });
 }

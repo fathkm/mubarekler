@@ -1,6 +1,7 @@
 // Mevlânâ Külliyesi'nin güney avlusundaki sekizgen türbeler: Fatma Hatun, Sinan Paşa, Hasan Paşa ve revaklı Hürrem Paşa (içiyle).
 // Dayanak: veri/foto/{hurrem-pasa-1..3, hasan-pasa-1..2, sinan-pasa-1, fatma-hatun-konya-1}. Fotoğrafta görülmeyen yüzler görünen yüzün düzeniyle, sade bırakıldı.
 // Yüz sırası: 0 KD, 1 K, 2 KB, 3 B, 4 GB, 5 G, 6 GD, 7 D. Köşeler c'nin çevresinde 22,5 derece kaymış sekizgen.
+import { icIsikla, icEk } from "./bulut-d-ic34.js";
 import * as THREE from "three";
 import { renk, cokgenP, ofset } from "./yapi.js";
 import { rasgele, doku } from "./dokular.js";
@@ -157,5 +158,5 @@ export function hurremGez(S, o, c, g) {
   const Ai = 2.85, yer = (x, y) => { const X = x - c[0], Yy = y - c[1], m = Math.max(Math.abs(X), Math.abs(Yy), (Math.abs(X) + Math.abs(Yy)) / Math.SQRT2); return { X, Y: Yy, ic: m < Ai - 0.25 }; }, eski = o.serbest; let kat = g;
   Object.defineProperty(o, "icKat", { get: () => kat, set: (k) => { kat = k; }, configurable: true, enumerable: true });
   o.serbest = (x, y) => { const q = yer(x, y); if (q.ic) { kat = g + 0.84; return !(q.X > -1.5 && q.X < 1.6 && q.Y > -1.2 && q.Y < 1.2); } if (Math.abs(q.X) < 0.36 && q.Y > 2.5 && q.Y < 3.6) { kat = g + 0.87; return true; } if (Math.abs(q.X) < 1.1 && q.Y >= 3.5 && q.Y < 6.3) { kat = g + 0.36; return true; } kat = g; return eski ? eski(x, y) : undefined; };
-  o.icMerkez = c; o.icCanli = (K, sahne) => { const at = (x, y, h) => [c[0] + x, g + h, -(c[1] + y)]; return canliYap(S, K, sahne, turbeMalzeme(S.cep), { at, spot: [0.9, -1.9, 4.6], hedef: [0, 0.3, 1.2], guc: 13, isik: [["#f6f7fa", [1.6, 1.7, 3.6], 7, 9], ["#eef3fb", [-1.7, -1.4, 3.4], 5, 8], ["#f4f1ea", [0, 0, 6.2], 4, 7]], bas: [["icMtGun", 1]], kam: [0.2, 1.7, 2.4], icerde: (x, y, h) => { if (h < g + 0.3 || h > g + 7.8) return false; const q = yer(x, y); return Math.max(Math.abs(q.X), Math.abs(q.Y), (Math.abs(q.X) + Math.abs(q.Y)) / Math.SQRT2) < Ai || (Math.abs(q.X) < 0.5 && q.Y > 0 && q.Y < 3.2); } }); };
+  o.icMerkez = c; o.icCanli = (K, sahne) => { const at = (x, y, h) => [c[0] + x, g + h, -(c[1] + y)]; return icIsikla(canliYap(S, K, sahne, turbeMalzeme(S.cep), { at, spot: [0.9, -1.9, 4.6], hedef: [0, 0.3, 1.2], guc: 13, isik: [["#f6f7fa", [1.6, 1.7, 3.6], 7, 9], ["#eef3fb", [-1.7, -1.4, 3.4], 5, 8], ["#f4f1ea", [0, 0, 6.2], 4, 7]], bas: [["icMtGun", 1]], kam: [0.2, 1.7, 2.4], icerde: (x, y, h) => { if (h < g + 0.3 || h > g + 7.8) return false; const q = yer(x, y); return Math.max(Math.abs(q.X), Math.abs(q.Y), (Math.abs(q.X) + Math.abs(q.Y)) / Math.SQRT2) < Ai || (Math.abs(q.X) < 0.5 && q.Y > 0 && q.Y < 3.2); } }), turbeMalzeme(S.cep), "icMt", { cevre: 0.55, dolgu: 0.5, ana: 1.25 }); };
 }

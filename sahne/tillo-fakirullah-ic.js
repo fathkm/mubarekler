@@ -1,5 +1,7 @@
+import { tilloMalzeme } from "./tillo-doku.js";
 // İSMÂİL FAKÎRULLAH TÜRBESİ'nin içi: sekizgen türbe, koridor, kapı bölümü ve Salih Bey odası.
 // Dayanak: Dosseman'ın Commons'taki iç fotoğrafları (2010, CC BY-SA 4.0). Odaların birbirine bağlanışı üç fotoğraftan çıkarıldı; kapı bölümünün doğu duvarı tahmindir.
+import { icIsikla } from "./bulut-d-ic34.js";
 import { renk, B, icinde, ofset, uz } from "./yapi.js";
 import { yuz, icKubbe, sekilN, dortN } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
@@ -71,5 +73,5 @@ export function fkIc(S, o) {
 }
 export function fkCanli(o, S, K, sahne) {
   const ic = [ofset(OD.sek, 0.1), OD.kor, OD.gir, OD.sal, [[3.3, -0.5], [4.9, -0.5], [4.9, 0.5], [3.3, 0.5]], [[12.1, -3.2], [13.9, -3.2], [13.9, -1.6], [12.1, -1.6]], [[11.6, -5.1], [12.3, -5.1], [12.3, -4.1], [11.6, -4.1]], [[12.6, -6.4], [13.6, -6.4], [13.6, -5.7], [12.6, -5.7]]];
-  return tilloCanli(o, K, sahne, { menzil: 10.4, ort: [2.2, -2.6, 2.4], icerde: (a, b, h) => ic.some((p, i) => icinde(p, a, b) && (i ? h < 4.8 : h < 10.2)), L: [{ p: [0.2, 0, 4.6], g: 20, golge: 1, r: "#f4f7ff", m: 14 }, { p: [1.2, -2.4, 3.4], g: 7, m: 9, r: "#f3f6ff" }, { p: [9.2, 0.6, 2.5], g: 8, m: 9, r: "#f8f8ff" }, { p: [13.6, -5, 2.2], g: 3.5, m: 5, r: "#fff8ee" }, { p: [14, -7.4, 2.7], g: 5, m: 6, r: "#f6fbff" }] });
+  return icIsikla(tilloCanli(o, K, sahne, { menzil: 10.4, ort: [2.2, -2.6, 2.4], icerde: (a, b, h) => ic.some((p, i) => icinde(p, a, b) && (i ? h < 4.8 : h < 10.2)), L: [{ p: [0.2, 0, 4.6], g: 20, golge: 1, r: "#f4f7ff", m: 14 }, { p: [1.2, -2.4, 3.4], g: 7, m: 9, r: "#f3f6ff" }, { p: [9.2, 0.6, 2.5], g: 8, m: 9, r: "#f8f8ff" }, { p: [13.6, -5, 2.2], g: 3.5, m: 5, r: "#fff8ee" }, { p: [14, -7.4, 2.7], g: 5, m: 6, r: "#f6fbff" }] }), tilloMalzeme(), "icTl", { cevre: 1, dolgu: 1.15, ana: 0.9 });
 }

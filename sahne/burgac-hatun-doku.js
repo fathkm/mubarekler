@@ -1,4 +1,5 @@
 // Burgaç Hatun Türbesi (Tokat): renkler ve kaplamalar (tamamı çizim). Renk dayanağı: Dosseman'ın Commons'taki dört fotoğrafı.
+import { icEk } from "./bulut-d-ic34.js";
 import { doku, rasgele, tuval } from "./dokular.js";
 import { isle } from "./foto.js";
 import { malzeme, yarim } from "./cimcime-ortak.js";
@@ -28,6 +29,6 @@ const seccade = () => { const [c, x] = tuval(384, 640), r = rasgele(2030); x.fil
 // Yumuşak lekeli kesme taş
 const kesme = () => { const [c, x] = tuval(512), r = rasgele(1404); x.fillStyle = "#e9e7e2"; x.fillRect(0, 0, 512, 512); eskit(c, x, 1405, 0.2); for (let i = 0; i < 2400; i++) { x.fillStyle = r() < 0.6 ? `rgba(70,64,56,${0.05 + r() * 0.12})` : `rgba(255,252,244,${0.08 + r() * 0.2})`; x.beginPath(); x.ellipse(r() * 512, r() * 512, 0.5 + r() * 2.2, 0.4 + r(), r() * 3, 0, 7); x.fill(); } return c; };
 const duz = () => { const [c, x] = tuval(64); x.fillStyle = "#f4f2ee"; x.fillRect(0, 0, 64, 64); return c; };
-export const bzMalzeme = (cep) => malzeme("bz", cep, () => { const Y = yarim(cep), D = (c, o) => doku(Y(c), { tam: true, ...o }), T = { tekrar: false }, dz = doku(duz()); return {
+export const bzMalzeme = (cep) => malzeme("bz", cep, () => { const Y = yarim(cep), D = (c, o) => doku(Y(c), { tam: true, ...o }), T = { tekrar: false }, dz = doku(duz()); return { ...icEk("icBz"),
   bzTas: isle(Mt({ map: doku(Y(kesme())), roughness: 0.96 }), "puruzlu", { uv: [4, 4], guc: 0.45, kabart: 1.1, doy: 0.06 }), bzTugla: Mt({ roughness: 0.95 }), bzCam: Mt({ color: "#23282a", roughness: 0.3 }), sacakCamBz: Mt({ transparent: true, opacity: 0.62, roughness: 0.5, depthWrite: false }),
   icBzSiva: Ic({ map: D(siva()), roughness: 0.95 }), icBzDuz: Ic({ map: dz, roughness: 0.92 }), icBzYer: isle(Ic({ map: dz, roughness: 0.75 }), "puruzlu", { uv: [4, 4], guc: 0.5, kabart: 0.6, doy: 0.1 }), icBzAhsap: isle(Ic({ map: dz, roughness: 0.5 }), "ahsap", { uv: [2, 2], guc: 0.45, kabart: 0.4, doy: 0.12 }), icBzSaten: Ic({ map: dz, roughness: 0.38 }), icBzOrtu: Ic({ map: D(ortu(), T), roughness: 0.5 }), icBzSeccade: Ic({ map: D(seccade(), T), roughness: 1 }), bzKapi: isle(Mt({ side: 0, map: dz, roughness: 0.6 }), "ahsap", { uv: [2, 2], guc: 0.5, kabart: 0.5, doy: 0.12 }), icBzGun: Ic({ emissive: "#eef3f6", emissiveIntensity: 1 }), icBzDemir: Ic({ roughness: 0.4, metalness: 0.5 }) }; });

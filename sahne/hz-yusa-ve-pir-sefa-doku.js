@@ -1,4 +1,5 @@
 // Hz. Yûşâ ve Pîr Sefâ türbesi: renkler ve kaplamalar (tamamı çizim). Renkler Dosseman'ın 2004 tarihli dört fotoğrafından.
+import { icEk } from "./bulut-d-ic34.js";
 import { Mt, Ic } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { isle } from "./foto.js";
@@ -28,7 +29,7 @@ const adT = () => levha(1024, 470, "#dcdad2", [["HZ. YUŞA", 210, 165, 150, 560,
 const pirT = () => levha(768, 512, "#e6e6e2", [["PİRSEFA HZ.", 150, 235, 120, 460, "#1d8a5a"], ["RUHUNA  FATİHA", 66, 405, 120, 630, "#1d8a5a"]]);
 const besmeleT = () => { const [c, x] = tuval(1024, 256); x.fillStyle = "#7a1620"; x.fillRect(0, 0, 1024, 256); yaz(x, "بسم الله الرحمن الرحيم", 512, 128, 900, 190, "#e9e2cf"); return c; };
 const al = (f) => (typeof f === "function" ? f() : f), M = (f, o = {}) => Mt({ map: doku(al(f)), roughness: 0.95, ...o }), Im = (f, t) => Ic({ map: doku(al(f), { tekrar: t }), roughness: 0.9 });
-export const hyMalzeme = (cep) => sekizMalzeme("hy", cep, 2800, { guc: 0.6 }, () => ({
+export const hyMalzeme = (cep) => sekizMalzeme("hy", cep, 2800, { guc: 0.6 }, () => ({ ...icEk("icHy"),
   hyTas: M(tasT(2810, ["#c8ab88", "#c2a582", "#cdb393", "#bda07d", "#c9af8f"], "#a58c6d", 0.12)), hyAk: M(eskiT(2811, "#d9d4c4", "110,100,80", 0.35)()), hyBeton: M(eskiT(2812, "#aeaba1", "64,60,52", 0.45)()), hyAsfalt: M(eskiT(2813, "#77787a", "40,40,42", 0.4)()), hyYap: Mt({ roughness: 0.65, side: 2 }), hyDuzB: Mt({ roughness: 0.6, side: 2 }), hyLevha: Mt({ map: doku(adT(), { tam: true }), roughness: 0.6 }), hyKir: kirM(cep, 2814, { ust: 0.3, akinti: 0.3, leke: 0.2, dip: 0.5, renk: [76, 62, 46], yosun: [84, 80, 60] }), hyYer: isle(Mt({ roughness: 0.98, side: 2 }), "puruzlu", { uv: [1, 1], guc: 0.5, kabart: 0.5, doy: 0.05 }),
   icHyTas: Im(tasT(2815, ["#d8cfbc", "#d2c8b4", "#ddd5c4", "#cec4b0"], "#bdb29c", 0.1)), icHyAk: Im(eskiT(2816, "#d9d6cc", "150,140,120", 0.16)()), icHyCini: Im(ciniT("#d9dcd3", "#8d9a90")), icHyMavi: Im(eskiT(2817, "#a9c0c8", "120,140,150", 0.1)()), icHyYer: Im(eskiT(2818, "#5c5f45", "36,38,26", 0.3)()), icHyHali: Im(haliT("#8c1f26", "#241d22", "#7a1a22", "#a59a88", 2819), false), icHyHali2: Im(haliT("#8a3a38", "#4a2a2c", "#a08f7a", "#b3a48c", 2820), false), icHyHali3: Im(haliT("#a02420", "#3a1a18", "#262a30", "#8a8458", 2821), false), icHyKrem: Im(krem, false), icHyOrtu: Ic({ map: doku(ortuT("#cfc39a", "#10261f")()), roughness: 0.9, side: 2 }), icHyOrtu2: Ic({ map: doku(ortuT("#c39a4c", "#0d1c18")()), roughness: 0.9, side: 2 }), icHyPerde: Ic({ map: doku(perdeT()), roughness: 0.9, side: 2 }), icHyPir: Im(pirT(), false), icHyBes: Im(besmeleT(), false), icHyDuz: Ic({ roughness: 0.9, side: 2 }), icHySaten: Ic({ roughness: 0.5, side: 2 })
 }));

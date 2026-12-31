@@ -4,6 +4,7 @@
 // Kaynağın yazısından: altı kenar, üst köşelerin kesilip on ikiye dönmesi, on iki yüzlü külah, her yüzde pencere ve üstünde tepe penceresi, içte kubbe.
 // Tahmin: dış yüzler (sade), yükseklikler, kapının hangi yüzde olduğu (camiye bakan batı yüzü). Çizilmeyen: kapının taş süslemesi, kitabe.
 // Yerel eksen: b kapıdan dışarı (batı), a dışarıdan bakanın sağı; h = 0 iç zemin.
+import { basitIc, temas, odaTemas } from "./bulut-d-ic34.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -29,9 +30,10 @@ export function husrevPasaIpekyolu(Sh) {
   const G = (u, v, h) => W(...J(u, v), h);
   o.ziyaret = () => [
     { yol: [W(12.5, 6.5, 1.5), W(10, 4.6, 1.4)], bak: W(0.5, 0, 4.0), ad: "Hüsrev Paşa Türbesi", yazi: "Eski Van’daki Hüsrev Paşa Camii’nin doğusuna bitişik türbe. Dışını gösteren fotoğraf bulunmadığı için dış yüzler kaynağın anlattığı biçimde ve sade çizildi: altı kenarlı gövde, on ikiye dönen üst köşeler, on iki yüzlü taş külah." },
-    { yol: [W(5.6, 3.95, 1.35), W(1.2, 3.95, 1.4), W(0.05, 3.7, 1.7), W(0, 2.6, 2.0), W(-0.05, 1.75, 1.65)], bak: G(0, 0.1, 0.95), ad: "Sanduka", yazi: "Kaynağa göre onarım sırasında mezarın üstüne ceviz ağacından bir sanduka konuldu. Yüzlerini kıvrık dallar ve çok yapraklı çiçekler kaplar; kademelerin arasında sivri diş dizileri dolaşır." },
+    { yol: [W(5.6, 3.95, 1.35), W(1.2, 3.95, 1.4), W(0.05, 3.7, 1.7), W(0, 2.6, 2.0), W(-0.05, 1.8, 1.7), W(-1.35, 1.05, 1.72), G(1.1, 2.15, 1.75)], bak: G(-0.05, -0.1, 0.78), ad: "Sanduka", yazi: "Kaynağa göre onarım sırasında mezarın üstüne ceviz ağacından bir sanduka konuldu. Yüzlerini kıvrık dallar ve çok yapraklı çiçekler kaplar; kademelerin arasında sivri diş dizileri dolaşır." },
     { yol: [W(0.75, 1.55, 1.65), G(-1.35, 1.45, 1.62), G(-1.3, 0.3, 1.62)], bak: G(0, -1.12, 1.8), ad: "Baş ucu", yazi: "Baş taşının yerinde yuvarlak bir ahşap topuz durur; üstünde altın renkli “el-Fâtiha” yazısı okunur. Kaynağa göre Van beylerbeyi Hüsrev Paşa Aralık 1587’de vefat etmiştir. Asıl türbesinin İstanbul’da olduğunu yazanlar da vardır." }
   ];
+  basitIc(o, Sh, xzMalzeme, "icXz", W, [-2.7, 2.7, -2.7, 2.7, -0.3, 8], { spot: [-0.6, 1.4, 3.6], hedef: [0.1, -0.2, 0.4], guc: 15, isik: [["#f6f5f2", [-1.2, 0.4, 2.9], 4.5, 8], ["#f3f4f6", [1.0, -0.8, 3.2], 4, 8]], kam: [-1.4, 0.2, 1.8] }); o.icMerkez = P(0, 0);
   o.insan = () => []; duvarSil(Sh, (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a, b) < 6.5; }); takimla(Sh, "xz", o, R.koyu, R.koyu, 3930); const { r, T_: K } = o, { Y, pano, yanlar } = K, C = R.ic, I = (n) => Sh.b("icXz" + n), cub = (ad, p, q, k, c, n = 6) => cubuk(Sh, ad, p, q, k, c, n);
   const N = Array.from({ length: 6 }, (_, i) => { const f = (i * PI) / 3, s = Math.sin(f), c = Math.cos(f); return (u, h, d = 0) => W(s * (AP + d) + c * u, c * (AP + d) - s * u, h); }), acik = (i) => (i ? PE : KP);
   // Dışarıdan bakınca sağ = +a olmalı: i = 0'da (u,h) → (u, AP)

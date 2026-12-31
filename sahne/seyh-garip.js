@@ -3,6 +3,7 @@
 // Var olan: arka duvarın ve yan duvarların görünen taş sıraları ve renkleri, tonozun eğrisi, kemerli gözler, mezar taşlarının yeri ve boyu, kaya zemin, kilim, iki tabure.
 // Tahmin: dış görünüş, giriş, yapının yönü, odanın fotoğrafı çekenin arkasında kalan ucu. Bunların fotoğrafı yok; dış sade tutuldu. Taşlardaki yazılar okunamadığından boş kuşak bırakıldı.
 // Yerel eksen: a arka duvara bakana göre sağa, b arka duvardan girişe; h = 0 iki göz arasındaki ayağın dibi.
+import { basitIc } from "./bulut-d-ic34.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -29,7 +30,8 @@ export function seyhGarip(S) {
     { yol: [W(-0.2, L - 0.4, 1.0), W(-0.9, 5.0, 0.95)], bak: W(0.35, 0, 0.55), ad: "Tonozlu oda", yazi: "Kesme taş duvarların üstünü tonoz örter. Arka duvarda iki alçak kemerli göz vardır; içleri moloz taşla örülüdür. Zemin yer yer kayadır, ortasına kilim serilmiştir." },
     { yol: [W(-0.7, 4.3, 0.95), W(-0.35, 3.7, 0.95)], bak: W(1.2, 2.3, 0.45), ad: "Mezar taşları", yazi: "Odada eski mezar taşları durur; bir bölüğü duvara yaslanmıştır. Yazıları fotoğraflardan okunamadığından kuşakları boş bırakıldı. Kabrin yeri fotoğraflarda ayırt edilemiyor; ayrıca bir kabir gösterilmedi. Ruhuna bir Fâtiha okunur." }
   ];
-  o.insan = () => []; duvarSil(S, (x, y) => { const [a, b] = ab(x, y); return a > D0 - 3 && a < D1 + 3 && b > B0 - 3 && b < B1 + 7; }); takimla(S, "sg", o, R.silme, R.harc, 2315); const { r, T_: K } = o, { Y, pano, yanlar, kutu } = K, hat = X.hat, ISI = [3.0, 2.5, 1.85], sic = (c) => c.map((v, i) => v * ISI[i]), I = (n) => S.b("icSg" + n);
+  basitIc(o, S, sgMalzeme, "icSg", W, [-2.2, 2.2, -1.2, L + 0.3, -1, 3.2], { spot: [-0.6, L - 0.5, 1.7], hedef: [0.5, 1.4, -0.2], guc: 15, isik: [["#f1f3f6", [-0.4, 5.2, 1.6], 4.4, 8], ["#eceff4", [0, 2.6, 1.9], 2.6, 6]], kam: [0, 3.6, 0.9] }); o.icMerkez = P(0, 3);
+  o.insan = () => []; duvarSil(S, (x, y) => { const [a, b] = ab(x, y); return a > D0 - 3 && a < D1 + 3 && b > B0 - 3 && b < B1 + 7; }); takimla(S, "sg", o, R.silme, R.harc, 2315); const { r, T_: K } = o, { Y, pano, yanlar, kutu } = K, hat = X.hat, ISI = [0.98, 1.0, 1.06], sic = (c) => c.map((v, i) => v * ISI[i]), I = (n) => S.b("icSg" + n);
   const isik = (a, b) => 0.62 + 0.42 * yum(b / 4.5) + 0.06 * yum((a + 2) / 4);
 
   function oda() {
@@ -43,7 +45,7 @@ export function seyhGarip(S) {
     const nn = cep ? [22, 34] : [44, 72]; ag(I("Kaya"), (i, j) => { const a = AR - ((AR - AL) * i) / nn[0], b = -0.95 + ((L + 1.65) * j) / nn[1]; return W(a, b, Zi(a, b)); }, ...nn, (i, j) => { const b = -0.95 + ((L + 1.65) * j) / nn[1], z = 0.66 + 0.42 * yum(b / 4); return sic([z * 0.74, z * 0.74, z * 0.66]); }, (i, j) => [(j / nn[1]) * 4.2, (i / nn[0]) * 2.1]);
     // Kilimler: fotoğraftaki üç parça, kenarları kıvrık
     const kilim = (q, z, c, uz) => { const k = 14; ag(I("Hali"), (i, j) => { const u = i / k, v = j / k, a = (q[1][0] * (1 - v) + q[2][0] * v) * (1 - u) + (q[0][0] * (1 - v) + q[3][0] * v) * u, b = (q[1][1] * (1 - v) + q[2][1] * v) * (1 - u) + (q[0][1] * (1 - v) + q[3][1] * v) * u, e = Math.min(u, 1 - u, v, 1 - v); return W(a, b, Zi(a, b) + z + (e < 0.02 ? -0.02 : 0) + 0.006 * Math.sin(a * 9 + b * 14)); }, k, k, c, (i, j) => [(i / k) * 0.7, (j / k) * 0.8 + uz]); };
-    kilim([[-0.42, 0.45], [0.98, 0.5], [0.95, 2.1], [-0.4, 2.02]], 0.02, [1.4, 1.24, 0.84], 0); kilim([[-0.5, 1.95], [0.92, 2.05], [0.7, 3.3], [-0.55, 3.1]], 0.035, [1.65, 1.5, 1.06], 0.3); kilim([[-0.62, 2.75], [0.5, 3.15], [0.95, L], [-0.7, L]], 0.05, [1.95, 1.8, 1.4], 0.6);
+    kilim([[-0.42, 0.45], [0.98, 0.5], [0.95, 2.1], [-0.4, 2.02]], 0.02, [0.72, 0.78, 0.8], 0); kilim([[-0.5, 1.95], [0.92, 2.05], [0.7, 3.3], [-0.55, 3.1]], 0.035, [0.84, 0.92, 0.95], 0.3); kilim([[-0.62, 2.75], [0.5, 3.15], [0.95, L], [-0.7, L]], 0.05, [0.98, 1.06, 1.1], 0.6);
   }
   // Mezar taşı: p dip ortası, z dip kotu, yon yüzün baktığı açı (0 girişe, + sağa), en, kal, dış çizgi [u, h], yat [yana, öne] eğim
   function dikit(p, z, yon, en, kal, cz, c, { yat = [0, 0], yuz = "Tas", yan = 0.82 } = {}) {

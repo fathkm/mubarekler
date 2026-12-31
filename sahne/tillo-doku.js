@@ -27,7 +27,7 @@ const plaka = (sat) => { const c = levha(sat, { w: 512, h: 288, z: "#2b2620", y:
 // Sık dokulu halı ve seccade: küçük dallı zemin, üç sıra bordür (şekilsiz, yalnız bitki bezemesi)
 function dokuma(tohum, { z, b, dal, yp, ck, ser, kb }) {
   const w = 512, [c, x] = tuval(w, w), r = rasgele(tohum + 1); x.fillStyle = z; x.fillRect(0, 0, w, w); dalliZemin(x, w, w, 26, tohum, { dal, yaprak: yp, cicek: ck, kalin: 3 });
-  if (kb) { cz(x, [[256, 96], [372, 200], [372, 312], [256, 416], [140, 312], [140, 200]], ser, 5, 1); for (const [q, Q] of [[34, 0], [20, 1], [9, 2]]) gul(x, 256, 256, q, [ck[Q], ck[(Q + 1) % 3], b]); }
+  if (kb) { cz(x, [[256, 96], [372, 200], [372, 312], [256, 416], [140, 312], [140, 200]], ser, 5, 1); for (const [q, Q] of [[34, 0], [20, 1], [9, 2]]) gul(x, 256, 256, q, [ck[Q], ck[Q], b]); }
   for (const [d, R, k] of [[30, b, 60], [60, ser, 4], [70, yp[0], 10], [79, ser, 3], [3, ser, 5]]) cz(x, dortN(d, w - d, d, w - d), R, k, 1); for (let i = 0; i < 20; i++) for (const q of [31, w - 31]) for (const [X, Y] of [[13 + i * 25.6, q], [q, 13 + i * 25.6]]) { gul(x, X, Y, 9, [ck[i % 3], yp[(i + 1) % 4], b]); x.fillStyle = yp[i % 4]; x.fillRect(X + 11, Y - 2, 4, 4); }
   for (let i = 0; i < w; i += 3) { x.fillStyle = `rgba(0,0,0,${0.05 + r() * 0.07})`; x.fillRect(0, i, w, 1); } eskit(c, x, tohum, 0.12); return c;
 }

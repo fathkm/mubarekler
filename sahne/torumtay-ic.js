@@ -1,5 +1,6 @@
 // Torumtay Türbesi'nin üst katı: sivri beşik tonozlu tek salon, doğu-batı doğrultusunda dizili sandukalar.
 // Dayanak: Dosseman'ın iç fotoğrafları (2022 sonrası beyaz sıvalı, cam korkuluklu hâli).
+import { icIsikla, icEk, temas, odaTemas, duvarTemas } from "./bulut-d-ic34.js";
 import * as THREE from "three";
 import { renk, B } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
@@ -35,6 +36,7 @@ export function toIc(S, o) {
   /* ---- Sandukalar: beyaz kaide, yuvarlak sırtlı gövde, yeşil örtü ---- */
   const AK = renk("#ebebe8");
   SAN.forEach(([y, L], i) => (i === 3 ? torumtayS(y, L) : sanduka(-0.35, y, L, 0.5, i === 4 ? 0.95 : 1))); sanduka(2.0, -4.6, 0.72, 0.34, 0.7);
+  { for (const [y, L] of SAN) temas(S, "icToTemas", w, [-0.35 - L - 0.12, -0.35 + L + 0.12, y - 0.62, y + 0.62], 0.012, 0.4); temas(S, "icToTemas", w, [1.16, 2.84, -5.06, -4.14], 0.012, 0.3); odaTemas(S, "icToTemas", w, [-X, X, Y0, Y1], 0.01, 0.8); for (const F of [FS, FN]) duvarTemas(S, "icToTemas", (u, h, d) => F.V(u, h, d), [-X, X, 0, SP], { yan: 0.7, alt: 0.5, ust: 0 }); for (const F of [FB, FD]) duvarTemas(S, "icToTemas", (u, h, d) => F.V(u, h, d), [-yan / 2, yan / 2, 0, SP], { yan: 0.7, alt: 0, ust: 0 }); }
   function sanduka(x, y, L, W, k) {
     S.kutu("icToSiva", [x, y], [1, 0], g, 2 * L + 0.24, 2 * W + 0.24, 0.42 * k, AK); const kes = Array.from({ length: 19 }, (_, i) => { const t = (i / 18) * 2 - 1, e = Math.abs(t); return e > 0.72 ? [Math.sign(t) * W, 0.42 * k + 0.32 * k * ((1 - e) / 0.28)] : [Math.sign(t) * W * (1 - (1 - e / 0.72) ** 1.7), 0.74 * k + 0.5 * k * (1 - (e / 0.72) ** 1.9)]; });
     ag(S.b("icToSiva"), (i, j) => w(x - L + 2 * L * j, y + kes[i][0], kes[i][1]), 18, 1, AK); for (const e of [-1, 1]) { const Y = S.b("icToSiva"); for (let i = 0; i < 18; i++) Y.dort(w(x + e * L, y, 0.42 * k), w(x + e * L, y + kes[i][0], kes[i][1]), w(x + e * L, y + kes[i + 1][0], kes[i + 1][1]), w(x + e * L, y + kes[i + 1][0], kes[i + 1][1]), [0, 0, 0.1, 0, 0.1, 0.1, 0.1, 0.1], AK); }
@@ -55,10 +57,10 @@ export function toIc(S, o) {
 export function toCanli(o, S, K, sahne) {
   const M = toMalzeme(), g = o.G + FL, isik = new THREE.SpotLight("#fff6ea", 0, 16, 1.25, 0.9, 1.3); isik.position.set(1.6, g + 5.3, -3.2); isik.target.position.set(-0.4, g, 1.2); isik.castShadow = true; isik.shadow.mapSize.set(1024, 1024); isik.shadow.camera.near = 0.5; isik.shadow.camera.far = 14; isik.shadow.bias = -0.0015; isik.shadow.normalBias = 0.02; isik.shadow.radius = 5; K.add(isik, isik.target);
   const L = [["#f3f6ff", 0, 3.4, 4.2, 9, 13], ["#f6f7ff", 0, -4.2, 4.0, 9, 12]].map(([r, x, y, h, k, m]) => { const l = new THREE.PointLight(r, 0, m, 1.3); l.position.set(x, g + h, -y); l.userData.k = k; K.add(l); return l; });
-  return {
+  return icIsikla({
     isik, dolgu: L[0], icerde(x, y, h) { return h > g - 0.6 && h < g + 6.6 && ((Math.abs(x) < 3.12 && y > -6.3 && y < 6.45) || (x > 0 && x < 4.6 && Math.abs(y - DX) < 0.62)); },
     zaman(z) { const e = z.gece > 0.7 ? 0.8 : 1; isik.userData.g = 11 * e; for (const l of L) l.userData.g = l.userData.k * e; M.icToGun.emissiveIntensity = z.gece > 0.7 ? 0.03 : 1.1; },
     yak(a) { isik.intensity = a ? isik.userData.g ?? 11 : 0; for (const l of L) l.intensity = a ? l.userData.g ?? l.userData.k : 0; },
     ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.15, 60, rt)); kam.position.set(1.4, g + 2.6, 0.5); sahne.s.add(kam); const Q = Object.entries(M).filter(([a, m]) => a.startsWith("ic") && m.isMaterial).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const q of Q) { q.envMap = p.texture; q.envMapIntensity = i ? 1 : 0.9; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
-  };
+  }, M, "icTo", { cevre: 0.62, dolgu: 0.62, ana: 1.4 });
 }

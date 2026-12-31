@@ -23,7 +23,7 @@ export function sariDede(S) {
   });
   const G = -YZ;
   o.ziyaret = () => [
-    { yol: [W(2.5, 3.6, G + 1.6), W(2.02, 1.55, 1.05)], bak: W(0.9, -0.3, 0.4), ad: "Sarı Dede Türbesi", yazi: "Halk arasında Sarı Er ya da Sarı Baba diye de anılır. İstanbul’un fethine katılan bir asker ve derviş olduğu anlatılır; bir söylenceye göre Sarıyer adını ondan almıştır. Kimliği yerel rivayete dayanır." },
+    { yol: [W(2.5, 3.6, G + 1.6), W(2.1, 2.05, 1.3)], bak: W(0.85, -0.1, 0.45), ad: "Sarı Dede Türbesi", yazi: "Halk arasında Sarı Er ya da Sarı Baba diye de anılır. İstanbul’un fethine katılan bir asker ve derviş olduğu anlatılır; bir söylenceye göre Sarıyer adını ondan almıştır. Kimliği yerel rivayete dayanır." },
     { yol: [W(1.3, 1.6, G + 1.6), W(1.2, 0.95, 1.1)], bak: W(1.05, -1.0, 0.1), ad: "Camın ardı", yazi: "Kabir, üç katlı bir apartmanın zemin katındadır ve sokaktan bu camın ardında görülür. Üstüne şeritli yeşil bir örtü serilmiş, gerisine iki çerçeveli levha dayanmıştır. Levhaların yazısı fotoğrafta bütünüyle okunamadığı için çizilmedi." },
     { yol: [W(0.2, 2.6, G + 1.6), W(-0.2, 1.9, 1.2)], bak: W(0.75, 0, 0.45), ad: "Sokaktan görünüş", yazi: "Ziyaret camın önünde biter; burada bir Fâtiha okunur. Apartmanın üst katları ve kapısı fotoğrafta görünmediği için tahminle, sade çizildi." }
   ];
