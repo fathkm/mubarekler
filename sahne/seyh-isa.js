@@ -14,6 +14,7 @@
 
 
 
+import { icIsik } from "./bulut-k-isik.js";
 import { rasgele } from "./dokular.js";
 import { izTakim, yelpaze } from "./bulut-k-iz.js";
 import { ccw } from "./yapi.js";
@@ -81,7 +82,7 @@ export function seyhIsa(S, odak) {
 
 
 
-    bakis: { u: [-f[0] + 0.12 * e[0], -f[1] + 0.12 * e[1]], e: 0.07, d: 16.5 }, yuru: [...P(5.4, -8.5), ...P(5.4, -3.2)], dolu: [dk(0, SG, 0, DB), dk(SG, EN, SB, DB)], alan: [["kaldirimZ", dk(-1.5, 14.5, -13, 0)], ["mezarlik", dk(-4.6, -0.6, -0.5, 7.5)]], agac: [["servi", ...P(-1.9, 3.4), 1.45], ["servi", ...P(-3.6, 6.2), 1.1]], engeller: [], icMalzeme: () => siMalzeme(S.cep), icCanli: (K, sahne) => siCanli(o, S, K, sahne)
+    bakis: { u: [-f[0] + 0.12 * e[0], -f[1] + 0.12 * e[1]], e: 0.07, d: 16.5 }, yuru: [...P(5.4, -8.5), ...P(5.4, -3.2)], dolu: [dk(0, SG, 0, DB), dk(SG, EN, SB, DB)], alan: [["kaldirimZ", dk(-1.5, 14.5, -13, 0)], ["mezarlik", dk(-4.6, -0.6, -0.5, 7.5)]], agac: [["servi", ...P(-1.9, 3.4), 1.45], ["servi", ...P(-3.6, 6.2), 1.1]], engeller: [], icMalzeme: () => siMalzeme(S.cep), icCanli: (K, sahne) => { const n = K.children.length, q = o.P ? o.P(6.26, 2) : P(6.26, 2); return icIsik(siCanli(o, S, K, sahne), K, n, siMalzeme(S.cep), { orta: [q[0], 0, -q[1]], guc: 1, taban: 0.1, noktaRenk: "#fdeee2", spot: 0.75, nokta: 0.5, ortam: 0.6, ton: { icSiLambri: [0.5, 0.42, 0.42], icSiHali: [0.8, 0.74, 0.78], icSiBayrak: [1.1, 0.75, 0.75], icSiSaten: [0.8, 0.85, 0.8], icSiSiva: [0.88, 0.86, 0.86] } }); }
 
 
 

@@ -5,6 +5,7 @@ import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { ag } from "./uc-kumbetler-orgu.js";
 import { canliYap } from "./barok-ortak.js";
+import { icIsikla, temas, odaTemas, duvarTemas, huzme } from "./bulut-d-ic34.js";
 import { PI, kar, yayN } from "./cimcime-ortak.js";
 import { D4, kapa } from "./vezir-ortak.js";
 import { R, gaMalzeme } from "./guzelce-ali-doku.js";
@@ -78,11 +79,14 @@ export function icKur(S, o, T) {
   // Paşanın lahdinin arkasında, deniz duvarı önündeki lahit
   { const b = 2.28, F = tekne(-0.98, 0.78, b - 0.25, b + 0.25, 0.2, 0.7, [[0.12, 0, 0.86], [0.12, 0.08, 0.9], [0.04, 0.12, 1], [0.02, 0.18, 0.95]]); void F; yuva([-0.84, b], 0.7, [[0.095, 0], [0.095, 0.95], [0.1, 1.0], [0.15, 1.1], [0.155, 1.22], [0.14, 1.32], [0.1, 1.35], [0.003, 1.36]], "Mer", mr(0.93)); S.torna(G("Mer"), o.P(0.64, b), [[0.07, 0.7], [0.08, 1.58], [0.095, 1.6], [0.06, 1.65], [0.075, 1.72], [0.06, 1.78], [0.02, 1.83], [0.003, 1.86]].map(([q, h]) => [q, o.g + o.F + h]), 10, mr(0.94)); }
   // Deniz penceresinden halıya düşen ışık
-  { const M = (u, h, d = 0) => w(-u, h, 0.008 + d); for (const L of [D4(1.1, 1.62, 1.7, 2.42).map(([u, h]) => [u + (h - 2) * 0.55, h]), [[1.78, 1.62], [1.84, 1.62], [2.2, 2.46], [2.14, 2.46]]]) pano(G("Isik"), M, L, 0, [1, 1, 1]); }
+  { const V = w, k = 0.32; for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) { const a = -2.62 + i * 0.27, b = 2.3 - j * 0.3; huzme(S, G("Huzme"), V, [[a + (2.4 - b) * k, b], [a + 0.24 + (2.4 - b) * k, b], [a + 0.24 + (2.68 - b) * k, b - 0.27], [a + (2.68 - b) * k, b - 0.27]]); }
+    // üst pencerenin petek gözlerinden süzülen uzun leke
+    for (let j = 0; j < 9; j++) for (let i = 0; i < 2; i++) { const t = 0.05 + j * 0.165, x = (i - 0.5) * 0.17 + (j % 2) * 0.085, n = (p, q) => [0.35 - 0.86 * p + 0.5 * q, 0.22 - 0.5 * p - 0.86 * q]; huzme(S, G("Huzme"), V, [n(t, x - 0.085), n(t, x + 0.085), n(t + 0.2, x + 0.085), n(t + 0.2, x - 0.085)]); }
+    for (const q of [[-1.85, 0.79, 0.45, 1.73], [1.02, 2.88, 0.32, 1.24], [1.02, 2.6, -2.44, -1.52], [1.02, 2.6, -1.32, -0.4], [-1.1, 0.9, 1.91, 2.65], [1.87, 2.83, 1.64, 2.18]]) temas(S, G("Temas"), V, q, 0.006, 0.42); odaTemas(S, G("Temas"), V, [-I, I, -I, I], 0.005, 0.8); for (let i = 0; i < 4; i++) duvarTemas(S, G("Temas"), yz(i), [-I, I, 0, HS + 1.6], { yan: 0.8, alt: 0.5, ust: 0 }); }
   // Köşedeki ahşap kutu
   { const p = o.P(-2.62, -2.55); S.kutu(G("Boya"), p, o.t, o.g + o.F, 0.46, 0.42, 0.98, R.kahve, 0.85); S.kutu(G("Boya"), p, o.t, o.g + o.F + 0.98, 0.5, 0.46, 0.03, kar(R.kahve, 1.2), 0.85); }
 }
 export function gaCanli(o, S, K, sahne) {
   const at = (a, b, h) => { const q = o.W(a, b, h + o.F); return [q[0], q[2], -q[1]]; };
-  return canliYap(S, K, sahne, gaMalzeme(S.cep), { at, spot: [1.0, 2.4, 3.6], hedef: [-0.9, -1.0, 0.2], guc: 9, isik: [["#fff3e2", [-0.6, -0.4, 3.4], 4.2, 9], ["#f4f7ff", [0.2, 2.2, 2.2], 2.0, 6], ["#fff3e2", [-1.6, -1.6, 1.9], 1.5, 6]], gun: ["icGaGun", "icGaLos"], kam: [-1.0, -0.8, 1.7], icerde(x, y, h) { const [a, b] = o.ab(x, y); return Math.max(Math.abs(a), Math.abs(b)) < I + 0.45 && h > o.g + 1.4 && h < o.g + 10; } });
+  return icIsikla(canliYap(S, K, sahne, gaMalzeme(S.cep), { at, spot: [-1.3, 2.35, 3.3], hedef: [0.5, -1.4, 0.2], guc: 11, isik: [["#fbf8f2", [-0.6, -0.4, 3.4], 4.2, 9], ["#f4f7ff", [0.2, 2.2, 2.2], 2.0, 6], ["#fbf8f2", [-1.6, -1.6, 1.9], 1.5, 6]], gun: ["icGaGun", "icGaLos"], kam: [-1.0, -0.8, 1.7], icerde(x, y, h) { const [a, b] = o.ab(x, y); return Math.max(Math.abs(a), Math.abs(b)) < I + 0.45 && h > o.g + 1.4 && h < o.g + 10; } }), gaMalzeme(S.cep), "icGa", { cevre: 0.62, dolgu: 0.5 });
 }

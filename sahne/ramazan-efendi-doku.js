@@ -1,4 +1,5 @@
 // Ramazan Efendi Türbesi'nin malzemeleri: dışı ortak takımdan, içi burada (kaplamaların tamamı çizim).
+import { icEk } from "./bulut-d-ic34.js";
 import { yaz } from "./bursa-ortak.js";
 import { kirM } from "./bulut-d-ortak.js";
 import { doku, tuval, rasgele } from "./dokular.js";
@@ -27,7 +28,7 @@ const mermer = () => { const n = 512, [c, x] = tuval(n), r = rasgele(1604); x.fi
 let onb = null; unutulacak(() => (onb = null));
 export function reMalzeme() {
   if (onb) return onb; const D = (c) => doku(c), gz = gozenekDoku();
-  return (onb = { ...idMalzeme(),
+  return (onb = { ...idMalzeme(), ...icEk("icRe"),
     reKir: kirM(false, 1616, { ust: 0.14, ustB: 0.04, akinti: 0.05, leke: 0.04, dip: 0.6, dipB: 0.14, renk: [112, 100, 84], yosun: [104, 94, 76] }), reMermer: Mt({ map: D(mermer()), roughness: 0.6 }),
     icReSiva: Ic({ map: D(badana(1601)), roughness: 0.95 }), icReHali: Ic({ map: D(hali()), roughness: 1 }), icReTavan: Ic({ map: D(tavan()), roughness: 0.3 }), icReAhsap: Ic({ map: D(damar()), roughness: 0.5, envMapIntensity: 0.55 }), icReKumas: Ic({ map: D(cuha()), roughness: 1, envMapIntensity: 0.35 }), icReOrtu: Ic({ map: D(ortu()), roughness: 0.7 }), icReSirma: Ic({ roughness: 0.35, metalness: 0.45 }), icReDemir: Ic({ roughness: 0.38, metalness: 0.4 }), icReDuz: Ic({ roughness: 0.7 }), icReMermer: Ic({ map: gz, roughness: 0.6 }),
     icReCam: Mt({ color: "#ffffff", emissive: "#e8efe4", emissiveIntensity: 0.9 }), icReFanus: Ic({ color: "#fff4dc", emissive: "#ffe2b0", emissiveIntensity: 1.2 }), icReLevha: tek(levha(), { roughness: 0.6 }, Ic), icReHat: tek(hat(), { roughness: 0.6 }, Ic)

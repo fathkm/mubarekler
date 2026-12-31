@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki tek serbest fotoğraf (türbenin içi). İçerinin kamerası bir pikselin altında çözüldü; ölçek ve yön haritadaki yapı izinden. Kubbe eteği fotoğraftaki eğriden hesaplandı.
 // Binanın dıştan fotoğrafı yok: dış yüzler, kubbenin dışı, kapı, giriş bölümü ve odanın güney duvarı tahmindir. Örtüdeki yazılar ve duvar levhası okunamadı; örtüye dal bezemesi kondu, levha boş.
 // Eksen: (0,0) parmaklığın ortası, u doğuya, d güneye (bakana), h oda döşemesinden metre.
+import { icIsik } from "./bulut-k-isik.js";
 import { rasgele, tuval } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { takim } from "./tahir-zuhre-orgu.js";
@@ -33,15 +34,15 @@ export function seyhIbrahimElMucahid(S) {
   const icte = (u, d, e = 0) => Math.abs(u) < DU + e && d > D0 - e && d < D1 + e, yerH = (x, y, h) => { const [u, d] = ters(x, y), a = Math.hypot(Math.max(Math.abs(u) - DU - 3, 0), Math.max(D0 - 3 - d, 0, d - D1 - 9)); return g - 0.05 + (h - g + 0.05) * kis(a / 8); };
   const o = {
     C: Q(0, 2.3), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0, 2.6), yari: 6, on: yonV(AZ - 28), tepe: 7.4, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), icKat: g + FI, icMerkez: I2.q(0, DC),
-    icCanli: (K, s) => canliK(S, K, s, malz(cep), I2, { spot: [0.5, 2.4, 2.1], hedef: [0, -1.1, 0.9], guc: 5, isik: [["#f6fff4", [0, DC, 2.9], 4.6, 9], ["#ffffff", [-2.1, 0.6, 1.9], 1.6, 5], ["#ffffff", [2.1, 0.6, 1.9], 1.6, 5], ["#f6fff8", [0, -1.75, 2.2], 0.5, 2.5]], kam: [-0.1, 2.75, 1.4], icerde: (u, d, h) => Math.abs(u) < W && d > IN && d < IS && h > -0.3 && h < 8 }), yama: { m: Q(0, 6), y: 22 }, yayDar: [-5, 5], yer: yerH,
+    icCanli: (K, s) => { const n = K.children.length, at = (u, d, h) => { const p = I2(u, h, d); return [p[0], p[2], -p[1]]; }, yon = (p, q) => q.map((v, i) => v - p[i]); void yon; return icIsik(canliK(S, K, s, malz(cep), I2, { spot: [0.5, 2.4, 2.1], hedef: [0, -1.1, 0.9], guc: 5, isik: [["#f6fff4", [0, DC, 2.9], 4.6, 9], ["#ffffff", [-2.1, 0.6, 1.9], 1.6, 5], ["#ffffff", [2.1, 0.6, 1.9], 1.6, 5], ["#f6fff8", [0, -1.75, 2.2], 0.5, 2.5]], kam: [-0.1, 2.75, 1.4], icerde: (u, d, h) => Math.abs(u) < W && d > IN && d < IS && h > -0.3 && h < 8 }), K, n, malz(cep), { cam: ["icSibGun"], orta: at(0, 0.5, 1.6), guc: 12, taban: 0.06, renk: "#f1fbf4", noktaRenk: "#f2fbf4", spot: 0.35, nokta: 0.3, ortam: 0.6, ton: { icSibSiva: [1.1, 1, 1.04], icSibMermer: [0.85, 0.88, 0.95], icSibPirinc: [0.8, 0.72, 0.62], icSibKumas: [0.7, 0.75, 0.75] } }); }, yama: { m: Q(0, 6), y: 22 }, yayDar: [-5, 5], yer: yerH,
     serbest: (x, y) => { const [u, d] = ters(x, y); if (Math.abs(u) < W - 0.15 && d > 0.2 && d < IS - 0.15) return true; if (Math.abs(u) < KW - 0.12 && d >= IS - 0.15 && d < D1 + 0.4) return true; if (Math.abs(u) < W - 0.15 && d > GN + 0.15 && d < GS - 0.15) return true; return icte(u, d, 0.3) ? false : undefined; }, dolu: [[Q(-DU, D0), Q(DU, D0), Q(DU, D1), Q(-DU, D1)]],
     alan: [["tasZ", [Q(-2.2, D1), Q(2.2, D1), Q(2.2, D1 + 8), Q(-2.2, D1 + 8)]]], agac: [["servi", ...Q(-7.5, -3), 1], ["servi", ...Q(7.6, -1.5), 0.95]], sil: (b) => { const [u, d] = ters(...b.m); return icte(u, d); }, yuru: [...Q(-3, 13), ...Q(3, 13)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - (k ? 14 : 28)), e: 0.04, d: k ? 23 : 16 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(3.4, 15.5, 1.6), Wp(2.2, 13.6, 1.6)], bak: M(0, 2.7, D1), ad: "Şeyh İbrahim el-Mücâhid Türbesi", yazi: "Kaynağa göre Tillo’da yaşayan ve 1262’de vefat eden Şeyh İbrahim’in türbesidir. Binanın dıştan fotoğrafı bulunamadı. Duvarların yeri haritadan alındı; dış yüzler, kubbenin dışı, kapı ve giriş bölümü yaklaşık çizildi." },
-    { yol: [Wp(0, 9.6, 1.6), Ip(0, 6, 1.55), Ip(0, 3.5, 1.5), Ip(-0.5, 2.55, 1.5)], bak: I2(0.05, 1.05, -1), ad: "Sanduka", yazi: "Yüksek sandukanın üstünde yeşil atlas, onun üstünde sırma işlemeli siyah bir örtü vardır. Baş ucuna yeşil sarık sarılmıştır. Örtüdeki yazılar fotoğraftan okunamadığı için yerlerine dal bezemesi kondu. Burada bir Fâtiha okunur." },
-    { yol: [Ip(-0.5, 2.55, 1.5), Ip(-1.5, 1.6, 1.5)], bak: I2(0.9, 0.95, -0.4), ad: "Pirinç parmaklık", yazi: "Sandukanın bulunduğu bölümü duvardan duvara uzanan, tornalı çubuklu bir parmaklık ayırır; kapısı sağ uçtadır. Duvarların alt bölümü damarlı mermerle kaplıdır." },
+    { yol: [Wp(0, 9.6, 1.6), Ip(0, 6, 1.55), Ip(0, 3.5, 1.5), Ip(0, 3.1, 1.45)], bak: I2(0, 1.65, -1), ad: "Sanduka", yazi: "Yüksek sandukanın üstünde yeşil atlas, onun üstünde sırma işlemeli siyah bir örtü vardır. Baş ucuna yeşil sarık sarılmıştır. Örtüdeki yazılar fotoğraftan okunamadığı için yerlerine dal bezemesi kondu. Burada bir Fâtiha okunur." },
+    { yol: [Ip(0, 3.1, 1.45), Ip(-1.5, 1.6, 1.5)], bak: I2(0.9, 0.95, -0.4), ad: "Pirinç parmaklık", yazi: "Sandukanın bulunduğu bölümü duvardan duvara uzanan, tornalı çubuklu bir parmaklık ayırır; kapısı sağ uçtadır. Duvarların alt bölümü damarlı mermerle kaplıdır." },
     { yol: [Ip(-1.5, 1.6, 1.5), Ip(-0.2, 2.6, 1.45)], bak: I2(0.3, 4.6, -1.3), ad: "Kubbe", yazi: "Kare odadan yuvarlak kubbeye köşelerdeki küçük kemerlerle geçilir. Ortada billur bir avize asılıdır. Kubbenin tepesi ve odanın güney duvarı fotoğrafta görünmediği için sade çizildi." }
   ];
   o.insan = () => [];

@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki üç serbest fotoğraf (kapı yüzü, güneybatı köşesi, içerisi); üç kamera da çözüldü. Genişlik haritadaki izle uyuşuyor; derinlik haritadakinden kısadır, fotoğraf esas alındı.
 // Kapının kuzeye baktığı güneşten ve kabirlerin yönünden çıkarıldı. Doğu yüzü, içeride kubbe ve kapı duvarı fotoğraflarda görünmez: sade çizildi.
 // Yerel eksen (K ile ölçeklenir): u kapıya bakana göre sağa (batı), d kapı yüzünden dışa (kuzey), h yerden.
+import { icIsik } from "./bulut-k-isik.js";
 import { rasgele, doku, tuval } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { takim } from "./tahir-zuhre-orgu.js";
@@ -39,15 +40,15 @@ export function adiBilinmeyenAkdeniz(S) {
   const yer = (x, y, h) => { const q = Math.min(1, Math.max(0, Math.hypot(x, y) - 8) / 8), z = g - 0.03; return z + (h - z) * q * q * (3 - 2 * q); };
   const o = {
     C: [0, 0], g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: [0, 0], yari: 3.6, on: yonV(-20), tepe: 4.7, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), icKat: g + FI * K, icMerkez: Q(0, CD),
-    icCanli: (Kc, s) => canliK(S, Kc, s, malz(cep), MI, { spot: [0, -2.9, 1.7], hedef: [0, -1.9, HP], guc: 4, isik: [["#fff2dc", [0, -3.1, 1.45], 2.6, 6], ["#ffe9cc", [0.1, -1.0, 1.9], 2.2, 5]], kam: [0, 1.62, -0.16], icerde: (u, d, h) => Math.abs(u) < IW && d < 0.05 && d > I1 && h > 0 && h < 4 }), yama: { m: [0, 0], y: 15 }, yayDar: [-6, 7], yer,
+    icCanli: (Kc, s) => { const n = Kc.children.length, at = (u, d, h) => { const p = MI(u, h, d); return [p[0], p[2], -p[1]]; }, yon = (p, q) => q.map((v, i) => v - p[i]); void yon; return icIsik(canliK(S, Kc, s, malz(cep), MI, { spot: [0, -2.9, 1.7], hedef: [0, -1.9, HP], guc: 4, isik: [["#fff2dc", [0, -3.1, 1.45], 2.6, 6], ["#ffe9cc", [0.1, -1.0, 1.9], 2.2, 5]], kam: [0, 1.62, -0.16], icerde: (u, d, h) => Math.abs(u) < IW && d < 0.05 && d > I1 && h > 0 && h < 4 }), Kc, n, malz(cep), { cam: ["icAkdAmpul"], pen: [[at(0, -0.6, 1.0), yon(at(0, 0, 0), at(0, -1, 0)), 1.5]], orta: at(0, -2, 1.3), guc: 15, renk: "#fbf2e2", noktaRenk: "#ffeed8", spot: 0.7, nokta: 0.5, ortam: 0.6, taban: 0.06, ton: { icAkdToprak: [0.78, 0.78, 0.82], icAkdKumas: [0.8, 0.75, 0.75] } }); }, yama: { m: [0, 0], y: 15 }, yayDar: [-6, 7], yer,
     serbest: (x, y) => { const [u, d] = ters(x, y); if (Math.abs(u) < 1.2 && d < I0 - 0.05 && d > I1 + 0.2) return !(Math.abs(u) < 0.88 && d < -1.6); if (u > KA[0] + 0.12 && u < KA[1] - 0.12 && d <= 0.6 && d >= I0 - 0.05) return true; if (Math.abs(u) < A + 0.3 && d < 0.3 && d > -B - 0.3) return false; return undefined; },
     dolu: [[Q(-A, -B), Q(A, -B), Q(A, 0), Q(-A, 0)]], alan: [["zemin", [Q(-3.4, -5.6), Q(6, -5.6), Q(6, 9), Q(-3.4, 9)]]], agac: [["cam", ...Q(-6.6, 2.2), 0.95, "kizilcam"], ["servi", ...Q(3.6, -10), 0.95], ["cam", ...Q(7.5, 9.5), 0.80, "kizilcam"], ["servi", ...Q(-5, -10), 0.8]], sil: (b) => Math.hypot(...b.m) < 3 || Math.hypot(b.m[0] + 8.6, b.m[1] - 2.7) < 3, yuru: [...Q(-3, 8.5), ...Q(5, 8.5)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(k ? -12 : -10), e: 0.04, d: k ? 13 : 9.6 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(1.6, 7, 1.45), Wp(1.0, 5.6, 1.45)], bak: M(0, 2, -0.3), ad: "Adı bilinmeyen türbe", yazi: "Mersin’in Akdeniz ilçesindeki bu türbede kimin yattığı bilinmiyor. Kesme taştan kare gövdenin üstünde sekiz kenarlı bir kasnak yükselir. Kapının çevresini ince silmeli bir taş çerçeve sarar." },
-    { yol: [Wp(0.2, 2.2, 1.45), Wp(0.04, 0.62, 1.42)], bak: M(0.04, 0.95, -2.6), ad: "Kabirler", yazi: "Kapı alçaktır, içerisi eşikten görülür. İçeride taş kenarlı alçak bir seki, üstünde eski mezar taşları vardır. Öndeki iki taşın birine bayrak, ötekine yeşil bir örtü sarılmıştır. Taşların üstünde ad okunmaz. Burada bir Fâtiha okunur." },
-    { yol: [Wp(0.4, 1.6, 1.45), Wp(4.4, 1.4, 1.45), Wp(5.9, -5.7, 1.45)], bak: M(0.9, 1.9, -3), ad: "Güneybatı köşesi", yazi: "Batı ve güney duvarlarında ince birer ışık yarığı vardır. Doğu yüzü ile içerideki kubbe fotoğraflarda görünmediği için sade çizildi." }
+    { yol: [Wp(0.2, 2.2, 1.45), Wp(0.04, 0.62, 1.15), Wp(0.04, -0.62, 1.12), Wp(0.04, -0.82, 1.66)], bak: M(0.04, 1.15, -3), ad: "Kabirler", yazi: "Kapı alçaktır, eğilerek girilir. İçeride taş kenarlı alçak bir seki, üstünde eski mezar taşları vardır. Öndeki iki taşın birine bayrak, ötekine yeşil bir örtü sarılmıştır. Taşların üstünde ad okunmaz. Burada bir Fâtiha okunur." },
+    { yol: [Wp(0.04, -0.82, 1.66), Wp(0.04, -0.62, 1.12), Wp(0.04, 0.62, 1.15), Wp(0.4, 1.6, 1.45), Wp(4.4, 1.4, 1.45), Wp(5.9, -5.7, 1.45)], bak: M(0.9, 1.9, -3), ad: "Güneybatı köşesi", yazi: "Batı ve güney duvarlarında ince birer ışık yarığı vardır. Doğu yüzü ile içerideki kubbe fotoğraflarda görünmediği için sade çizildi." }
   ];
   o.insan = () => [];
   const T = takim(S, "akd", { r, L: R.tas, dz: R.harc }), { Y, pano, yanlar } = T, X = molozTakim(S, T, { on: "akd" }), Z = mezarTakim(S, "akd", M, { r }), { bx } = almasik(S, T, { tas: R.tas, tugla: R.tas, harc: R.harc }), I = takim(S, "icAkd", { r, L: R.ic, dz: R.icH }), XI = molozTakim(S, I, { on: "icAkd" }), ZI = mezarTakim(S, "icAkd", MI, { r }), E = icTakim(S, "icAkd", MI), dg = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], sec = X.sec;

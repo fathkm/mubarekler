@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki üç serbest iç fotoğraf; üçü birlikte çözüldü. Duvar yönleri haritadaki yapı izinin köşeleriyle örtüştü.
 // Tahminler: bütün dış görünüş (dış fotoğrafı yok; yalnız içerideki çerçevede ufacık bir resim: açık renk duvar, küçük pencere, alçak kırma çatı), kapının yeri, tavan, pencerelerin üst kenarı.
 // Yerel eksen (M): u ve d pencereli arka duvara göre; h = 0 iç döşeme. Duvarlarda N(s, h, k): s içeriden bakana göre soldan sağa, k odaya doğru.
+import { icIsik } from "./bulut-k-isik.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { takim } from "./tahir-zuhre-orgu.js";
@@ -34,7 +35,7 @@ export function koyunBaba(S) {
   const ks = (KAP[0] + KAP[1]) / 2, NG = yuzN(M, E0, F0), Kp = (s, k) => { const p = NG(s, 0, k); return ters(p[0], p[1]); }, GAZ = 173.6, C = Q(...orta);
   const yer = (x, y, h) => { const e = Math.max(0, Math.hypot(x - C[0], y - C[1]) - 7), q = Math.min(1, e / 7), z = g0 - 0.05; return z + (h - z) * q * q * (3 - 2 * q); };
   const o = {
-    C, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: C, yari: 5, on: yonV(GAZ - 14), tepe: 4.4, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), icKat: g, icMerkez: C, icCanli: (K, s) => canliK(S, K, s, malz(cep), M, { spot: [0.2, 0.9, 2.5], hedef: [0.2, -0.6, 0], guc: 7, isik: [["#fff6ea", [0.3, 0.6, 2.2], 5.2, 9], ["#eef3fb", [0.6, -1.7, 1.75], 2.2, 5], ["#eef3fb", [-2.4, 0.3, 1.75], 2.2, 5]], gun: ["icKobGun"], kam: [0.2, 0.9, 1.6], icerde: (u, d, h) => icinde(OD, u, d) && h > -0.4 && h < TV }), yama: { m: C, y: 20 }, yayDar: [-9, 7], yer,
+    C, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: C, yari: 5, on: yonV(GAZ - 14), tepe: 4.4, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), icKat: g, icMerkez: C, icCanli: (K, s) => { const n = K.children.length, at = (u, d, h) => { const p = M(u, h, d); return [p[0], p[2], -p[1]]; }, yon = (p, q) => q.map((v, i) => v - p[i]); void yon; return icIsik(canliK(S, K, s, malz(cep), M, { spot: [0.2, 0.9, 2.5], hedef: [0.2, -0.6, 0], guc: 7, isik: [["#fff6ea", [0.3, 0.6, 2.2], 5.2, 9], ["#eef3fb", [0.6, -1.7, 1.75], 2.2, 5], ["#eef3fb", [-2.4, 0.3, 1.75], 2.2, 5]], gun: ["icKobGun"], kam: [0.2, 0.9, 1.6], icerde: (u, d, h) => icinde(OD, u, d) && h > -0.4 && h < TV }), K, n, malz(cep), { cam: ["icKobGun"], orta: at(0, 0, 1.4), guc: 7, renk: "#dfe3ea", noktaRenk: "#e9e6e6", spot: 0.35, nokta: 0.25, ortam: 0.55, ton: { icKobSiva: [0.85, 0.86, 0.95] } }); }, yama: { m: C, y: 20 }, yayDar: [-9, 7], yer,
     serbest: (x, y) => { const [u, d] = ters(x, y); if (icinde(OD, u, d)) return d > 1.15 || (u < -2 && d > -0.6); if (icinde(DI, u, d)) { const [a, b] = Kp(ks, 0); return Math.hypot(u - a, d - b) < 0.75; } return Math.hypot(u - orta[0], d - orta[1]) < 9 ? true : undefined; },
     dolu: [DI.map(([u, d]) => Q(u, d))], alan: [["cim", [[-3.6, -13], [12, -13], [12, 5.4], [-3.6, 5.4]]]], agac: [["cinar", 9.5, 1.5, 0.8], ["cinar", -3.2, 5.0, 0.55], ["servi", 11, -5.5, 0.8]], sil: (b) => Math.hypot(b.m[0] - 0.5, b.m[1]) < 4.5, yuru: [1.4, -12, 0, 0]
   };
@@ -42,7 +43,7 @@ export function koyunBaba(S) {
   const kapiY = (k, h) => NG(ks, h, k);
   o.ziyaret = () => [
     { yol: [kapiY(-7.5, 1.5), kapiY(-5.2, 1.5)], bak: M(orta[0], 1.5, orta[1]), ad: "Koyun Baba Türbesi", yazi: "Kaynağa göre Nakşibendî yolundan olan Koyun Baba 1780-81’de vefat etti. Yapı altıgen planlı, kiremit çatılıdır. Dıştan çekilmiş fotoğraf bulunamadı; dış duvarlar, kapının yeri ve çatı yaklaşık çizildi." },
-    { yol: [kapiY(-1.6, 1.5), kapiY(0.2, 1.6), Wp(0.55, 2.2, 1.62)], bak: M(-0.1, 0.55, -0.6), ad: "Üç kabir", yazi: "İçeride, taş çerçeveleri ak çakılla doldurulmuş üç kabir yan yanadır. Kaynağa göre burada Koyun Baba’dan başka Ahmed bin Hasib ile Rukiye Hatun yatar. Hangi taşın kime ait olduğu fotoğraflardan anlaşılmıyor." },
+    { yol: [kapiY(-1.6, 1.5), kapiY(0.2, 1.6), Wp(0.55, 2.2, 1.62)], bak: M(-0.95, 0.6, -0.5), ad: "Üç kabir", yazi: "İçeride, taş çerçeveleri ak çakılla doldurulmuş üç kabir yan yanadır. Kaynağa göre burada Koyun Baba’dan başka Ahmed bin Hasib ile Rukiye Hatun yatar. Hangi taşın kime ait olduğu fotoğraflardan anlaşılmıyor." },
     { yol: [Wp(0.5, 1.9, 1.5)], bak: M(0.14, 1.02, 0.7), ad: "Kavuklu taş", yazi: "Ortadaki kabrin baş taşı dilimli iri bir kavukla biter; boynuna tespihler asılmıştır. Taşın yüzünde okunur bir yazı görünmüyor. Burada bir Fâtiha okunur." },
     { yol: [Wp(-0.4, 2.35, 1.6), Wp(-1.6, 1.75, 1.66)], bak: M(0.9, 0.75, -0.7), ad: "Örtülü taşlar", yazi: "Sağdaki kabrin taşlarına yazma ve tülbent örtülmüştür. Pencerelerdeki demir kafes, halılar ve sandalyeler fotoğraflara göre; tavan ile pencerelerin üst kenarı yaklaşık çizildi." }
   ];

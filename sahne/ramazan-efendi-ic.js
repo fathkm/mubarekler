@@ -1,5 +1,6 @@
 // Ramazan Efendi Türbesi'nin içi: demir kafesli ana sanduka, yedi sanduka, oymalı ahşap sütunlar, kasetli ahşap tavan, oval sıva kubbe.
 // Dayanak: Commons'taki üç iç fotoğraf (Sadrettin 01, 02, 03). Oda planı, beş sütun, sandukalar ve kafes iki iç fotoğraf birlikte çözülerek yerleştirildi.
+import { icIsikla, temas, duvarTemas, huzme } from "./bulut-d-ic34.js";
 import * as THREE from "three";
 import { cubuk } from "./hudayi.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -88,6 +89,9 @@ export function reIc(S, o, T, r) {
   }
   // Kafesin baş ucunda, iki demir ayak üstünde çerçeveli levha
   { const M = (a, h, d = 0) => W(A[1] + 0.1 - d, 2.36 - a, h), D = renk("#2b2623"); T.kutu("icReDuz", M, 0, 1.97, 0.72, 0.36, -0.02, 0.012, renk("#b9beb6")); S.b("icReHat").dort(M(0.33, 2.0, 0.016), M(-0.33, 2.0, 0.016), M(-0.33, 2.3, 0.016), M(0.33, 2.3, 0.016), [0, 0, 1, 0, 1, 1, 0, 1], [1, 1, 1]); for (const e of [-0.28, 0.28]) cz("icReDemir", [M(e, 0.03, -0.01), M(e, 1.98, -0.01)], 0.012, D, 5); }
+  { const F = (u, y, h) => W(u, y, h); for (const [i, y] of [5.77, 6.66, 7.53].entries()) { temas(S, "icReTemas", F, [0.3 + i * 0.05, 2.75, y - 0.38, y + 0.38], 0.006, 0.25); temas(S, "icReTemas", F, [3.32, 5.86 - i * 0.05, y - 0.4, y + 0.38], 0.006, 0.25); } temas(S, "icReTemas", F, [-0.22, 1.4, 3.48, 4.42], 0.006, 0.35); temas(S, "icReTemas", F, [A[0] - 0.2, A[1] + 0.12, A[2] - 0.2, A[3] + 0.16], 0.006, 0.4); temas(S, "icReTemas", F, [3.6, 6.85, ym - 0.5, ym + 0.5], 0.044, 0.25); for (const [u, y] of SU) temas(S, "icReTemas", F, [u - 0.2, u + 0.2, y - 0.2, y + 0.2], 0.006, 0.22);
+    for (let i = 0; i < 8; i++) { const K = o.KEN(i); duvarTemas(S, "icReTemas", (x, h, d) => K.I(x, FI + h, d), [0, K.l, 0, TV], { yan: 0.6, alt: i ? 0.4 : 0, ust: 0.35 }); }
+    for (const [u, y] of [[7.75, 1.0], [8.25, 2.3]]) for (let i = 0; i < 2; i++) for (let j = 0; j < 4; j++) { const a = u - 0.05 - j * 0.3, b = y + i * 0.28 + j * 0.16; if (a < A[1] + 0.2 && b > A[2] - 0.3) continue; huzme(S, "icReHuzme", F, [[a, b], [a, b + 0.25], [a - 0.27, b + 0.39], [a - 0.27, b + 0.14]]); } }
   // avize: demir çember, ahşap yaylar, fanuslar
   { const c = [ou, oy], z0 = 2.35, D = renk("#2b2623"), h = (a, q, z) => W(ou + q * Math.cos(a), oy + q * Math.sin(a), z); cz("icReDemir", [W(...c, 4.44), W(...c, 3.0)], 0.012, D, 5); S.torna("icReDemir", P(...c), [[0.05, gI + 4.36], [0.07, gI + 4.44]], 12, D); for (const z of [z0, z0 + 0.05]) cz("icReDemir", Array.from({ length: 33 }, (_, i) => h((i / 32) * 2 * PI, 0.42, z)), 0.018, D, 5); for (let i = 0; i < 6; i++) { const a = (i / 6) * 2 * PI; cz("icReAhsap", Array.from({ length: 9 }, (_, k) => { const f = (k / 8) * (PI / 2); return h(a, 0.42 * Math.cos(f), z0 - 0.3 * Math.sin(f)); }), 0.022, renk("#5a3520"), 5); cz("icReDemir", [h(a, 0.4, z0 + 0.03), W(...c, 3.02)], 0.007, D, 3); const p = h(a, 0.42, 0).slice(0, 2); S.torna("icReDemir", p, [[0.045, gI + z0 + 0.05], [0.03, gI + z0 + 0.1]], 10, D); S.torna("icReFanus", p, [[0.028, gI + z0 + 0.1], [0.05, gI + z0 + 0.16], [0.03, gI + z0 + 0.24], [0.042, gI + z0 + 0.32]], 12, [1, 1, 1]); } }
   // duvar aplikleri
@@ -97,10 +101,10 @@ export function reIc(S, o, T, r) {
 export function reCanli(o, S, K, sahne) {
   const M = reMalzeme(), g = o.g + o.FI, p = (u, y, h) => { const [x, z] = o.P(u, y); return [x, g + h, -z]; }, isik = new THREE.SpotLight("#fff6e8", 0, 16, 1.15, 0.9, 1.2); isik.position.set(...p(8.4, 2.2, 2.7)); isik.target.position.set(...p(1.5, 5.2, 0)); isik.castShadow = true; isik.shadow.mapSize.set(1024, 1024); isik.shadow.camera.near = 0.4; isik.shadow.camera.far = 14; isik.shadow.bias = -0.0015; isik.shadow.normalBias = 0.02; isik.shadow.radius = 6; K.add(isik, isik.target);
   const L = [["#fdf6ec", 4.6, 1.1, 2.6, 4, 12], ["#f3f4ff", 2.6, 8.9, 2.3, 4, 11]].map(([c, u, y, h, k, m]) => { const l = new THREE.PointLight(c, 0, m, 1.3); l.position.set(...p(u, y, h)); l.userData.k = k; K.add(l); return l; });
-  return {
+  return icIsikla({
     isik, dolgu: L[0], icerde(x, y, h) { const [u, w] = o.uy(x, y); return h > g - 0.6 && h < g + 4.6 && (o.icte(u, w) || (u > o.KP[0] && u < o.KP[1] && w > 0.15 && w < 0.6)); },
     zaman(z) { const e = z.gece > 0.7 ? 0.75 : 1; isik.userData.g = 9 * e; for (const l of L) l.userData.g = l.userData.k * e; M.icReCam.emissiveIntensity = z.gece > 0.7 ? 0.03 : 0.95; },
     yak(a) { isik.intensity = a ? isik.userData.g ?? 9 : 0; for (const l of L) l.intensity = a ? l.userData.g ?? l.userData.k : 0; },
     ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.15, 60, rt)); kam.position.set(...p(2.4, 4.2, 2.2)); sahne.s.add(kam); const Q = Object.entries(M).filter(([a, m]) => a.startsWith("ic") && m.isMaterial).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const q2 = sahne.pm.fromCubemap(rt.texture); for (const q of Q) { q.envMap = q2.texture; q.envMapIntensity = i ? 1 : 0.9; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = q2; } this.pm1 = true; sahne.s.remove(kam); }
-  };
+  }, M, "icRe", { cevre: 0.85, dolgu: 0.8, ana: 1.35 });
 }

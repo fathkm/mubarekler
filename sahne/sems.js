@@ -1,6 +1,7 @@
 // ŞEMS-İ TEBRÎZÎ CAMİİ VE TÜRBESİ (Konya, Şems Parkı)
 // Dayanak: OpenStreetMap bina sınırı ve Wikimedia Commons'taki serbest fotoğraflar. Yükseklikler fotoğraf oranından kestirildi.
 // Yerel eksen: P(a,b) a doğu, b kuzey; başlangıç türbe kolu ile caminin birleştiği iç köşe.
+import { icIsik } from "./bulut-k-isik.js";
 import { renk, B, uz, ccw, ofset, kutuP, cokgenP, icinde, temel, feneri, cepheYap, dizi } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
 import { smMalzeme, semsIc, semsCanli } from "./sems-ic.js";
@@ -28,7 +29,7 @@ export function sems(S) {
     merkez: P(-1.5, 1.5), yari: 9, on: [-0.55, -0.83], serbest, icKat: G + 0.05, tepe: 14, duz: [24, 46],
     yer: (x, y, b) => { const d = Math.hypot(x - P(3, 1)[0], y - P(3, 1)[1]), t = Math.min(1, Math.max(0, (d - 26) / 24)); return b + (G - 0.05 - b) * (1 - t * t * (3 - 2 * t)); },
     sil: (b) => /Şems-i Tebrizi|Şems-i Tebrîzî/.test(b.ad || "") || dus(...(b.m || [0, 0])), dolu: [TB, CB, GB, MB], alan: [["andezitZ", meydan]], agac: agaclar.map(([x, y, s]) => ["cinar", x, y, s]),
-    vakit: "ogle", bakis: { u: [-0.5, -0.866], e: 0.24, d: 34 }, yuru: [...P(21, -3), ...P(15, KAPI)], engeller, P, ab, T: P, G, H, KM, icMerkez: P(3, 1.6), icMalzeme: smMalzeme, icCanli: (K, sahne) => semsCanli(o, S, K, sahne)
+    vakit: "ogle", bakis: { u: [-0.5, -0.866], e: 0.24, d: 34 }, yuru: [...P(21, -3), ...P(15, KAPI)], engeller, P, ab, T: P, G, H, KM, icMerkez: P(3, 1.6), icMalzeme: smMalzeme, icCanli: (K, sahne) => { const n = K.children.length, m = P(-2, 2.5); return icIsik(semsCanli(o, S, K, sahne), K, n, smMalzeme(), { cam: ["icGun"], orta: [m[0], G + 1.8, -m[1]], guc: 7, ton: { icBad: [0.8, 0.77, 0.72], icLevha: [0.7, 0.68, 0.66], icHaliK: [0.7, 0.7, 0.7] }, renk: "#e8edf2", noktaRenk: "#f3ece0", spot: 0.5, nokta: 0.35, ortam: 0.6 }); }
   };
   const W = (a, b, h) => [...P(a, b), G + h];
   o.ziyaret = () => [

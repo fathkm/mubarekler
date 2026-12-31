@@ -31,7 +31,7 @@ export function suyaKanmis(S, odak) {
     { yol: [WS(-7.6, -5.4, 1.7), WS(-7, -4, 1.7)], bak: WS(-3.3, -1.9, 2.2), ad: "Kemerler", yazi: "Altı yüzün her birinde iç içe iki kemer vardır. Aralıklar demir parmaklıkla kapalıdır. Yapıya kapıdan girilmez; içi dışarıdan görülür." },
     { yol: [WS(-2.2, -10.2, 1.7), WS(-0.8, -9.6, 1.7)], bak: WS(0, -3.7, 5.1), ad: "Yazı kuşağı", yazi: "Saçağın altını taşa oyulmuş bir yazı kuşağı dolanır. Kayseri envanterine göre burada Âl-i İmrân sûresinin 18-21. âyetleri yazılıdır." },
     { yol: [WS(-2.6, -12.4, 1.7), WS(-2, -14, 1.7)], bak: WS(0, 0, 7.4), ad: "Külah", yazi: "Türbenin üstü yüzyıllarca açık kalmıştı. Bugünkü altı yüzlü taş külah yakın zamanda eklendi; 2006'daki incelemede henüz yoktu." },
-    { yol: [WS(0, -5.6, 1.9), WS(0.1, -4.5, 1.95)], bak: WS(0, 1.5, 1.5), ad: "İçi", yazi: "İçeride sanduka yoktur; zemin taş döşelidir. Köşelerden yükselen duvarlar yukarıda yuvarlağa döner. Burada sessizce Fâtiha okunur." }
+    { yol: [WS(-0.16, -5.6, 1.9), WS(-0.16, -4.5, 1.85), WS(-0.161, -3.46, 1.8)], bak: WS(-0.9, 1.5, 1.45), ad: "İçi", yazi: "Parmaklığın arasından bakıyoruz. İçeride sanduka yoktur; zemin taş döşelidir. Köşelerden yükselen duvarlar yukarıda yuvarlağa döner. Burada sessizce Fâtiha okunur." }
   ];
   o.insan ||= () => [[...PS(-0.3, -5.6), S.h(...PS(-0.3, -5.6)), PS(0, -2), "dua", cep ? "ceketli" : "hanim", 1], [...PS(-6.6, 0.6), S.h(...PS(-6.6, 0.6)), PS(-3, 0), "bagli", "amca"]];
   const bos = (x, y) => { const M = o.merkez, u = o.bakis.u, dx = x - M[0], dy = y - M[1], q = Math.hypot(dx, dy); return Math.hypot(x - CS[0], y - CS[1]) < 14 || Math.hypot(x - CE[0], y - CE[1]) < 13 || Math.hypot(x - CB[0], y - CB[1]) < 10 || (q < 36 && (u[0] * dx + u[1] * dy) / q > 0.72); };
