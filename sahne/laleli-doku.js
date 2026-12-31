@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { doku } from "./dokular.js";
 import { isle, unutulacak } from "./foto.js";
+import { kirM } from "./bulut-d-ortak.js";
 import { yaz, gul, blok } from "./bursa-ortak.js";
 import { P2, cz, leke, yol, oval, akantus, kivrim, yaprak, dal, malzemeler } from "./barok-ortak.js";
 
@@ -58,7 +59,7 @@ let onb = null; unutulacak(() => (onb = null));
 export function laMalzeme(cep) {
   if (onb) return onb; const { Y, ic, tek, M } = malzemeler(cep, { tas: { renk: ["#b8ac94", "#aa9e86", "#c4b8a0", "#9c917b", "#b3a68c"], derz: "#756b5a", yas: 0.24, sira: 8 } }), ky = doku(kenar()), vt = tek(vitray()), dm = tek(demir());
   return (onb = { ...M,
-    blTas: isle(Y({ color: "#ffffff", map: doku(kesme()), roughness: 0.86 }), "puruzlu", { uv: [4, 4], guc: 0.22, kabart: 0.35, doy: 0.03 }), laSebeke: Y({ map: tek(sebekeP()), alphaTest: 0.4, metalness: 0.3, roughness: 0.6 }),
+    blTas: isle(Y({ color: "#ffffff", map: doku(kesme()), roughness: 0.86 }), "puruzlu", { uv: [4, 4], guc: 0.22, kabart: 0.35, doy: 0.03 }), laKir: kirM(cep, 3271, { ust: 1.05, ustB: 0.24, akinti: 0.95, leke: 0.35, dip: 0.35, dipB: 0.12, renk: [44, 40, 36], yosun: [58, 56, 46] }), laSebeke: Y({ map: tek(sebekeP()), alphaTest: 0.4, metalness: 0.3, roughness: 0.6 }),
     laTugla: Y({ map: doku(tugla()), roughness: 0.92 }), laSerit: Y({ map: doku(serit()), roughness: 0.92 }), laCim: Y({ map: doku(cim()), color: "#8f9c78", roughness: 1 }), laDemir: Y({ map: dm, alphaTest: 0.4, metalness: 0.4, roughness: 0.5 }), laDamla: Y({ map: tek(damla()), alphaTest: 0.5 }), laYazi: Y({ map: tek(yazilar(), 1), roughness: 0.55 }), laOyma: Y({ map: doku(oyma()), roughness: 0.75 }), laSiva: Y({ roughness: 0.92 }), laKalem: Y({ map: tek(tavan()), roughness: 0.9 }),
     icLaYazi: ic({ map: tek(kusak(), 1), roughness: 0.42, metalness: 0.12 }), icLaCini: ic({ map: doku(cini()), roughness: 0.2 }), icLaKenar: ic({ map: ky, roughness: 0.25 }), icLaTepe: ic({ map: doku(tepelik()), alphaTest: 0.5, roughness: 0.85 }), icLaUst: ic({ map: tek(ust(false), 1), roughness: 0.93 }), icLaKor: ic({ map: tek(ust(true), 1), roughness: 0.93 }), icLaKubbe: ic({ map: tek(kubbe(), 1), roughness: 0.95 }), icLaVitray: ic({ map: vt, emissiveMap: vt, emissive: "#ffffff", emissiveIntensity: 0.75 }), icLaOrtu: ic({ map: tek(ortu(), 1), roughness: 0.88 }), icLaOrtu2: ic({ map: tek(ortu2(), 1), roughness: 0.88 }), icLaKumas: ic({ roughness: 0.75 }), icLaSedef: ic({ map: doku(kordon()), roughness: 0.35 }), icLaHali: isle(ic({ map: doku(cz(256, 256, "#7c1c30", (x, w, h) => leke(x, w, h, 50, 0.1))), roughness: 1 }), "hali", { uv: [1.6, 1.6], guc: 0.7, kabart: 0.6, doy: 0.1 }), icLaIsik: ic({ color: "#1f8a3c", emissive: "#18b848", emissiveIntensity: 0.9 })
   });

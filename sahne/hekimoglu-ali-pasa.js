@@ -14,6 +14,7 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
+import { damarT, lekeT } from "./bulut-k-leke.js";
 import { agacKoy, caliKoy } from "./cevre-k.js";
 
 const AZ = 192, O = [6.7, -7.1], I0 = [0.67, -2.51], PA = 0.96, PC = 2.0, SB = [-2.4, -0.5], SP = [-2.0, -0.417], DW = -2.45, UB = -16.1, DB = -11.1, HS = 5.6; // yön, köşe; iç köşe, pahın iki ayağı; sundurma arkasındaki duvar, batı ve kuzey yüzler, saçak
@@ -21,7 +22,15 @@ const isit = (Q, k) => Q.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
 const R = { tas: isit(T_(["#b6a68c", "#a89880", "#bfb096", "#9f8f77", "#b19f86", "#c4b69d", "#a6967d"]), 1.05), harc: isit(T_(["#857660"]), 1)[0], mer: isit(T_(["#d9d0bd", "#cbc2af", "#e3dac8"]), 1.1), sivaK: isit(T_(["#7f7465"]), 1)[0], ahsap: isit(T_(["#4a3527", "#553d2d", "#402d21"]), 1), kur: isit(T_(["#8d9296"]), 1.08)[0], demir: T_(["#26282a"])[0], pirinc: isit(T_(["#b8a06a"]), 1.1)[0] };
 /* ---------- Kaplamalar ---------- */
 const kayrakT = () => { const n = 768, k = 6, [c, x] = tuval(n), r = rasgele(1734), P = []; for (let i = 0; i < k * k; i++) P.push([((i % k) + 0.5 + (r() - 0.5) * 0.95) / k, (((i / k) | 0) + 0.5 + (r() - 0.5) * 0.95) / k, r()]); const im = x.createImageData(n, n), E = im.data; for (let y = 0; y < n; y++) for (let X = 0; X < n; X++) { const u = X / n, v = y / n, I = Math.floor(u * k), J = Math.floor(v * k); let a = 9, b = 9, s = 0; for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) { const q = P[((J + dj + 2 * k) % k) * k + ((I + di + 2 * k) % k)], d = Math.hypot(q[0] + Math.floor((I + di) / k) - u, q[1] + Math.floor((J + dj) / k) - v); if (d < a) { b = a; a = d; s = q[2]; } else if (d < b) b = d; } const e = (b - a) * k, t = r(), g = e < 0.035 + 0.03 * Math.sin(u * 44) * Math.sin(v * 31), w = 0.86 + s * 0.26 + (t - 0.5) * 0.12, o = (y * n + X) * 4, q = g ? [58, 55, 47] : [146, 141, 130], z = g ? 0.6 + t * 0.7 : w; for (let i = 0; i < 3; i++) E[o + i] = q[i] * z; E[o + 3] = 255; } x.putImageData(im, 0, 0); return c; };
-const malz = (cep) => soMalzeme("hkmo", cep, 1734, (Y) => ({ hkmoTas: kufekiM(doku(Y(kufekiT(1735, 1.7)), { tam: true })), hkmoMermer: kufekiM(doku(Y(kufekiT(1736, 0.8)), { tam: true })), hkmoKayrak: yerM(Y, kayrakT()), hkmoAhsap: Mt({ roughness: 0.75 }), hkmoDemir: Mt({ roughness: 0.4, metalness: 0.5 }) }));
+// Leke örtüleri (fotoğraftan): pahlı köşe yağmur ve isle kararmış, dibi açık; çeşme yüzü ile sağ duvarın eteği nemli
+const yum = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const LK = {
+  Pah: { en: 2.2, boy: 3.4, tohum: 1741, f: (u, v) => 0.42 + 0.78 * yum(0.1, 0.32, v) * yum(1.0, 0.82, u) + 0.12 * yum(0.7, 1, v), ak: 60, akis: 0.45 },
+  Yuz: { en: 1.65, boy: 3.4, tohum: 1742, f: (u, v) => 0.8 * yum(0.24, 0.04, v) + 0.4 * yum(0.12, 0, u) + 0.3 * yum(0.9, 1, u) + 0.12, ak: 20, akis: 0.3 },
+  Sag: { en: 4.4, boy: 5.6, tohum: 1743, f: (u, v) => 1.0 * yum(0.2, 0.04, v - 0.05 * yum(0.5, 0, u)) * (0.6 + 0.4 * yum(0.75, 0.3, u)) + 0.42 * yum(0.022, 0, u) + 0.2 * yum(0.8, 1, v) + 0.1, ak: 20, akis: 0.34, catlak: [[[0.03, 0.5], [0.055, 0.47], [0.045, 0.44], [0.075, 0.42]], [[0.33, 0.47], [0.36, 0.452], [0.4, 0.45]], [[0.16, 0.62], [0.2, 0.6], [0.205, 0.57]]] },
+};
+const lekM = (cep) => Object.fromEntries(Object.entries(LK).map(([a, q]) => ["hkmoLeke" + a, Mt({ map: doku(lekeT({ ...q, px: cep ? 120 : 230, ton: [44, 40, 34], acik: [104, 95, 80], guc: 0.8 }), { tam: true }), transparent: true, depthWrite: false, roughness: 0.96, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })]));
+const malz = (cep) => soMalzeme("hkmo", cep, 1734, (Y) => ({ hkmoTas: kufekiM(doku(Y(kufekiT(1735, 1.7)), { tam: true })), hkmoDuvar: kufekiM(doku(Y(damarT(1744, 1)), { tam: true })), ...lekM(cep), hkmoMermer: kufekiM(doku(Y(kufekiT(1736, 0.8)), { tam: true })), hkmoKayrak: yerM(Y, kayrakT()), hkmoAhsap: Mt({ roughness: 0.75 }), hkmoDemir: Mt({ roughness: 0.4, metalness: 0.5 }) }));
 
 export function hekimogluAli(S) {
   const cep = !!S.cep, r = rasgele(1734), g = S.ham(O[0] + 3, O[1] - 3) + 0.12, M = cepheM(O, AZ, g), Q = M.q, ters = M.ters, Wp = (u, d, h) => M(u, h, d), dikMi = () => globalThis.innerWidth < globalThis.innerHeight * 0.8, L0 = Math.hypot(...I0), F = (s, k = 0) => [(I0[0] * s) / L0 - (I0[1] * k) / L0, (I0[1] * s) / L0 + (I0[0] * k) / L0], C = Q(...F(1.7, 0));
@@ -39,21 +48,24 @@ export function hekimogluAli(S) {
   o.insan = () => [];
   const T = takim(S, "hkmo", { r, L: R.tas, dz: R.tas[0] }), { Y, pano, yanlar } = T, Z = mezarTakim(S, "hkmo", M, { r }), { bx } = almasik(S, T, { tas: R.tas, tugla: R.tas, harc: R.harc }), uv1 = [0, 0, 1, 0, 1, 1, 0, 1], dort = (ad, V, c, uv = uv1) => Y(ad).dort(...V, uv, c);
   const kes = (N, u0, u1, h0, h1, delik) => orgu(Y("Tas"), Y("Harc"), N, { K: R.tas, harc: R.harc, r, ton: (u, h) => 0.8 + 0.2 * Math.min(1, Math.max(0, h) / 0.7), boy: [0.26, 0.46], en: [0.45, 1.5], g: 0.005, kose: 0.004, oyn: 0.004, pah: 0.006, kal: [0, 0.007], dip: -0.008, u0, u1, h0, h1, delik: delik || [] });
+  // Köşedeki yıpranmış duvarlar: damarlı yüz, kenarı kırık taş, eşit olmayan derz
+  const kesE = (N, u0, u1, h0, h1) => orgu(Y("Duvar"), Y("Harc"), N, { K: R.tas, harc: kar(R.harc, 0.62), r, ton: (u, h) => 0.82 + 0.18 * Math.min(1, Math.max(0, h) / 0.7), boy: [0.3, 0.48], en: [0.5, 1.55], g: 0.003, kose: 0.009, oyn: 0.007, pah: 0.006, kal: [0, 0.016], dip: -0.022, ince: true, u0, u1, h0, h1, delik: [] });
+  const leke = (ad, N, u0, u1, h0, h1) => pano("hkmoLeke" + ad, N, [[u0, h0], [u1, h0], [u1, h1], [u0, h1]], 0.019, [1, 1, 1], (s, h) => [(s - u0) / (u1 - u0), (h - h0) / (h1 - h0)]);
   const halka = (N, s, h, q, w, k, c, a0 = 0, a1 = 2 * PI, n = 18) => { for (let i = 0; i < n; i++) { const p = a0 + ((a1 - a0) * i) / n, t = a0 + ((a1 - a0) * (i + 1)) / n; cubuk(S, "hkmoMermer", N(s + Math.cos(p) * q, h + Math.sin(p) * q, k), N(s + Math.cos(t) * q, h + Math.sin(t) * q, k), w, c, 5); } };
   const cizgi = (N, P, w, k, c, ad = "hkmoMermer") => { for (let i = 1; i < P.length; i++) cubuk(S, ad, N(...P[i - 1], k), N(...P[i], k), w, c, 5); };
   function kose() {
     const N = yuzN(M, [0, 0], I0), P0 = SP, P1 = F(PA), NP = yuzN(M, P0, P1), NS = yuzN(M, SB, [0, 0]);
     // Çeşme yüzü: altta pahtan iç köşeye, üstte tam köşeden
-    kes(N, PA, L0, -0.1, 3.32); kes(N, 0, L0, 4.32, HS); kes(NP, 0, NP.l, -0.1, 3.32); kes(NS, 0, NS.l, 4.32, HS); kes(NS, 0, NS.l * 0.1667, -0.1, 4.32); kes(N, PA, L0, 3.32, 4.32);
+    kesE(N, PA, L0, -0.1, 3.32); kesE(N, 0, L0, 4.32, HS); kesE(NP, 0, NP.l, -0.1, 3.32); kesE(NS, 0, NS.l, 4.32, HS); kesE(NS, 0, NS.l * 0.1667, -0.1, 4.32); kesE(N, PA, L0, 3.32, 4.32); leke("Pah", NP, 0, NP.l, -0.06, 3.32); leke("Yuz", N, PA, L0, -0.06, 3.32);
     // Pahtan köşeye beş kademeli geçiş
     { const n = 5; for (let i = 0; i < n; i++) { const f0 = i / n, f1 = (i + 1) / n, h0 = 3.32 + i * 0.2, h1 = h0 + 0.2, q = (f) => [[SP[0] * (1 - f), SP[1] * (1 - f)], F(PA * (1 - f))], [a0, b0] = q(f0), [a, b] = q(Math.min(0.97, f1)), m = [0, 1, 2, 3, 4, 5].map((j) => j / 5), G = (t) => [t, t * t]; void G; void m;
-      const kv = (t) => { const w = Math.sin(t * PI * 0.5); return [a0.map((v, k) => v + (a[k] - v) * w), b0.map((v, k) => v + (b[k] - v) * w), h0 + 0.13 * t]; }; for (let j = 0; j < 4; j++) { const [p, s, y] = kv(j / 4), [p2, s2, y2] = kv((j + 1) / 4); dort("Tas", [M(p[0], y, p[1]), M(s[0], y, s[1]), M(s2[0], y2, s2[1]), M(p2[0], y2, p2[1])], kar(R.tas[i % 3], 0.62 + j * 0.09), [0, 0, 1, 0, 1, 0.1, 0, 0.1]); }
-      dort("Tas", [M(a[0], h0 + 0.13, a[1]), M(b[0], h0 + 0.13, b[1]), M(b[0], h1, b[1]), M(a[0], h1, a[1])], R.tas[(i + 1) % 3], [0, 0, 1, 0, 1, 0.07, 0, 0.07]);
+      const kv = (t) => { const w = t < 0.62 ? 0.5 - 0.5 * Math.cos((t / 0.62) * PI) : 1 + 0.05 * Math.sin(((t - 0.62) / 0.38) * PI); return [a0.map((v, k) => v + (a[k] - v) * w), b0.map((v, k) => v + (b[k] - v) * w), h0 + 0.2 * t]; }, nk = cep ? 5 : 10, z = r() * 3; for (let j = 0; j < nk; j++) { const [p, s, y] = kv(j / nk), [p2, s2, y2] = kv((j + 1) / nk); dort("Duvar", [M(p[0], y, p[1]), M(s[0], y, s[1]), M(s2[0], y2, s2[1]), M(p2[0], y2, p2[1])], kar(R.tas[i % 3], [0.4, 0.44, 0.52, 0.6, 0.66, 0.7, 0.72, 0.7, 0.66, 0.58][Math.floor((j * 10) / nk)]), [z, i * 0.13 + j * 0.012, z + 0.5, i * 0.13 + j * 0.012, z + 0.5, i * 0.13 + (j + 1) * 0.012, z, i * 0.13 + (j + 1) * 0.012]); }
+      void h1;
       // Kademelerin yan yüzlere oturan parçaları
       const sF = PA * (1 - f1), sS = NS.l * 0.8333 * (1 - f1); bx("Tas", N, Math.max(0.001, sF), PA + 0.001, h0 + 0.002, h1, -0.02, 0, kar(R.tas[(i + 2) % 3], 0.95)); bx("Tas", NS, NS.l * 0.1667, NS.l - sS, h0 + 0.002, h1, -0.02, 0, kar(R.tas[i % 3], 0.92)); } }
     { const n2 = yuzN(M, [-PC - 0.4, DW], SB); kes(n2, 0, n2.l, -0.1, HS); }
     // Sağdaki uzun duvar ve sebile dönüş
-    const NR = yuzN(M, I0, [5.0, -2.95]); kes(NR, 0, NR.l, -0.1, HS);
+    const NR = yuzN(M, I0, [5.0, -2.95]); kesE(NR, 0, NR.l, -0.1, HS); leke("Sag", NR, 0, NR.l, -0.06, HS);
     // Duvar boyunca kablo ve boru çizilmedi. Çeşme:
     cesme(N);
   }

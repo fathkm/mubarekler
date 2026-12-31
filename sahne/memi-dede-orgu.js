@@ -17,9 +17,24 @@ export function mukarnas(F, ad, W, H, y0, der, { kat = 5, r = R.tas[0], x = 0, d
   F.yuzey(ad, sekilN(yay(0.4).reverse()), -der + 0.01, 0.4, kis(r, 0.62));
 }
 // Kapı çerçevesi: iki düşey, bir yatay kabartma kuşak ve iki yanında düz silme
-export function cerceve(F, x, y0, y1, en, z, { ad = "mdGecme", r = B, k = 0.5, silme = R.tas[2], kal = 0.05 } = {}) {
+// Yüzden taşan düz taş şerit: önü ve iki uzun yanı
+export function yassi(F, ad, p, q, en, z, kal, r) {
+  const L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = [(-(q[1] - p[1]) / L) * en, ((q[0] - p[0]) / L) * en], Y = F.S.b(ad), v = (a, s, h) => F.V(a[0] + s * n[0], a[1] + s * n[1], h), e = z + kal, U = [0, 0, L, 0, L, 0.06, 0, 0.06];
+  Y.dort(v(p, -1, e), v(q, -1, e), v(q, 1, e), v(p, 1, e), U, r); Y.dort(v(p, -1, z), v(q, -1, z), v(q, -1, e), v(p, -1, e), U, kis(r, 0.8)); Y.dort(v(q, 1, z), v(p, 1, z), v(p, 1, e), v(q, 1, e), U, kis(r, 0.8));
+}
+// Çapraz geçmeli kabartma kuşak: her gözde iki verev şerit, biri ötekinin üstünden geçer
+export function gecmeKusak(F, x0, x1, y0, y1, z, { nx, ny, en = 0.014, kal = 0.03, r = R.tas[2] } = {}) {
+  const a = (x1 - x0) / nx, b = (y1 - y0) / ny; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = x0 + i * a, y = y0 + j * b, k = (i + j) % 2 ? 0.008 : 0; yassi(F, "mdDuz", [x, y], [x + a, y + b], en, z, kal + k, r); yassi(F, "mdDuz", [x + a, y], [x, y + b], en, z, kal + 0.008 - k, kis(r, 0.95)); }
+}
+// Burma (halat) silme: yarım yuvarlak gövdede yan yana verev boğumlar
+export function halat(F, p, q, R0, z, { yon = 1, ad = 0.075, r = R.tas[2] } = {}) {
+  const L = Math.hypot(q[0] - p[0], q[1] - p[1]), d = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], N = Math.max(1, Math.round(L / ad)), s = L / N, Y = F.S.b("mdDuz"), K = 4, P = (t, k, h) => { const f = (k / K - 0.5) * 2.9, e = Math.max(0, Math.min(L, t + yon * (k / K - 0.5) * s * 1.7)), u = (R0 + h) * Math.sin(f); return F.V(p[0] + d[0] * e - d[1] * u, p[1] + d[1] * e + d[0] * u, z + (R0 + h) * Math.cos(f)); };
+  for (let i = 0; i <= N; i++) for (let k = 0; k < K; k++) { const t = i * s, h = R0 * 0.26, U = [0, 0, 0.05, 0, 0.05, 0.05, 0, 0.05]; Y.dort(P(t - s / 2, k, -h), P(t, k, h), P(t, k + 1, h), P(t - s / 2, k + 1, -h), U, kis(r, 0.86)); Y.dort(P(t, k, h), P(t + s / 2, k, -h), P(t + s / 2, k + 1, -h), P(t, k + 1, h), U, r); }
+}
+export function cerceve(F, x, y0, y1, en, z, { goz = 0, ad = "mdGecme", r = B, k = 0.5, silme = R.tas[2], kal = 0.05 } = {}) {
   F.sek("mdDuz", sekilN([[-x, y0], [-x + en, y0], [-x + en, y1 - en], [x - en, y1 - en], [x - en, y0], [x, y0], [x, y1], [-x, y1]]), z, kal, kis(silme, 0.8), 0.5); const b = 0.045, i0 = -x + b, i1 = -x + en - b, w = i1 - i0;
-  F.dik(ad, i0, i1, y0, y1 - b, z + kal + 0.004, [0, 0, w / k, (y1 - b - y0) / k], r); F.dik(ad, -i1, -i0, y0, y1 - b, z + kal + 0.004, [0, 0, w / k, (y1 - b - y0) / k], r); F.dik(ad, i1, -i1, y1 - en + b, y1 - b, z + kal + 0.004, [0, 0, (-2 * i1) / k, w / k], r);
+  if (goz) { const n = Math.round(w / goz), g = w / n, zz = z + kal, Y1 = y1 - en + b, m = Math.round((Y1 - y0) / g), c = Math.round((-2 * i0) / g), ko = kis(silme, 0.42); for (const q of [[i0, i1, y0, y1 - b], [-i1, -i0, y0, y1 - b], [i1, -i1, Y1, y1 - b]]) F.dik("mdDuz", ...q, zz + 0.002, [0, 0, 1, 1], ko); for (const q of [[i0, i1], [-i1, -i0]]) gecmeKusak(F, ...q, y0, Y1, zz, { nx: n, ny: m, en: g * 0.16, r: silme }); gecmeKusak(F, i0, -i0, Y1, y1 - b, zz, { nx: c, ny: n, en: g * 0.16, r: silme }); } else {
+  F.dik(ad, i0, i1, y0, y1 - b, z + kal + 0.004, [0, 0, w / k, (y1 - b - y0) / k], r); F.dik(ad, -i1, -i0, y0, y1 - b, z + kal + 0.004, [0, 0, w / k, (y1 - b - y0) / k], r); F.dik(ad, i1, -i1, y1 - en + b, y1 - b, z + kal + 0.004, [0, 0, (-2 * i1) / k, w / k], r); }
   for (const s of [-1, 1]) { F.kutu("mdDuz", s * (x - b / 2), y0, z + kal, b, y1 - y0, 0.03, silme); F.kutu("mdDuz", s * (x - en + b / 2), y0, z + kal, b, y1 - en - y0 + b, 0.03, silme); } F.kutu("mdDuz", 0, y1 - b, z + kal, 2 * x, b, 0.03, silme); F.kutu("mdDuz", 0, y1 - en, z + kal, 2 * (x - en), b, 0.03, silme);
 }
 // Çukurdaki dere: eksen noktaları [x, y, yarı genişlik], su kotu

@@ -58,7 +58,7 @@ export function bitlisIhlasiye(S, odak) {
 
   /* ---------- Taş örgü yardımcıları ---------- */
   const sirala = (a, b, ad = 0.36) => { const H = [a]; while (H.at(-1) < b - ad * 1.3) H.push(H.at(-1) + ad * (0.86 + r() * 0.28)); H.push(b); return H; };
-  const tasRenk = (o1 = {}) => (j, z, u, h) => { const { L = R.tas, kz = 0.07, islak = 0.45, k = 1 } = o1, c = z() < kz ? R.kizil[(z() * 3) | 0] : h < islak ? R.koyu[(z() * 3) | 0] : L[(z() * L.length) | 0], g = cokGur(u * 0.5 + 7, h * 0.4 + j * 0.02, 3); return kar(c, k * (0.9 + z() * 0.12 + (g - 0.5) * 0.35)); };
+  const tasRenk = (o1 = {}) => (j, z, u, h) => { const { L = R.tas, kz = 0.07, islak = 0.45, k = 1, dg = 0.35 } = o1, c = z() < kz ? R.kizil[(z() * 3) | 0] : h < islak ? R.koyu[(z() * 3) | 0] : L[(z() * L.length) | 0], g = cokGur(u * 0.5 + 7, h * 0.4 + j * 0.02, 3); return kar(c, k * (0.9 + z() * 0.12 + (g - 0.5) * dg)); };
   const duvar = (M, H, U, delik = [], e = {}) => orgu(Yb(e.ad || "biTas"), e.d ? (u, h, z = 0) => M(u, h, z + e.d) : M, H, U, { delik, r, en: S.cep ? [0.8, 1.3] : [0.5, 0.95], g: 0.004, dd: 0.012, renk: tasRenk(), ...e });
   const yan = (ad, M, yol, d0, d1, c, n = 1) => { const t = [0]; for (let i = 1; i < yol.length; i++) t.push(t[i - 1] + Math.hypot(yol[i][0] - yol[i - 1][0], yol[i][1] - yol[i - 1][1]) / 4); ag(Yb(ad), (i, j) => M(yol[i][0], yol[i][1], d0 + ((d1 - d0) * j) / n), yol.length - 1, n, c, (i, j) => [(j * (d0 - d1)) / n / 4, t[i]]); };
   // Köşeli deliğin yan yüzleri: her kenar ayrı düzlem
@@ -110,7 +110,7 @@ export function bitlisIhlasiye(S, odak) {
     const { C, rot, b, bk, bu, t, tk, tu, H } = ZIY, G = Fk(C, rot, 0), hs = [-0.75, ...sirala(0, H, 0.31)], uz = (f, g) => (h) => f + ((g - f) * h) / H; o.ZG = G;
     for (const k of [0, 2, 4, 6]) {
       const M = G(k), m = egik(M, [-bk, b], [-tk, t], [bk, b], [tk, t], 0, H), q = ZD[k], mz = [0, 0.06, 1.86, 2.24];
-      duvar(m, hs, m.U_, [{ u0: q[0] - q[1], u1: q[0] + q[1], alt: q[2], ust: () => q[3] }, { u0: mz[0] - mz[1], u1: mz[0] + mz[1], alt: mz[2], ust: () => mz[3] }], { renk: tasRenk({ L: R.ziya, kz: 0.04, islak: 0.35, k: 0.9 }), en: S.cep ? [0.8, 1.3] : [0.5, 1.0] });
+      duvar(m, hs, m.U_, [{ u0: q[0] - q[1], u1: q[0] + q[1], alt: q[2], ust: () => q[3] }, { u0: mz[0] - mz[1], u1: mz[0] + mz[1], alt: mz[2], ust: () => mz[3] }], { renk: tasRenk({ L: [R.ziya[0], R.ziya[4], R.ziya[0], R.ziya[1]], kz: 0.02, islak: 0.35, k: 0.93, dg: 0.18 }), en: S.cep ? [0.8, 1.3] : [0.5, 1.0] });
       cerc("biTas", m, q[0] - q[1], q[0] + q[1], q[2], q[3], 0, k === 2 ? -1.22 : -0.62, kar(R.sicak[1], 0.72)); cerc("biTas", m, mz[0] - mz[1], mz[0] + mz[1], mz[2], mz[3], 0, -0.5, kar(R.koyu[0], 0.6)); dortM("biKara", m, [mz[0] - 0.1, mz[2], -0.48], [mz[0] + 0.1, mz[2], -0.48], [mz[0] + 0.1, mz[3], -0.48], [mz[0] - 0.1, mz[3], -0.48]); 
       // Köşe: tepesi geniş, dibi dar iki yüz, arada dik kenar
       const M2 = G(k), K0 = [bk, b], K1 = [bu, bu], K2 = [b, bk], T0 = [tk, t], T1 = [tu, tu], T2 = [t, tk]; for (const [a, d, e, f] of [[K0, T0, K1, T1], [K1, T1, K2, T2]]) { const n = egik(M2, a, d, e, f, 0, H); duvar(n, hs, n.U_, [], { renk: tasRenk({ L: R.ziya, kz: 0.03, islak: 0.2, k: 1.02 }), en: S.cep ? [0.8, 1.3] : [0.5, 1.0] }); }

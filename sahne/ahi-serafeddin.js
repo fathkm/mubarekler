@@ -33,14 +33,14 @@ export function orgu(S, F, ad, { x0, x1, y0, y1, sira = [0.3, 0.6], en = [0.4, 1
     } y += h;
   }
 }
-export const TB = ["#eeeae2", "#e2ded6", "#f4f1ea", "#d8d4cc"].map(renk), TK = ["#a08c7b", "#8f7b6b", "#ad9986", "#968371", "#837061"].map(renk), TR = ["#9c5a45", "#a8644a", "#8d5340"].map(renk), TG = ["#99948d", "#aaa49b"].map(renk), sec = (r, L) => L[(r() * L.length) | 0];
+export const TB = ["#eeeae2", "#e2ded6", "#f4f1ea", "#d8d4cc"].map(renk), TK = ["#9c8a7b", "#8a786b", "#a89787", "#917f71", "#7d6c60"].map(renk), TR = ["#93604e", "#9c6a55", "#865645"].map(renk), TG = ["#99948d", "#aaa49b"].map(renk), sec = (r, L) => L[(r() * L.length) | 0];
 export const karis = (ak, kz = 0.07) => (r, x, y) => { const q = r(), a = typeof ak === "function" ? ak(x, y) : ak; return q < a ? sec(r, TB) : q < a + kz ? sec(r, TR) : q < a + kz + 0.08 ? sec(r, TG) : sec(r, TK); };
 
 // Eğimi izleyen demir korkuluk ve taş istinat duvarı
 export function demirHat(S, p, q, y0, y1) { const L = uz(p, q), n = Math.max(2, Math.round(L / 0.15)), at = (t, h) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, y0 + (y1 - y0) * t + h]; for (const h of [0.1, 0.86]) cubuk(S, "demir", at(0, h), at(1, h), 0.016, DEM, 5); for (let i = 0; i <= n; i++) { const dr = i % 14 === 0 || i === n; cubuk(S, "demir", at(i / n, 0), at(i / n, dr ? 1.12 : 1.05), dr ? 0.026 : 0.009, DEM, dr ? 6 : 4); } }
 export function tasHat(S, p, q, ust, { kal = 0.42, dem = true, dip = 1.4 } = {}) {
   (S.duvarHat ||= []).push([p, q]); const L = uz(p, q), u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], n = Math.max(1, Math.round(L / 1.5));
-  for (let i = 0; i < n; i++) { const c = [p[0] + u[0] * L * ((i + 0.5) / n), p[1] + u[1] * L * ((i + 0.5) / n)], y = ust(c), d = Math.min(S.h(c[0] - u[1] * 0.6, c[1] + u[0] * 0.6), S.h(c[0] + u[1] * 0.6, c[1] - u[0] * 0.6)) - dip; S.kutu("ahMoloz", c, u, d, L / n + 0.004, kal, y - d, renk(["#ecd2bf", "#dcc4b2"][i % 2])); S.kutu("ahTas", c, u, y, L / n - 0.012, kal + 0.12, 0.1, TK[i % 5]); }
+  for (let i = 0; i < n; i++) { const c = [p[0] + u[0] * L * ((i + 0.5) / n), p[1] + u[1] * L * ((i + 0.5) / n)], y = ust(c), d = Math.min(S.h(c[0] - u[1] * 0.6, c[1] + u[0] * 0.6), S.h(c[0] + u[1] * 0.6, c[1] - u[0] * 0.6)) - dip; S.kutu("ahMoloz", c, u, d, L / n + 0.004, kal, y - d, renk(["#f0e6de", "#e6dbd2"][i % 2])); S.kutu("ahTas", c, u, y, L / n - 0.012, kal + 0.12, 0.1, TK[i % 5]); }
   if (dem) demirHat(S, p, q, ust(p) + 0.1, ust(q) + 0.1);
 }
 export function sokakFeneri(S, p, h, H = 3) { S.kademe("demir", p, [[0.09, h - 0.1], [0.09, h + 0.4], [0.045, h + 0.5], [0.04, h + H]], 8, DEM); S.torna("fener", p, [[0.08, h + H], [0.15, h + H + 0.32], [0.14, h + H + 0.34]], 6); S.torna("demir", p, [[0.17, h + H + 0.33], [0.02, h + H + 0.55]], 6, DEM); S.lambaNok.push([...p, h + H + 0.2]); }

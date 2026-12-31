@@ -7,7 +7,7 @@ import { cubuk } from "./hudayi.js";
 import { yuz, sekilN, dortN, yum } from "./bursa-ortak.js";
 import { D2, PI2, sivri, kemerTasli, akinti, nem, yuzS, yaprakAt, obek } from "./hamza-bey-orgu.js";
 import { mdMalzeme, R } from "./memi-dede-doku.js";
-import { kis, UV, kulah, mukarnas, cerceve, dere, kemerDelik } from "./memi-dede-orgu.js";
+import { kis, UV, kulah, mukarnas, cerceve, dere, kemerDelik, halat } from "./memi-dede-orgu.js";
 
 const E0 = 20.55 * D2, ce = Math.cos(E0), se = Math.sin(E0), N0 = [-1.29, -5.24], P = (a, b) => [N0[0] + ce * a - se * b, N0[1] + se * a + ce * b], ab = (x, y) => { const X = x - N0[0], Y = y - N0[1]; return [X * ce + Y * se, -X * se + Y * ce]; };
 const TA = 3.05, TB = 4.45, C = P(TA, TB), HB = 3.55, HG = 7.6, HK = 6.3, H0 = 1.5, H1 = 5.05, OH = HB * Math.tan(Math.PI / 8), DIP = -5.8;
@@ -20,10 +20,10 @@ export function serefHan(S) {
   const govdeler = [kare(-20.5, 0.6, -18, 0), kare(0.6, 6.7, -7, 0.6), kare(TA - HB, TA + HB, TB - HB, TB + HB), kare(-22.7, -7.1, 17.5, 31), kare(-5.7, -1.9, 20.1, 23.9)];
   const o = {
     merkez: C, yari: 5, on: [-ce, -se], tepe: HG + HK, vakit: "ogle", yer, dolu: govdeler, sil: (b) => { const [a, c] = ab(...b.m); return a > -26 && a < 8 && c > -20 && c < 36; },
-    alan: [["tasZ", kare(-20.4, 7, 0.1, 17.4)], ["tasZ", kare(0.7, 6.9, -18, -7.1)]], agac: [], yama: { m: P(1, 3), y: 23 }, yayDar: [-2, 1], bakis: { u: [Math.cos(172 * D2), Math.sin(172 * D2)], e: 0.19, d: 22 }, yuru: [...P(-11, 9.5), ...P(-1.6, 4.45)], icMalzeme: mdMalzeme
+    alan: [["tasZ", kare(-20.4, 7, 0.1, 17.4)], ["tasZ", kare(0.7, 6.9, -18, -7.1)]], agac: [], yama: { m: P(1, 3), y: 23 }, yayDar: [-2, 1], bakis: { u: [Math.cos(196 * D2), Math.sin(196 * D2)], e: 0.12, d: 15 }, yuru: [...P(-11, 9.5), ...P(-1.6, 4.45)], icMalzeme: () => mdMalzeme()
   };
   o.insanOto = 0; o.insan = () => [[...P(-2.3, 5.3), S.h(...P(-2.3, 5.3)), P(1, 4.4), "dua", "amca"], [...P(-3.4, 8.2), S.h(...P(-3.4, 8.2)), P(1, 5), "dua", "hanim"]];
-  o.bakisSec = () => { const dar = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis.d = dar ? 27 : 22; o.bakis.e = dar ? 0.34 : 0.19; }; // dar telefon ekranında yapının tamamı sığsın
+  o.bakisSec = () => { const dar = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis.d = dar ? 21 : 15; o.bakis.e = dar ? 0.2 : 0.12; }; // dar telefon ekranında yapının tamamı sığsın
   o.ziyaret = () => [
     { yol: [w(-14, 13, 4.5), w(-9.8, 9.6, 1.9)], bak: w(1, 4, 4.6), ad: "Şerefiye avlusu", yazi: "Şeref Han, 1529'da Bitlis'te cami, medrese, imaret, hamam ve türbeden oluşan Şerefiye Külliyesi'ni yaptırdı. Türbe avlunun doğu ucundadır." },
     { yol: [w(-7, 6.4, 1.8), w(-5.2, 4.0, 1.7)], bak: w(0, 4.45, 2.7), ad: "Taç kapı", yazi: "Kapı, geçmeli taş bezemeyle çevrili sivri kemerli bir nişin içindedir. Üstündeki kitabe aşınmıştır ve fotoğraflardan güvenle okunamadı, modelde yüzeyi sade bırakıldı. İçeriden fotoğraf bulunmadığı için kapı kapalıdır. Burada ayakta, sessizce Fâtiha okunur." },
@@ -54,8 +54,8 @@ export function serefHan(S) {
     const sek = (m) => { const q = m / Math.cos(Math.PI / 8); return Array.from({ length: 8 }, (_, k) => { const t = E0 + (k + 0.5) * (PI2 / 8); return [C[0] + q * Math.cos(t), C[1] + q * Math.sin(t)]; }); }, O = sek(HB); S.silme("mdDuz", O, g + H1 + 0.02, 0.09, 0.05, R.tas[2]); S.silme("mdDuz", O, g + HG - 0.3, 0.1, 0.05, R.tas[1]); S.silme("mdDuz", O, g + HG - 0.16, 0.18, 0.15, R.tas[3]);
     kulah(S, "mdKulah", C, { n: 8, t0: E0, ap: HB + 0.24, y: g + HG, H: HK, kat: 17, kavis: 0.01, r: kis(B, 1.06), rnd: r }); S.b("mdDuz").duz(sek(HB + 0.24), null, g + HG + 0.004, R.koyu[0]); S.torna("mdDuz", C, [[0.1, g + HG + HK - 0.1], [0.08, g + HG + HK + 0.08], [0.01, g + HG + HK + 0.16]], 8, R.kulah[0]);
     { // Batıdaki çıkıntılı taç kapı
-      const F = F_(P(TA - HB, TB + 2.5), P(TA - HB, TB - 2.5)), h = 2.5, Z = 0.55, T = 5.3, W = 1.45, ys = 2.6, HH = 1.55; dv(F, "mdTas", sekilN(dortN(-h, h, -0.4, T), [kemerDelik(W, HH, 0.0, ys)]), 0, Z); cerceve(F, h - 0.06, 0.95, T - 0.14, 0.46, Z, { k: 0.5, r: renk("#eee5d8") });
-      for (const s of [-1, 1]) for (let k = 0; k < 14; k++) cubuk(S, "mdBurma", F.V(s * (h - 0.6), 0.95 + k * 0.26, Z + 0.04), F.V(s * (h - 0.6), 1.21 + k * 0.26, Z + 0.04), 0.055, R.acik[0].map((q) => q * 1.9), 7); cubuk(S, "mdDuz", F.V(-h + 0.6, T - 0.68, Z + 0.04), F.V(h - 0.6, T - 0.68, Z + 0.04), 0.05, R.tas[2], 7);
+      const F = F_(P(TA - HB, TB + 2.5), P(TA - HB, TB - 2.5)), h = 2.5, Z = 0.55, T = 5.3, W = 1.45, ys = 2.6, HH = 1.55; dv(F, "mdTas", sekilN(dortN(-h, h, -0.4, T), [kemerDelik(W, HH, 0.0, ys)]), 0, Z); cerceve(F, h - 0.06, 0.95, T - 0.14, 0.46, Z, { k: 0.62, r: renk("#d9d6d0") });
+      { const ad = S.cep ? 0.15 : 0.08; for (const s of [-1, 1]) for (const [q, y] of [[0.575, 1], [0.67, -1]]) halat(F, [s * (h - q), 0.95], [s * (h - q), T - 0.06 - q], 0.047, Z, { yon: s * y, ad, r: R.tas[2] }); for (const [q, y] of [[0.575, 1], [0.67, -1]]) halat(F, [-h + q, T - 0.08 - q], [h - q, T - 0.08 - q], 0.047, Z, { yon: y, ad, r: R.tas[2] }); }
       kemerTasli(F, "mdDuz", sivri(W, HH, ys, 28), 0.34, Z, [[0.36, R.tas]], r, { derz: R.derz, kal: 0.015 }); F.kutu("mdDuz", 0, ys + HH + 0.36, Z + 0.04, 0.2, 0.24, 0.14, R.tas[2]);
       dv(F, "mdKoyu", sekilN(dortN(-W - 0.05, W + 0.05, -0.2, ys + HH + 0.1), [dortN(-0.5, 0.5, 0.1, 2.0)]), -0.62, 0.22); F.kutu("mdDuz", 0, 2.0, -0.36, 1.6, 0.34, 0.12, R.tas[2]); F.pano("mdKapi", sekilN(dortN(-0.5, 0.5, 0.1, 2.0)), -0.56); F.kutu("mdDemir", 0.36, 1.0, -0.53, 0.03, 0.14, 0.05, R.demir); F.kutu("mdDuz", 0, -0.1, -0.2, 1.4, 0.2, 0.5, R.zemin); F.kutu("mdDuz", 0, 2.44, -0.37, 1.86, 1.14, 0.07, R.kitabe); F.pano("mdKitabe", sekilN(dortN(-0.9, 0.9, 2.47, 3.55)), -0.325); F.kutu("mdDuz", 0, -0.12, 0.1, 2 * W, 0.14, 1.0, R.zemin);
       const Y = S.b("mdKulah"), zb = [0, 6.35], za = [Z + 0.14, T + 0.1]; Y.dort(F.V(-h - 0.12, za[1], za[0]), F.V(h + 0.12, za[1], za[0]), F.V(OH + 0.5, zb[1], zb[0]), F.V(-OH - 0.5, zb[1], zb[0]), [0, 0, 5.2 * UV, 0, 4.6 * UV, 1.4 * UV, 0.6 * UV, 1.4 * UV]); for (const s of [-1, 1]) Y.dort(F.V(s * (h + 0.12), za[1], za[0]), F.V(s * (h + 0.12), za[1], -0.9), F.V(s * (OH + 0.5), zb[1], zb[0] - 0.02), F.V(s * (OH + 0.5), zb[1], zb[0]), [0, 0, 1.4 * UV, 0, 1.4 * UV, 1.4 * UV, 0, 1.4 * UV]); F.kutu("mdDuz", 0, T - 0.04, Z / 2 + 0.02, 2 * h + 0.28, 0.15, Z + 0.24, R.tas[3]);
