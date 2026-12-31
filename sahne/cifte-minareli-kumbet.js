@@ -17,7 +17,7 @@ export const AZN = -0.1047, F0 = 0.45, MK = [[3.0, 0.6], [3.42, 0.5], [3.84, 0.3
 const RG = 6.9, SAC = 13.92, TEP = 24.05;
 const R = {
   tas: T_(["#9a8d78", "#90846f", "#a59782", "#877b69", "#ab9d86", "#958a78"]), alt: T_(["#7f7464", "#8a7f6e", "#766c5d", "#918572"]), derz: renk("#6d6456"), silme: T_(["#93866f", "#a19380", "#8b7f6c", "#a89a84"]), acik: T_(["#b3a794", "#bdb09c"]),
-  kulah: T_(["#855a4c", "#774f43", "#8f6557", "#6b4a40", "#966f62", "#7c5a4e"]), kulK: T_(["#6d5047", "#7a5c52", "#84665b"]), kulD: renk("#9c8377"), demir: renk("#5a3a2b"), sac: renk("#6b6a66"), kelepce: renk("#83847f")
+  kulah: T_(["#756059", "#6a5650", "#806c64", "#5f4e49", "#87756d", "#6f5d57"]), kulK: T_(["#61524d", "#6d5d57", "#776761"]), kulD: renk("#9c8377"), demir: renk("#5a3a2b"), sac: renk("#6b6a66"), kelepce: renk("#83847f")
 };
 
 export function cifteKumbet(S) {
@@ -30,7 +30,7 @@ export function cifteKumbet(S) {
   const o = {
     C, g, P, ab, W, dk, r, AZN, serbest, yer, get icKat() { return kat; }, T: P, merkez: C, icMerkez: C, yari: 13, on: [-0.7, -0.7], tepe: TEP, vakit: "ogle", dolu: [cok(7.3), dk(-5, 5, 4, 21), dk(-17.5, 17.5, 20.6, 66.4)], engeller: [], insanOto: 0, yama: { m: C, y: 13 },
     sil: (b) => { const [a, q] = ab(...b.m); return Math.hypot(a, q) < 9 || (Math.abs(a) < 19 && q > -21 && q < 67); }, alan: [["kaldirimZ", dk(-19, 19, 65, 84)], ["cim", dk(-17, 15, -13, 20)]], agac: [["cam", ...P(16, 4), 0.5], ["cam", ...P(18, 9), 0.6]],
-    yayDar: [-6, 2], bakis: { u: [-0.55, -0.84], e: 0.16, d: 56 }, hedefKay: [2.8, 7], yuru: [...P(-9, -13), ...P(-2, -5)], icMalzeme: () => ckMalzeme(S.cep), icCanli: (K, sahne) => ckCanli(o, S, K, sahne)
+    yayDar: [-6, 2], bakis: { u: [-0.55, -0.84], e: 0.15, d: 54 }, hedefKay: [2.8, 7], yuru: [...P(-9, -13), ...P(-2, -5)], icMalzeme: () => ckMalzeme(S.cep), icCanli: (K, sahne) => ckCanli(o, S, K, sahne)
   };
   o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) { Object.assign(o.bakis, { u: [-0.55, -0.84], e: 0.3, d: 50 }); o.hedefKay = [1, 2]; } }; o.bakisSec();
   o.ziyaret = () => [

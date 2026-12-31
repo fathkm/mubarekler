@@ -27,7 +27,7 @@ export function hasanSezai(S) {
     dolu: [dk(-W, W, 0, D), dk(-13.2, -8.04, -0.1, 4.4), dk(3.63, 7.5, 2.4, 6.9)], engeller: [], sil: (b) => { const [a, c] = ab(...b.m); return (a > -14 && a < 17 && c > -7 && c < 31) || (a > 2 && a < 26 && c < 0 && c > -19); },
     alan: [["kaldirimZ", dk(-20, 38, -1.75, 2.3)], ["kaldirimZ", dk(-14, 3.7, 0, 24)], ["kaldirimZ", dk(3.7, 38, 2.2, 3.5)], ["cim", dk(8.2, 36, 4.3, 30)]],
     agac: [["servi", -10.4, 8.6, 1.75], ["servi", -9.9, 9.2, 1.6], ["cinar", 15.8, 7.6, 0.9], ["cinar", 19.5, 9.0, 0.9], ["cinar", 24, 9, 0.95], ["cam", 27, 16, 0.9], ["cinar", -17, 17, 0.8]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
-    yayDar: [-12, 4], bakis: { u: yk(-0.3, -0.954), e: 0.1, d: 17.5 }, hedefKay: d2(K(-2.4, 1.5), M0), yuru: [...K(-5, -9), ...K(-3, 0)], icMalzeme: () => hsMalzeme(cep), icCanli: (Kk, sahne) => hsCanli(o, S, Kk, sahne)
+    yayDar: [-12, 4], bakis: { u: yk(-0.3, -0.954), e: 0.06, d: 15 }, hedefKay: d2(K(-2.4, 1.5), M0), yuru: [...K(-5, -9), ...K(-3, 0)], icMalzeme: () => hsMalzeme(cep), icCanli: (Kk, sahne) => hsCanli(o, S, Kk, sahne)
   };
   o.ziyaret = () => [
     { yol: [w(-8.5, -13.5, 3.2), w(-5, -10.5, 2.2)], bak: w(-1.8, 0, 3.1), ad: "Hasan Sezâî Türbesi", yazi: "Halvetî-Gülşenî şeyhi Hasan Sezâî 1738'de Edirne'de vefat etti. Vasiyetiyle gömüldüğü yer bir dükkândı; sonradan bu kubbeli türbeye çevrildi." },
@@ -95,5 +95,6 @@ for (const K2 of [[[x + 0.06, 5.22], [x - 0.02, 5.02], [x - 0.12, 4.5], [x - 0.1
   }
   // Sağ arkadaki beyaz sıvalı, kemerli pencereli yapı ve önündeki büyük ağaç
   { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 608); { const p = K(10.4, 12.5), z = g; A2.blok("duz", p, U, z - 0.5, 6.4, 5.4, 6.2, "#e9e6df"); for (const [dz, l, w] of [[5.7, 7.2, 6.2], [5.95, 5.6, 4.6], [6.2, 3.8, 2.9]]) A2.blok("duz", p, U, z + dz, l, w, 0.26, "#a5583c"); for (const a of [8.8, 11.6]) { const q = K(a, 9.76); A2.blok("duz", q, U, z + 3.1, 0.95, 0.1, 1.5, "#2c3034"); for (const [k, h] of [[0.42, 4.6], [0.3, 4.75], [0.16, 4.86]]) A2.blok("duz", q, U, z + h, 2 * k, 0.1, 0.16, "#2c3034"); } agacKoy(S, [["cinar", K(14.6, 4.6), 0.85, "ihlamur"]]); } }; }
+  { const b0 = { ...o.bakis }, k0 = o.hedefKay || [0, 0]; o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, b0, dik ? { d: 23 } : {}); }; o.bakisSec(); } // dar telefon ekranında yapının tamamı sığsın
   return o;
 }

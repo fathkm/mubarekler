@@ -84,7 +84,7 @@ export function ucKumbetler(S) {
     sil: (b) => { const m = [b.m[0] - K0[0], b.m[1] - K0[1]]; return [[-15.3, 3], [-1.3, 4.7], [21.7, -4], [17.1, -14.6], [44.2, -13]].some((q) => Math.hypot(q[0] - m[0], q[1] - m[1]) < 3); },
     alan: [["cim", cv([[-24, -20], [10, -25], [33, -25], [33.6, 20], [10, 21], [-24, 17]])], ...YOL.map((p) => ["andezitZ", p]), ["andezitZ", ofset(EP, 1.9)], ["andezitZ", cokgenP(C2, 5.7, 40)], ["andezitZ", cv(ofset(ccw(kare(C1, R1, 4.15)), 1.25).map(([x, y]) => [x - K0[0], y - K0[1]]).map(([x, y]) => [x, Math.max(y, -9.5)]))], ["andezitZ", ccw(kare(C4, R4, 3.2))]],
     agac: [["cinar", ...U(29.5, 4), 0.6], ["cinar", ...U(27.5, 17.5), 0.5]], vakit: "ogle",
-    bakis: uc ? { u: [0.12, 1], e: 0.13, d: 35 } : { u: [nE[0] * 0.9 + tE[0] * -0.45, nE[1] * 0.9 + tE[1] * -0.45], e: 0.2, d: 31 }, hedefKay: uc ? [13, -6] : [0, 0], yuru: uc ? [...U(12, 15), ...Q(0, 0)] : [...Q(-2, 14), ...Q(0, 0)], engeller: [], icMalzeme: ukMalzeme, icCanli: (K, sahne) => ukCanli(o, S, K, sahne)
+    bakis: uc ? { u: [-0.98, -0.2], e: 0.08, d: 43.5 } : { u: [0.35, -0.94], e: 0.1, d: 30 }, hedefKay: uc ? [13, -6] : [0, 0], yuru: uc ? [...U(12, 15), ...Q(0, 0)] : [...Q(-2, 14), ...Q(0, 0)], engeller: [], icMalzeme: ukMalzeme, icCanli: (K, sahne) => ukCanli(o, S, K, sahne)
   };
   const g = (x, y, h) => { const p = U(x, y); return [...p, S.h(...p) + h]; }, W1 = duzM(C1, R1, 0, G), W2 = (a, r, h) => { const n = yon(R2 + a * DR); return [C2[0] + n[0] * r, C2[1] + n[1] * r, G + F1 + h]; };
   o.ziyaret = () => [
@@ -278,5 +278,6 @@ export function ucKumbetler(S) {
   const serp = S.serpistir; S.serpistir = function (b) { const d = serp.call(this, b), y = new Set(o.agac.map((q) => q[1])), m = U(8, -2); for (const t of ["cinar", "servi", "cam"]) d.agac[t] = d.agac[t].filter((q) => y.has(q[0]) || Math.max(Math.abs(q[0] - m[0]) - 6, Math.abs(q[1] - m[1])) > 25); d.cimen = d.cimen.filter((q, i) => i % 3).map(([x, y, b, c]) => [x, y, b * 0.42, c]); return d; }; // bakımlı, kısa çim
   // Kümbetlerin çevresindeki kuru ot öbekleri
   { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 604); A2.otK((a, b) => U(a, b), 420, (q) => [-22 + q() * 52, -18 + q() * 36], ["#8a8048", "#a3945a", "#6f7038"], { boy: [0.22, 0.55], tel: 2 }); }; }
+  if (uc) { const b0 = { ...o.bakis }, k0 = o.hedefKay || [0, 0]; o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, b0, dik ? { d: 66, e: 0.1 } : {}); o.hedefKay = dik ? [10, -5] : k0; }; o.bakisSec(); } // dar telefon ekranında yapının tamamı sığsın
   return o;
 }

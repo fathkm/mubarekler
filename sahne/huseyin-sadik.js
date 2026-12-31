@@ -15,6 +15,7 @@ import { doku } from "./dokular.js";
 import { renk } from "./yapi.js";
 import { eMalzeme, levhaM, karoT, parkeT, kafes, fener, doseme, yerM } from "./bulut-e-ortak.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const AZ = 335.8, L = 6.65, EN = 4.05, HP = 3.76, HU = 3.95; // uzun yüz, dar yüz, pahın altı ve üstü
 const SR = -2.02, HR = 4.88, SB = 0.5, HB = 4.13, SA = -4.1, HA = 4.36; // mahya, sağ ve sol saçak
@@ -121,6 +122,7 @@ export function huseyinSadik(S) {
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 9 && b > -7 && b < 8; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 9, -7, 8]]); uzun(); dar(); cati(); cevre(); };
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { hsdKaro: [1.375, 1.375, 1.188] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Açık gri kilitli parke, duvar dibinde ot, sağda bahçeden taşan sarmaşık
     A.serit("Parke", P(-4.9, 2.7), P(8.9, 2.7), 4.8, { ust: 0.035, c: [2.3, 2.12, 1.9] }); A.serit("Parke", P(-2.6, -3.9), P(-2.6, 0.3), 4.6, { ust: 0.035, c: [2.3, 2.12, 1.9] });

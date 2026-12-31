@@ -12,16 +12,15 @@ import { doku } from "./dokular.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, yolBosalt, plakaT, yaprakKume, molozT } from "./bulut-c-ortak.js";
-import { tasT } from "./ahi-emir-ahmed.js";
-import { turler } from "./bulut-c-cevre.js";
+import { turler, tasY, tonla } from "./bulut-c-cevre.js";
 
 const H = 1.91, W0 = 1.0, IC = 1.35, HK = 2.143, HT = 3.45, HB = 3.71, CC = 0.82, HC = 3.96, RK = 1.76, SP = 2.06, KE = 0.17, ZP = 0.48;
 const SR = [0, 0.35, 0.8, 1.18, 1.55, 1.83, SP, 2.49, 2.87, 3.17, HT];
 const lr = (a, b, t) => a + (b - a) * t, L2 = (p, q, t) => p.map((v, i) => lr(v, q[i], t));
 // Sivri kemer: yarı açıklık w, merkez kayması KE; açı e (0 = üzengi) noktayı verir
 const kem = (w, k = 0) => { const q = w + KE + k, son = Math.acos(KE / q); return { son, nok: (t) => [-KE + q * Math.cos(t * son), SP + q * Math.sin(t * son)], en: (h) => (h <= SP ? w + k : h >= SP + q * Math.sin(son) ? 0 : -KE + Math.sqrt(Math.max(0, q * q - (h - SP) ** 2))) }; };
-const malzeme = (cep) => bcMalzeme("dn", cep, 1178, { mermer: {}, ek: (Y) => { const P = (c, uv, g, k, o = {}) => isle(Mt({ map: doku(Y(c), { tam: true }), roughness: 0.95, ...o }), "puruzlu", { uv, guc: g, kabart: k, doy: 0.02, dik: false }); return {
-  dnDuz: P(tasT(1179, 0), [1.3, 1.3], 0.35, 0.8), dnOyuk: P(tasT(1180, 1), [1, 1], 0.7, 1.7), dnZem: P(plakaT(1181, [[158, 152, 142], [148, 142, 132], [166, 160, 150]], { m: 1.6, sira: 0.1, en: [0.1, 0.2], derz: "#6f6a5e", oyn: 0.1 }), [1.6, 1.6], 0.5, 1.2), dnBet: P(tasT(1182, 0), [1.7, 1.7], 0.5, 1), dnMoloz: P(molozT(1183), [2, 2], 0.6, 1.4), dnYap: Mt({ roughness: 0.9, side: 2 }), dnMet: Mt({ roughness: 0.5, metalness: 0.15 }) }; } });
+const malzeme = (cep) => tonla(bcMalzeme("dn", cep, 1178, { mermer: {}, ek: (Y) => { const P = (c, uv, g, k, o = {}) => isle(Mt({ map: doku(Y(c), { tam: true }), roughness: 0.95, ...o }), "puruzlu", { uv, guc: g, kabart: k, doy: 0.02, dik: false }); return {
+  dnDuz: P(tasY(1179, 0), [1.3, 1.3], 0.35, 0.8), dnOyuk: P(tasY(1180, 1), [1, 1], 0.7, 1.7), dnZem: P(plakaT(1181, [[158, 152, 142], [148, 142, 132], [166, 160, 150]], { m: 1.6, sira: 0.1, en: [0.1, 0.2], derz: "#6f6a5e", oyn: 0.1 }), [1.6, 1.6], 0.5, 1.2), dnBet: P(tasY(1182, 0), [1.7, 1.7], 0.5, 1), dnMoloz: P(molozT(1183), [2, 2], 0.6, 1.4), dnYap: Mt({ roughness: 0.9, side: 2 }), dnMet: Mt({ roughness: 0.5, metalness: 0.15 }) }; } }), ["dnDuz", "dnOyuk", "dnHarc"], [1.04, 0.9, 0.78]);
 const TS = T_(["#a38e72", "#9d866a", "#a99479", "#968064", "#a0886d", "#a69273"]), KY = T_(["#7f6d57", "#746450", "#887760"]), KB = T_(["#a08a5c", "#93804f", "#8b7955", "#a88f5c", "#7f7052", "#99875f"]), KRR = T_(["#6e614b", "#756750", "#62563f"]), OT = T_(["#5f8a36", "#6e9a40", "#4f7a2e", "#7ba34c"]);
 
 export function dortAyakNigde(S) {

@@ -13,6 +13,7 @@ import { takim } from "./tahir-zuhre-orgu.js";
 import { hyMalzeme } from "./hayrani-doku.js";
 import { hyIc, hyCanli } from "./hayrani-ic.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const PI = Math.PI, U = [0.899, 0.438], V = [-0.438, 0.899];
 export const HX = 4.15, HY = 4.3, HD = 5.33, KAT = 0.5; // yarı en, yarı boy, kare gövdenin boyu, iç zemin
@@ -148,7 +149,8 @@ export function hayrani(S) {
     S.kutu("hyMermer", K(-3, -8.6), U, S.h(...K(-3, -8.6)) - 0.1, 1.5, 0.7, 0.42, renk("#d9d4c8"));
   }
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
-  o.agac = [...(o.agac || []), ["cam", -9.6, -9.4, 0.85], ["cam", -10.4, 8.8, 0.9], ["cam", -13.6, 1.6, 0.95]]; return cevre30(S, o, (A) => {
+  o.agac = [...(o.agac || []), ["cam", -9.6, -9.4, 0.85], ["cam", -10.4, 8.8, 0.9], ["cam", -13.6, 1.6, 0.95]]; renkAyar(o, { hyTugla: [0.88, 0.739, 0.81], hyHarc: [0.95, 0.874, 0.902] }); // 31. tur: fotoğraftan ölçülen renk
+  return cevre30(S, o, (A) => {
     // Yamacın ve bahçenin koyu ibreli ağaçları, alçak duvar dibinde çalı
     for (const [x, y] of [[6.4, -8.8], [8.0, -7.8], [4.8, -9.4]]) A.cali([x, y], { R: 0.7, H: 0.9, n: 560, b: 0.07, K: YES.simsir });
   });

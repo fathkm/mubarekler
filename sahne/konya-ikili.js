@@ -13,6 +13,7 @@ import { gozler } from "./hudavend-hatun-oyma.js";
 import { kiMalzeme, A, KB, R, kar } from "./konya-ikili-doku.js";
 import { kiCevre } from "./konya-ikili-cevre.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const PI = Math.PI, T8 = Math.tan(PI / 8), an = (d) => (d * PI) / 180;
 // Sivri kemerin u'daki yüksekliği (kemerN ile aynı eğri)
@@ -180,6 +181,7 @@ export function konyaIkili(S, odak) {
     { yol: [WA(-10.6, 6.8, 3.6), WA(-9.4, 7.6, 3.6)], bak: WA(-1.2, 1.4, 7.6), ad: "Saçak kuşağı ve külah", yazi: "Saçağın altını, harca gömülü küçük taşlarla bezeli bir kuşak dolanır. Üstte sekiz yüzlü sivri tuğla külah yükselir." }
   ];
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  if (S.t?.id === "kesikbas") renkAyar(o, { kiTugla: [0.846, 0.938, 0.948] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Kesikbaş'ın önündeki gül bahçesi: pembe-kırmızı güller, gümüşî ibreli ve yuvarlak budanmış çalı
     if (S.t?.id === "kalender-baba") {

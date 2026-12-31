@@ -8,8 +8,8 @@ import { Mt, Ic, T_, sivaD } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-  pembe: renk("#ad827c"), pembe2: renk("#a57a74"), beyaz: renk("#e4e0da"), ahsap: renk("#a65a30"), dograma: renk("#93481f"), koyuAhsap: renk("#6f3518"), oluk: renk("#5d646a"), kursun: renk("#4c545d"), siyah: [0.02, 0.02, 0.022], beton: renk("#a29e97"),
-  kiremit: T_(["#94604c", "#875644", "#a06a54", "#7b4f40", "#6f4d42", "#655048", "#916050"]), mozaik: renk("#a19e98"), ic: renk("#e9e6de"), lamba: renk("#fff3dc")
+  pembe: renk("#977b77"), pembe2: renk("#a57a74"), beyaz: renk("#e4e0da"), ahsap: renk("#a65a30"), dograma: renk("#93481f"), koyuAhsap: renk("#6f3518"), oluk: renk("#5d646a"), kursun: renk("#4c545d"), siyah: [0.02, 0.02, 0.022], beton: renk("#a29e97"),
+  kiremit: T_(["#78584c", "#6d4f44", "#826153", "#64493f", "#5b463f", "#554843", "#76584e"]), mozaik: renk("#a19e98"), ic: renk("#e9e6de"), lamba: renk("#fff3dc")
 };
 const AL = ["#f0d98a", "#c9a552", "#7d6126"], P2 = Math.PI * 2;
 const lac = (x, w, h, r) => { x.fillStyle = "#12153c"; x.fillRect(0, 0, w, h); for (let i = 0; i < (w * h) / 160; i++) { x.fillStyle = r() < 0.5 ? "rgba(0,0,8,.16)" : "rgba(120,130,200,.05)"; x.fillRect(r() * w, r() * h, 2, 5); } };

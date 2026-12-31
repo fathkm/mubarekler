@@ -10,6 +10,7 @@ import { T_, Mt, tuglaO } from "./bursevi-hayrani-doku.js";
 import { takim, sirala } from "./tahir-zuhre-orgu.js";
 import { PI, kar, malzeme, yarim, aralikAc, profil } from "./cimcime-ortak.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const ACI = (9 * PI) / 180, A = 4.3, CUK = 1.7, TH = 6.35, T0 = 5.5, B0 = 6.1, U0 = 6.24, U1 = 8.8, RV = 4.15, GH = 9.5, R0 = 3.64, GT = 13.78, TEP = 21, SIL = 2.1;
 // Küpün yükseklikleri iki köşe fotoğrafından birlikte çözüldü (yarı genişlik 4,3 sayılarak): eski kestirim yaklaşık yedide bir yüksekti
@@ -163,6 +164,7 @@ export function gudukMinare(S) {
   // Oda, kapıdan bakana görünsün diye zayıf bir ışıkla aydınlanır; içeri girilmez
   o.icCanli = (K) => { const l = new THREE.PointLight("#ffe2b4", 9, 6.5, 1.5), p = W(-0.9, 1.6, 4.2); l.position.set(p[0], p[2], -p[1]); K.add(l); return { icerde: () => false, zaman() {}, ortam() {}, yak() {} }; };
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { gmDuz: [0.92, 1.04, 1.14], gmGovde: [0.95, 1.02, 1.05] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Kümbetin önündeki koyu gri taş döşeme ve duvar dibinde ot
     A.yama("Plaka", [[-13.4, 1], [-20, -3.4], [-19.4, -9.4], [-12, -17.6], [-4, -17.4], [-4.4, -14.4], [-9.4, -10.6]], { ust: 0.035, c: A.renk("#a8a49c"), m: 2.4 }); for (const [x, y] of [[-10.2, -9.6], [-12.4, -5.2], [-7.2, -12.4]]) A.kilic([x, y], { H: 0.18, n: 14 });

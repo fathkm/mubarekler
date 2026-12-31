@@ -17,7 +17,7 @@ import { bcMalzeme, iz, plakaT, yolBosalt, kumbetYap, inceTas } from "./bulut-c-
 const AZ = 121.3, A = 3.13, HB = 7.45, HW = 7.69, HE = 7.99, UC = 14.18, DW = 4.03, HD = 4.82, HU = 5.17;
 const malzeme = (cep) => bcMalzeme("gn", cep, 1206, { mermer: {}, ek: (Y) => { const P = (c, uv, g, k, o = {}) => isle(Mt({ map: doku(Y(c), { tam: true }), roughness: 0.95, ...o }), "puruzlu", { uv, guc: g, kabart: k, doy: 0.02, dik: false }); return {
   gnDuz: P(inceTas(1207), [1.5, 1.5], 0.25, 0.7), gnOyuk: P(inceTas(1208, 0.5), [1.6, 1.6], 0.4, 1.2), gnKal: P(plakaT(1209, [[158, 154, 148], [150, 147, 142], [166, 161, 154]], { m: 2.4, sira: 0.5, en: [0.6, 1], derz: "#7b7770", oyn: 0.08 }), [2.4, 2.4], 0.5, 1) }; } });
-const TS = T_(["#9c9589", "#979084", "#a19b8f", "#9a9286", "#948d82"]), PM = T_(["#a1907e", "#9d8a79", "#a49381"]), KL = T_(["#a09c93", "#9b968d", "#a6a298", "#969289", "#a19b8f"]), DV = T_(["#666158", "#615c53", "#6c665d", "#5d574f", "#645e55"]), DK = T_(["#544e47", "#59534c", "#504a43"]), AC = T_(["#8b8477", "#857e72", "#908a7d"]);
+const TS = T_(["#959289", "#908d84", "#9a978f", "#938f87", "#8d8a82"]), PM = T_(["#a1907e", "#9d8a79", "#a49381"]), KL = T_(["#9fa09d", "#999a97", "#a6a7a3", "#949592", "#a09f9a"]), DV = T_(["#666158", "#615c53", "#6c665d", "#5d574f", "#645e55"]), DK = T_(["#5b5751", "#5f5b54", "#57534d"]), AC = T_(["#737068", "#6f6b63", "#787469"]);
 
 export function gevherNesibe(S) {
   const X = eksen(S, [-7.67, -1.84], AZ, [16, 22], 0.05), { P, ab, W: V, g, hat } = X, cep = !!S.cep, lr = (a, b, t) => a + (b - a) * t, q2 = Math.SQRT1_2;

@@ -20,7 +20,7 @@ const MUR = [[-7.5, -18.8], [-6, -8.2], [4.2, -5.0], [12.4, -10.4], [11, -21.5],
 export function sehzadelerAyasofya(S) {
   const X = eksen(S, [0, 0], 0, [18, 18], 0.1), { ab, W, P, g } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 6, tepe: 10.4, vakit: "ogle", icKat: g + IZ, icMerkez: [0, 0], icMalzeme: () => szayMalzeme(S.cep), icCanli: (K, s) => szayCanli(o, S, K, s), yama: { m: [0, 2], y: 20 }, hedefKay: [0, 0.8], bakisAyar: { u: 0.42, e: 0.09, d: 16.5, dik: { s: 0.42, e: 0.14, d: 24 } }, yayDar: [-15, 10],
+    yari: 6, tepe: 10.4, vakit: "ogle", icKat: g + IZ, icMerkez: [0, 0], icMalzeme: () => szayMalzeme(S.cep), icCanli: (K, s) => szayCanli(o, S, K, s), yama: { m: [0, 2], y: 20 }, hedefKay: [0, 0.8], bakisAyar: { u: 0.16, e: 0.05, d: 15.5, dik: { s: 0.42, e: 0.14, d: 24 } }, yayDar: [-15, 10],
     yer: (x, y, h) => { const d = Math.hypot(Math.max(0, -13 - x, x - 17), Math.max(0, -26 - y, y - 15)); return g - 0.08 + (h - g + 0.08) * yum(0, 12, d); },
     serbest: (x, y) => { const u = Math.max(Math.abs(x), Math.abs(y), (Math.abs(x) + Math.abs(y)) * 0.7071); if (Math.abs(x) < 0.48 && y > 2.2 && y < 6.8) return true; if (Math.abs(x) < 1.7 && y > 0 && y < 2.3) return true; if (u < A + 0.4 || (Math.abs(x) < RW + 0.3 && y > 0 && y < RB + 0.4)) return false; return undefined; },
     dolu: [cokgen(8, A + 0.1, 0), [[-2, 4], [2, 4], [2, 6.6], [-2, 6.6]], MUR, MRV], sil: (b) => { const [x, y] = b.m; return Math.hypot(x, y) < 3.5 || (x > -7 && x < 13 && y > -25 && y < -4) || (x > 5 && x < 14 && y > -9 && y < 0); },

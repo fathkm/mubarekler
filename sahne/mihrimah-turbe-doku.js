@@ -7,7 +7,7 @@ import { isle } from "./foto.js";
 import { Mt } from "./bursevi-hayrani-doku.js";
 
 export const R = {
-  tas: T_(["#cbc0a7", "#c5b9a0", "#cfc5ae", "#bcaf96", "#c9bda3", "#ccc0a8", "#b4a78e", "#c6baa1"]), harc: renk("#a49c8c"), silme: renk("#b9ae98"), sove: T_(["#cec5b0", "#c4bba6", "#d6cdb8"]), petek: renk("#d9d6cc"), kursun: renk("#9ba3ab"), kursunK: renk("#3c3f43"), alem: renk("#8f9294"), demir: renk("#1f1f1f"),
+  tas: T_(["#d6ceba", "#d0c6b2", "#dbd3c0", "#c6bca7", "#d4cab6", "#d7ceba", "#bdb39f", "#d1c7b3"]), harc: renk("#a49c8c"), silme: renk("#b9ae98"), sove: T_(["#cec5b0", "#c4bba6", "#d6cdb8"]), petek: renk("#d9d6cc"), kursun: renk("#9ba3ab"), kursunK: renk("#3c3f43"), alem: renk("#8f9294"), demir: renk("#1f1f1f"),
   sutun: renk("#c4bba6"), baslik: renk("#bdb5a4"), altin: renk("#b48a35"), siva: renk("#cbbfa6"), kapi: renk("#5e2716"), kapiK: renk("#43190d"), ic: T_(["#b3a78f", "#a99c83", "#bcb199"]), avlu: T_(["#968d7a", "#887e6b", "#a0967f"]), seki: T_(["#a89e89", "#998f7a", "#b0a793"]), yer: T_(["#bdb6a8", "#b1aa9c", "#c7c1b4", "#a9a294"]), kutu: renk("#b3a262"),
   camiTas: T_(["#c6bfb0", "#bfb7a7", "#cdc6b8"]), kizil: T_(["#a8695a", "#9d5f51"]), beyaz: T_(["#d3cdc0", "#cbc4b6"]),
   ot: T_(["#5f7d3a", "#6f8d46"])

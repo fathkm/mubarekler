@@ -27,10 +27,10 @@ export function karesiBey(S) {
   const o = {
     g, W, serbest, T: P, merkez: [0, -0.6], yari: 9, on: [0.5, -0.87], tepe: 5.4, vakit: "sabah", duz: [11, 26], hedefKay: [0, 0], engeller: [], icKat: g + F0, icMerkez: [-0.5, -0.5], yama: { m: [0, -1], y: 13 }, dolu: [[...OSM, KB, KD]],
     sil: (b) => Math.hypot(b.m[0], b.m[1]) < 4.5 || (b.ek && b.m[0] > 2 && Math.hypot(b.m[0], b.m[1]) < 15), yer: (x, y, h) => { const d = Math.max(0, Math.hypot(x, y) - 10), k = Math.min(1, d / 10); return g + (h - g) * k * k * (3 - 2 * k); },
-    alan: [["andezitZ", [...icer(-4.4), [5.4, 5.2], [-6, 4.4], [-7.4, -8.6]]]], agac: [], bakis: { u: [Math.sin(2.72), Math.cos(2.72)], e: 0.11, d: 18.5 }, yuru: [2.4, -10, ...kapi(0, 0, 0.6).slice(0, 2)], icMalzeme: () => krMalzeme(S.cep)
+    alan: [["andezitZ", [...icer(-4.4), [5.4, 5.2], [-6, 4.4], [-7.4, -8.6]]]], agac: [], bakis: { u: [Math.sin(2.72), Math.cos(2.72)], e: 0.06, d: 14.5 }, yuru: [2.4, -10, ...kapi(0, 0, 0.6).slice(0, 2)], icMalzeme: () => krMalzeme(S.cep)
   };
   const Pd = (u, d, h) => { const q = M(u, h, d); return [q[0], q[1], q[2]]; }, Lh = (u, v, h) => [BL[0] + ex[0] * u + ey[0] * v, BL[1] + ex[1] * u + ey[1] * v, g + F0 + h];
-  o.bakisSec = () => { const dar = globalThis.innerWidth < globalThis.innerHeight * 0.8, a = dar ? 2.3 : 2.72; Object.assign(o.bakis, { u: [Math.sin(a), Math.cos(a)], e: dar ? 0.5 : 0.11, d: dar ? 31 : 18.5 }); }; // dar telefon ekranında cephenin tamamı sığsın, karşı binalar araya girmesin
+  o.bakisSec = () => { const dar = globalThis.innerWidth < globalThis.innerHeight * 0.8, a = dar ? 2.3 : 2.72; Object.assign(o.bakis, { u: [Math.sin(a), Math.cos(a)], e: dar ? 0.5 : 0.06, d: dar ? 31 : 14.5 }); }; // dar telefon ekranında cephenin tamamı sığsın, karşı binalar araya girmesin
   o.ziyaret = () => [
     { yol: [W(4.6, -12.2, 1.7), W(3.2, -10.6, 1.65)], bak: W(1.2, -3.6, 2.3), ad: "Karesi Bey Türbesi", yazi: "Türbe Balıkesir'in merkezindedir ve 1920'de yeniden yapılmıştır. Cephesi köşeyi yumuşak bir kavisle döner. Kemerli pencereler yan yana dizilir, üstte is tutmuş kalın bir taş saçak uzanır." },
     { yol: [Pd(s * 5.6, 3.2, 1.6), Pd(s * 4.5, 2.6, 1.6)], bak: M(orta(4) - 0.4, 2.1), ad: "Sivri kemerli pencereler", yazi: "Pencerelerin çevresini çifte kabartma kemer dolaşır. Kemerlerin arasında küçük yuvarlak rozetler, denizliklerin altında rozetli taş levhalar vardır. Demir parmaklıkların uçları mızrak biçimindedir." },

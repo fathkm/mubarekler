@@ -47,6 +47,8 @@ export function akdede(S) {
   return cevre30(S, o, (A) => {
     // Yamacın uzun, kuru otları ve köşedeki koyu ibreli çalı
     for (const [x, y, R] of [[0.8, -4.2, 0.5], [3.2, 1.8, 0.42], [-3.2, -4.0, 0.55], [4.6, -1.2, 0.36]]) A.cali([x, y], { R, H: R * 1.1, n: 420, b: 0.045, K: YES.kuru }); A.cali([-5.6, 4.4], { R: 1.1, H: 2.6, n: 1500, b: 0.075, K: YES.koyu });
+    // İkinci fotoğrafta kabrin sağ arkasında görülen beyaz kuşaklı üç yüksek kule; yönü fotoğraftan, uzaklığı görünen genişliğinden yaklaşık
+    for (const [sag, uzak, kat] of [[14, 185, 34], [46, 205, 34], [74, 215, 28]]) { const p = K(uzak * 0.243 + sag * 0.97, uzak * 0.97 - sag * 0.243), z = S.h(...p) - 3; S.kutu("cvoTas", p, U, z, 25, 25, kat * 3.1, A.renk("#4d5259"), 0.95); for (let i = 0; i < kat; i++) S.kutu("cvoTas", p, U, z + i * 3.1 + 1.9, 25.6, 25.6, 1.1, A.renk("#d9dadb"), 0.95); }
   });
 
   // Kuru otlu bozkır: arazinin biçimini izleyen, kenarı dişli örtü

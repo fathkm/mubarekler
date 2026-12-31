@@ -44,7 +44,7 @@ export function erenDedeMarmaris(S) {
   // yol çizgisi kabre göre 10 derece döner: f = sağa uzaklık, s = ileriye (doğuya)
   const L = (f, s) => [c10 * f - s10 * s, -s10 * f - c10 * s], F = (a, b) => [c10 * a - s10 * b, -s10 * a - c10 * b], S0 = -12, S1 = 46, ic = (a, b) => { const [f, s] = F(a, b); return f > -9.6 && f < 12 && s > S0 && s < S1; };
   const o = sahneO(S, X, {
-    yari: 3.6, tepe: 2.42, vakit: "ogle", icMalzeme: () => edcMalzeme(cep), icKat: g, merkez: P(0, -0.9), hedefKay: [0, 0], bakisAyar: { u: 0.52, e: 0.1, d: 6.4, dik: { s: 0.4, e: 0.12, d: 7.6 } }, yayDar: [-7, 5], yama: { m: P(-1, -4), y: 26 },
+    yari: 3.6, tepe: 2.42, vakit: "ogle", icMalzeme: () => edcMalzeme(cep), icKat: g, merkez: P(0, -0.9), hedefKay: [0, 0], bakisAyar: { u: 0.52, e: 0.06, d: 4.7, dik: { s: 0.4, e: 0.12, d: 7.6 } }, yayDar: [-7, 5], yama: { m: P(-1, -4), y: 26 },
     yer: (x, y, h) => { const [f, s] = F(...ab(x, y)), d = Math.hypot(Math.max(0, -10 - f, f - 9.5), Math.max(0, S0 - s, s - S1)), t = Math.min(1, d / 4), k = t * t * (3 - 2 * t); return g - 0.25 + (h - g + 0.25) * k; },
     serbest: (x, y) => { const [a, b] = ab(x, y), [f, s] = F(a, b); if (!ic(a, b)) return undefined; if (f < -7.3 || f > 7) return false; return !(a > -2.15 && a < 1.8 && b < 2.65 && b > -4.75); },
     dolu: [[P(-1.95, 2.4), P(1.55, 2.4), P(1.6, -4.5), P(-1.8, -4.5)]], sil: (p) => false, alan: [["toprak", [[-10, S0], [12, S0], [12, S1], [-10, S1]].map((p) => P(...L(...p)))]], agac: [], yuru: [...P(3.2, 5), ...P(3.4, -4)]

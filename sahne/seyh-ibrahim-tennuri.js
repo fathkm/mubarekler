@@ -12,7 +12,7 @@ import { doku, tuval } from "./dokular.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, iz, yolBosalt, yapiYuz, kumbetYap } from "./bulut-c-ortak.js";
-import { tasT } from "./ahi-emir-ahmed.js";
+import { tasY, tonla } from "./bulut-c-cevre.js";
 
 const A = 2.98, HB = 3.96, HE = 4.25, UC = 8.66, AZ = 338;
 const SR = [-0.35, 0.5, 1.12, 1.55, 1.98, 2.5, 2.92, 3.3, 3.62, HB];
@@ -22,8 +22,8 @@ function levhaT() {
   // iki yanda kırmızı çiçek dalı
   for (const s of [0.075, 0.925]) { const X = s * W; x.strokeStyle = "#5f7f52"; x.lineWidth = 7; x.beginPath(); x.moveTo(X, 360); x.quadraticCurveTo(X - 14, 280, X, 200); x.moveTo(X - 5, 300); x.quadraticCurveTo(X - 34, 270, X - 40, 225); x.moveTo(X - 5, 310); x.quadraticCurveTo(X + 28, 280, X + 38, 235); x.stroke(); for (const [u, v] of [[0, 180], [-42, 212], [40, 220]]) { x.fillStyle = "#b8474a"; for (let i = 0; i < 6; i++) { const f = (i / 6) * 2 * PI; x.beginPath(); x.arc(X + u + 13 * Math.cos(f), v + 13 * Math.sin(f), 11, 0, 7); x.fill(); } x.fillStyle = "#e9d3b8"; x.beginPath(); x.arc(X + u, v, 6, 0, 7); x.fill(); } } return c;
 }
-const malzeme = (cep) => bcMalzeme("stc", cep, 887, { mermer: {}, ek: (Y) => { const P = (c, uv, g, k, o = {}) => isle(Mt({ map: doku(Y(c), { tam: true }), roughness: 0.95, ...o }), "puruzlu", { uv, guc: g, kabart: k, doy: 0.02, dik: false }); return {
-  stcDuz: P(tasT(888, 0), [1.3, 1.3], 0.35, 0.8), stcOyuk: P(tasT(889, 1), [1, 1], 0.6, 1.3), stcMet: Mt({ roughness: 0.55 }), stcLev: Mt({ map: doku(Y(levhaT())), roughness: 0.6 }) }; } });
+const malzeme = (cep) => tonla(bcMalzeme("stc", cep, 887, { mermer: {}, ek: (Y) => { const P = (c, uv, g, k, o = {}) => isle(Mt({ map: doku(Y(c), { tam: true }), roughness: 0.95, ...o }), "puruzlu", { uv, guc: g, kabart: k, doy: 0.02, dik: false }); return {
+  stcDuz: P(tasY(888, 0), [1.3, 1.3], 0.35, 0.8), stcOyuk: P(tasY(889, 1), [1, 1], 0.6, 1.3), stcMet: Mt({ roughness: 0.55 }), stcLev: Mt({ map: doku(Y(levhaT())), roughness: 0.6 }) }; } }), ["stcDuz", "stcOyuk", "stcHarc"], [1.3, 1.1, 0.86]);
 const TS = T_(["#65676c", "#616367", "#6a6d71", "#67696d", "#6d7075", "#5e6064"]), KZ = T_(["#686668", "#646364", "#6c6a6c"]), AC = T_(["#7d848b", "#858c94", "#777d83"]), YO = T_(["#586544", "#5f6d47", "#525e43"]), KU = T_(["#6a737e", "#626a76", "#747f8a", "#828d9a", "#5b636d"]), KA = T_(["#a0afbf", "#acbbcb", "#95a2b3"]);
 const cekirdek = (u, h, s) => { const q = Math.sin(u * 12.9898 + h * 78.233 + s * 37.7) * 43758.5453; return q - Math.floor(q); };
 

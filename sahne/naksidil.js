@@ -27,7 +27,7 @@ export function naksidil(S, odak) {
   const o = {
     C, merkez: C, yari: 8.4, on: u, P, T: P, ab, G, Z, u, v, kay, M, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 15.4, vakit: "ogle", insanOto: 0, eskiMezar: true,
     yer: (x, y, h) => Z - 0.05 + (h - Z + 0.05) * yum(30, 62, Math.hypot(x - P(12, 6)[0], y - P(12, 6)[1])),
-    dolu: [D], alan: [], agac: [], yayDar: [-10, 2], bakis: { u: [-0.985, 0.17], e: 0.12, d: 23.5 }, yuru: [...P(-9.6, -9), ...P(-8.4, 4)], engeller: [], icMalzeme: () => nvMalzeme(S.cep), icCanli: (K, sahne) => nvCanli(o, S, K, sahne)
+    dolu: [D], alan: [], agac: [], yayDar: [-10, 2], bakis: { u: [-0.93, 0.367], e: 0.09, d: 27 }, yuru: [...P(-9.6, -9), ...P(-8.4, 4)], engeller: [], icMalzeme: () => nvMalzeme(S.cep), icCanli: (K, sahne) => nvCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); o.W = W; o.I = I; o.Fy = Fy;
   nvCevre.hazirla(S, o);

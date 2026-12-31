@@ -7,6 +7,7 @@ import { mpMalzeme, MP } from "./mahmud-pasa-doku.js";
 import { mpCevre } from "./mahmud-pasa-cevre.js";
 import { UV, KUR, KURK, kar, ters, kemerY, yayY, cokgen, cerceve, boru, izgara, sove, kursunKubbe, kasa, cubuk, yuz, sekilN, ag, ofset, renk, B } from "./barok-ortak.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const AP = 4.86, H = 10.05, KO = 0.44, W0 = 1.7209, TAS = renk("#e6dfd3"), GRI = renk("#cfc7ba"), KOY = renk("#9b9284"), MER = renk("#dfe2e6"), DEMR = renk("#1e3a3c"), KRS = [1.02, 0.95, 0.86]; // KRS: güneşte ağarmış kurşun
 const { X0, X1, Y0, Y1, XP, YP, PW, PY, PH } = MP, uzak = (a, b) => { let m = -1e9; for (let k = 0; k < 8; k++) m = Math.max(m, a * Math.cos((k * Math.PI) / 4) + b * Math.sin((k * Math.PI) / 4)); return m; };
@@ -70,6 +71,7 @@ export function mahmudPasa(S) {
     kursunKubbe(S, C, y + 0.22, R, 3.7, { nk: 32, n: 64, al: 0, kal: 0.026, r: KRS }); S.torna("kursun", C, [[0.16, y + 3.9], [0.1, y + 3.95], [0.04, y + 3.99], [0.06, y + 4.05], [0.03, y + 4.11], [0.012, y + 4.21], [0.003, y + 4.35]], 10, KURK);
   }
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { mpTas: [0.92, 1.02, 1.18], mpDuzTas: [0.9, 1.03, 1.2] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Hazireyi dolduran gür yeşillik ve türbenin sağ yüzüne yaslanan koyu servi
     const T = (x, y) => [x + C[0], y + C[1]]; for (const [x0, y0, x1, y1, w] of [[-10.2, -0.4, -12.2, -6.2, 2.0], [-13.6, 0.6, -15.4, -5.4, 2.0], [-6.9, 9.6, -0.4, 11.6, 1.3], [-6.4, 11.6, -1.2, 13.4, 1.1]]) A.tarh(T(x0, y0), T(x1, y1), w, { h: 0.62, sik: 75, by: 0.09, K: YES.acik, z: o.Z });

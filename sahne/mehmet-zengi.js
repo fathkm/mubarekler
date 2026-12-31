@@ -19,7 +19,7 @@ import { cali as cali30, cevre as cevre30, otsuz as otsuz30 } from "./bulut-c-ce
 
 const AZ = 271.9, O0 = [-7.35, 3.0], GN = -0.4, HT = 5.04, HC = 5.31, L0 = -4.41, L1 = 4.4, U2 = 12.1, DN = -5.4, DE = -13;
 const DU = [[L0 - 3.3, -13.5], [L0 - 3.3, 2.75], [-2.6, 2.75]]; // bahçe duvarı
-const R = { tas: T_(["#6d6c6a", "#72706d", "#646362", "#777471", "#6a6968", "#7c7875", "#615f5e", "#706e6c"]), acik: T_(["#757370", "#7e7b77", "#6f6c6a"]), harc: T_(["#57514c"])[0], sil: T_(["#7a726a", "#726b64", "#82786e"]), met: T_(["#939c9f", "#8a9295"]), yes: T_(["#54795a"])[0], ak: T_(["#e2e3e2"])[0], koyu: T_(["#1c1b1c"])[0], dem: T_(["#33332f"])[0], duv: T_(["#7c7d7a", "#8a8a85", "#70716f"]), ot: T_(["#5f7a3c", "#4b6a30", "#7b9350"]) };
+const R = { tas: T_(["#746e68", "#7a736c", "#6b6560", "#80786f", "#716b65", "#857c73", "#68625d", "#776f68"]), acik: T_(["#757370", "#7e7b77", "#6f6c6a"]), harc: T_(["#57514c"])[0], sil: T_(["#7a726a", "#726b64", "#82786e"]), met: T_(["#939c9f", "#8a9295"]), yes: T_(["#54795a"])[0], ak: T_(["#e2e3e2"])[0], koyu: T_(["#1c1b1c"])[0], dem: T_(["#33332f"])[0], duv: T_(["#7c7d7a", "#8a8a85", "#70716f"]), ot: T_(["#5f7a3c", "#4b6a30", "#7b9350"]) };
 // Kaba, gözenekli volkan taşı
 const tasT = () => { const n = 1024, [c, x] = tuval(n), r = rasgele(2511); x.fillStyle = "#e0dcd8"; x.fillRect(0, 0, n, n); for (let i = 0; i < 300; i++) { const X = r() * n, Y = r() * n, q = 20 + r() * 120, k = r() < 0.5 ? "255,246,236" : "96,88,86"; for (const a of [-n, 0, n]) for (const b of [-n, 0, n]) { if (X + a + q < 0 || X + a - q > n || Y + b + q < 0 || Y + b - q > n) continue; const g = x.createRadialGradient(X + a, Y + b, 0, X + a, Y + b, q); g.addColorStop(0, `rgba(${k},${0.1 + r() * 0.16})`); g.addColorStop(1, `rgba(${k},0)`); x.fillStyle = g; x.fillRect(X + a - q, Y + b - q, 2 * q, 2 * q); } } for (let i = 0; i < 60000; i++) { const q = 0.6 + r() ** 9 * 6; x.fillStyle = r() < 0.6 ? `rgba(48,42,40,${0.08 + r() * 0.3})` : `rgba(255,248,240,${0.12 + r() * 0.34})`; x.beginPath(); x.ellipse(r() * n, r() * n, q, q * (0.5 + r() * 0.5), r() * 3, 0, 7); x.fill(); } return c; };
 // Kapı alınlığı: üstte dalgalı derzli üç taş, altta birbirine geçen palmet biçimli taşlar (1,48 x 0,81 m)
@@ -42,7 +42,7 @@ export function mehmetZengi(S) {
     dolu: [PL.map((p) => Q(...p))], alan: [["toprak", [Q(-2, 0), Q(3, 0), Q(3, 5), Q(-2, 5)]], ["cim", [Q(-22, 2.8), Q(-2, 2.8), Q(-2, 18), Q(-22, 18)]], ["cim", [Q(3, 0), Q(12, 0), Q(12, 18), Q(3, 18)]]],
     agac: [["cinar", ...Q(16, -2), 0.6]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u - 3, d + 7) < 6; }, yuru: [...Q(-14, 15), ...Q(8, 15)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + (k ? 34 : 48)), e: 0.05, d: k ? 24 : 15 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + (k ? 30 : 38)), e: 0.04, d: k ? 23 : 13 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(-4.5, 11.5, 1.65), Wp(-1.2, 6.6, 1.55)], bak: M(-0.4, 2.7, 0), ad: "Mehmet Zengi Türbesi", yazi: "Kaynağa göre Eretna Beyliği emirlerinden Emirzade Mehmed Bey bu türbeyi 1345’te kendisi yaptırmıştır. Yapı alışılmış kümbetlerden farklıdır: koyu kesme taştandır ve planı L biçimindedir." },
     { yol: [Wp(-1.2, 6.6, 1.55), Wp(-0.12, 3.3, GN + 1.65)], bak: M(-0.12, 2.25, 0), ad: "Geçme taşlı kapı", yazi: "Kapıyı iç içe silmeler çevirir; üstündeki taşlar birbirine geçerek kilitlenir. En üstteki eski kitabe tam okunamadığı için boş bırakıldı. İçinin fotoğrafı bulunamadı; ziyaret burada biter. Bir Fâtiha okunur." },
@@ -57,7 +57,7 @@ export function mehmetZengi(S) {
     otsuz30(S, K30, (u, d) => u > -8 && u < -2.6 && d > -13 && d < 2.6);
     cevre30(S, K30, { agac: [["ihlamur", -6.5, -7.5, 1.0], ["ihlamur", -7, -11.5, 1.1], ["gurgen", -5.9, -3.4, 0.75], ["ihlamur", -11, -4.5, 1.15]] });
     { const c = T_(["#8f8b84"])[0], u = L0 - 0.55; cubuk(S, "mzeMet", M(u, GN - 0.2, 0.45), M(u - 0.12, 7.4, 0.62), 0.06, c, 8); }
-    for (const [u, d, a, b, h] of [[-1.7, 0.8, 0.75, 0.6, 2.0], [2.2, 0.75, 0.9, 0.6, 2.3], [3.6, 0.9, 0.9, 0.7, 1.5]]) cali30(S, K30, "mzeOt", u, d, GN - 0.05, [a, b, h], T_(["#44632f", "#547a3a", "#36502a"]), r, 2000);
+    for (const [u, d, a, b, h] of [[-1.75, 0.7, 0.55, 0.42, 1.55], [2.35, 0.75, 0.7, 0.5, 1.9], [3.6, 0.9, 0.8, 0.6, 1.4]]) cali30(S, K30, "mzeOt", u, d, GN - 0.05, [a, b, h], T_(["#44632f", "#547a3a", "#36502a"]), r, 2000);
   }
   // Portal kademeleri: [sol, sağ, üst, dip derinliği]
   const KD = [[-1.34, 1.11, 3.56, -0.055], [-1.15, 0.92, 3.36, -0.12], [-0.97, 0.71, 3.16, -0.17], [-0.87, 0.61, 3.03, -0.24]], kd = (i, e = 0) => dg(KD[i][0] - e, KD[i][1] + e, GN - 0.1, KD[i][2] + e);

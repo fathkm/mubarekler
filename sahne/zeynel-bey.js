@@ -98,7 +98,7 @@ export function zeynelBey(S) {
   const o = {
     merkez: C, yari: 6.4, on: [0, 1], serbest, icKat: G + ZEM, tepe: 15.6, icMerkez: C, G, P, dolu: [cokgenP(C, 4.6, 32), plat], yer: (x, y, h) => G - 0.12 + (h - G + 0.12) * ust(x, y), T: P,
     sil: (b) => /Zeynel Bey/.test(b.ad || "") || Math.hypot(...b.m) < 100, alan: [["#b7a184", cokgenP(C, 21, 48)], ["tasZ", ccw([P(-1.6, 6.3), P(1.6, 6.3), P(1.6, 14), P(-1.6, 14)])]], agac: [],
-    vakit: "sabah", bakis: { u: [0.3, 0.95], e: 0.1, d: 25 }, yuru: [...P(1.6, 15), ...P(0, 0)], engeller: [], icMalzeme: zbMalzeme, icCanli: (K, sahne) => zbCanli(o, S, K, sahne)
+    vakit: "sabah", bakis: { u: [0.3, 0.95], e: 0.06, d: 23.5 }, yuru: [...P(1.6, 15), ...P(0, 0)], engeller: [], icMalzeme: zbMalzeme, icCanli: (K, sahne) => zbCanli(o, S, K, sahne)
   };
   const W = (x, y, h) => [...P(x, y), G + h];
   o.ziyaret = () => [

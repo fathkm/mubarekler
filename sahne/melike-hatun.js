@@ -11,6 +11,7 @@ import { kiremit, egik } from "./ahmed-gazi-becin-ortak.js";
 import { eksen, kar, gur, kirOrt, PI } from "./akdede-orgu.js";
 import { mhMalzeme, R } from "./melike-hatun-doku.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const A0 = -3.5, A1 = 2.85, B0 = -0.92, B1 = 4.75, MA = 0.6, MB = 1.5, HM = 4.3, HN = 4.05, KP = [-3.12, -2.12]; // avlu, moloz yapının köşesi, yükseklikler, kapı
 // Izgaradan kaydırılmış noktaların Voronoi hücreleri: düzensiz çokgen taş kaplama
@@ -33,7 +34,7 @@ export function melikeHatun(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a < A0 - 0.8 || a > A1 + 0.8 || b < B0 - 0.8 || b > B1 + 0.8) return undefined; if (a > KP[0] + 0.2 && a < KP[1] - 0.2 && b < 0) return true; if (!ic(a, b, -0.3)) return false; return !(a > SD[0] - 0.35 && a < SD[1] + 0.3 && b > SD[2] - 0.35 && b < SD[3] + 0.3); }, icKat: g
   };
   o.ziyaret = () => [
-    { yol: [w(-11, -4.8, 0.85), w(-8.4, -2.6, 0.85)], bak: w(0.6, 1.1, 1.25), ad: "Melike Hatun", yazi: "Kabir Anafartalar Mahallesi'nde, Eyne Bey Hamamı'nın kuzeydoğusunda, iki sokağın kesiştiği köşededir. Vakıf belgelerinde burası “Melike Hatun türbesi” diye geçer." },
+    { yol: [w(-9.6, -5.6, 0.85), w(-6.2, -4.4, 0.85)], bak: w(0.6, 1.1, 1.25), ad: "Melike Hatun", yazi: "Kabir Anafartalar Mahallesi'nde, Eyne Bey Hamamı'nın kuzeydoğusunda, iki sokağın kesiştiği köşededir. Vakıf belgelerinde burası “Melike Hatun türbesi” diye geçer." },
     { yol: [w(-4.6, -3.1, 1.8), w(-2.65, -1.7, 1.75), w(-2.5, 0.1, 1.68)], bak: w(1.4, 0.95, 1.0), ad: "Avlu", yazi: "Demir kapıdan andezit döşeli küçük bir avluya girilir. Avluyu yer yer moloz, yer yer düzensiz kesilmiş taş kaplı duvarlar çevirir. Kabir 2018'de yenilenmiştir." },
     { yol: [w(-1.6, 0.35, 1.68), w(-0.75, 0.2, 1.62)], bak: w(0.65, 0.9, 1.25), ad: "Sekizgen baş taşı", yazi: "Baş taşı sekiz köşeli mermer bir sütundur; üç satır Arapça yazı taşır. Fotoğrafta harfler seçilemediği için modelde satırların içi boş bırakılmıştır." },
     { yol: [w(-0.9, -0.2, 1.7), w(0.9, -0.42, 1.68)], bak: w(1.3, 1.0, 0.8), ad: "Kabir", yazi: "Taştan Abdülkerim Erdoğan 1393 yılını, Kamil Şahin ise 1283 yılını çıkarır. Melike Hatun Ankara'da medrese, mescit ve kervansaray yaptırmış, gelirler vakfetmiştir. Burada sessizce Fâtiha okunur." },
@@ -41,6 +42,7 @@ export function melikeHatun(S) {
   ];
   o.insan = () => [[...K(-1.9, 3.65), g, K(1, 0.9), "dua", "hanim", 1], [...K(5.6, -4.4), S.h(...K(5.6, -4.4)), K(-3, -3), "bagli", "amca"]];
   o.yap = () => { cep = !!S.cep; ML = moloz(S, r, "mhTas"); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => Math.hypot(x, y) > 14); doseme(); harap(); avluDuvari(); kapi(); sanduka(); evler(); }; // Çevre (30. tur)
+  renkAyar(o, { mhMoloz: [0.86, 0.84, 0.83] }); // 31. tur: harabe duvarının taşı fotoğrafta daha koyu
   return cevre30(S, o, (A) => {
     // Avlu duvarının ardındaki koyu ağaç, döşeme kıyılarında ot
     A.fidan([7.4, 9.4], { H: 5.0, R: 1.7, n: 3000, b: 0.105, K: YES.koyu }); for (const [x, y] of [[-1.0, 6.6], [1.0, 4.4], [-3.8, 4.2]]) A.kilic([x, y], { H: 0.16, n: 14 });

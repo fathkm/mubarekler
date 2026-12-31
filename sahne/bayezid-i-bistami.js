@@ -18,7 +18,7 @@ import { molozTakim } from "./bulut-k-moloz.js";
 import { cevre as cevre30 } from "./bulut-c-cevre.js";
 
 const AZ = 262, W = 0.6, HE = 1.12, HA = 1.56, BO = 2.4;
-const R = { tas: T_(["#c3b293", "#cfbfa2", "#b5a485", "#d8caaf", "#a99879"]), harc: T_(["#b3a386"])[0], ton: T_(["#c9b896", "#c2b08d", "#d0c0a1"]), zem: T_(["#a18f80", "#ac9a8b", "#958375", "#b4a496"]), ahs: T_(["#4a201a"])[0], ahsK: T_(["#35150f"])[0], ahsA: T_(["#5f2c22"])[0], tahta: T_(["#6e5943", "#63503b", "#78634c", "#584734", "#6a5743"]), kir: T_(["#7d6a54", "#6f5f4b"]), lev: T_(["#c9ad78"])[0], yes: T_(["#124024", "#1f5c37"]), hali: T_(["#8c7558"])[0], bord: T_(["#4f1428"])[0], hak: T_(["#b49d78"])[0], kahve: T_(["#5a3a2a"])[0] };
+const R = { tas: T_(["#bdb3a6", "#c9c0b4", "#aca295", "#d6cec3", "#9c9184"]), harc: T_(["#a89e92"])[0], ton: T_(["#cbc3bb", "#c1b8af", "#d6d0c9"]), zem: T_(["#a18f80", "#ac9a8b", "#958375", "#b4a496"]), ahs: T_(["#4a201a"])[0], ahsK: T_(["#35150f"])[0], ahsA: T_(["#5f2c22"])[0], tahta: T_(["#6e5943", "#63503b", "#78634c", "#584734", "#6a5743"]), kir: T_(["#7d6a54", "#6f5f4b"]), lev: T_(["#c9ad78"])[0], yes: T_(["#124024", "#1f5c37"]), hali: T_(["#8c7558"])[0], bord: T_(["#4f1428"])[0], hak: T_(["#b49d78"])[0], kahve: T_(["#5a3a2a"])[0] };
 const levT = () => { const [c, x] = tuval(800, 320); x.fillStyle = "#d9c08a"; x.fillRect(0, 0, 800, 320); x.strokeStyle = "#6d5330"; x.lineWidth = 8; x.beginPath(); x.roundRect(22, 22, 756, 276, 46); x.stroke(); x.fillStyle = "#3a2716"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "700 84px Georgia, 'DejaVu Serif', serif"; x.save(); x.translate(400, 162); x.scale(600 / x.measureText("Bayezid-i Bistami Hz.").width, 1); x.fillText("Bayezid-i Bistami Hz.", 0, 0); x.restore(); return c; };
 const malz = (cep) => soMalzeme("bzb", cep, 3801, (Y) => ({ bzbTas: kufekiM(doku(Y(kufekiT(3803, 3)), { tam: true })), bzbLevha: levhaM(levT(), cep, { roughness: 0.6 }), bzbAhsap: Mt({ roughness: 0.55 }), bzbTahta: Mt({ roughness: 0.85, side: 2 }), bzbBez: Mt({ roughness: 0.9, side: 2 }), bzbHali: Mt({ roughness: 0.95 }) }));
 
@@ -31,7 +31,7 @@ export function bayezidBistami(S) {
     serbest: (x, y) => { const [u, d] = ters(x, y); return (Math.abs(u) < 1.9 && d < 0.6 && d > -3) || (u < -1.7 && d < 2.8) || (ic(u, d) && (u > 5 || d < -6.2)) ? false : undefined; },
     dolu: [[Q(-2.9, 2.4), Q(-1.9, 2.4), Q(-1.9, -6.9), Q(-2.9, -6.9)]], alan: [], agac: [], sil: () => false, yuru: [...Q(12, 8), ...Q(17, 12)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - 6), e: 0.09, d: k ? 7.4 : 5.6 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - 6), e: 0.06, d: k ? 6.8 : 4.7 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(1.2, 5.6, 1.6), Wp(0.8, 4.6, 1.6)], bak: M(0, 1.05, -0.6), ad: "Bâyezîd-i Bistâmî makamı", yazi: "Burası Kırıkhan yakınındaki Darbısak Kalesi’nde, Bâyezîd-i Bistâmî adına ziyaret edilen bir makamdır; kaynağa göre kabri İran’daki Bistâm şehrindedir. Fotoğrafta mekân yıkık durumdadır ve sandukayı tahtadan geçici bir örtü korur; model o günkü hâlini gösterir. Mekânın yönü ve görünmeyen tarafları yaklaşıktır." },
     { yol: [Wp(0.8, 4.6, 1.6), Wp(0.1, 2.5, 1.5)], bak: M(0, 0.95, 0), ad: "Sanduka", yazi: "Oymalı ahşap sandukanın levhasında “Bayezid-i Bistami Hz.” yazılıdır. Asıl adı Tayfur’dur; “Sultânü’l-Ârifîn” diye anılır. Vefatı için 848 ve 875 yılları verilir. Sandukanın boyu fotoğrafta görünmediğinden yaklaşık çizildi. Burada bir Fâtiha okunur." }

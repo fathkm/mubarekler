@@ -16,7 +16,7 @@ export function akcakoca(S) {
   const dk = (a0, a1, b0, b1) => ccw([P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)]), daire = (a, b, q, n = 40) => Array.from({ length: n }, (_, i) => P(a + q * Math.cos((i / n) * P2), b + q * Math.sin((i / n) * P2)));
   const o = {
     P, ab, Q, Z, T: P, merkez: P(-5.5, 0), yari: 9, on: [-e[0], -e[1]], tepe: 11, vakit: "ogle", insanOto: 0, get icKat() { return kat; }, set icKat(k) { kat = k; },
-    bakis: { u: [-0.42 * e[0] - 0.91 * f[0], -0.42 * e[1] - 0.91 * f[1]], e: 0.23, d: 40 }, yuru: [...P(-29, 0.8), ...P(-19, 0.8)],
+    bakis: { u: [-0.42 * e[0] - 0.91 * f[0], -0.42 * e[1] - 0.91 * f[1]], e: 0.15, d: 35.5 }, yuru: [...P(-29, 0.8), ...P(-19, 0.8)],
     dolu: [ccw(cokgen(4, 0.8).map(([x, y]) => P(DIK[0] + x, DIK[1] + y)))], engeller: [], icMalzeme: () => akMalzeme(S.cep), alan: [["cim", daire(-5, 0, 19)], ["kaldirimZ", daire(0, 0, 8.4)]],
     agac: [["cinar", -6.2, 9.4, 0.62], ["cinar", -14.6, 13.6, 0.72], ["cinar", 3.4, 12.6, 0.55], ["cam", -23, 16.5, 1.0], ["cinar", -28.5, 15, 0.95], ["cinar", -35, 9.5, 0.9], ["cinar", -19.5, 20.5, 0.9], ["servi", 9.5, 23, 1.35], ["cam", 26, -13, 0.85], ["cinar", 20.5, 14.5, 0.62], ["cinar", 25, 5, 0.6], ["cinar", 13, 21, 0.7], ["cinar", -2.5, 23, 0.85]].map(([t, a, b, k]) => [t, ...P(a, b), k]),
     sil: (b) => { const [a, y] = ab(...b.m); return Math.hypot(a + 4, y) < 24; },

@@ -11,6 +11,7 @@ import { yuMalzeme, SC, TB, AL, KU, RV, MN, TER, KAT, CC, BAY, R, kar, PI2 } fro
 import { yuIc, yuCanli } from "./karaman-yunus-ic.js";
 import { yuCevre } from "./karaman-yunus-cevre.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const PI = Math.PI, UX = 0.903, UY = 0.429;
 export const PARK = 1.25, YK = 2.1; // üstteki park kotu, güneydeki alçak duvarın tepesi
@@ -126,6 +127,7 @@ export function karamanYunus(S) {
     for (const h of [9.6, 13.0]) { const a = Math.atan2(UY, UX) + PI * 0.75, d = [Math.cos(a), Math.sin(a)]; S.kutu("yuKara", [c[0] + d[0] * 1.17, c[1] + d[1] * 1.17], [-d[1], d[0]], y(h), 0.1, 0.06, 0.42, B); }
   }
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { yuTugla: [0.748, 0.867, 1.02] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Parktaki siyah demir ayaklı banklar, sararan ağaç ve çimin kenar taşı
     for (const [a, b] of [[-23.5, -10.6], [-19.5, -10.6], [-15.5, -10.6], [-27.6, -14]]) A.bank(K(a, b), [u[0], u[1]], { L: 1.9, ayak: "demir", c: "#5a3c28", sirt: [K(0, -1)[0] - K(0, 0)[0], K(0, -1)[1] - K(0, 0)[1]] });

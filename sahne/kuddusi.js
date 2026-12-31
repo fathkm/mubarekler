@@ -22,7 +22,7 @@ export function kuddusi(S) {
   const cv = CV.map(([a, d], i) => { const [b, e] = CV[(i + 4) % 5], p = yon(a), q = yon(b), D = p[0] * q[1] - p[1] * q[0]; return [(d * q[1] - e * p[1]) / D, (e * p[0] - d * q[0]) / D]; }); // i. köşe: i-1 ile i kenarının kesişimi
   const ic = (P, x, y, m = 0) => P.every((p, i) => { const q = P[(i + 1) % P.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); return ((q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0])) / l > m; });
   const o = {
-    merkez: [0, 0], yari: 5.6, on: yon(145), tepe: 9.2, vakit: "ogle", insanOto: 0, duz: [12, 27], yayDar: [-12, 12], bakis: { u: yon(139), e: 0.05, d: 19.5 }, hedefKay: [0, 0], get icKat() { return kat; }, T: (x, y) => [x, y],
+    merkez: [0, 0], yari: 5.6, on: yon(145), tepe: 9.2, vakit: "ogle", insanOto: 0, duz: [12, 27], yayDar: [-12, 12], bakis: { u: yon(139), e: 0.04, d: 16.5 }, hedefKay: [0, 0], get icKat() { return kat; }, T: (x, y) => [x, y],
     dolu: [ccw(sek(AP)), ccw(KUY), ccw(DUK)], alan: [["kaldirimZ", ccw([[-13, -11], [12.5, -11], [13, 12], [-13, 9]])]], engeller: [], sil: (b) => { const [x, y] = b.m; return Math.hypot(x + 22, y - 14) < 9 || Math.hypot(x + 10, y - 27) < 9 || Math.hypot(x, y) < 9; },
     agac: [["cam", 4.4, 13.4, 1.15, "karacam"], ["cam", 8.2, 15.2, 1.3, "karacam"], ["cam", 1.2, 16.4, 1.2, "karacam"], ["cam", 12.2, 13.2, 1.2, "karacam"], ["cam", -4.6, 17.4, 1.05, "ladin"], ["cam", -9, 15.6, 0.95, "ladin"], ["cam", -13.4, 11.6, 1.0, "ladin"], ["cam", -16.6, 6.8, 1.15, "karacam"], ["cinar", 15, 18, 1.0], ["cam", -31, 24, 1.1], ["cam", -27, 26, 0.95], ["cam", -36, 21, 1.15], ["cam", -13.5, 40, 1], ["cam", -17.5, 25.5, 0.9]],
     yuru: [...n.map((v) => v * 12), ...n.map((v) => v * 6)], icMalzeme: () => yasli(kbMalzeme(S.cep), YAS),

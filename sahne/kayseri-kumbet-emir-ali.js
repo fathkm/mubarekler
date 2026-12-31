@@ -21,7 +21,7 @@ export function emirAli(S) {
     merkez: C, yari: 5.6, on: K.n0, serbest, ic, P, T: P, icKat: g + ES, icMerkez: C, tepe: TEP, vakit: "ogle", dolu: [p, [P(-2.2, 5.6), P(2.2, 5.6), P(2.2, 4.2), P(-2.2, 4.2)]], engeller: [], yer: (x, y, h) => g + (h - g) * yum(16, 46, Math.hypot(x - C[0], y - C[1])),
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6, alan: [["toprak", [P(-22, 24), P(20, 24), P(20, -16), P(-22, -16)]], ["cim", [P(-22, 24), P(20, 24), P(20, -16), P(-22, -16)]], ["kaldirimZ", K.kare(W + 1.9, D + 2.5)], ["kaldirimZ", [P(-3, 6.6), P(-1, 6.6), P(-7.5, 21), P(-9.8, 21)]]],
     agac: [],
-    bakis: { u: K.n0.map((v, i) => v * Math.cos(0.42) - K.t0[i] * Math.sin(0.42)), e: 0.07, d: 17.5 }, yuru: [...P(-3, 15), ...P(0, 4)], icMalzeme: mal,
+    bakis: { u: K.n0.map((v, i) => v * Math.cos(0.42) + K.t0[i] * Math.sin(0.42)), e: 0.07, d: 17.5 }, yuru: [...P(-3, 15), ...P(0, 4)], icMalzeme: mal,
     icCanli: (k, sahne) => icCanli(o, S, k, sahne, mal, { icinde: (u, d) => Math.abs(u) < ICW && d > ICD[0] && d < 3.7 && (d < ICD[1] || Math.abs(u) < 0.45), isik: [[1.9, 0.6, 3.4], [-0.8, -2, 0.2]], dolgu: [["#f8f2e8", 0, 0.4, 2.8, 3.4, 10], ["#fff1da", 0, -2, 1.5, 1, 4], ["#f4eee4", 0, 1.8, 3.6, 1.5, 7]] })
   };
   seyrelt(S, o, 13);
@@ -111,6 +111,7 @@ export function emirAli(S) {
   }
   // Sağda uzun boylu yaşlı ağaçlar, solda parkın çam kümesi
   { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 511); agacKoy(S, [["cinar", P(9.4, 0.6), 1.45, "ihlamur"], ["cinar", P(10.6, -3.4), 1.5, "ihlamur"], ["cinar", P(12.6, 4.6), 1.35, "ihlamur"], ["cam", P(-15.6, -5), 0.5, "karacam"], ["cam", P(-17.4, -1.6), 0.45, "karacam"], ["cam", P(-18, -8.4), 0.55, "karacam"], ["cam", P(-14.6, -10.6), 0.5, "karacam"]]); }; }
+  { const b0 = { ...o.bakis }, k0 = o.hedefKay || [0, 0]; o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, b0, dik ? { d: 23 } : {}); }; o.bakisSec(); } // dar telefon ekranında yapının tamamı sığsın
   return o;
 }
 void THREE; void ag;

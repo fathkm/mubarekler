@@ -5,15 +5,16 @@ import { yaslandir } from "./kumbet-yas.js";
 import { eskit } from "./bursa-ortak.js";
 import { renk } from "./yapi.js";
 import { T_, D, orguMat, kabartDoku, benek, kursunCiz, eskimeMat } from "./hamza-bey-orgu.js";
+import { tonla } from "./bulut-c-cevre.js";
 
 export const MD = 3.04; // örgü resminin duvardaki boyu: sekiz sıra, 38 cm
 export const R = {
   tas: T_(["#918470", "#887c68", "#988b76", "#807461"]), koyu: T_(["#6b6253", "#60584a"]), acik: T_(["#a89b89", "#b3a694"]), kulah: T_(["#8a7e6d", "#807564", "#938775"]), kitabe: renk("#b9a58c"), derz: renk("#a79c8c"),
   ahsap: renk("#6b3c22"), demir: renk("#23211f"), beton: renk("#a09a90"), zemin: renk("#a5a09a"), kursun: renk("#98a0a6"), ak: renk("#d9d6cd"), yesil: renk("#3e8f86"), dere: renk("#4a4637"), toprak: renk("#8d7c5f")
 };
-const TS = ["#92856f", "#8e816c", "#968972", "#8b7e69", "#90816b", "#94876f"], KZ = ["#907b68", "#897562", "#95806c"], MLZ = ["#7b7166", "#8b7f71", "#6c645b", "#968a7b", "#857062"];
+const TS = ["#8f8577", "#7f7669", "#998e80", "#766d61", "#887d70", "#958b7c"], KZ = ["#8a7068", "#7d665f", "#8f776e"], MLZ = ["#7b7166", "#8b7f71", "#6c645b", "#968a7b", "#857062"];
 // Düzgün sıralı kesme taş: ton farkı az, derz ince ve açık, yer yer kızıl taş ve ak tuz lekesi
-function kesme(tohum, { K = 8, renkler = TS, kizil = 0.06, derz = "#a99e8f", w0 = 100, w1 = 210, tuz = 8, kaba = 0, dg = 3 } = {}) {
+function kesme(tohum, { K = 8, renkler = TS, kizil = 0.12, derz = "#aca496", w0 = 100, w1 = 210, tuz = 8, kaba = 0, dg = 3 } = {}) {
   const n = 1024, [c, x] = tuval(n), [h, y] = tuval(n), r = rasgele(tohum), P = n / K; x.fillStyle = derz; x.fillRect(0, 0, n, n); y.fillStyle = "#5a5a5a"; y.fillRect(0, 0, n, n);
   for (let j = 0; j < K; j++) { let X = r() * 90; const son = X + n; while (X < son - 6) { let W = w0 + r() * (w1 - w0); if (son - X - W < w0 * 0.7) W = son - X; const k = r() < kizil ? KZ[(r() * 3) | 0] : renkler[(r() * renkler.length) | 0], v = (178 + r() * 34) | 0, e = kaba * 5; for (const o of [0, -n]) for (const [z, f] of [[x, k], [y, `rgb(${v},${v},${v})`]]) { z.fillStyle = f; z.beginPath(); z.roundRect(X + o + dg / 2 + e * r(), j * P + dg / 2 + e * r(), W - dg - e, P - dg - e, 2 + kaba * 12); z.fill(); } X += W; } }
   for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${r() < 0.6 ? "52,44,36" : "196,184,166"},${r() * 0.16})`; x.beginPath(); x.ellipse(r() * n, r() * n, 1 + r() * 5, 1 + r() * 4, r() * 3, 0, 7); x.fill(); const v = r() < 0.6 ? 110 : 225; y.fillStyle = `rgba(${v},${v},${v},${r() * 0.2})`; y.beginPath(); y.arc(r() * n, r() * n, 1 + r() * 3, 0, 7); y.fill(); }
@@ -40,9 +41,9 @@ function su() { const n = 512, [c, x] = tuval(n), r = rasgele(1575); x.fillStyle
 let onbellek = null; unutulacak(() => (onbellek = null));
 export function mdMalzeme() {
   if (onbellek) return onbellek; const t = (c) => doku(c), tk = (c) => doku(c, { tekrar: false }), YS = { tane: 0.36, liken: 0.16, iz: 0.2, ton: [0.82, 0.825, 0.82], lk: [0.3, 0.285, 0.25] }, tas = (m, o = {}, y = {}) => yaslandir(isle(m, "tas", { uv: [MD, MD], guc: 0.45, kabart: 0.7, doy: 0.15, ...o }), { ...YS, ...y }), G = gecme(1573), BR = burma();
-  return (onbellek = {
+  return (onbellek = tonla({
     mdTas: tas(orguMat(D, kesme(1571), 2)), mdKoyu: tas(orguMat(D, kesme(1576, { K: 7, kizil: 0.18, kaba: 0.6, tuz: 22, dg: 5 }), 2.6)), mdMoloz: tas(orguMat(D, kesme(1577, { K: 11, renkler: MLZ, kizil: 0.2, kaba: 2, w0: 50, w1: 130, dg: 7, tuz: 4 }), 3)), mdKulah: tas(orguMat(D, kesme(1578, { K: 7, kizil: 0.04, derz: "#9a8f83", tuz: 8, w0: 120, w1: 230 }), 1.8), {}, { ton: [0.62, 0.635, 0.65], liken: 0.3 }),
     mdDuz: yaslandir(isle(D({ map: t(benek(1579, 0.2)), roughness: 0.95 }), "puruzlu", { uv: [1.5, 1.5], guc: 0.3, kabart: 0.4, doy: 0.1 }), { ...YS, ton: [0.82, 0.83, 0.83] }), mdGecme: yaslandir(D({ map: t(G[0]), normalMap: kabartDoku(G[1], 3.4), roughness: 0.95 }), { ...YS, liken: 0.2, ton: [0.84, 0.85, 0.85] }), mdBurma: D({ map: t(BR[0]), normalMap: kabartDoku(BR[1], 3), roughness: 0.95 }), mdKitabe: D({ map: tk(kitabe()), roughness: 0.9 }), mdLevha: D({ map: tk(levha()), roughness: 0.5 }), mdKapi: D({ map: tk(kapi()), roughness: 0.6 }),
     mdKursun: D({ map: t(kursunCiz(1580)), roughness: 0.5, metalness: 0.35 }), mdBoya: D({ map: t(benek(1581, 0.1)), roughness: 0.55 }), mdDemir: D({ roughness: 0.5, metalness: 0.45 }), mdCam: D({ color: "#15181a", roughness: 0.2 }), mdSu: D({ map: t(su()), roughness: 0.12, metalness: 0.05 }), mdEski: eskimeMat(1582), mdYap: D({ roughness: 0.95 })
-  });
+  }, ["mdTas", "mdKoyu", "mdMoloz", "mdKulah", "mdDuz", "mdGecme", "mdBurma"], [0.6, 0.62, 0.65]));
 }

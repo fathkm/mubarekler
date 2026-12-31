@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki otuz dört serbest fotoğraf (Francesco Bini, Dosseman; CC BY-SA 4.0) ve KÜRE Ansiklopedi. Ölçüler fotoğraf oranından kestirildi.
 // Kuzeyinde, külahı ve gövdesi yıkılmış Yarım Kümbet durur; o da kaidesiyle modellendi.
 import { rasgele } from "./dokular.js";
+import { renk } from "./yapi.js";
 import { kemerN } from "./bursa-ortak.js";
 import { profil, ag } from "./uc-kumbetler-orgu.js";
 import { kusakYol } from "./hudavend-hatun-oyma.js";
@@ -13,7 +14,7 @@ const A = { R: 4.1, AB: 4.24, AA: 4.85, BH: 0.46, KH: 2.6, N: 12, KOR: 7.55, KUL
 const LK = [[1.92, 0.48], [2.24, 0.47], [2.52, 0.42], [2.8, 0.34], [3.06, 0.25], [3.32, 0.16], [3.7, 0]], LP = [[2.28, 0.44], [2.64, 0.41], [2.98, 0.33], [3.32, 0.2], [3.74, 0]];
 
 export function ahlatHasan(S) {
-  const kay = S.t?.kay || [0, 0], C = [kay[0], kay[1]], r = rasgele(1275), cep = !!S.cep, R = RENK.hasan, YC = [C[0] - 3, C[1] + 25];
+  const kay = S.t?.kay || [0, 0], C = [kay[0], kay[1]], r = rasgele(1275), cep = !!S.cep, MAT = ([x, y, z]) => [x * 0.76, y * 0.93, z * 1.24], R = { ...RENK.hasan, tas: RENK.hasan.tas.map(MAT), kaide: RENK.hasan.kaide.map(MAT), kusak: RENK.hasan.kusak.map(MAT), oyma: MAT(RENK.hasan.oyma) }, YC = [C[0] - 3, C[1] + 25];
   // Haritadaki servis yolu kümbetin dibine giriyor: önünde kesilir
   for (const y of S.yollar) if (y.tur === "service") y.p = y.p.filter(([a, b]) => !(Math.abs(a) < 14 && Math.abs(b) < 40)); S.yollar = S.yollar.filter((y) => y.p.length > 1);
   const K = kumbet(S, { C, A, R, r, yk: S.ham(...C) }), Y2 = kumbet(S, { C: YC, A: B, R: { ...R, tas: RENK.timur.tas, kaide: RENK.timur.kaide }, r: rasgele(1276), yk: S.ham(...C) });
@@ -28,7 +29,7 @@ export function ahlatHasan(S) {
   const o = {
     merkez: C, yari: 7.5, on: [0, 1], serbest, T: P, P, W, get icKat() { return kat; }, icMerkez: C, tepe: A.KOR + A.KUL - K.H0, vakit: "sabah", duz: [36, 62], hedefKay: [0, 0], dolu: [Q(-A.AA, A.AA, -A.AA, MB.b1), QY], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 12 || Math.hypot(b.m[0] - YC[0], b.m[1] - YC[1]) < 12,
     alan: [["#a8904f", Array.from({ length: 40 }, (_, i) => { const f = (i / 40) * 2 * PI, k = 1 + 0.07 * Math.sin(3 * f) + 0.06 * Math.sin(7 * f + 1) + 0.03 * Math.sin(13 * f); return P(29 * k * Math.sin(f), 8 + 34 * k * Math.cos(f)); })]],
-    agac: [["cam", ...P(-19, 14), 0.5], ["cam", ...P(19, 9), 0.55], ["cinar", ...P(-23, 28), 0.8], ["cinar", ...P(-30, 6), 0.85]], bakis: { u: [Math.sin(0.5), Math.cos(0.5)], e: 0.06, d: 27 }, yuru: [...P(4, 15), ...P(0, 8)], icMalzeme: () => ahlatMalzeme(cep)
+    agac: [["cam", ...P(-19, 14), 0.5], ["cam", ...P(19, 9), 0.55], ["cinar", ...P(-23, 28), 0.8], ["cinar", ...P(-30, 6), 0.85]], bakis: { u: [Math.sin(0.24), Math.cos(0.24)], e: 0.035, d: 17 }, yuru: [...P(4, 15), ...P(0, 8)], icMalzeme: () => ahlatMalzeme(cep)
   };
   const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden
   o.ziyaret = () => [
@@ -44,7 +45,7 @@ export function ahlatHasan(S) {
   o.yap = () => { taban(); govde(); kusaklar(); K.kulah({ SR: A.SR, KOR: A.KOR, KUL: A.KUL, n: 16, en: 0.7, liken: 0.32, kab: [{ n: 18, t0: 0, t1: 0.985, q: 0.075, c: 0.86 }, { n: 18, t0: 0, t1: 0.66, q: 0.075, faz: 0.5, c: 0.86 }] }); yarim(); const u = (q, C) => (x, y) => Math.max(Math.abs(x - C[0]), Math.abs(y - C[1])) < q; eskit(S, { ic: u(6.6, C), dip: yk, L: [[g + 7.0, 0.7, 0.55], [g + 6.0, 0.8, 0.3], [g + K.HT, 0.6, 0.4]] }); eskit(S, { ic: u(6.6, YC), dip: Y2.yk, L: [[Y2.g + Y2.HT, 0.6, 0.45], [Y2.g + 0.95, 0.4, 0.3]] }); cevre(); };
 
   function taban() {
-    const mz = [K.mazgal(1, -0.2, -1.75), K.mazgal(2, 0, -1.75), K.mazgal(3, 0, -1.75)], kp = K.mezarKapi(1, 2.75, 0.4, 0.95); K.kaide({ 1: [mz[0].del, kp.del], 2: [mz[1].del], 3: [mz[2].del] }); mz.forEach((m) => K.mazgalYap(m, PN.gul)); K.mezarKapiYap(kp); mr = K.merdiven(MB); K.kusakN({ sr: SK.hasir, kapi: 0.5 });
+    const mz = [K.mazgal(1, -0.2, -1.75), K.mazgal(2, 0, -1.75), K.mazgal(3, 0, -1.75)], kp = K.mezarKapi(1, 2.75, 0.4, 0.95); K.kaide({ 1: [mz[0].del, kp.del], 2: [mz[1].del], 3: [mz[2].del] }); mz.forEach((m) => K.mazgalYap(m, PN.gul)); K.mezarKapiYap(kp); mr = K.merdiven(MB); { const L = (u, h, d = 0.03) => G(-u, MB.b1 + d, h), h0 = K.HT - 1.0, h1 = K.HT - 0.56; for (const [p, d, c] of [[0.02, 0.028, "#5d5236"], [0, 0.034, "#d9bd62"]]) S.b("atDuz").dort(L(0.4 - p, h0 - p, d), L(0.98 + p, h0 - p, d), L(0.98 + p, h1 + p, d), L(0.4 - p, h1 + p, d), [0, 0, 0.15, 0, 0.15, 0.1, 0, 0.1], renk(c)); } K.kusakN({ sr: SK.hasir, kapi: 0.5 });
     // kaidenin dibini dolanan basamak
     { const x = A.AA + 0.3; K.etek({ 0: [[-x, -uc - 0.05], [uc + 0.05, x]], 1: [[-x, -4.6], [-1.1, x]], 2: [[-x, x]], 3: [[-x, x]] }); }
     const x0 = A.AA - 0.2, x1 = A.AA + 1.9, y0 = 1.3, y1 = 4.4; K.duvarci(P(x0 + 0.2, y0), P(x1, y0), { H: 0.55, en: 0.34 }); K.duvarci(P(x1, y0 - 0.17), P(x1, y1 + 0.17), { H: 0.55, en: 0.34 }); K.duvarci(P(x1, y1), P(x0 + 0.2, y1), { H: 0.55, en: 0.34 });

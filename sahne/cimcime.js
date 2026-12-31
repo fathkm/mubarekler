@@ -12,7 +12,7 @@ import { PI, kar, der, kuzeyIsik, malzeme, oymaM, levhaM, yarim, yayF, yayN, nis
 import { sokakK } from "./cevre-k.js";
 
 const A = { R: 3.95, KAI: 0.95, SPR: 2.81, KW: 0.9, KH: 0.86, YUZ: 5.12, SAC: 5.72, RSAC: 4.32, TEP: 12.55, CER: 1.43, CH: 3.98, NW: 0.58, ND: -0.36, KAPI: [0.5, 1.88] };
-const R = { tas: T_(["#9d8f75", "#94866f", "#a3957b", "#9a8c72", "#908470", "#9f9075", "#968973", "#8d8270", "#a6997f"]), gri: T_(["#8d8575", "#948b7a", "#878071", "#989080"]), alt: T_(["#94897a", "#8a7f70", "#a09484", "#80766a"]), kulah: T_(["#a59a8b", "#b0a492", "#998f82", "#b4aa9b", "#a19687", "#b2a28f"]), koyu: T_(["#87817a", "#918a81"]), derz: renk("#c4bba8"), derzK: renk("#7d7567"), silme: T_(["#a89c84", "#b3a78f", "#9d917b", "#b8ad97"]), sari: renk("#a2916a"), kapi: renk("#8a4826") };
+const R = { tas: T_(["#8c8476", "#837b6e", "#928a7b", "#898173", "#7f786c", "#8e8576", "#857e71", "#7b7469", "#958d7f"]), gri: T_(["#7d7970", "#848076", "#77736b", "#88847a"]), alt: T_(["#94897a", "#8a7f70", "#a09484", "#80766a"]), kulah: T_(["#a09a92", "#aaa49b", "#948f88", "#afaaa2", "#9c968e", "#aca395"]), koyu: T_(["#87817a", "#918a81"]), derz: renk("#c4bba8"), derzK: renk("#7d7567"), silme: T_(["#a89c84", "#b3a78f", "#9d917b", "#b8ad97"]), sari: renk("#a2916a"), kapi: renk("#8a4826") };
 const YON = 21 + 14.45, ADIM = 28.9, az = (i) => -der(YON + ADIM * (i - 1)); // i. kör kemer, kapıdan batıya doğru
 const MK = [[2.36, 0.56], [2.74, 0.36], [2.99, 0.22], [3.36, 0]];
 

@@ -11,6 +11,7 @@ import { tzMalzeme, O, R } from "./tahir-zuhre-doku.js";
 import { tzIc, tzCanli } from "./tahir-zuhre-ic.js";
 import { tzCevre } from "./tahir-zuhre-cevre.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 export function tahirZuhre(S) {
   const kay = S.t?.kay || [0, 0], C0 = [3.1 - kay[0], -0.5 - kay[1]], e = [0.972, 0.236], n = [-0.236, 0.972], r = rasgele(1270), cep = !!S.cep;
@@ -139,6 +140,7 @@ export function tahirZuhre(S) {
 
   }
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { tzTugla: [0.9, 0.96, 1] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Parmaklığı saran kızıl yapraklı sarmaşık
     for (const [x, y, H] of [[9.1, 2.5, 1.9], [9.8, 3.2, 2.1], [10.5, 3.9, 2.0], [11.2, 4.6, 1.8]]) A.cali([x, y], { R: 0.62, H, n: 1250, b: 0.07, K: ["#a81f38", "#8a1a2e", "#c23348", "#74202c"].map(A.renk) });

@@ -23,7 +23,7 @@ const vzMalzeme = (cep) => bcMalzeme("vz", cep, 1560, { mermer: { koyu: 0.2, egi
 export function vucudizade(S) {
   const X = eksen(S, C0, AZ, [0.5, 1.6], 0), { P, ab, W: V, g, hat, Q } = X, cep = !!S.cep, bol = (a, b) => a > -6 && a < 7 && b > -8.5 && b < 9;
   const o = sahneO(S, X, {
-    yari: 5, tepe: 4, vakit: "ogle", icMalzeme: () => vzMalzeme(cep), icKat: g, merkez: P(0.75, 0.6), hedefKay: [0, 0], bakisAyar: { u: -0.12, e: 0.05, d: 5.6, dik: { s: -0.1, e: 0.05, d: 6.4 } }, yayDar: [-4, 5], yama: { m: P(0, 0), y: 26 },
+    yari: 5, tepe: 4, vakit: "ogle", icMalzeme: () => vzMalzeme(cep), icKat: g, merkez: P(0.75, 0.6), hedefKay: [0, 0], bakisAyar: { u: -0.12, e: 0.1, d: 3.3, dik: { s: -0.1, e: 0.1, d: 3.6 } }, yayDar: [-4, 5], yama: { m: P(0, 0), y: 26 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -6 - a, a - 7), Math.max(0, b - 6, -9 - b)), t = Math.min(1, d / 7), k = -0.4; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; return b > 2.1 && a > -5.5 && a < 6.5; },
     dolu: [[P(-2, -8), P(5.65, -8), P(5.1, 1.6), P(-3, 1.4)], [P(-2, -8), P(9, -8), P(9, -17), P(-2, -17)]], sil: (q) => { const [a, b] = ab(...q.m); return a > -3 && a < 11 && b < -4 && b > -17; },

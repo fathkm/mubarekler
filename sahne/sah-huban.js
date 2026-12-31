@@ -26,7 +26,7 @@ export function sahHuban(S) {
   const o = {
     merkez: C, yari: 5, on: n5, T: P, tepe: 9, vakit: "ogle", insanOto: 0, dolu: [sek(AP), dk(MK.u0, MK.u1, MK.d0, 0)], engeller: [], alan: [["kaldirimZ", dk(AV.u0, AV.u1, AV.d0, 0)], ["kaldirimZ", dk(-9, 20, 0, 9)]], yama: { m: C, y: 26 }, icMalzeme: shMalzeme,
     agac: [["cinar", ...P(-1.5, 6.6), 0.95], ["cinar", ...P(-9.5, 5.6), 0.9], ["cinar", ...P(1.6, -12.4), 0.95]],
-    yayDar: [-4, 2], bakis: { u: [Math.sin((163 * PI) / 180), Math.cos((163 * PI) / 180)], e: 0.2, d: 14 }, yuru: [...K0(0.12, 8.6), ...K0(0, 5.2)],
+    yayDar: [-4, 2], bakis: { u: [Math.sin((163 * PI) / 180), Math.cos((163 * PI) / 180)], e: 0.09, d: 14 }, yuru: [...K0(0.12, 8.6), ...K0(0, 5.2)],
     sil: (b) => { const [u, d] = ud(...b.m); return u > -9 && u < 21 && d > -17.5 && d < 3; },
     yer(x, y, h) { const [u, d] = ud(x, y), e = Math.hypot(Math.max(0, AV.u0 - u, u - AV.u1), Math.max(0, AV.d0 - d, d - 9)), k = yum(0, 12, e); return (g - 0.04) * (1 - k) + h * k - (uzak(x, y) < AP ? 0.3 : 0); }
   };

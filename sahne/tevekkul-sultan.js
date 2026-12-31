@@ -27,7 +27,7 @@ export function tevekkulSultan(S) {
   const X = eksen(S, [9.5, 1.2], AZ, [W / 2, W / 2], 0.3), { P, ab, W: V, g } = X, cep = !!S.cep, lr = (a, b, t) => a + (b - a) * t, OR = W / 2;
   const avlu = (a, b, p = 0) => a > DV[0] - p && a < DV[1] + p && b < DV[2] + p && b > -7.6 - p;
   const o = sahneO(S, X, {
-    yari: 6, tepe: 7.1, vakit: "sabah", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(OR, -OR), hedefKay: [0, 0], bakisAyar: { u: -0.56, e: -0.005, d: 18.5, dik: { s: -0.56, e: 0.02, d: 24 } }, yayDar: [-5, 5], yama: { m: P(OR, 1), y: 13 },
+    yari: 6, tepe: 7.1, vakit: "sabah", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(OR, -OR), hedefKay: [0, 0], bakisAyar: { u: -0.56, e: 0.01, d: 17.5, dik: { s: -0.56, e: 0.02, d: 24 } }, yayDar: [-5, 5], yama: { m: P(OR, 1), y: 13 },
     yer: (x, y, h) => { const [a, b] = ab(x, y); if (avlu(a, b, -1.5)) return g - 0.06; const q = Math.max(Math.hypot(a - 2, b + 1) - 19, 0) / 12, t = Math.min(1, q); return lr(g + YO - 0.02, h, t * t * (3 - 2 * t)); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.2 && a < W + 0.2 && b < 0.2 && b > -W - 0.2) { const ka = Math.abs(a - OR) < 1.7, kb = Math.abs(b + OR) < 1.7; return (a > KA + 0.2 && a < W - KA - 0.2 && b < -KA - 0.2 && b > -W + KA + 0.2) || ka || kb; } return avlu(a, b, 0.3) && !avlu(a, b, -1.7) ? false : undefined; },
     dolu: [], sil: (z) => { const m = z.m || [99, 99], [a, b] = ab(...m); return Math.hypot(...m) < 7 || (Math.abs(a - 3) < 12 && b < 3 && b > -34); }, alan: [], agac: [], yuru: [...P(-6, 9), ...P(9, 8)]

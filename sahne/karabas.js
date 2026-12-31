@@ -32,7 +32,7 @@ const zem = (a, b) => { if (b < 4.3) return 0; const t = Math.min(1, (b - 4.3) /
 export function karabas(S) {
   const X = eksen(S, C0, AZ, [11, 14], 0.35), { P, ab, W: V, g, hat, Q } = X, cep = !!S.cep, bol = (a, b) => a > -5 && a < 18 && b > -20.4 && b < 11;
   const o = sahneO(S, X, {
-    yari: 11, tepe: 6, vakit: "ogle", icMalzeme: () => kbdMalzeme(cep), icKat: g, merkez: P(5.6, 0), hedefKay: [0, 0], bakisAyar: { u: -0.5, e: 0.07, d: 14.5, dik: { s: -0.55, e: 0.08, d: 17 } }, yayDar: [-3, 3], yama: { m: P(6, -4), y: 28 },
+    yari: 11, tepe: 6, vakit: "ogle", icMalzeme: () => kbdMalzeme(cep), icKat: g, merkez: P(5.6, 0), hedefKay: [0, 0], bakisAyar: { u: -0.85, e: 0.05, d: 11.5, dik: { s: -0.55, e: 0.08, d: 17 } }, yayDar: [-3, 3], yama: { m: P(6, -4), y: 28 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -3.5 - a, a - 17.5), Math.max(0, -20 - b, b - 9.5)), t = Math.min(1, d / 10), k = g + zem(a, b) - (b < 4.2 && b > -20 && a > -3 && a < 17.4 ? 0.12 : 0.02) - (a > -3.6 && a < 1.2 && b > 4 && b < 7.4 ? 0.4 : 0); return k + (h - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.4 && a < L + 0.4 && b < 0.4 && b > -20) return false; return bol(a, b) ? true : undefined; }, dolu: [Q(0, L, CB, 0)], sil: (q) => { const [a, b] = ab(...q.m); return a > -2 && a < 18 && b < 1 && b > -21; },
     alan: [["toprak", Q(0.4, L - 0.4, -DE, -0.4)], ["cim", Q(-5, 18, 3.0, 11)]], agac: [["cinar", ...P(9.2, -3.6), 1.6], ["cinar", ...P(1.2, -4.0), 1.5, "ihlamur"], ["cinar", ...P(14.6, 3.7), 1.5, "ihlamur"], ["servi", ...P(12.6, -3.2), 1.2], ["cinar", ...P(5.2, -5), 1.5, "ihlamur"]], yuru: [...P(-1.5, 3), ...P(8, 1.6)]

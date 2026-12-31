@@ -5,6 +5,7 @@
 // Bilgi levhasının ince yazısı okunamadı, levha boş. Ayakkabılar çizilmedi.
 // Yerel eksen: kapı ile pencerenin ortası, duvar yüzü (0, 0); a sağa (batı), b bakana, h yukarı.
 import { cubuk } from "./hudayi.js";
+import { tonla } from "./bulut-c-cevre.js";
 import { kar, PI, aralikAc } from "./cimcime-ortak.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { D4 } from "./vezir-ortak.js";
@@ -27,7 +28,7 @@ export function geyikliBaba(S) {
   const kay = S.t?.kay || [-3.8, -9.2], X = eksen(S, [HAM[0] - kay[0], HAM[1] - kay[1]], AZ, [0, 5], 0.02), { P, ab, W: V, g, hat } = X, cep = !!S.cep;
   const ALAN = [-13, 24, -20, 12], bol = (a, b) => a > ALAN[0] && a < ALAN[1] && b > ALAN[2] && b < ALAN[3];
   const o = sahneO(S, X, {
-    yari: 9, tepe: 2.6, vakit: "sabah", icMalzeme: () => gbcMalzeme(cep), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.03, e: 0.06, d: 7.2, dik: { s: 0.02, e: 0.06, d: 7.6 } }, yayDar: [-8, 8], yama: { m: P(4, -3), y: 40 },
+    yari: 9, tepe: 2.6, vakit: "sabah", icMalzeme: () => tonla(tonla(gbcMalzeme(cep), ["gbcParke"], [0.74, 0.8, 0.92]), ["gbcDuvar"], [0.95, 1.01, 1.06]), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.03, e: 0.06, d: 7.2, dik: { s: 0.02, e: 0.06, d: 7.6 } }, yayDar: [-8, 8], yama: { m: P(4, -3), y: 40 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, ALAN[0] - a, a - ALAN[1]), Math.max(0, ALAN[2] - b, b - ALAN[3])), t = Math.min(1, d / 14), k = -0.3; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); return bol(a, b) ? b > 0.7 && !(a > 10.4 && a < 17 && b < 4) : undefined; }, dolu: [[P(A0, 0), P(A1, 0), P(A1, BD), P(A0, BD)], [P(10.8, 0), P(16.2, 0), P(16.2, 3), P(10.8, 3)]], sil: (q) => { const [a, b] = ab(...q.m); return a > A0 - 2 && a < A1 + 2 && b > BD - 2 && b < 5; }, alan: [], agac: [], yuru: [...P(0, 7), ...P(0, 2)]
   });

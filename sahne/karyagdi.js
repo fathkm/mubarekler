@@ -11,6 +11,7 @@ import { takim, dikis, kf } from "./tahir-zuhre-orgu.js";
 import { khMalzeme, A, R } from "./karyagdi-doku.js";
 import { khIc, khCanli } from "./karyagdi-ic.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const PI = Math.PI, T8 = Math.tan(PI / 8), kar = (c, k) => c.map((v) => v * k), s2 = A.AP * T8;
 export const PEN = { w: 0.95, h0: 1.26, h1: 2.66, W: 1.42 }, UST = { w: 0.62, h0: 4.0, y: 4.89, H: 0.31 }; // alt ve üst pencereler
@@ -174,6 +175,7 @@ export function karyagdi(S) {
   }
   const sl = o.sil; o.sil = (b) => { const e = sl(b); if (e && HAN(b)) (o.hanP ||= []).push(b); return e; }; if (S.t) o.hanP = [];
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { khDuz: [0.86, 1.05, 1.3] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Önündeki taş döşemenin derzlerinden çıkan ot, siyah demir banklar ve gür saksılar
     for (const [x, y] of [[9.0, -1.4], [9.8, 0.6], [10.6, -3.0], [9.4, 2.2], [10.2, -5.2], [11.2, 1.4], [8.8, -3.8], [11.0, -0.6]]) A.kilic([x, y], { H: 0.11, n: 12 }); for (const [x, y] of [[8.7, 4.6], [8.0, -8.2]]) A.bank([x, y], [-0.16, 0.99], { L: 1.7, ayak: "demir", c: "#1f2223", sirt: [-1, -0.16] }); A.dokuk([10, -1], 3, 120);

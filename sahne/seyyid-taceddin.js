@@ -9,6 +9,7 @@ import { araclar, sivri, yolN, kar, agacAc, eskit, oynak, PI } from "./ulas-baba
 import { syMalzeme, A, R, SU, SV, SW } from "./seyyid-taceddin-doku.js";
 import { syIc, syCanli } from "./seyyid-taceddin-ic.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const PASLI = [0.33, -0.35, 0.38, 0.84]; // batı penceresini üstten örten paslı sac: y0, y1, alt, üst
 const BD = 0.2; // yapı, dışındaki döşemeye göre bu kadar daha alçakta (fotoğraftan)
@@ -24,7 +25,7 @@ export function seyyidTaceddin(S) {
   const o = {
     A, C: [0, 0], g, P: Q, W, T: Q, geri, merkez: [0, 0], yari: 4.5, on: Q(-1, -0.6), tepe: A.TEP - BD, vakit: "ogle", insanOto: 0, hedefKay: [0, 0], dolu: [dk(-A.X, A.X, -A.Y, A.Y)], engeller: [], sil: (b) => Math.hypot(...b.m) < 4,
     yer: (X, Z, h) => { const [x, y] = geri(X, Z), d = Math.max(Math.abs(x) - PX, Math.abs(y) - PY); if (d < 0.32) return g - 1.5; const t = yum((d - 5.5) / 14); return g - 0.06 + (h - g + 0.06) * t; },
-    alan: [["zemin", dk(-9, 9, -9, 9)]], agac: [["cam", ...Q(-6.4, 6.4), 0.5], ["cam", ...Q(6.8, -6.6), 0.5], ["cam", ...Q(8.2, 2.0), 0.42], ["cinar", ...Q(9.5, -9.5), 0.6], ["cinar", ...Q(4.8, -11.6), 0.62], ["cinar", ...Q(-0.5, -13.4), 0.6]], bakis: { u: Q(-0.74, -0.72), e: 0.13, d: 12 }, yuru: [...Q(-6.6, -4.4), ...Q(-4.6, -3.2)], icMerkez: Q(0, 0), yayDar: [-8, 8], icMalzeme: () => syMalzeme(S.cep), icCanli: (K, sahne) => syCanli(bina(), S, K, sahne), get icKat() { return kat; }, set icKat(k) { kat = k; }
+    alan: [["zemin", dk(-9, 9, -9, 9)]], agac: [["cam", ...Q(-6.4, 6.4), 0.5], ["cam", ...Q(6.8, -6.6), 0.5], ["cam", ...Q(8.2, 2.0), 0.42], ["cinar", ...Q(9.5, -9.5), 0.6], ["cinar", ...Q(4.8, -11.6), 0.62], ["cinar", ...Q(-0.5, -13.4), 0.6]], bakis: { u: Q(-0.93, 0.37), e: 0.3, d: 10.5 }, yuru: [...Q(-6.6, -4.4), ...Q(-4.6, -3.2)], icMerkez: Q(0, 0), yayDar: [-8, 8], icMalzeme: () => syMalzeme(S.cep), icCanli: (K, sahne) => syCanli(bina(), S, K, sahne), get icKat() { return kat; }, set icKat(k) { kat = k; }
   };
   const bina = () => ({ geri, P: Q, C: [0, 0], g: gB, W: WB });
   o.serbest = (X, Z) => { const [x, y] = geri(X, Z); if (ic(x, y, A.X - A.D - 0.22, A.Y - A.D - 0.22)) { kat = gB + A.ZI; return !(y < 0.1 && x < 1.05); } if (x > 0 && x < A.X + 0.3 && Math.abs(y) < 0.26) { kat = gB + A.ZI; return true; } if (ic(x, y, A.X + 0.25, A.Y + 0.25)) return false; kat = g + kotu(x, y); if (ic(x, y, PX - 0.25, PY - 0.25)) return true; if (ic(x, y, PX + 0.6, PY + 0.6)) return x < -PX + 0.7 && y < -A.Y - 0.25 && y > -PY + 0.25; return undefined; };
@@ -35,8 +36,8 @@ export function seyyidTaceddin(S) {
     { yol: [WB(2.8, 0, 0.8), WB(1.5, 0.35, 0.92), WB(0.75, 0.95, 0.98)], bak: WB(-0.45, -0.75, 0.15), ad: "Huzurda", yazi: "Sanduka yeşil çuhayla kaplıdır; baş ucunda beyaz sarık durur. Burada sessizce Fâtiha okunur." },
     { yol: [WB(0.1, 1.12, 1.0), WB(-0.75, 1.0, 1.05)], bak: WB(1.2, -0.4, 0.7), ad: "Sade oda", yazi: "İçerisi beyaz sıvalı, küçük ve süssüzdür. Işık üç yandaki ahşap çerçeveli pencerelerden girer. Yapı 2007’de Vakıflar İdaresi’nce onarılmıştır." }
   ];
-  o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 14.8 : 12; }; // dar telefon ekranında yapının tamamı sığsın
-  o.insan = () => [[...Q(-5.3, 4.2), g, Q(-2, 0), "dua", "amca", 1]];
+  o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 14.8 : 10.5; }; // dar telefon ekranında yapının tamamı sığsın
+  o.insan = () => [[...Q(-0.8, -5.3), g, Q(0, -2), "dua", "amca", 1]];
   agacAc(S, o, 7);
   o.yap = () => { for (let k = 0; k < 4; k++) yuz(k); kapi(); sacak(); kubbe(); eskit(S, ["syTas"], { g: gB, cek: 0.5, ust: A.SAC, alt: 0.55, nem: 0.12, akinti: 0.12, leke: 0.07 }); eskit(S, ["syTugla"], { g: gB, cek: 0.35, ust: 1.6, akinti: 0.1 }); cukur(); cevre(); eskit(S, ["syTrav"], { g: g + AZ, cek: 0.3, ust: 0.8, alt: 0.4, nem: 0.14, akinti: 0.2, leke: 0.2 }); syIc(S, bina()); };
 
@@ -117,6 +118,7 @@ export function seyyidTaceddin(S) {
   }
   void profil;
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { syTrav: [0.977, 1.06, 1.197], syTas: [0.977, 1.06, 1.197] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Türbenin ardını kapatan gür ağaçlar, önde duvar üstünden taşan otlar
     for (const [x, y, H, R] of [[7.2, 8.4, 5.2, 2.0], [10.2, 5.4, 5.0, 1.9], [4.0, 10.4, 5.4, 2.1], [12.4, 1.8, 4.6, 1.7]]) A.fidan([x, y], { H, R, n: 3200, b: 0.12, K: YES.simsir }); for (const [x, y, R] of [[-1.6, -4.6, 0.45], [0.6, -5.4, 0.4], [-3.4, -4.0, 0.35], [2.6, -6.4, 0.5]]) A.cali([x, y], { R, H: R * 1.3, n: 320, b: 0.055, K: YES.acik });

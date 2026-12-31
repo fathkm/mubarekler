@@ -12,14 +12,13 @@ import { doku } from "./dokular.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, yolBosalt, plakaT, yaprakKume, dqYap, siraYap } from "./bulut-c-ortak.js";
-import { tasT } from "./ahi-emir-ahmed.js";
-import { turler } from "./bulut-c-cevre.js";
+import { turler, tasY, tonla } from "./bulut-c-cevre.js";
 
 const A = 3.436, TA = Math.tan(PI / 8), HB = 6.64, HE = 6.98, RE = 3.56, UC = 13.8, HP = -0.45, HZ = -1.3, KI = 3.02;
 const SR = [-0.42, 0.02, 0.52, 0.99, 1.46, 1.86, 2.22, 2.6, 2.96, 3.37, 3.8, 4.22, 4.58, 4.93, 5.25, 5.62, 5.96, 6.28, HB];
 const lr = (a, b, t) => a + (b - a) * t;
-const malzeme = (cep) => bcMalzeme("tk", cep, 584, { mermer: {}, ek: (Y) => { const P = (c, uv, g, k, o = {}) => isle(Mt({ map: doku(Y(c), { tam: true }), roughness: 0.95, ...o }), "puruzlu", { uv, guc: g, kabart: k, doy: 0.02, dik: false }); return {
-  tkDuz: P(tasT(585, 0), [1.3, 1.3], 0.35, 0.8), tkOyuk: P(tasT(586, 1), [1, 1], 0.6, 1.4), tkZem: P(plakaT(587, [[150, 146, 140], [140, 137, 131], [158, 153, 146]], { m: 1.6, sira: 0.1, en: [0.1, 0.2], derz: "#6c675f", oyn: 0.1 }), [1.6, 1.6], 0.5, 1.2), tkYap: Mt({ roughness: 0.9, side: 2 }), tkMet: Mt({ roughness: 0.5, metalness: 0.3 }) }; } });
+const malzeme = (cep) => tonla(bcMalzeme("tk", cep, 584, { mermer: {}, ek: (Y) => { const P = (c, uv, g, k, o = {}) => isle(Mt({ map: doku(Y(c), { tam: true }), roughness: 0.95, ...o }), "puruzlu", { uv, guc: g, kabart: k, doy: 0.02, dik: false }); return {
+  tkDuz: P(tasY(585, 0), [1.3, 1.3], 0.35, 0.8), tkOyuk: P(tasY(586, 1), [1, 1], 0.6, 1.4), tkZem: P(plakaT(587, [[150, 146, 140], [140, 137, 131], [158, 153, 146]], { m: 1.6, sira: 0.1, en: [0.1, 0.2], derz: "#6c675f", oyn: 0.1 }), [1.6, 1.6], 0.5, 1.2), tkYap: Mt({ roughness: 0.9, side: 2 }), tkMet: Mt({ roughness: 0.5, metalness: 0.3 }) }; } }), ["tkDuz", "tkOyuk", "tkHarc"], [0.58, 0.57, 0.58]);
 const TS = T_(["#746e68", "#7b746e", "#706964", "#817972", "#776f68", "#6d6761"]), KZ = T_(["#776d66", "#7c7268", "#726861"]), AC = T_(["#8d8378", "#94897d"]), KY = T_(["#5e544c", "#655a51"]), KU = T_(["#8a847d", "#938c85", "#827c76", "#9c958d", "#7a756f"]), OT = T_(["#5f7f3a", "#6c8c42", "#506f31"]);
 
 export function tanrivermisKumbeti(S) {

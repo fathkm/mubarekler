@@ -33,7 +33,7 @@ export function emirciSultan(S) {
     dolu: [[Q(0, 0), Q(0, -L), Q(L, -L), Q(L, 0)], [Q(L, E1), Q(L, DB), Q(U2, DB), Q(U2, E1)]], alan: [["cim", [[-6, 0.3], [32, 1.6], [32, 17], [-6, 17]].map((p) => Q(...p))], ["asfalt", YOL.map((p) => Q(...p))]],
     agac: [], sil: (b) => Math.hypot(b.m[0] + 28.1, b.m[1] - 4.2) < 4 || Math.hypot(b.m[0] + 12.2, b.m[1] - 5.8) < 4, yuru: [...Q(20, 15), ...Q(27, 15)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.yayDar = k ? [-3, 3] : [-4, 4]; o.bakis = { u: yonV(AZ + 4), e: 0.02, d: k ? 66 : 38 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.yayDar = k ? [-3, 3] : [-4, 4]; o.bakis = { u: yonV(AZ + 4), e: 0.02, d: k ? 60 : 32 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(17, 13, 1.5), Wp(13.5, 13.2, 1.5)], bak: M(9, 5.2, -4), ad: "Emirci Sultan Camii ve Türbesi", yazi: "Yapı topluluğu Yozgat’ın Osmanpaşa beldesindedir. Kaynağa göre Selçuklu devrinde burada zaviye kuran Şerefeddin İsmail, Emirci Sultan diye tanınmıştır; mezar kitabesindeki tarih Temmuz 1240’tır. Solda kademeli kasnaklı kubbeli yapı, sağda kiremit çatılı taş kanat görülür. Yalnız bu cephe fotoğraftan çizildi; öteki yüzler yaklaşıktır." },
     { yol: [Wp(13.5, 13.2, 1.5), Wp(8, 8, 1.6), Wp(6.6, 5, 1.65)], bak: M(6.57, 2, 0), ad: "Kapı", yazi: "Kaynağa göre mezarın üzerinde Selçuklu yazısıyla yazılmış Arapça bir kitabe durur. Türbenin hangi bölümde olduğu eldeki fotoğraftan anlaşılmıyor, içerisi de görünmüyor; bu yüzden mezar çizilmedi ve ziyaret kapıda biter. Burada bir Fâtiha okunur." }

@@ -30,7 +30,7 @@ export function abdurrahmanPalandoken(S) {
     agac: [["cam", ...P(-15, 3), 0.8], ["cam", ...P(-19, -5), 0.7], ["cam", ...P(33, -9), 0.7], ["cam", ...P(-9, -16), 0.65], ["cam", ...P(26, -15), 0.7], ["cam", ...P(-6, 32), 0.9], ["cam", ...P(8, 36), 1], ["cam", ...P(20, 34), 0.8], ["cam", ...P(-20, 27), 0.9], ["cam", ...P(33, 38), 1]],
     bakis: { u: [1, 0], e: 0.1, d: 20 }, yuru: [...P(8, -7), ...P(1.5, -2.6)]
   };
-  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 1.0 : 0.72; Object.assign(o.bakis, { u: [e0[0] * s - n0[0], e0[1] * s - n0[1]], e: dik ? 0.12 : 0.1, d: dik ? 38 : 20 }); }; o.bakisSec();
+  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 1.0 : 1.25; Object.assign(o.bakis, { u: [e0[0] * s - n0[0], e0[1] * s - n0[1]], e: dik ? 0.12 : 0.05, d: dik ? 38 : 18 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(14, -8.6, 2.0), W(12.2, -7.6, 1.8)], bak: W(3.4, 1.5, 2.6), ad: "Abdurrahman Gazi Türbesi", yazi: "Türbe Palandöken Dağı'nın eteğindedir. İri kesme taşlarla örülmüş uzun, alçak bir yapıdır. Metal kaplı çatısı duvarlardan geniş ahşap saçaklarla taşar." },
     { yol: [W(7.4, -4.6, 1.7), W(5.0, -3.1, 1.65)], bak: W(4.7, 0, 2.25), ad: "Duvardaki levha", yazi: "Levhaya göre türbeyi 1796 yılında Erzurum Valisi Yusuf Ziya Paşa'nın eşi Ayşe Hanım yaptırmıştır. Aynı levha, içerideki mezarın yerli taştan ve 4,85 metre boyunda olduğunu yazar." },

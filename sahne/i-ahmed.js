@@ -10,6 +10,7 @@ import { cali } from "./bursevi-hayrani-doku.js";
 import { iaMalzeme, DU, IC, FL, siv, ORTA, UST } from "./i-ahmed-doku.js";
 import { iaIc, iaCanli } from "./i-ahmed-ic.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const H = 13.0, RA = 15.0, RB = 7.8, RH = 8.6, OA = 18.8, OB = 10.6, KU = renk("#c4c9cc").map((t) => t * 1.35), SL = renk("#d3d2cc"), KY = renk("#8c8a84"), DM = renk("#20292a");
 // Pencere yerleri: orta sıra ve üst sıra, duvar başına
@@ -27,7 +28,7 @@ export function iAhmed(S) {
     sil: (b) => { const [a, q] = ab(...(b.m || [999, 999])); return /Ahme[dt].{0,12}Türbe/i.test(b.ad || "") || (a > -56 && a < 17 && q > -13 && q < 12) || (a > -55 && a < -8 && q > -54 && q < -16); },
     alan: [["tasZ", Q(-12, 27, -17, 20)], ["cim", Q(-9, 9, -19.5, -13.4)], ["cim", Q(20.5, 27, -19, -13)]],
     agac: [["cam", ...P(3, -16.4), 1.1], ["cinar", ...P(-7, 17.5), 1.15], ["cinar", ...P(3.5, 18.4), 1.0], ["servi", ...P(-5, -17), 1.0], ["cinar", ...P(-17, 14.5), 1.05]],
-    vakit: "sabah", yayDar: [-21, 4], bakis: { u: [0.27, 0.96], e: 0.16, d: 31 }, yuru: [...P(24, 2), ...P(12.4, 0)], engeller: [], icMalzeme: iaMalzeme, icCanli: (K, sahne) => iaCanli(o, S, K, sahne)
+    vakit: "sabah", yayDar: [-21, 4], bakis: { u: [0.27, 0.96], e: 0.12, d: 38 }, yuru: [...P(24, 2), ...P(12.4, 0)], engeller: [], icMalzeme: iaMalzeme, icCanli: (K, sahne) => iaCanli(o, S, K, sahne)
   };
   { const [x, y] = P(1, -0.62), l = Math.hypot(x, y); o.bakis.u = [x / l, y / l]; }
   o.ziyaret = () => [
@@ -114,6 +115,7 @@ export function iAhmed(S) {
     const T = blokY(Q(-23.8, -14.7, -14.7, -5.5), 9.0), m = P(-19.25, -10.1); T.forEach((a, i) => { const F = yuz(S, a, T[(i + 1) % 4], G); for (const x of [-2.6, 0, 2.6]) { F.pano("iaGolge", sekilN(siv(0.95, 5.6, 2.2, x)), 0.012); F.pano("iaPetek", sekilN(siv(0.95, 5.6, 2.2, x)), 0.03); F.serit("iaSil", siv(1.15, 5.5, 2.4, x), -0.1, 0.04, { r: SL }); } for (const x of [-2, 2]) { F.dik("iaGolge", x - 0.55, x + 0.55, 1.4, 3.3, 0.012); cer(F, x, 1.1, 1.4, 1.9, 0.14); for (let k = 1; k < 6; k++) F.kutu("demir", x - 0.55 + k * 0.183, 1.4, 0.04, 0.02, 1.9, 0.02, DM); } }); S.torna("iaMer", m, [[4.25, G + 9], [4.25, G + 9.9], [4.4, G + 9.95], [4.4, G + 10.1]], 12, B, 5); kubbeD(m, G + 10.1, 4.0, 3.1, 28); S.torna("iaYaldiz", m, [[0.3, G + 13.15], [0.08, G + 13.5], [0.18, G + 13.8], [0.06, G + 14.1], [0.12, G + 14.4], [0.01, G + 15]], 14);
   }
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { iaTas: [0.798, 0.848, 0.899], iaMer: [0.76, 0.808, 0.848], iaSil: [0.845, 0.889, 0.933] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Parktaki koni budanmış porsuklar, yelpaze palmiye ve duvar dibinde budanmış çalı sırası
     const { P } = o; for (const [a, b, R, H] of [[14.2, -16.6, 0.8, 2.9], [10.4, -17.4, 0.62, 2.1], [-1.5, -17.2, 0.95, 3.4]]) A.koni(P(a, b), { R, H, n: 1500, b: 0.07, govde: 0.35, K: YES.koyu });

@@ -8,8 +8,9 @@ import { amIc, amCanli, shIc, shCanli } from "./abdulmecid-ic.js";
 import { amCevre, YER, SE, HA } from "./abdulmecid-cevre.js";
 import { KURK, KUR as KUR0, DEM, kar, ters, cokgen, cerceve, boru, izgara, sove, kursunKubbe, kasa, cubuk, yuz, sekilN, cepheYap, ofset, renk, B } from "./barok-ortak.js";
 import { yasli } from "./bulut-c-yas.js";
+import { tonla } from "./bulut-c-cevre.js";
 
-const KUR = kar(KUR0, 2.0), KO = 0.42, AP = 5.78, H = 9.95, TAS = renk("#fbf5e8"), SIL = renk("#e4dac4"), ESK = renk("#a89c86"), { IA } = AB, R2 = Math.SQRT1_2;
+const KUR = kar(KUR0, 2.0), KO = 0.42, AP = 5.78, H = 9.95, TAS = renk("#e2d7c5"), SIL = renk("#cec3ae"), ESK = renk("#a89c86"), { IA } = AB, R2 = Math.SQRT1_2;
 // Dilimli, soğan uçlu basık kemerli üst pencere
 export const sogan = (x, w, y0, h) => { const r = w / 2, k = [[1, 0], [1, h - 0.42], [0.96, h - 0.28], [0.82, h - 0.17], [0.6, h - 0.13], [0.38, h - 0.12], [0.2, h - 0.07], [0, h + 0.03]]; return [...k.map(([a, b]) => [x + a * r, y0 + b]), ...k.slice(0, -1).reverse().map(([a, b]) => [x - a * r, y0 + b])]; };
 const uzak = (a, b) => Math.max(Math.abs(a), Math.abs(b), (Math.abs(a) + Math.abs(b)) * R2);
@@ -21,7 +22,7 @@ export function abdulmecid(S, odak) {
   const o = {
     C, merkez: C, yari: 8, on: u, P, T: P, ab, uzak, G, Z, u, v, kay, M, KO, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 15.5, vakit: "ogle", insanOto: 0, eskiMezar: true, yer: YER(Z, kay), duz: [60, 90],
     sil: (b) => { const x = b.m[0] + kay[0], y = b.m[1] + kay[1]; return /Yavuz Sultan Selim|Abdülmecid|Hafsa|Selim Cami/.test(b.ad || "") || [[0, 0, 7], [34.5, 29.8, 7], [22.2, 17.6, 7], [19.8, 2.2, 7], [31.1, 20.3, 3], [-28, 36, 34], [41.2, 42.8, 8]].some(([X, Y, r]) => Math.hypot(x - X, y - Y) < r); },
-    dolu: [D], alan: [], agac: [], yayDar: [-1, 1], bakis: { u: [0.121, 0.992], e: 0.1, d: 23 }, yuru: [...P(13, 2.5), ...P(AP + 1.2, 0)], engeller: [], icMalzeme: () => amMalzeme(S.cep, o.oda || "abd"), icCanli: (K, sahne) => (o.oda === "seh" ? shCanli : amCanli)(o, S, K, sahne)
+    dolu: [D], alan: [], agac: [], yayDar: [-1, 1], bakis: { u: [0.121, 0.992], e: 0.1, d: 23 }, yuru: [...P(13, 2.5), ...P(AP + 1.2, 0)], engeller: [], icMalzeme: () => tonla(amMalzeme(S.cep, o.oda || "abd"), ["amKum", "haTas"], [0.98, 1.03, 1.17]), icCanli: (K, sahne) => (o.oda === "seh" ? shCanli : amCanli)(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g), N = (x, y, h) => [...M(x, y), Z + h];
   o.W = W; o.N = N; amCevre.hazirla(S, o);
@@ -91,7 +92,7 @@ export const AM_ODAK = {
       { yol: [N(7.4, -1.6, 1.75), N(8.3, 2.2, 1.75)], bak: N(14, 2.2, 2.6), ad: "Saçak ve nişler", yazi: "Dört mermer sütunlu saçağın altında, kapının iki yanında birer mermer niş vardır. Yandaki türbede bu yerleri çini panolar kaplar. Ziyaret burada, kapının önünde biter." },
       { yol: [N(7.6, 7, 1.8), N(8.2, 9.4, 1.8)], bak: N(18, 12.5, 4.2), ad: "Yan yana iki türbe", yazi: "Kuzeydeki türbe torunlarınındır. İki yapı aynı yöne açılır ve birbirine çok benzer; ayrıldıkları yer kasnaklarıdır." }
     ] }; },
-  "servetseza-kadinefendi": (P, W, o) => { const { N } = o, c = o.M(31.1, 20.3); return { oda: "yok", icMalzeme: () => yasli(amMalzeme(o.cep, "yok"), { blMermer: { tane: 0.4, liken: 0.34, iz: 0.5, ton: [0.95, 0.95, 0.92], lk: [0.36, 0.36, 0.29] } }), merkez: c, icMerkez: undefined, icCanli: undefined, tepe: 6.4, yari: 4, T: (a, b) => [c[0] + a, c[1] + b], yayDar: [-1, 4], bakis: { u: [-0.2, -0.98], e: 0.14, d: 9.4 }, yuru: [c[0] - 0.8, c[1] - 7, c[0] - 0.9, c[1] - 4.4], insan: () => [[...N(34.9, 20.9, 0).slice(0, 2), o.Z, c, "dua", "hanim", 1]], ziyaret: () => [
+  "servetseza-kadinefendi": (P, W, o) => { const { N } = o, c = o.M(31.1, 20.3); return { oda: "yok", icMalzeme: () => yasli(tonla(amMalzeme(o.cep, "yok"), ["amKum", "haTas"], [0.98, 1.03, 1.17]), { blMermer: { tane: 0.4, liken: 0.34, iz: 0.5, ton: [0.95, 0.95, 0.92], lk: [0.36, 0.36, 0.29] } }), merkez: c, icMerkez: undefined, icCanli: undefined, tepe: 6.1, yari: 4, T: (a, b) => [c[0] + a, c[1] + b], yayDar: [-1, 4], bakis: { u: [-0.17, -0.985], e: 0.1, d: 10.4 }, yuru: [c[0] - 0.8, c[1] - 7, c[0] - 0.9, c[1] - 4.4], insan: () => [[...N(34.9, 20.9, 0).slice(0, 2), o.Z, c, "dua", "hanim", 1]], ziyaret: () => [
       { yol: [N(28, 11, 3), N(29.2, 13.1, 1.75), N(29.4, 13.9, 1.65)], bak: N(31.3, 20.3, 2.6), ad: "Servetseza Kadınefendi Türbesi", yazi: "Servetseza Kadınefendi, Sultan Abdülmecid'in başkadınıdır; 25 Eylül 1878'de vefat etti. Kabri, eşinin türbesinin hemen yanında, altı sütunlu açık bir türbedir." },
       { yol: [N(28.6, 14.6, 1.7), N(29.0, 15.4, 1.65)], bak: N(31.1, 20.3, 1.75), ad: "Açık türbe", yazi: "Sütunların altında kademeli kaidesiyle mermer bir lahit durur. Üstünü demir kaburgalardan yapılmış bir kafes örter; ziyaret çitin dışından yapılır." },
       { yol: [N(28.8, 14.6, 1.7), N(28.5, 14.3, 1.7)], bak: N(31.2, 28.6, 4.9), ad: "Eşinin türbesi", yazi: "Kuzeydeki taş türbe Sultan Abdülmecid'indir. Haziredeki türbelerin en son yapılanıdır." }

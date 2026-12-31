@@ -12,9 +12,8 @@ import { doku, tuval, rasgele } from "./dokular.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, yolBosalt, plakaT, yaprakKume, kabartmaM } from "./bulut-c-ortak.js";
-import { tasT } from "./ahi-emir-ahmed.js";
 import { B, C, E, F } from "./gundogdu-nakis.js";
-import { turler } from "./bulut-c-cevre.js";
+import { turler, tasY, tonla } from "./bulut-c-cevre.js";
 
 const Y0 = 3.25, HK = 2.2, HT = 4.02, TU = 1.65, A12 = 3.05, V1 = 1.17, VM = 2.362, HS = 4.55, UC = 8.72;
 const SR = [0, 0.3, 0.575, 0.9, 1.175, 1.45, 1.72, 1.975, 2.25, 2.535, 2.825, 3.1, 3.375, 3.675, HT], PR = [0.42, 0.59, 0.87, 1.172, 1.467, 1.705, 2.0, 2.305, 2.61, 2.917, 3.2, 3.5, 3.8, 4.1, 4.4];
@@ -24,13 +23,13 @@ export const kabT = (W, H, ciz, t, yum = 2, k = 1) => { const [m, x] = tuval(W, 
   for (let q = 0; q < yum; q++) { const y = new Float32Array(n); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { let s = 0; for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) s += h[((j + b + H) % H) * W + Math.min(W - 1, Math.max(0, i + a))]; y[j * W + i] = s / 9; } h = y; }
   const gu = k, [c, z] = tuval(W, H), [kb, w] = tuval(W, H), I = z.createImageData(W, H), K = w.createImageData(W, H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const q = j * W + i, d = h[((j + 3) % H) * W + i] - h[((j - 3 + H) % H) * W + i], e = h[j * W + Math.min(W - 1, i + 2)] - h[j * W + Math.max(0, i - 2)], v = (150 - 58 * gu + gu * (112 * h[q] + 50 * d + 16 * e)) * (0.93 + r() * 0.14); I.data[q * 4] = v * 1.01; I.data[q * 4 + 1] = v * 0.985; I.data[q * 4 + 2] = v * 0.94; I.data[q * 4 + 3] = 255; K.data[q * 4] = K.data[q * 4 + 1] = K.data[q * 4 + 2] = 40 + 200 * h[q]; K.data[q * 4 + 3] = 255; } z.putImageData(I, 0, 0); w.putImageData(K, 0, 0); return [c, kb]; };
 const izle = (D) => (x) => { x.beginPath(); for (const l of D.b) { let X = l[0], Y = l[1]; x.moveTo(X, Y); for (let i = 2; i < l.length; i += 2) x.lineTo((X += l[i]), (Y += l[i + 1])); x.closePath(); } x.fill("evenodd"); };
-const malzeme = (cep) => bcMalzeme("gnc", cep, 1344, { mermer: { koyu: 0.2 }, ek: (Y) => { const P = (c, uv, g, k, o = {}) => isle(Mt({ map: doku(Y(c), { tam: true }), roughness: 0.95, ...o }), "puruzlu", { uv, guc: g, kabart: k, doy: 0.02, dik: false }), N = (D, t) => kabartmaM(kabT(D.w, D.h, izle(D), t), cep, { roughness: 0.95 }); return {
-  gncDuz: P(tasT(1345, 0), [1.3, 1.3], 0.35, 0.8), gncOyuk: P(tasT(1346, 1), [1, 1], 0.7, 1.7), gncB: N(B, 1), gncC: N(C, 2), gncE: N(E, 3), gncF: N(F, 4),
+const malzeme = (cep) => tonla(bcMalzeme("gnc", cep, 1344, { mermer: { koyu: 0.2 }, ek: (Y) => { const P = (c, uv, g, k, o = {}) => isle(Mt({ map: doku(Y(c), { tam: true }), roughness: 0.95, ...o }), "puruzlu", { uv, guc: g, kabart: k, doy: 0.02, dik: false }), N = (D, t) => kabartmaM(kabT(D.w, D.h, izle(D), t), cep, { roughness: 0.95 }); return {
+  gncDuz: P(tasY(1345, 0), [1.3, 1.3], 0.35, 0.8), gncOyuk: P(tasY(1346, 1), [1, 1], 0.7, 1.7), gncB: N(B, 1), gncC: N(C, 2), gncE: N(E, 3), gncF: N(F, 4),
   gncZik: kabartmaM(kabT(128, 128, (x) => { x.lineWidth = 15; for (let i = -2; i < 6; i++) { x.beginPath(); x.moveTo(-4, i * 32 + 8); x.lineTo(34, i * 32 + 40); x.lineTo(64, i * 32 + 8); x.lineTo(94, i * 32 + 40); x.lineTo(132, i * 32 + 8); x.stroke(); } }, 5, 3, 0.62), cep, { roughness: 0.95 }),
   gncBal: kabartmaM(kabT(128, 128, (x) => { x.lineWidth = 9; for (let i = -3; i < 10; i++) { x.beginPath(); x.moveTo(-4, i * 21.33 + 62); x.lineTo(64, i * 21.33); x.lineTo(132, i * 21.33 + 62); x.stroke(); } }, 6, 3, 0.62), cep, { roughness: 0.95 }),
   gncHal: kabartmaM(kabT(128, 128, (x) => { x.lineWidth = 17; for (let i = -3; i < 7; i++) { x.beginPath(); x.moveTo(i * 32, 132); x.lineTo(i * 32 + 60, -4); x.stroke(); } }, 7, 3, 0.7), cep, { roughness: 0.95 }),
   gncZem: P(plakaT(1347, [[142, 136, 126], [130, 124, 114], [152, 146, 136], [122, 117, 108]], { m: 1.6, sira: 0.1, en: [0.09, 0.17], derz: "#6a6456", oyn: 0.12 }), [1.6, 1.6], 0.5, 1.2), gncYol: P(plakaT(1348, [[176, 168, 156], [166, 158, 146], [184, 177, 166]], { m: 3.2, sira: 0.4, en: [0.4, 0.9], derz: "#8a8274", oyn: 0.06 }), [3.2, 3.2], 0.35, 0.7),
-  gncKapi: Mt({ roughness: 0.55, metalness: 0.15 }), gncMet: Mt({ roughness: 0.5, metalness: 0.4 }), gncYap: Mt({ roughness: 0.9, side: 2 }) }; } });
+  gncKapi: Mt({ roughness: 0.55, metalness: 0.15 }), gncMet: Mt({ roughness: 0.5, metalness: 0.4 }), gncYap: Mt({ roughness: 0.9, side: 2 }) }; } }), ["gncDuz", "gncOyuk", "gncHarc"], [0.82, 0.8, 0.8]);
 const SRI = T_(["#9e855d", "#977e58", "#907756", "#9b7d54", "#8c785b", "#968361"]), KH = T_(["#8f785a", "#877052", "#967e5e"]), GR = T_(["#9a9081", "#a59b8b", "#8f8575"]), AK = T_(["#d2c7b6", "#c6bbaa", "#dad0c0"]), KUL = T_(["#a08a64", "#957f5c", "#aa946d", "#8b7757", "#9c8a6c"]), OT = T_(["#5f7440", "#6e8349", "#52663a", "#7f8c55"]);
 
 export function gundogduKumbeti(S) {

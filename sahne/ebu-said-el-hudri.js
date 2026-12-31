@@ -10,6 +10,7 @@ import { eksen, sahneO, bosalt, takimla, yaprakla, cimen, icinde } from "./sahab
 import { D4 } from "./vezir-ortak.js";
 import { arac } from "./bulut-b-ortak.js";
 import { seMalzeme, R } from "./ebu-said-el-hudri-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const PI2 = PI * 2, AZ = 4.5, C0 = [2.78, -3.46], HW = 2.61, KW = 0.83, A = 1.834, B = 3.954, Q0 = 0.471, GW = 1.714, H0 = 0.27, H1 = 0.962, H2 = 1.106, HP = 0.18, SB = 1.95; // yer; duvar üstü, kapı eni; kabrin köşesi, dönüklüğü, eni, etek, gövde ve kapak üstü, seki; batı duvarının yüzü
 const cq = Math.cos(Q0), sq = Math.sin(Q0), G = (s, t) => [A + s * cq + t * sq, B + s * sq - t * cq];
@@ -20,7 +21,7 @@ export function ebuSaidElHudri(S) {
   const X = eksen(S, C0, AZ, [8, 9], 0.02), { P: PP, ab, W, g, Q, hat } = X, cep = !!S.cep, K = KRY.map((p) => ab(X.C[0] + p[0] - C0[0], X.C[1] + p[1] - C0[1]));
   const hd = G(0.8, 0.6), kariye = (a, b) => icinde(K, a, b);
   const o = sahneO(S, X, {
-    yari: 6.5, tepe: 3.3, vakit: "ogle", icMalzeme: () => seMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.t[0] * hd[0] + X.n[0] * hd[1], X.t[1] * hd[0] + X.n[1] * hd[1]], bakisAyar: { u: -0.66, e: 0.05, d: 4.8, dik: { s: -0.3, e: 0.06, d: 5.4 } }, yayDar: [-1, 1], yama: { m: PP(0.5, 3), y: 14 },
+    yari: 6.5, tepe: 3.3, vakit: "ogle", icMalzeme: () => seMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.t[0] * hd[0] + X.n[0] * hd[1], X.t[1] * hd[0] + X.n[1] * hd[1]], bakisAyar: { u: -0.5, e: 0.02, d: 4, dik: { s: -0.3, e: 0.06, d: 5.4 } }, yayDar: [-1, 1], yama: { m: PP(0.5, 3), y: 14 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 5.8), Math.max(0, Math.abs(b - 3) - 4.6)), z = g - 0.05; return z + (h - z) * yum(0, 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (kariye(a, b)) return false; if (a > -5.2 && a < 5.6 && b > 0.2 && b < 6.3) return true; return a > -1.4 && a < 1.9 && b > 6 && b < 9.5 ? true : undefined; },
     dolu: [[G(-0.1, -0.1), G(GW + 0.1, -0.1), G(GW + 0.1, 4.2), G(-0.1, 4.2)].map((q) => PP(...q)), Q(-5.8, 6, -0.5, 0.05), Q(2.6, 6, 6.3, 6.95), Q(-5.8, -1.6, 6.3, 6.95), Q(-6, -5.4, 0, 6.9)], sil: (q) => { const [a, b] = ab(...q.m); return kariye(a, b) || (a > -5.5 && a < 6 && b > -1 && b < 7); }, alan: [], agac: [], yuru: [...PP(0.3, 5.2), ...PP(-1.4, 3)]
@@ -95,5 +96,9 @@ export function ebuSaidElHudri(S) {
     { const L = [[0.9, -20.8], [5.8, -20.8], [5.8, -18.2], [0.9, -18.2]].reverse(); duv(L.slice().reverse(), HK - 0.5, 9.1); sac(L.slice().reverse(), 9.1); dam(L.slice().reverse(), 9.25); const N = hat([2.0, -17.4], [6.2, -17.4]); kutu(kr, N, N.l / 2, 2, N.l, 4.6, -2, 0, R.tugla); kutu(dm, N, N.l / 2, 6.6, N.l, 0.45, -2, 0.2, R.kursun); kutu("seSivaA", N, N.l / 2, 6.2, N.l, 0.35, -2, 0.5, R.kiremit); }
     { const N = hat([-4.7, -20], [1.2, -20]), kemer = yay(4.4, 2.0, 3.6, 3.2, 20), cok = [[0, -1], [2.4, -1], ...kemer.filter((p) => p[0] < 6), [N.l, 6.0], [N.l, 8.6], [3.6, 8.0], [0, 6.95]]; for (const [F, ck2] of [[N, cok], [(u, h, z = 0) => N(N.l - u, h, -1.2 - z), cok.map(([u, h]) => [N.l - u, h]).reverse()]]) pano(kr, F, ck2, 0, R.tugla, u4); yanlar(kr, N, [[2.4, -1], ...kemer], -1.2, 0, R.tugla); yanlar(dm, N, [[N.l, 8.6], [3.6, 8.0], [0, 6.95], [0, -1]], -1.35, 0.12, R.kursun); } }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return (a > -8 && a < 15 && b > -6 && b < 11) || kariye(a, b) || (a > -5 && a < 16 && b > -26 && b < -0.5); }; aralikAc(S, o, bos); bosalt(S, o, [[-6.4, 6.5, -1, 9.6], [-5, 16, -26, 0]]); kabir(); duvarlar(); avlu(); kariyeCiz(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Avlu taşlarına dökülmüş yaprak, derzlerde ve duvar dibinde ot
+    A.dokuk([1.8, 0.6], 2.6, 190); for (const [x, y] of [[2.9, -2.4], [0.9, -2.5], [3.4, -0.6], [-0.7, 1.6], [2.5, -1.3]]) A.kilic([x, y], { H: 0.15, n: 14 });
+  });
 }

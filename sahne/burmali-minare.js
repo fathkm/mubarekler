@@ -40,7 +40,7 @@ export function burmaliMinare(S, odak) {
     dolu: [dk(-GA, GA, -GB, GB), dk(KB.a - 2.95, KB.a + 2.95, 12.2, KB.b + 2.95), dk(MN.a - 1.95, MN.a + 1.95, 12.4, MN.b + 1.95)], engeller: [], sil: (b) => /burmal/i.test(b.ad || "") || Math.hypot(b.m[0] - O[0], b.m[1] - O[1]) < 9 || Math.hypot(b.m[0] - K(KB.a, KB.b)[0], b.m[1] - K(KB.a, KB.b)[1]) < 4,
     alan: [["tasZ", dk(-22, 15.5, 12, 20.2)], ["tasZ", dk(-22, -GA, -17, 12.5)], ["tasZ", dk(GA, 13, -17, 12.5)], ["cim", dk(13, 19, -17, TR.b)]],
     agac: [["cam", 15.4, 3.4, 1.05], ["cam", 16.4, -4.5, 0.9], ["cinar", -17.5, -16.5, 0.95], ["cinar", -24, -2, 0.85], ["cinar", -23, -13, 0.8], ["cinar", 14.6, -12.5, 0.75], ["servi", 17.6, 9.2, 0.5], ["cinar", 4, -19.5, 0.7], ["cinar", -9, -20.5, 0.75]].map(([t, a, b, k]) => [t, ...K(a, b), k]),
-    bakis: { u: [K(-0.66, 0.75)[0] - K(0, 0)[0], K(-0.66, 0.75)[1] - K(0, 0)[1]], e: 0.03, d: 50 }, yuru: [...K(-1, 21), ...K(0, 13)], icMalzeme: () => bmMalzeme(cep), icCanli: (Z, sahne) => bmCanli(o, S, Z, sahne)
+    bakis: { u: [K(-0.66, 0.75)[0] - K(0, 0)[0], K(-0.66, 0.75)[1] - K(0, 0)[1]], e: 0.03, d: 47 }, yuru: [...K(-1, 21), ...K(0, 13)], icMalzeme: () => bmMalzeme(cep), icCanli: (Z, sahne) => bmCanli(o, S, Z, sahne)
   };
   o.ziyaret = () => [
     { yol: [w(-7, 25, 4), w(-1.2, 24.6, 1.75)], bak: w(-1.2, 12.5, 5.4), ad: "Burmalı Minare Camii", yazi: "Selçuklu sultanı II. Gıyâseddin Keyhusrev devrinde, 1237-1247 yılları arasında yapıldı. Kurucuları emir Ferruh bin Selçuk ile hazinedar olan kardeşi Yusuf'tur." },
@@ -168,6 +168,7 @@ export function burmaliMinare(S, odak) {
   if (odak) Object.assign(o, odak(o, S)); 
   // Cami duvarının dibindeki koyu ağaççıklar
   { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 602); caliKoy(S, [[K(-12.6, 12.4), 1.5], [K(-14.8, 11.6), 1.9], [K(-16.8, 10.4), 1.6]]); }; }
+  { const b0 = { ...o.bakis }, k0 = o.hedefKay || [0, 0]; o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, b0, dik ? { d: 34, e: 0.2 } : {}); o.hedefKay = dik ? [K(MN.a + 2, MN.b)[0] - K(0, 5)[0], K(MN.a + 2, MN.b)[1] - K(0, 5)[1]] : k0; }; o.bakisSec(); } // dar telefon ekranında yapının tamamı sığsın
   return o;
 }
 // Kümbetin kendi kaydı: aynı yapıya kümbetten başlayan ziyaret

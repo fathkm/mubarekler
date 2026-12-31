@@ -22,7 +22,7 @@ export function memUZin(Sh) {
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = uz(a, b); return q > 5.5 ? ham(x, y, h) : Math.hypot(a, b) < 0.01 ? g : g + Math.min(Zd(a, b), Zd(a, b + 1.2), Zd(a, b - 1.2)) - 0.35 * yum((5.5 - q) / 2); };
   const ics = (a, b) => a > A0 && a < A1 && b > SET(a) && b < ON(a);
   const o = sahneO(Sh, X, {
-    merkez: P(0, 0), yari: 3.6, tepe: 3.7, vakit: "ogle", icKat: g, icMalzeme: () => mnMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: 0.2, e: -0.05, d: 12.4, dik: { s: 0.2, e: 0, d: 13 } }, yayDar: [-5, 4], alttan: 1,
+    merkez: P(0, 0), yari: 3.6, tepe: 3.7, vakit: "ogle", icKat: g, icMalzeme: () => mnMalzeme(Sh.cep), hedefKay: [0, 0], bakisAyar: { u: 0.18, e: 0, d: 24.5, dik: { s: 0.12, e: 0, d: 25 } }, yayDar: [-5, 4], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < B + 0.4 && Math.abs(b) < B + 0.4) return false; if (a > A0 && a < A1 && (Math.abs(b - ON(a)) < 0.6 || Math.abs(b - SET(a)) < 0.35) && !(a > 1 && a < 2.7)) return false; return uz(a, b) < 1 ? true : undefined; },
     kamBos: (x, y) => { const [a, b] = ab(x, y); return b > 3.2 && b < 20 && a > A0 && a < A1 ? g + yer0(a, b) + 1.35 : undefined; },
     dolu: [X.pol([[-B, -B], [B, -B], [B, B], [-B, B]])], sil: (q) => { const [a, b] = ab(...q.m), [x, y] = q.m; return Math.hypot(a, b) < 13 || (x > -3 && x < 9.5 && y > -26 && y < 14); }, alan: [],
@@ -76,6 +76,6 @@ export function memUZin(Sh) {
   o.yap = () => { turbe(); set(); onDuvar(); bahce(); bosalt(Sh, o, [[A0 - 2, A1 + 2, -13, 21]]); };
   // Sarı ve kahverengi apartmanlar, türbenin önünü saran nar ve hatmi çalıları
   komsuRenk(Sh, (b) => { const l = Math.hypot(...b.m); return l > 12 && l < 90 && ((b.m[0] * 7 + b.m[1]) & 1 ? "#c9ad7c" : "#a8876a"); });
-  cevreEkle(Sh, o, (q) => { for (const [a, b, R, H, n] of [[3.0, 3.6, 0.8, 1.5, 850], [3.9, 4.9, 0.7, 1.2, 600], [-2.7, 3.8, 0.7, 1.0, 550], [-3.6, 4.8, 0.8, 1.3, 700], [-4.4, 2.2, 0.8, 1.6, 700], [4.8, 3.0, 0.8, 1.7, 750], [2.6, 6.2, 0.5, 0.7, 350]]) yesillik(Sh, P(a, b), g + Zd(a, b) - 0.05, { R, H, n, K: ["#54703a", "#678447", "#41592c", "#7d9656"] }, q); });
+  cevreEkle(Sh, o, (q) => { for (const [a, b, R, H, n] of [[3.0, 3.6, 0.8, 1.5, 850], [3.9, 4.9, 0.7, 1.2, 600], [-2.7, 3.8, 0.7, 1.0, 550], [-3.6, 4.8, 0.8, 1.3, 700], [-4.4, 2.2, 0.8, 1.6, 700], [4.8, 3.0, 0.8, 1.7, 750], [2.6, 6.2, 0.5, 0.7, 350], [3.6, 12.6, 1.0, 1.9, 1100], [-1.4, 12.0, 0.8, 1.3, 700], [-3.4, 12.8, 0.9, 1.6, 800], [5.6, 12.4, 0.8, 1.2, 600], [-0.2, 14.2, 0.6, 0.7, 350], [-2.4, 15.2, 0.7, 0.8, 400]]) yesillik(Sh, P(a, b), g + Zd(a, b) - 0.05, { R, H, n, K: ["#54703a", "#678447", "#41592c", "#7d9656"] }, q); });
   return o;
 }

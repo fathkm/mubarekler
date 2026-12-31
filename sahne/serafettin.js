@@ -16,13 +16,14 @@ import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN, sivri } from "./bulut-k-almasik.js";
 import { molozTakim, kemerP } from "./bulut-k-moloz.js";
+import { serafettinCami, camiMalzeme } from "./serafettin-cami.js";
 import { ciplak as ciplak30, direk as direk30, doseme as doseme30, otsuz as otsuz30 } from "./bulut-c-cevre.js";
 
 const AZ = 172, O0 = [3.98, -3.14], L = 7.69, HS = 3.95, HB = 4.98, HO = 8.4, HK = 9.5, HA = 14.42, CC = 2.33, RT = 2.56;
-const R = { tas: T_(["#b8a28b", "#c4af99", "#a8937d", "#cbb8a3", "#b19d88", "#9d8871"]), harc: T_(["#7d6b58"])[0], bey: T_(["#d5cdbd", "#cdc4b3", "#ddd6c8", "#d0c8ba"]), beyD: T_(["#c0b7a6"])[0], sil: T_(["#d8b9a6"])[0], yan: T_(["#8f6b59"])[0], dem: T_(["#26282a"])[0], kap: T_(["#a65a26", "#97501f"]), cam: T_(["#1c2022"])[0], lev: T_(["#33302c"])[0], alt: T_(["#a08a54"])[0], bet: T_(["#8d8a84", "#9a968f", "#827f79"]), yer: T_(["#a49b8d", "#afa698", "#988f82", "#bab1a3"]), ot: T_(["#5b7336", "#6b843e", "#4b612c"]) };
+const R = { tas: T_(["#b8a28b", "#c4af99", "#a8937d", "#cbb8a3", "#b19d88", "#9d8871"]), harc: T_(["#7d6b58"])[0], bey: T_(["#d5cdbd", "#cdc4b3", "#ddd6c8", "#d0c8ba"]), beyD: T_(["#c0b7a6"])[0], sil: T_(["#d8b9a6"])[0], yan: T_(["#8f6b59"])[0], dem: T_(["#26282a"])[0], kap: T_(["#55341f", "#4a2c1a"]), cam: T_(["#1c2022"])[0], lev: T_(["#33302c"])[0], alt: T_(["#a08a54"])[0], bet: T_(["#8d8a84", "#9a968f", "#827f79"]), yer: T_(["#a49b8d", "#afa698", "#988f82", "#bab1a3"]), ot: T_(["#5b7336", "#6b843e", "#4b612c"]) };
 // Tuğla örgü dokusu: 1,6 x 1,28 m'de bir yinelenir, on altı sıra
 const tugT = () => { const w = 1024, h = 819, [c, x] = tuval(w, h), r = rasgele(3407), K = ["#8f6450", "#9c705b", "#7f5644", "#a67b66", "#744c3c", "#956a55", "#ad8672"]; x.fillStyle = "#d2bfae"; x.fillRect(0, 0, w, h); const q = h / 16, b = w / 7; for (let j = 0; j < 16; j++) for (let i = -1; i < 8; i++) { const a = i * b + (j % 2) * b * 0.5, l = r(), k = K[(((i + 7) % 7) * 5 + j * 3 + ((j * j) % 7)) % K.length]; void l; x.fillStyle = k; x.fillRect(a + 4, j * q + 8, b - 8, q - 17); x.fillStyle = "rgba(60,35,25,.35)"; x.fillRect(a + 4, j * q + q - 13, b - 8, 5); x.fillStyle = "rgba(255,235,220,.22)"; x.fillRect(a + 4, j * q + 8, b - 8, 4); } for (let i = 0; i < 15000; i++) { x.fillStyle = r() < 0.5 ? "rgba(255,240,230,.13)" : "rgba(60,35,25,.12)"; x.fillRect(r() * w, r() * h, 2 + r() * 3, 2); } return c; };
-const malz = (cep) => soMalzeme("ser", cep, 3401, (Y) => ({ serTas: kufekiM(doku(Y(kufekiT(3403, 2)), { tam: true })), serOrgu: kufekiM(doku(Y(tugT()), { tam: true })), serDemir: Mt({ roughness: 0.55, metalness: 0.3 }), serAhsap: Mt({ roughness: 0.7 }), serOt: Mt({ roughness: 0.95, side: 2 }), serAltin: Mt({ roughness: 0.4, metalness: 0.7 }) }));
+const malz = (cep) => soMalzeme("ser", cep, 3401, (Y) => ({ ...camiMalzeme(Y), serSil: Mt({ roughness: 0.9 }), serKur: Mt({ roughness: 0.55, metalness: 0.25 }), serTas: kufekiM(doku(Y(kufekiT(3403, 2)), { tam: true })), serOrgu: kufekiM(doku(Y(tugT()), { tam: true })), serDemir: Mt({ roughness: 0.55, metalness: 0.3 }), serAhsap: Mt({ roughness: 0.7 }), serOt: Mt({ roughness: 0.95, side: 2 }), serAltin: Mt({ roughness: 0.4, metalness: 0.7 }) }));
 
 export function serafettin(S) {
   const cep = !!S.cep, r = rasgele(3405), g = S.ham(7, -9) + 0.05, M = cepheM(O0, AZ, g), Q = M.q, ters = M.ters, Wp = (u, d, h) => M(u, h, d), dikMi = () => globalThis.innerWidth < globalThis.innerHeight * 0.8, kis = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, orta = Q(-L / 2, -L / 2), dg = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], UV = [0, 0, 1, 0, 1, 1, 0, 1], BY = [1, 1, 1];
@@ -31,8 +32,8 @@ export function serafettin(S) {
     C: orta, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: orta, yari: 6, on: yonV(AZ - 30), tepe: 15, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yama: { m: orta, y: 30 }, yayDar: [-5, 3],
     yer: (x, y, h) => { const [u, d] = ters(x, y), e = Math.max(-L - 3 - u, u - 9, d - 12, -L - 1 - d, 0); return g - 0.04 + (h - g + 0.04) * kis(e / 8); },
     serbest: (x, y) => (yapi(...ters(x, y), 0.35) ? false : undefined),
-    dolu: [[Q(0, 0), Q(0, -L), Q(-L, -L), Q(-L, 0)]], alan: [["kaldirimZ", [Q(-3.4, 16), Q(-1, 16), Q(-1, 0), Q(-3.4, 0)]]],
-    agac: [["cam", ...Q(-11.5, 1.5), 1.1, "karacam"]], sil: (b) => Math.hypot(b.m[0] - orta[0], b.m[1] - orta[1]) < 4, yuru: [...Q(-2, 15), ...Q(9, 15)]
+    dolu: [[Q(0, 0), Q(0, -L), Q(-L, -L), Q(-L, 0)], [Q(-18.7, -8.4), Q(5.9, -8.4), Q(9.2, -21.1), Q(9.2, -44.2), Q(-22.4, -44.2), Q(-22.4, -28)]], alan: [["kaldirimZ", [Q(-3.4, 16), Q(-1, 16), Q(-1, 0), Q(-3.4, 0)]]],
+    agac: [["cam", ...Q(-11.5, 1.5), 1.1, "karacam"]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(b.m[0] - orta[0], b.m[1] - orta[1]) < 4 || (u > -20 && u < 8 && d > -45 && d < -9); }, yuru: [...Q(-2, 15), ...Q(9, 15)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - (k ? 28 : 30)), e: 0.04, d: k ? 34 : 26 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -41,7 +42,7 @@ export function serafettin(S) {
   ];
   o.insan = () => [];
   const T = takim(S, "ser", { r, L: R.tas, dz: R.harc }), { Y, pano, yanlar, sec } = T, { bx } = almasik(S, T, { tas: R.tas, tugla: R.tas, harc: R.harc }), X = molozTakim(S, T, { on: "ser" }), Z = mezarTakim(S, "ser", M, T, r);
-  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 0.15) || yol(u, d); }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 2.5) || (d > -6 && d < 34 && u > -10 && u < 30); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !bos(x, y)).map((q) => { const [u, e] = ters(q[0], q[1]); return u > -14 && u < 18 && e > -10 && e < 26 ? [q[0], q[1], q[2] * 0.4, ...q.slice(3)] : q; }); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); alt(); ust(); kulah(); cevre(); cevre30Yap(); };
+  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 0.15) || yol(u, d); }, agacsiz = (x, y) => { const [u, d] = ters(x, y); return yapi(u, d, 2.5) || (d > -6 && d < 34 && u > -10 && u < 30); }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); if (d.cimen) d.cimen = d.cimen.filter(([x, y]) => !bos(x, y)).map((q) => { const [u, e] = ters(q[0], q[1]); return u > -14 && u < 18 && e > -10 && e < 26 ? [q[0], q[1], q[2] * 0.4, ...q.slice(3)] : q; }); return d; }; } ayikla(S, o, (x, y) => !agacsiz(x, y)); alt(); ust(); kulah(); cevre(); serafettinCami(S, T, M, { cep, Q, g }); cevre30Yap(); };
   function cevre30Yap() { // 30. tur: fotoğraftaki çevre
     const K30 = { ...o, P: Q, ab: ters, g }, kahve = T_(["#4f453c", "#5c5147", "#43392f"]);
     const ic = (u, d) => u > -0.9 && (u - 2.3) * 8.8 + (d - 6.2) * 4.6 < 0 && d > -3;

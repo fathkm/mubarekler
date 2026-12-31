@@ -72,7 +72,7 @@ export function halimeHatun(S) {
   const o = {
     merkez: C, yari: 5, on: n0, serbest, get icKat() { return G + sonKat; }, tepe: HL.KAIDE + 13.5, icMerkez: C, C, G, Z0, P, T: P, icOl, TD, TU, KX, K0, K1, dolu: [dik(-HL.KB, HL.KB, -HL.KB, HL.KB), dik(-TU, TU, 3.7, TD), dik(KX, -3.7, K0 - 0.35, K1 + 0.35)], yer, yama: { m: P(-1, 2), y: 15 },
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 9 || Math.hypot(b.m[0] - 23, b.m[1] + 37) < 16 || /Halime/i.test(b.ad || ""), alan: [["toprak", [[-13, -6], [-13, 8], [-6, 15], [6, 15], [13, 8], [13, -6], [6, -12], [-6, -12]].map((q) => P(...q))]],
-    agac: [], vakit: "sabah", bakis: { u: yon(64 * DR), e: 0.1, d: 25 }, yuru: [...P(1.2, 15), ...C], engeller: [], icMalzeme: hlMalzeme, icCanli: (K, sahne) => hlCanli(o, S, K, sahne)
+    agac: [], vakit: "sabah", bakis: { u: yon(98 * DR), e: 0.1, d: 24 }, yuru: [...P(1.2, 15), ...C], engeller: [], icMalzeme: hlMalzeme, icCanli: (K, sahne) => hlCanli(o, S, K, sahne)
   };
   const WG = (u, d, h) => [...P(u, d), G + h], Wz = (u, d, k) => { const p = P(u, d); return [...p, S.h(...p) + k]; };
   o.ziyaret = () => [

@@ -14,6 +14,7 @@ import { PI, kar, yayN, profil, aralikAc } from "./cimcime-ortak.js";
 import { renk } from "./yapi.js";
 import { kaMalzeme, R } from "./karaca-ahmed-doku.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], L = 11.75, DR = 15.6, HI = 2.86, HK = 3.93, HC = 4.68, SEB = 4.56; // HI kemer başlangıcı, HK saçak silmesinin altı, HC oluğun altı, SEB sebilin ortası
 export function karacaAhmed(S) {
@@ -112,6 +113,7 @@ export function karacaAhmed(S) {
   function calik(p, z, q, H, sari) { const n = cep ? 7 : 20, yp = sari ? ["#6f8a3a", "#b5a53e", "#56743a", "#40592c"] : ["#3d5a38", "#4b6a40", "#5a7a4a", "#36502f"], Yo = S.b("kcaOt"); for (let i = 0; i < n; i++) { const a = r() * 6.283, e = q * Math.sqrt(r()) , u = [p[0] + Math.cos(a) * e * 0.5, p[1] + Math.sin(a) * e * 0.5, z], v = [p[0] + Math.cos(a) * e * 1.2, p[1] + Math.sin(a) * e * 1.2, z + H * (0.55 + r() * 0.45) * (1 - (0.35 * e) / q)]; cubuk(S, "kcaBoya", u, v, 0.006, R.toprak, 3); const m = cep ? 26 : 66; for (let j = 0; j < m; j++) { const f = 0.12 + 0.9 * Math.sqrt(j / m), b = r() * 6.283, s = 0.05 * (1.15 - 0.5 * f) * (sari ? 1.6 : 2.2), l = 0.022 + r() * 0.022, c = kar(renk(yp[Math.min(3, (r() * (f > 0.6 ? 2.4 : 4)) | 0)]), 0.62 + 0.45 * f + r() * 0.2), o1 = [u[0] + (v[0] - u[0]) * f + Math.cos(b) * s * (0.4 + r()), u[1] + (v[1] - u[1]) * f + Math.sin(b) * s * (0.4 + r()), u[2] + (v[2] - u[2]) * f + (r() - 0.5) * 0.05], C = Math.cos(b), E = Math.sin(b), k = (r() - 0.2) * l; Yo.dort([o1[0] - E * l * 0.4, o1[1] + C * l * 0.4, o1[2]], [o1[0] + C * l, o1[1] + E * l, o1[2] + k], [o1[0] + E * l * 0.4, o1[1] - C * l * 0.4, o1[2]], [o1[0] - C * l, o1[1] - E * l, o1[2] - k], [0, 0, 1, 0, 1, 1, 0, 1], c); } } }
   o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > -8 && a < L + 8 && b > -9 && b < 20; }; aralikAc(S, o, ic); ayikla(S, o, (x, y) => !ic(x, y)); duvarlar(); sacak(); cevre(); };
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { kcaSiva: [1, 1.28, 1.15] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     const { P } = o, q = [P(-6, 1.84), P(L + 6, 1.84), P(L + 6, 8.6), P(-6, 8.6)]; A.yama("Toprak", q, { c: A.renk("#5c5d60"), ust: 0.012 }); // koyu, şeritsiz asfalt
     S.torna("cvoDemir", P(6.1, 4.3), [[0.33, S.h(...P(6.1, 4.3)) + 0.02], [0.33, S.h(...P(6.1, 4.3)) + 0.03], [0.001, S.h(...P(6.1, 4.3)) + 0.031]], 20, A.renk("#5a5048"));

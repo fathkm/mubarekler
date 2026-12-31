@@ -1,5 +1,6 @@
 // Türbenin çevresi (30. tur): sokaktaki komşu yapı, dikili araç, direk, ağaç türü ve yapraksız ağaç. Yalnız fotoğrafta görülen çevre için kullanılır.
 import { kar } from "./cimcime-ortak.js";
+import { tuval, rasgele } from "./dokular.js";
 
 const alan2 = (p) => p.reduce((s, q, i) => { const n = p[(i + 1) % p.length]; return s + q[0] * n[1] - n[0] * q[1]; }, 0);
 // Serpiştirme bitince: agac [[tür, a, b, boy]], araba [[a, b, [da, db]]], lamba [[a, b]]; sil(a, b): rastgele ağaç, araç ve lambanın durmayacağı yer. Türler: cinar ihlamur gurgen mese cam karacam kizilcam ladin kavak servi zeytin
@@ -71,3 +72,13 @@ export function cali(S, o, ad, a, b, h0, [ra, rb, H], renk, r, n = 1500) {
   const Y = S.b(ad), N = S.cep ? Math.round(n * 0.3) : n, V = (x, y, h) => [...o.P(x, y).slice(0, 2), o.g + h];
   for (let i = 0; i < N; i++) { const f = r() * 6.2832, y = r(), q = Math.sqrt(Math.max(0.05, 1 - (y * 1.9 - 0.9) ** 2)) * (0.62 + 0.38 * Math.sqrt(r())) * (1 + 0.14 * Math.sin(f * 3 + a)), x = a + Math.cos(f) * ra * q, z = b + Math.sin(f) * rb * q, h = h0 + y * H, t = r() * 6.28, l = 0.028 + r() * 0.032, y1 = 0.35 + r() * 0.65, e = r() * 6.28, c = Math.cos(t) * l, s = Math.sin(t) * l, m = Math.cos(e) * l * 0.7, k = renk[(r() * renk.length) | 0]; Y.dort(V(x - c, z - s, h - l * 0.5 * y1), V(x - s * 0.5, z + c * 0.5 + m, h - l * y1), V(x + c, z + s, h + l * 0.5 * y1), V(x + s * 0.5, z - c * 0.5 + m, h + l * y1), [0, 0, 1, 0, 1, 1, 0, 1], k.map((v) => v * (0.55 + 0.5 * y + r() * 0.25))); }
 }
+
+// Kesme taşın yüzü (31. tur): bulut gibi iri leke yerine ince tane, gözenek, tarak izi ve silik akıntı. Renk taştan gelir, doku yalnız ton verir
+export const tasY = (t, oyuk) => { const n = 1024, [c, x] = tuval(n), r = rasgele(t); x.fillStyle = "#dedad3"; x.fillRect(0, 0, n, n);
+  for (let i = 0; i < 90; i++) { const a = r() * n, b = r() * n, s = 60 + r() * 130, g = x.createRadialGradient(a, b, 0, a, b, s); g.addColorStop(0, i % 2 ? "rgba(110,100,88,.07)" : "rgba(255,252,246,.09)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(a - s, b - s, 2 * s, 2 * s); }
+  for (let i = 0; i < 26000; i++) { x.fillStyle = r() < 0.55 ? `rgba(66,58,50,${r() * 0.2})` : `rgba(255,252,246,${r() * 0.22})`; x.fillRect(r() * n, r() * n, 1 + r() * 2.5, 1 + r() * 2); }
+  for (let i = 0; i < 700; i++) { x.fillStyle = `rgba(70,62,54,${0.03 + r() * 0.06})`; x.fillRect(r() * n, r() * n, 1 + r() * 2, 14 + r() * 60); }
+  if (oyuk) for (let i = 0; i < 5200; i++) { const s = 0.7 + r() ** 4 * 3.6; x.fillStyle = i % 4 ? `rgba(48,42,36,${0.15 + r() * 0.35})` : `rgba(255,250,240,${0.12 + r() * 0.25})`; x.beginPath(); x.ellipse(r() * n, r() * n, s * (1 + r()), s * 0.7, r() * 3, 0, 7); x.fill(); }
+  return c; };
+// Malzemelere ölçülen renk katsayısı (doğrusal): fotoğraf / çizim
+export const tonla = (M, adlar, [a, b, c]) => { for (const k of adlar) { const m = M[k]; if (m && !m.userData.ton31) { m.userData.ton31 = 1; m.color.setRGB(m.color.r * a, m.color.g * b, m.color.b * c); } } return M; };

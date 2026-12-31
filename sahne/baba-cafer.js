@@ -13,6 +13,7 @@ import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { IC, bcfCanli, icKur } from "./baba-cafer-ic.js";
 import { bcfMalzeme, R } from "./baba-cafer-doku.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const AZ = 256.6, C0 = [-5.6, -11.0], UL = -5.11, UR = 3.9, DA = -8.2, HS = 14.85, HZ = 9.45, KP = { w: 0.39, a: 0.22, b: 1.915 }; // sol ve sağ uç, arka, saçak, örgünün değiştiği yer, kapı açıklığı
 const HAN = [[-4.7, -14.8], [2.5, -45], [18.9, -41.1], [12.7, -15.2], [2.6, -13.1]], HH = 18.6;
@@ -68,6 +69,7 @@ export function babaCafer(S) {
   function cevre() { zemin("bcfYerT", (a, d, h) => V(a, d, h), -12, 22, -0.05, 9.5, () => -0.01, 2.6, R.yer[0], 1.8); zemin("bcfYerT", (a, d, h) => V(a, d, h), -12, UL, -9.6, -0.05, () => -0.01, 2.6, R.yer[0], 1.8); }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -11 && a < 36 && b > -18 && b < 9; }; aralikAc(S, o, bos); bosalt(S, o, [[-11, 34, -17.5, 9]]); agacEkle(S, [["cinar", ...PP(-9.5, -7.5), 0.8]]); onYuz(); govde(); han(); cevre(); icKur(S, o, T, { V, kapi: KP }); void serit; };
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { bcfTas: [0.883, 0.959, 1.092], bcfDuzTas: [0.883, 0.959, 1.092], bcfHarc: [0.883, 0.959, 1.092], bcfAsin: [0.883, 0.959, 1.092] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Kapı önünde gri taş plaka, sararmış ağaç, ızgara ve duvar dibinde ot
     A.serit("Plaka", [-3.9, -3], [-3.9, -19], 5.0, { ust: 0.03, c: [0.62, 0.62, 0.62] }); A.fidan([-2.2, 5.2], { H: 7, R: 2.3, n: 3000, b: 0.15, K: ["#9c8a35", "#87823a", "#6f7a36", "#ab9440"].map(A.renk) });

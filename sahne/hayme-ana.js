@@ -37,7 +37,7 @@ export function haymeAna(S) {
     serbest: (x, y) => { const [u, d] = ters(x, y); if (icte(u, d) || (Math.abs(u) < 1.9 && d > -1 && d < 3.4)) return Math.abs(u) < 0.7 && d > 0.6 && d < 3.6; if (Math.hypot(u - 4.07, d - 2.3) < 0.4) return false; return Math.abs(u) < 6.3 && d > KD - 5.6; },
     dolu: [K8.map(([u, d]) => Q(u, d)), [Q(-1.6, 0), Q(1.6, 0), Q(1.6, 2.5), Q(-1.6, 2.5)]], alan: [[-12, -5.2, -13, 9], [5.2, 12, -13, 9], [-5.2, -2.3, 3.5, 9], [2.3, 5.2, 3.5, 9], [-5.2, 5.2, -13, KD - 5.1]].map(([a, b, c, e]) => ["cim", [Q(a, c), Q(b, c), Q(b, e), Q(a, e)]]), agac: [["cam", ...Q(-5.6, 0.6), 0.62], ["cam", ...Q(-9.5, -7), 0.85], ["cam", ...Q(10, -2.6), 0.6], ["cinar", ...Q(-8.8, -1.5), 0.6], ["cinar", ...Q(6.5, -14), 0.7]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u, d - KD) < 4; }, yuru: [...Q(0.4, 9), ...Q(0, 4)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - (k ? 14 : 18)), e: k ? 0.05 : 0.03, d: k ? 18.5 : 13.6 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - (k ? 6 : 6)), e: k ? 0.05 : 0.03, d: k ? 18.5 : 14 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(4.6, 9.4, YH + 1.7), Wp(3.4, 7.2, YH + 1.7)], bak: M(0.2, 2.9, -1), ad: "Hayme Ana Türbesi", yazi: "Kaynağa göre Hayme Ana, Ertuğrul Gazi’nin annesidir. Sekiz kenarlı bu türbeyi 1892’de Sultan II. Abdülhamid yaptırdı. Kapı ve sağ ön yüz fotoğraftan ölçüldü; arka yüzler ve çatının üstü yaklaşıktır." },
     { yol: [Wp(1.6, 5.6, YH + 1.65), Wp(0.5, 4.5, YH + 1.65)], bak: M(0, 2.3, 1), ad: "Revak", yazi: "Kapının önünde iki kalın mermer sütun durur. Sütunların altındaki ve üstündeki yeşil kuşaklar ile gergi demirleri fotoğrafa göre boyandı." },

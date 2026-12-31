@@ -15,6 +15,7 @@ import { kcMalzeme, A, R } from "./karacabey-doku.js";
 import { kcIc, kcCanli } from "./karacabey-ic.js";
 import { kcCami, CAMI } from "./karacabey-cami.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const T8 = Math.tan(PI / 8), TH = (12.9 * PI) / 180, s1 = A.AP * T8, s2 = A.AU * T8;
 export const PEN = { w: 0.32, h0: 0.45, h1: 1.85 }, UST = { w: 0.43, h0: 5.72, y: 6.72, H: 0.46 }, AZ = (k) => PI / 2 - TH + (k * PI) / 4;
@@ -63,6 +64,7 @@ export function karacabey(S) {
   o.yap = () => { cep = !!S.cep; ML = moloz(S, r, "kcMoloz"); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !(x > -14 && x < 34 && y > -24 && y < 22)); altGovde(); ustGovde(); eyvan(); kubbe(); cevre(); kcIc(S, o); kcCami(S, { mey, r }); };
   const T = takim(S, "kc", { r, L: R.tug, dz: R.harc }), { Y, sec, pano, yanlar, kutu, izgara } = T, YZ = (k, q = A.AP) => duzM(C, AZ(k), q, g);
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { kcTas: [0.882, 1.009, 1.137], kcAlmas: [0.882, 1.009, 1.137], kcOrme: [0.882, 1.009, 1.137] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Sağda sıra banklar ve arkasındaki sık, koyu ağaçlar; solda beyaz çelik sundurma (yazısı boş)
     const d = [-0.38, 0.925]; for (const [x, y] of [[1.7, 12.3], [0.4, 15.4], [-0.9, 18.5]]) A.bank([x, y], d, { L: 2.8, ayak: "demir", c: "#b98a52", sirt: [-1, -0.4] });

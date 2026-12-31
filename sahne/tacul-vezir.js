@@ -9,6 +9,7 @@ import { moloz } from "./evhaduddin-orgu.js";
 import { araclar, kotlar, kar, kari, agacAc, tirtik, eskit, PI, DR, T8 } from "./ulas-baba-orgu.js";
 import { tvMalzeme, A, R } from "./tacul-vezir-doku.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const AZ = ((180 - 2.6) * PI) / 180, T = A.AP * T8;
 export function taculVezir(S) {
@@ -131,6 +132,7 @@ export function taculVezir(S) {
   }
   void tasDuvar;
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { tvTugla: [1.064, 1.165, 1.142] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Kapının önündeki ayaklı koyu bilgi levhası (boş), kuru yaprak ve yapraksız dallı çalılar
     A.levha([9.6, -5.6], [0.8, -0.6], { w: 0.6, h: 0.9, alt: 0.45, c: "#23272a" }); A.dokuk([9.5, -9], 4, 420); for (const [x, y, R, H] of [[4.4, -9.6, 0.8, 1.6], [11.4, 1.4, 0.8, 1.5], [1.4, -8.8, 0.7, 1.2]]) A.cali([x, y], { R, H, n: 520, b: 0.055, K: ["#8a7650", "#77643f", "#9b875c", "#6a5a3b"].map(A.renk) });

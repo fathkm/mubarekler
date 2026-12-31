@@ -24,7 +24,7 @@ export function zalMahmud(S) {
   };
   const o = {
     C, merkez: C, yari: 8.4, on: u, P, T: P, ab, cok, G, Z, u, v, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 15.3, vakit: "ogle", insanOto: 0, eskiMezar: true, dolu: [D], alan: [], agac: [], engeller: [], hedefKay: [-0.5, 0.3],
-    yayDar: [-5, 3], bakis: { u: [Math.cos(W0 - 0.42), Math.sin(W0 - 0.42)], e: 0.055, d: 23.5 }, yuru: [...P(19.5, -4.5), ...P(9.6, -0.2)], icMalzeme: () => zaMalzeme(S.cep), icCanli: (K, sahne) => zaCanli(o, S, K, sahne)
+    yayDar: [-5, 3], bakis: { u: [Math.cos(W0 - 0.16), Math.sin(W0 - 0.16)], e: 0.055, d: 23.5 }, yuru: [...P(19.5, -4.5), ...P(9.6, -0.2)], icMalzeme: () => zaMalzeme(S.cep), icCanli: (K, sahne) => zaCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); Object.assign(o, { W, I, Fy }); zaCevre.hazirla(S, o);
   o.ziyaret = () => [

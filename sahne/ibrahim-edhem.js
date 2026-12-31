@@ -22,9 +22,9 @@ import { ieIc, ieCanli, HF, KX } from "./ibrahim-edhem-ic.js";
 import { ieMalzeme, R } from "./ibrahim-edhem-doku.js";
 import { yasli } from "./bulut-c-yas.js";
 // Fotoğraftaki koyu, kirli küfeki ve kurşun
-const YAS = { ieTas: { tane: 0.4, liken: 0.42, iz: 0.5, ton: [0.8, 0.8, 0.76], lk: [0.16, 0.155, 0.12] }, ieDuz: { tane: 0.35, liken: 0.35, iz: 0.42, ton: [0.84, 0.84, 0.81], lk: [0.17, 0.165, 0.13] }, ieHarc: { tane: 0.4, liken: 0.4, iz: 0.3, ton: [0.84, 0.84, 0.8], lk: [0.16, 0.16, 0.12] }, ieKursun: { tane: 0.35, liken: 0.35, iz: 0.4, ton: [0.82, 0.82, 0.83], lk: [0.13, 0.13, 0.12] } };
+const YAS = { ieTas: { tane: 0.4, liken: 0.42, iz: 0.5, ton: [0.75, 0.79, 0.84], lk: [0.16, 0.155, 0.12] }, ieDuz: { tane: 0.35, liken: 0.35, iz: 0.42, ton: [0.79, 0.83, 0.88], lk: [0.17, 0.165, 0.13] }, ieHarc: { tane: 0.4, liken: 0.4, iz: 0.3, ton: [0.79, 0.83, 0.87], lk: [0.16, 0.16, 0.12] }, ieKursun: { tane: 0.35, liken: 0.35, iz: 0.4, ton: [0.82, 0.82, 0.83], lk: [0.13, 0.13, 0.12] } };
 
-const T_kapi = [kar(R.silme, 0.92), kar(R.silme, 0.8)], KR = { ...MR, camiTas: MR.camiTas.map((c) => kar(c, 0.6)), harc: kar(MR.harc, 0.7), sutun: kar(MR.sutun, 0.7), petek: kar(MR.petek, 0.75), silme: kar(MR.silme, 0.62), kursun: kar(MR.kursun, 0.82), siva: kar(MR.siva, 0.8), tas: MR.tas.map(([r, g, b]) => [r * 0.62, g * 0.57, b * 0.5]) };
+const T_kapi = [kar(R.silme, 0.92), kar(R.silme, 0.8)], BOZ = ([r, g, b]) => [r * 0.88, g * 0.97, b * 1.16], KR = { ...MR, camiTas: MR.camiTas.map((c) => BOZ(kar(c, 0.6))), harc: BOZ(kar(MR.harc, 0.7)), sutun: kar(MR.sutun, 0.7), petek: kar(MR.petek, 0.75), silme: BOZ(kar(MR.silme, 0.62)), kursun: kar(MR.kursun, 0.82), siva: BOZ(kar(MR.siva, 0.8)), tas: MR.tas.map(([r, g, b]) => [r * 0.55, g * 0.55, b * 0.57]) };
 const AZ = 47, WY = 3.6, F = 1.6, B0 = -5.21, ZK = 1.14, ZS = 5.82, ZC = 6.5, MO = [-7.31, 7.46], ma = 10.44, mb = -0.26; // yönü, yarı en, ön ve arka yüz, kaide ve duvar üstü, saçak üstü; yandaki türbenin noktası ve yerel kayması
 export function ibrahimEdhem(S) {
   const X = eksen(S, [0, 0], AZ, [18, 17], 0.06), { ab, W, P, g } = X, cep = !!S.cep, X2 = eksen(S, MO, AZ, [18, 18], g - S.ham(...MO) - 0.02), mt = (L) => X2.pol(L);

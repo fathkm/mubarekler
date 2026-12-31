@@ -35,7 +35,7 @@ const malz = (cep) => bcMalzeme("cf", cep, 1785, { tasZemin: "#efece4", ek: (Y) 
 export function canfedaHatun(S) {
   const X = eksen(S, [0, 0], AZ, [6, 5], 0.05), { P, ab, g, hat, Q, W: V } = X, cep = !!S.cep, SAG = [[2, -3.5], [A1, -2.1]];
   const o = sahneO(S, X, {
-    yari: 5, tepe: 2.6, vakit: "ogle", icMalzeme: () => malz(cep), icKat: g, merkez: P(-1.1, 0.8), bakisAyar: { u: -0.36, e: 0.07, d: 3.5, dik: { s: -0.4, e: 0.12, d: 5.2 } }, yayDar: [-3, 6], yama: { m: P(0, 1), y: 14 },
+    yari: 5, tepe: 2.6, vakit: "ogle", icMalzeme: () => malz(cep), icKat: g, merkez: P(-1.1, 0.8), bakisAyar: { u: -0.2, e: 0.07, d: 2.45, dik: { s: -0.2, e: 0.12, d: 3.1 } }, yayDar: [-3, 6], yama: { m: P(0, 1), y: 14 },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -5 && a < A1 + 0.3 && b < 1.4 && b > -3) return false; return a > -5 && a < 6 && b >= 1.4 && b < 5 ? true : undefined; }, dolu: [Q(-3.4, A1 + 0.2, -3, 1.3), BINA], sil: (b) => { const m = b.m || [99, 99]; return Math.hypot(m[0] + 8.5, m[1] - 8) < 3.5; },
     alan: [["andezitZ", Q(-6, 6, 1.1, 4.2)]], agac: [["cam", ...P(5.6, -6.5), 0.8], ["cinar", ...P(5.4, -1.2), 0.7]], yuru: [...P(1.4, 4.6), ...P(-1, 2.2)]
   });

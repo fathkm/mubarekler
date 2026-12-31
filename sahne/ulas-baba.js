@@ -8,6 +8,7 @@ import { duzM, profil, ot, yayN } from "./uc-kumbetler-orgu.js";
 import { eksen, sekizde, araclar, sivri, yolN, kotlar, kar, agacAc, duvarAc, eskit, oynak, PI, DR, T8 } from "./ulas-baba-orgu.js";
 import { ubMalzeme, A, R, PU, PV } from "./ulas-baba-doku.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const AZ = PI / 2, T = A.AP * T8, YK = [0.55, 1.0, 1.5, 1.785, 2.2, 2.62, 3.04, 3.47, 3.89, 4.31, 4.71, 5.17, A.TAS], TR = [0.06, 0.1, 0.22, 0.86, 0.14, 0.3, 0.22, 0.34, 0.26, 0.36, 0.24, 0.8]; // sıra kotları ve sıradaki traverten payı
 // Fotoğrafta görünen yüzlerin taşları tek tek: üstten alta sıralar, her taşın sağ ucu (yüz eni 630) ve cinsi (T traverten, S Sille, D koyu Sille). 5 kuzeybatı, 4 batı, 0 doğu
@@ -97,6 +98,7 @@ export function ulasBaba(S) {
     const L = [renk("#7d8a4a"), renk("#8f9656"), renk("#6b7a3f")]; for (let i = 0; i < (cep ? 10 : 34); i++) { const a = r() * 6.28, s = kare + 0.12 + r() * 0.3, q = [Math.sin(a), Math.cos(a)], m = Math.max(Math.abs(q[0]), Math.abs(q[1])), p = [(q[0] / m) * s, (q[1] / m) * s]; if (p[0] > 3.5 && Math.abs(p[1]) < 1.6) continue; ot(Y("ubOt"), [...p, S.h(...p)], 0.08 + r() * 0.14, r, L, 5); }
   }
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { ubTas: [0.968, 0.854, 0.669], ubTugla: [0.966, 0.902, 0.754] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Solda yatay bantlı, koyu camlı yüksek iş binası; önde demir parmaklıklı alçak duvarın dibinde ot
     { const m = [-14, -7.5], u = [0.94, -0.34], z = S.h(...m) - 0.3, B = A.renk("#b9b6a6"), C = A.renk("#1b333b"), n = A.cep ? 5 : 7; S.kutu("cvoTas", m, u, z, 9, 8, n * 3.3, C, 0.9); for (let i = 0; i <= n; i++) S.kutu("cvoTas", m, u, z + i * 3.3 - 0.45, 9.3, 8.3, 0.95, B, 0.9);

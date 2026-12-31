@@ -10,6 +10,7 @@ import { tasDuvar, profil, duzM, ag, ot } from "./uc-kumbetler-orgu.js";
 import { goz, kusakYol } from "./hudavend-hatun-oyma.js";
 import { alMalzeme, A, R, SR, KS, PN, kar, T_, PI2 } from "./karaman-alaeddin-doku.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const PI = Math.PI, T12 = Math.tan(PI / 12), s = A.S / 2;
 // Kapı nişinin beş kademeli ağzı
@@ -175,6 +176,7 @@ export function karamanAlaeddin(S) {
   function cali(m, q, h, L, k, b, KZ) { const z = S.h(...m); k = cep ? (k / 3) | 0 : k; if (cep) b *= 1.5; for (let i = 0; i < 6; i++) { const f = r() * PI2; cubuk(S, "dgKabuk", [...m, z - 0.1], [m[0] + Math.cos(f) * q * 0.6, m[1] + Math.sin(f) * q * 0.6, z + h * (0.6 + r() * 0.3)], 0.016, renk("#5e4c3a"), 5); }
     for (let i = 0; i < k; i++) { const f = r() * PI2, u = r() * 1.6 - 0.6, w = Math.sqrt(Math.max(0, 1 - u * u)), e = 0.55 + 0.45 * Math.sqrt(r()), d = [Math.cos(f) * w, Math.sin(f) * w, u], p = [m[0] + d[0] * q * e, m[1] + d[1] * q * e, z + h * (0.55 + 0.45 * u * e)], a = r() * PI2, U = [Math.cos(a), Math.sin(a), (r() - 0.5) * 0.8], V = [-Math.sin(a) * 0.5, Math.cos(a) * 0.5, 0.8], Z = Y("dgYaprak"), c = kar(sec(L), (0.55 + 0.4 * e) * (0.85 + r() * 0.35)); Z.dort(...[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => p.map((v2, j) => v2 + (U[j] * x + V[j] * y) * b)), [0, 0, 1, 0, 1, 1, 0, 1], c); if (KZ && r() < 0.13) kaya([p[0] + d[0] * 0.06, p[1] + d[1] * 0.06, p[2]], 0.02, KZ, 1); } }
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { kaTas: [0.88, 0.871, 0.757] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Sur kalıntısını saran iri çalı-ağaç, duvar dibinde uzun ot ve merdiven yanında öbek
     A.fidan([-1.4, 8.6], { H: 5.2, R: 2.1, n: 3400, b: 0.12, K: YES.simsir }); A.cali([0.2, 6.2], { R: 1.0, H: 1.5, n: 900, b: 0.085, K: YES.simsir }); A.tarh([3.4, 2.6], [0.8, 5.2], 0.8, { h: 0.5, sik: 160, by: 0.08, K: YES.acik }); A.cali([4.4, -1.9], { R: 0.4, H: 0.6, n: 260, K: YES.acik });

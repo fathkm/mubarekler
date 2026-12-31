@@ -9,6 +9,7 @@ import { arac, kar } from "./burmali-minare-ortak.js";
 import { fhMalzeme, R } from "./fatma-hanim-doku.js";
 import { ayikla, katman, dortgen, lahit, dikTas, otlar } from "./fatma-hanim-ortak.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const PI = Math.PI, A = 2.06, C = 1.5, w0 = 0.23, H1 = 2.34, H2 = 3.72, SET = 0.36, PA = [-2.95, 3.1], PB = 2.35;
 const kem = (W, H, y, x0 = 0) => (x) => { const s = Math.min(1, Math.abs(x - x0) / W); return y + H * (0.6 * Math.sqrt(Math.max(0, 1 - s ** 2.4)) + 0.4 * (1 - s)); };
@@ -78,6 +79,7 @@ export function fatmaHanim(S) {
   }
   function arka() { const b = 8.2, a0 = -15, a1 = 2.9, yy = S.h(...K(-6, b)) - g, M = DZ([a0, b], [a1, b]), l = M.l / 2; for (const [N] of [[M], [DZ([a1, b + 0.45], [a0, b + 0.45])]]) P.yuzN("fhMoloz", N, [[-l, yy - 1], [l, yy - 1], [l, yy + 1.05], [-l, yy + 1.05]], 0, 0.25); kutK("fhTas", (a0 + a1) / 2, b + 0.22, yy + 1.03, a1 - a0 + 0.1, 0.56, 0.1, R.koyu[0]); S.duvarHat.push([K(a0, b), K(a1, b)]); }
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { fhTas: [0.84, 0.79, 0.706], fhMermer: [0.88, 0.845, 0.774] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Çamların altındaki koyu, ibre dökülü toprak ve lahitlerin arasındaki alçak sarmaşık
     A.dokuk([-1.6, 3.8], 5, 760); for (const [x, y] of [[-4.6, 3.0], [-2.6, 3.4], [-0.4, 4.6], [1.4, 3.0], [-5.6, 5.0]]) A.cali([x, y], { R: 0.6, H: 0.34, n: 300, b: 0.06, K: YES.koyu });

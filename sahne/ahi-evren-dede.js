@@ -30,9 +30,9 @@ export function ahiEvrenDede(S) {
     dolu: [[P(XB, YK), P(XB, YG), P(XD, YG), P(XD, YK)]], sil: (b) => { const [a, q] = ab(...b.m); return Math.hypot(a, q) < 4 || (a > -14 && a < 6 && q > -18 && q < 5) || (a > -14 && a < 16 && q > 5 && q < 36); },
     alan: [["mezarlik", Q(-24, 12, -34, YK)], ["kaldirimZ", Q(-13.4, 9.5, YK, 27)], ["cim", Q(9.5, 20, -16, 27)], ["cim", Q(-13.4, 9.5, 27, 33)]],
     agac: [["servi", ...P(-14.5, -8.5), 1.05], ["servi", ...P(-16.2, -11.5), 1.15], ["servi", ...P(-7.6, -20.5), 1.2], ["servi", ...P(-3.5, -21), 1.1], ["servi", ...P(8.5, -9), 0.95], ["cam", ...P(-18.4, 8), 0.8], ["cam", ...P(-18, 15.5), 0.75]],
-    bakis: { u: [0.24, 1], e: 0.13, d: 21 }, hedefKay: [-2.4, 0], yuru: [...P(1.5, 14), ...P(0.4, 5)]
+    bakis: { u: [0.24, 1], e: 0.07, d: 14.5 }, hedefKay: [-2.4, 0], yuru: [...P(1.5, 14), ...P(0.4, 5)]
   };
-  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, dik ? { u: [0.24, 1], e: 0.09, d: 25.5 } : { u: [0.2, 1], e: 0.09, d: 23.5 }); o.hedefKay = dik ? [-1.6, 0] : [-2.4, 0]; }; o.bakisSec();
+  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, dik ? { u: [0.24, 1], e: 0.09, d: 25.5 } : { u: [0.2, 1], e: 0.08, d: 17 }); o.hedefKay = dik ? [-1.6, 0] : [-2.4, 0]; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(4.2, 17, 3), W(2.6, 13.4, 2)], bak: W(-2.4, 0, 3.6), ad: "Ahî Evren Dede Türbesi", yazi: "Boztepe'deki bu beyaz yapıda türbe ile cami yan yanadır. Soldaki büyük kubbenin altı türbe, sağdaki alçak bölüm caminin girişidir. Cami ve türbe 1880'li yıllarda yapıldı; kubbeler 1976'da eski ahşap çatının yerine kuruldu." },
     { yol: [W(1.6, 8.6, 1.8), W(1.2, 7, 1.75)], bak: W(0.2, YK, 2.1), ad: "Türbe kapısı", yazi: "Kapının ve sivri kemerli pencerelerin çevresi koyu renkli taştandır. Kapının üstünde güneş ışınları gibi açılan ahşap kayıtlı bir tepe camı vardır. Yanındaki levhada Ahî Evren Dede'nin 1284 ile 1351 arasında yaşadığı yazar." },

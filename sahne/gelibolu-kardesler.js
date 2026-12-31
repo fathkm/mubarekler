@@ -28,7 +28,7 @@ export function geliboluKardesler(S, odak) {
   };
   const o = {
     kay, D, PA, PM, WA, WM, gA, gM, abA, abM, r, serbest, yer, get icKat() { return kat; }, get cep() { return !!S.cep; }, odakta: "ahmed-bican", vakit: "ogle", insanOto: 0, duz: [30, 60], hedefKay: [0, 0], T: PA,
-    merkez: CA, yari: 4.5, on: vA, tepe: 5.4, bakis: { u: [vA[0] * 0.86 + uA[0] * 0.5, vA[1] * 0.86 + uA[1] * 0.5], e: 0.14, d: 11.5 }, yuru: [...PA(2.2, 9), ...PA(KP.a, 3.3)],
+    merkez: CA, yari: 4.5, on: vA, tepe: 5.4, bakis: { u: [vA[0] * 0.86 + uA[0] * 0.5, vA[1] * 0.86 + uA[1] * 0.5], e: 0.07, d: 9.2 }, yuru: [...PA(2.2, 9), ...PA(KP.a, 3.3)],
     dolu: [QA(-2.6, 2.6, -2.75, 2.2), QM(0, CAMI.L, -CAMI.W, 0), QM(HZ.s0, HZ.s1, 0, HZ.n)], engeller: [], sil: (b) => { const x = b.m[0] + kay[0], y = b.m[1] + kay[1]; return /yaz[ıi]c[ıi]/i.test(b.ad || "") || Math.hypot(x + 57.4, y - 29.3) < 8 || Math.hypot(x - 2, y) < 8; },
     alan: [["cim", [[-25.5, -34], [-7, -34], [-2, -24], [9.5, 5], [17, 25], [27, 52], [-7, 52], [-16.5, 5]].map((q) => D(...q))], ["cim", [[-44, 11], [-29.5, 2], [-25.5, 18], [-17.5, 54], [-34, 62], [-50, 47], [-31, 27]].map((q) => D(...q))], ["cim", [[-70, 34], [-62, 44], [-52, 54], [-74, 52], [-82, 40]].map((q) => D(...q))], ["tasZ", QA(-4.6, 5.2, -4.4, 8.6)], ["tasZ", QA(-16, -4.6, 5.2, 7.4)], ["kaldirimZ", QM(-4, 20, HZ.n, 9.8)], ["kaldirimZ", QM(HZ.s1, 20, -1, HZ.n)]],
     agac: [["cinar", -8.5, -4.5, 1.2], ["cinar", -11, 6.5, 1.25], ["cinar", -4.5, 18.5, 1.25], ["cinar", 2.5, 16.5, 0.9], ["cinar", -12.5, 20, 1.0], ["cinar", 6, 27, 0.9], ["cam", -5.5, 25, 0.8], ["cinar", -12.5, -14, 0.95], ["cinar", -5, -17.5, 0.8], ["cam", -16, -25, 0.85], ["cinar", 12, 40, 0.9], ["cinar", 0, 38, 0.95]].map(([t, x, y, k]) => [t, ...D(x, y), k]).concat([["cinar", ...PM(21, 23), 0.6], ["cinar", ...PM(-6, 7), 0.75], ["cinar", ...PM(-7, 20), 0.9], ["cinar", ...PM(27, 21), 0.85], ["servi", ...PM(-8, 1), 0.7], ["cam", ...PM(-3, 14), 0.8]]),
@@ -166,7 +166,7 @@ export function geliboluKardesler(S, odak) {
 export const GK_ODAK = {
   "ahmed-bican": () => ({}),
   "yazicioglu-mehmed-efendi": (o) => { const { PM, WM, WA } = o; return {
-    odakta: "yazicioglu-mehmed-efendi", vakit: "sabah", merkez: PM(8.5, 2.6), on: [0.651, 0.759], tepe: 5, yari: 41, T: (s, n) => PM(s, n), bakis: { u: [0.76, 0.65], e: 0.17, d: 20 }, yuru: [...PM(12, 12), ...PM(8.5, 7.6)],
+    odakta: "yazicioglu-mehmed-efendi", vakit: "sabah", merkez: PM(8.5, 2.6), on: [0.651, 0.759], tepe: 5, yari: 41, T: (s, n) => PM(s, n), bakis: { u: [0.76, 0.65], e: 0.1, d: 16.5 }, yuru: [...PM(12, 12), ...PM(8.5, 7.6)],
     ziyaret: () => [
       { yol: [WM(15, 15, 6), WM(12.5, 12, 3)], bak: WM(7.6, 4, 2.6), ad: "Yazıcıoğlu Mehmed Efendi", yazi: "Muhammediyye adlı ünlü manzum eserin yazarı Yazıcıoğlu Mehmed, Gelibolu'da yaşamış bir âlim ve mutasavvıftır. Kabri, taş caminin yanındaki sarmaşıklı duvarın ardındadır." },
       { yol: [WM(7, 8.4, 1.65), WM(5.4, 7.9, 1.65)], bak: WM(5.15, 5.3, 2.1), ad: "Mermer levha", yazi: "Yarısını sarmaşığın örttüğü levhada Muhammediyye'nin yazarı olduğu ve 1451'de vefat ettiği yazılıdır." },

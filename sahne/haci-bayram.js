@@ -6,6 +6,7 @@ import { renk, B, uz, ccw, orta, kutuP, ofset, cokgenP, icinde, temel, feneri, c
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { hbMalzeme, hbIcYap, hbIcCanli, HP, HQ, OP, OQ } from "./haci-bayram-ic.js";
+import { renkAyar } from "./renk31.js";
 
 const yum = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const kenarUz = (p, x, y) => { let d = 1e9; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.min(1, Math.max(0, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy))); d = Math.min(d, Math.hypot(x - a[0] - dx * t, y - a[1] - dy * t)); } return d; };
@@ -180,5 +181,5 @@ export function haciBayram(S) {
     for (const c of [[-19, -15.5], [-25, 6], [-30, 20], [-14, -19], [-34, 34]]) { feneri(S, c); }
     for (const [c, u] of [[[-20.5, -17], [0.8, 0.6]], [[-27, -9.5], [0.2, 0.98]], [[-29.5, 5], [0.05, 1]], [[-28.7, 17], [0.13, 0.99]]]) { S.kutu("hbAhsap", c, u, g + 0.42, 1.9, 0.5, 0.07, renk("#d9a57e")); for (const e of [-0.75, 0.75]) S.kutu("hbKufeki", [c[0] + u[0] * e, c[1] + u[1] * e], u, g, 0.18, 0.46, 0.42); }
   }
-  return o;
+  return renkAyar(o, { hbTugla: [0.8, 0.85, 0.93], hbAndezit: [0.8, 0.79, 0.76] }); // 31. tur: fotoğraftan ölçülen renk
 }

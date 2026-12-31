@@ -12,6 +12,7 @@ import { kursunKubbe, minareYap } from "./barok-ortak.js";
 import { arac } from "./bulut-b-ortak.js";
 import { guMalzeme, R } from "./guzel-ahmed-doku.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const AZ = 48.4, C0 = [35.6, -17.3], BU = 14.3, BD = -9.17, HB = 6.8, HK = 5.05, KU = 19.8, KD = -0.12; // yer, türbenin eni ve derinliği, saçak, alçak bölümün saçağı ve ucu
 const CU = 20.61, CM = 19, HY = 11.84; // caminin mihrap duvarı, ekseni, yan sahın saçağı
@@ -36,7 +37,7 @@ export function guzelAhmed(S) {
   const aP = (x, w = 0.5, a = 0.6, b = 2.5) => ({ x, w, a, b }), uP = (x, w, a, t) => ({ x, w, a, y: t - w * 1.12, H: w * 1.12, t });
   // Bir sıra taş, bir sıra tuğla; pencerelerin çevresi söve ve kemerle kapanır
   function cizgili(M, u0, u1, h1, alt, ust, { kose = [1, 1], d = 0 } = {}) { const N = (u, h, z = 0) => M(u, h, d + z), sv = 0.2, dl = [...alt.map((p) => dik(p.x, p.w + sv, p.a - 0.12, p.b + 0.22)), ...ust.map((p) => kemB(p.x, p.w, p.a, p.y, p.H, siv(p.H, p.w)))];
-    const F = (p) => kemL(p.x, p.w, p.a, p.y, p.H, 14); const p0 = (a, b, D) => pano("guTuglaD", N, D4(a, b, D.h0, D.h1), 0, [0.74, 0.86, 0.84], undefined, D.L), sinir = (L) => { const K = [u0]; L.forEach((p, i) => { if (i) K.push((L[i - 1].x + p.x) / 2); }); K.push(u1); return K; }; for (const [L, h0, h2, f] of [[alt, 0, alt.length ? 2.76 : 0, (p) => D4(p.x - p.w - sv, p.x + p.w + sv, p.a - 0.12, p.b + 0.22)], [ust, alt.length ? 2.76 : 0, h1, F]]) { if (h2 <= h0) continue; const K = sinir(L); if (!L.length) p0(u0, u1, { h0, h1: h2, L: [] }); else L.forEach((p, i) => p0(K[i], K[i + 1], { h0, h1: h2, L: [f(p)] })); }
+    const F = (p) => kemL(p.x, p.w, p.a, p.y, p.H, 14); const p0 = (a, b, D) => pano("guTuglaD", N, D4(a, b, D.h0, D.h1), 0, [1.06, 0.95, 0.86], undefined, D.L), sinir = (L) => { const K = [u0]; L.forEach((p, i) => { if (i) K.push((L[i - 1].x + p.x) / 2); }); K.push(u1); return K; }; for (const [L, h0, h2, f] of [[alt, 0, alt.length ? 2.76 : 0, (p) => D4(p.x - p.w - sv, p.x + p.w + sv, p.a - 0.12, p.b + 0.22)], [ust, alt.length ? 2.76 : 0, h1, F]]) { if (h2 <= h0) continue; const K = sinir(L); if (!L.length) p0(u0, u1, { h0, h1: h2, L: [] }); else L.forEach((p, i) => p0(K[i], K[i + 1], { h0, h1: h2, L: [f(p)] })); }
     for (let i = 0; i < TS.length - 1; i += 2) { const a = i ? TS[i] : 0, b = Math.min(TS[i + 1], h1); if (a >= h1 - 0.05) break; for (const [p, q] of [[a, b]]) orgu(Y("Tas"), Y("Harc"), N, { u0, u1, h0: p, h1: q, boy: [1, 1.1], en: [0.4, 1.15], ...LK, harc: R.derz, r, ince: !cep, K: R.tas, delik: dl, ara: 0.16 }); }
     // Baklavasız köşe taşları: iki tuğla sırasında bir taş köşeyi bağlar
     for (const [e, k] of [[u0, kose[0]], [u1, kose[1]]]) if (k) for (let i = 1; i < TS.length - 1; i += 2) { break; const w = 0, a = e === u0 ? e : e - w; orgu(Y("Tas"), Y("Harc"), N, { u0: a, u1: a + w, h0: TS[i], h1: TS[i + 1], boy: [1, 1.1], en: [1, 1.1], ...LK, kal: [0.002, 0.005], harc: R.derz, r, ince: false, K: [kar(R.tuglaT[0], 0.98)] }); }
@@ -103,6 +104,7 @@ export function guzelAhmed(S) {
     parmaklik((u, h, d = 0) => W(u, -10.4 + d, h), -7.5, 2.9, 1.2); for (const [u, d, w, h, e] of [[-0.9, -9.4, 0.9, 0.42, 0.5], [-1.6, -9.9, 0.55, 0.7, 0.35], [0.4, -9.75, 1.1, 0.3, 0.4]]) kutu("guMermer", (a, y, z = 0) => W(a, d + z, y), u, 0, w, h, -e / 2, e / 2, R.sove[2]); void kure; }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 122 && b > -21 && b < 54 && !(a < -12 && b < 3); }; aralikAc(S, o, bos); bosalt(S, o, [[-13, 60, -20, 46], [-31, 17, -38, -19]]); turbe(); bitisik(); cami(); hamam(); evler(); cevre(); };
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { guTuglaD: [0.76, 1.007, 1.092], guKesme: [0.92, 1.02, 1.12], guYerT: [0.69, 0.765, 0.795] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Türbenin sol önündeki alçak kaldırım kenarı, duvar dibindeki ot ve sol arkadaki koyu ağaçlık
     for (const [x, y] of [[35.6, -20], [34.6, -14.6], [33.6, -10.2]]) A.kilic([x, y], { H: 0.16, n: 12 }); for (const [x, y, H] of [[16, -42, 5.2], [21, -44, 5.8]]) A.fidan([x, y], { H, R: 1.9, n: 2200, b: 0.13, K: YES.koyu });

@@ -12,7 +12,7 @@ import { sems } from "./sems.js";
 import { sokakK, agacKoy } from "./cevre-k.js";
 
 const DR = Math.PI / 180, A0 = 180 * DR, W = 3.05, D = 3.1, SAC = 3.75, UST = 3.93, KA = 2.6, KU = 4.72, DB = 4.9, DR0 = 2.42, DH = 2.35, kar = (c, k) => c.map((v) => v * k), T_ = (L) => L.map((c) => renk(c));
-const TAS = T_(["#bdb2a4", "#aea292", "#c6bcae", "#a59887", "#b5a792", "#b3a99e"]), KIR = T_(["#a38c7b", "#a08b7a"]), DUZ = T_(["#d3cbbf", "#ccc3b6", "#dad3c8"]), HARC = renk("#ebe6dd"), KAL = T_(["#cfc6ba", "#c8bfb2", "#d5cdc2"]), AHS = renk("#8f5626"), DEM = renk("#2a2725");
+const TAS = T_(["#b7afa5", "#a89f94", "#c0b9af", "#9f968a", "#aea495", "#ada69e"]), KIR = T_(["#9e8e82", "#9b8c80"]), DUZ = T_(["#d3cbbf", "#ccc3b6", "#dad3c8"]), HARC = renk("#ebe6dd"), KAL = T_(["#cfc6ba", "#c8bfb2", "#d5cdc2"]), AHS = renk("#8f5626"), DEM = renk("#2a2725");
 
 // İri gözenekli taş ve tuğla sıraları
 const kaba = () => { const [c, x] = tuval(512), [k, y] = tuval(512), r = rasgele(611); x.fillStyle = "#efebe5"; x.fillRect(0, 0, 512, 512); eskit(c, x, 612, 0.34); y.fillStyle = "#9a9a9a"; y.fillRect(0, 0, 512, 512); for (let i = 0; i < 5200; i++) { const X = r() * 512, Y = r() * 512, q = 0.5 + r() ** 5 * 3.4, a = r() * 3, e = 0.45 + r() * 0.5, koyu = r() < 0.68; x.fillStyle = koyu ? `rgba(70,58,46,${0.16 + r() * 0.34})` : `rgba(255,252,244,${0.18 + r() * 0.3})`; y.fillStyle = koyu ? `rgba(20,20,20,${0.3 + r() * 0.5})` : `rgba(235,235,235,${0.2 + r() * 0.4})`; for (const z of [x, y]) { z.beginPath(); z.ellipse(X, Y, q, q * e, a, 0, 7); z.fill(); } } return [c, k]; };

@@ -34,7 +34,7 @@ export function alperenler(S) {
     C: orta, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: orta, yari: 6, on: yonV(AZ), tepe: 6.4, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yama: { m: orta, y: 30 }, yayDar: [-4, 4], yer: yerH,
     serbest: (x, y) => (yapi(...ters(x, y), 0.35) ? false : undefined), dolu: [[Q(X0, 0), Q(X1, 0), Q(X1, -L), Q(X0, -L)]], alan: [], agac: [], sil: (b) => { const [u, d] = ters(b.m[0], b.m[1]); return (Math.abs(u) < 5 && d > -8 && d < 2) || (Math.abs(u) < 85 && d < -14 && d > -135); }, yuru: [...Q(-6, 23), ...Q(8, 23)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - 14), e: -0.02, d: k ? 24 : 20 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - 14), e: 0.02, d: k ? 23 : 18 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(4.4, 9.5, 1.5), Wp(3, 8, 1.6)], bak: M(0, 2.6, -1.5), ad: "Alperenler Türbesi", yazi: "Türbe, Kars Kalesi’nin yamacında, kayaların dibinde küçük ve kare bir yapıdır. Gri taş kaplıdır; üstünü yeşil sac saçak ve sivri yeşil kubbe örter. Arkasında yıkık bir burç, tepede kale görünür. Yamaç, burç ve kale fotoğraftan yaklaşık çizildi; yapının batı ve kuzey yüzleri fotoğrafta yoktur." },
     { yol: [Wp(3, 8, 1.6), Wp(1.4, 4.6, 1.6), Wp(0.8, 2.6, 1.55)], bak: M(0.7, 1.35, 0), ad: "Kapı", yazi: "Kapının solunda parmaklıklı bir pencere, üstünde küçük bir levha vardır. Levhanın yalnız “ALPERENLER TÜRBESİ” satırı okunur; alttaki satırlar fotoğrafta seçilmediğinden boş bırakıldı. Kaynakta burada yatanlar hakkında bilgi bulunmuyor. İçerinin fotoğrafı olmadığı için ziyaret kapıda biter. Burada bir Fâtiha okunur." }

@@ -10,6 +10,7 @@ import { agacEkle, arac, kabirB } from "./bulut-b-ortak.js";
 import { D4 } from "./vezir-ortak.js";
 import { alMalzeme, R, TA, TU } from "./alemsah-sivrihisar-doku.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const AZ = 14, s = 8.25, B = s / 2, UC = 0.51, q = s * 0.2071, HM = 1.77, HC = 4.38, HK = 6.91, HO = 8.23, HB = 9.0, HT = 14.05, KH = 0.36, PI2 = PI * 2;
 export function alemsahSivrihisar(S) {
@@ -66,6 +67,7 @@ export function alemsahSivrihisar(S) {
     duzey(kf, a - 0.4, b + 0.4, 1.32, 4.2, -KH + 0.022, R.dose, 1.4); for (const u of [-1.55, 1.35]) duzey(kf, u, u + 0.32, 1.32, 4.2, -KH + 0.027, R.doseK, 1.4); }
   o.yap = () => { const icte = (x, y) => { const [a, b] = ab(x, y); return a > -11 && a < 12 && b > -15 && b < 12; }; aralikAc(S, o, icte); bosalt(S, o, [[-10, 11, -14, 10]]); agacEkle(S, [["karacam", ...PP(8.6, -11.4), 0.95], ["ladin", ...PP(-8.6, -9.4), 0.7], ["karacam", ...PP(-9.4, -13), 0.9], ["cinar", ...PP(9.6, 6.5), 0.7]]); govde(); tackapi(); basamak(); cevre(); }; void cep;
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { alTugla: [0.619, 0.72, 0.778] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Merdivenin yanındaki ayaklı bilgi levhası (boş), sağda koyu ibreli ağaç, dipleri beyaz taşla çevrili iki genç ağaç
     A.levha([0.6, 7.6], [0.55, 0.8], { w: 0.75, h: 0.5, alt: 0.85, c: "#dfe0dc" }); A.ladin([-5.4, 9.6], { R: 1.7, H: 7, n: 2000, b: 0.17, govde: 1 });

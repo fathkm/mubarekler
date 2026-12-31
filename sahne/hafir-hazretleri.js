@@ -17,6 +17,7 @@ import { eskit } from "./bursa-ortak.js";
 import { cali } from "./vezir-ortak.js";
 import { cepheM } from "./bulut-k-ortak.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const AZ = 266.8, O = [9.25, 0.6], A = [5.9, 7.93], B = [3.43, 4.89], C1 = [3.79, 9.65], K1 = [3.33, 4.25], K2 = [2.76, 3.25], T0 = [-1.89, 0], T1 = [-3.31, 4.24], T2 = [-6.6, 5.3], T3 = [-9.6, 3.9], T4 = [-10.8, 0], KW = 3.04, KH = 3.82, HS = 11.2, HB = 15.4, KAL = 3.8; // set köşeleri; kapı sövesi; burç köşeleri; geçit eni ve boyu; sur ve burç yüksekliği; sur kalınlığı
 const isit = (L, k) => L.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
@@ -99,6 +100,7 @@ export function hafirHazretleri(S) {
   function yol() { const P = (u, d) => M(u, kot(u, d) + 0.02, d), D = [[-0.0, KW], [-0.0, 9], [-0.0, 13]]; void D; for (let i = 0; i < 14; i++) for (let j = -4; j < 13; j++) { const u = i, d = j, icer = d < 0; if (icer && (u >= 3.1)) continue; const u1 = icer ? Math.min(KW, u + 1) : u + 1; Y("Yol").dort(P(u, d + 1), P(u1, d + 1), P(u1, d), P(u, d), [u / 3, d / 3, u1 / 3, d / 3, u1 / 3, (d + 1) / 3, u / 3, (d + 1) / 3], [0.6, 0.6, 0.62]); } for (let i = 0; i < (cep ? 40 : 150); i++) { const s = 4.2 + r() * 11; ot(Y("Ot"), P(s, 0.05 + r() * 0.35), 0.06 + r() * 0.22, r, r() < 0.6 ? R.yap : R.kuru, 7); } }
   o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -13 && u < 17 && d > -7 && d < 22; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); surlar(); set(); yol(); };
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  renkAyar(o, { hahSur: [0.94, 0.96, 0.98], hahTas: [0.97, 1, 1.03] }); // 31. tur: fotoğraftan ölçülen renk
   return cevre30(S, o, (A) => {
     // Kemerin iki yanındaki yuvarlak trafik levhaları (içi boş) ve sarı-siyah uyarı bantları
     for (const [x, y, e] of [[9.0, 0.0, 1], [9.9, -2.0, -1]]) { const z = S.h(x, y), n = [-0.55, -0.83]; A.direkCubuk([x, y, z - 0.1], [x, y, z + 3.1], 0.032, "#8b9092"); A.yuvarlakLevha([x, y], n, 2.8, { R: 0.29 }); A.yuvarlakLevha([x, y], n, 2.16, { R: 0.29 }); for (let i = 0; i < 6; i++) S.kutu("cvoBoya", [x + n[0] * 0.05, y + n[1] * 0.05], [-n[1], n[0]], z + 0.5 + i * 0.14, 0.24, 0.02, 0.14, A.renk(i % 2 ? "#16171a" : "#e9b91c")); }

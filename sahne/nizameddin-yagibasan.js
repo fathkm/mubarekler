@@ -20,7 +20,7 @@ import { doseme as doseme30, otsuz as otsuz30 } from "./bulut-c-cevre.js";
 
 const AZ = 56, s0 = 2.23, t0 = 3.012, RA = s0 + t0, CD = -RA, MR = [2.6, -3.6], NN = yonV(AZ), O0 = [MR[0] + NN[0] * RA, MR[1] + NN[1] * RA], HT = 5.11, HE = 5.28, HA = 9.9, OV = 0.17;
 const V8 = [[-s0, 0], [s0, 0], [RA, -t0], [RA, -t0 - 2 * s0], [s0, -2 * RA], [-s0, -2 * RA], [-RA, -t0 - 2 * s0], [-RA, -t0]]; // önden sağa doğru
-const R = { tas: T_(["#686663", "#72706d", "#5e5d5a", "#7a7773", "#6d6a65", "#646260", "#74706a"]), alt: T_(["#6c6c68", "#7b7767", "#66675f", "#757570"]), moloz: T_(["#6d5f52", "#5d534b", "#7b6b5b", "#50494a"]), der: T_(["#979896"])[0], tug: T_(["#9c5e55", "#a86c62", "#8f544c", "#ad776b"]), harc: T_(["#b1948a"])[0], ahs: T_(["#7c2f0c", "#7a2f0b", "#702808"]), cer: T_(["#5f240e", "#52200c"]), kur: T_(["#64625e"])[0], koyu: T_(["#2f2d2b"])[0], ic: T_(["#26221e"])[0], dem: T_(["#1c1c1e"])[0], sar: T_(["#c2a03c"])[0], mer: T_(["#d3cfc2", "#c8c7ba", "#dcd6c8", "#c3cbbf"]), gok: T_(["#cfdbe4"])[0], ot: T_(["#6f8a3a", "#8a9a48", "#5a7a30", "#a3a45a"]) };
+const R = { tas: T_(["#66686b", "#707275", "#5d5f61", "#787a7c", "#6a6b6c", "#626467", "#717170"]), alt: T_(["#6c6c68", "#7b7767", "#66675f", "#757570"]), moloz: T_(["#6d5f52", "#5d534b", "#7b6b5b", "#50494a"]), der: T_(["#979896"])[0], tug: T_(["#9c5e55", "#a86c62", "#8f544c", "#ad776b"]), harc: T_(["#b1948a"])[0], ahs: T_(["#7c2f0c", "#7a2f0b", "#702808"]), cer: T_(["#5f240e", "#52200c"]), kur: T_(["#64625e"])[0], koyu: T_(["#2f2d2b"])[0], ic: T_(["#26221e"])[0], dem: T_(["#1c1c1e"])[0], sar: T_(["#c2a03c"])[0], mer: T_(["#d3cfc2", "#c8c7ba", "#dcd6c8", "#c3cbbf"]), gok: T_(["#cfdbe4"])[0], ot: T_(["#6f8a3a", "#8a9a48", "#5a7a30", "#a3a45a"]) };
 const malz = (cep) => soMalzeme("nyb", cep, 3001, (Y) => ({ nybTas: kufekiM(doku(Y(kufekiT(3003, 1.8)), { tam: true })), nybAhsap: Mt({ roughness: 0.75 }), nybDemir: Mt({ roughness: 0.6, metalness: 0.2 }), nybLevha: Mt({ roughness: 0.45, metalness: 0.1 }), nybIc: Mt({ roughness: 0.95 }), nybGok: Mt({ roughness: 1, emissive: "#8ea3b2", emissiveIntensity: 0.6 }), nybOt: Mt({ roughness: 0.95, side: 2 }) }));
 
 export function nizameddinYagibasan(S) {
@@ -33,7 +33,7 @@ export function nizameddinYagibasan(S) {
     alan: [["zemin", [Q(-7.4, 1.05), Q(3.9, 1.05), Q(6.6, -3), Q(6.6, -9), Q(-7.4, -9)]], ["toprak", [Q(-9, 12), Q(12, 12), Q(12, 0.8), Q(-9, 0.8)]], ["toprak", [Q(6.4, 2), Q(16, 2), Q(16, -14), Q(6.4, -14)]]],
     agac: [["cinar", ...Q(9.5, -15), 0.6], ["cinar", ...Q(-11, -13), 0.7], ["cinar", ...Q(3, -16.5), 0.55]], sil: (b) => Math.hypot(b.m[0] - orta[0], b.m[1] - orta[1]) < 4.5, yuru: [...Q(-9, 9), ...Q(-10, 3)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + (k ? 18 : 12)), e: 0.05, d: k ? 21 : 16.5 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + (k ? 18 : 12)), e: 0.05, d: k ? 21 : 16.8 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(-3.4, 8, 1.65), Wp(-1.4, 7.2, 1.65)], bak: M(0, 3, -1), ad: "Nizameddin Yağıbasan Türbesi", yazi: "Kaynağa göre Nizameddin Yağıbasan, Dânişmend Gazi’nin torunudur; Niksar’da ve Tokat’ta birer medrese yaptırmıştır. 4 Ağustos 1164’te Çankırı’da vefat etmiş, Niksar’daki medresesinin haziresine gömülmüştür." },
     { yol: [Wp(-1.4, 7.2, 1.65), Wp(-0.3, 4.2, 1.65)], bak: M(0.1, 1.9, 0), ad: "Sekizgen yapı", yazi: "Koyu gri taş duvarları iki pembe tuğla kuşak dolanır; kapı ve pencerelerin üstünde kalın ahşap hatıllar vardır. Haritada yapının izi bulunmadığından yeri yaklaşıktır; görünmeyen yüzler sade çizildi." },

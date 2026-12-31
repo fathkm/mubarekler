@@ -55,15 +55,17 @@ export function hamzaBey(S) {
       if (i === KIBLE) { dv(F, "hbMoloz", sekilN(dortN(-h2, h2, 0, H1)), -0.4, 0.4); return; }
       // Kat kat içeri çekilen pencere nişi: düz pano, dış halka, iç halka, ayna
       const Wd = 1.17, ys = 2.02, dis = sivK(Wd, 1.32, ys, 24), e1 = 0.84, k1 = sivK(e1, 0.98, ys, 24), e2 = 0.57, k2 = sivK(e2, 0.68, ys, 20); void dis;
-      dv(F, "hbMoloz", sekilN(dortN(-h2, h2, 0, H1), [dortN(-1.27, 1.27, 0.22, 3.47)]), -0.09, 0.09); dv(F, "hbMoloz", sekilN(dortN(-1.27, 1.27, 0.22, 3.47), [boslukN(k1, 0.23)]), -0.2, 0.11); dv(F, "hbKufeki", sekilN(boslukN(sivK(e1 + 0.02, 1.0, ys, 24), 0.22), [boslukN(k2, 0.23)]), -0.31, 0.11);
-      kemerTasli(F, "hbTas", k1, 0.32, -0.09, T3, r, { derz: R.derz, kal: 0.014 }); kemerTasli(F, "hbTas", k2, 0.255, -0.2, T3, r, { derz: R.derz, kal: 0.014 });
-      F.serit("hbTas", sivK(Wd + 0.035, 1.36, ys, 24).reverse(), 0.035, -0.075, { kapali: false, r: R.tugla[0] });
-      dv(F, "hbKufeki", sekilN(boslukN(sivK(e2 + 0.02, 0.7, ys, 20), 0.22), [dortN(-0.37, 0.37, 0.36, 1.77)]), -0.46, 0.13);
-      altPencere(F, { W: 0.37, y0: 0.36, y1: 1.77, z: -0.31, sov: 0.1, der: 0.17, merR: R.mer, c: R.demir, ax: 0.125, ay: 0.165, k: 0.0115 });
+      dv(F, "hbMoloz", sekilN(dortN(-h2, h2, 0, H1), [dortN(-1.27, 1.27, 0.22, 3.47)]), -0.12, 0.12); dv(F, "hbMoloz", sekilN(dortN(-1.27, 1.27, 0.22, 3.47), [boslukN(k1, 0.23)]), -0.25, 0.13); dv(F, "hbKufeki", sekilN(boslukN(sivK(e1 + 0.02, 1.0, ys, 24), 0.22), [boslukN(k2, 0.23)]), -0.38, 0.13);
+      kemerTasli(F, "hbTas", k1, 0.3, -0.12, T3, r, { derz: R.derz, kal: 0.014 }); kemerTasli(F, "hbTas", k2, 0.25, -0.25, T3, r, { derz: R.derz, kal: 0.014 });
+      F.serit("hbTas", sivK(Wd + 0.035, 1.36, ys, 24).reverse(), 0.045, -0.1, { kapali: false, r: R.tugla[0] });
+      // Fotoğrafta pano ve niş kenarları dik tuğla sırasıyla çevrili
+      F.serit("hbTas", dortN(-1.31, 1.31, 0.22, 3.51), 0.05, 0.012, { r: R.tugla[1] }); for (const s of [-1, 1]) { for (const [e, z] of [[e1, -0.12], [Wd, -0.12], [e2, -0.25]]) for (let h = 0.26; h < ys - 0.06; h += cep ? 0.44 : 0.22) F.kutu("hbTas", s * (e + 0.03), h, z, 0.05, (cep ? 0.4 : 0.185), 0.03, R.tugla[((h * 9) | 0) % R.tugla.length]); }
+      dv(F, "hbKufeki", sekilN(boslukN(sivK(e2 + 0.02, 0.7, ys, 20), 0.22), [dortN(-0.37, 0.37, 0.36, 1.77)]), -0.47, 0.09);
+      altPencere(F, { W: 0.37, y0: 0.36, y1: 1.77, z: -0.38, sov: 0.1, der: 0.12, merR: R.mer, c: R.demir, ax: 0.125, ay: 0.165, k: 0.0115 });
     });
     let [y, d] = kirpiSacak(S, "hbTas", P0, g + H1, { sira: 2, dis: 0.19, h: 0.085, cik: 0.09, derz: R.derz, renkler: R.dis, r }); S.silme("hbKursun", P0, y, 0.09, d + 0.07, R.oluk); y += 0.09;
     const AK = AP - 0.36, P1 = cokg(C, AK, 8, N0), rn = 1 / Math.cos(Math.PI / 8); cokTorna(S, "hbKursun", C, [[(AP + d + 0.06) * rn, y - 0.01], [AK * rn, y + 0.2]], 8, N0 - Math.PI / 8, R.oluk.map((q) => q * 1.5));
-    const HK = 2.0, yk = y + 0.05; P1.forEach((a, i) => { const F = F_(a, P1[(i + 1) % 8], yk), h2 = F.l / 2, Wp = 0.33, y0 = 0.17, hp = 1.3; dv(F, "hbKufeki", sekilN(dortN(-h2, h2, 0, HK), [boslukN(sivri(Wp, Wp * 1.12, y0 + hp - Wp * 1.12, 14), y0)]), -0.3, 0.3); ustP(F, 0, Wp, y0, hp, 0); akinti(F, "hbEski", -h2, h2, HK, 0.42); for (const s of [-1, 1]) nem(F, "hbEski", s < 0 ? -h2 : 0.62, s < 0 ? -0.62 : h2, 0, 0.7); F.serit("hbTas", sivri(Wp + 0.33, (Wp + 0.33) * 1.12, y0 + hp - Wp * 1.12, 16).reverse(), 0.04, 0.02, { kapali: false, r: R.tugla[2] }); });
+    const HK = 2.0, yk = y + 0.05; P1.forEach((a, i) => { const F = F_(a, P1[(i + 1) % 8], yk), h2 = F.l / 2, Wp = 0.44, y0 = 0.13, hp = 1.5; dv(F, "hbKufeki", sekilN(dortN(-h2, h2, 0, HK), [boslukN(sivri(Wp, Wp * 1.12, y0 + hp - Wp * 1.12, 14), y0)]), -0.3, 0.3); ustP(F, 0, Wp, y0, hp, 0); akinti(F, "hbEski", -h2, h2, HK, 0.42); for (const s of [-1, 1]) nem(F, "hbEski", s < 0 ? -h2 : 0.74, s < 0 ? -0.74 : h2, 0, 0.7); F.serit("hbTas", sivri(Wp + 0.31, (Wp + 0.31) * 1.12, y0 + hp - Wp * 1.12, 16).reverse(), 0.04, 0.02, { kapali: false, r: R.tugla[2] }); });
     [y, d] = kirpiSacak(S, "hbTas", P1, yk + HK, { sira: 3, dis: 0.19, h: 0.085, cik: 0.09, derz: R.derz, renkler: R.dis, r }); S.silme("hbKursun", P1, y, 0.08, d + 0.08, R.oluk);
     y = kursunKubbe(S, "hbKursun", C, y + 0.08, { p: cokg(C, AK + d + 0.08, 8, N0), r: 4.72, H: 2.75, n: 28, etek: 0.22, c: R.kursun }); S.alem(C, y - 0.05, 0.62); o.tepe = y + 1 - g;
   }

@@ -11,6 +11,7 @@ import { biMedrese } from "./bitlis-ihlasiye-medrese.js";
 import { biCevre } from "./bitlis-ihlasiye-cevre.js";
 import { biIc, biCanli } from "./bitlis-ihlasiye-ic.js";
 import { cevre30, YES } from "./cevre30.js";
+import { renkAyar } from "./renk31.js";
 
 const PI = Math.PI;
 export const sinir = (x, a, b) => Math.max(a, Math.min(b, x)), yum = (a, b, x) => { const t = sinir((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -169,6 +170,7 @@ export function bitlisIhlasiye(S, odak) {
   ];
   if (odak) Object.assign(o, odak(o, S));
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  if (S.t?.id === "ziyaettin-han") renkAyar(o, { biTas: [0.9, 1.02, 1.08], biSilme: [0.9, 1.02, 1.08] }); // 31. tur: fotoğrafta kırmızısı daha az, boz kahverengi
   return cevre30(S, o, (A) => {
     if (S.t?.id === "ziyaettin-han") {
     // Fotoğrafta bakımlı çim değil, kurumuş ot: taş eteğin dibinde yabani ot öbekleri

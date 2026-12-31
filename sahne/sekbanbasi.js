@@ -109,6 +109,11 @@ export function sekbanbasi(S) {
     { const N = X.hat([-1.15, 1.72], [-0.38, 1.72]), k = renk("#3b3a39"); kutu("skbnBoya", N, N.l / 2, YOL - 0.05, N.l, 0.056, -0.5, 0, renk("#191817")); for (let i = 0; i <= 11; i++) kutu("skbnDemir", N, 0.02 + (i * (N.l - 0.04)) / 11, YOL, 0.034, 0.016, -0.5, 0, k); for (const z of [-0.5, -0.27, -0.04]) kutu("skbnDemir", N, N.l / 2, YOL, N.l, 0.017, z, z + 0.04, k); }
     for (const [a, b, z, Rr, H] of [[2.72, 0.07, 0, 0.05, 0.34], [2.78, 0.1, 0, 0.07, 0.12], [3.5, 0.08, 0, 0.08, 0.1], [3.62, 0.09, 0, 0.06, 0.08], [3.95, 0.1, 0, 0.06, 0.12], [0.2, 0.3, 0.03, 0.015, 0.03], [0.5, 0.42, 0, 0.02, 0.035]]) calilik(S, "skbn", P(a, b), g + z, { R: Rr, H, n: cep ? 60 : 150, L: R.ot, r, boy: a < 1 ? 0.011 : 0.024 }); otlar(S, o, "skbn", 40, (q) => [q() * 9, 1.13 + q() * 0.03, YOL], R.ot, { boy: [0.03, 0.12] });
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return bol(a, b) && b > -1; }; aralikAc(S, o, bos); bosalt(S, o, [[-4.5, 9.8, -13, 9]]); ev(); sur(); sag(); karsi(); zemin(); yakin(); };
+  // Bordürün üstündeki boyalı taşlar: mor, yeşil, mavi, mor, hardal, petrol mavisi (fotoğraftaki sırayla)
+  function boyaliBordur() {
+    const K = ["#7d5277", "#3f8a68", "#33599a", "#5b4387", "#b0853a", "#2f7f93"], l = 0.36; K.forEach((k, i) => { const a = 0.02 + i * (l + 0.012), c = kar(renk(k), 0.95), uv = [0, 0, 1, 0, 1, 1, 0, 1], F = Y("Boya"), z = 0.0, h = 0.15 + r() * 0.012, A = [[0.93, 0], [0.96, h], [1.12, h], [1.17, 0]], v = (x, j) => W(x, A[j][0], z + A[j][1]);
+      for (let j = 0; j < 3; j++) F.dort(v(a, j + 1), v(a + l, j + 1), v(a + l, j), v(a, j), uv, kar(c, [0.8, 1.06, 0.95][j])); F.dort(v(a, 0), v(a, 1), v(a, 2), v(a, 3), uv, kar(c, 0.85)); F.dort(v(a + l, 3), v(a + l, 2), v(a + l, 1), v(a + l, 0), uv, kar(c, 0.85)); });
+  }
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return bol(a, b) && b > -1; }; aralikAc(S, o, bos); bosalt(S, o, [[-4.5, 9.8, -13, 9]]); ev(); sur(); sag(); karsi(); zemin(); boyaliBordur(); yakin(); };
   return o;
 }

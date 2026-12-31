@@ -46,7 +46,7 @@ export function suleymanCelebi(S) {
   const X = eksen(S, C0, 63, [14, 14], 0.08), { P, ab, W: V, g, hat, pol, t } = X, cep = !!S.cep, A0 = -12.2, A1 = 5.1, B0 = -13.4, B1 = 8;
   const bx = (a, b, p = 0) => a > A0 - 0.6 - p && a < A1 + 0.3 + p && b > B0 - 0.6 - p && b < B1 + p;
   const o = sahneO(S, X, {
-    yari: 4, tepe: 4.2, vakit: "ogle", icKat: g, hedefKay: P(0, -2.3).map((v, i) => v - C0[i]), bakisAyar: { u: -0.62, e: 0.07, d: 7.6, dik: { s: -0.5, e: 0.08, d: 10.5 } }, yayDar: [-5, 6], yama: { m: P(-3, -3), y: 24 },
+    yari: 4, tepe: 4.2, vakit: "ogle", icKat: g, hedefKay: P(0, -2.3).map((v, i) => v - C0[i]), bakisAyar: { u: -0.2, e: 0.05, d: 7.2, dik: { s: -0.2, e: 0.08, d: 10.5 } }, yayDar: [-5, 6], yama: { m: P(-3, -3), y: 24 },
     icMalzeme: () => yasli(aMalzeme("snc", S.cep, 1422, () => ({ sncK: Mt({ map: doku(tasT(), { tam: true }), roughness: 0.93, side: 2 }), sncZem: Mt({ map: doku(zeminT(), { tam: true }), roughness: 0.95 }), sncKork: Mt({ map: doku(korkT(), { tam: true }), alphaTest: 0.5, side: 2, roughness: 0.95 }), sncKus: Mt({ map: doku(kusakT(), { tam: true }), roughness: 0.6 }), sncKit: levhaM(kitabeT(), cep), sncYap: Mt({ roughness: 0.75, side: 2 }) })), YAS),
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, A0 - 0.3 - a, a - A1 - 0.3), Math.max(0, B0 - 0.3 - b, b - B1)); return g - 0.05 + (h - g + 0.05) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (!bx(a, b)) return undefined; if (a < A0 + 0.5 || a > A1 - 0.4 || b < B0 + 0.6) return false; if (Math.abs(a) < HA + 0.25 && b < 0.25 && b > -L - 0.25) return Math.abs(a) < 0.72 && b > -0.75 && b < 0.3 ? true : false; return true; },
