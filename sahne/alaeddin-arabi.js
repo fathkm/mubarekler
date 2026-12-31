@@ -10,6 +10,7 @@ import { eksen, sahneO, bosalt, takimla, yaprakla, cimen } from "./sahabe-ortak.
 import { D4 } from "./vezir-ortak.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { aaMalzeme, R } from "./alaeddin-arabi-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 195, C0 = [-14.7, 8.44], L = 4.4, HC = 5.52, KW = 1.2, KY = 2.96, KH = 1.5, HO = 0.79, W0 = 0.96, HE = 0.55, KAL = 0.62; // yer; yüz eni, saçak altı, kemer yarı eni, üzengi, kemer boyu, oturma taşı, eşik yarı eni ve üstü, duvar
 const siv = (H, w) => (m) => { const s = Math.min(1, m / w); return H * (0.85 * Math.sqrt(Math.max(0, 1 - s ** 2.3)) + 0.15 * (1 - s)); };
@@ -59,5 +60,9 @@ export function alaeddinArabi(S) {
     cimen(S, "aaYaprak", W, 2200, (z) => { const k = z(); return k < 0.5 ? [-10 + z() * 13, -6.2 - z() * 4, 1.95] : k < 0.8 ? [8.6 + z() * 4, -5 + z() * 14, 0.2] : [-9 + z() * 5, -5 + z() * 14, 0.8]; }, r, R.ot, [0.06, 0.2]);
     const cali = (a, b, z0, q, H, n) => yaprakla(S, "aaYaprak", (z) => { const t = z() * 6.283, v = z(), e = Math.sqrt(0.2 + 0.8 * z()) * q * Math.sin(PI * (0.15 + 0.75 * v)); return [W(a + Math.cos(t) * e, b + Math.sin(t) * e, z0 + v * H), [Math.cos(t), Math.sin(t)]]; }, n, r, R.ot, 0.07, true); for (const [a, b, z0, q, H, n] of [[2.2, -7.2, 1.9, 0.8, 1.5, 380], [0.2, -7.8, 1.9, 1.0, 1.3, 380], [4.6, -8.2, 0.66, 1.0, 1.6, 380], [9.6, -2.6, 0.2, 0.9, 1.4, 380], [10.2, 1.4, 0.2, 0.7, 1.0, 260], [-4.9, -2.4, 0.8, 0.8, 1.2, 300]]) cali(a, b, z0, q, H, n); }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -6 && a < 11 && b > -9 && b < 13; }; aralikAc(S, o, bos); bosalt(S, o, [[-6, 11, -9, 13]]); agacEkle(S, [["karacam", ...PP(7.2, -4.6), 1.15], ["karacam", ...PP(4.4, -9.4), 1.2], ["karacam", ...PP(10.2, -8), 1.1], ["ihlamur", ...PP(-1.9, 1.7), 0.5], ["karacam", ...PP(8.9, -0.6), 0.75], ["karacam", ...PP(1.6, -11), 1.25], ["karacam", ...PP(-3.5, -12), 1.2], ["ihlamur", ...PP(-0.6, -10.5), 0.75], ["servi", ...PP(-7, -8), 1], ["karacam", ...PP(-9, -4), 0.9]]); yapi(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Önde solda yapraklı ağaç, sağda ince ibreli genç çam; yolda toprak lekesi ve dökük ibre
+    A.fidan([-18.0, 9.6], { H: 4.3, R: 1.5, n: 2800, b: 0.095, K: YES.acik }); A.ladin([-7.9, 9.4], { R: 1.7, H: 5.2, n: 6200, b: 0.075, govde: 0.7, K: YES.simsir }); A.dokuk([-12.6, 7.4], 4, 260); for (const [x, y] of [[-15.4, 10.4], [-9.9, 10.4], [-16.4, 11.4]]) A.kilic([x, y], { H: 0.22, n: 16 });
+  });
 }

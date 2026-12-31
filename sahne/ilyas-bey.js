@@ -12,6 +12,7 @@ import { D4 } from "./vezir-ortak.js";
 import { kutuK, cub } from "./bulut-b9-ortak.js";
 import { yatay } from "./bulut-b10-ortak.js";
 import { ilbMalzeme, R, MO, KI } from "./ilyas-bey-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 326.5, W = 4.63, L = 4.98, H = 1.9, HD = 1.72, PN = [2.19, 2.71, 0.94, 1.46], AG = [2.62, 1.3], DO = { u0: -7, u1: 9, d0: -10, d1: 10 };
 export function ilyasBey(S) {
@@ -54,5 +55,12 @@ export function ilyasBey(S) {
     // Arkada açık yeşil çalılar
     for (const [u, v, e, h] of [[5.9, -5.6, 0.9, 2.3], [7.3, -6, 1, 2.5], [-1.2, -8.4, 0.8, 1.9], [3.4, -7.4, 0.9, 2.6]]) yaprakla(S, "ilbYaprak", (z) => { const a = z() * 6.283, f = Math.acos(1 - 1.8 * z()), k = e * (0.75 + 0.35 * z()); return [I(u + Math.cos(a) * Math.sin(f) * k, v + Math.sin(a) * Math.sin(f) * k, h * 0.52 + Math.cos(f) * h * 0.5 * (0.8 + 0.3 * z())), [Math.cos(a), Math.sin(a)]]; }, 1500, r, R.cali, 0.085, true); }
   o.yap = () => { govde(); cati(); cevre(); agacEkle(S, [["cinar", ...PP(-2.0, -5.2), 0.8], ["servi", ...PP(-3.6, -10.6), 0.9], ["cinar", ...PP(8.6, -11.5), 0.8]]); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Fotoğrafta avluyu iki yandan daraltan yapılar: solda geniş saçaklı alçak bina, sağda taş kaideli, yatay kaplamalı bina
+    const Bk = (m, L, W, H, c, k) => { const z = S.h(...m) - 0.2; S.kutu("cvoTas", m, [0, 1], z, L, W, H, A.renk(c), 0.95); S.kutu("cvoTas", m, [0, 1], z, L + 0.12, W + 0.12, k, A.renk("#8f897c"), 0.85); return z; };
+    { const m = [6.3, 5.6], z = Bk(m, 6.4, 3, 3.6, "#cfc7ae", 0.45); S.kutu("cvoAhsap", m, [0, 1], z + 3.6, 7.6, 4.2, 0.14, A.renk("#6d4a33"), 0.8); S.kirma({ m, u: [0, 1], L: 6.4, W: 3 }, z + 3.74, { tasma: 0.6, egim: 0.45, r: A.renk("#9a5a42"), baca: false });
+      for (const y of [4.1, 7.0]) { S.kutu("cvoAhsap", [4.79, y], [0, 1], z + 1.35, 1.1, 0.1, 1.5, A.renk("#5c3b28"), 0.8); S.kutu("cvoDemir", [4.75, y], [0, 1], z + 1.45, 0.9, 0.06, 1.3, A.renk("#1c2328"), 0.9); } }
+    { const m = [-9.4, 0.6], z = Bk(m, 9, 4, 7.6, "#c9c6bb", 1.5), C = A.renk("#a9a69b"); for (let i = 0; i < (A.cep ? 10 : 26); i++) S.kutu("cvoTas", [-7.39, 0.6], [0, 1], z + 1.6 + i * 0.23, 9, 0.03, 0.03, C, 0.7); S.kirma({ m, u: [0, 1], L: 9, W: 4 }, z + 7.6, { tasma: 0.4, egim: 0.4, r: A.renk("#a5664c"), baca: false }); }
+  });
 }

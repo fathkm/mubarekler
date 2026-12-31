@@ -11,6 +11,7 @@ import { ag } from "./uc-kumbetler-orgu.js";
 import { hazireTas } from "./hazire-tas-ortak.js";
 import { arac, egri, kabirB } from "./bulut-b-ortak.js";
 import { mhMalzeme, R } from "./molla-husrev-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 243, EN = 2.06, BOY = 4.13, EG = 0.05, KB = 0.38, AD = 16, AE = 8, U0 = -9, U1 = 1.55, D0 = -13.8, D1 = 9;
 export function mollaHusrev(S) {
@@ -77,5 +78,9 @@ export function mollaHusrev(S) {
     bulut([2.7, -4.6, 2.6], [0.9, 1.6, 1.1], 4200, R.acik, 0.06, 0.4); bulut([2.9, -1.2, 3.4], [0.9, 1.2, 0.8], 2600, R.acik, 0.07, 0.4); bulut([2.6, -9, 2.6], [0.8, 1.8, 1.0], 3200, R.acik, 0.07, 0.4); boru([[2.6, -4.6, 0, 0.08], [2.65, -4.6, 2.5, 0.05]], 8, R.kabuk);
     yaprakla(S, "mhYaprak", (z) => [W(U0 + 0.3 + z() * (U1 - U0 - 0.5), D0 + 0.3 + z() * (D1 - D0 - 0.6), 0.016), [z() - 0.5, z() - 0.5]], cep ? 500 : 2200, r, R.igne, 0.014, true); cimen(S, "mhYaprak", W, cep ? 500 : 1600, (z) => { const a = z() < 0.5 ? -6.4 + z() * 1.8 : -3.3 + z() * 1.1, b = D0 + 0.4 + z() * 22; return (a > -3.4 && b < 0.3) || (a > -4.7 && a < -3.4) ? null : [a, b, 0.01]; }, r, R.ot, [0.04, 0.12]); }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > U0 - 1 && a < U1 + 1.6 && b > D0 - 1 && b < D1 + 1; }; aralikAc(S, o, bos); bosalt(S, o, [[U0 - 1, U1 + 1.6, D0 - 1, D1 + 1]]); parmaklik(); kabir(); taslar(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Taş döşemede dökük ibre ve yaprak, ayak taşlarının dibinde yer örtüsü, duvar dibinde gölge bitkisi
+    A.dokuk([1.6, 7.4], 3.6, 460); A.tarh([4.6, 6.7], [7.6, 10.4], 0.35, { h: 0.28, sik: 110, by: 0.055, K: YES.koyu }); for (const [x, y] of [[-0.4, 12.4], [2.0, 13.4], [3.8, 14.6]]) A.cali([x, y], { R: 0.4, H: 0.5, n: 260, b: 0.05 });
+  });
 }

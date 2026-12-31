@@ -14,6 +14,7 @@ import { R } from "./ebu-seybe-doku.js";
 import { ebIc } from "./ebu-seybe-ic.js";
 import { esIc, esCanli, esMalzeme } from "./ebu-seybe-oda.js";
 import { ebCati, ebCardak, ebSurlar } from "./ebu-seybe-cevre.js";
+import { cevre30, YES } from "./cevre30.js";
 
 export const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], FL = 0.32, FB = 3.2, FA = -3.8, FD = 4.7, KAPI = 3.0, KW = 1.1, KH = 2.2, PEN = [0.85, -1.05, -2.75], PW = 1.0, PY0 = 0.95, PY1 = 2.85, BP = [1.35, -1.25], B1 = [1, 1, 1]; // FB güney yüz, FA batı yüz, FD doğu uç, BP batı pencereleri
 export const HA = -4.4, HB = -9.2, HS = -3.2, SAC = 3.95, SUR = [[5.95, -3.3], [3.75, 23.2]], K1 = [9.35, -7.85], K2 = [-2.9, 30.2]; // Hamdullah odası: batı yüzü, kuzey ucu, güney ucu; SAC saçak altı; K1, K2 burçlar
@@ -77,5 +78,10 @@ export function ebuSeybe(S) {
       if (k % 3 === 0) { const L = 1.7 + r() * 0.4, q = 0.42, V = (x, h, z = 0) => W(a + x, b + z, h); for (const [x, w, z0, z1] of [[L / 2, L, -q, -q + 0.14], [L / 2, L, q - 0.14, q], [0.07, 0.14, -q, q], [L - 0.07, 0.14, -q, q]]) kutu("ebDuz", V, x, -0.05, w, 0.22, z0, z1, kar(sec(R.mezar), 0.92)); for (let j = 0; j < (cep ? 5 : 14); j++) ot(Y("Ot"), W(a + 0.2 + r() * (L - 0.4), b + (r() - 0.5) * 0.5, 0.02), 0.1 + r() * 0.18, r, r() < 0.25 ? R.cic : R.yaprak, 4); } }
     for (let i = 0; i < (cep ? 260 : 1300); i++) { const a = -22 + r() * 24.5, b = -13 + r() * 33; if (icte(HAZ, a, b)) ot(Y("Ot"), W(a, b, -0.02), 0.06 + r() * 0.2, r, R.ot, 4); } for (const [a, b] of [[-7.3, 1.2], [-7.4, -3.8], [-4.2, 6.5], [0.6, 6.5], [-7.4, -8.8]]) for (let j = 0; j < (cep ? 22 : 60); j++) ot(Y("Ot"), W(a + (r() - 0.5) * 0.8, b + (r() - 0.5) * 0.9, 0.1), 0.18 + r() * 0.26, r, r() < 0.4 ? R.cic : R.yaprak, 4); }
   o.yap = () => { yapi(); ebCati(S, o); ebCardak(S, o); ebSurlar(S, o); hazire(); (o.merkez === C ? esIc : ebIc)(S, o); }; // komşu odanın sahnesinde (hamdullah.js) bu odanın eski, hafif çizimi kalır
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Türbelere inen yolun kıyısındaki sokak feneri, genç serviler ve çiçekli yeşillik
+    A.fener(P(-7.3, -11.4), { H: 3.4 }); for (const [a, b, H] of [[-7.8, -14, 4.2], [-8.0, -9.4, 3.6]]) A.ladin(P(a, b), { R: 0.5, H, n: 1300, b: 0.07, govde: 0.2, K: YES.koyu });
+    for (const [a, b] of [[-8.6, -5.4], [-8.8, -2.6], [-8.5, 0.4], [-8.9, 2.6]]) A.cali(P(a, b), { R: 0.55, H: 0.75, n: 480, b: 0.06, cicek: ["#c8325a", "#e07a94"].map(A.renk), co: 0.12 });
+  });
 }

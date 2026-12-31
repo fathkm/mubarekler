@@ -12,6 +12,7 @@ import { D4, mermerM, yerM } from "./pasa-ortak.js";
 import { yonV, kupTasT } from "./dort-turbe-ortak.js";
 import { cepheM, acikYan, petekT } from "./bulut-k-ortak.js";
 import { yuzT, molozI } from "./izzi-bedreddin-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const isit = (L, k) => L.map((c) => [c[0] * k * 1.03, c[1] * k, c[2] * k * 0.93]);
 const R = { m: isit(T_(["#cbcbc7", "#bcbebb", "#d6d6d2"]), 1.32), yosun: isit(T_(["#a9b0a4"]), 1.15)[0], bakir: T_(["#5f6f62"])[0], demir: T_(["#414c47"])[0], kara: T_(["#17191b"])[0], alem: T_(["#4f7568"])[0], tas: isit(T_(["#aeb7be", "#a5aeb6", "#b6bec5"]), 1.02), koyu: T_(["#565a60"])[0], krem: isit(T_(["#ddd9cf"]), 1.1)[0], harp: isit(T_(["#a3a39c"]), 1.1)[0], tugla: T_(["#a07060"])[0], celik: T_(["#9ba1a6"])[0], ot: T_(["#6b7d42"])[0] };
@@ -76,5 +77,9 @@ export function izziBedreddin(S) {
     Y("Yol").duz([Q(-B + 0.3, -0.3), Q(-0.3, -0.3), Q(-0.3, -B + 0.3), Q(-B + 0.3, -B + 0.3)], null, g + 0.62, [0.7, 0.72, 0.72], 4); kutu(mm, M, -3.48, 0.62, 2.5, 0.35, -4.2, -2.9, R.m[1]); kutu(mm, M, -3.48, 0.97, 2.3, 0.32, -4.05, -3.05, R.m[0]);
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -11 && u < 10 && d > -9 && d < 13; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); YZ.forEach(yuz); kafes(); duvar(); merdiven(); ic(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Türbenin ve kapının ardında yükselen koyu yeşillik
+    for (const [a, b, H, R] of [[3.4, -5.4, 5.0, 1.6], [7.6, -5.8, 4.4, 1.5]]) A.fidan(Q(a, b), { H, R, n: 2400, b: 0.11, K: YES.koyu }); for (const [a, b] of [[2.2, -2.2], [5.2, -2.6], [7.4, -2.2]]) A.cali(Q(a, b), { R: 0.7, H: 1.3, n: 620, b: 0.08, K: YES.simsir });
+  });
 }

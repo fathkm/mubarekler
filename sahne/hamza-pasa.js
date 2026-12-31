@@ -11,6 +11,7 @@ import { hazireTas } from "./hazire-tas-ortak.js";
 import { agacEkle, arac, kabirB } from "./bulut-b-ortak.js";
 import { donelY } from "./kesme-orgu-ortak.js";
 import { hmpMalzeme, R, DV } from "./hamza-pasa-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 300, s = 2.7, ap = s * Math.sqrt(3) / 2, HK = [[-s / 2, 0], [s / 2, 0], [s, -ap], [s / 2, -2 * ap], [-s / 2, -2 * ap], [-s, -ap]], q = 0.37, DW = 0.5, HP = 0.58, HB = 2.8, HS = 2.93, HT = 4.36, HC = 4.61;
 // Yol kıyısındaki parmaklıklı duvar
@@ -76,5 +77,10 @@ export function hamzaPasa(S) {
     // Otların arasındaki alçak taşlar ve sarmaşık
     bulut([-2.6, 7.6, yer(-2.6, 7.6) + 0.1], [1.1, 0.6, 0.25], 900, R.sarmasik, 0.07, 0.3); bulut([7.4, 2.6, yer(7.4, 2.6) + 0.8], [1.0, 1.0, 1.1], 2000, R.koyuY, 0.11, 0.3); bulut([-5.0, -1.9, yer(-5, -1.9) + 1.4], [0.9, 0.8, 1.6], 2200, R.sarmasik, 0.09, 0.3); }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a, b - 3) < 13; }; aralikAc(S, o, bos); bosalt(S, o, [[-12, 9, -9, 15]]); agacEkle(S, [["servi", ...PP(-7.0, -1.6), 1.1], ["servi", ...PP(-10.2, 3.4), 1.25], ["servi", ...PP(-4.6, -3.4), 1.05], ["servi", ...PP(6.6, -2.2), 1.2], ["servi", ...PP(7.6, 2.0), 1.15], ["ladin", ...PP(-9.2, 9.6), 1.0]]); govde(); kabirler(); hazire(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Türbenin önünde çimsiz, kızıl kahve toprak; dökük yaprak ve alçak, seyrek yeşillik
+    A.yama("Toprak", [[-8.4, -0.8], [-5.2, -2.6], [-1.8, -2.9], [-1.2, 2.6], [-3.4, 4.4], [-7.6, 4.2]], { ust: 0.03, c: A.renk("#5a4a3d"), m: 1.6 }); A.dokuk([-5.2, 1.4], 4.2, 620);
+    for (const [x, y, R] of [[-7.6, 1.0, 0.45], [-6.2, -0.8, 0.5], [-5.0, 3.6, 0.42], [-3.4, -2.4, 0.5], [-8.6, 3.4, 0.4], [2.8, 3.4, 0.6]]) A.cali([x, y], { R, H: R * 1.1, n: 330, b: 0.06, K: YES.acik });
+  });
 }

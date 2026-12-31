@@ -13,6 +13,7 @@ import { ot } from "./uc-kumbetler-orgu.js";
 import { agacEkle, alemB, arac, bordur, citCali, fenerB } from "./bulut-b-ortak.js";
 import { basF, basN, dalAgac, lekeSer } from "./bulut-b13-ortak.js";
 import { haMalzeme, R } from "./habesi-mehmed-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 316.8, C0 = [0, 0], A = 4.0, EN = 4.52, YER = -0.1, US = 6.2; // yarı derinlik, yarı cephe, bahçe kotu, saçak silmesinin başı
 export function habesiMehmed(S) {
@@ -81,5 +82,9 @@ export function habesiMehmed(S) {
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 7 && b > -8 && b < 20; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 7, -8, 20]]);
     agacEkle(S, [["cinar", ...bt(-7.6, 3.2), 1.5], ["cinar", ...bt(4.5, 5.0), 1.35], ["ihlamur", ...bt(-6.2, -4.4), 1.0], ["ihlamur", ...bt(-7.6, -9), 1.0]]);
     govde(); ust(); kapi(); kemerIz(); bahce(); camiDuvar(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Taş yola dökülmüş yapraklar, tarhların dibinde koyu yer örtüsü ve sağdaki sık ağaç tacı
+    A.dokuk([-5.6, 5.0], 3.6, 260); A.tarh([-0.6, 9.4], [2.6, 5.2], 1.1, { h: 0.42, sik: 130, by: 0.07, K: YES.koyu }); A.tarh([-9.9, 4.0], [-5.6, 0.4], 0.9, { h: 0.46, sik: 130, by: 0.07, K: YES.koyu }); A.fidan([-8.4, -0.6], { H: 6.2, R: 1.9, n: 3000, b: 0.12, K: YES.koyu });
+  });
 }

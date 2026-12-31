@@ -15,6 +15,7 @@ import { ot } from "./uc-kumbetler-orgu.js";
 import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM, sarmal } from "./bulut-k-ortak.js";
 import { mezarTakim, satirT } from "./bulut-k-mezar.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 332, UZ = 2.352, H1 = 0.268, H2 = 0.394, H3 = 0.537, DER = -1.79, KU = 1.18, KD = -0.9, PX = 16, PY = -15; // yön; alt basamağın boyu, kotlar, derinlik; kabrin ortası; kayıt noktasına göre yeri
 const isit = (Q, k) => Q.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
@@ -82,5 +83,9 @@ export function aliEmiriEfendi(S) {
     Z.ust("Toprak", -6.9, 9.9, -14.1, 3.9, 0.004, [0.86, 0.96, 0.8], 2.4); for (let i = 0; i < (cep ? 420 : 2000); i++) { const u = -6.6 + r() * 16.2, d = -13.6 + r() * 17.2; if ((u > -0.05 && u < 2.45 && d > -3.2 && d < 0.05) || (u > 2.85 && u < 4.3 && d > -9) || (u > 1.5 && d < -6.3 && d > -9) || (u > 4.9 && u < 7.8 && d < -2.3 && d > -5.7)) continue; ot(Y("Ot"), M(u, 0, d), 0.03 + r() * 0.05, r, R.cim, 6); }
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -7.2 && u < 10.5 && d > -15 && d < 8; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); kabir(); komsular(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Çimde dökük yaprak, arka yolun kıyısında budanmış alçak çit ve gümüşî ibreli genç ladin
+    A.dokuk([15.6, -14.6], 4, 300); A.cit([[21.4, -20.6], [16.6, -22.6]], { w: 0.6, h: 0.6, sik: 260, b: 0.06, K: YES.koyu }); A.ladin([20.2, -19.2], { R: 1.25, H: 4.2, n: 2600, b: 0.085, govde: 0.3, K: ["#6b7452", "#7c8260", "#565f45"].map(A.renk) });
+  });
 }

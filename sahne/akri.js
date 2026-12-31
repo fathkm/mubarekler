@@ -7,6 +7,7 @@ import { rasgele } from "./dokular.js";
 import { akMalzeme } from "./akri-doku.js";
 import { duz, yay } from "./mihrisah-ortak.js";
 import { P2, UV, kar, cubuk, ag, kavuk, renk, B } from "./barok-ortak.js";
+import { cevre30, YES as YSC } from "./cevre30.js";
 
 const W0 = [2, -4.9], u = [0.585, 0.811], n = [-0.811, 0.585], KS = [17.6, 16.7], kd = [-0.824, 0.566], kn = [-0.566, -0.824], IZ = 0.9, SZ = 0.45, ST = 2.8, SO = 3.9, SR = 1.6, YR = 7.2, YA = 0.985, DUV = 1.75;
 const az = (61 * Math.PI) / 180, ge = [Math.sin(az), Math.cos(az)], gf = [-ge[1], ge[0]], GC = [5.6, 7.8], KH = 0.8, icinde = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > y !== p[j][1] > y && x < ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
@@ -24,8 +25,8 @@ export function akri(S) {
   const YOL = [[D(12.4, 1.98), D(15.2, 1.98), D(15.2, 4.4), D(12.4, 4.4)], [D(12.4, 4.4), D(15.2, 4.4), G(-1.3, 7.3), G(1.9, 7.3)], [G(-2.75, 0.9), G(4.3, 0.9), G(4.3, 7.3), G(-1.3, 7.3), G(-2.75, 3.6)], [G(1.95, -1.6), G(4.3, -1.6), G(4.3, 0.9), G(1.95, 0.9)], [G(4.3, 2.2), G(8.7, 2.2), G(8.7, 3.8), G(4.3, 3.8)]].map((p) => ccw(p));
   const KABIR = [], ONCE = [[13.9, 1.45, 1.1]]; // elle konan ağaç: [t, o, ölçek]
   const o = {
-    A, D, G, Z, T: G, merkez: GC, yari: 3.2, on: [0.811, -0.585], tepe: 7, vakit: "sabah", insanOto: 0, eskiMezar: true, hedefKay: [2.6, -1.2], icMalzeme: () => akMalzeme(S.cep),
-    yayDar: [-3, 5], bakis: { u: [0.93, -0.37], e: 0.2, d: 21 }, bakisSec() { this.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 32 : 21; }, yuru: [...G(5.6, 4.6), ...G(0, 0)], dolu: [SEB, HAZ, ccw([G(-1.9, -0.95), G(1.9, -0.95), G(1.9, 0.95), G(-1.9, 0.95)])],
+    A, D, G, Z, T: G, merkez: GC, yari: 3.2, on: [0.811, -0.585], tepe: 7, vakit: "sabah", insanOto: 0, eskiMezar: true, hedefKay: [1.6, -3.7], icMalzeme: () => akMalzeme(S.cep),
+    yayDar: [-3, 5], bakis: { u: [0.93, -0.37], e: 0.12, d: 15 }, bakisSec() { this.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 26 : 15; }, yuru: [...G(5.6, 4.6), ...G(0, 0)], dolu: [SEB, HAZ, ccw([G(-1.9, -0.95), G(1.9, -0.95), G(1.9, 0.95), G(-1.9, 0.95)])],
     alan: [["mezarlik", HZR], ["kaldirimZ", ccw([A(-5, -2), A(26.6, -2), A(26.6, 0), A(9.6, 0.3), A(ST, 4), A(-4, 0.3)])]], engeller: [],
     agac: [["cinar", ...A(...ONCE[0]), ONCE[0][2]], ["servi", ...A(21.6, 9.4), 1.1], ["servi", ...D(4.2, 3.4), 0.95], ["servi", ...D(9.6, 9.8), 1.2], ["cam", ...A(19.4, 10.6), 0.85], ["servi", ...A(12.6, 12.6), 1]],
     sil: (b) => { const [t, y] = to(...b.m), [s, d] = sd(...b.m); return (t > -4 && t < 27 && y > -2 && y < 11 && b.A < 90) || (s > 0 && s < 28 && d > -1 && d < 8 && b.A < 160); },
@@ -48,7 +49,11 @@ export function akri(S) {
     { yol: [QG(3.9, 2.3, 2.65), QG(5.6, 3.3, 2.6), QG(8.1, 3.6, 2.72)], bak: QG(6.35, 0.25, 2.05), ad: "Ârif Hikmet Bey'in kabri", yazi: "Hazirenin ve sebilin bânisi olan Şeyhülislam Ârif Hikmet Bey, Medine'deki meşhur kütüphanenin de kurucusudur. Kabrinin hazire içindeki yeri ve biçimi burada yaklaşık gösterildi." }
   ];
   o.insan = () => [[...G(0.9, 3.2), Z + IZ, G(0, 0), "dua", "amca"], [...D(9.5, -2.6), Z, D(16, -2), "bagli", "ceketli", 1], [...A(12.4, -1.1), Z, A(12.4, 5), "dua", "hanim", 1]];
-  o.yap = () => { cep = !!S.cep; suz(); zemin(); sebil(); cephe(); cesme(); duvarlar(); kapi(); hazne(); kabir(); komsular(); bitki(); }; return o;
+  const A_ = A; o.yap = () => { cep = !!S.cep; suz(); zemin(); sebil(); cephe(); cesme(); duvarlar(); kapi(); hazne(); kabir(); komsular(); bitki(); }; // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Hazire duvarının ardında, parmaklığın üstünden taşan yeşillik
+    for (const [t, o, H, R] of [[14, 2.6, 3.2, 1.0], [18.4, 2.2, 2.9, 0.95], [23.6, 3.0, 3.6, 1.2]]) A.fidan(A_(t, o), { H, R, n: 1500, b: 0.09, K: YSC.simsir }); for (const [t, o] of [[11.4, 1.6], [16, 1.7], [20.6, 1.5], [25, 1.8]]) A.cali(A_(t, o), { R: 0.75, H: 1.5, n: 700, b: 0.08 });
+  });
 
   // Setin ön kenarı (X: sebil ekseninden uzaklık)
   function set(X) { const P = [[-7, 0.1], [-6, 0.12], [-4.6, 0.95], [-3.2, 0.95], [-2.2, 0.55], [-1, 0.28], [0, 0.24], [1.2, 0.4], [2.2, 0.85], [3.4, 1.22], [4.6, 1.02], [5.6, 0.3], [7, 0.05]]; if (X <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (X <= P[i][0]) { const t = yum((X - P[i - 1][0]) / (P[i][0] - P[i - 1][0])); return P[i - 1][1] + (P[i][1] - P[i - 1][1]) * t; } return P.at(-1)[1]; }

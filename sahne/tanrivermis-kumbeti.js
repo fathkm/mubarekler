@@ -13,6 +13,7 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, yolBosalt, plakaT, yaprakKume, dqYap, siraYap } from "./bulut-c-ortak.js";
 import { tasT } from "./ahi-emir-ahmed.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const A = 3.436, TA = Math.tan(PI / 8), HB = 6.64, HE = 6.98, RE = 3.56, UC = 13.8, HP = -0.45, HZ = -1.3, KI = 3.02;
 const SR = [-0.42, 0.02, 0.52, 0.99, 1.46, 1.86, 2.22, 2.6, 2.96, 3.37, 3.8, 4.22, 4.58, 4.93, 5.25, 5.62, 5.96, 6.28, HB];
@@ -31,7 +32,7 @@ export function tanrivermisKumbeti(S) {
     yer: (x, y, h) => { const q = Math.hypot(...ab(x, y)), t = Math.max(0, Math.min(1, (q - RA) / 7)); return lr(g + HZ - 0.22, h, t * t * (3 - 2 * t)); },
     serbest: (x, y) => { const q = Math.hypot(...ab(x, y)), [e, f] = icE(x, y); if (q < 4.6 || (e > -3.9 && e < 2.1 && f > 0 && f < 9.2) || (e > 1.6 && e < 7.2 && f > 8.7 && f < 14.5)) return false; return undefined; },
     dolu: [Array.from({ length: 8 }, (_, k) => { const f = (k + 0.5) * PI / 4, q = A / Math.cos(PI / 8); return P(q * Math.sin(f), q * Math.cos(f)); }).reverse(), [[YK[0], 1], [YK[1], 1], [YK[1], YK[2]], [YK[0], YK[2]]].map((v) => P(...E(v))), [[KO[0], KO[2]], [KO[1], KO[2]], [KO[1], KO[3]], [KO[0], KO[3]]].map((v) => P(...E(v)))],
-    sil: (z) => { const m = z.m || [99, 99]; return Math.hypot(...m) < 5 || Math.hypot(m[0] + 6.6, m[1] - 7.2) < 4; }, alan: [["toprak", [P(-11, -11), P(11, -11), P(11, 11), P(-11, 11)]]], agac: [["cinar", ...P(...E([-7.6, 9.4])), 0.62], ["cinar", ...P(...E([-5.2, 13])), 0.55], ["cinar", ...P(-8.5, -4), 0.7]], yuru: [...P(6, 8), ...P(-6, 8)]
+    sil: (z) => { const m = z.m || [99, 99]; return Math.hypot(...m) < 5 || Math.hypot(m[0] + 6.6, m[1] - 7.2) < 4; }, alan: [["toprak", [P(-11, -11), P(11, -11), P(11, 11), P(-11, 11)]]], agac: [["cinar", ...P(...E([-7.6, 9.4])), 0.96, "ihlamur"], ["cinar", ...P(...E([-5.2, 13])), 0.85, "ihlamur"], ["cinar", ...P(-8.5, -4), 1.08, "ihlamur"]], yuru: [...P(6, 8), ...P(-6, 8)]
   });
   o.alttan = 1; o.insan = () => [];
   const e2 = E([-1.6, 17]), e3 = E([-0.72, 15.6]), e4 = E([-0.8, 3.5]);
@@ -84,6 +85,6 @@ export function tanrivermisKumbeti(S) {
     kut("tkDuz", -10, 10, 5.85, 6.05, HZ - 0.2, HZ + 0.12, ton(AC[0])); const YS = renk("#1f4a36"); for (let a = -9.5; a <= 9.6; a += 2.5) kut("tkMet", a - 0.03, a + 0.03, 5.92, 5.98, HZ + 0.1, 0.18, YS); const n = cep ? 160 : 380; for (let i = 0; i < n; i++) { const a = -9.5 + (i / (n - 1)) * 19; cubuk(S, "tkMet", V(a, 5.95, HZ + 0.15), V(a, 5.95, 0.14), 0.0025, YS, 3); } for (const [h, z] of [[HZ + 0.2, 0], [-0.65, 0], [-0.6, 0.03], [-0.12, 0], [-0.07, 0.03], [0.1, 0]]) cubuk(S, "tkMet", V(-9.5, 5.95 + z, h), V(9.5, 5.95 + z, h), 0.003, YS, 4);
     for (let i = 0; i < (cep ? 700 : 3600); i++) { const a = -10 + r() * 20, b = -10 + r() * 15.7, q = icE(...P(a, b)); if (Math.hypot(a, b) < 4.2 || (q[0] > -3.6 && q[1] > 0) ) continue; yaprakKume(S, "tkYap", V, [a, b, HZ + 0.02], 0.18, 0.07, 22, OT, 0.09, r, { sark: -0.7, en: 0.12 }); }
   }
-  o.yap = () => { const bos = (x, y) => Math.hypot(...ab(x, y)) < 11; aralikAc(S, o, bos); bosalt(S, o, [[-10, 10, -10, 10]]); ayikla(S, o, (x, y) => Math.hypot(...ab(x, y)) > 13); yolBosalt(S, bos); govde(); kaide(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => Math.hypot(...ab(x, y)) < 11; aralikAc(S, o, bos); bosalt(S, o, [[-10, 10, -10, 10]]); ayikla(S, o, (x, y) => Math.hypot(...ab(x, y)) > 13); yolBosalt(S, bos); govde(); kaide(); };
   return o;
 }

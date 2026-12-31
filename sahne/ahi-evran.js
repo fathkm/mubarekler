@@ -11,6 +11,7 @@ import { ahiEvranMalzeme, HUC } from "./ahi-evran-doku.js";
 import { ahiEvranIc, ahiEvranCanli } from "./ahi-evran-ic.js";
 import { yasli } from "./bulut-c-yas.js";
 import { LEVHA } from "./ahi-evran-levha.js";
+import { turler } from "./bulut-c-cevre.js";
 
 // Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
 const YAS = { aeMetal: { tane: 0.3, liken: 0.15, iz: 0.35, ton: [0.74, 0.75, 0.76], lk: [0.33, 0.32, 0.28] }, aeTas: { ton: [0.9, 0.93, 1.17], tane: 0.35, liken: 0.22, iz: 0.3, lk: [0.33, 0.32, 0.28] }, aeKirmizi: { ton: [0.95, 0.98, 1.15], tane: 0.3, liken: 0.15, iz: 0.25, lk: [0.33, 0.32, 0.28] }, aeDuz: { tane: 0.3, liken: 0.2, iz: 0.25, lk: [0.33, 0.32, 0.28] }, aeMermer: { tane: 0.25, liken: 0.1, iz: 0.2, lk: [0.33, 0.32, 0.28] } };
@@ -42,7 +43,7 @@ export function ahiEvran(S) {
     merkez: C, yari: 13, on: [-E[0], -E[1]], serbest, icKat: G + 0.12, tepe: 25.6, icMerkez: K(...SOFA), G, K, se, T: (a, b) => K(12.3 + a, b), W, yer, sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 15,
     dolu: [dik(0, 9, 0, EM), dik(9, S1, 0, 8.2), dik(CK[0], CK[1], 7.2, 15.1), dik(EY[0], EY[1], 15, EY[2]), dik(MN[0] - 2, MN[0] + 2, -1.8, 1)],
     alan: [["kaldirimZ", dik(-9, 34, -34, 28)], ["cim", cimP]], yama: { m: K(12, 6), y: 23 },
-    agac: [["cinar", ...K(8.4, 23.8), 1.15], ["cinar", ...K(27, 11), 0.7], ["cinar", ...K(27.2, 18), 0.85], ["cinar", ...K(18.6, 24), 0.9], ["cinar", ...K(2.6, 23.6), 0.8], ["cam", ...K(-13, 15), 0.7], ["cam", ...K(-14, 9), 0.75], ["cinar", ...K(-13.5, 21), 0.85], ["cinar", ...K(37, 2), 0.9], ["cinar", ...K(37.5, 14), 0.9]],
+    agac: [["cinar", ...K(8.4, 23.8), 1.67, "ihlamur"], ["cinar", ...K(27, 11), 1.01, "ihlamur"], ["cinar", ...K(27.2, 18), 1.23, "ihlamur"], ["cinar", ...K(18.6, 24), 1.30, "ihlamur"], ["cinar", ...K(2.6, 23.6), 1.16, "ihlamur"], ["cam", ...K(-13, 15), 0.91, "karacam"], ["cam", ...K(-14, 9), 0.98, "karacam"], ["cinar", ...K(-13.5, 21), 1.23, "ihlamur"], ["cinar", ...K(37, 2), 1.30, "ihlamur"], ["cinar", ...K(37.5, 14), 1.30, "ihlamur"]],
     vakit: "ogle", bakis: { u: yon((301 * Math.PI) / 180), e: 0.055, d: 46 }, yuru: [...K(15, -11), ...K(KP, 0)], engeller: [], icMalzeme: () => { const m = ahiEvranMalzeme(); if (!m.aeFoto) { const t = new THREE.TextureLoader().load(LEVHA); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; m.aeFoto = new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, vertexColors: true, side: THREE.DoubleSide }); } return yasli(m, YAS); }, icCanli: (Q, sahne) => ahiEvranCanli(o, S, Q, sahne)
   };
   o.ziyaret = () => [
@@ -57,7 +58,7 @@ export function ahiEvran(S) {
   ];
   o.insan = () => [[...K(10.2, -4), S.h(...K(10.2, -4)), K(12.4, 0), "bagli", "amca"], [...K(9.4, -4.4), S.h(...K(9.4, -4.4)), K(12.4, 0), "bagli", "hanim"], [...K(13.6, 12.7), G + 0.12, K(17.7, 11.7), "dua", "amca", 1], [...K(5, 2.4), G + 0.57, K(1, 4.3), "bagli", "genc", 1], [...K(-3, -12), S.h(...K(-3, -12)), K(12, 0), "bagli", "genc"]];
   const serp = S.serpistir; S.serpistir = function (b) { const d = serp.call(this, b), y = new Set(o.agac.map((q) => q[1])); for (const t of ["cinar", "servi", "cam"]) d.agac[t] = d.agac[t].filter((q) => { if (y.has(q[0])) return true; const [s, e] = se(q[0], q[1]); return !(s > -14 && s < 44 && e > -40 && e < 30); }); return d; };
-  o.yap = () => { duvarlar(); cephe(); tackapi(); minare(); catilar(); kubbeler(); kulah(); cevre(); ahiEvranIc(S, o); };
+  o.yap = () => { turler(S, o); duvarlar(); cephe(); tackapi(); minare(); catilar(); kubbeler(); kulah(); cevre(); ahiEvranIc(S, o); };
 
   const Y = (a) => S.b(a), r = rasgele(1261), sar = (k = 1) => (j, z, u, h) => { const c = kar(SARI[(z() * SARI.length) | 0], (0.94 + z() * 0.1) * k); return h !== undefined && h < 0.45 && z() < 0.55 ? kar(renk("#a2937a"), 0.85 + z() * 0.2) : z() < 0.05 ? kar(renk("#c6a070"), 0.95) : c; }, mer = () => kar(MER[(r() * 4) | 0], 0.94 + r() * 0.09), yuz = (a, b) => yuzM(K(...a), K(...b), G), kb = (ad, s0, s1, e0, e1, h0, h1, c, koyu = 0.92) => S.kutu(ad, K((s0 + s1) / 2, (e0 + e1) / 2), N, G + h0, s1 - s0, e1 - e0, h1 - h0, c, koyu);
   const kut = (ad, M, u0, u1, h0, h1, d0, d1, c) => { const y = Y(ad), k = (a, b, e, f, x, w, z) => y.dort(a, b, e, f, [0, 0, x / 4, 0, x / 4, w / 4, 0, w / 4], kar(c, z)), L = u1 - u0, H = h1 - h0, D = d1 - d0; k(M(u0, h0, d1), M(u1, h0, d1), M(u1, h1, d1), M(u0, h1, d1), L, H, 1); k(M(u0, h1, d1), M(u1, h1, d1), M(u1, h1, d0), M(u0, h1, d0), L, D, 1.03); k(M(u0, h0, d0), M(u1, h0, d0), M(u1, h0, d1), M(u0, h0, d1), L, D, 0.7); k(M(u1, h0, d1), M(u1, h0, d0), M(u1, h1, d0), M(u1, h1, d1), D, H, 0.92); k(M(u0, h0, d0), M(u0, h0, d1), M(u0, h1, d1), M(u0, h1, d0), D, H, 0.92); };

@@ -11,6 +11,7 @@ import { D4 } from "./vezir-ortak.js";
 import { kutuK, cub } from "./bulut-b9-ortak.js";
 import { yatay } from "./bulut-b10-ortak.js";
 import { hkbMalzeme, R, MO } from "./haki-baba-yunusemre-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 61, W = 2.96, L = 5.55, H = 1.02, T = 0.066, K = 0.036, UF = -4.5, DB = -10.2, UR = 5.2, DO = 7.4;
 export function hakiBaba(S) {
@@ -53,5 +54,10 @@ export function hakiBaba(S) {
     kt("hkbBadana", UF + 0.18, -1.0, 0.78, 0.9, -0.05, 0.14, R.ak, 2.5); kt("hkbBadana", -1.12, -1.0, 0.9, 3.4, -0.05, 0.14, R.ak, 2.5); ust("hkbDuz", [[UF + 0.18, 0.9], [-1.12, 0.9], [-1.12, 3.4], [UF + 0.18, 3.4]], 0.09, R.toprak, 2);
     for (const [u, d, q, h] of [[-2.9, 1.55, 0.5, 1.05], [-3.8, 2.5, 0.5, 1.3]]) { yaprakla(S, "hkbYaprak", (z) => { const t = z() * 6.283, v = z(), f = Math.acos(1 - 1.7 * v), e = q * (0.75 + 0.28 * z()); return [I(u + Math.cos(t) * Math.sin(f) * e, d + Math.sin(t) * Math.sin(f) * e, 0.12 + h * 0.5 + Math.cos(f) * h * 0.5 * (0.85 + 0.2 * z())), [Math.cos(t), Math.sin(t)]]; }, 1500, r, R.defne, 0.075, true); for (let i = 0; i < 7; i++) { const t = r() * 6.283; cub(S, "hkbYaprak", I, [u, d, 0.08], [u + Math.cos(t) * q * 0.6, d + Math.sin(t) * q * 0.6, h * 0.8], 0.012, [0.13, 0.1, 0.07], 5); } } }
   o.yap = () => { seki(); cevre(); agacEkle(S, [["ihlamur", ...PP(-8.8, -0.6), 0.95], ["karacam", ...PP(-9.6, -4.6), 0.85], ["ihlamur", ...PP(-9.2, -9.4), 1.05], ["ihlamur", ...PP(-5.6, -13), 1.05], ["ihlamur", ...PP(-1.8, -14.2), 0.95], ["ihlamur", ...PP(2.0, -13.4), 1.0], ["karacam", ...PP(5.8, -13.2), 0.8], ["ihlamur", ...PP(8.4, -10.5), 0.95], ["ihlamur", ...PP(-9, 4.5), 0.8], ["ihlamur", ...PP(-13, -13), 1.1], ["ihlamur", ...PP(-3.4, -18.5), 1.15], ["ihlamur", ...PP(3.6, -18), 1.1]]); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Parmaklığın ardını kapatan sık, koyu ağaçlık ve solda güneş alan sarı-yeşil taze yapraklar
+    A.cit([[4.6, -9.9], [-3.6, -11.6], [-10.4, -7.4]], { w: 1.5, h: 2.7, sik: 260, b: 0.1, K: YES.simsir }); for (const [x, y] of [[1.6, -11.8], [-5.6, -11.9], [-9.4, -9.6]]) A.fidan([x, y], { H: 5.4, R: 2.0, n: 2600, b: 0.13, K: YES.simsir });
+    A.fidan([5.9, -3.4], { H: 3.5, R: 1.15, n: 1900, b: 0.09, K: ["#a9c437", "#c0d24a", "#8fb032", "#7a9c2c"].map(A.renk) }); A.dokuk([3.4, 0.4], 2.2, 150);
+  });
 }

@@ -14,6 +14,7 @@ import { ot, ag } from "./uc-kumbetler-orgu.js";
 import { sahide } from "./fatma-sultan-mezar.js";
 import { agacEkle, arac, egri, plan } from "./bulut-b-ortak.js";
 import { boMalzeme, R } from "./boyali-mehmed-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 318, C0 = [-2.4, 3.5], A = 3.84, Z = 1.59, L = 2.79, X1 = 2.56, X2 = 1.1, SD = 2.118, HB = 0.415, HC = 2.73, HT = 3.25, HE = 4.7, YER = -0.45, GOV = 3.86, UST = 6.2; // sütun yerleri, seki, bilezik, başlık üstü, revak saçağı; zemin, gövde silmesi, üst saçak
 const kem4 = (W, H, y, x = 0, k = 4) => { const s = egri([[1, 0], [0.965, 0.26], [0.87, 0.48], [0.69, 0.67], [0.45, 0.8], [0.22, 0.9], [0, 1]], k); return [...s.map(([a, b]) => [x - a * W, y + b * H]), ...s.slice(0, -1).reverse().map(([a, b]) => [x + a * W, y + b * H])]; }; // revak kemeri: yuvarlak omuz, düz çıkan sivri tepe
@@ -107,5 +108,9 @@ export function boyaliMehmed(S) {
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -8.5 && a < 21.5 && b > -8.6 && b < 22 && (b < 11 || Math.abs(a) < 9); }; aralikAc(S, o, bos); bosalt(S, o, [[-8.5, 21.5, -8.6, 11], [-9, 9, 11, 22]]); if (S.v?.minare) S.v = { ...S.v, minare: S.v.minare.filter(([x, y]) => { const [a, b] = ab(x, y); return !(a > -9 && a < 9 && b > -7 && b < 24); }) };
     agacEkle(S, [["cinar", ...V(-6.9, -0.6, 0).slice(0, 2), 1.05], ["ihlamur", ...V(-7.6, 2.4, 0).slice(0, 2), 0.95], ["ihlamur", ...V(-5.6, -3.6, 0).slice(0, 2), 0.95], ["cinar", ...V(-3.4, -10.2, 0).slice(0, 2), 0.95], ["ihlamur", ...V(-7.4, 5.9, 0).slice(0, 2), 0.7]]);
     YUZ.forEach(yuz); ust(); revak(); duvar(); seki(); avluDuvar(); hazire(); };
-  void tel; void petek; return o;
+  void tel; void petek; // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Hazirede taşları saran sarmaşık ve gür yeşillik, avlu duvarının dibinde ot
+    for (const [x, y, R, H] of [[3.0, 9.6, 0.8, 1.5], [1.2, 11.4, 0.7, 1.1], [4.6, 10.6, 0.9, 1.9], [-0.4, 14.2, 0.6, 0.7], [6.4, 8.2, 0.9, 2.1], [2.6, 13.2, 0.6, 0.8]]) A.cali([x, y], { R, H, n: 760, b: 0.075, K: YES.simsir }); A.dokuk([-3, 9.6], 3.4, 130);
+  });
 }

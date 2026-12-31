@@ -14,6 +14,7 @@ import { ot } from "./uc-kumbetler-orgu.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { lekeSer } from "./bulut-b13-ortak.js";
 import { hsMalzeme, R } from "./hancerli-sultan-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 55, C0 = [2.1, 1.45], A = 2.0, SC = 1.7, HK = 2.22, KW = 1.41, KH = 1.53, OW = 1.69, OH = 1.85, HS = 4.22, HU = 4.65, OI = 0.83; // yarı en, sütun ekseni, başlık üstü, kemer içi/dışı, omuz, orta, kasnak yarı kenarı
 // Kemer eğrisi: yanlarda yuvarlak, tepeye doğru düz çıkan iki kol
@@ -77,5 +78,9 @@ export function hancerliSultan(S) {
     zemin("hsToprak", (a, d, h) => V(a, d, h), -1.75, 1.75, -3.75, -0.2, (a, d) => 0.015 + 0.02 * Math.sin(a * 5 + d * 4), 1.2, R.toprak, 0.35); { const c = R.mermer[1], a = 0.15, u0 = a - 0.42, u1 = a + 0.42; kutu(me, M0, u0, 0, 0.09, 0.26, -3.05, -1.15, c); kutu(me, M0, u1, 0, 0.09, 0.26, -3.05, -1.15, c); for (const z of [-3.1, -1.19]) kutu(me, M0, a, 0, 0.93, 0.26, z, z + 0.09, c); zemin("hsToprak", (p, d, h) => V(p, d, h), u0 + 0.03, u1 - 0.03, -3.05, -1.15, (p) => 0.2 + 0.07 * Math.cos((p - a) * 3.4), 1.2, kar(R.toprak, 1.1), 0.16); for (let i = 0; i < (cep ? 40 : 160); i++) ot(Y("Ot"), V(a + (r() - 0.5) * 0.7, -3.0 + r() * 1.8, 0.24), 0.05 + r() * 0.08, r, R.ot, 4); }
     for (let i = 0; i < (cep ? 40 : 120); i++) { const k = r(), a = k < 0.6 ? 2.1 + r() * 7 : -9 + r() * 6; ot(Y("Ot"), V(a, 0.17 + r() * 0.1, yz(a)), 0.05 + r() ** 2 * 0.12, r, R.ot, 4); } void tel; S.torna(de, bt(-2.72, 0.42), [[0.07, g - 0.05], [0.085, g + 0.13], [0.08, g + 0.14], [0.07, g + 0.05], [0.002, g + 0.05]], 16, R.kap); }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 10 && b > -6 && b < 11.5; }; aralikAc(S, o, bos); bosalt(S, o, [[-10, 10, -6, 11.5]]); agacEkle(S, [["servi", ...bt(-5.5, -4.4), 1.25], ["servi", ...bt(-4.7, -4.9), 1.1], ["servi", ...bt(-6.1, -5.4), 1.05], ["cinar", ...bt(7.2, -5.2), 0.9], ["ihlamur", ...bt(-1.2, -9.5), 0.85], ["ihlamur", ...bt(2.6, -8.6), 0.8]]); govde(); kapi(); yan(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Sağ duvarın ardından sokağa ışık süzen ağaç, taş döşemede dökük yaprak, duvar diplerinde ot
+    A.fidan([-4.4, 5.6], { H: 7.0, R: 2.3, n: 4200, b: 0.12, K: ["#7f9a3a", "#95ab46", "#6a8434", "#a9a744"].map(A.renk) }); A.dokuk([5.2, 3.8], 4.2, 260); for (const [x, y] of [[-0.2, 4.4], [-0.6, 6.6], [2.6, -3.4], [3.4, -5.6]]) A.kilic([x, y], { H: 0.24, n: 16 });
+  });
 }

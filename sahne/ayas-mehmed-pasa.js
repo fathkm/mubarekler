@@ -14,6 +14,7 @@ import { T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { aMalzeme, pandantif, agacEkle, baklava, iz, siraOrgu, yildizKafes, gurCali } from "./bulut-a-ortak.js";
 import { parkeB, kabartM, plan } from "./bulut-b-ortak.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const R = {
   tas: T_(["#b2ada2", "#aaa59a", "#bab5a9", "#ada89b"]), harc: renk("#8b867c"), silme: renk("#a39f95"), ic: T_(["#a8987f", "#9f8f77", "#b0a088"]), kav: renk("#a08a72"),
@@ -152,5 +153,9 @@ export function ayasMehmedPasa(S) {
     const bos = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 9 && b > -8 && b < 14; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 9, -8, 14]]); agacEkle(S, [["cinar", ...P(3.7, -2.7), 1.25, "cinar"], ["cinar", ...P(9.5, -5), 1.0, "ihlamur"], ["servi", ...P(8.6, 0.5), 0.9]]);
     ust(); sutunlar(); kaide(); sanduka(); onDuvar(); yanDuvar([L1, BW], [L1, -6]); yanDuvar([L0, -2.6], [L0, BW - KD]); cevre();
   };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Duvarın üstünden taşan, güz sarısı yapraklı ağaç ve hazirenin içindeki çalılar
+    A.fidan(P(2.6, -1.4), { H: 7.2, R: 2.5, n: 4600, b: 0.12, K: ["#c99a1f", "#b98a22", "#d3ad3a", "#96862c"].map(A.renk) }); A.fidan(P(5.4, 0.6), { H: 6.0, R: 1.9, n: 2800, b: 0.12, K: ["#c99a1f", "#b98a22", "#d3ad3a", "#96862c"].map(A.renk) }); for (const [a, b] of [[-3.6, 1.8], [2.6, 2.2], [4.6, 2.4], [-5.2, 0.4]]) A.cali(P(a, b), { R: 0.6, H: 0.9, n: 520, b: 0.07 }); A.dokuk(P(1.6, 5.2), 2.6, 90, ["#c99a1f", "#b98a22", "#d3ad3a", "#96862c"].map(A.renk));
+  });
 }

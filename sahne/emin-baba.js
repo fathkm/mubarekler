@@ -11,6 +11,7 @@ import { D4 } from "./vezir-ortak.js";
 import { hazireTas } from "./hazire-tas-ortak.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { ebMalzeme, R } from "./emin-baba-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 62, C0 = [3.38, 0.89];
 export function eminBaba(S) {
@@ -73,5 +74,9 @@ export function eminBaba(S) {
     cimen(S, "ebYaprak", W, cep ? 3500 : 13000, (z) => { const a = -6.9 + z() * 13.8, b = -12 + z() * 16; return (a > 0.3 && a < 2.05 && b < -3 && b > -4.1) || (a > -4.2 && a < -1.15 && b > -3.02 && b < -2.86) || (a > -1.1 && a < 0.2 && b < -2.6 && z() < 0.75) ? null : [a, b, 0]; }, r, R.ot, [0.07, 0.24]);
     for (let i = 0; i < (cep ? 40 : 80); i++) { const w = r(), a = w < 0.3 ? -1.1 + r() * 0.5 : w < 0.62 ? 0 + r() * 0.35 : 1 + r() * 1.4, b = w < 0.62 ? -3 - r() * 1.6 : -2.95 + r() * 0.3, h = 0.12 + r() * 0.3 + (w > 0.62 ? 0.1 : 0); tel(dm, (x, y, z = 0) => W(a + x, b + z, y), [[0, 0], [(r() - 0.5) * 0.06, h]], 0.0025, 0, R.ot[2], 3); T.kure(dm, (x, y, z) => W(a + x, b + z, y), 0, h, 0, 0.009, R.sari, 5); } const kr = S.b("ebYaprak"); for (let i = 0; i < (cep ? 500 : 1700); i++) { const a = -1.15 + r() * 1.5, b = -7 + r() * 6.5, f = r() * 6.28, s = 0.015 + r() * 0.022, u = [Math.cos(f) * s, Math.sin(f) * s], v = [-u[1] * 0.5, u[0] * 0.5]; kr.dort(W(a - u[0], b - u[1], 0.01), W(a - v[0], b - v[1], 0.016), W(a + u[0], b + u[1], 0.01), W(a + v[0], b + v[1], 0.018), [0, 0, 1, 0, 1, 1, 0, 1], R.kizil[(r() * 3) | 0]); } }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -7 && a < 7 && b > -12.4 && b < 4.6; }; aralikAc(S, o, bos); bosalt(S, o, [[-7, 7, -12.4, 4.6]]); agacEkle(S, [["servi", ...PP(-5.6, -10.8), 0.95], ["servi", ...PP(-4.2, -12.6), 1.05], ["servi", ...PP(-7.6, -9.2), 0.95], ["cinar", ...PP(-6.2, -13.6), 0.85], ["cinar", ...PP(-3.2, -14.6), 0.9], ["cinar", ...PP(0.3, -15.8), 0.85], ["cinar", ...PP(5.4, -13.6), 0.8], ["cinar", ...PP(2.6, -15), 0.75], ["servi", ...PP(7.6, -12), 0.9]]); anaTas(); taslar(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Taşların ardını kapatan sık çalı-ağaç sırası; önde sarı çiçekli ot
+    for (const [x, y, R, H] of [[1.6, -11.6, 1.3, 2.2], [-2.4, -11.4, 1.4, 2.4], [-6.2, -9.0, 1.4, 2.3], [-9.0, -4.6, 1.4, 2.4], [-9.6, 0.6, 1.3, 2.1]]) A.cali([x, y], { R, H, n: 1150, b: 0.11, K: YES.simsir }); for (const [x, y] of [[-0.9, 1.3], [-0.4, 2.3], [2.6, -3.0], [-1.9, 1.9]]) A.cali([x, y], { R: 0.4, H: 0.36, n: 260, b: 0.045, K: YES.acik, cicek: ["#e2b51e", "#f0cc3a"].map(A.renk), co: 0.2 });
+  });
 }

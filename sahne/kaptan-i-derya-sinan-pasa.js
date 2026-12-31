@@ -13,6 +13,7 @@ import { hazireTas } from "./hazire-tas-ortak.js";
 import { D4 } from "./vezir-ortak.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { spMalzeme, R } from "./kaptan-i-derya-sinan-pasa-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 322, C0 = [7.89, -26.33], L = 2.71, D = 0.8, H = 0.81, KU = 2.67, KD = -0.43, DV = -7.4; // lahit gövdesi, baş taşının yeri, arka duvar
 export function kaptanSinanPasa(S) {
@@ -74,5 +75,9 @@ export function kaptanSinanPasa(S) {
     iri(cep ? 60 : 130, (z) => { const a = 1.5 + z() * 1.0, b = -0.12 - z() * 0.56; return [a, b, 0.8 + z() * 0.12, 0.03 + z() * 0.03]; }); iri(cep ? 12 : 26, (z) => [0.35 + z() * 0.25, -0.1 - z() * 0.3, 0.8 + z() * 0.08, 0.03 + z() * 0.03]); iri(cep ? 1500 : 5200, (z) => { const a = -8 + z() * 14, b = DV + 0.2 + z() * 6.2, k = 0.5 + 0.5 * Math.sin(a * 1.3 + 1) * Math.cos(b * 1.1); if (z() > 0.35 + 0.65 * k || (a > -0.35 && a < L + 0.5 && b > -1.15)) return null; return [a, b, 0.05 + z() * 0.28 * k, 0.03 + z() * 0.05]; }); iri(cep ? 160 : 520, (z) => { const a = -1.5 + z() * 4.8, b = 0.42 + z() ** 2 * 0.7; return [a, b, 0.03 + z() * 0.1, 0.014 + z() * 0.022]; }); }
   function dn(M, Z, c, n = 20) { ag(Y("Mermer"), (i, j) => { const a = (i / n) * 2 * PI, [q, h] = Z[j]; return M(Math.sin(a) * q, h, Math.cos(a) * q); }, n, Z.length - 1, c, (i, j) => [i / n / 4, Z[j][1] / 4]); }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -11.5 && a < 8 && b > DV - 0.6 && b < 2.4; }; aralikAc(S, o, bos); agacEkle(S, [["ihlamur", ...PP(-7.6, -4.2), 0.7]]); lahit(); basTasi(); cevre(); };
-  void bosalt; return o;
+  void bosalt; // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Lahdin ardındaki gölgeli, koyu yeşil ot ve iri yapraklı örtü; duvar dibinde sarmaşık
+    for (const [x, y, R, H] of [[13.4, -21.4, 0.6, 0.5], [14.8, -24.6, 0.7, 0.55], [12.6, -31.2, 0.7, 0.6], [15.8, -30.0, 0.8, 0.8], [11.6, -23.2, 0.5, 0.4], [9.4, -30.6, 0.5, 0.4], [16.6, -27.4, 0.9, 1.1]]) A.cali([x, y], { R, H, n: 560, b: 0.075, K: YES.simsir }); for (const [x, y] of [[7.0, -24.6], [8.2, -23.4], [6.4, -26.0], [9.6, -22.6]]) A.kilic([x, y], { H: 0.34, n: 26, K: YES.simsir });
+  });
 }

@@ -15,6 +15,7 @@ import { ot } from "./uc-kumbetler-orgu.js";
 import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM, sarmal } from "./bulut-k-ortak.js";
 import { mezarTakim, satirT } from "./bulut-k-mezar.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 290.5, BD = -8.03, H = 0.5, TP = 0.43, L0 = -2.34, L1 = 1.93, ARK = -4.4; // yön; bina yüzü; sofa duvarı, toprak; sofanın sol, sağ, arka dış kenarı
 const isit = (Q, k) => Q.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
@@ -111,5 +112,9 @@ export function esrarDede(S) {
     Z.ust("Toprak", -12.5, 13.5, BD + 0.82, 5.5, 0.003, [0.9, 0.88, 0.86], 1.6); for (let i = 0; i < (cep ? 40 : 160); i++) { const u = -7 + r() * 14, d = 0.3 + r() * 4; ot(Y("Ot"), M(u, 0, d), 0.05 + r() * 0.06, r, R.yap, 5); }
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -14 && u < 15.3 && d > BD - 20 && d < 8; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); sofa(); taslar(); bina(); agaclar(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Sofanın gerisinde ve sağında ince yapraklı çalılar, mermer duvarın önünde birikmiş kuru yaprak
+    A.dokuk([-15.6, 7.6], 2.6, 520); A.dokuk([-12.8, 6.6], 2.2, 260); for (const [x, y, R, H] of [[-9.4, 9.6, 0.5, 1.0], [-10.2, 3.6, 0.6, 1.2], [-7.4, 6.4, 0.55, 1.1], [-14.4, 1.0, 0.55, 0.9]]) A.cali([x, y], { R, H, n: 420, b: 0.06, K: YES.simsir });
+  });
 }

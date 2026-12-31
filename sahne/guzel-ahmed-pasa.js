@@ -11,6 +11,7 @@ import { D4, altPen, kemL, petek } from "./vezir-ortak.js";
 import { kursunKubbe, minareYap } from "./barok-ortak.js";
 import { arac } from "./bulut-b-ortak.js";
 import { guMalzeme, R } from "./guzel-ahmed-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 48.4, C0 = [35.6, -17.3], BU = 14.3, BD = -9.17, HB = 6.8, HK = 5.05, KU = 19.8, KD = -0.12; // yer, türbenin eni ve derinliği, saçak, alçak bölümün saçağı ve ucu
 const CU = 20.61, CM = 19, HY = 11.84; // caminin mihrap duvarı, ekseni, yan sahın saçağı
@@ -101,5 +102,9 @@ export function guzelAhmed(S) {
     // Sol yanda alçak beyaz parmaklık ve devşirme mermer parçaları (fotoğraftaki gibi)
     parmaklik((u, h, d = 0) => W(u, -10.4 + d, h), -7.5, 2.9, 1.2); for (const [u, d, w, h, e] of [[-0.9, -9.4, 0.9, 0.42, 0.5], [-1.6, -9.9, 0.55, 0.7, 0.35], [0.4, -9.75, 1.1, 0.3, 0.4]]) kutu("guMermer", (a, y, z = 0) => W(a, d + z, y), u, 0, w, h, -e / 2, e / 2, R.sove[2]); void kure; }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 122 && b > -21 && b < 54 && !(a < -12 && b < 3); }; aralikAc(S, o, bos); bosalt(S, o, [[-13, 60, -20, 46], [-31, 17, -38, -19]]); turbe(); bitisik(); cami(); hamam(); evler(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Türbenin sol önündeki alçak kaldırım kenarı, duvar dibindeki ot ve sol arkadaki koyu ağaçlık
+    for (const [x, y] of [[35.6, -20], [34.6, -14.6], [33.6, -10.2]]) A.kilic([x, y], { H: 0.16, n: 12 }); for (const [x, y, H] of [[16, -42, 5.2], [21, -44, 5.8]]) A.fidan([x, y], { H, R: 1.9, n: 2200, b: 0.13, K: YES.koyu });
+  });
 }

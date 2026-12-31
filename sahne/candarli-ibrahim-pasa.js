@@ -9,6 +9,7 @@ import { eksen, sahneO, bosalt, takimla, yaprakla, cimen } from "./sahabe-ortak.
 import { hazireTas } from "./hazire-tas-ortak.js";
 import { arac, kabirB } from "./bulut-b-ortak.js";
 import { ciMalzeme, R, DUV } from "./candarli-ibrahim-pasa-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 179.2, A = 4.2, DK = -8.83, DG = 2.4, KA = 0.9; // iç yarı en, kuzey ve güney iç yüzü, duvar kalınlığı
 export function candarliIbrahimPasa(S) {
@@ -75,5 +76,11 @@ export function candarliIbrahimPasa(S) {
     kabir(1.49, -3.03, 3.05, 1.83, 0.95, -0.08, { sand: [-1.1, 1.06, -0.15, 0.46, 0.33], sc: R.koyu, tasL: [[-1.2, -0.12, 0.44, 2.13, 0.11, 0.015], [1.17, -0.12, 0.3, 1.72, 0.08, -0.03]], ic: R.beton });
     kabir(2.49, -6.03, 2.42, 1.75, 0.92, -0.04, { sand: [-0.77, 0.88, 0.2, 0.36, 0.37], sc: R.mermerA, tasL: [[-0.87, 0.2, 0.36, 2.32, 0.09, 0], [0.96, 0.2, 0.3, 2.02, 0.08, 0.02]] });
     kabir(-1.52, -6.32, 3.95, 1.78, 1.02, 0.01, { sand: [-1.12, 1.32, -0.1, 0.44, 0.38], sc: R.mermerK, tasL: [[-1.22, -0.05, 0.46, 2.47, 0.11, 0], [1.54, -0.05, 0.42, 2.33, 0.11, 0]], ic: kar(R.toprak, 1.1) }); cimen(S, "ciYaprak", W, 700, (z) => [-3.2 + z() * 3.4, -6.9 + z() * 1.3, 0.98], r, R.cim, [0.03, 0.1]); bahce(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Duvarın ardındaki pembe sıvalı, beyaz söveli iki katlı ev; duvarın üstünden sarkan kuru dallar ve yeşillik
+    const m = [-7.4, 13.6], u = [0.92, 0.39], z = S.h(...m) - 0.2, n = [u[1], -u[0]]; S.kutu("cvoTas", m, u, z, 11, 6, 6.2, A.renk("#d9a48c"), 0.95); S.kirma({ m, u, L: 11, W: 6 }, z + 6.2, { tasma: 0.45, egim: 0.42, r: A.renk("#a86a50") });
+    for (const a of [-3.6, -1.6, 1.9, 3.9]) { const q = [m[0] + u[0] * a + n[0] * 3.02, m[1] + u[1] * a + n[1] * 3.02]; S.kutu("cvoTas", q, u, z + 3.9, 1.25, 0.1, 1.55, A.renk("#efece4"), 1); S.kutu("cvoDemir", [q[0] + n[0] * 0.05, q[1] + n[1] * 0.05], u, z + 4.0, 1.0, 0.06, 1.34, A.renk("#39434a"), 0.9); }
+    A.cali([-6.4, 9.4], { R: 1.1, H: 2.6, n: 900, b: 0.09, K: YES.simsir }); A.cali([3.6, 11.4], { R: 1.0, H: 2.5, n: 800, b: 0.09, K: YES.acik });
+  });
 }

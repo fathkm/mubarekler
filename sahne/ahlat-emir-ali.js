@@ -7,6 +7,7 @@ import { kf, sirala } from "./tahir-zuhre-orgu.js";
 import { cubuk } from "./hudayi.js";
 import { kumbet, eskit, kar, RLk, PI } from "./ahlat-ortak.js";
 import { ahlatMalzeme, RENK, PN } from "./ahlat-doku.js";
+import { turler } from "./bulut-c-cevre.js";
 
 // Y yarı en, H0 pahın başladığı, H1 sekizgene vardığı kot; KW, KY, KH kemer; I iç yarı en
 const E = { Y: 3.25, H0: 3.3, H1: 5.15, DR: 2.52, D0: 5.72, D1: 6.95, KUL: 3.1, SAC: 2.72, KW: 1.88, KY: 1.42, KH: 2.15, I: 2.46, KZ: 4.3, KB: 2.1 }, A = { R: 3, AB: 3.25, AA: 3.25, BH: 0, KH: 1e-3, N: 8 };
@@ -24,7 +25,7 @@ export function ahlatEmirAli(S) {
   };
   const o = {
     merkez: C, yari: 6, on: [0, -1], serbest, T: P, P, W, get icKat() { return kat; }, icMerkez: C, tepe: E.D1 + E.KUL + 0.5, vakit: "ogle", duz: [22, 44], hedefKay: [0, 0], dolu: [Q(-E.Y, E.Y, -E.Y, E.Y), Q(-3.45, 3.45, AV.b2 - 0.3, -E.Y)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7,
-    alan: [["toprak", Q(-24, 22, -5.4, 30)], ["tasZ", Q(3.5, 5.6, -6.6, 3.4)]], agac: [["cam", ...P(-6.9, -3.2), 0.62], ["cam", ...P(7.6, -2.2), 0.66], ["cinar", ...P(-12, 8), 0.7], ["cinar", ...P(4, 15), 0.62], ["cinar", ...P(14, 8), 0.75], ["cinar", ...P(-7, 18), 0.7]], yayDar: [-5, 8], bakis: { u: [Math.sin(PI - 0.16), Math.cos(PI - 0.16)], e: 0.07, d: 18.5 }, yuru: [...P(5, -10), ...P(4.6, -4)], icMalzeme: () => ahlatMalzeme(cep)
+    alan: [["toprak", Q(-24, 22, -5.4, 30)], ["tasZ", Q(3.5, 5.6, -6.6, 3.4)]], agac: [["cinar", ...P(-6.9, -3.2), 0.85, "ihlamur"], ["cinar", ...P(7.6, -2.2), 0.85, "ihlamur"], ["cinar", ...P(-12, 8), 0.94, "ihlamur"], ["cinar", ...P(4, 15), 0.84, "ihlamur"], ["cinar", ...P(14, 8), 1.01, "ihlamur"], ["cinar", ...P(-7, 18), 0.94, "ihlamur"]], yayDar: [-5, 8], bakis: { u: [Math.sin(PI - 0.16), Math.cos(PI - 0.16)], e: 0.07, d: 18.5 }, yuru: [...P(5, -10), ...P(4.6, -4)], icMalzeme: () => ahlatMalzeme(cep)
   };
   o.ziyaret = () => [
     { yol: [W(3, -15, 3), W(1, -11.5, 2.5)], bak: W(0, 0, 4.2), ad: "Emir Ali Kümbeti", yazi: "Ahlat'ın yuvarlak kümbetlerinden ayrılır: gövdesi karedir ve güneyi geniş bir kemerle bütünüyle açıktır. Kitabesi yoktur; 14. yüzyıla tarihlenir." },
@@ -35,7 +36,7 @@ export function ahlatEmirAli(S) {
     { yol: [W(1.4, -4, 1.65), W(3, KP.b, 1.35), W(4.6, KP.b, 1.65), W(8.6, 3, 2.6), W(9.4, 9, 3.2)], bak: W(0, 0, 4.4), ad: "Pahlı köşeler", yazi: "Kare gövdenin köşeleri yukarı doğru üçgen biçiminde eğilir ve sekizgen kasnağa varır. Kasnağın dibinde ince dişli bir silme dolaşır." }
   ];
   o.insan = () => [[...P(4.7, -6.6), S.h(...P(4.7, -6.6)), P(0, 0), "dua", "hanim"], [...P(-4.4, -7.4), S.h(...P(-4.4, -7.4)), P(0, 0), "bagli", cep ? "ceketli" : "amca"]];
-  o.yap = () => { govde(); kemer(); kasnak(); kulah(); ic(); avlu(); eskit(S, { ic: (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 3.9 && Math.abs(b) < 7; }, dip: yk, L: [[g + E.D1, 0.5, 0.5], [g + E.D0 - 0.1, 0.9, 0.5], [g + AV.H1, 0.6, 0.35], [g + 1.3, 0.35, 0.2]], liken: 1.3 }); cevre(); };
+  o.yap = () => { turler(S, o); govde(); kemer(); kasnak(); kulah(); ic(); avlu(); eskit(S, { ic: (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 3.9 && Math.abs(b) < 7; }, dip: yk, L: [[g + E.D1, 0.5, 0.5], [g + E.D0 - 0.1, 0.9, 0.5], [g + AV.H1, 0.6, 0.35], [g + 1.3, 0.35, 0.2]], liken: 1.3 }); cevre(); };
 
   const lk = (z, c, k) => { const b = sec(R.pah, z); return c.map((v, i) => v + (b[i] - v) * Math.min(1, Math.max(0, k))); }, orgu = (M, H, U, K2, x = {}) => tasDuvar(Y("Tas"), M, H, U, { r, en: [0.42, 0.95], g: 0.005, dd: 0.013, derz: R.derz, kal: () => (r() - 0.5) * 0.012, renk: (j, z, u, h) => lk(z, kar(sec(K2, z), (0.94 + z() * 0.11) * (0.86 + 0.14 * yum(-0.1, 0.8, h))), Math.sin(u * 2.1 + j) * Math.sin(h * 1.7 + u) * 0.5 + (z() - 0.62) * 0.3), ...x });
   const yw = (h) => (h < E.H0 ? E.Y : E.Y - ((E.Y - E.Y * TN8) * (h - E.H0)) / (E.H1 - E.H0)), KM = kf(E.KW, E.KH, E.KY);

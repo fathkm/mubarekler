@@ -10,6 +10,7 @@ import { cimen, eksen, sahneO, bosalt, takimla, yaprakla } from "./sahabe-ortak.
 import { D4 } from "./vezir-ortak.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { akMalzeme, R } from "./akbaba-sultan-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 94, C0 = [-4.33, 2.21], HS = 0.7, F = ([x, z]) => [x - 0.9, 4.5 - z]; // set yüksekliği; F: fotoğrafın kamera ekseninden yerel eksene
 const YT = [[-0.38, 2.12], [2.78, 4.72], [-1.9, 12.4], [-6.3, 8.2]].map(F); // çiçekliğin köşeleri: ön, sağ, arka, sol
@@ -60,5 +61,9 @@ export function akbabaSultan(S) {
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 6 && b > -11 && b < 7; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 6, -11, 7]]);
     agacEkle(S, [["cinar", ...PP(...F([4.35, 6.6])), 1.15], ["ladin", ...PP(...F([-1.55, 13.4])), 0.9], ["ladin", ...PP(...F([-4.4, 15])), 0.95], ["ladin", ...PP(...F([-7.4, 13.8])), 1.0], ...[[2, 24], [6.5, 21], [-9, 23], [-3, 27], [-15, 20], [12, 25], [9.5, 31], [-20, 28], [1, 34], [17, 31], [-9, 34]].map(([x, z], i) => [["ihlamur", "cinar", "mese"][i % 3], ...PP(...F([x, z])), 1.05 + (i % 4) * 0.12])]);
     set(); silindir(G1, Q1, 2.42, [0.045, 0]); silindir(G2, Q1, 2.4, [0.02, 0]); baba(F([-0.29, 2.38]), 0.72); baba(F([2.6, 4.75]), 0.72, 1.02); levha(); cit(); bitki(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Setin ardındaki ışıklı, sık yeşil yamaç
+    for (const [x, y, R, H] of [[-11.6, -7.2, 1.5, 2.2], [-12.6, -3.6, 1.6, 2.4], [-12.4, 0.4, 1.5, 2.0], [-13.4, 4.2, 1.7, 2.3], [-10.6, 7.6, 1.2, 1.5], [-16, -1.4, 2.0, 3.2], [-16.6, 6.6, 2.0, 3.0]]) A.cali([x, y], { R, H, n: 1150, b: 0.12, K: YES.acik }); A.tarh([-9.8, -5.6], [-9.6, 5.8], 1.2, { h: 0.5, sik: 80, by: 0.1, K: YES.acik });
+  });
 }

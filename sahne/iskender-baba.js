@@ -10,6 +10,7 @@ import { eksen, sahneO, bosalt, takimla, yaprakla } from "./sahabe-ortak.js";
 import { D4 } from "./vezir-ortak.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { ibMalzeme, R } from "./iskender-baba-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 163, C0 = [0, -4.5], HB = 0.72, UL = -2.1, DK = -5.3, UK = 1.6; // yatak yüksekliği, sol duvar, kırmızı duvar ve sağ ucu
 const IC = [[UK + 0.05, DK, 1.2], [2.55, -0.5, 0.92]]; // sağ alçak duvarın iç üst kenarı
@@ -91,5 +92,9 @@ export function iskenderBaba(S) {
   function avlu() { const K = [kar(R.yol, 0.62), kar(R.yol, 0.72), R.yol, kar(R.duvar[0], 0.95), R.pembe], y = Y("Yol"); for (let j = 0; j < 9; j++) { let u = -4 - r(); while (u < 9) { const w = 0.7 + r() * 0.8, d0 = j * 0.62, k = r(), c = K[k < 0.4 ? 0 : k < 0.68 ? 1 : k < 0.86 ? 2 : k < 0.96 ? 3 : 4]; y.dort(W(u, d0 + 0.61, 0.004), W(u + w - 0.012, d0 + 0.61, 0.004), W(u + w - 0.012, d0, 0.004), W(u, d0, 0.004), [u / 2, d0 / 2, (u + w) / 2, d0 / 2, (u + w) / 2, (d0 + 0.61) / 2, u / 2, (d0 + 0.61) / 2], kar(c, 0.92 + r() * 0.14)); u += w; } } zemin("ibYol", W, -5, 9, 0, 14, () => -0.004, 3, kar(R.yol, 0.6), 2); zemin("ibYol", W, 1.6, 9, -9, 0, () => -0.004, 3, kar(R.yol, 0.65), 2);
     for (let i = 0; i < (cep ? 60 : 200); i++) { const a = -2.6 + r() * 5.6, d = 0.12 + r() ** 1.7 * 3.2, f = r() * 6.28, q = 0.04 + r() * 0.045, M = (x, h, z = 0) => W(a + Math.cos(f) * x - Math.sin(f) * h, d + Math.sin(f) * x + Math.cos(f) * h, 0.014 + z + Math.abs(h) * 0.3); pano("ibYaprak", M, [[-q, 0], [-q * 0.3, -q * 0.42], [q * 0.6, -q * 0.32], [q * 1.25, 0], [q * 0.6, q * 0.32], [-q * 0.3, q * 0.42]], 0, kar(sec(R.yaprak), 0.8 + r() * 0.35)); } }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -11 && a < 10 && b > -14 && b < 12; }; aralikAc(S, o, bos); bosalt(S, o, [[-11, 10, -14, 9]]); agacEkle(S, [["ihlamur", ...PP(3.6, -8.6), 0.95], ["ihlamur", ...PP(5.2, -7.2), 0.95], ["cinar", ...PP(6.4, -5.2), 0.9], ["ihlamur", ...PP(5.6, -11), 1.05], ["cinar", ...PP(8.2, -9), 1.0]]); duvarlar(); binalar(); taslar(); avlu(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Parmaklıklı duvarın ardında sık, koyu ağaçlar; duvar dibinde ot
+    for (const [x, y, H, R] of [[7.6, 4.0, 5.6, 2.0], [7.4, 8.4, 6.2, 2.2], [6.2, 12.6, 6.4, 2.2]]) A.fidan([x, y], { H, R, n: 3400, b: 0.12, K: YES.koyu }); for (const [x, y] of [[-1.6, -3.5], [0.6, -2.8], [2.0, -2.5]]) A.kilic([x, y], { H: 0.16, n: 14 });
+  });
 }

@@ -11,6 +11,7 @@ import { ag } from "./uc-kumbetler-orgu.js";
 import { D4 } from "./vezir-ortak.js";
 import { arac } from "./bulut-b-ortak.js";
 import { sbMalzeme, R } from "./sari-bayezid-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 231, C0 = [-3.2, -5.9], HS = 1.78, UD = -1.8, DU = [-8.4, 2.6], A = [UD, -5.3], B = [1.0, -6.96], B2 = [1.0, -9.9], G2 = [2.4, -10.6], G1 = [2.4, -9.5], C = [4.4, -11.2], D = [9.6, -10.3], BD = -13.6; // set üstü, yüksek duvar, set köşeleri, beyaz yapı
 export function sariBayezid(S) {
@@ -66,5 +67,9 @@ export function sariBayezid(S) {
     yaprakla(S, "sbYaprak", (z) => { const t = z() * 5; if (t < 2) { const a = -1.7 + z() * 2.7; return [W(a, -5.35 - (a + 1.8) * 0.593 - z() * 0.45, HS + 0.02 + z() * 0.2), [z() - 0.5, z() - 0.5]]; } const a = 2.5 + z() * 7; const d = a < 4.4 ? -9.6 - (a - 2.4) * 0.85 : -11.3 + (a - 4.4) * 0.173; return [W(a, d - z() * 0.5, HS + 0.02 + z() * 0.2), [z() - 0.5, z() - 0.5]]; }, 3000, r, R.sarmasik, 0.028, true); for (const [a, b, q, h] of [[-0.55, -5.2, 0.22, 0.32], [0.35, -5.35, 0.32, 0.3], [1.2, -6.4, 0.35, 0.28], [-1.45, -4.2, 0.18, 0.35], [2.2, -6.8, 0.4, 0.22], [3.4, -9.4, 0.5, 0.25], [4.9, -10.0, 0.4, 0.3], [-1.35, -5.85, 0.2, 0.25], [-1.55, -1.5, 0.2, 0.3]]) bulut([a, b, (b < -5.6 && a < 0 ? HS : 0) + h * 0.7], [q, q * 0.8, h], 260, R.sarmasik, 0.035, 0.1);
     cimen(S, "sbYaprak", W, cep ? 2600 : 8500, (z) => { const a = -1.7 + z() * 10.5, b = -11 + z() * 15; if (setIc(a, b) || (a > 0.9 && a < 2.5 && b < -7.6)) return null; return [a, b, 0]; }, r, [...R.kuru, R.ot[0], R.ot[1]], [0.05, 0.2]); { const k = S.b("sbYaprak"); for (let i = 0; i < (cep ? 900 : 3200); i++) { const a = -1.7 + r() * 9.5, b = -10.8 + r() * 14.5; if (setIc(a, b)) continue; const f = r() * 6.28, s = 0.03 + r() * 0.05, u = [Math.cos(f) * s, Math.sin(f) * s], v = [-u[1] * 0.25, u[0] * 0.25]; k.dort(W(a - u[0], b - u[1], 0.012), W(a - v[0], b - v[1], 0.02), W(a + u[0], b + u[1], 0.012), W(a + v[0], b + v[1], 0.022), [0, 0, 1, 0, 1, 1, 0, 1], kar(R.kuru[(r() * 4) | 0], 0.7 + r() * 0.5)); } } duzey("sbToprak", [[UD, -11.6], [9.8, -11.6], [9.8, 4], [UD, 4]].reverse(), 0, kar(R.toprak, 1.15), 1.6); }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -2.8 && a < 12 && b > -19 && b < 4.5; }; aralikAc(S, o, bos); bosalt(S, o, [[-2.8, 12, -19, 4.5]]); duvarlar(); taslar(); bitki(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Bahçe toprağında koyu, dökük yaprak; duvar diplerinde ve setin üstünde yeşil çalılar
+    A.dokuk([2.4, -2.6], 3, 420); for (const [x, y, R, H] of [[0.4, -1.2, 0.4, 0.6], [2.7, -1.2, 0.35, 0.45], [4.6, -1.9, 0.4, 0.5], [6.6, -2.2, 0.4, 0.55], [1.0, -3.6, 0.3, 0.3]]) A.cali([x, y], { R, H, n: 330, b: 0.06, K: YES.simsir });
+  });
 }

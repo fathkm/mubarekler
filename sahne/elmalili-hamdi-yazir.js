@@ -11,6 +11,7 @@ import { ag } from "./uc-kumbetler-orgu.js";
 import { D4 } from "./vezir-ortak.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { ehMalzeme, R, DIS } from "./elmalili-hamdi-yazir-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 60, C0 = [0.815, 1.27], E0 = 0.58, WG = 1.387, L = 2.686, K1 = 0.363, K2 = 0.287, K3 = 0.332; // yer; çerçevenin üst kotu, eni, boyu, ön, yan ve arka kapak genişliği
 export function elmaliliHamdiYazir(S) {
@@ -55,5 +56,9 @@ export function elmaliliHamdiYazir(S) {
     cimen(S, "ehYaprak", W, cep ? 4500 : 17000, (z) => { const k = z(); if (k > 0.45 && k < 0.8) return [-6.8 + z() * 5.25, -3 + z() * 3.3, 0]; if (k < 0.3) return [-4.28 + z() * 1.2, -6.95 + z() * 2.65, E0 - 0.16]; const a = -6.8 + z() * 11.6, b = -10.8 + z() * 16; return a < -1.6 && b > -3.1 ? [a, b, 0] : k > 0.8 && (b < -7.4 || a > 1.9) ? [a, b, 0] : null; }, r, R.ot, [0.1, 0.3]); const kr = S.b("ehYaprak"); for (let i = 0; i < (cep ? 700 : 2400); i++) { const a = -6.5 + r() * 11, b = -10.5 + r() * 15.5; if ((a > -WG - 0.1 && a < 0.12 && b > -L && b < 0.02) || (a > -2.7 && a < 1.3 && b < -4.4 && b > -6.7) || (a > 0.5 && a < 1.8 && b < -0.5 && b > -3.5)) continue; const f = r() * 6.28, s = 0.02 + r() * 0.03, u = [Math.cos(f) * s, Math.sin(f) * s], v = [-u[1] * 0.5, u[0] * 0.5], h = 0.012 + r() * 0.015; kr.dort(W(a - u[0], b - u[1], h), W(a - v[0], b - v[1], h + 0.006), W(a + u[0], b + u[1], h), W(a + v[0], b + v[1], h + 0.006), [0, 0, 1, 0, 1, 1, 0, 1], R.kuru[(r() * 3) | 0]); }
     for (const [u, d, a, e, uz, q] of [[-4.6, -6.2, 2.4, 1.35, 3.6, 0.17], [-2.0, -10.8, 1.2, 1.45, 3.4, 0.09], [-0.9, -11.8, 0.5, 1.42, 3.8, 0.1], [0.9, -9.6, 1.6, 1.4, 4.0, 0.12], [2.6, -8.2, 1.0, 1.4, 3.8, 0.13], [-6.3, -9.4, 0.3, 1.4, 3.4, 0.1]]) dal([u, d, -0.1], a, e, uz, q, cep ? 3 : 4); }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -7 && a < 5.2 && b > -11 && b < 5.4; }; aralikAc(S, o, bos); bosalt(S, o, [[-7, 5.2, -11, 5.4]]); agacEkle(S, [["servi", ...PP(-4.4, -13.2), 1.05], ["servi", ...PP(-1.6, -14.4), 1.15], ["servi", ...PP(0.4, -13.4), 0.95], ["servi", ...PP(-7.6, -11.6), 1.0], ["servi", ...PP(4.8, -12.6), 1.0], ["servi", ...PP(-8.4, -5.2), 0.9]]); kabir(); taslar(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Arkadaki yapraksız, kahverengi çalı sırası ve kabir aralarında dökük yaprak, ot
+    A.cit([[-1.8, -10.2], [5.4, -13.6]], { w: 1.1, h: 1.9, sik: 190, b: 0.07, K: YES.kuru }); A.dokuk([-0.6, -1.2], 2.6, 240); for (const [x, y] of [[1.6, 0.5], [-0.2, 0.4], [-2.9, -0.6], [2.4, -0.4], [-3.4, 1.2]]) A.kilic([x, y], { H: 0.2, n: 18 });
+  });
 }

@@ -13,6 +13,7 @@ import { ot, ag } from "./uc-kumbetler-orgu.js";
 import { sahide } from "./fatma-sultan-mezar.js";
 import { agacEkle, arac, plan } from "./bulut-b-ortak.js";
 import { kdMalzeme, R } from "./kefce-dede-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 263.4, C0 = [0, 0], RC = 2.282, RS = 1.987, A = RC * Math.cos(PI / 6), Z = RC / 2, KAL = 0.44, HK = 1.573, HB = 2.02, HA = 0.97, HW = 3.375, W = 0.78, UZ = -5.3, SAG = 6.1, SOK = -1.17, KA = 8.1, KB = 19.4; // gövde ve sütun yarıçapı, başlık altı/üstü, kemer, saçak altı; uzak ve sağ duvar, kaldırım kotu, mermer duvar
 const zm = (b) => 0.55 * yum(3, 8, b);
@@ -85,5 +86,9 @@ export function kefceDede(S) {
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 21 && b > -9 && b < 12; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 21, -8.6, 12]]); if (S.v?.minare) S.v = { ...S.v, minare: S.v.minare.filter(([x, y]) => { const [a, b] = ab(x, y); return !(a > -6 && a < 20 && b > -9 && b < 12); }) };
     agacEkle(S, [["cinar", ...bt(-3.0, -7.2), 1.0], ["ihlamur", ...bt(2.6, -7.4), 1.0], ["ihlamur", ...bt(-6.8, -3.2), 0.9], ["servi", ...bt(9.4, -1.6), 0.9], ["ihlamur", ...bt(13.6, 1.8), 0.9]]);
     baldaken(); duvarlar(); mezarlar(); zeminler(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Hazirenin ardını kapatan ağaçlar ve taşların arasındaki gür yeşil örtü
+    for (const [x, y, H, R] of [[3.6, 3.8, 5.6, 1.9], [4.4, -4.6, 6.2, 2.1]]) A.fidan([x, y], { H, R, n: 3000, b: 0.12, K: YES.simsir }); for (const [x, y] of [[-3.4, 0.4], [-1.0, -2.9], [-3.0, -4.6], [0.9, -4.7], [-5.6, 1.2], [1.4, -1.8], [-4.6, -3.6]]) A.cali([x, y], { R: 0.55, H: 0.42, n: 420, b: 0.075, K: YES.acik });
+  });
 }

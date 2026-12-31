@@ -10,6 +10,7 @@ import { eksen, sahneO, bosalt, takimla, yaprakla } from "./sahabe-ortak.js";
 import { D4 } from "./vezir-ortak.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { ueMalzeme, R } from "./uzun-evliya-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 248, C0 = [1, -2.6], EN = 1.22, BOY = 12.7, HF = 1.22, US = -2.14, UG = 4.15, DA = -13.5, DO = 3.1, HD = 1.72; // parmaklık yarı eni, boyu, yüksekliği; sol, sağ, arka, ön duvar; duvar boyu
 export function uzunEvliya(S) {
@@ -65,5 +66,9 @@ export function uzunEvliya(S) {
     // Oluklu sac örtülü alçak yapı
     { const y = S.b("ueSac"); y.dort(W(1.6, -18.5, 1.95), W(9, -18.5, 1.95), W(9, -24.5, 3.15), W(1.6, -24.5, 3.15), [0, 0, 3.7, 0, 3.7, 3, 0, 3], R.sac); for (const [p, q, h] of [[[1.7, -18.7], [8.9, -18.7], 1.95], [[8.9, -18.7], [8.9, -24.4], 2.0], [[8.9, -24.4], [1.7, -24.4], 3.1], [[1.7, -24.4], [1.7, -18.7], 2.0]]) { const N = X.hat(p, q); pano("ueSivaA", N, D4(0, N.l, -0.3, h), 0, R.siva); } } }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -8 && a < 14 && b > -30 && b < 3.6; }; aralikAc(S, o, bos); bosalt(S, o, [[-8, 14, -30, 3.6]]); agacEkle(S, [["cam", ...PP(0.75, -16.2), 0.85], ["ihlamur", ...PP(-6.6, -11.5), 0.85], ["zeytin", ...PP(-5.4, -9), 1.0], ["ihlamur", ...PP(-7.2, -15), 0.9], ["cinar", ...PP(-4, -33), 1.1], ["cam", ...PP(3.5, -31), 1.0], ["ihlamur", ...PP(8, -33), 1.1]]); cevre(); parmaklik(); bitki(); yapilar(); zemin("ueToprakT", W, -8, US - 0.45, -30, 4, () => -0.06, 3, kar(R.ot[2], 0.5), 1); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Dar geçitte dökük yaprak, duvar dibinde ot ve parmaklıktan taşan yeşillik
+    A.dokuk([4.6, -3.6], 1.6, 110, ["#d1a93a", "#b98f2c", "#8d7a35"].map(A.renk)); A.dokuk([2.4, 0.7], 1.0, 60); for (const [x, y] of [[2.6, 1.2], [4.4, 1.5], [6.6, -4.7], [9.2, -4.9]]) A.kilic([x, y], { H: 0.26, n: 16 });
+  });
 }

@@ -12,6 +12,7 @@ import { D4, cali } from "./vezir-ortak.js";
 import { ot } from "./uc-kumbetler-orgu.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { itMalzeme, R } from "./buhurizade-itri-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 286, C0 = [0, 0], L = 4.94, B = 2.78, F = 0.62, H = 1.554, H2 = 1.8, PU = 0.756, PD = 0.54, PE = 0.8, KAL = 0.5; // boy, en, kaide üstü, ayak boyu, kiriş üstü, ayağın uzun yüzdeki eni, kısa yüzde ön ve arka ayağın eni, kiriş kalınlığı
 export function buhurizadeItri(S) {
@@ -63,5 +64,10 @@ export function buhurizadeItri(S) {
     const Mk = (u, h, z = 0) => V(-10.4 + z, u, h); { const u0 = -2.4, u1 = 0.95, n = 46, y = Y("Boya"); for (let i = 0; i < n; i++) { const a = u0 + ((u1 - u0) * i) / n, b = u0 + ((u1 - u0) * (i + 1)) / n, z = (j) => 0.018 * Math.sin(j * 1.7), t = 0.78 + 0.22 * Math.sin(i * 1.7) + (r() - 0.5) * 0.1; if (Math.abs(a + 0.72) < 0.04) continue; const p = [Mk(b, y0 + 0.12, z(i + 1)), Mk(a, y0 + 0.12, z(i)), Mk(a, 1.32, z(i)), Mk(b, 1.32, z(i + 1))], uv = [0, 0, 0.02, 0, 0.02, 0.4, 0, 0.4]; y.dort(...p, uv, kar(R.teneke[(i / 9) % 3 | 0], t)); y.dort(p[1], p[0], p[3], p[2], uv, kar(R.teneke[1], t * 0.7)); }
       for (const u of [u0, -0.76, -0.68, u1]) kutu(de, Mk, u, y0, 0.05, 1.98, -0.03, 0.05, R.pas); for (const h of [0.3, 1.31]) kutu(de, Mk, (u0 + u1) / 2, h, u1 - u0, 0.045, 0.02, 0.05, R.pas); for (const u of [1.35, 3.1, 4.9]) { kutu(ta, Mk, u, y0, 0.26, 1.75, -0.13, 0.13, R.beton); if (u < 4) { kutu(ta, Mk, u + 0.88, y0, 1.6, 0.6, -0.1, 0.1, R.beton); kutu(ta, Mk, u + 0.88, 0.86, 1.6, 0.14, -0.1, 0.1, R.beton); for (let i = 0; i < 5; i++) kutu(ta, Mk, u + 0.3 + i * 0.29, y0 + 0.6, 0.12, 0.9, -0.05, 0.05, R.beton); } } } }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -8.6 && a < 9.5 && b > -6 && b < 7; }; aralikAc(S, o, bos); bosalt(S, o, [[-8.6, 9.5, -6, 7]]); agacEkle(S, [["cam", ...bt(-3.6, -6.6), 1.05], ["cam", ...bt(1.6, -6.2), 1.0], ["ihlamur", ...bt(-12.2, -1.4), 0.85], ["ihlamur", ...bt(-12.6, 2.6), 0.8], ["cam", ...bt(-8.2, -6.8), 0.95]]); govde(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Fotoğrafta kabrin önü renkli karo değil: gri, yer yer çatlak iri taş ve aralarında ot
+    A.yama("Plaka", [[-11, 10], [-11, -5.6], [-2.6, -4.6], [-1.6, -1.6], [-2.0, 1.4], [-1.6, 4.6], [-0.6, 9]], { ust: 0.035, c: A.renk("#8b8982"), m: 2.4 }); A.dokuk([-4.2, 1], 3.4, 170); for (const [x, y] of [[-2.9, 2.6], [-2.7, -0.8], [-3.4, 4.4], [-4.6, -2.2]]) A.kilic([x, y], { H: 0.18, n: 14 });
+    A.fidan([-0.4, 9.4], { H: 5.2, R: 1.9, n: 2800, b: 0.12, K: YES.simsir });
+  });
 }

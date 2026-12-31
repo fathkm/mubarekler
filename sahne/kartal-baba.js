@@ -11,6 +11,7 @@ import { eksen, kirmaCati, sahneO, bosalt, takimla, yaprakla } from "./sahabe-or
 import { D4, kemL } from "./vezir-ortak.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { kbMalzeme, R } from "./kartal-baba-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 32.3, C0 = [-15.7, -6.05], HD = 0.74, L = 4.6, SK = 0.128, UL = -8.2, HP = 0.62, DIS = 0.05; // duvar yüksekliği, derinlik, sağ duvarın çarpıklığı, sol sınır, parmaklık boyu, sokak kotu
 export function kartalBaba(S) {
@@ -81,5 +82,9 @@ export function kartalBaba(S) {
     for (const d of [9.3, 12.0, 14.6, 17.3, 20.0]) { kutu(lm, (x, h, z = 0) => W(-7.1 + z, d - x, h), 0, -0.1, 0.2, 3.7, -0.1, 0.1, R.direk); } const y = Y("Kiremit"); for (let d = 8.9; d < 20.6; d += 0.24) y.dort(W(-6.5, d, 3.66), W(-6.5, d + 0.22, 3.66), W(-10.2, d + 0.22, 4.75), W(-10.2, d, 4.75), [0, 0, 1, 0, 1, 1, 0, 1], kar(sec(R.kiremit), 0.8 + r() * 0.3)); const E = X.hat([-6.55, 20.6], [-6.55, 8.9]); kutu(lm, E, E.l / 2, 3.5, E.l, 0.18, -0.12, 0.02, R.ahsapK); kutu(lm, E, E.l / 2, 3.3, E.l, 0.2, -0.65, -0.5, R.direk); kutu(dm, E, 6.9, 2.82, 1.9, 0.5, -0.62, -0.5, R.ak); kutu(dm, E, 6.9, 3.13, 1.9, 0.19, -0.62, -0.495, [0.5, 0.05, 0.06]); }
   function sokak() { zemin("kbYol", W, -24, 14, -8.98, -0.62, () => -0.03, 3, R.asfalt, 2.5); zemin("kbYol", W, SK * L + 0.6, 14, -0.62, 22, () => -0.03, 3, R.asfalt, 2.5); zemin("kbYol", W, UL - 0.4, SK * L + 0.6, L + 0.3, 22, () => -0.03, 3, kar(R.beton, 0.9), 2.5); zemin("kbYol", W, UL - 0.4, SK * L + 1.6, -0.62, L + 0.3, () => -0.022, 3, kar(R.beton, 0.9), 2); void kure; void DIS; }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -22 && a < 12 && b > -36 && b < 22 && !(a > 8.5 && b > -9); }; aralikAc(S, o, bos); bosalt(S, o, [[-23, 5.2, -20, 27], [-16, 17, -40, -20]]); agacEkle(S, [["cinar", ...PP(2.9, 16), 1.0], ["cam", ...PP(6.4, 18.5), 0.85, "cam"], ["cinar", ...PP(9.5, 12.5), 0.7], ["cam", ...PP(5.6, -13.5), 0.75, "cam"], ["cam", ...PP(-17, -13), 0.75, "cam"]]); cevre(); taslar(); karsi(); evler(); cami(); sokak(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Parmaklığın dışındaki koyu ağaçlar, hazire toprağında dökük yaprak ve seyrek yeşillik
+    for (const [x, y, H, R] of [[7.2, -13.2, 4.8, 1.6], [10.6, -14.4, 5.4, 1.8]]) A.fidan([x, y], { H, R, n: 2600, b: 0.115, K: YES.koyu }); A.dokuk([11.4, -7.0], 3, 330); for (const [x, y] of [[9.4, -9.2], [10.6, -5.2], [12.6, -8.8], [14.2, -9.0]]) A.cali([x, y], { R: 0.34, H: 0.36, n: 240, b: 0.055, K: YES.acik });
+  });
 }

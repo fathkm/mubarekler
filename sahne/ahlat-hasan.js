@@ -91,7 +91,7 @@ export function ahlatHasan(S) {
     const x = A.AA, ic = (a, b) => Math.max(Math.abs(a), Math.abs(b)) < x + 0.2 || (Math.abs(a) < uc && b > 0 && b < MB.b1); K.doseme([[-x - 2, x + 2.4, -x - 2, x + 2.6], [-1.3, 1.3, x + 2.6, 14]], { atla: ic, k: 0.88 });
     const bos = (a, b) => Math.max(Math.abs(a), Math.abs(b)) > x + 3.4 && !(Math.abs(a + 3) < B.AA + 1.8 && Math.abs(b - 25) < B.AA + 2.4) && !(Math.abs(a) < 2 && b > 0 && b < 16) && !(a > 3 && a < 13 && b > 5); let n = 0; const kb = (189 * PI) / 180;
     for (let i = -9; i < 9; i++) for (let j = -7; j < 5; j++) { const a = i * 3 + (r() - 0.5) * 1.3, b = j * 2.9 + (r() - 0.5) * 1.1; if (r() < 0.45 || !bos(a, b)) continue; const p = P(a, b), t = r(); n++; if (t < 0.55) K.mezar(...p, kb + PI / 2 + (r() - 0.5) * 0.16, 1.8, 0.75, { bas: 0.6 + r() * 0.6, ayak: 0.35 + r() * 0.35 }); else K.mezarTasi(...p, kb + PI / 2 + (r() - 0.5) * 0.3, 0.45 + r() ** 1.5 * 0.95); }
-    K.otlar(7000, (z) => { const a = (z() * 2 - 1) * 26, b = -22 + z() * 38; return bos(a, b) ? P(a, b) : null; }, { boy: [0.16, 0.46], d: 3 }); K.otlar(4200, (z) => { const a = (z() * 2 - 1) * 15, b = 8.6 + z() ** 1.5 * 15; return bos(a, b) || (Math.abs(a) > 1.8 && b > 8 && a < 3) || (a > 13) ? P(a, b) : null; }, { boy: [0.34, 0.72], d: 4 }); void mr; void mr2;
+    K.otlar(7000, (z) => { const a = (z() * 2 - 1) * 26, b = -22 + z() * 38; return bos(a, b) ? P(a, b) : null; }, { boy: [0.16, 0.46], d: 3 }); K.otlar(3400, (z) => { const a = (z() * 2 - 1) * 15, b = 8.6 + z() ** 1.5 * 15; return bos(a, b) || (Math.abs(a) > 1.8 && b > 8 && a < 3) || (a > 13) ? P(a, b) : null; }, { boy: [0.34, 0.72], d: 4 }); void mr; void mr2;
   }
   return o;
 }
