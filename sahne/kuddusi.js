@@ -5,6 +5,10 @@ import { ccw } from "./yapi.js";
 import { duz, cevre } from "./mihrisah-ortak.js";
 import { P2, UV, kar, cokgen, cubuk, ag, B, renk } from "./barok-ortak.js";
 import { kbMalzeme, TAS, KORN, TAMB, KIR, KUB, KAI, YES, TRV, DEM, DOG, BRZ } from "./kuddusi-doku.js";
+import { yasli } from "./bulut-c-yas.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { kbTas: { tane: 0.4, liken: 0.25, iz: 0.35, lk: [0.33, 0.32, 0.28] }, kbDuz: { tane: 0.35, liken: 0.2, iz: 0.3, lk: [0.33, 0.32, 0.28] }, kbSiva: { tane: 0.3, liken: 0.12, iz: 0.35, lk: [0.33, 0.32, 0.28] }, kbTugla: { tane: 0.35, liken: 0.2, iz: 0.25, lk: [0.33, 0.32, 0.28] } };
 
 const D2 = Math.PI / 180, AP = 3.79, PL = 0.72, T5 = Math.tan(Math.PI / 8), FAZ = -32.5 * D2, KP = 1; // yüz 0: 122,5° sağır, 1: kapı (77,5°)
 const yon = (az) => [Math.sin(az * D2), Math.cos(az * D2)];
@@ -20,7 +24,7 @@ export function kuddusi(S) {
     merkez: [0, 0], yari: 5.6, on: yon(145), tepe: 9.2, vakit: "ogle", insanOto: 0, duz: [12, 27], yayDar: [-12, 12], bakis: { u: yon(139), e: 0.05, d: 19.5 }, hedefKay: [0, 0], get icKat() { return kat; }, T: (x, y) => [x, y],
     dolu: [ccw(sek(AP)), ccw(KUY), ccw(DUK)], alan: [["kaldirimZ", ccw([[-13, -11], [12.5, -11], [13, 12], [-13, 9]])]], engeller: [], sil: (b) => { const [x, y] = b.m; return Math.hypot(x + 22, y - 14) < 9 || Math.hypot(x + 10, y - 27) < 9 || Math.hypot(x, y) < 9; },
     agac: [["servi", -1.5, 14.5, 0.98], ["servi", -0.5, 15.2, 0.85], ["servi", -2.5, 15.4, 0.88], ["servi", -1.2, 16.2, 0.92], ["servi", -5.6, 14.2, 0.78], ["servi", -6.5, 14.9, 0.7], ["cinar", 3.6, 19, 0.85], ["cam", -31, 24, 1.1], ["cam", -27, 26, 0.95], ["cam", -36, 21, 1.15], ["cam", -13.5, 40, 1], ["cam", -17.5, 25.5, 0.9]],
-    yuru: [...n.map((v) => v * 12), ...n.map((v) => v * 6)], icMalzeme: () => kbMalzeme(S.cep),
+    yuru: [...n.map((v) => v * 12), ...n.map((v) => v * 6)], icMalzeme: () => yasli(kbMalzeme(S.cep), YAS),
     serbest: (x, y) => { kat = Z; const u = x * n[0] + y * n[1], v = x * t[0] + y * t[1]; if (ic(cv, x, y, -0.35)) { if (Math.abs(v) > 0.62 || u < AP + 0.35) return false; kat = Z + (u > 5.9 ? 0 : u > 5.55 ? PL / 3 : u > 5.2 ? (PL * 2) / 3 : PL); return true; } return undefined; },
     ziyaret: () => [
       { yol: [Q(17, -20, 3.6), Q(11.5, -15, 2.2), Q(8.8, -12, 1.75)], bak: Q(0, 0, 3.9), ad: "Ahmed Kuddûsî Makamı", yazi: "Borlu mutasavvıf ve şair Ahmed Kuddûsî’nin hatırası için Bor’un girişindeki dört yol ağzına yapılan bu makam 13 Ekim 1985’te açıldı. Kabri Bor Mezarlığı’ndadır." },
@@ -64,7 +68,7 @@ export function kuddusi(S) {
   }
   function pencere(F, a) {
     F.icYan("kbDuz", a, 0.03, -0.1, kar(TAS, 0.7)); const z = -0.07, kay = (x0, x1, y0, y1) => F.kut("kbAhsap", x0, x1, y0, y1, z - 0.04, z + 0.02, DOG), ys = 2.3; for (const s of [-1, 1]) kay(s > 0 ? 0.26 : -0.33, s > 0 ? 0.33 : -0.26, 1.23, ys); kay(-0.33, 0.33, 1.23, 1.31); kay(-0.33, 0.33, ys - 0.06, ys + 0.03); F.cerc("kbAhsap", cevre({ ...a, y: ys, h: 2.68 - ys }, 14), [[-0.05, z - 0.03], [-0.05, z + 0.02], [0, z + 0.02]], DOG, true);
-    F.levha("kbCam", -0.26, 0.26, 1.31, ys - 0.06, z - 0.02, [0, 0.25, 1, 1]); F.dolgu("kbCam", { ...a, y: ys, h: 2.68 - ys }, z - 0.02, B, [0, 0, 1, 0.245]);
+    F.levha("kbCam", -0.26, 0.26, 1.31, ys - 0.06, z - 0.02, [0, 0.25, 1, 1], kar(B, 0.42)); F.dolgu("kbCam", { ...a, y: ys, h: 2.68 - ys }, z - 0.02, kar(B, 0.42), [0, 0, 1, 0.245]);
   }
   function kapi(F, a) {
     F.icYan("kbKirmizi", a, 0.07, -0.3, kar(KIR, 0.8)); const z = -0.28, k = (x0, x1, y0, y1, d = 0.03, c = kar(DOG, 1.4)) => F.kut("kbAhsap", x0, x1, y0, y1, z - 0.03, z + d, c), ys = 2.3; F.levha("kbAhsap", -0.52, 0.52, 0, ys, z, [0, 0, 0.5, 1.1], kar(DOG, 1.25)); for (const x of [-0.48, 0.48]) k(x - 0.04, x + 0.04, 0, ys, 0.05); k(-0.035, 0.035, 0, ys, 0.05); k(-0.52, 0.52, ys - 0.05, ys + 0.05, 0.06); for (const s of [-1, 1]) for (const [y0, y1] of [[0.16, 0.95], [1.08, 2.12]]) k(s * 0.24 - 0.15, s * 0.24 + 0.15, y0, y1, 0.025, kar(DOG, 1.6));
