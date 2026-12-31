@@ -33,7 +33,7 @@ export function piIc(S, o) {
   const g0 = DZ([IA, -IB], [-IA, -IB]), kz = DZ([-IA, IB], [IA, IB]), bt = DZ([-IA, -IB], [-IA, IB]), dg = DZ([IA, IB], [IA, -IB]), HD = 4.75, duv = (M, L, kn = 0) => { yuzN("icPiSiva", M, dortN(-M.l / 2, M.l / 2, 0, HD), 0, 0.25, B, L); };
   const mih = [[3.94, 0.02], ...kemerN(0.4, 0.42, 1.78, 12, 4.34).map(([x, y]) => [x, y]), [4.74, 0.02]]; // mihrap boşluğu, u batıya
   { const Lg = [kL(-4.4, 1.3, 0.9, 1.7)], Lk = kucuk(g0, -0.3, 3.45), Lb = kucuk(g0, 4.35, 3.5); duv(g0, [...Lg, Lk, Lb, mih]); Lg.forEach((L) => pencere(g0, L)); }
-  { const Lk = [kL(-4.9), kL(4.9)], kp = [[-0.6, 0], [-0.6, 2.24], [0.6, 2.24], [0.6, 0]]; duv(kz, [...Lk, kp]); Lk.forEach((L) => pencere(kz, L)); yan("icPiSiva", kz, kp, 0, -0.4, kar(B, 0.92)); }
+  { const Lk = [kL(-4.9), kL(4.9)], kp = [[-0.6, 0], [-0.6, 2.24], [0.6, 2.24], [0.6, 0]]; duv(kz, [...Lk, kp]); Lk.forEach((L) => pencere(kz, L)); yan("icPiKapiSiva", kz, kp, 0, -0.4, kar(B, 0.92)); }
   for (const M of [bt, dg]) { const L = [kL(-1.35), kL(1.35)]; duv(M, L); L.forEach((q) => pencere(M, q)); }
 
   /* ---- Gri damarlı mermer ve ahşap lambriler ---- */

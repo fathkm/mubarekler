@@ -52,7 +52,7 @@ export function sultanDivani(S) {
     { yol: [wi(9.9, 20.4, 1.65)], bak: wi(14, 21.4, 0.7), ad: "Diğer sandukalar", yazi: "Semâhanenin doğu yanında, ahşap parmaklığın ardında on iki sanduka sıralanır. Başlarındaki uzun keçe külaha sikke denir, Mevlevî dervişlerinin başlığıdır." },
     { yol: [wi(8.9, 12, 1.65), wi(8.9, 8.4, 1.65)], bak: wi(8.9, 1.4, 2.4), ad: "Mihrap ve minber", yazi: "Mermer mihrabın üstünde Âl-i İmrân sûresinin 37. âyetinden bir bölüm okunur: “Zekeriyyâ onun yanına, mihraba her girişinde…” Ortadaki yarım kemer büyük kemere yaslanır." },
     { yol: [wi(8.9, 14, 1.65), wi(9.4, 21.5, 1.6)], bak: wi(3.6, 23.4, 3.4), ad: "Mutrıb mahfili", yazi: "Köşede asılı duran ahşap balkon mutrıb mahfilidir. Semâ sırasında ney üfleyenler ve âyin okuyanlar burada otururdu." },
-    { yol: [wi(9.6, 24.2, 1.6), wi(9.6, 27.2, 1.55), wi(16.8, 30, 1.6), w(20.4, 30, KAT + 1.65), w(21, 36, 3.2), w(14, 43, 1.8), w(2.4, 47.6, 4.6)], bak: w(1.8, 26.4, 19), ad: "Minare", yazi: "Yivli gövdeli, tek şerefeli minare 1962'de yeniden yapılmıştır. Batıdaki sokak yapının yanından yukarı, kıble cephesine çıkar." }
+    { yol: [wi(9.6, 24.2, 1.6), wi(9.6, 27.2, 1.55), wi(16.8, 30, 1.6), w(20.4, 30, KAT + 1.65), w(21, 36, 3.2), w(14, 43, 1.8), w(2.4, 47.6, 1.65)], bak: w(1.8, 26.4, 19), ad: "Minare", yazi: "Yivli gövdeli, tek şerefeli minare 1962'de yeniden yapılmıştır. Batıdaki sokak yapının yanından yukarı, kıble cephesine çıkar." }
   ];
   o.insan = () => [[...wi(10.35, 14.9, 0), K(13.6, SULTAN.b), "dua", cep ? "ceketli" : "amca", 1], [...wi(10.3, 20.6, 0), K(14, 20.6), "bagli", "genc", 1], [...K(16, 40.5), g, K(12, 30), "bagli", "hanim"]];
 

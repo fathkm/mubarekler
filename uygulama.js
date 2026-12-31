@@ -304,7 +304,7 @@
       <p class="baska">Başka haritayla: <a target="_blank" rel="noopener" href="${elma && tel ? b.g : b.a}">${elma && tel ? "Google" : "Apple"}</a><a target="_blank" rel="noopener" href="${b.y}">Yandex</a><a target="_blank" rel="noopener" href="${b.s}">Sokak görüntüsü</a></p>
       <div id="gezNot"></div>
       ${(t.foto || []).some((x) => kabirKaresi(x[4])) ? "" : `<p class="fotoAra">Bu kabrin serbest izinli fotoğrafına henüz ulaşılamadı. Ziyaretçilerin çektikleri: <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${o.ad} ${/türbe|kümbet/i.test(o.ad) ? "" : "türbesi "}${o.semt && o.semt !== o.il ? o.semt.split(",")[0] + " " : ""}${o.il}`)}">Google Haritalar</a><a target="_blank" rel="noopener" href="https://yandex.com.tr/gorsel/search?text=${encodeURIComponent(`${o.ad} türbesi ${o.il}`)}">Yandex Görsel</a></p>`}
-      ${gv ? `<p class="guven ${t.gv || "yapi"}"><strong>${gv[0]}.</strong> ${kacir(t.konumNotu || gv[1])}</p>` : ""}
+      ${gv ? `<p class="guven ${t.gv || "yapi"}"><strong>${gv[0]}.</strong> ${kacir(t.konumNotu || (t.tur === "makam" ? gv[1].replace("Kabir bu", "Makam bu").replace("Kabrin yerini", "Makamın yerini") : gv[1]))}</p>` : ""}
       ${t.ziyaretNotu ? `<p class="not">${kacir(t.ziyaretNotu)}</p>` : ""}
       ${s ? `<figure><blockquote>${kacir(s.soz)}</blockquote><figcaption>${kacir(s.kim)}${s.eser ? `, ${kacir(s.eser)}` : ""}</figcaption></figure>` : ""}
       ${bolum("Hayatı", paragraf(t.hayat))}<div id="gonul"></div>${bolum("Türbesi", paragraf(t.turbe))}

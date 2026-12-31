@@ -87,7 +87,7 @@ export function icYap(S, o) {
   const k = { a: H(0, 0), b: H(0, 7.4), c: H(8.8, 7.4), d: H(8.8, 0) }, pn = { y: 0.9, h: 2.85, w: 1.3, t: "yuvarlak" };
   const yuz = [[k.a, k.b, [{ x: 4.95, w: 1.15, y: 0, h: 2.75, t: "yuvarlak" }, { x: 1.95, w: 1.15, y: 0.9, h: 2.3, t: "yuvarlak" }]], [k.b, k.c, PENCERE.map((p) => ({ x: p, ...pn }))], [k.c, k.d, [4, 6.2].map((q) => ({ x: 7.4 - q, ...pn, w: 1.2 }))], [k.d, k.a, []]];
   for (const [a, b, L] of yuz) {
-    kapla("icDuvar", a, b, 0.75, 3.2, L.map((q) => (q.y < 0.75 ? { ...q, y: 0.752, h: q.h - 0.752 } : q))); const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], at = (x) => [a[0] + u[0] * x, a[1] + u[1] * x], kp = L.find((q) => q.y < 0.75);
+    { const kpv = L.some((q) => q.y < 0.75); kapla("icDuvar", a, b, kpv ? 0.75 - 3.3 : 0.75, kpv ? 6.5 : 3.2, L.map((q) => (q.y < 0.75 ? { ...q, y: 0.002 } : q))); } const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], at = (x) => [a[0] + u[0] * x, a[1] + u[1] * x], kp = L.find((q) => q.y < 0.75);
     for (const [x0, x1] of kp ? [[0, kp.x - kp.w / 2], [kp.x + kp.w / 2, l]] : [[0, l]]) { cizgi("icAhsap", at(x0), at(x1), 0, 0.7, 0.035, renk("#5c2023")); cizgi("icAhsap", at(x0), at(x1), 0.68, 0.08, 0.075, renk("#7a3a2c")); cizgi("icMermer", at(x0), at(x1), 0, 0.12, 0.05); }
     const t = 1; S.b("icYazi").dort([...at(0), g + 3.97], [...at(l), g + 3.97], [...at(l), g + 4.42], [...at(0), g + 4.42], [0, 0, t, 0, t, 1, 0, 1]); cizgi("icBoya", a, b, 4.42, 0.1, 0.09, renk("#5b4a3e")); cizgi("icAltin", a, b, 4.51, 0.03, 0.12); cizgi("icBoya", a, b, 4.54, 0.21, 0.2, renk("#b9cad2")); cizgi("icBoya", a, b, 3.92, 0.05, 0.05, renk("#b89a78"));
   }

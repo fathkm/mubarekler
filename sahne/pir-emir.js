@@ -56,7 +56,7 @@ export function pirEmir(S) {
     { yol: [w(6.4, 3, 1.75), w(4.6, 4.6, 1.7)], bak: w(2.3, 2.3, 1.7), ad: "Pencere ve örgü", yazi: "İki sıra taşı iki sıra tuğla izler. Mermer söveli pencerelerin üstünde, tuğlaları ışın gibi dizilmiş sivri kemerler vardır." },
     { yol: [w(6, 6, 2), w(2.6, 7, 2.1)], bak: w(0.6, 1.5, 5.2), ad: "Saçak ve kubbe", yazi: "Saçağın altını testere dişi tuğla sıraları dolanır. Kurşun kubbenin eteği, sekizgen saçağa doğru açılarak iner. Üst pencerelerde yuvarlak camlar bulunur." },
     { yol: [w(6.5, 1, 1.9), w(5, -5.6, 1.8)], bak: w(-3, -6.4, 1.8), ad: "Merdiven", yazi: "Avlu yoldan aşağıdadır, yola taş merdivenle çıkılır. Pîr Emîr'in 1495'te yaptırdığı söylenen cami yolun karşısındadır. Serbest fotoğrafı bulunmadığı için cami burada sade bir kütle olarak durur." },
-    { yol: [w(12, -6, 6), w(15, -9, 11)], bak: w(0, 0, 2.5), ad: "Mezarlık", yazi: "Türbenin çevresi selvili bir mezarlıktır. Modeldeki mezar taşları temsilîdir, üzerlerinde isim yoktur. Burada sessizce Fâtiha okunur." }
+    { yol: [w(12, -6, 3.5), w(15, -9, 4)], bak: w(0, 0, 2.5), ad: "Mezarlık", yazi: "Türbenin çevresi selvili bir mezarlıktır. Modeldeki mezar taşları temsilîdir, üzerlerinde isim yoktur. Burada sessizce Fâtiha okunur." }
   ];
   o.yap = () => { turbe(); avlu(); mezarlar(); };
   const F_ = (a, b, z = g) => yuzS(S, yuz(S, a, b, z)), dv = (F, sh, z, kal) => F.sek("peDuvar", sh, z, kal, B, UV), TK = [[0.06, R.kemer]];

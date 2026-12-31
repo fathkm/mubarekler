@@ -1,6 +1,6 @@
 // Destârî Mustafa Paşa Türbesi (Şehzadebaşı): renkler ve kaplamalar (tamamı çizim). Dayanak: Commons'taki Dosseman, Adem ve öbür katkıcıların serbest fotoğrafları (CC BY-SA 4.0).
 // Kapı üstündeki on iki satırlık kitâbe harf harf doğrulanamadığı için yerine dal bezemesi çizildi.
-import { doku, tuval, rasgele } from "./dokular.js";
+import { Mt } from "./bursevi-hayrani-doku.js"; import { doku, tuval, rasgele } from "./dokular.js";
 import { eskit } from "./bursa-ortak.js";
 import { levhaM } from "./cimcime-ortak.js";
 import { T_ } from "./bursevi-hayrani-doku.js";
@@ -33,6 +33,6 @@ const kitabe = () => { const [c, x] = tuval(1024, 272), z = dalli(230, 66, 1616,
 // Avlu zemini: açık traverten, ince derzli uzun levhalar
 const trv = () => { const c = levhaYer(1609, [212, 200, 180], { en: 3, boy: 11, fark: 0.07 }), x = c.getContext("2d"), r = rasgele(1621); x.fillStyle = "rgba(208,196,176,.5)"; x.fillRect(0, 0, c.width, c.height); for (let i = 0; i < 500; i++) { x.fillStyle = r() < 0.5 ? "rgba(150,132,106,.13)" : "rgba(245,238,224,.16)"; x.fillRect(r() * c.width, r() * c.height, 20 + r() * 150, 1 + r() * 2.5); } return c; };
 export const dmMalzeme = (cep) => soMalzeme("dm", cep, 1605, (Y) => { const m = doku(Y(kufekiT(1606, 1.7)), { tam: true }); return {
-  dmTas: kufekiM(doku(Y(asinT(1606, 1.7)), { tam: true })), dmDuz: kufekiM(m), dmMermer: mermerM(Y, 1607, "#f6ecdc", 1.0), dmSutun: mermerM(Y, 1608, "#f3eada", 0.45), dmKitabe: levhaM(kitabe(), cep, { roughness: 0.4, metalness: 0.2 }), dmKirik: yerM(Y, kirik()), dmTrv: yerM(Y, trv()),
+dmKapi: Mt({ roughness: 0.55, side: 2 }), dmKapiAcik: Mt({ roughness: 0.55, side: 2 }), dmTas: kufekiM(doku(Y(asinT(1606, 1.7)), { tam: true })), dmDuz: kufekiM(m), dmMermer: mermerM(Y, 1607, "#f6ecdc", 1.0), dmSutun: mermerM(Y, 1608, "#f3eada", 0.45), dmKitabe: levhaM(kitabe(), cep, { roughness: 0.4, metalness: 0.2 }), dmKirik: yerM(Y, kirik()), dmTrv: yerM(Y, trv()),
   ...icMalz("Dm", cep, Y, { Buyuk: { cok: buyuk() }, Dar: { tek: dar() }, Kenar: { cok: kenarT() } })
 }; });

@@ -31,10 +31,11 @@ export function kesikbas(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); return bol(a, b) ? a > -3.1 && !(Math.abs(a) < 0.6 && b < -0.9 && b > -3.5) : undefined; }, dolu: [], sil: (z) => Math.hypot(z.m[0] + kay[0] + 55.1, z.m[1] + kay[1] - 111.3) < 3, alan: [], agac: [], yuru: [...P(-3.4, 4.2), ...P(-2.4, 2.6)]
   });
   o.alttan = 1;
+  const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden; açık türbe kapısız parmaklıkla çevrili, dışarıdan bakılır
   o.ziyaret = () => [
     { yol: [V(-4.6, 4.4, 1.6), V(-3.9, 3.0, 1.6)], bak: V(-1.2, -1.2, 3.0), ad: "Kesikbaş Türbesi", yazi: "Kaynağa göre 14. yüzyıldan kaldığı düşünülen küçük bir açık türbedir; içinde yatanın kim olduğu bilinmez. Tuğla sıraları, kemerler ve iki sıra kirpi saçak fotoğraftan ölçüldü. Örtünün üstü ile doğu ve güney yüzleri yaklaşıktır." },
-    { yol: [V(-0.3, 0.1, 1.6), V(-0.35, -0.2, 1.6)], bak: V(0, -2.2, 0.95), ad: "Kabir", yazi: "Mermer sandukanın üzerinde yeşil örtü, baş ucunda yazılı bir taş vardır. Yazının tamamı fotoğrafta okunamadığı için yeri boş bırakıldı. Burada bir Fâtiha okunur." },
-    { yol: [V(0.6, -4.3, 1.55), V(0.5, -4.0, 1.55)], bak: V(-1.0, -1.2, 3.7), ad: "Kubbenin içi", yazi: "Dört sivri kemer, sıvalı kubbeyi doğrudan taşır. Sütun başlıkları birbirine benzemez: biri üçgen yüzeylerle pahlanmış, biri yuvarlak silmelidir." }
+    { yol: [ye([-4.4, 1.0]), ye([-3.75, 0.1])], bak: V(0, -2.2, 0.95), ad: "Kabir", yazi: "Mermer sandukanın üzerinde yeşil örtü, baş ucunda yazılı bir taş vardır. Yazının tamamı fotoğrafta okunamadığı için yeri boş bırakıldı. Burada bir Fâtiha okunur." },
+    { yol: [ye([-3.8, -0.5]), ye([-3.7, -1.2])], bak: V(-1.0, -1.2, 3.7), ad: "Kubbenin içi", yazi: "Dört sivri kemer, sıvalı kubbeyi doğrudan taşır. Sütun başlıkları birbirine benzemez: biri üçgen yüzeylerle pahlanmış, biri yuvarlak silmelidir." }
   ];
   const TK = T_(["#b9745c", "#ab6854", "#c58069", "#9c5e4d", "#bf7d68", "#cc8f73"]).map((c) => kar(c, 1.2)), TU = T_(["#c29474", "#b78468", "#cb9f80", "#ba8c70"]).map((c) => kar(c, 1.2)), TN = T_(["#a05a4e", "#935146", "#ab6556", "#9d584a"]).map((c) => kar(c, 1.6));
   o.insan = () => []; takimla(S, "kb", o, TK, renk("#8d8177"), 1440); const { r, T_: T } = o, { Y, sec, pano, yanlar, kutu } = T, ton = (c, k = 0.07) => kar(c, 1 - k + r() * 2 * k), uvt = (z) => (u, h) => [u + z, h + z * 0.7];

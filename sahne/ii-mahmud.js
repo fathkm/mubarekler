@@ -34,7 +34,7 @@ export function iiMahmud(S) {
     { yol: [W(-3.6, -20.4, 1.7), W(12, -20.7, 1.85), W(24.6, -21.6, 2.05)], bak: W(10.5, -15.5, 2.6), ad: "Hazire", yazi: "Türbenin avlusu 1861’de hazireye dönüştü. Sütunlu ve lahitli mermer kabirler taş yolun iki yanında sıralanır." },
     { yol: [W(28.6, -14.5, 1.8), W(30.2, -6.2, 1.75)], bak: W(24.5, 1.6, 3.1), ad: "Giriş", yazi: "Türbeye bir sofadan geçilir. Müze levhasına göre bir yanda Nevfidan Kadın Türbesi, öbür yanda ihtisas kütüphanesi bulunur." },
     { yol: [W(24, 0.5, 2.65), W(11.4, 0.1, 2.65)], bak: W(4, 0.1, 3.6), ad: "Huzura giriş", yazi: "Levhada on dokuz isim yazılıdır. Üç padişah burada yatar: II. Mahmud, oğlu Abdülaziz ve torunu II. Abdülhamid." },
-    { yol: [W(-0.7, -1.9, 2.95), W(-6.3, -0.9, 2.75)], bak: W(-3.4, -1.7, 2.1), ad: "Üç padişah", yazi: "II. Mahmud’un sandukası basamaklı mermer kaide üstündedir. Yanında Abdülaziz, en doğuda II. Abdülhamid yatar." },
+    { yol: [W(7.9, -0.3, 2.65), W(6.7, -0.85, 2.65), W(-0.7, -1.9, 2.95), W(-6.3, -0.9, 2.75)], bak: W(-3.4, -1.7, 2.1), ad: "Üç padişah", yazi: "II. Mahmud’un sandukası basamaklı mermer kaide üstündedir. Yanında Abdülaziz, en doğuda II. Abdülhamid yatar." },
     { yol: [W(-5.6, 3.6, 2.8), W(-4.6, 4.6, 2.8)], bak: W(1, 4.4, 2.1), ad: "Yaldızlı parmaklıklar", yazi: "Bezmiâlem Vâlide Sultan, Atiyye Sultan ve Esmâ Sultan yaldızlı parmaklıklar içindedir. Bezmiâlem, Sultan Abdülmecid’in annesidir." },
     { yol: [W(-6.2, 0.8, 2.7), W(-6.4, 0.2, 2.6)], bak: W(0.4, 0, 11.6), ad: "Kubbe ve avize", yazi: "Kubbeyi alçı kasetler, güller ve ışınlı sepetler süsler. Billur avize İngiltere Kraliçesi Victoria’nın armağanıdır." }
   ];

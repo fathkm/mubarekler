@@ -40,7 +40,7 @@ export function ahmedGaziBecin(S, odak) {
     { yol: [w(-2, 8.6, 1.85), w(0, 7.0, 1.85)], bak: w(0, 14.3, 3.9), ad: "Türbe eyvanı", yazi: "Medresenin dershanesi olması gereken kubbeli büyük eyvan türbeye çevrilmiştir. Kemerin iki yanındaki mermer levhalarda asıl yapıda sancak tutan iki aslan kabartması vardır. Modelde bu levhalar düz bırakıldı." },
     { yol: [w(0.6, 13.2, 2.1), w(0.9, 15.4, 2.3), w(1.1, 16.3, 2.3)], bak: w(-0.3, 19.6, 1.1), ad: "İki kabir", yazi: "Yazılı baş ve ayak taşlarından biri Ahmed Gazi'nin 1391 yılının Temmuz ayında vefat ettiğini bildirir. Öteki kabrin kime ait olduğu kesin bilinmez. Halk burayı Beçin Dedesi adıyla ziyaret eder. İç duvarlar, fotoğraflardaki kireç badanalı hâliyle çizildi." },
     { yol: [w(2.4, 16.4, 2.2)], bak: w(-0.9, 20.2, 8.4), ad: "Kubbe", yazi: "Kare mekândan kubbeye köşelerdeki pandantiflerle geçilir. Kubbenin eteği taş, göbeği tuğla örgüdür." },
-    { yol: [w(1.6, 15, 2.3), w(0, 11, 1.9), w(0, 2.6, 1.85), w(0, -3.4, 1.8), w(14.2, -3, 3), w(24, -2.5, 7.5)], bak: w(3.5, 12, 3.6), ad: "Doğu yanı", yazi: "Medresenin doğusunda büyük bir havuz, duvarın ucunda sivri kemerli bir çeşme nişi vardır. Arkada Milas ovası uzanır." }
+    { yol: [w(1.6, 15, 2.3), w(0, 11, 1.9), w(0, 2.6, 1.85), w(0, -3.4, 1.8), w(14.2, -3, 1.7), w(24, -2.5, 1.65)], bak: w(9, 13, 2.6), ad: "Doğu yanı", yazi: "Medresenin doğusunda büyük bir havuz, duvarın ucunda sivri kemerli bir çeşme nişi vardır. Arkada Milas ovası uzanır." }
   ];
   o.insan = () => [[...K(-1.2, 16.9), g + Z.F, K(-0.3, 19.5), "dua", "amca", 1], [...K(3.6, 9.2), g + Z.AF, K(0, 14), "bagli", "genc", 1], [...K(-3.6, -4.6), g, K(0, 0), "bagli", cep ? "genc" : "ceketli"]];
 

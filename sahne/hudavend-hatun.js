@@ -80,9 +80,8 @@ export function hudavendHatun(S) {
     { yol: [W(9, 14, 2.4), W(5.2, 11.4, 1.8)], bak: WG(0, 0, 3.4), ad: "Hüdâvend Hatun Türbesi", yazi: "Selçuklu hanedanından Hüdâvend Hatun, bu türbeyi 1312 yılında kendisi için yaptırdı. 1332'de vefat edince buraya defnedildi." },
     { yol: [W(2.2, 9.6, 2.2), W(0.4, 8.7, 2.6)], bak: WG(0, 4.7, 3.1), ad: "Taçkapı", yazi: "Kapının üstündeki mermer levhada Yûnus sûresinin 25. âyeti yazılıdır: \"Allah esenlik yurduna çağırır ve dilediğini doğru yola iletir.\"" },
     { yol: [WG(0.05, 7.4, 1.15), WG(0, 6.5, 1.5)], bak: WG(0, 4.3, 2.25), ad: "Kitâbe", yazi: "Nişin içindeki üç satırlık yazı, türbeyi Hüdâvend Hatun'un 712 (1312) yılında yaptırdığını bildirir." },
-    { yol: [WG(0, 5.4, 1.4), WG(0.05, 2.9, 1.45)], bak: WG(0.3, -1.6, 0.4), ad: "İçeride", yazi: "Yan yana üç mermer sanduka vardır: Hüdâvend Hatun, Paşa Hatun ve Belkıs Hatun. İçerinin fotoğrafı bulunamadığı için oda, yazılı tariflerden çizildi." },
-    { yol: [WG(0.6, 2.4, 1.6), WG(1, 1.6, 1.6)], bak: WG(-3.7, 0, 1.7), ad: "Mihrap", yazi: "Mihrabın çevresini iç içe oyma kuşaklar sarar. Üstünde kelime-i tevhid yazılıdır." },
-    { yol: [WG(0, 3, 1.45), WG(0, 6.6, 1.6), W(-6.6, 9.4, 1.9), W(-9, 6.4, 2.1)], bak: WG(-3.2, 3.2, 2.1), ad: "Pencereler", yazi: "Üç pencerenin alınlıkları taştan dantel gibi delinmiştir; her birinin deseni ayrıdır." },
+    { yol: [WG(0, 6.4, 1.1), WG(0, 5.45, 0.78)], bak: WG(0.1, -1.6, 0.35), ad: "İçeride", yazi: "Kapı çok alçaktır, içeriye eğilerek bakılır. Yan yana üç mermer sanduka vardır: Hüdâvend Hatun, Paşa Hatun ve Belkıs Hatun. Kıble duvarındaki mihrabın çevresini iç içe oyma kuşaklar sarar. İçerinin fotoğrafı bulunamadığı için oda, yazılı tariflerden çizildi." },
+    { yol: [WG(0, 6.6, 1.1), W(-6.6, 9.4, 1.9), W(-9, 6.4, 2.1)], bak: WG(-3.2, 3.2, 2.1), ad: "Pencereler", yazi: "Üç pencerenin alınlıkları taştan dantel gibi delinmiştir; her birinin deseni ayrıdır." },
     { yol: [W(-11, 0.5, 2.4), W(-9.5, -7, 2.6), W(-4, -10.5, 3.2)], bak: WG(-0.9, -4.3, 4.7), ad: "On altı kenarlı kasnak", yazi: "Sekiz kenarlı gövde, mukarnas çıkmalarla on altı kenara dönüşür. Her kenarda ayrı desenli bir alınlık vardır; batıdakinde çift başlı kartal görülür." }
   ];
   o.insan = () => [[...P(0.2, 12.5), S.h(...P(0.2, 12.5)), C, "dua", "amca"], [...P(-7.4, 11.5), S.h(...P(-7.4, 11.5)), C, "bagli", "hanim"]];

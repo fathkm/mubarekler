@@ -36,7 +36,7 @@ export function mollaLutfi(S) {
     { yol: [W(4.6, -4.4, 1.75), W(5.2, -2.9, 1.7)], bak: W(5.53, 0, 1.75), ad: "Kapı ve kitabe", yazi: "Kitabede “Merhum ve mağfur Şehid Molla Lütfi” yazar; vefat tarihi Aralık 1494, H. 900 olarak verilir. Kaynaklarda idam günü 23 Ocak 1495'tir. Duvarları 1994'te Eyüp Belediyesi onarttı. Demir kapı fotoğraflarda kilitlidir, bu yüzden içeri girilmez." },
     { yol: [W(8.1, -1.6, 1.65), W(8.2, -0.46, 1.55)], bak: W(7.5, 3.6, 0.35), ad: "Pencereden kabirler", yazi: "İçeride taş çerçeveli birkaç mezar ve silindir biçimli taşlar vardır. Hangisinin Molla Lutfî'ye ait olduğu fotoğraflardan anlaşılamadı. Fâtiha pencerenin önünde okunabilir." },
     { yol: [W(11.6, -2.6, 1.75), W(13.8, 0.4, 1.8)], bak: W(10.6, 2.4, 1.3), ad: "Taş ve tuğla örgü", yazi: "Duvarda bir sıra beyaz küfeki taşı ile üç sıra ince tuğla dönüşümlü gider. Taşların üstündeki kara benekler likendir." },
-    { yol: [W(13.6, -3.5, 4.2), W(12.4, -1.5, 5.4)], bak: W(5.4, 3.3, 0.2), ad: "Çevirmenin içi", yazi: "Yukarıdan bakınca mezarların çevirmeyi enine kestiği görülür. Molla Lutfî'yi halk ve birçok âlim şehit saymıştır." }
+    { yol: [W(13.6, -3.5, 1.7), W(12.4, -1.5, 1.65)], bak: W(5.4, 3.3, 0.2), ad: "Çevirmenin köşesi", yazi: "Üstü açık çevirmenin içinde mezarlar enine sıralanır; dizilişleri yalnız yukarıdan bütünüyle görülür. Molla Lutfî'yi halk ve birçok âlim şehit saymıştır." }
   ];
   o.insan = () => [[...P(7.05, -1.25), g, P(5.5, 0), "dua", cep ? "amca" : "ceketli"]];
   // Dört dış ve dört iç yüz

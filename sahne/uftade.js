@@ -68,7 +68,7 @@ export function uftade(S) {
     { yol: [wi(-5.6, 1.4, 1.66), wi(-5.7, 3.7, 1.72)], bak: wi(-3.4, 1.1, 0.95), ad: "Yolunu sürdürenler", yazi: "Yanındaki sandukaların levhalarında Şeyh Mehmed, Şeyh Mustafa ve Şeyh Hayreddin efendilerin adları okunur. Şeyh Mehmed ile Şeyh Mustafa için “bin Üftade”, yani onun oğlu yazılmıştır." },
     { yol: [wi(-4.6, 4.3, 1.66), wi(-1.4, 4.6, 1.62)], bak: wi(1.2, -0.4, 4.4), ad: "Ahşap tavan", yazi: "Tavan boydan boya çıtalı ahşaptır, kenarını oymalı bir saçak çevirir. Ortadaki kare göbekte geometrik geçmeler vardır. Göbekten kristal bir avize sarkar." },
     { yol: [wi(-0.3, 4.9, 1.65), wi(0, 6.3, 1.65), w(0, 8.2, 1.7), w(-3, 9.6, 1.75), w(-8.4, 9.6, 1.8)], bak: w(-10.6, -3, 3.1), ad: "Üftâde Camii", yazi: "Türbenin batısındaki cami, Üftâde Hazretleri'nin kurduğu tekkenin mescididir. Duvarı taş ve tuğlayla örülmüştür. Tekke 1670'te torunu Kutub İbrâhim Efendi eliyle yenilendi." },
-    { yol: [w(-9, 11.5, 3), w(-3, 17.5, 9), w(9, 22, 13)], bak: w(-7, -2, 3), ad: "Uludağ'ın eteğinde", yazi: "Türbe ile cami şehre yukarıdan bakan dik bir yamaçtadır. Avlunun doğu kenarında banklar ve parmaklık vardır." }
+    { yol: [w(-9, 11.5, 1.7), w(-3, 17.5, 1.7), w(5.5, 20.5, 1.65)], bak: w(-6, 0, 3.4), ad: "Uludağ'ın eteğinde", yazi: "Türbe ile cami şehre yukarıdan bakan dik bir yamaçtadır. Avlunun doğu kenarında banklar ve parmaklık vardır." }
   ];
   o.insan = () => [[-5.45, -4.1, "dua", "amca"], [-5.3, 0.5, "bagli", "genc"], [3.4, 4.3, "dua", "hanim"]].map(([a, b, d, k]) => [...K(a, b), P, K(-2.6, -2.5), d, k, 1]);
   o.yap = () => {

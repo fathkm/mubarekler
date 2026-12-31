@@ -22,7 +22,7 @@ export function sadreddinKonevi(S) {
     ustte = 0.03; if (Math.abs(a) < 2.85 && Math.abs(b) < 2.8) return false; if (a > KUTU.b0 - 0.3 && a < KUTU.b1 + 0.3 && b > KUTU.k0 - 0.3 && b < KUTU.k1 + 0.3) return false; if (b > 4.2 && b < 9 && a > -3 && a < 3.6) return false; if (a > -2.4 && a < 9 && b > -10.6 && b < 8.5) return true; return undefined; };
   const o = {
     merkez: C, yari: 3.6, on: [-V_[0], -V_[1]], T, ab, w, g, r, tepe: 9.1, vakit: "sabah", serbest, get icKat() { return g + ustte; }, duz: [22, 40], sil: (b) => /Sadrettin Konevi Cam/i.test(b.ad || ""), dolu: [dg(KUTU.b0, KUTU.b1, KUTU.k0, KUTU.k1), dg(-2.6, 2.6, -2.6, 2.6), dg(-2.6, 3.2, 4.6, 8.6)],
-    alan: [["cim", dg(-2.4, 17, -11, 13)], ["kaldirimZ", dg(-2.5, 3.6, -11, 4.6)], ["kaldirimZ", dg(-22, 17.4, -14.6, -11.2)]], bakis: { u: T(0.3, -1).map((q, i) => q - C[i]), e: 0.17, d: 13.5 }, yuru: [...T(0.4, -8.5), ...T(0, -2.6)], icMalzeme: () => ({ ...dogaMalzeme(), ...skMalzeme() }),
+    alan: [["cim", dg(-2.4, 17, -11, 13)], ["kaldirimZ", dg(-2.5, 3.6, -11, 4.6)], ["kaldirimZ", dg(-22, 17.4, -14.6, -11.2)]], bakis: { u: T(0.3, -1).map((q, i) => q - C[i]), e: 0.17, d: 13.5 }, yuru: [...T(0.4, -8.5), ...T(0, -2.6)], icMalzeme: () => ({ ...dogaMalzeme(), ...skMalzeme(), skYahuKapi: skMalzeme().skYahu, skAltinKapi: skMalzeme().skAltin }),
     agac: [["cam", 5.6, 1.6, 0.62], ["cam", 6.8, -4.6, 0.6], ["cinar", 5.2, 6.8, 0.55], ["cam", 9.5, 5.5, 0.8], ["cam", 12, 1.5, 0.75], ["servi", 7.4, 10.6, 0.8], ["cinar", 12.5, 10, 0.8]].map(([k, a, b, s]) => [k, ...T(a, b), s])
   };
   o.ziyaret = () => [
@@ -72,7 +72,7 @@ export function sadreddinKonevi(S) {
   function kapi(f, m, k) {
     f.kutu("skAk", m, -0.3, 0, 2 * k, 0.42, 0.34); for (const e of [-1, 1]) f.kutu("skAk", m + e * (k - 0.05), 0.12, 0, 0.1, 1.8, 0.16);
     // İki kanat dışarıya, yarı açık
-    for (const e of [-1, 1]) { const W = k - 0.1, a = 1.18, x0 = m + e * W, Q = (t, y, z = 0) => f.V(x0 - e * t * Math.cos(a) + e * z * Math.sin(a), y, 0.05 + t * Math.sin(a) + z * Math.cos(a)); for (const z of [0, 0.03]) for (let q = 0; q < 8; q++) { const s0 = q / 8, s1 = (q + 1) / 8, H = (s) => 1.62 + 0.22 * Math.sin((s * Math.PI) / 2), u = (s) => (e < 0 === z > 0 ? s : 1 - s); /* yazı iki yüzden de düz okunur */ S.b("skYahu").dort(Q(s0 * W, 0.16, z), Q(s1 * W, 0.16, z), Q(s1 * W, H(s1), z), Q(s0 * W, H(s0), z), [u(s0), 0, u(s1), 0, u(s1), H(s1) / 1.84, u(s0), H(s0) / 1.84]); } for (const [p, q] of [[[0, 0.16], [0, 1.64]], [[W, 0.16], [W, 1.84]], [[0, 0.16], [W, 0.16]]]) cubuk(S, "skAltin", Q(...p, 0.015), Q(...q, 0.015), 0.018, B, 5); }
+    for (const e of [-1, 1]) { const W = k - 0.1, a = 1.18, x0 = m + e * W, Q = (t, y, z = 0) => f.V(x0 - e * t * Math.cos(a) + e * z * Math.sin(a), y, 0.05 + t * Math.sin(a) + z * Math.cos(a)); for (const z of [0, 0.03]) for (let q = 0; q < 8; q++) { const s0 = q / 8, s1 = (q + 1) / 8, H = (s) => 1.62 + 0.22 * Math.sin((s * Math.PI) / 2), u = (s) => (e < 0 === z > 0 ? s : 1 - s); /* yazı iki yüzden de düz okunur */ S.b("skYahuKapi").dort(Q(s0 * W, 0.16, z), Q(s1 * W, 0.16, z), Q(s1 * W, H(s1), z), Q(s0 * W, H(s0), z), [u(s0), 0, u(s1), 0, u(s1), H(s1) / 1.84, u(s0), H(s0) / 1.84]); } for (const [p, q] of [[[0, 0.16], [0, 1.64]], [[W, 0.16], [W, 1.84]], [[0, 0.16], [W, 0.16]]]) cubuk(S, "skAltinKapi", Q(...p, 0.015), Q(...q, 0.015), 0.018, B, 5); }
   }
 
   /* ================= Ahşap kasnak ve kafes külâh ================= */

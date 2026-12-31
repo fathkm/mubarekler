@@ -31,7 +31,7 @@ export function rabiaHatun(S) {
     { yol: [W(8.6, 4, -1.2), W(8.8, 0.4, -1)], bak: W(2.6, -0.3, 1.2), ad: "Doğu yüzleri", yazi: "Gövdede üç pencere vardır; ikisi bu yandadır. Kaidenin alt sıralarındaki küçük, açık renk taşlar onarımda konmuştur. Üstteki iri taşlar daha eskidir." },
     { yol: [W(-2.8, 9.2, 1), W(-1.6, 7.4, 1.6)], bak: W(-0.7, 3.6, 2.3), ad: "Kör kemerler", yazi: "On iki yüzün her birini hafif sivri bir kemer çerçeveler. Kemerin yuvarlak silmesi iki yanda sütunce gibi aşağı iner. Kimi parçalar ip gibi burularak oyulmuştur." },
     { yol: [W(-1.4, 6.4, 1.2), W(-1, 5.7, 1.4)], bak: W(-0.62, 3.8, 1.2), ad: "Geçme bezeme", yazi: "Kapının sağındaki koyu taşlarda birbirine dolanan geçme oymalar vardır. Çevredeki sade taşlardan ayrıldıkları için hemen göze çarparlar." },
-    { yol: [W(3.6, 9.5, 2.4), W(2.4, 8.6, 3)], bak: W(0, 2, 6), ad: "Külah", yazi: "Üstünü bugün koyu renkli, dikişli bir sac külah örter. Saçağın altındaki dökülmüş yerler eski sıvadan kalmadır." },
+    { yol: [W(3.4, 11, 0), W(4.2, 13, 0)], bak: W(0, 2, 6), ad: "Külah", yazi: "Üstünü bugün koyu renkli, dikişli bir sac külah örter. Saçağın altındaki dökülmüş yerler eski sıvadan kalmadır." },
     { yol: [W(1.4, 7.6, 0.2), W(0.2, 6.6, 0.3)], bak: W(0, 3.8, 1.2), ad: "Kapının önünde", yazi: "Kapı yerden yüksektedir, iki yandan basamakla çıkılır. İçeriden fotoğraf bulamadığımız için ziyaret burada biter. Burada sessizce Fâtiha okunur." }
   ];
   o.insan = () => [[0.3, 6.6, S.h(0.3, 6.6), [0, 3], "dua", cep ? "ceketli" : "hanim", 1], [7.2, 8.4, S.h(7.2, 8.4), [2, 2], "bagli", "amca"]];

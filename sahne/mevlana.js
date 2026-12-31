@@ -61,6 +61,7 @@ export function mevlana(S, odak) {
   };
   if (odak?.kur) odak.kur(o, { S, g, hur, sin, has, fat, P, Q });
   if (ic) o.icCanli = (K, sahne, birlestir) => mevCanli(o, S, K, sahne, birlestir);
+  if (odak?.gez) o.ziyaret = () => { const [x, y] = o.merkez; return odak.gez((a, b, h) => [x + a, y + b, S.h(x + a, y + b) + h]); };
   if (!odak) o.ziyaret = () => [
     { yol: [O(-46, 13, 2.6), O(-34, 11.6, 1.9)], bak: O(-10, 10.6, 5.2), ad: "Dervişân Kapısı", yazi: "Külliyeye batıdaki bu kapıdan girilir. Kapının iki yanında, üstü küçük kubbeli ve bacalı derviş hücreleri sıralanır. Hücreler 1584'te Sultan III. Murad zamanında yapıldı." },
     { yol: [O(-25, 11, 1.75), O(-17.4, 10.6, 1.75), O(-13.4, 12.6, 1.75)], bak: P(12, 14).concat(g + 7.5), ad: "Avlu ve şadırvan", yazi: "Avlunun ortasındaki şadırvanı 1512'de Yavuz Sultan Selim yaptırdı. Altıgen havuza Şeb-i Arûs havuzu denir; Mevlânâ'nın vefat gecesi olan 17 Aralık'ta çevresinde semâ edilirdi." },
@@ -71,7 +72,7 @@ export function mevlana(S, odak) {
     { yol: [I(20.4, 9.6, 1.68), I(21.4, 8.4, 1.72)], bak: I(17.6, 2.2, 1.2), ad: "Çelebiler", yazi: "Sandukaların üstündeki keçe külâhlara sikke denir. Sarık sarılı olanlar, dergâhta şeyhlik yapmış kişilerin makamını gösterir." },
     { yol: [I(24.6, 9.8, 1.8), I(27.3, 10.6, 2.15)], bak: I(27.7, 1.6, 2.9), ad: "Mevlânâ Celâleddîn-i Rûmî", yazi: "Yeşil Kubbe'nin altında Mevlânâ ile oğlu Sultan Veled yan yana yatar. Önlerindeki gümüş kafesi 1599'da Maraş Beylerbeyi Mahmud Paşa yaptırdı. Burada ayakta, sessizce Fâtiha okunur." },
     { yol: [I(28.2, 11.2, 1.7), I(28.2, 14.4, 1.7), I(28.6, 17.4, 1.7), I(30, 19.4, 1.7)], bak: I(35.6, 23.4, 5.4), ad: "Semâhâne", yazi: "Dervişlerin semâ ettiği bu büyük kubbeli salon ile yanındaki mescit, 16. yüzyılda Kanûnî Sultan Süleyman zamanında eklendi. Bugün dergâhın eşyaları burada sergilenir." },
-    { yol: [I(28.4, 15.4, 1.8), I(27, 10.4, 1.75), I(12, 9.8, 1.75), I(7, 9.8, 1.75), W(2, 9.75, 2.2), O(-7, 6, 6), O(-15, -9, 15)], bak: P(20, 10).concat(g + 9), ad: "Külliyenin bütünü", yazi: "Avlunun güneyindeki sekizgen türbeler 16. yüzyıldan kalmadır. Yapıyı yukarıdan incelemek için sürükleyebilir ya da ziyareti bitirebilirsiniz." }
+    { yol: [I(28.4, 15.4, 1.8), I(27, 10.4, 1.75), I(12, 9.8, 1.75), I(7, 9.8, 1.75), W(2, 9.75, 2.2), O(-7, 7, 1.8), O(-14, 5, 1.8), O(-16.5, 3, 1.8)], bak: P(16, 9).concat(g + 7.5), ad: "Külliyenin bütünü", yazi: "Avlunun güneyindeki sekizgen türbeler 16. yüzyıldan kalmadır. Yapıyı yukarıdan incelemek için sürükleyebilir ya da ziyareti bitirebilirsiniz." }
   ];
   if (ic) o.insan = () => [[16.2, 10.6, 14.6, 2.2, "dua", "amca"], [21.9, 11.8, 26, 3, "bagli", "genc"], [30.2, 10.4, 27.6, 2.6, "dua", "hanim"], [33.4, 18.2, 34.6, 26, "bagli", "genc"]].map(([a, b, c, d, dr, k]) => [...P(a, b), g + KAT, P(c, d), dr, k, 1]);
   o.yap = () => { dis(); selimiyeKonya(S, Q, g); if (ic) mevIc(S, o, { P, dk, EA, EB, g, KAT, YK }); };
@@ -214,8 +215,17 @@ export function mevKomsu(S, o) {
 
 // Aynı bahçedeki öteki türbeler: külliyenin aslına uygun modeliyle, kendi türbelerine bakarak açılır
 export const MEV_ODAK = {
-  "mehmet-bey": { c: (Q) => Q(46.4, -1.2), on: [0.55, -0.83], yuru: (Q) => [...Q(47.4, -11), ...Q(46.4, -1.2)] },
-  "fatma-hatun-konya": { c: (Q) => Q(4.4, -1.4), on: [-0.99, -0.1], yuru: (Q) => [...Q(-3, -2.6), ...Q(4.4, -1.4)] },
+  "mehmet-bey": { c: (Q) => Q(46.4, -1.2), on: [0.55, -0.83], yuru: (Q) => [...Q(47.4, -11), ...Q(46.4, -1.2)], gez: (W) => [
+    { yol: [W(6.4, -15, 1.7), W(4.6, -13, 1.65)], bak: W(0, 0, 3.2), ad: "Mehmet Bey", yazi: "Mustafa Paşa’nın oğlu Mehmed Bey’in türbesi. Mevlânâ Müzesi bahçesinde, Hadîkatü’l-ervâh denen eski mezarlık alanının güneydoğusundadır." },
+    { yol: [W(1, -9.8, 1.65)], bak: W(0, 0, 2.6), ad: "Türbenin önünde", yazi: "Yapım kitabesi yoktur; sandukadaki tarihe bakılarak 1534-1535’e tarihlenir. Dört mermer sütuna oturan küçük, kurşun kaplı bir kubbeden oluşur. Yanları açıktır, yerden biraz yükseltilmiş zemini taş döşelidir." },
+    { yol: [W(0.6, -6.4, 1.65)], bak: W(0, 0, 1.3), ad: "Huzurda", yazi: "Mehmed Bey, Bosnalı Mustafa Paşa’nın oğludur. Sandukasındaki yazıya göre hicrî 941’de (1534-1535) vefat etmiştir. Hayatına dair okunan kaynaklarda başka bilgi yoktur. Burada bir Fâtiha okunur." },
+    { yol: [W(4.6, -8.6, 1.7), W(6.4, -7.6, 1.65)], bak: W(0, 0, 2.8), ad: "Türbenin çevresi", yazi: "Kubbenin altında Mehmed Bey’in tek parça mermerden, 1,90 metre uzunluğundaki sandukası durur; üzerindeki yazılar iri sülüs hatla işlenmiştir. Yapı 1957’de onarılmıştır." }
+  ] },
+  "fatma-hatun-konya": { c: (Q) => Q(4.4, -1.4), on: [-0.99, -0.1], yuru: (Q) => [...Q(-3, -2.6), ...Q(4.4, -1.4)], gez: (W) => [
+    { yol: [W(-13.4, 0.6, 1.7), W(-12, 0.7, 1.65)], bak: W(0, 0, 3.6), ad: "Fatma Hatun", yazi: "Murad Paşa’nın kızı Fatma Hatun’un türbesi 1585-1586’da yapılmıştır. Mevlânâ Müzesi’nin bahçesinde, Sinan Paşa Türbesi’nin kuzeyindedir." },
+    { yol: [W(-7.4, -1.2, 1.65)], bak: W(0, 0, 3), ad: "Türbenin önünde", yazi: "Kesme taştan sekizgen gövdesinin köşelerinde yuvarlak sütunlar vardır. Kurşun kaplı kubbe on altı kenarlı bir kasnağa oturur. Yapı bir dönem müzenin kütüphanesi olarak kullanılmıştır." },
+    { yol: [W(-6.4, 4.4, 1.7), W(-5.2, 4.6, 1.65)], bak: W(-2.2, 1.9, 2.3), ad: "Kapının önü", yazi: "Dört satırlık kitabesi kapının üzerindedir. Fatma Hatun, Karaman beylerbeyi Murad Paşa’nın kızıdır; hicrî 994’te (1585-1586) vefat etmiştir. Kitabede babasının adı öne çıkar, bu yüzden yapıya “Murad Paşa Kızı Türbesi” de denir. Ziyaret kapının önünde tamamlanır; burada bir Fâtiha okunur." }
+  ] },
   "sinan-pasa": { c: (Q) => Q(7.4, -9.9), on: [-0.1, -0.99], yuru: (Q) => [...Q(-3, -10), ...Q(4.6, -6.6)], kur: (o, k) => {
     acikAvlu(o, k, [[-1.6, 5.6, 0, 3, "dua", "hanim"], [-6.4, -3.6, 0, 0, "bagli", "ceketli"]]); const [x, y] = k.sin, W = (a, b, h) => [x + a, y + b, k.g + h]; o.bakis = { u: [-0.96, 0.28], e: 0.05, d: 14.5 }; o.yayDar = [-6, 6]; o.hedefKay = [0, 0];
     o.ziyaret = () => [

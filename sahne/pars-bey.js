@@ -54,8 +54,8 @@ export function parsBey(S) {
     { yol: [w(-10.2, -1.6, 2.3), w(-8.8, 0.3, 1.72)], bak: w(0, 0, 2.3), ad: "Pars Bey Türbesi", yazi: "Asıl adı Bedreddin Mahmud'dur, I. Murad'ın yakınlarındandı. Şehreküstü'de bir cami ile tekke yaptırdı. Vefat edince caminin kıble tarafına gömüldü. Oğlu Yakup Bey de burada yatar." },
     { yol: [w(-6, -3.4, 1.72), w(1.2, -4.4, 1.7), w(6, -1.6, 1.72)], bak: w(2.6, 0, 2), ad: "Doğu yüzü ve levha", yazi: "Penceresinin üstündeki levhada şöyle yazar: \"Cami banii vakıf ve hayrat sahibi, Osmanlı Devleti ümerasından Bedreddin Mahmud Pars Bey Türbesi. Ruhuna Fatiha. Vefatı: 1437.\"" },
     { yol: [w(6.2, 2.4, 1.72), w(3.4, 5.7, 1.7)], bak: w(0.4, 2.7, 1.7), ad: "Kapı", yazi: "Kapı camiye bakan kuzey yüzdedir. Üzerinde bir dua yazılıdır. Yazının okunur bir fotoğrafı bulunmadığından modelde yerine süsleme konuldu. İçinin serbest fotoğrafı da yoktur, bu yüzden kapı kapalıdır. Burada sessizce Fâtiha okunur." },
-    { yol: [w(6.8, 5, 2.6), w(6.6, -4, 3.3)], bak: w(0, 0, 3.7), ad: "Kurşun kubbe", yazi: "Türbe 1894'te Hacı Bedreddin Efendi tarafından onarıldı. Bugünkü taş kaplama, cami ile birlikte yapılan son yenilemedendir." },
-    { yol: [w(12, -10, 6), w(9, -15, 7.5)], bak: w(-2, 9, 4), ad: "Şehreküstü Camii", yazi: "Pars Bey'in camii ile tekkesi 1801'deki büyük Bursa yangınında yandı. Cami yeniden yapıldı, tekke yapılamadı. Kıble tarafında oluşan mezarlık 1904'te yol açılırken küçüldü, sonra tamamen kaldırıldı." }
+    { yol: [w(6.8, 5, 1.7), w(6.6, -4, 1.65)], bak: w(0, 0, 3.7), ad: "Kurşun kubbe", yazi: "Türbe 1894'te Hacı Bedreddin Efendi tarafından onarıldı. Bugünkü taş kaplama, cami ile birlikte yapılan son yenilemedendir." },
+    { yol: [w(12, -10, 3), w(9, -15, 3.4)], bak: w(-2, 9, 4), ad: "Şehreküstü Camii", yazi: "Pars Bey'in camii ile tekkesi 1801'deki büyük Bursa yangınında yandı. Cami yeniden yapıldı, tekke yapılamadı. Kıble tarafında oluşan mezarlık 1904'te yol açılırken küçüldü, sonra tamamen kaldırıldı." }
   ];
   o.yap = () => { turbe(); bahce(); cami(); };
   const F_ = (a, b, z = g) => yuzS(S, yuz(S, a, b, z));

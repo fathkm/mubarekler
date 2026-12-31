@@ -32,7 +32,7 @@ export function yunusDede(S) {
   o.ziyaret = () => [
     { yol: [V(1.5, 4.2, 2.1), V(0.9, 3.3, 2.05)], bak: V(0.57, 0, 1.0), ad: "Yunus Dede Türbesi", yazi: "Bahçe içindeki bu küçük, yeşil boyalı kulübe Yunus Dede’nin kabrini korur. Hayatı hakkında güvenilir bir bilgiye rastlanmadı. Yan ve arka yüzler yaklaşık çizildi." },
     { yol: [V(0.75, 2.5, 1.9), V(0.61, 1.35, 1.7)], bak: V(0.61, 0, 1.48), ad: "Levha", yazi: "Kapının üstündeki levhada eski ve yeni harflerle “Yunus Dedenin ruhuna fatiha” yazar. Ortadaki mührün içi fotoğrafta tespihle örtülü olduğu için boş bırakıldı." },
-    { yol: [V(0.58, 1.75, 1.35), V(0.53, 1.42, 1.0)], bak: V(0.516, 0.54, 0.47), ad: "Yazılı taş", yazi: "Kapının önündeki silindir taş “Hüve’l-Bâkî” ile başlar; okunabildiği kadarıyla Velî Dede’nin yakını Yunus Dede’nin ruhuna Fâtiha ister. Harfler fotoğraftan aynen aktarıldı." },
+    { yol: [V(0.6, 2.3, 1.7), V(0.55, 1.95, 1.68)], bak: V(0.516, 0.54, 0.47), ad: "Yazılı taş", yazi: "Kapının önündeki silindir taş “Hüve’l-Bâkî” ile başlar; okunabildiği kadarıyla Velî Dede’nin yakını Yunus Dede’nin ruhuna Fâtiha ister. Harfler fotoğraftan aynen aktarıldı." },
     { yol: [V(1.0, 1.9, 1.5), V(1.05, 1.25, 1.3)], bak: V(0.85, 0, 0.95), ad: "Kapı", yazi: "Çift kanatlı demir kapının üst yarısı camlı ve parmaklıklıdır. İçinin fotoğrafı bulunamadığı için ziyaret kapıda biter." }
   ];
   o.insan = () => []; takimla(S, "yd", o, R.bet, R.gov, 700); const { r, T_: T } = o, { Y, sec, pano, yanlar, kutu } = T, ton = (c, k = 0.05) => kar(c, 1 - k + r() * 2 * k), cz = (M, p, q, k, c, d, ad = "ydBoya", n = 5) => cubuk(S, ad, M(p[0], p[1], d), M(q[0], q[1], d), k, c, cep ? 4 : n), uvs = (u, h) => [u / 2, h / 2];

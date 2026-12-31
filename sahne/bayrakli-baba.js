@@ -41,7 +41,7 @@ export function bayrakliBaba(S) {
   o.kamBos = (x, y) => { const [a, b] = ab(x, y); return alan(a, b) ? g + zz(a, b) + 1.2 : undefined; };
   o.ziyaret = () => [
     { yol: [V(0, 28, yz(28) + 1.65), V(0, 23, yz(23) + 1.65)], bak: V(0, 2, 2.6), ad: "Bayraklı yol", yazi: "Gelibolu’da Hamzakoy’a bakan yamaçtayız. Yolun iki yanındaki direklerde bayraklar dalgalanır. Aşağıda kırmızı brandasıyla Bayraklı Baba’nın yeri görünür." },
-    { yol: [V(-1.4, 11.5, 5.0), V(-6.2, 4.6, 4.3)], bak: V(0, -2.6, 2.0), ad: "Bayraklı Baba", yazi: "Asıl adı Karaca Bey’dir. Mezar taşında “Abdullah oğlu Karacabey” ve 1410 yılının yazdığı aktarılır. Kim olduğu hakkında kesin bilgi yoktur; donanmanın sancaktarı olduğu kabul edilir." },
+    { yol: [V(-1.4, 11.5, 5.0), V(-6.2, 4.6, 2.65)], bak: V(0, -2.6, 2.0), ad: "Bayraklı Baba", yazi: "Asıl adı Karaca Bey’dir. Mezar taşında “Abdullah oğlu Karacabey” ve 1410 yılının yazdığı aktarılır. Kim olduğu hakkında kesin bilgi yoktur; donanmanın sancaktarı olduğu kabul edilir." },
     { yol: [V(0, 4.4, 2.6), V(0, 1.7, 1.65)], bak: V(0, -1, 1.5), ad: "Bayraklar", yazi: "Rivayete göre kuşatılınca, sancak düşman eline geçmesin diye onu parçalayıp yuttu. Üzerinden bayrağın eksik edilmemesini istediği söylenir. Ziyaretçiler bu yüzden buraya bayrak bağlar." },
     { yol: [V(0, 0.2, 1.6), V(1.9, -0.95, 1.6)], bak: V(2.0, -5.6, 1.25), ad: "Dua", yazi: "Ortadaki bölme bayraklarla örtülü olduğu için kabrin kendisi fotoğraflarda görünmüyor ve burada çizilmedi. Sancağını bırakmayan bu zata bir Fâtiha okunur." }
   ];
@@ -67,6 +67,7 @@ export function bayrakliBaba(S) {
     adak(Dg, cep ? 20 : 50, 0, 2 * H, (u, q) => 0.98 - q * 0.45, -0.04, 0.05);
     // Güney yüzü: ortada geçit
     const Gn = hat([-H, 0.05], [H, 0.05]); for (const [u, w] of [[0.02, 0.8], [0.84, 0.78], [1.64, 0.78], [3.7, 0.78], [4.5, 0.78], [5.3, 0.78]]) asili(Gn, u, w, HE - 0.08, 1.25 + 0.15 * r(), { kiv: 0.03 }); adak(Gn, cep ? 24 : 60, 0, 2.45, (u, q) => 1.7 - q * 1.0, 0.0, 0.1); adak(Gn, cep ? 24 : 60, 3.65, 2 * H, (u, q) => 1.7 - q * 1.0, 0.0, 0.1); adak(Gn, cep ? 5 : 11, 2.5, 3.6, (u, q) => HE - 0.12 - q * 0.04, -0.03, 0.04, 0.9);
+    for (const u of [H - 0.61, H + 0.61]) for (const q of [[0.16, -0.1], [-0.1, 0.16]]) Y("Yap").dort(Gn(u, 1.18, q[0]), Gn(u, 1.18, q[1]), Gn(u, 1.52, q[1]), Gn(u, 1.52, q[0]), u4, R.al); // geçidin iki kenarı
     // İç yüzler: kat kat bağlanmış küçük bayraklar
     for (const [p, q, n2, gec] of [[[H - 0.1, -2 * H], [H - 0.1, 0], 170], [[H, -2 * H + 0.12], [-H, -2 * H + 0.12], 110], [[-H + 0.1, 0], [-H + 0.1, -2 * H], 150]].map((e) => e)) { const M = hat(q, p), F = (u, h, d) => M(u, h, -d); void gec; adak(F, cep ? n2 / 3 : n2, 0.1, M.l - 0.05, (u, k) => (n2 === 110 ? 1.6 : 2.05) - k * (n2 === 110 ? 0.8 : 1.25) - 0.12 * Math.sin(u * 2.3), 0.0, 0.13, 1.15, 0.8); for (let i = 0; i < 4; i++) asili(F, 0.4 + i * 1.45, 0.62, (n2 === 110 ? 1.55 : 1.95) + 0.1 * r(), 0.95, { d: 0.1, kiv: 0.03, ton: 0.82 }); }
     { const M = hat([-H, -2 * H + 0.2], [H, -2 * H + 0.2]); for (let i = 0; i < 26; i++) asili(M, 0.1 + i * 0.23, 0.18, HE - 0.06, 0.25, { kiv: 0.008, nu: 2, nh: 2 }); cb("Boya", [-H, -2 * H + 0.2, HE - 0.05], [H, -2 * H + 0.2, HE - 0.05], 0.006, R.demir, 4); }

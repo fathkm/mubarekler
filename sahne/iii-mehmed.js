@@ -36,7 +36,7 @@ export function iiiMehmed(S) {
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], halka = (t, q, h) => I(q * Math.cos(t), q * Math.sin(t), h), D_ = Math.PI / 180;
   o.ziyaret = () => [
-    { yol: [W(-17, -32, 6), W(-13, -28, 3.4)], bak: W(0, 0, 9.5), ad: "Sultan III. Mehmed Türbesi", yazi: "Sultan III. Mehmed 1603'te vefat etti. Sekizgen türbesine Dalgıç Ahmed Ağa başladı, Sedefkâr Mehmed Ağa 1608-1609'da tamamladı. Duvarlarda üç sıra pencere vardır." },
+    { yol: [W(-17, -32, 1.8), W(-13, -28, 1.7)], bak: W(0, 0, 9.5), ad: "Sultan III. Mehmed Türbesi", yazi: "Sultan III. Mehmed 1603'te vefat etti. Sekizgen türbesine Dalgıç Ahmed Ağa başladı, Sedefkâr Mehmed Ağa 1608-1609'da tamamladı. Duvarlarda üç sıra pencere vardır." },
     { yol: [W(24, -17, 9), W(21.6, -4.2, 3), W(20.6, -3.2, 1.8)], bak: W(13.5, 0.4, 3.6), ad: "Revak", yazi: "Ayasofya'nın avlusuna bakan üç gözlü revak sonradan yenilendi; yanları kapatılıp odalara çevrildi. Bu odalarda da sandukalar vardır." },
     { yol: [W(15.6, 0.2, 2.3), W(12.9, -0.9, 2.4)], bak: W(AP, 3.0, 2.9), ad: "Duvar resimleri", yazi: "Kapının iki yanında çini gibi boyanmış panolar, üstlerinde ağaçlı ve sulu manzara resimleri görülür. Bunlar türbe yapıldıktan sonraki bir onarımdan kalmadır." },
     { yol: [W(13.8, -0.3, 2.3), W(14.0, 0, 2.3)], bak: W(AP, 0, 3.4), ad: "Kapı", yazi: "Kapının üstünde altı mısralık kitâbe ve istiridye biçimli bir alınlık bulunur. Modelde kitâbenin yalnız okunabilen ilk mısraı yazıldı, ötekiler bezemeyle geçildi." },

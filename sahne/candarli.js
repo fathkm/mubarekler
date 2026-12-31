@@ -15,7 +15,7 @@ import { cnCevre } from "./candarli-cevre.js";
 const PI = Math.PI, T_ = (L) => L.map((c) => renk(c)), kar = (c, k) => c.map((v) => v * k);
 export const TAS = T_(["#a28a72", "#b49c82", "#8e7c69", "#a8906f", "#877a6c", "#bfa88c", "#78706a", "#a98a68"]), TUG = T_(["#b28572", "#a47463", "#bd9480", "#996757", "#c4a08c", "#ab7c69"]), HARC = renk("#d6c2a9"), KIR = T_(["#5f4646", "#4f4346", "#6e4b47", "#453e43", "#574a4d", "#7d4f49", "#50484d"]), AHS = renk("#6d655b"), MER = renk("#d9d4c8");
 // B: batı odası, D: doğu odası; iç yüzler IB, ID. Kapı KP, odalar arası geçit GC
-export const CN = { B: [-7.4, 1.8, -4.4, 4.8], D: [1.8, 8.2, -4.1, 2.3], IB: [-6.45, 0.85, -3.45, 3.85], ID: [2.65, 7.35, -3.25, 1.45], KP: [-0.6, 0.45, 1.95], GC: [-1.2, 0.42, 1.8], HB: 5.4, HD: 5.0, PEN: [-4.35, 0.5, 0.7, 2.25], KIC: 0.05 };
+export const CN = { B: [-7.4, 1.8, -4.4, 4.8], D: [1.8, 8.2, -4.1, 2.3], IB: [-6.45, 0.85, -3.45, 3.85], ID: [2.65, 7.35, -3.25, 1.45], KP: [-0.6, 0.45, 1.95], GC: [-1.2, 0.46, 1.93], HB: 5.4, HD: 5.0, PEN: [-4.35, 0.5, 0.7, 2.25], KIC: 0.05 };
 const c2 = (L) => [(L[0] + L[1]) / 2, (L[2] + L[3]) / 2];
 
 export function candarli(S) {
@@ -83,7 +83,7 @@ export function candarli(S) {
     const D4 = (p, q, z0, z1, c, ad = "cnTas") => S.b(ad).dort(GF.V(...p, z0), GF.V(...q, z0), GF.V(...q, z1), GF.V(...p, z1), [0, 0, 0.2, 0, 0.2, 0.2, 0, 0.2], c), dip = B[2] - IB[2]; for (const s of [-1, 1]) D4([x0 + s * dx, -0.1], [x0 + s * dx, KP[2]], N, dip, renk("#b9a58c")); D4([x0 - dx, KP[2]], [x0 + dx, KP[2]], N, dip, kar(AHS, 0.6)); D4([x0 - dx, 0.05], [x0 + dx, 0.05], 0.02, dip, renk("#8b8377"), "cnBeton"); D4([x0 - dx, -0.2], [x0 + dx, 0.05], 0.02, 0.021, renk("#8b8377"), "cnBeton"); GF.kutu("cnBeton", x0, -0.2, -0.1, 2 * dx, 0.25, 0.24, renk("#8b8377"));
     GF.dik("cnTabela", x0 - 0.27, x0 + 0.21, 2.12, 2.5, N + 0.09); GF.kutu("cnAhsap", x0 - 0.03, 2.12, N + 0.065, 0.48, 0.38, 0.03, AHS);
     // Kapıya asılı bayrak (ziyaretçi yaklaşınca yana çekilmiş sayılır)
-    ag(S.b("cnBayrak"), (i, j) => { const a = i / 10, b = j / 12, e = 0.03 + 0.03 * Math.sin(a * 9 + b * 2) * (1.1 - b); return GF.V(x0 - 0.42 + a * 0.86 + 0.015 * Math.sin(b * 6), 0.78 + b * 1.3 + 0.03 * Math.sin(a * PI) * (b > 0.9 ? -1 : 0), N + 0.1 + e); }, 10, 12, (i) => kar([1, 1, 1], 0.86 + 0.14 * Math.sin(i * 0.9)), (i, j) => [i / 10, j / 12]);
+    ag(S.b("cnPerdeBayrak"), (i, j) => { const a = i / 10, b = j / 12, e = 0.03 + 0.03 * Math.sin(a * 9 + b * 2) * (1.1 - b); return GF.V(x0 - 0.42 + a * 0.86 + 0.015 * Math.sin(b * 6), 0.78 + b * 1.3 + 0.03 * Math.sin(a * PI) * (b > 0.9 ? -1 : 0), N + 0.1 + e); }, 10, 12, (i) => kar([1, 1, 1], 0.86 + 0.14 * Math.sin(i * 0.9)), (i, j) => [i / 10, j / 12]);
     pencere(GF, pc, PEN[1], PEN[2], PEN[3], -dip); halka(GF, al, 0.26, 0, 0.022);
     // Öteki cepheler: birer ahşap lentolu pencere (dıştan fotoğrafı yok; iç fotoğraflardaki pencerelere göre)
     for (const [F, pw, dl] of [[Fk(B[0], B[3], B[0], B[2]), 0.35, []], [Fk(B[1], B[3], B[0], B[3]), 0.2, []]]) { org(F.M, LB, -0.4, HB, () => [-l, l], [{ u0: pw - 0.5, u1: pw + 0.5, alt: 0.75, ust: () => 2.2 }, ...dl]); pencere(F, pw, 0.5, 0.75, 2.2, 0.95); halka(F, kemer(pw, 2.34, 0.76, 1.02), 0.26, 0, 0.022); }

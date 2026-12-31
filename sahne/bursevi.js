@@ -30,14 +30,14 @@ export function bursevi(S) {
     insan: () => [[...K(2.75, -10.35), GP, K(0, -11.4), "dua", "amca", 1], [...K(7.4, -12), GP, K(0, -11.4), "bagli", "hanim"]]
   };
   o.ziyaret = () => [
-    { yol: [w(3.5, 21, 5.4), w(2.2, 18, 4.2)], bak: w(0, 9.6, 3.7), ad: "Tekke camisi", yazi: "İsmail Hakkı Bursevî, 1723'te kendi birikimiyle burada bir tekke ve cami yaptırdı. Bugünkü cami 1964'te, eski semâhânenin yerine yeniden yapıldı. İki yandan on altışar basamakla çıkılır." },
+    { yol: [w(3.2, 21.5, 0), w(1.8, 18.4, 0)].map((p) => [p[0], p[1], S.h(p[0], p[1]) + 1.65]), bak: w(0, 9.6, 3.7), ad: "Tekke camisi", yazi: "İsmail Hakkı Bursevî, 1723'te kendi birikimiyle burada bir tekke ve cami yaptırdı. Bugünkü cami 1964'te, eski semâhânenin yerine yeniden yapıldı. İki yandan on altışar basamakla çıkılır." },
     { yol: [w(1.2, 14.4, 2.6), w(0, 13.4, 2.4)], bak: w(0, 9.8, 1.3), ad: "Merdiven altındaki çeşme", yazi: "Tuğla kemerli çeşme, külliyenin ilk hâlini koruyan tek yapısıdır. Kitabesindeki beyitleri İsmail Hakkı Bursevî yazmıştır." },
-    { yol: [w(0, 13.6, 3.6), w(0, 12.9, 4.3)], bak: w(0, 9.8, 4.95), ad: "Kapı kitabesi", yazi: "Altı mısralık Arapça manzume Bursevî'nindir. Son mısra tarih düşürür: “Allah'ın evi tamamlandı; namaz kılın ve ibadet edin.” Hicrî 1135, milâdî 1723." },
+    { yol: [w(1.4, 15.4, 1.7), w(1.6, 16.2, 1.65)], bak: w(0, 9.8, 4.95), ad: "Kapı kitabesi", yazi: "Altı mısralık Arapça manzume Bursevî'nindir. Son mısra tarih düşürür: “Allah'ın evi tamamlandı; namaz kılın ve ibadet edin.” Hicrî 1135, milâdî 1723." },
     { yol: [w(9.5, 10, 4.4), w(9.4, -2, 4.4), wp(7.4, -10.6, 2.3), wp(4.6, -11.2, 1.7)], bak: wp(0.4, -11.45, 1.75), ad: "Bursevî Hazretleri'nin kabri", yazi: "Kabir caminin kıble tarafındadır. 1900'de onarıldı; mermer mezarın çevresine yeşil boyalı demir şebeke kondu. Burada ayakta, sessizce Fâtiha okunur." },
     { yol: [wp(3.5, -11.75, 1.55), wp(3.05, -11.85, 1.45)], bak: wp(1.55, -11.75, 1.05), ad: "Ayak ucundaki manzume", yazi: "Bu şiiri Bursevî, vefatından üç yıl önce Nakdü'l-hâl adlı eserinde yazdı. Son mısraının harfleri ebced hesabıyla 1137'yi, yani vefat ettiği hicrî yılı verir." },
     { yol: [wp(2.7, -12.75, 1.7), wp(1.2, -12.78, 1.78), wp(-0.4, -12.78, 1.8)], bak: wp(-0.95, -11.45, 2.35), ad: "Baş taşı", yazi: "Kavuklu baş taşı batı yönündedir. Yazıları altın yaldızlıdır; fotoğraflarda bütünüyle okunamadığı için modelde yerlerine bezeme çizildi." },
     { yol: [wp(-1.3, -12.75, 2.1), wp(-1.95, -12.7, 2.05)], bak: wp(-5, -11.6, 0.7), ad: "Hazire", yazi: "Hazirede on sekiz kabir vardır. Eşi Âişe Hanım, oğlu Mehmed Bahâeddin Efendi ve tekkenin şeyhlerinden çoğu burada yatar." },
-    { yol: [wp(-1.4, -12.9, 4), wp(5, -16, 7.5), wp(9, -21, 11)], bak: w(0, -3, 4.5), ad: "Yukarıdan bakış", yazi: "Kiremit çatılı cami, arkasındaki dar bahçe ve şebekeli kabir Tuzpazarı'nın dar sokakları arasındadır." }
+    { yol: [wp(-1.4, -12.9, 1.8), wp(5, -16, 1.8), wp(9, -21, 1.85)], bak: w(0, -3, 4.5), ad: "Arka sokaktan", yazi: "Kiremit çatılı cami, arkasındaki dar bahçe ve şebekeli kabir Tuzpazarı'nın dar sokakları arasındadır." }
   ];
   o.yap = () => {
     S.yollar = S.yollar.map((y) => { const p = y.p.filter((q) => { const [a, b] = ab(...q); return Math.abs(a) > 9 || Math.abs(b) > 16; }); return p.length > 1 ? { ...y, p } : y; });
