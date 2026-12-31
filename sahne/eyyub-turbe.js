@@ -17,7 +17,7 @@ const TR = { a0: -10, a1: 10.5, b0: -10.5, b1: 13.4, gap: 1.45 }, MZ = [7.9, 3.6
 export function eyyubTurbe(S) {
   const f = [0.9, -0.436], e = [0.436, 0.9], Z = S.ham(0, 0) + 0.15, cep = !!S.cep, r = S.r.bind(S), P = (a, b) => [e[0] * a + f[0] * b, e[1] * a + f[1] * b], ab = (x, y) => [x * e[0] + y * e[1], x * f[0] + y * f[1]], ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h], Q = (a, b, h) => [...P(a, b), Z + h], dk = (a0, a1, b0, b1) => ccw([P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)]), yum = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }; let kat = Z;
   const o = {
-    merkez: [0, 0], yari: 9.6, on: f, tepe: 12, vakit: "sabah", insanOto: 0, T: P, get icKat() { return kat; }, bakis: { u: [f[0] + e[0] * -0.16, f[1] + e[1] * -0.16], e: 0.09, d: 27 }, hedefKay: P(0, 0),
+    merkez: [0, 0], yari: 9.6, on: f, tepe: 12, vakit: "ogle", insanOto: 0, T: P, get icKat() { return kat; }, bakis: { u: [f[0] + e[0] * -0.16, f[1] + e[1] * -0.16], e: 0.09, d: 27 }, hedefKay: P(0, 0),
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, TR.a0 - a, a - TR.a1), Math.max(0, TR.b0 - b, b - TR.b1)); return d < 0.3 ? Z : Z - 0.12 + (h - Z + 0.12) * yum((d - 2) / 22); }, yama: { m: [0, 0], y: 30 },
     dolu: [dk(-EN, EN, -BO, BO)], alan: [["kaldirimZ", dk(TR.a0, TR.a1, TR.b0, TR.b1)], ["toprak", dk(-1.7, 1.7, TR.b1, 24)]], engeller: [], sil: (b) => Math.hypot(...b.m) < 13,
     agac: [["servi", ...P(9.4, 15.8), 0.95], ["cam", ...P(-9.6, 17), 0.75], ["cam", ...P(-13.5, 6), 0.95], ["cam", ...P(-13, -6), 1.05], ["cinar", ...P(-7.5, -14.5), 0.95], ["cinar", ...P(3, -15.5), 1], ["servi", ...P(12.6, -9), 0.9], ["cinar", ...P(-15, 13.5), 0.8]],

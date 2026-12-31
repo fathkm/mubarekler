@@ -8,7 +8,7 @@ import { genelM, tasMB } from "./bulut-b-ortak.js";
 
 const isik = (L, k = [1.2, 1.16, 1.08]) => L.map((c) => c.map((v, i) => v * k[i])), bir = (h) => isik([renk(h)])[0];
 export const R = {
-  tas: isik(T_(["#c3b8a5", "#b5a995", "#cfc5b3", "#a99c87", "#bcae99", "#c9bda9"])), derz: bir("#a79a86"), tugla: [1, 1, 1], tuglaT: T_(["#8a4a3a", "#7d4032", "#96574a"]), sove: isik(T_(["#c4bcae", "#b8b0a2", "#cdc6b9"])), siva: bir("#d6d0c4"), demir: renk("#24211e"), kiremit: T_(["#7d5140", "#8a5c49", "#6e4638"]), ahsap: renk("#4a3a30"), sivaE: renk("#a59a8a"), kursun: [0.5, 0.52, 0.54], kursunK: [0.2, 0.22, 0.24],
+  tas: isik(T_(["#c3b8a5", "#b5a995", "#cfc5b3", "#a99c87", "#bcae99", "#c9bda9"])), derz: bir("#a79a86"), tugla: [0.8, 0.96, 1], tuglaT: T_(["#8a4a3a", "#7d4032", "#96574a"]), sove: isik(T_(["#c4bcae", "#b8b0a2", "#cdc6b9"])), siva: bir("#d6d0c4"), demir: renk("#24211e"), kiremit: T_(["#7d5140", "#8a5c49", "#6e4638"]), ahsap: renk("#4a3a30"), sivaE: renk("#a59a8a"), kursun: [0.5, 0.52, 0.54], kursunK: [0.2, 0.22, 0.24],
   cami: bir("#d8cdb6"), camiK: bir("#b9ae9b"), camiS: isik(T_(["#d9d3c7", "#cfc8ba"])), yer: bir("#97938d"), kara: renk("#17181a"), sivaH: bir("#c9bca8"), parmak: renk("#d8d6d0")
 };
 // Tuğla sırası: 4 m'lik karoda ince, uzun tuğlalar ve açık derz

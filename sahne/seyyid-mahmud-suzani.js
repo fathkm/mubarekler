@@ -29,7 +29,7 @@ export function seyyidMahmudSuzani(Sh) {
   });
   o.ziyaret = () => [
     { yol: [W(2.9, 6.4, 1.3), W(2.3, 5.0, 1.3)], bak: W(-3.2, -3.6, 1.2), ad: "Seyyid Mahmûd Suzânî Türbesi", yazi: "Sivrihisar’da, iki yapıdan oluşan bir ziyaret yeri. Arkada eyvanlı taş kümbet, önünde yarı gömülü, camlı küçük bir yapı durur. Seyyid Mahmûd Suzânî’nin hayatı hakkında güvenilir bilgi bulunamadı." },
-    { yol: [W(-2.4, 3.2, 0.1), W(-2.3, 2.1, -0.35)], bak: W(-2.2, -0.6, -1.35), ad: "Camlı küçük yapı", yazi: "Moloz taş duvarların arasındaki camlardan içeride iki alçak taş kabir seçilir. Üstünü beyaz levhalı basık bir çatı örter. Fotoğraf hangi kabrin kime ait olduğunu göstermez; bu yüzden ad yazılmadı." },
+    { yol: [W(-1.4, 4.4, 0.3), W(-1.6, 3.7, 0.1)], bak: W(-2.4, -0.8, -0.9), ad: "Camlı küçük yapı", yazi: "Moloz taş duvarların arasındaki camlardan içeride iki alçak taş kabir seçilir. Üstünü beyaz levhalı basık bir çatı örter. Fotoğraf hangi kabrin kime ait olduğunu göstermez; bu yüzden ad yazılmadı." },
     { yol: [W(-10.0, 0.6, -0.4), W(-8.3, -1.3, 0.35)], bak: W(-6.0, -6.6, 1.75), ad: "Eyvanlı kümbet", yazi: "Kesme taştan geniş bir kemer, içerideki kapı ile demirli pencereyi örter. Alınlık tuğladır; saçağı koyu ahşaptandır. Arkada sekiz köşeli kasnak ile kiremit külah yükselir. Kapı kapalı göründüğünden içi çizilmedi." }
   ];
   o.insan = () => []; duvarSil(Sh, (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a + 5, b + 6) < 13; }); takimla(Sh, "sq", o, R.mermer, R.kesme, 4430); const { r, T_: K } = o, { Y, pano, yanlar } = K, cub = (ad, p, q, k, c, n = 6) => cubuk(Sh, "sq" + ad, p, q, k * O, c, n), U4 = (k = 0) => (u, h) => [(u * O) / 4 + k, (h * O) / 4 + k * 0.7];

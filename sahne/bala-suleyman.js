@@ -19,7 +19,7 @@ export function balaSuleyman(S) {
   const MS = (u, h, d = 0) => { const a = P(u, 0); return [a[0] + nS[0] * d, a[1] + nS[1] * d, g + h]; }, MW = (u, h, d = 0) => { const a = P(0, -u); return [a[0] + nW[0] * d, a[1] + nW[1] * d, g + h]; }; // u soldan sağa; MW'de köşe 0, sol taraf eksi
   const cami = [[9.9, -2.5], [13.7, -5.9], [19.8, -7.9], [23.7, -4.6], [25.2, 1.9], [21.2, 6.5], [15.4, 7.3], [11.9, 3.5]].map((p) => F(...p)).map(([x, y]) => [K[0] + (x - K0[0]) * KO, K[1] + (y - K0[1]) * KO]), G0 = F(-8.6, -11.15), bak0 = [nS[0] + nW[0], nS[1] + nW[1]].map((v, _, a) => v / Math.hypot(...a));
   const o = {
-    C, g, P, W, T: P, merkez: C, yari: 8, on: bak0, tepe: 8, vakit: "aksam", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => balMalzeme(S.cep), yama: { m: P(5, 3), y: 24 },
+    C, g, P, W, T: P, merkez: C, yari: 8, on: bak0, tepe: 8, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => balMalzeme(S.cep), yama: { m: P(5, 3), y: 24 },
     yer: (x, y, h) => { const [p, q] = pq(x, y), d = Math.hypot(Math.max(0, -5 - p, p - 24), Math.max(0, -6 - q, q - 16)); return g - 0.03 + (h - g + 0.03) * yum(0, 12, d); },
     serbest: (x, y) => { const [p, q] = pq(x, y); if (p > -0.35 && p < 11 && q > -0.35 && q < LQ + 0.2) return false; if (Math.abs(p) < 0.5 && q > LQ && q < 24) return false; if (Math.hypot(x - K[0], y - K[1]) < 7) return false; return undefined; },
     dolu: [QF(-0.2, 10.8, -0.2, LQ), cami, [[-18.5, -13.5], [-0.3, -17.9], [1.4, -8.7], [-17, -4.5]].map((v) => F(...v))], sil: (b) => { const [p, q] = pq(...b.m); return (p > -1 && p < 11.5 && q > -1 && q < 12.5) || Math.hypot(b.m[0] - K0[0], b.m[1] - K0[1]) < 5 || Math.hypot(b.m[0] - G0[0], b.m[1] - G0[1]) < 1.5; },

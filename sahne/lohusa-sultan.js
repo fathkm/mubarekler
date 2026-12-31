@@ -11,8 +11,8 @@ import { yesil, ot, ayikla, kar, renk } from "./istanbul-dort-ortak.js";
 import { lsMalzeme } from "./lohusa-sultan-doku.js";
 
 const PI = Math.PI, A = 5.4, B = 5.6, HW = 3.72, HD = 4.5, HT = 6.55, KS = 1.62, AY = (42.6 * PI) / 180, EY = [Math.sin(AY), Math.cos(AY)], EX = [EY[1], -EY[0]];
-const TAS = ["#cbc8bd", "#c0bdb2", "#d5d2c8", "#b3b0a5", "#c7c1b0", "#bdb8a8"].map(renk), TUG = ["#a3705a", "#96634f", "#ad7f6a", "#8c5d4a", "#b48c79"].map(renk), HAR = renk("#c4aa95"), KIR = ["#a9583f", "#b5654a", "#9c4e39", "#bd7257", "#a35a45"].map(renk), YE = renk("#223733"), KARO = ["#c99a83", "#c08f78", "#d1a48d", "#b88771", "#c79f8b"].map(renk), BEY = renk("#dddbd5");
-const TASR = ["#e2d9cc", "#d8cebe", "#e8e1d6", "#d2c3aa", "#dccfba", "#c5b8a6"].map(renk), TUGR = ["#8f5a49", "#7e4c3e", "#a06a56", "#94604e", "#6f463b", "#ab7863"].map(renk);
+const TAS = ["#cbc8bd", "#c0bdb2", "#d5d2c8", "#b3b0a5", "#c7c1b0", "#bdb8a8"].map(renk), TUG = ["#a3705a", "#96634f", "#ad7f6a", "#8c5d4a", "#b48c79"].map(renk), HAR = renk("#c4aa95"), KIR = ["#a05b46", "#ac6851", "#93513f", "#b5755e", "#9b5d4b"].map(renk), YE = renk("#223733"), KARO = ["#c99a83", "#c08f78", "#d1a48d", "#b88771", "#c79f8b"].map(renk), BEY = renk("#dddbd5");
+const TASR = ["#dfdad2", "#d4cec5", "#e6e1db", "#cdc4b5", "#d7d0c3", "#c1b9ae"].map(renk), TUGR = ["#896256", "#785349", "#9a7364", "#8e685b", "#6a4c44", "#a68172"].map(renk);
 const ys = (u, h) => Math.sin(u * 1.7 + h * 2.3 + 1) * Math.sin(u * 0.6 - h * 1.4), isl = (h) => (1 - 0.3 * Math.exp(-Math.max(0, h) / 0.16)) * (1 - 0.16 * yum(2.6, 3.7, h) * (h < HW ? 1 : 0.6));
 const KOT = [0, 0.22, 0.46, 0.66, 0.87, 1.11, 1.33, 1.51, 1.73, 1.95, 2.16, 2.37, 2.57, 2.77, 2.98, 3.18, 3.38, 3.53, HW]; // 0-1 tuğla, 1-2 taş, ...
 const YUZ = { gb: { l: A, w: [2.08, 3.27, 0.47, 1.94] }, gd: { l: B, w: [2.37, 3.51, 0.38, 1.89] }, kd: { l: A }, kb: { l: B, w: [2.35, 3.46, 0.52, 1.92] } };

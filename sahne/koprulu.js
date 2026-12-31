@@ -13,7 +13,7 @@ export const HAZ = 0.55, AVL = -0.6; // hazire ve avlu kotu (sokağa göre)
 export function koprulu(S) {
   const C = [0, 0], Z = S.ham(0, 0) + 0.02, G = Z + HAZ, D = cokgen(8, AP + 0.2, F0), D3 = (x, y, h) => [x, y, Z + h], yon = (a) => [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)], uzak = (x, y) => { let m = -1e9; for (let k = 0; k < 8; k++) m = Math.max(m, x * Math.cos(F0 + (k * P2) / 8) + y * Math.sin(F0 + (k * P2) / 8)); return m; };
   const o = {
-    C, merkez: C, yari: 6, on: yon(-128), T: (a, b) => [a, b], Z, G, D3, uzak, tepe: 11, vakit: "ogle", insanOto: 0, engeller: [], dolu: [D], alan: [], agac: [], hedefKay: [0, 0], yama: { m: [-7, -3.5], y: 18 },
+    C, merkez: C, yari: 14, on: yon(-128), T: (a, b) => [a, b], Z, G, D3, uzak, tepe: 11, vakit: "ogle", insanOto: 0, engeller: [], dolu: [D], alan: [], agac: [], hedefKay: [0, 0], yama: { m: [-7, -3.5], y: 18 },
     yayDar: [-2, 3], bakis: { u: yon(-110), e: 0.06, d: 12.4 }, yuru: [-20, -8.6, -3.4, -6.2], icMalzeme: () => kpMalzeme(S.cep)
   };
   kpCevre.hazirla(S, o); o.serbest = (x, y) => (uzak(x, y) < AP + 0.7 ? false : o.serbest2(x, y));

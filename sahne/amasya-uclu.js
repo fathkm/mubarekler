@@ -77,7 +77,7 @@ export function amasyaUclu(S, odak) {
   o.ziyaret = () => [
     { yol: [W(-9.6, -3.2, 3.4), W(-6.6, -4.6, 2.2)], bak: W(0.4, 0.2, 4.4), ad: "Halîfet Gazi Türbesi", yazi: "Dânişmendli ve Selçuklu emîri Halîfet Gazi 1232'de şehit düştü. Kümbeti, yaptırdığı medresenin doğusuna bitişikti. Medreseden geriye soldaki tuğla ayak ile moloz duvarlar kaldı." },
     { yol: [W(-3.4, -5.0, 1.8), H_(0.4, 1.35, DP + 3.6)], bak: H_(0, 2.9, DP), ad: "Taç kapı", yazi: "Sokağa bakan yüzü baştan başa oymadır. Mukarnaslı kapıyı bir şerit basamak basamak çevirir. İki yanda yıldız geçmeli birer kuşak yükselir. Kapı demir parmaklıkla kapalıdır." },
-    { yol: [H_(3.2, 1.6, DP + 3.0), H_(5.2, 1.9, DP + 2.4)], bak: H_(1.9, 3.4, 1.5), ad: "Doğu yüzü", yazi: "Kümbet sekiz yüzlüdür, üstünü taş bir külah örter. Doğu yüzündeki pencerenin çevresini zikzaklı bir silme dolanır." },
+    { yol: [H_(5.6, 1.6, DP + 2.6), H_(9.4, 1.6, DP + 1.4), H_(10.2, 1.6, 0.4)], bak: H_(2.9, 3.5, 0), ad: "Doğu yüzü", yazi: "Kümbet sekiz yüzlüdür, üstünü taş bir külah örter. Doğu yüzündeki pencerenin çevresini zikzaklı bir silme dolanır." },
     { yol: [W(6.0, -4.9, 1.8), W(3.6, -4.6, 2.5)], bak: MK(0, 2.9, -5), ad: "Kadılar Türbesi", yazi: "Sokağın karşısındaki bu eyvanda, Amasya'da ve başka şehirlerde görev yapmış kadılar yatar. Önü büyük bir kemerle sokağa açılır." },
     { yol: [W(-3.6, -4.5, 1.9), W(-8.0, -4.6, 1.8), W(-8.25, -7.4, 2.75), W(-8.4, -9.2, 3.1)], bak: MS(0, 4.0, -2), ad: "Şâdgeldi Paşa Türbesi", yazi: "Basamaklar küçük bir bahçeye çıkar. Karşıdaki eyvan, 1381'de savaşta ölen Hacı Şâdgeldi Paşa'nın türbesidir." }
   ];

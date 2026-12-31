@@ -15,7 +15,7 @@ import { kubbe } from "./surici-orgu.js";
 import { arac, u4 } from "./bulut-a-ege.js";
 
 const R = {
-  tas: T_(["#a08e78", "#92816d", "#ab9a82", "#887765", "#a38a72", "#968572"]), tug: T_(["#9c6a54", "#8d5b47", "#a8765e", "#825240", "#97634d"]), har: renk("#c6b29c"), mer: T_(["#d6cfc0", "#cbc4b5", "#ded8ca"]), hat: renk("#7f8186"), hatK: renk("#64666c"), sil: renk("#cfc7b6"), silK: renk("#a89f90"),
+  tas: T_(["#948879", "#877c6e", "#9f9383", "#7e7266", "#968574", "#8b8072"]), tug: T_(["#8b6859", "#7d5a4c", "#967463", "#735145", "#866253"]), har: renk("#c6b29c"), mer: T_(["#d6cfc0", "#cbc4b5", "#ded8ca"]), hat: renk("#7f8186"), hatK: renk("#64666c"), sil: renk("#cfc7b6"), silK: renk("#a89f90"),
   kur: renk("#a3a9b1"), kurK: renk("#62666d"), ahs: renk("#4a3428"), kap: renk("#6b2f22"), kapK: renk("#4d2017"), dem: renk("#1c1d1f"), ic: renk("#191b1e"), al: renk("#c9c6bf"), kal: T_(["#bdb6a9", "#b1aa9d", "#c7c0b4"]), top: renk("#5f6336"), ot: T_(["#55702c", "#476226", "#667f38", "#77803c"]), yap: T_(["#b98a3a", "#a4702c", "#c9a24a", "#8d5f2c"]), kab: renk("#5b5148"), lev: T_(["#8b8980", "#7b7a72"])
 };
 const A = 6.53, T12 = Math.tan(PI / 12), YZ = A * T12, A0 = -18, A1 = 10.5, B0 = -10, B1 = 23, HK = 7.27;

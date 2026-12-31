@@ -10,10 +10,10 @@ import { D4 } from "./vezir-ortak.js";
 import { icPencere, ortuluSanduka } from "./pasa-ic.js";
 import { canliYap } from "./barok-ortak.js";
 import { kemN } from "./sekiz-ortak.js";
-import { saMalzeme, R } from "./sehzadeler-ayasofya-doku.js";
+import { szayMalzeme, R } from "./sehzadeler-ayasofya-doku.js";
 
 export const IZ = 0.2, KS = 2.1, KW = 1.8, KA = 2.02, KD = 2.95, YS = 3.15, KZ = KS + 0.42; // iç döşeme, orta karenin yarısı, kemer yarı açıklığı, kol yarı eni, kol dibi, üzengi, kemerin arka yüzü
-export function saIc(S, o) {
+export function szayIc(S, o) {
   const { g, W, T_: T } = o, { pano, yanlar, kutu } = T, cep = !!S.cep, B = [1, 1, 1], a = "icSa", G = g + IZ, siva = (k = 1) => kar(R.siva, k), I = (n) => S.b(a + n), uv0 = [0, 0, 1, 0, 1, 1, 0, 1];
   // Döşeme: bordo halı
   for (const [x0, x1, y0, y1] of [[-KS, KS, -KS, KS], [-KA, KA, KS, KD], [-KA, KA, -KD, -KS], [KS, KD, -KA, KA], [-KD, -KS, -KA, KA]]) I("Hali").dort([x0, y0, G], [x1, y0, G], [x1, y1, G], [x0, y1, G], [x0, y0, x1, y0, x1, y1, x0, y1], B);
@@ -58,7 +58,7 @@ export function saIc(S, o) {
   const par = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.round(l / (cep ? 0.24 : 0.145)), at = (t, h) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, G + h], u = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], c = R.ahsap, ku = (t, h, L, w, b, ad = "Ahsap", k = 1) => { const m = at(t, 0); S.kutu(a + ad, [m[0], m[1]], u, G + h, L, w, b, kar(c, k)); }; ku(0.5, 0.12, l, 0.05, 0.07); ku(0.5, 0.8, l, 0.075, 0.06); for (let i = 1; i < n; i++) ku(i / n, 0.18, 0.045, 0.028, 0.63, "Duz", 0.82 + 0.2 * Math.abs(Math.sin(i * 7.3))); for (const t of [0, 1]) { ku(t, 0, 0.09, 0.09, 0.96, "Duz", 0.9); S.torna(a + "Ahsap", at(t, 0).slice(0, 2), [[0.05, G + 0.96], [0.055, G + 0.99], [0.035, G + 1.03], [0.004, G + 1.07]], 8, c); } };
   const y1 = -0.35, x0 = -1.72, x1 = 1.7, yd = -2.84; par([x1, y1], [x0, y1]); par([x1, yd], [x1, y1]); par([x0, y1], [x0, yd]); par([x1, yd], [x0, yd]); par([-1.95, 0.75], [-1.95, -1.3]); par([-2.88, 0.75], [-1.95, 0.75]); par([-1.95, -1.3], [-2.88, -1.3]);
 }
-export function saCanli(o, S, K, sahne) {
+export function szayCanli(o, S, K, sahne) {
   const at = (x, y, h) => [x, o.g + IZ + h, -y];
-  return canliYap(S, K, sahne, saMalzeme(S.cep), { at, spot: [-2.9, 0.4, 4.2], hedef: [0.4, -1.6, 0.6], guc: 9, isik: [["#fff0da", [0, 0, 4.6], 3.0, 9], ["#eef3f6", [-1.4, 0.6, 2.5], 1.7, 6], ["#eef3f6", [1.4, -0.4, 2.4], 1.5, 6], ["#f6f1e6", [0, 1.2, 1.6], 1.0, 5]], gun: ["icSaGun"], vitray: ["icSaVitray"], bas: [["icSaAmpul", 0.6]], kam: [0, 0.6, 2.0], icerde(x, y, h) { return Math.max(Math.abs(x), Math.abs(y)) < KD + 0.4 && Math.abs(x) + Math.abs(y) < 5.4 && h > o.g - 0.4 && h < o.g + 8; } });
+  return canliYap(S, K, sahne, szayMalzeme(S.cep), { at, spot: [-2.9, 0.4, 4.2], hedef: [0.4, -1.6, 0.6], guc: 9, isik: [["#fff0da", [0, 0, 4.6], 3.0, 9], ["#eef3f6", [-1.4, 0.6, 2.5], 1.7, 6], ["#eef3f6", [1.4, -0.4, 2.4], 1.5, 6], ["#f6f1e6", [0, 1.2, 1.6], 1.0, 5]], gun: ["icSaGun"], vitray: ["icSaVitray"], bas: [["icSaAmpul", 0.6]], kam: [0, 0.6, 2.0], icerde(x, y, h) { return Math.max(Math.abs(x), Math.abs(y)) < KD + 0.4 && Math.abs(x) + Math.abs(y) < 5.4 && h > o.g - 0.4 && h < o.g + 8; } });
 }

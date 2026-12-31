@@ -15,7 +15,7 @@ import { cokgenOrgu } from "./bulut-a-orgu.js";
 import { arac } from "./bulut-a-ege.js";
 
 const R = {
-  tas: T_(["#867a66", "#6f6656", "#9a8d74", "#645d50", "#8c7858", "#a49a86", "#7a6c52", "#97835f", "#5d584e", "#8f877a"]), har: renk("#8a7759"), harU: renk("#7f7059"), har2: renk("#aa9b80"), tug: T_(["#a9583a", "#b4653f", "#98492f", "#bd7450", "#8e4a35"]), mer: renk("#cfc7b6"), ahs: renk("#6b5a48"), koy: renk("#17130f"),
+  tas: T_(["#7c756a", "#676259", "#8f8779", "#5e5952", "#7e7360", "#9a9488", "#6f6758", "#897d68", "#58554f", "#87827b"]), har: renk("#7d7261"), harU: renk("#746c5e"), har2: renk("#9e9585"), tug: T_(["#905844", "#9a644a", "#804a38", "#a37159", "#794a3c"]), mer: renk("#cfc7b6"), ahs: renk("#6b5a48"), koy: renk("#17130f"),
   kir: T_(["#a06a4e", "#8b5a45", "#b07d5c", "#7a5140", "#947a62"]), dem: renk("#2b2622"), kay: T_(["#7d766a", "#8d8577", "#6d675c"]), top: renk("#a58d62"), ot: T_(["#b79d5c", "#c4ab69", "#a28a4e", "#8f8a4a"]), yes: T_(["#6f7f3c", "#83914a"]), cal: T_(["#4f6e2e", "#5f7f38", "#3f5c28"])
 };
 const s = 4.36, AP = s * 0.866, G1 = 13, K = Array.from({ length: 6 }, (_, i) => { const t = ((-30 + 60 * i) * PI) / 180; return [s * Math.sin(t), s * Math.cos(t)]; });

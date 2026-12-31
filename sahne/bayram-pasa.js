@@ -34,7 +34,7 @@ export function bayramPasa(S) {
     { yol: [W(9.5, 13, 2.2), W(8.2, 10.5, 2)], bak: W(1.2, -1.5, 5), ad: "Bayram Paşa Türbesi", yazi: "Haseki’de; medrese, tekke, mektep, sebil ve çeşmeden oluşan külliyesindedir. Külliyenin Mimar Kasım Ağa’nın eseri olduğu kabul edilir. Türbe kesme taştandır; ortadaki kubbeli bölümün üç yanında birer eyvan vardır." },
     { yol: [W(1.6, 6.4, 1.9), W(-0.4, 5.0, 1.8)], bak: W(-3.0, 1, 3.3), ad: "Sebil", yazi: "Köşedeki mermer sebilin yüzleri tunç şebekelidir. Üstündeki kitabe 1634-35 yılını verir; paşa türbeyi sağlığında yaptırmıştır." },
     { yol: [W(4.6, 5.0, 1.8), W(5.6, 4.0, 1.75)], bak: W(6.33, 0, 2.05), ad: "Çeşme", yazi: "Kemerli mermer çeşme caddeye bakan duvardadır. Aynataşı kabartma bezemelidir." },
-    { yol: [W(8.6, 5.0, 1.8), W(9.9, 4.0, 1.75)], bak: W(10.17, 0, 3.1), ad: "Geniş pencere", yazi: "Sokağa açılan bu geniş pencereden türbenin içi görülebilir. İçinin serbest fotoğrafı bulunamadığı için modelde çizilmedi, ziyaret burada biter. Paşa 27 Ağustos 1638’de vefat etti. Burada bir Fâtiha okunur." }
+    { yol: [W(8.6, 5.0, 1.8), W(9.2, 5.6, 1.75)], bak: W(10.0, 0, 3.0), ad: "Geniş pencere", yazi: "Sokağa açılan bu geniş pencereden türbenin içi görülebilir. İçinin serbest fotoğrafı bulunamadığı için modelde çizilmedi, ziyaret burada biter. Paşa 27 Ağustos 1638’de vefat etti. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   const T = takim(S, "bp", { r, L: R.tas, dz: R.harc }), { Y, sec, pano, yanlar, kutu } = T, M = duzM(P(0, 0), AZ, 0, g), kz = 1.36, uvK = () => { const a = r() * 3, b = r() * 3; return (u, h) => [a + u / 4, b + h / 4]; };

@@ -23,9 +23,9 @@ export function gaziIskenderPasa(S) {
     dolu: [dk(-A, A, -B, B), sekiz(MA)], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 5 || icinde(...b.m, cm) || Math.hypot(b.m[0] - hm(7.5, -25.4)[0], b.m[1] - hm(7.5, -25.4)[1]) < 3,
     alan: [["asfalt", [hm(-9, -8), hm(1, -21), hm(16, -8.5), hm(24, 0), hm(12, 12), hm(4, 18), hm(-6, 6)]], ["cim", dk(0.4, 3.6, -9.6, -B - 0.9)]],
     agac: [["cinar", ...P(9.5, 7.5), 1.15], ["cinar", ...P(8.6, -4.6), 0.95], ["cinar", ...P(2.6, 11.5), 1.1], ["cinar", ...P(-6.4, 12.5), 1], ["cinar", ...hm(-10.4, -9.5), 0.8]],
-    yayDar: [-13, 12], bakis: { u: [Math.sin(2.72), Math.cos(2.72)], e: 0.18, d: 17.5 }, hedefKay: [-0.7, -0.8], yuru: [...P(1.8, 9.5), ...P(0, 6), ...P(0, 2.6)]
+    yayDar: [-13, 12], bakis: { u: [Math.sin(2.72), Math.cos(2.72)], e: 0.15, d: 13 }, hedefKay: [-0.7, -0.8], yuru: [...P(1.8, 9.5), ...P(0, 6), ...P(0, 2.6)]
   };
-  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, dik ? { u: [Math.sin(2.23), Math.cos(2.23)], e: 0.22, d: 21 } : { e: 0.18, d: 17.5 }); o.hedefKay = dik ? [0, 0] : [-0.7, -0.8]; }; o.bakisSec();
+  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, dik ? { u: [Math.sin(2.23), Math.cos(2.23)], e: 0.22, d: 21 } : { e: 0.15, d: 13 }); o.hedefKay = dik ? [0, 0] : [-0.7, -0.8]; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(-13, -8, 3.4), W(-11.2, -5.4, 2.4)], bak: W(-1, -3.4, 1.8), ad: "Gazi İskender Paşa Türbesi", yazi: "Mimar Sinan’ın Kanlıca’daki külliyesinden bugüne bu türbe ile cami kalmıştır. Alışılmışın dışında türbe caminin kuzeyinde durur." },
     { yol: [W(-8.2, -1.6, 1.9), W(-7.4, 1.4, 1.75)], bak: W(-A, 0.2, 1.65), ad: "Pencere dizisi", yazi: "Taş payelerin arasında yerden tavana yaklaşan pencereler sıralanır; on altı tanedir. Yapının aslında üstü açık bir türbe olduğu, çatının sonradan eklendiği düşünülür." },

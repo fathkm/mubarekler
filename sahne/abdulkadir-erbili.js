@@ -15,7 +15,7 @@ import { arac, u4 } from "./bulut-a-ege.js";
 import { Mt } from "./bursevi-hayrani-doku.js";
 
 const R = {
-  tas: T_(["#a78a69", "#b09372", "#9c805f", "#a68d72", "#b39a7c", "#957a5d"]), tasK: T_(["#92806a", "#9b8870", "#877560", "#a08a6e"]), derz: renk("#a99a86"), oyma: renk("#ab9070"), oymaK: renk("#8d7455"), nis: T_(["#94826c", "#a08d76", "#897762"]), kit: renk("#87857a"), kitK: renk("#9d8a70"), lev: renk("#b7a35c"), dem: renk("#1b1a1a"), ic: renk("#0b0b0c"),
+  tas: T_(["#978572", "#a08e7a", "#8c7c68", "#988978", "#a49583", "#867665"]), tasK: T_(["#867c6e", "#8f8375", "#7c7164", "#928574"]), derz: renk("#9e9589"), oyma: renk("#9b8b78"), oymaK: renk("#7f705d"), nis: T_(["#887e70", "#94887a", "#7e7366"]), kit: renk("#87857a"), kitK: renk("#908575"), lev: renk("#b7a35c"), dem: renk("#1b1a1a"), ic: renk("#0b0b0c"),
   parke: T_(["#565554", "#5e5c5a", "#4e4d4d", "#64615d"]), pder: renk("#3c3a37"), boru: renk("#54524e"), dam: renk("#9d9283"), ot: T_(["#56703a", "#6a8246"]), tup: renk("#6b6d6e")
 };
 const C0 = [-10.97, 0.56], HU = 4.85, HS = 4.75, CB = 0.63, CC = -1.27, AR = 3.7, BK = -2.75;

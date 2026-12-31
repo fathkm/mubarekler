@@ -34,6 +34,12 @@ export function burhaneddin(S) {
     { yol: [W(1.9, -2.6, 1.7), W(2.9, -1.6, 1.7)], bak: W(5.3, 1.3, 0.95), ad: "Doğu kolundaki kabirler", yazi: "Taş tonozlu doğu kolunda, siyah mermer kaide üstünde iki sanduka daha vardır. Baş taşları turkuaz zemin üstüne altın renklidir." },
     { yol: [W(1.8, -2.4, 1.7), W(1.25, -4.8, 1.68), W(1.25, -6.6, 1.66), W(0.6, -7.08, 1.72), W(-0.9, -7.3, 1.72), W(-1.35, -8.2, 1.72)], bak: W(1.1, -10.6, 0.75), ad: "Emir Erdoğmuş Türbesi", yazi: "Taş çerçeveli kapı, güneyde bitişik duran 1348 tarihli Emir Erdoğmuş Türbesi’ne açılır. Dört sandukanın yeşil örtülerinde “Her nefis ölümü tadacaktır” âyetinin Arapçası yazılıdır." }
   ];
+  // Emir Erdoğmuş kaydında gezi kendi kapısında ve odasında yoğunlaşır
+  if (S.t?.id === "emir-erdogmus") { const hep = o.ziyaret; o.ziyaret = () => { const L = hep(); return [
+    { ...L[0], ad: "Türbeye giriş", yazi: "Emir Erdoğmuş Türbesi’ne, bitişiğindeki Seyyid Burhâneddin Türbesi’nin içinden geçilir." }, { ...L[2], ad: "Seyyid Burhâneddin’in huzurunda" },
+    { yol: [W(-2.5, 0.6, 1.8), W(-1.2, -2.4, 1.68), W(0.9, -3.5, 1.68)], bak: W(1.27, -6.3, 1.62), ad: "Emir Erdoğmuş kapısı", yazi: "Güney duvarındaki taş çerçeveli kapı Emir Erdoğmuş’un odasına açılır. Kemerinin üstünde küçük bir levha, içinde demir kanat vardır." },
+    { yol: [W(1.25, -4.8, 1.68), W(1.25, -6.6, 1.66), W(0.6, -7.08, 1.72), W(-0.9, -7.3, 1.72), W(-1.35, -8.2, 1.72)], bak: L[5].bak, ad: "Emir Erdoğmuş’un huzurunda", yazi: "Türbe 1348 tarihlidir. Dört sandukanın yeşil örtülerinde “Her nefis ölümü tadacaktır” âyetinin Arapçası yazılıdır. Burada bir Fâtiha okunur." }
+  ]; }; }
   o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 34 : 24; }; // dar telefon ekranında kanatlar da sığsın
   o.insan = () => [[...P(1.35, 1.95), g + D.F0, P(0, 0), "dua", "amca"], [...P(4.6, 7.6), g, P(0, 5), "bagli", "ceketli", 1], [...P(2.6, 8.6), g, P(0, 5), "bagli", "hanim", 1]];
   const kesit = [[-0.02, 0, 0.6], [0, 0.05, 0.75], [0.05, 0.07, 0.9], [0.09, 0.14, 0.8], [0.14, 0.2, 1], [0.22, 0.22, 1], [0.23, -0.05, 0.95]];

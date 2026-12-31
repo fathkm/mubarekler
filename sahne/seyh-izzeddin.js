@@ -50,7 +50,7 @@ export function seyhIzzeddinTurbesi(S) {
     { yol: [V(-0.55, -1.4, 1.65), V(-0.42, -1.3, 1.7)], bak: V(1.0, 0.8, 1.75), ad: "Sanduka", yazi: "Koyu yeşil kadife örtünün üstünde sırmayla Allah lafzı ve kelime-i tevhid yazılıdır: Lâ ilâhe illallah Muhammedün Resûlullah. Yazı, fotoğraftaki hattın çizgisidir. Burada bir Fâtiha okunur." },
     { yol: [V(0.55, -1.3, 1.7), V(0.6, -1.15, 1.7)], bak: V(-1.3, 0.9, 2.5), ad: "Kalem işleri ve kandiller", yazi: "Köşe dolgularını, pencere taçlarını ve duvar şeridini süsleyen boyalı nakışlar fotoğraftan çizgi çizgi aktarıldı. Kubbenin içi fotoğraflarda görünmediği için sade bırakıldı." }
   ];
-  const TK = T_(["#a79a94", "#9d908b", "#b1a49d", "#968a87", "#aa9b93", "#a29794"]).map((c) => kar(c, 1.55)), HR = kar(renk("#a88f82"), 1.35), KR = kar(renk("#c4b8aa"), 1.2), KS = renk("#5e6468");
+  const TK = T_(["#959190", "#8b8887", "#9e9a99", "#868282", "#969290", "#918e8d"]).map((c) => kar(c, 1.55)), HR = kar(renk("#9c9289"), 1.35), KR = kar(renk("#c4b8aa"), 1.2), KS = renk("#5e6468");
   o.insan = () => []; takimla(S, "zi", o, TK, HR, 1441); const { r, T_: T } = o, { Y, sec, pano, yanlar, kutu } = T, ton = (c, k = 0.05) => kar(c, 1 - k + r() * 2 * k);
   const blok = (M, u0, u1, h0, h1, z, L, sr) => { const e = 0.006, H0 = Math.max(h0, L.h0), H1 = Math.min(h1, L.h1); if (H1 - H0 < 0.03 || u1 - u0 < 0.03) return; pano("ziBlok", M, D4(u0 + e, u1 - e, H0 + e, H1 - e), 0.004 + r() * 0.002, ton(sec(TK), 0.05), (u, h) => [u + z, h + z * 0.7]); };
   // delik: [u0, u1, h0, h1] dikdörtgen kesikler

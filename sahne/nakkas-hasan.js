@@ -19,7 +19,7 @@ export function nakkasHasan(S) {
   const Z = S.ham(...P(-5.5, -2)) + 0.1, V = (a, b, h) => [...P(a, b), Z + h], cok = (L) => ccw(L.map((q) => P(...q))), Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g), W = V;
   const K = [[A, -A], [A, A], [-A, A], [-A, -A]], KR = K.map((q) => P(...q)), o = {
     merkez: C, yari: 7.4, on: [-u[0], -u[1]], P, T: P, ab, V, Fy, Z, u, v, cok, icKat: Z, icMerkez: C, tepe: 17, vakit: "ogle", insanOto: 0, eskiMezar: true, dolu: [cok([[-A - 0.3, -A - 0.3], [RV.a + 0.35, -A - 0.3], [RV.a + 0.35, A + 0.3], [-A - 0.3, A + 0.3]])], alan: [], agac: [], engeller: [], hedefKay: [0, 0],
-    bakis: { u: [-u[0] * 0.9 - v[0] * 0.44, -u[1] * 0.9 - v[1] * 0.44], e: 0.14, d: 25 }, yuru: [...P(-9.6, -7.5), ...P(-6.4, -1.5)], icMalzeme: () => nkMalzeme(S.cep),
+    bakis: { u: [-u[0] * 0.585 - v[0] * 0.811, -u[1] * 0.585 - v[1] * 0.811], e: 0.04, d: 24 }, yuru: [...P(-9.6, -7.5), ...P(-6.4, -1.5)], icMalzeme: () => nkMalzeme(S.cep),
     serbest: (x, y) => { const [a, b] = ab(x, y); o.icKat = Z; if (a > A && a < RV.a + 1.7 && Math.abs(b) < 0.75) { o.icKat = Z + (a < RV.a + 0.45 ? RV.z : RV.z * Math.max(0, 1 - (a - RV.a - 0.45) / 1.2)); return a > A + 0.55; } if (a > A + 0.5 && a < RV.a - 0.5 && Math.abs(b) < RV.b - 0.6) { o.icKat = Z + RV.z; return true; } if (Math.abs(b) < A + 0.55 && a > -A - 0.55 && a < RV.a + 0.6) return false; return o.cevreSerbest(a, b); }
   };
   nkCevre.hazirla(S, o);
@@ -27,7 +27,7 @@ export function nakkasHasan(S) {
     { yol: [W(-10.6, -9.6, 2.2), W(-10.2, -7.2, 1.7)], bak: W(-1, 0.4, 7.2), ad: "Nakkaş Hasan Paşa Türbesi", yazi: "Kesme taştan, kare planlı bir türbedir. Kurşun kaplı kubbesi, her iki yüzünden birinde pencere açılan on altı yüzlü yüksek bir kasnağa oturur." },
     { yol: [W(-8.6, -2.4, 1.7), W(-7.0, -0.2, 1.7)], bak: W(-4.4, 0, 2.2), ad: "Cadde çeşmesi", yazi: "İki pencerenin arasında, kubbecikli mermer bir çeşme vardır. Müze levhasına göre tek satırlık kitabesinde Hasan Paşa'nın adı geçer. Buradaki yazılar okunamadığı için bezemeyle gösterildi." },
     { yol: [W(-8.4, -10.5, 1.7), W(-9.2, -15.9, 1.7)], bak: W(-4.3, -16.9, 2.4), ad: "Hazire kapısı", yazi: "Caddedeki kemerli taş kapının tepesinde ortası delik, yuvarlak taş oymalar sıralanır. Kapıdan hazirenin yanındaki taş döşeli yola girilir." },
-    { yol: [W(-5.6, -16.85, 1.7), W(-2, -16.85, 1.7), W(6, -16.6, 1.8), W(10.6, -14, 1.8), W(11.2, -10, 1.8)], bak: W(5, -1, 3.4), ad: "Hazireden", yazi: "Yol, eski mezar taşlarının yanından türbenin arkasına çıkar. Paşa'nın asıl işi nakkaşlıktı; Surnâme ve Siyer-i Nebî gibi eserlerin resimlerinde emeği vardır." },
+    { yol: [W(-5.6, -16.85, 1.7), W(-2, -16.85, 1.7), W(6, -16.6, 1.8), W(10.6, -14, 1.8), W(11.4, -7.6, 1.75)], bak: W(4.6, -1.6, 4.2), ad: "Hazireden", yazi: "Yol, eski mezar taşlarının yanından türbenin arkasına çıkar. Paşa'nın asıl işi nakkaşlıktı; Surnâme ve Siyer-i Nebî gibi eserlerin resimlerinde emeği vardır." },
     { yol: [W(12.4, -5.6, 1.8), W(12.2, -1.6, 1.8)], bak: W(6, 0.1, 3.3), ad: "Mermer revak", yazi: "Üç gözlü revakın kırmızı ve beyaz taşlı kemerlerini mermer sütunlar taşır. Geniş saçağın altında kırmızı zikzak bir bordür dolanır." },
     { yol: [W(10.2, 0, 1.75), W(8.2, 0, RV.z + 1.6), W(6.6, 0.05, RV.z + 1.62)], bak: W(4.4, 0, RV.z + 1.45), ad: "Kapının önünde dua", yazi: "Müze levhasına göre içeride altısı mermer, altısı ahşap on iki sanduka vardır. İçinin serbest lisanslı fotoğrafı bulunamadığı için ziyaret kapıda, bir Fâtiha ile tamamlanır." }
   ];

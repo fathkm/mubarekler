@@ -41,7 +41,7 @@ export function iAbdulhamid(S) {
     { yol: [W(-6.8, 9.6, 1.8), W(-8.8, 8.0, 1.7)], bak: W(-24, -14, 13), ad: "Hamidiye Caddesi", yazi: "Caddenin karşı yanında Mimar Kemaleddin'in Dördüncü Vakıf Hanı uzanır. Köşedeki pencerenin iki yanında kabartmalı küçük çeşmeler vardır." },
     { yol: [W(8, 8.4, 1.7), W(14.8, 11.4, 1.7)], bak: W(14.8, 6, 2.9), ad: "Avlu kapısı", yazi: "Mermer kapının üstünde Ankebût sûresinden, her canlının ölümü tadacağını bildiren âyet yazılıdır." },
     { yol: [W(14.8, 6, 1.65), W(15.6, 1.6, 1.7), W(17.2, 0, 1.75)], bak: W(12.7, -0.4, 3.4), ad: "Avlu ve revak", yazi: "Türbeye mermer sütunlu, kavisli saçaklı bir revaktan girilir. Avluda gül ağaçlarının arasında eski mezar taşları durur." },
-    { yol: [W(13.6, 0, 2.1), W(9.6, 0, FL + 1.65)], bak: W(6.2, 0, FL + 2.5), ad: "Türbe kapısı", yazi: "Kapının üstünde Fecr sûresinin son âyetleri altın harflerle yazılıdır: huzura eren ruh Rabbine dönmeye çağrılır." },
+    { yol: [W(13.6, 0, 2.1), W(10.6, 0, FL + 1.65)], bak: W(6.2, 0, FL + 3.1), ad: "Türbe kapısı", yazi: "Kapının üstünde Fecr sûresinin son âyetleri altın harflerle yazılıdır: huzura eren ruh Rabbine dönmeye çağrılır." },
     { yol: [W(5.6, 0, FL + 1.65), W(4.15, 0.35, FL + 1.8)], bak: W(-0.6, -1.3, FL + 1.75), ad: "Baba ile oğul", yazi: "Kapının karşısındaki iki büyük sanduka Sultan I. Abdülhamid ile oğlu Sultan IV. Mustafa'nındır. Çevrelerinde hanedandan başka kimselerin sandukaları vardır. Duvarı Mülk sûresi dolaşır." },
     { yol: [W(3.3, -4.2, FL + 1.7), W(2.3, -4.55, FL + 1.7), W(1.2, -4.5, FL + 1.7), W(0.2, -4.24, FL + 1.7)], bak: W(0, -5.4, FL + 1.85), ad: "Kadem-i Şerif", yazi: "Perdeli mermer nişin içindeki taş, Peygamber Efendimiz'in ayak izi olarak hürmet görür." }
   ];

@@ -10,7 +10,7 @@ import { gcMalzeme, DA, BS, BN, BR, FL, FI, HE, HK, IA, IS, IN, BC, PD, PG, PK, 
 import { gcIc, gcCanli } from "./gulcicek-ic.js";
 
 const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), T_ = (L) => L.map((c) => renk(c));
-const TAS = T_(["#ab987d", "#958369", "#bcaa8f", "#84735e", "#c7b699", "#b09b7d", "#77684f"]), ACIK = T_(["#c4b89f", "#b8ac94", "#cdc2ab", "#ada18a", "#bfb198", "#a6977f"]), OKRA = T_(["#dcc197", "#d0b48a", "#e2caa2", "#c9b595"]), TUG = T_(["#a18b77", "#957c68", "#ab9782", "#88715d", "#b3a18a"]), HARC = renk("#ebe7de"), MER = T_(["#f2ede2", "#e8e2d6", "#f7f2e8"]), KUR = renk("#b8b0a5"), CAM = renk("#6b4028");
+const TAS = T_(["#ada08e", "#968979", "#c0b3a1", "#85796a", "#cbc0ac", "#b2a38f", "#776d5c"]), ACIK = T_(["#cac1b0", "#bdb5a5", "#d3cdbc", "#b2aa99", "#c4baa8", "#aa9f8e"]), OKRA = T_(["#ddcbad", "#d0bda1", "#e5d4b8", "#ccbfa8"]), TUG = T_(["#a39386", "#958477", "#ada091", "#88796a", "#b7aa9a"]), HARC = renk("#ebe7de"), MER = T_(["#f2ede2", "#e8e2d6", "#f7f2e8"]), KUR = renk("#b8b0a5"), CAM = renk("#6b4028");
 const kf = (W, H, y0, x = 0) => (u) => { const s = Math.min(1, Math.abs(u - x) / W); return y0 + H * (0.82 * Math.sqrt(Math.max(0, 1 - s ** 2.2)) + 0.18 * (1 - s)); };
 
 export function gulcicek(S) {

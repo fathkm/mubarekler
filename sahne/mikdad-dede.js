@@ -21,7 +21,7 @@ export function mikdadDede(S) {
   const Zd = (a, b) => { const [x, y] = P(a, b); return ZY + (S.ham(x, y) - g + 0.05 - ZY) * yum((Math.hypot(a, b) - 9) / 7); };
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = Math.max(Math.abs(a), Math.abs(b)); return q > 19 ? ham(x, y, h) : g + Zd(a, b) - 0.26 * yum((19 - q) / 2.5); };
   const o = sahneO(S, X, {
-    merkez: P(0, 0), yari: 7.4, tepe: 3.7, vakit: "ogle", icKat: g, icMalzeme: () => mdMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.07, e: 0.06, d: 11.6, dik: { s: -0.07, e: 0.07, d: 13 } }, yayDar: [-3, 5],
+    merkez: P(0, 0), yari: 7.4, tepe: 3.7, vakit: "ogle", icKat: g, icMalzeme: () => mdMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.07, e: 0.06, d: 14.6, dik: { s: -0.07, e: 0.07, d: 13 } }, yayDar: [-3, 5],
     serbest: (x, y) => { const [a, b] = ab(x, y), q = Math.hypot(a, b); return q < 7.6 ? false : a > 8.3 && a < 9.1 && b > -6 && b < 11.5 ? false : q < 19 ? true : undefined; },
     dolu: [X.pol(Array.from({ length: 12 }, (_, k) => ko(k, RB)))], sil: (k) => Math.hypot(...ab(...k.m)) < 9, alan: [],
     agac: [["cam", -11.5, -4, 0.75], ["cam", 7.5, -11.5, 0.6], ["servi", 5.2, -10.6, 0.5], ["cinar", 12, -7, 0.55], ["uzak", -15, -14, 1], ["uzak", 14, -17, 1.1], ["cinar", -14, 5, 0.6]].map(([t, a, b, k]) => [t, ...P(a, b), k]), yuru: [...P(-8.4, 5.2), ...P(2, 9.4)]

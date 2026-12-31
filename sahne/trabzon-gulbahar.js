@@ -32,7 +32,7 @@ export function trabzonGulbahar(S) {
     { yol: [D3(-9.0, 19.0, 2.4), D3(-1.7, 16.4, 2.1), D3(-1.0, 12.4, 1.9), W(8.8, -1.15, 1.75)], bak: W(AP, 0, 2.7), ad: "Türbe kapısı", yazi: "Kapı, iki renkli sivri kemerin içindedir. Üstünde siyah taşa yazılmış inşa kitabesi, çevresinde geçme desenli üç madalyon yer alır." },
     { yol: [W(8.0, -0.8, 1.7), W(7.0, -0.1, 1.68)], bak: W(AP, 0, 1.75), ad: "Kapı önünde dua", yazi: "Türbenin içini gösteren serbest lisanslı bir fotoğraf bulunamadı. Bu yüzden ziyaret kapının önünde, bir Fâtiha ile tamamlanır." }
   ];
-  o.insan = () => [[...W(5.7, 0.95, 0), W(AP, 0, 0).slice(0, 2), "dua", "amca"], [...D3(-5.9, 3.9, 0.62), [0, 0], "bagli", "hanim"]];
+  o.insan = () => [[...W(5.4, 2.1, 0), W(AP, 0, 0).slice(0, 2), "dua", "amca"], [...D3(-5.9, 3.9, 0.62), [0, 0], "bagli", "hanim"]];
   o.yap = () => { cep = o.cep = !!S.cep; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !(x > -56 && x < 22 && y > -22 && y < 38)); govde(); kasnak(); kubbe(); tgCevre(S, o); };
   let cep = !!S.cep; const r = rasgele(911);
 

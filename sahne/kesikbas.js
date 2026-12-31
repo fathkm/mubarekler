@@ -37,7 +37,7 @@ export function kesikbas(S) {
     { yol: [ye([-4.4, 1.0]), ye([-3.75, 0.1])], bak: V(0, -2.2, 0.95), ad: "Kabir", yazi: "Mermer sandukanın üzerinde yeşil örtü, baş ucunda yazılı bir taş vardır. Yazının tamamı fotoğrafta okunamadığı için yeri boş bırakıldı. Burada bir Fâtiha okunur." },
     { yol: [ye([-3.8, -0.5]), ye([-3.7, -1.2])], bak: V(-1.0, -1.2, 3.7), ad: "Kubbenin içi", yazi: "Dört sivri kemer, sıvalı kubbeyi doğrudan taşır. Sütun başlıkları birbirine benzemez: biri üçgen yüzeylerle pahlanmış, biri yuvarlak silmelidir." }
   ];
-  const TK = T_(["#b9745c", "#ab6854", "#c58069", "#9c5e4d", "#bf7d68", "#cc8f73"]).map((c) => kar(c, 1.2)), TU = T_(["#c29474", "#b78468", "#cb9f80", "#ba8c70"]).map((c) => kar(c, 1.2)), TN = T_(["#a05a4e", "#935146", "#ab6556", "#9d584a"]).map((c) => kar(c, 1.6));
+  const TK = T_(["#a67a6b", "#996e62", "#b28778", "#8c6459", "#ad8376", "#bc9583"]).map((c) => kar(c, 1.2)), TU = T_(["#c29474", "#b78468", "#cb9f80", "#ba8c70"]).map((c) => kar(c, 1.2)), TN = T_(["#8c625a", "#805952", "#976d64", "#896058"]).map((c) => kar(c, 1.6));
   o.insan = () => []; takimla(S, "kb", o, TK, renk("#8d8177"), 1440); const { r, T_: T } = o, { Y, sec, pano, yanlar, kutu } = T, ton = (c, k = 0.07) => kar(c, 1 - k + r() * 2 * k), uvt = (z) => (u, h) => [u + z, h + z * 0.7];
   const YZ = [[[-q, 0], [q, 0], 0], [[q, 0], [q, -w], 2], [[q, -w], [-q, -w], 2], [[-q, -w], [-q, 0], 1]]; // 0 batı, 1 kuzey (kırmızı boyalı, koyu derzli), 2 görünmeyen
   function yuz([p, e, tip]) {

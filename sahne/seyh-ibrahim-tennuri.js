@@ -32,7 +32,7 @@ export function seyhIbrahimTennuri(S) {
   // cami: haritadaki dört köşe (yerel metre) ve iş hanı
   const CM = [[1, 15.3], [4.8, -2.7], [19.6, 0.4], [15.8, 18.4]], IH = [[4.7, -31.5], [10.1, -17.2], [22.1, -21.8], [16.7, -36]], ic = (L, x, y) => { let t = false; for (let i = 0, j = 3; i < 4; j = i++) if (L[i][1] > y !== L[j][1] > y && x < ((L[j][0] - L[i][0]) * (y - L[i][1])) / (L[j][1] - L[i][1]) + L[i][0]) t = !t; return t; };
   const o = sahneO(S, X, {
-    yari: 4, tepe: 8.7, vakit: "aksam", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.36, e: 0.02, d: 13.2, dik: { s: 0.36, e: 0.02, d: 14 } }, yayDar: [-4, 6], yama: { m: P(0, 0), y: 9 },
+    yari: 4, tepe: 8.7, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.36, e: 0.02, d: 13.2, dik: { s: 0.36, e: 0.02, d: 14 } }, yayDar: [-4, 6], yama: { m: P(0, 0), y: 9 },
     serbest: (x, y) => (Math.hypot(...ab(x, y)) < 3.9 || ic(CM, x, y) ? false : undefined),
     dolu: [Array.from({ length: 6 }, (_, k) => { const f = ((k + 0.5) * PI) / 3, q = A / Math.cos(PI / 6); return P(q * Math.sin(f), q * Math.cos(f)); }).reverse(), CM],
     sil: (z) => { const m = z.m || [99, 99]; return Math.hypot(...m) < 3 || Math.hypot(m[0] - 10.3, m[1] - 7.9) < 4 || Math.hypot(m[0] - 13.4, m[1] + 26.6) < 4; }, alan: [], agac: [], yuru: [...P(3, 8), ...P(-5, 9)]

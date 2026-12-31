@@ -31,7 +31,7 @@ export function muhammedTeyyar(S) {
   });
   o.ziyaret = () => [
     { yol: [W(5.4, 15.5, Zd(5.4, 15.5) + 1.7), W(5.0, 13.2, Zd(5, 13.2) + 1.7)], bak: W(-1.2, 0, 2.6), ad: "Muhammed Teyyar Türbesi", yazi: "Görentaş köyünün mezarlığında, yamaca kurulmuş yeşil boyalı türbe. Soldaki odanın üstünü sac bir külah örter. Önünde direkli bir saçak, banklar ve terasa çıkan merdiven vardır." },
-    { yol: [W(4.4, 6.2, -0.4), W(4.3, 3.4, 1.2), W(3.9, 1.35, 1.6), W(0.6, 1.3, 1.6)], bak: W(-3.0, 0, 1.5), ad: "Saçak altı", yazi: "Türbe odasının ön duvarında iki küçük demirli pencere açılır. Sağdaki bölümün penceresi daha geniştir. Duvardaki levhanın kaplaması yırtık olduğundan boş bırakıldı." },
+    { yol: [W(4.4, 6.2, -0.4), W(4.3, 3.4, 1.2), W(3.9, 1.35, 1.6), W(2.6, 1.45, 1.6)], bak: W(-3.0, 0.2, 1.6), ad: "Saçak altı", yazi: "Türbe odasının ön duvarında iki küçük demirli pencere açılır. Sağdaki bölümün penceresi daha geniştir. Duvardaki levhanın kaplaması yırtık olduğundan boş bırakıldı." },
     { yol: [W(-8.2, -1.0, 1.5), W(-7.2, -1.45, 1.6), W(-5.4, -1.45, 1.6), W(-4.85, -1.7, 1.6), W(-4.9, -2.95, 1.58)], bak: W(-4.15, -5.0, 0.55), ad: "İçerideki kabirler", yazi: "Odanın toprak zemininde eski mezar taşları durur. Yeşil sarıklı taş öndedir. Taşların yazısı fotoğrafta okunamadığı için boş bırakıldı. Kaynağa göre Muhammed Tayyâr, Abdülkadir Geylânî’nin oğludur ve Van’a babası hayattayken gelmiştir." }
   ];
   o.insan = () => []; duvarSil(S, (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a, b) < 16; }); takimla(S, "vt", o, R.alem, R.dir, 3430); const { r, T_: K } = o, { Y, pano, yanlar, kutu } = K;

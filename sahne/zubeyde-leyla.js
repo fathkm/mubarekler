@@ -40,7 +40,7 @@ export function zubeydeLeyla(S) {
     { yol: [w(3.9, KP.b, 1.66), wi(2.15, KP.b, 1.62)], bak: wi(-0.4, 1.3, 0.75), ad: "İki kabir", yazi: "İçeride yan yana iki kabir bulunur. Basamaklı taşların üstünde ikişer yuvarlak sütun yükselir. Duvar yanındaki kabrin levhasında Zübeyde Hanım yazar. Burada sessizce Fâtiha okunur." },
     { yol: [wi(1.95, 0.5, 1.62)], bak: wi(-0.7, 2.6, 2.2), ad: "Kabartmalı duvar", yazi: "Cami tarafındaki kemerin içi, üzerinde kabartma yazılar bulunan bazalt bloklarla örülmüştür. Yazıları fotoğraflardan okuyamadığımız için modelde yerine kıvrık dallar kondu." },
     { yol: [wi(2.05, 0.35, 1.6)], bak: wi(-1.6, -0.4, 4.6), ad: "Açık kubbe", yazi: "Kubbenin yerinde demir kaburgalı, tel örgülü bir örtü vardır. Gökyüzü ve ağaçlar içeriden görünür. Kemerlerin arasını açık renkli taş oymalar doldurur." },
-    { yol: [wi(2.15, KP.b, 1.62), w(4.6, 0.8, 1.7), w(9.4, 8, 1.9), [13.6, 14.2, S.h(13.6, 14.2) + 1.65]], bak: [11.6, 21.5, S.h(13.6, 14.2) + 5.5], ad: "Nebî Camii'nin minaresi", yazi: "Kare gövdeli minare camiden ayrı durur, siyah ve beyaz taş sıralarıyla örülmüştür. Caminin avlu cephesi de aynı düzendedir; önüne üç kemerli bir revak konmuştur." }
+    { yol: [wi(2.15, KP.b, 1.62), w(4.6, 0.8, 1.7), w(9.4, 8, 1.9), [9.3, 10.4, S.h(9.3, 10.4) + 1.65]], bak: [11.6, 21.5, S.h(9.3, 10.4) + 7.5], ad: "Nebî Camii'nin minaresi", yazi: "Kare gövdeli minare camiden ayrı durur, siyah ve beyaz taş sıralarıyla örülmüştür. Caminin avlu cephesi de aynı düzendedir; önüne üç kemerli bir revak konmuştur." }
   ];
   o.insan = () => [[...K(4.5, 2.1), g, K(0, 1.2), "dua", "hanim"], [...K(4.6, -1.5), g, K(0, -0.6), "dua", "amca"]];
   o.yap = () => { yapi(); orten(); kabirler(); cami(); minare(); cevre(); };

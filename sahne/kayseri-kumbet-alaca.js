@@ -16,7 +16,7 @@ export function alacaKumbet(S) {
   const mal = () => malzeme(S.cep, "al", { kyLevha: () => beyazLevha("ALACA KÜMBET", "ALACA TOMB") });
   const serbest = (X, Z) => { const [u, d] = ic(X, Z); return Math.abs(u) < 5.9 && d < 6.3 && d > -5.8 ? false : undefined; };
   const o = {
-    merkez: C, yari: 6, on: K.n0, serbest, ic, P, T: P, tepe: TEP, vakit: "ogle", engeller: [], dolu: [p], yer: (x, y, h) => g + (h - g) * yum(14, 40, Math.hypot(x - C[0], y - C[1])),
+    merkez: C, yari: 6, on: K.n0, serbest, ic, P, T: P, tepe: TEP, insanOto: 0, vakit: "ogle", engeller: [], dolu: [p], yer: (x, y, h) => g + (h - g) * yum(14, 40, Math.hypot(x - C[0], y - C[1])),
     sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6 || /Alaca K[uü]mbet/i.test(b.ad || ""),
     alan: [["tasZ", [P(-4.6, 24), P(4.6, 24), P(5.35, 14), P(5.35, -11), P(3.4, -22), P(-3.4, -22), P(-5.35, -11), P(-5.35, 14)]], ["cim", [P(4.95, 1.6), P(4.95, -4.9), P(-4.95, -4.9), P(-4.95, 3.6), P(-s, 3.6), P(-s, -s), P(s, -s), P(s, 1.6)]]],
     agac: [["cam", ...P(1.5, -14), 0.32], ["cam", ...P(-1.4, -17), 0.3], ["cam", ...P(0.4, -20.5), 0.3]], lambaYok: (x, y) => { const [u, d] = ic(x, y); return Math.abs(u) < 17 && Math.abs(d) < 26; }, arabaYok: (x, y) => { const [u, d] = ic(x, y); return Math.abs(u) < 5.5 && Math.abs(d) < 26; },
@@ -31,7 +31,7 @@ export function alacaKumbet(S) {
     { yol: [N(-0.9, 7.4, 2), N(KX, 6, 2)], bak: N(KX, s, 2), ad: "Yaprak oymalı mukarnas", yazi: "Nişin içindeki mukarnasın gözlerine yelpaze gibi açılan yapraklar oyulmuştur. Kapıdan yedi basamakla içeri inilir." },
     { yol: [N(-2.4, 9.6, 1.9), N(-1.2, 8, 1.8)], bak: N(KX, s, 1.3), ad: "Emir Sadreddin Ömer", yazi: "Kitabesine göre kümbet, Cemaleddin Muhammed oğlu Emir Sadreddin Ömer için yapılmıştır. İçeride son onarımda konmuş taş bir sanduka vardır. İç fotoğraf bulamadığımız için ziyaret kapıda biter. Ruhuna Fâtiha." }
   ];
-  o.insan = () => [[...P(-1.4, 7.6), S.h(...P(-1.4, 7.6)), P(KX, 3), "dua", "amca"], [...P(1.8, 10.4), S.h(...P(1.8, 10.4)), P(KX, 3), "bagli", "hanim"]];
+  o.insan = () => [[...P(-3.6, 5.4), S.h(...P(-3.6, 5.4)), P(KX, 3), "dua", "amca"], [...P(-5.2, 7.2), S.h(...P(-5.2, 7.2)), P(KX, 3), "bagli", "hanim"]];
   o.yap = () => { govde(); sacak(); kapi(); ikizPencere(); mazgal(); cevre(); };
 
   // Köşeler: 0 kuzey, 1 batı (dolu, düz bloklar), 2 güney, 3 doğu (üçgen pah)

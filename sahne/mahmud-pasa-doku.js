@@ -54,7 +54,7 @@ const sahide = () => cz(256, 768, "#8b8a82", (x, w, h, r) => { for (let i = 0; i
 
 let onb = null; unutulacak(() => (onb = null));
 export function mpMalzeme(cep) {
-  if (onb) return onb; const { Y, tek, mrm, M } = malzemeler(cep, { tas: { renk: ["#c3bbac", "#b5ad9f", "#cdc5b6", "#aaa294", "#c8bca6", "#b9b3a8"], sira: 9, yas: 0.26 } }), n = cep ? 512 : 1024;
+  if (onb) return onb; const { Y, tek, mrm, M } = malzemeler(cep, { tas: { renk: ["#bbb8b1", "#adaaa3", "#c6c3bc", "#a29f98", "#beb7aa", "#b2afa9"], sira: 9, yas: 0.26 } }), n = cep ? 512 : 1024;
   const ts = (tohum, renk, o) => doku(blok(tohum, renk, { w0: 0.55, w1: 1.25, dg: 2, damar: 2, n, ...o })), P = (f, tam) => tek(f(), tam);
   // Yıpranmış küfeki: örgü ile ortak yıpranma dokusu üst üste
   const [yr, yk] = yipranT(1473, { tarak: 0.3, oyuk: 0.7, kir: 0.8, sari: 0.5 }), yip = (c) => { const x = c.getContext("2d"); x.globalCompositeOperation = "multiply"; x.drawImage(yr, 0, 0, c.width, c.height); x.globalCompositeOperation = "source-over"; return c; }, kab = cep ? {} : { bumpMap: doku(yk, { renk: false }), bumpScale: 3 };

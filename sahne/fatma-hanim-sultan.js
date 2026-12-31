@@ -21,7 +21,7 @@ export function fatmaHanimSultan(S) {
   const X = eksen(S, C0, AZ, [16, 16], 0.05), { P: PP, ab, W, g, Q } = X, cep = !!S.cep;
   const kot = (a, b) => (b > -1.6 ? (a > 9.2 ? 3.57 + yum(9.2, 12, a) * 0.6 : Math.max(0, yol(a - 0.5) - 0.15)) : a > 1.5 ? 2.8 : 0);
   const o = sahneO(S, X, {
-    yari: 13, tepe: 13.5, vakit: "ogle", icMalzeme: () => fhMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.t[0] * 3 - X.n[0] * 1.5, X.t[1] * 3 - X.n[1] * 1.5], bakisAyar: { u: -0.42, e: 0.16, d: 18.5, dik: { s: -0.4, e: 0.2, d: 24 } }, yayDar: [-2, 3], yama: { m: PP(4, -1), y: 30 },
+    yari: 13, tepe: 13.5, vakit: "ogle", icMalzeme: () => fhMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.t[0] * 3 - X.n[0] * 1.5, X.t[1] * 3 - X.n[1] * 1.5], bakisAyar: { u: -0.42, e: 0.13, d: 13.5, dik: { s: -0.4, e: 0.2, d: 24 } }, yayDar: [-2, 3], yama: { m: PP(4, -1), y: 30 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a - 3) - 12), Math.max(0, Math.abs(b + 2) - 9)), z = g + kot(a, b) - 0.06; return z + (h - z) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b < 0.35 && a > -1.3) return false; if (a <= -1.3 && b < 0.9) return false; if (b > 3.4 && a > -0.9 && a < 12) return false; if (a > 8.9 && b < 3.4) return false; return b > 0 && b < 3.4 ? true : undefined; },
     dolu: [Q(0, L, -L, 0), Q(-14.2, -1.38, -23.3, 0.42), Q(17, 30, -20, 8), Q(-0.7, 12, 3.6, 4.2)], sil: (q) => { const [a, b] = ab(...q.m); return (a > -15 && a < 38 && b > -24 && b < 5) ; }, alan: [], agac: [], yuru: [...PP(-3, 2.6), ...PP(5, 1.4)]

@@ -17,7 +17,7 @@ import { renk } from "./yapi.js";
 import { bcMalzeme, iz, yolBosalt } from "./bulut-c-ortak.js";
 
 const HAM = [0.7, -3.1], AZ = 292, L = 5.12, D = 5.45, Z = -0.2, HB = 0.643, MO = 0.63, BA = 0.227, RB = -3.05;
-const sic = (c) => [c[0] * 1.3, c[1] * 1.23, c[2] * 1.14]; // gölgedeki mavi kaymayı giderir
+const sic = (c) => [c[0] * 1.08, c[1] * 1.08, c[2] * 1.08]; // gölgedeki mavi kaymayı giderir
 const R = { tas: T_(["#ece6d8", "#e2dac9", "#f2ede1", "#e9dfca", "#dfdace"]).map(sic), krem: T_(["#eadcbf", "#e0d0b0", "#efe3c9"]).map(sic), harc: sic(renk("#d8b088")), derz: sic(renk("#b8ae9c")), tug: T_(["#a86449", "#985641", "#b47150", "#8c4d3b"]).map(sic), kir: T_(["#b9694a", "#a55a40", "#c47a58", "#94503b", "#ad7358"]), yesil: renk("#1f3d30"), bet: renk("#e2d8c6"), ahs: renk("#5b392c"), mor: renk("#c6c8e0"), beyaz: renk("#e9e8e2"), dem: renk("#2b2b29") };
 const leke = (x, r, W, H, n, K, k0, k1) => { for (let i = 0; i < n; i++) { const a = r() * W, b = r() * H, s = k0 + r() * (k1 - k0), c = K[(r() * K.length) | 0]; for (const p of [0, -W, W]) { const g = x.createRadialGradient(a + p, b, 0, a + p, b, s); g.addColorStop(0, c); g.addColorStop(1, c.replace(/[\d.]+\)$/, "0)")); x.fillStyle = g; x.fillRect(a + p - s, b - s, 2 * s, 2 * s); } } };
 const asfT = () => { const n = 1024, [c, x] = tuval(n, n), r = rasgele(61); x.fillStyle = "#a9a6a0"; x.fillRect(0, 0, n, n); for (let i = 0; i < 26000; i++) { x.fillStyle = r() < 0.5 ? `rgba(60,58,55,${r() * 0.35})` : `rgba(235,230,220,${r() * 0.35})`; const s = 1 + r() * 2.4; x.fillRect(r() * n, r() * n, s, s); } leke(x, r, n, n, 40, ["rgba(70,66,60,.16)", "rgba(220,214,200,.2)"], 60, 240); for (let i = 0; i < 7; i++) { let a = r() * n, b = r() * n; x.strokeStyle = "rgba(50,46,42,.45)"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(a, b); for (let j = 0; j < 14; j++) x.lineTo((a += (r() - 0.3) * 50), (b += (r() - 0.5) * 60)); x.stroke(); } return c; };
@@ -31,7 +31,7 @@ export function ebuIshak(S) {
   const kay = S.t?.kay || [6.3, -13.9], X = eksen(S, [HAM[0] - kay[0], HAM[1] - kay[1]], AZ, [0, 5], 0.2), { P, ab, W: V, g, hat } = X, cep = !!S.cep;
   const ALAN = [-15, 15.5, -21, 11.5], bol = (a, b) => a > ALAN[0] && a < ALAN[1] && b > ALAN[2] && b < ALAN[3], yap = [[-1.3, 5.2, -D - 0.2, 0.8], [5.1, 11.6, -6.2, 0.1], [-2.4, 6.5, -20, -10.5], [11.4, 15, -4, 2.3]];
   const o = sahneO(S, X, {
-    yari: 8, tepe: 3.7, vakit: "aksam", icMalzeme: () => ebMalzeme(cep), icKat: g, merkez: P(0.4, -0.4), hedefKay: [0, 0], bakisAyar: { u: -0.86, e: 0, d: 10, dik: { s: -0.86, e: 0, d: 11 } }, yayDar: [-5, 4], yama: { m: P(0, -4), y: 40 },
+    yari: 8, tepe: 3.7, vakit: "ogle", icMalzeme: () => ebMalzeme(cep), icKat: g, merkez: P(0.4, -0.4), hedefKay: [0, 0], bakisAyar: { u: -0.86, e: 0, d: 10, dik: { s: -0.86, e: 0, d: 11 } }, yayDar: [-5, 4], yama: { m: P(0, -4), y: 40 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, ALAN[0] - a, a - ALAN[1]), Math.max(0, ALAN[2] - b, b - ALAN[3])), t = Math.min(1, d / 12), k = Z - 0.3; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); return bol(a, b) ? !yap.some((q) => a > q[0] && a < q[1] && b > q[2] && b < q[3]) : undefined; }, dolu: yap.map(([a, b, c, d]) => [P(a, c), P(b, c), P(b, d), P(a, d)]),
     // bitişik yapının haritadaki izi yerine fotoğraftaki evler; kaynak yolun üstüne taşan iki iz çıkarılır

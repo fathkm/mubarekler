@@ -15,7 +15,7 @@ import { arac, u4 } from "./bulut-a-ege.js";
 
 const R = {
   bad: T_(["#c9ced2", "#c3c9ce", "#cfd3d5"]), kap: T_(["#d0cbbd", "#c8c2b3", "#d6d2c5"]), kapA: renk("#8f897c"), sah: renk("#ad9a7b"), sahA: renk("#8f7c5f"), yes: renk("#0f5f43"), yesK: renk("#0c4231"), mer: renk("#c2c2bf"), par: T_(["#655c54", "#5a514a", "#70665c", "#5f554f"]), derz: renk("#3d3a30"), top: renk("#4a4030"), gri: renk("#9a9d9b"), griB: renk("#6f665e"), kuru: T_(["#a39d8f", "#8f8a7d", "#b3ad9f", "#7f7a6e"]), kul: renk("#c4c7c6"), kapi: renk("#143b31"), sac: T_(["#5f3630", "#6d403a", "#533029"]), kir: T_(["#8a5a46", "#7a5242", "#6d5d4e"]), demir: renk("#10241d"), olk: renk("#a5a8a8"),
-  sari: T_(["#f7b800", "#ffc80a", "#eaa800", "#ffd428"]), ot: T_(["#5b7f36", "#6e9142", "#486a2b", "#88894a"]), koyu: T_(["#4a7331", "#5d8a3c", "#3b6128", "#77a04a"]), kab: renk("#8b8072"), kabA: renk("#c1a78a")
+  sari: T_(["#f7b800", "#ffc80a", "#eaa800", "#ffd428"]), ot: T_(["#5b7f36", "#6e9142", "#486a2b", "#88894a"]), koyu: T_(["#4a7331", "#5d8a3c", "#3b6128", "#77a04a"]), kab: renk("#7f7b75"), kabA: renk("#ada294")
 };
 const C0 = [2, -2], W1 = 1.21, WN = -1.36, L = 3.49, H = 0.56, CW = 0.23, CF = 0.42, KN = [-1.75, -0.69, 0.36, 2.72, 0.65];
 const levT = () => { const [c, x] = tuval(512, 256); x.clearRect(0, 0, 512, 256); x.fillStyle = "#c2c2bf"; x.fillRect(0, 0, 512, 256); x.fillStyle = "#1b1b1d"; x.textAlign = "center"; x.textBaseline = "middle"; x.save(); x.translate(256, 128); x.scale(0.62, 1); x.font = "700 128px Arial, 'DejaVu Sans', sans-serif"; x.fillText("YILDIZ  BABA", 0, 0, 760); x.restore(); return c; };
@@ -32,7 +32,7 @@ export function yildizBaba(S) {
   o.kamBos = (x, y) => { const [a, b] = ab(x, y); return alan(a, b) && !icB(a, b, 0.3) ? g + 1.2 : undefined; };
   o.ziyaret = () => [
     { yol: [V(2.6, 5.2, 1.65), V(1.6, 3.4, 1.65)], bak: V(0, -0.8, 0.9), ad: "Yıldız Baba", yazi: "Safranbolu’dayız. Kaynağa göre burada Halvetî şeyhi Mehmet Efendi yatar; halk onu Yıldız Baba adıyla anar. Üstü açık, alçak duvarla çevrili bir kabirdir." },
-    { yol: [V(1.0, 2.2, 1.6), V(0.2, 1.55, 1.5)], bak: V(-0.06, 0, 0.75), ad: "Baş taşı", yazi: "Kaba yontulmuş baş taşının üstünde yeşile boyanmış bir sarık var; taşın yüzünde yazı görünmüyor. Kabrin adı, önündeki küçük mermer levhada yazılıdır." },
+    { yol: [V(1.0, 2.4, 1.6), V(0.5, 2.05, 1.55)], bak: V(-0.06, 0, 1.38), ad: "Baş taşı", yazi: "Kaba yontulmuş baş taşının üstünde yeşile boyanmış bir sarık var; taşın yüzünde yazı görünmüyor. Kabrin adı, önündeki küçük mermer levhada yazılıdır." },
     { yol: [V(2.5, 0.8, 1.65), V(2.6, -1.9, 1.65), V(2.0, -3.4, 1.65)], bak: V(-0.2, -1.7, 0.7), ad: "Çiçekler", yazi: "Kabrin üstü sarı çiçeklerle kaplıdır. İki yanında yaşlı ağaçlar durur. Hayatı hakkında bulduğumuz kaynak kısadır; bu yüzden fazlasını söylemiyoruz." },
     { yol: [V(1.6, 2.4, 1.65), V(1.0, 2.1, 1.6)], bak: V(-0.2, -1.2, 0.8), ad: "Dua", yazi: "Çevredeki öteki kabirlerin kimlere ait olduğu fotoğraflardan anlaşılmıyor. Burada Yıldız Baba’ya ve komşularına bir Fâtiha okunur." }
   ];

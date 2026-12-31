@@ -18,18 +18,18 @@ import { almasik, yuzN, kemBos, dikBos, sivri } from "./bulut-k-almasik.js";
 
 const AZ = 238, O = [2.45, 2.29], UL = -6.5, UR = 7.72, DB = -11.3, HS = 6.72, HM = 6.12, MC = [-2.68, 0.3], KC = [2.3, -5.65]; // yön, yer; yapının sol, sağ ve arka sınırı; saçak altı (yan, orta); minare ve kubbe merkezi
 const isit = (Q, k) => Q.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
-const R = { tas: isit(T_(["#a08360", "#8f7350", "#b0926c", "#7f6548", "#977a57", "#b89b74"]), 0.98), tugla: isit(T_(["#80553a", "#704730", "#8c6145"]), 0.98), harc: isit(T_(["#a58a66"]), 0.95)[0], minT: isit(T_(["#8a6b50", "#7d5f46", "#967559", "#74573f"]), 1), minH: isit(T_(["#9c8468"]), 0.9)[0], mer: isit(T_(["#d6cdba", "#c9bfab"]), 1.1), ak: T_(["#dcdad2"])[0], bet: isit(T_(["#a9a79f"]), 1.08)[0], kur: isit(T_(["#9aa3a8"]), 1.12)[0], koyu: T_(["#3a3533"])[0], demir: isit(T_(["#6f9088"]), 1)[0], kulah: isit(T_(["#6a6457"]), 1.05)[0] };
+const R = { tas: isit(T_(["#99846c", "#88745c", "#a89379", "#796652", "#907b63", "#b19c81"]), 0.98), tugla: isit(T_(["#785743", "#684938", "#84634e"]), 0.98), harc: isit(T_(["#a58a66"]), 0.95)[0], minT: isit(T_(["#846d58", "#77614e", "#8f7762", "#6e5947"]), 1), minH: isit(T_(["#9c8468"]), 0.9)[0], mer: isit(T_(["#d6cdba", "#c9bfab"]), 1.1), ak: T_(["#dcdad2"])[0], bet: isit(T_(["#a9a79f"]), 1.08)[0], kur: isit(T_(["#9aa3a8"]), 1.12)[0], koyu: T_(["#3a3533"])[0], demir: isit(T_(["#6f9088"]), 1)[0], kulah: isit(T_(["#6a6457"]), 1.05)[0] };
 const malz = (cep) => soMalzeme("alp", cep, 1450, (Y) => ({ alpMermer: kufekiM(doku(Y(kufekiT(1451, 0.7)), { tam: true })), alpTas: kufekiM(doku(Y(kufekiT(1452, 1.9)), { tam: true })), alpDemir: Mt({ roughness: 0.5, metalness: 0.3 }) }));
 
 export function altiparmakYeri(S) {
   const cep = !!S.cep, r = rasgele(1450), nd = yonV(AZ), g = S.ham(O[0] + nd[0] * 3, O[1] + nd[1] * 3) + 0.1, M = cepheM(O, AZ, g), Q = M.q, ters = M.ters, Wp = (u, d, h) => M(u, h, d), dikMi = () => globalThis.innerWidth < globalThis.innerHeight * 0.8, C = Q(0.6, 0);
   const yer = (x, y, h) => { const [u, d] = ters(x, y), e = Math.hypot(Math.max(0, UL - 1.5 - u, u - UR - 1), Math.max(0, DB - 0.5 - d, d - 4)), q = Math.min(1, e / 7); return g - 0.06 + (h - g + 0.06) * q * q * (3 - 2 * q); };
   const o = {
-    C, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: C, yari: 8, on: yonV(AZ - 8), tepe: 10, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yayDar: [-3, 6], yer,
+    C, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: C, yari: 8, on: yonV(AZ - 8), tepe: 14, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yayDar: [-3, 6], yer,
     serbest: (x, y) => { const [u, d] = ters(x, y); return u > -10 && u < 12 && d > 0.6 && d < 16 && Math.hypot(u - MC[0], d - MC[1]) > 2.3; },
     dolu: [[Q(UL, 0), Q(UR, 0), Q(UR, DB), Q(UL, DB)], Array.from({ length: 8 }, (_, i) => Q(MC[0] + 1.7 * Math.cos((-i * PI) / 4), MC[1] + 1.7 * Math.sin((-i * PI) / 4)))], alan: [], agac: [["cinar", ...Q(-10.5, -6), 0.8], ["cinar", ...Q(9.5, -15), 0.85]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u - 0.6, d + 5.6) < 4; }, yuru: [...Q(2, 9), ...Q(2.2, 3)]
   };
-  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - (k ? 2 : 8)), e: k ? 0.04 : 0.03, d: k ? 16.5 : 14.5 }; }; o.bakisSec();
+  o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ - (k ? 2 : 8)), e: k ? 0.04 : 0.03, d: k ? 20 : 21 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(3.6, 11.5, 1.7), Wp(3.2, 8.2, 1.7)], bak: M(0.9, 5.2, 0), ad: "Altıparmak", yazi: "Altıparmak semtine adını veren zatın yeri haritada bu caminin önünde görünür. Elimizdeki fotoğrafta türbe ya da kabir seçilmez; bu yüzden kabir çizilmedi, yalnız görünen cami yüzü çizildi. Yer yaklaşıktır. Burada bir Fâtiha okunur." },
     { yol: [Wp(3.4, 6.2, 1.65), Wp(3.2, 4.2, 1.65)], bak: M(2.5, 3.1, 0), ad: "Cami duvarı", yazi: "Duvarda bir sıra taş ile üç sıra tuğla dönüşümlü örülmüştür. Alt pencereler mermer çerçeveli, üst pencereler yuvarlak gözlüdür. Bu yüz, minare ve kubbe fotoğraftan ölçüldü; öteki yüzler yaklaşıktır." }

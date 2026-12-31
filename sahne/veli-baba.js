@@ -23,9 +23,9 @@ export function veliBaba(S) {
     dolu: [dk(-X, X, B0, BL), dk(AM, X, BL, BS)], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7,
     alan: [["cim", dk(X + 0.6, 19, -15, 3)], ["cim", dk(-9, 6, -15, B0 - 0.4)], ["kaldirimZ", dk(-9.5, 9.5, BL, 16.5)], ["cim", dk(X + 0.6, 9.5, 2, 8.6)]],
     agac: [["cinar", ...P(8.9, 6.6), 0.9], ["servi", ...P(-1.6, -9.6), 1.5], ["servi", ...P(-0.3, -10), 1.6], ["servi", ...P(-5.4, -10.4), 1.4], ["cinar", ...P(-3.8, -13), 0.9], ["cam", ...P(11.2, -3.5), 0.7]],
-    yayDar: [-8, 12], bakis: { u: [Math.sin(AZ - 0.1), Math.cos(AZ - 0.1)], e: 0.17, d: 19 }, hedefKay: [n[0] * 4, n[1] * 4], yuru: [...P(-7.6, 14.5), ...P(-6.4, 12.6), ...P(-4.3, 10.9)]
+    yayDar: [-8, 12], bakis: { u: [Math.sin(AZ - 0.1), Math.cos(AZ - 0.1)], e: 0.07, d: 15 }, hedefKay: [n[0] * 4, n[1] * 4], yuru: [...P(-7.6, 14.5), ...P(-6.4, 12.6), ...P(-4.3, 10.9)]
   };
-  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, dik ? { e: 0.17, d: 29.5 } : { e: 0.17, d: 19 }); }; o.bakisSec();
+  o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, dik ? { e: 0.17, d: 29.5 } : { e: 0.07, d: 15 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(-1.5, 18.5, 3), W(-1, 16, 2.4)], bak: W(0, BL, 2.5), ad: "Veli Baba Türbesi", yazi: "Türbe, Velibaba Merkez Camii’nin yanındadır. Bugünkü yapı taş kaplıdır; geniş saçaklı kiremit çatısı ve iki ayrı kapısı vardır." },
     { yol: [W(-2.4, 12.6, 2.2), W(-1.9, 12, 1.9)], bak: W(-1.9, 8, 1.1), ad: "Kaya ve su", yazi: "İki merdivenin arasındaki kayalıktan küçük bir havuza su iner. Önünü kayrak taşından alçak bir duvar çevirir." },

@@ -34,7 +34,7 @@ export function bacimSultan(S) {
   o.insan = () => [];
   const ye = (p, h = 1.65) => [p[0], p[1], S.h(p[0], p[1]) + h]; // göz yerden
   o.ziyaret = () => [
-    { yol: [ye(V(5, 24, 0)), ye(V(4, 21, 0))], bak: V(-0.4, -3, 4.6), ad: "Bacım Sultan Türbesi", yazi: "Uzun moloz taş yapının kiremit çatısından üç çok köşeli kasnak yükselir; hepsi ak sıvalı, sivri külahlıdır. Kaynağa göre Bacım Sultan, Tapduk Emre'nin kızıdır. Fotoğraf yalnız bu uzun yüzü gösterir; öteki yüzler yaklaşık çizildi." },
+    { yol: [ye(V(5, 17, 0)), ye(V(4, 14, 0))], bak: V(-0.4, -3, 4.6), ad: "Bacım Sultan Türbesi", yazi: "Uzun moloz taş yapının kiremit çatısından üç çok köşeli kasnak yükselir; hepsi ak sıvalı, sivri külahlıdır. Kaynağa göre Bacım Sultan, Tapduk Emre'nin kızıdır. Fotoğraf yalnız bu uzun yüzü gösterir; öteki yüzler yaklaşık çizildi." },
     { yol: [V(2.6, 9.5, 1.7), V(1.6, 8, 1.7)], bak: V(0.2, -2, 5.6), ad: "Üç külah", yazi: "Ortadaki kasnak geniş ve yüksek, iki yandakiler küçük ve basıktır. Kaynağa göre tek çatı altındaki üç odada on kabir bulunur; bu üç külah da o üç odayı düşündürür." },
     { yol: [V(6.4, 5.4, 1.6), V(5.6, 3.6, 1.6)], bak: V(3.2, 0, 1.7), ad: "Moloz duvar", yazi: "Duvar kahverengi, sarı ve koyu kırmızı taşlarla örülmüş, üstüne ak sıvalı bir kuşak çekilmiştir. Bu yüzde kapı görünmez. İçerisinin fotoğrafı olmadığı için iç mekân çizilmedi. Bir Fâtiha okunur." }
   ];

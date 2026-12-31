@@ -30,7 +30,7 @@ const malzeme = (cep) => bcMalzeme("gn", cep, 1344, { mermer: { koyu: 0.2 }, ek:
   gnHal: kabartmaM(kabT(128, 128, (x) => { x.lineWidth = 17; for (let i = -3; i < 7; i++) { x.beginPath(); x.moveTo(i * 32, 132); x.lineTo(i * 32 + 60, -4); x.stroke(); } }, 7, 3, 0.7), cep, { roughness: 0.95 }),
   gnZem: P(plakaT(1347, [[142, 136, 126], [130, 124, 114], [152, 146, 136], [122, 117, 108]], { m: 1.6, sira: 0.1, en: [0.09, 0.17], derz: "#6a6456", oyn: 0.12 }), [1.6, 1.6], 0.5, 1.2), gnYol: P(plakaT(1348, [[176, 168, 156], [166, 158, 146], [184, 177, 166]], { m: 3.2, sira: 0.4, en: [0.4, 0.9], derz: "#8a8274", oyn: 0.06 }), [3.2, 3.2], 0.35, 0.7),
   gnKapi: Mt({ roughness: 0.55, metalness: 0.15 }), gnMet: Mt({ roughness: 0.5, metalness: 0.4 }), gnYap: Mt({ roughness: 0.9, side: 2 }) }; } });
-const SRI = T_(["#a5844f", "#9e7d4a", "#97764a", "#a37b45", "#927750", "#9c8255"]), KH = T_(["#8f785a", "#877052", "#967e5e"]), GR = T_(["#9a9081", "#a59b8b", "#8f8575"]), AK = T_(["#d2c7b6", "#c6bbaa", "#dad0c0"]), KUL = T_(["#a08a64", "#957f5c", "#aa946d", "#8b7757", "#9c8a6c"]), OT = T_(["#5f7440", "#6e8349", "#52663a", "#7f8c55"]);
+const SRI = T_(["#9e855d", "#977e58", "#907756", "#9b7d54", "#8c785b", "#968361"]), KH = T_(["#8f785a", "#877052", "#967e5e"]), GR = T_(["#9a9081", "#a59b8b", "#8f8575"]), AK = T_(["#d2c7b6", "#c6bbaa", "#dad0c0"]), KUL = T_(["#a08a64", "#957f5c", "#aa946d", "#8b7757", "#9c8a6c"]), OT = T_(["#5f7440", "#6e8349", "#52663a", "#7f8c55"]);
 
 export function gundogduKumbeti(S) {
   const X = eksen(S, [0, 0], 90, [0, 0], 0.1), { P, ab, W: V, g, hat } = X, cep = !!S.cep, RA = 11;

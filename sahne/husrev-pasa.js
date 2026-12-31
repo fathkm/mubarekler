@@ -22,7 +22,7 @@ export function husrevPasa(S) {
     yer: (x, y, h) => { if (icinde(hz, x, y)) return Z; const d = duvarUz(x, y), k = (y > C[1] + 9 && x < 4) ? 0.1 : 0.25; return d < 0.3 ? Z : Z - k + (h - Z + k) * yum(6, 24, d); },
     sil: (b) => Math.hypot(b.m[0] + 9.3, b.m[1] - 0.8) < 3.5 || uzak(...b.m) < AP, dolu: [D, Q(ev)], serbest: (x, y) => { const m = uzak(x, y); if (m < AP + 0.55) return false; if (icinde(Q(ev), x, y)) return false; return undefined; },
     alan: [["toprak", hz], ["toprak", Q([[-7, 11.4], [-1.9, 14.0], [2.2, 9.2], [6.4, 13.6], [1.6, 20.6], [0.4, 27], [-9.4, 26], [-13, 17]])]], agac: [["cinar", ...T([-3.2, 18.6]), 0.86], ["cinar", ...T([3.4, 14.4]), 0.8], ["cinar", ...T([-8.2, 17.2]), 0.9], ["cinar", ...T([-6.6, 7.4]), 0.55], ["cinar", ...T([-4.6, 9.3]), 0.5], ["cinar", ...T([8.2, -7.2]), 0.5]],
-    yayDar: [-2, 2], bakis: { u: [0.533, 0.846], e: 0.055, d: 25 }, yuru: [...T([12.8, 9.6]), ...T([3.3, 9.6])], icMalzeme: () => hpMalzeme(S.cep)
+    yayDar: [-2, 2], bakis: { u: [0.533, 0.846], e: 0.06, d: 20.5 }, yuru: [...T([12.8, 9.6]), ...T([3.3, 9.6])], icMalzeme: () => hpMalzeme(S.cep)
   };
   o.ziyaret = () => [
     { yol: [D3(24.5, 18.6, 3.4), D3(19, 14.6, 2.2), D3(15.4, 11.6, 1.5)], bak: D3(0, 0, 7.4), ad: "Hüsrev Paşa Türbesi", yazi: "Kanûnî devrinin vezirlerinden Deli Hüsrev Paşa burada yatar. Mimar Sinan'ın eseri olan türbenin kitabesi h. 952, yani 1545 yılını verir. Sekizgen yapı küfeki taşındandır." },

@@ -14,7 +14,7 @@ const AZ = 241, C0 = [0.85, 0.81], A0 = -0.325, A1 = 1.11, L = 2.25, HK = 0.64, 
 export function mahirIz(S) {
   const X = eksen(S, C0, AZ, [9, 18], 0.05), { ab, W, P, g } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    merkez: P(MO, -0.7), yari: 2.6, tepe: 1.25, vakit: "ogle", icKat: g, icMalzeme: () => miMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.22, e: 0.13, d: 4.4, dik: { s: -0.2, e: 0.14, d: 5.4 } }, yayDar: [-6, 3],
+    merkez: P(MO, -0.7), yari: 2.6, tepe: 1.25, vakit: "ogle", icKat: g, icMalzeme: () => miMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.14, e: 0.11, d: 3.5, dik: { s: -0.2, e: 0.14, d: 5.4 } }, yayDar: [-6, 3],
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > -0.45 && a < 1.25 && b > -2.4 && b < 0.25 ? false : undefined; },
     dolu: [X.pol([[-0.45, -2.4], [1.25, -2.4], [1.25, 0.25], [-0.45, 0.25]]), X.pol([[-3.4, -5.4], [0.15, -5.4], [0.15, -3], [-3.4, -3]])], sil: () => false, alan: [], agac: [["servi", ...P(-1.9, -11.5), 1.1], ["servi", ...P(3.4, -12), 1.15], ["cinar", ...P(-6, -9), 0.8], ["cinar", ...P(6.5, -7), 0.8]], yuru: [...P(-1, 3), ...P(-1.4, -1.5)]
   });
@@ -37,8 +37,8 @@ export function mahirIz(S) {
     const w = 0.2155, h0 = HK, H = 0.56, V = [[-w, h0], [w, h0], [w - 0.002, h0 + 0.455], [w - 0.008, h0 + 0.468], [0, h0 + H], [-w + 0.004, h0 + 0.448], [-w, h0 + 0.44]]; tasL(MO, -0.045, V, 0.075, "miYazi", R.yuz, (u, h) => [(u + w) / (2 * w), (h - h0) / H], "miGri", R.tas);
     // Önde yerde duran küçük beton parça, çakıl ve kuru yaprak
     { const N = (u, h, d) => W(0.62 + u, 0.42 + (d || 0) + u * 0.1, h); kutu("miBeton", N, 0, -0.02, 0.27, 0.13, -0.16, 0, R.kaide); }
-    for (let i = 0; i < (cep ? 120 : 520); i++) { const a = -2.6 + r() * 5.2, b = 0.2 + r() ** 1.2 * 3.2, q = 0.012 + r() * 0.03; if (a > -0.45 && a < 1.25 && b < 0.25) continue; S.torna("miGri", P(a, b), [[q, g - 0.01], [q * 0.9, g + q * 0.35], [q * 0.4, g + q * 0.55], [0.001, g + q * 0.6]], 5, sec(R.cakil), 1, 1); } yaprakla(S, "miOt", (q) => { const a = -2.4 + q() * 5, b = 0.25 + q() * 3; return [W(a, b, 0.012 + q() * 0.02), [q() - 0.5, q() - 0.5]]; }, 900, r, R.kuru, 0.022, true);
-    ag(Y("Yer"), (i, j) => { const a = -2.9 + (i / 12) * 6.6, b = 3.6 - (j / 14) * 7.2; return W(a, b, 0.012 + 0.012 * Math.sin(i * 2.1 + j * 1.3)); }, 12, 14, (i, j) => kar(R.toprak, 0.88 + ((i * 7 + j * 5) % 6) * 0.05), (i, j) => [i * 0.5, j * 0.5]); otlar(S, o, "mi", cep ? 300 : 1300, (q) => { const a = -2.8 + q() * 6.2, b = -3.2 + q() * 6.6; return a > -0.4 && a < 1.2 && b > -2.4 && b < 0.2 ? null : [a, b, 0.01]; }, R.ot, { boy: [0.02, 0.1] });
+    for (let i = 0; i < (cep ? 120 : 520); i++) { const a = -2.6 + r() * 5.2, b = 0.2 + r() ** 1.2 * 3.2, q = 0.012 + r() * 0.03; if (a > -0.45 && a < 1.25 && b < 0.25) continue; S.torna("miGri", P(a, b), [[q, g - 0.01], [q * 0.9, g + q * 0.35], [q * 0.4, g + q * 0.55], [0.001, g + q * 0.6]], 5, sec(R.cakil), 1, 1); } yaprakla(S, "miOt", (q) => { const a = -2.4 + q() * 5, b = 0.25 + q() * 3; return [W(a, b, 0.012 + q() * 0.02), [q() - 0.5, q() - 0.5]]; }, 3600, r, R.kuru, 0.026, true);
+    ag(Y("Yer"), (i, j) => { const a = -2.9 + (i / 12) * 6.6, b = 3.6 - (j / 14) * 7.2; return W(a, b, 0.012 + 0.012 * Math.sin(i * 2.1 + j * 1.3)); }, 12, 14, (i, j) => kar(R.toprak, 0.62 + ((i * 7 + j * 5) % 6) * 0.05), (i, j) => [i * 0.5, j * 0.5]); otlar(S, o, "mi", cep ? 300 : 1300, (q) => { const a = -2.8 + q() * 6.2, b = -3.2 + q() * 6.6; return a > -0.4 && a < 1.2 && b > -2.4 && b < 0.2 ? null : [a, b, 0.01]; }, R.ot, { boy: [0.02, 0.1] });
   }
   // Sağda komşu yerin paslı demir parmaklığı: baklavalı ince lamalar, kıvrık uçlu bilezikler, spiral başlı kuşak
   function parmaklik() {

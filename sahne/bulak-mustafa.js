@@ -22,7 +22,7 @@ export function bulakMustafa(S) {
   const kot = (a, b) => (b > DV - 0.4 ? SK : CK);
   const kos = (q) => Array.from({ length: 8 }, (_, i) => { const f = ((i - 0.5) * PI) / 4, k = q / Math.cos(PI / 8); return [k * Math.sin(f), k * Math.cos(f)]; });
   const o = sahneO(S, X, {
-    yari: 6, tepe: 6.2, vakit: "ogle", icMalzeme: () => bmMalzeme(S.cep), icKat: g + HD, merkez: X.C, hedefKay: [X.n[0] * 1.6, X.n[1] * 1.6], bakisAyar: { u: -0.16, e: 0.09, d: 12.6, dik: { s: -0.1, e: 0.07, d: 14 } }, yayDar: [-4, 8], yama: { m: P(0, 0), y: 14 },
+    yari: 6, tepe: 6.2, vakit: "ogle", icMalzeme: () => bmMalzeme(S.cep), icKat: g + HD, merkez: X.C, hedefKay: [X.n[0] * 1.6, X.n[1] * 1.6], bakisAyar: { u: -0.16, e: 0.09, d: 10.4, dik: { s: -0.1, e: 0.07, d: 14 } }, yayDar: [-4, 8], yama: { m: P(0, 0), y: 14 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 9), Math.max(0, -6 - b, b - 14)), z = g + kot(a, b) - 0.14; return z + (h - z) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < 9 && b < DV + 0.35 && b > -8) return false; if (Math.abs(a) < 9 && b < 14) return true; return undefined; },
     dolu: [pol(kos(A + 0.2)), Q(-9, 9, DV - 0.5, DV + 0.12), Q(-2.8, -2.2, 2, DV)], sil: (b) => { const [a, c] = ab(...b.m); return Math.abs(a) < 9 && c > -7 && c < 18; }, alan: [["tasZ", Q(-9, 9, DV, 14)]], agac: [], yuru: [...P(-3.4, 8.6), ...P(-0.6, 6.4)]
@@ -44,7 +44,7 @@ export function bulakMustafa(S) {
     pano(ta, M, D4(-G, G, HQ, 3.48), 0, c(), undefined, [[[-0.761, HQ + 0.001], [0.761, HQ + 0.001], ...BOS]]);
     for (const h of siraH.slice(4, 13)) { const w = YAY.reduce((m, [a, b], j) => (j && YAY[j - 1][1] <= h && b >= h ? Math.max(a, YAY[j - 1][0]) : m), 0.0), q = h > 3.3 ? 0 : w; for (const s of [-1, 1]) pano("bmDuzT", M, D4(Math.min(s * q, s * G), Math.max(s * q, s * G), h - 0.0015, h + 0.0015), 0.0006, kar(R.derz, 1.15)); }
     // Kemerin kalınlığı ve iç yüzü; konsolların dilimleri
-    yanlar(ta, M, KEM, -KAL, 0, kar(R.tas[1], 0.86)); { const ic = R.ic, B = (u, h, d) => M(u, h, d); const zi = Z - KAL * Math.tan(PI / 8); pano(ta, B, D4(-zi, zi, HD - 0.1, 3.84), -KAL, sec(ic), undefined, [BOS]); } for (const s of [-1, 1]) for (const [h, x] of [[0.79, 0.76], [0.9, 0.742], [0.99, 0.715], [1.1, 0.692]]) for (let j = 0; j < 4; j++) { const d = -0.06 - j * 0.11; kutu(ta, M, s * (x - 0.012), h - 0.035, 0.026, 0.045, d - 0.042, d + 0.042, kar(R.tas[2], 0.88), 0.6); }
+    yanlar(ta, M, KEM, -KAL, 0, kar(R.tas[1], 0.86)); { const ic = R.ic, B = (u, h, d) => M(u, h, d); const zi = Z - KAL * Math.tan(PI / 8); pano(ta, B, D4(-zi, zi, HD - 0.1, 3.84), -KAL, sec(ic), undefined, [BOS]); }
     // Dış çerçeve (iki kademeli) ve ince oyuk iç çerçeve
     const cer = (x, h, L, ton) => { const ks = L; for (let j = 1; j < ks.length; j++) { const [a, da] = ks[j - 1], [b, db, t] = ks[j], q = kar(ton, t), y = Y(ta), k = (e) => [[-x + e, CK], [-x + e, h - e], [x - e, h - e], [x - e, CK]], A1 = k(a), B1 = k(b); for (let m = 0; m < 3; m++) { const l = Math.hypot(A1[m + 1][0] - A1[m][0], A1[m + 1][1] - A1[m][1]) / 4; y.dort(M(...A1[m], da), M(...A1[m + 1], da), M(...B1[m + 1], db), M(...B1[m], db), [0, a, l, a, l, b, 0, b], q); } } };
     cer(1.055, 3.755, [[0, 0.001], [0.004, 0.022, 0.7], [0.03, 0.024, 1.04], [0.04, 0.012, 0.6], [0.062, 0.014, 1.02], [0.072, 0.002, 0.62]], R.silme); cer(G + 0.004, 3.486, [[0, 0.0012], [0.008, 0.0012, 0.42], [0.014, 0.002, 1.1]], R.silme);

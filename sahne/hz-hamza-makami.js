@@ -17,7 +17,7 @@ export function hzHamzaMakami(S) {
   const uz = (a, b) => Math.hypot(Math.max(-5 - a, a - 9.5, 0), Math.max(-7 - b, b - 4.6, 0)), eg = (a, b) => 0.016 * a - 0.03 * Math.max(0, -b - 1) * (a < 0 ? 1 : 0.2), Zd = (a, b) => { const q = yum(uz(a, b) / 5), y = eg(a, b); return y + (S.ham(...P(a, b)) - g + 0.05 - y) * q; };
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), q = uz(a, b); return q > 5 ? ham(x, y, h) : g + Zd(a, b) - 0.35 * yum((5 - q) / 2); };
   const o = sahneO(S, X, {
-    merkez: P(1.9, -2.3), yari: 5, tepe: 5.4, vakit: "ogle", icKat: g + F0, icMalzeme: () => hmMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.42, e: 0.05, d: 8.2, dik: { s: -0.42, e: 0.05, d: 8.4 } }, yayDar: [-8, 8], alttan: 1,
+    merkez: P(1.9, -2.3), yari: 5, tepe: 5.4, vakit: "ogle", icKat: g + F0, icMalzeme: () => hmMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.42, e: 0.05, d: 11.2, dik: { s: -0.42, e: 0.05, d: 8.4 } }, yayDar: [-8, 8], alttan: 1,
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > 0.05 && a < A - T - 0.3 && b < -T - 0.3 && b > -B + T + 0.3) return !(a > 2.9 && b < -2.1) && !(b > -1.15 && a > 0.9); if (a > -1.4 && a <= 0.3 && b < -1.6 && b > -2.3) return true; if (a > -2 && a < A + 0.3 && b > -B - 0.4 && b < 0.3) return a < -0.35 && a > -1.3 && b < -1 ? true : false; return b > -7 && b < 4.8 && a > -6 && a < 9.5 ? true : undefined; },
     dolu: [X.pol([[0, -B], [A, -B], [A, 0], [0, 0]])], sil: (k) => { const [a, b] = ab(...k.m); return a > -4.5 && a < 9 && b > -6.5 && b < 5; }, alan: [], agac: [], yuru: [...P(-3.4, 2.2), ...P(-1.2, 3.2)]
   });

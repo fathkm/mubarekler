@@ -14,6 +14,7 @@ export function hamdullah(S) {
   Object.assign(o, { merkez: M, icMerkez: P(-2.4, -6), yari: 7, on: [P(-1, 0)[0] - P(0, 0)[0], P(-1, 0)[1] - P(0, 0)[1]], yuru: [...P(-6, 1.5), ...P(-5.7, -5.4)], icMalzeme: () => { const q = hmMalzeme(S.cep); q.ebMermerKapi ||= q.ebMermer; return q; }, icCanli: (K, sahne) => hmCanli(o, S, K, sahne) });
   Object.defineProperty(o, "icKat", { get: () => o.g + HF });
   // Batıdan, kapının açıldığı yandan bakış
+  o.agac = o.agac.map(([t, x, y, s]) => (Math.hypot(x - P(-12.6, -3.5)[0], y - P(-12.6, -3.5)[1]) < 0.1 ? [t, ...P(-13.4, 2.6), s] : [t, x, y, s]));
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, a = -1, b = dik ? 0.72 : 0.42, l = Math.hypot(a, b), s = P(a / l, b / l), z = P(0, 0); o.bakis = { u: [s[0] - z[0], s[1] - z[1]], e: dik ? 0.2 : 0.24, d: dik ? 14.5 : 11 }; }; o.bakisSec(); o.yayDar = [-8, 0];
   o.serbest = (x, y) => { const [a, b] = ab(x, y); if (a > -3.45 && a < -2.42 - (-8.9 - b) * 0.3 && b > -9.3 && b < -3.6 && !(a < -1.35 && b > -5.8 && b < -4.15)) return true; if (Math.abs(b - KB) < 0.35 && a > HA - 1 && a < -3.3) return true; return eskiSer(x, y); };
   o.ziyaret = () => [

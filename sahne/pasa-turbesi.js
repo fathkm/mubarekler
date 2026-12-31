@@ -15,8 +15,8 @@ import { orgu, dik } from "./surici-orgu.js";
 import { arac, u4 } from "./bulut-a-ege.js";
 
 const R = {
-  bad: T_(["#d6d3cb", "#cdcac1", "#deDBd3", "#c6c2b8"]), har: renk("#e4e1d9"), duz: renk("#dcd8ce"), kul: T_(["#c2ad9b", "#b5a191", "#cbb8a6", "#ad9a8b", "#c4b09e"]), kulH: renk("#a08d7b"), yes: renk("#156744"), yesK: renk("#0f4c32"), ic: renk("#141312"), alem: renk("#d9d2c6"),
-  dos: T_(["#cbb49a", "#c0a98f", "#d3bea6"]), dosK: renk("#a08a72"), top: renk("#a67d55"), ot: T_(["#c2a467", "#b0905a", "#cdb47a", "#9c8f55"]), yap: T_(["#b58a5a", "#9a6b45", "#c9a877", "#86583b"]), cic: T_(["#e0562c", "#e8893a"]), tas: T_(["#a9a196", "#989085"])
+  bad: T_(["#d6d3cb", "#cdcac1", "#deDBd3", "#c6c2b8"]), har: renk("#e4e1d9"), duz: renk("#dcd8ce"), kul: T_(["#cbc2bb", "#bdb5af", "#d6cec7", "#b5ada8", "#cdc6bf"]), kulH: renk("#a69e97"), yes: renk("#156744"), yesK: renk("#0f4c32"), ic: renk("#141312"), alem: renk("#d9d2c6"),
+  dos: T_(["#cbb49a", "#c0a98f", "#d3bea6"]), dosK: renk("#a08a72"), top: renk("#9a7d61"), ot: T_(["#c2a467", "#b0905a", "#cdb47a", "#9c8f55"]), yap: T_(["#b58a5a", "#9a6b45", "#c9a877", "#86583b"]), cic: T_(["#e0562c", "#e8893a"]), tas: T_(["#a9a196", "#989085"])
 };
 const W0 = -3.3, W1 = 3.5, D = 2.82, CX = 0.1, HE = 5.24, HA = 8.98, KX = 0.17, A0 = -10, A1 = 10, B0 = -8, B1 = 14, ZT = -0.04;
 

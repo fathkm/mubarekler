@@ -7,7 +7,7 @@ import { renk } from "./yapi.js";
 import { kufekiT, kufekiM, mermerM, dalli, levhaYer, yerM } from "./pasa-ortak.js";
 
 export const R = {
-  tas: T_(["#c1ac90", "#bda88c", "#c5b197", "#b9a489", "#c0ab8f", "#c3ae90", "#bba68a", "#c7b499"]), alt: T_(["#b6a288", "#b09c82", "#bba78e", "#ac987f", "#b4a086", "#bea98d"]), harc: renk("#ab9880"), silme: renk("#b0a088"), sove: renk("#c9bda9"), alin: renk("#d6ccba"), petek: renk("#ebe7dd"), mer: T_(["#c6b8a2", "#bdae97", "#cdc0ab"]),
+  tas: T_(["#b7ac9a", "#b2a795", "#bcb1a0", "#aea392", "#b6ab99", "#b9ad9a", "#b0a593", "#beb4a4"]), alt: T_(["#aca08f", "#a69a89", "#b1a594", "#a29685", "#aa9e8d", "#b3a794"]), harc: renk("#ab9880"), silme: renk("#b0a088"), sove: renk("#c9bda9"), alin: renk("#d6ccba"), petek: renk("#ebe7dd"), mer: T_(["#c6b8a2", "#bdae97", "#cdc0ab"]),
   kursun: renk("#7d848a"), kursunK: renk("#4a4a47"), demir: renk("#1e1c1a"), dograma: renk("#3a2f28"), yesil: renk("#10291f"), yesilA: renk("#183a2d"), altin: renk("#b79a55"), tugla: renk("#a0563f"), yer: renk("#dcdccf"), kald: renk("#c9c6b6"), bordur: T_(["#8b8a83", "#7f7e78", "#96958d"]), ot: T_(["#5f7a35", "#6f8a40", "#4d662c", "#8a8f4a"]), baba: renk("#b9b7b0")
 };
 // Fotoğrafta okunan sokak levhası

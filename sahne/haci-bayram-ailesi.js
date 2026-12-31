@@ -22,7 +22,7 @@ export function haciBayramAilesi(S) {
     { yol: [V(9, 17, 2.4), V(5, 13, 2)], bak: V(0, 4, 3.6), ad: "Hacı Bayram Türbesi", yazi: "Kaynağa göre Hacı Bayrâm-ı Velî'nin torunları, caminin mihrap duvarına bitişik bu kare planlı ve kubbeli türbede yatar. Yapı 1429-1430 tarihlidir." },
     { yol: [D(-2.6, 2.4, 1.7), D(0.4, KAPI, 1.65), I(0.55, 1.6, 1.66), I(1.05, 1.25, 1.7)], bak: I(4.4, 4.9, 1.2), ad: "Türbenin içi", yazi: "Kaynağa göre içeride Hacı Bayrâm-ı Velî'nin sandukasından başka dokuz sanduka vardır. Kaydın fotoğrafları yalnız dışarıyı gösterir; iç mekân sitedeki Hacı Bayram modelinden alındı ve burada altı sanduka çizilidir." },
     { yol: [I(0.95, 3, 1.7), I(1.35, 1.3, 1.7), I(5.6, 1.35, 1.75)], bak: I(5.4, 5, 0.9), ad: "Aile kabirleri", yazi: "Kaynağa göre oğulları Ethem Baba ile Şeyh Ahmed Baba'nın sandukaları da buradadır. Hangi sandukanın kime ait olduğu kaynakta yazmadığı için ayrıca belirtilmedi. Burada bir Fâtiha okunur." },
-    { yol: [I(1.3, 1.5, 1.68), I(0.45, 1.72, 1.66), D(-1.3, KAPI, 1.7), D(-3.2, -1.2, 1.8), V(17, 10, 2.2), V(21, 8, 2.4)], bak: V(4, -6, 6), ad: "Cami, minare ve tapınak", yazi: "Türbenin arkasında iki şerefeli tuğla minare ve Augustus Tapınağı'nın duvarları yükselir. Öndeki küçük sekizgen yapı Osman Fazıl Paşa Türbesi'dir." }
+    { yol: [I(1.3, 1.5, 1.68), I(0.45, 1.72, 1.66), D(-1.3, KAPI, 1.7), D(-3.2, -1.2, 1.8), V(20, 6, 1.2), V(17.3, -9.3, -0.4)], bak: V(4, -6, 9), ad: "Cami, minare ve tapınak", yazi: "Türbenin arkasında iki şerefeli tuğla minare ve Augustus Tapınağı'nın duvarları yükselir. Öndeki küçük sekizgen yapı Osman Fazıl Paşa Türbesi'dir." }
   ];
   o.insan = () => []; o.yap = () => { ayikla(S, o, (x, y) => !acik(x + kx, y + ky)); of.yap(); };
   return o;

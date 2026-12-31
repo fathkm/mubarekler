@@ -26,12 +26,12 @@ const malzeme = (cep) => bcMalzeme("bs", cep, 1277, { mermer: {}, ek: (Y) => { c
   bsDuz: P(tasT(1278, 0), [1.3, 1.3], 0.35, 0.8), bsOyuk: P(tasT(1279, 1), [1, 1], 0.7, 1.7), bsBet: P(tasT(1280, 0), [1.7, 1.7], 0.4, 0.8), bsTug: P(tuglaT(1281, 18, 5, "#b9a293", 1), [1, 1], 0.5, 1.4), bsKul: P(tuglaT(1282, 40, 11, "#80604f", 6), [1, 1], 0.6, 1.6),
   bsNok: kabartmaM(kabT(256, 128, (x) => { x.beginPath(); x.rect(0, 0, 256, 128); x.rect(0, 16, 256, 7); x.rect(0, 105, 256, 7); for (const X of [36, 164]) { x.moveTo(X + 17, 64); x.arc(X, 64, 17, 0, 7); x.moveTo(X + 34, 48); x.lineTo(X + 94, 48); x.lineTo(X + 64, 84); x.closePath(); } x.fill("evenodd"); }, 8, 3, 0.95), cep, { roughness: 0.95 }),
   bsYap: Mt({ roughness: 0.9, side: 2 }), bsKapi: Mt({ roughness: 0.6 }), bsIc: P(tasT(1283, 1), [1.4, 1.4], 0.8, 2, { side: 2 }) }; } });
-const TS = T_(["#957a65", "#8f7560", "#9b806a", "#8b715d", "#9f866f", "#937862"]), GR = T_(["#bdb09f", "#b2a595", "#c2b5a3", "#ab9e8e"]), KD = T_(["#a39a92", "#9a918a", "#aca39a", "#8f8680"]), KY = T_(["#6f5a50", "#7b665a"]), OT = T_(["#66913a", "#75a044", "#578032", "#86ad50"]), SA = T_(["#ffe60a", "#f2d800", "#ffef2a", "#e0cc10"]);
+const TS = T_(["#b9a18f", "#b19a88", "#c1a896", "#ac9583", "#c6b09c", "#b69e8b"]), GR = T_(["#bdb09f", "#b2a595", "#c2b5a3", "#ab9e8e"]), KD = T_(["#a39a92", "#9a918a", "#aca39a", "#8f8680"]), KY = T_(["#6f5a50", "#7b665a"]), OT = T_(["#66913a", "#75a044", "#578032", "#86ad50"]), SA = T_(["#ffe60a", "#f2d800", "#ffef2a", "#e0cc10"]);
 
 export function bekarSultan(S) {
   const X = eksen(S, [0, 0], 295, [0, 0], 1.3), { P, ab, W: V, g, hat } = X, cep = !!S.cep, RA = 10;
   const o = sahneO(S, X, {
-    yari: 5, tepe: 17.4, vakit: "aksam", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: -0.3, e: 0.02, d: 31, dik: { s: -0.3, e: 0.02, d: 35 } }, yayDar: [-8, 6], yama: { m: P(0, 0), y: 16 },
+    yari: 5, tepe: 17.4, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: -0.3, e: 0.02, d: 31, dik: { s: -0.3, e: 0.02, d: 35 } }, yayDar: [-8, 6], yama: { m: P(0, 0), y: 16 },
     yer: (x, y, h) => { const q = Math.hypot(...ab(x, y)), t = Math.max(0, Math.min(1, (q - RA) / 7)); return lr(g + HZ - 0.03, h, t * t * (3 - 2 * t)); },
     serbest: (x, y) => { const [a, b] = ab(x, y), R = Math.max(Math.abs(a), Math.abs(b), (Math.abs(a) + Math.abs(b)) * 0.7071); if (R < 3.35 || (Math.abs(a - DO) < 0.36 && b > 0 && b < 6.6)) return true; if (Math.abs(a) < 4.3 && b > -4.5 && b < 4.6) return false; return undefined; },
     dolu: [Array.from({ length: 8 }, (_, k) => { const f = (k + 0.5) * PI / 4, q = A / Math.cos(PI / 8); return P(q * Math.sin(f), q * Math.cos(f)); }).reverse()], sil: (z) => Math.hypot(...(z.m || [99, 99])) < 7, alan: [], agac: [], yuru: [...P(6, 9), ...P(-6, 9)]

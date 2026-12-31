@@ -36,7 +36,7 @@ export function asikPasa(S) {
     { yol: [W(KU + 0.05, 1.7, 1.25)], bak: W(KU, -0.2, 0.95), ad: "Huzurda", yazi: "Fotoğrafta kapı kapalıdır ve içerinin fotoğrafı bulunamadı; bu yüzden ziyaret kapının önünde biter. Yazılı tarife göre kapı dar bir girişe açılır, mezar odasına oradan ikinci bir kapıyla geçilir. Burada durup sessizce Fâtiha okunur." },
     { yol: [Yy(-0.4, 5.4), Yy(1.5, 2.15, 1.65)], bak: W(RU, -0.1, 1.9), ad: "Mezar odasının penceresi", yazi: "Yeşil demirli pencere mezar odasına bakar. Sanduka odanın ortasında değil, giriş tarafındaki duvarın yanındadır. Üstteki üç satırlık kitâbenin yazısı fotoğraftan doğrulanamadığı için yeri boş bırakıldı." }
   ];
-  o.insan = () => [[...P(KU + 2.2, 7.4), S.h(...P(KU + 2.2, 7.4)), P(KU, 0), "dua", "amca"], [...P(KU - 0.6, 8.6), S.h(...P(KU - 0.6, 8.6)), P(KU, 0), "bagli", "hanim"]];
+  o.insan = () => [[...P(KU + 4.6, 6.2), S.h(...P(KU + 4.6, 6.2)), P(KU, 0), "dua", "amca"], [...P(KU - 3.4, 6.4), S.h(...P(KU - 3.4, 6.4)), P(KU, 0), "bagli", "hanim"]];
   const serp = S.serpistir; S.serpistir = function (b) { const d = serp.call(this, b), y = new Set(o.agac.map((q) => q[1])); for (const t of ["cinar", "servi", "cam"]) d.agac[t] = d.agac[t].filter((q) => { if (y.has(q[0])) return true; const [u, v] = ud(q[0], q[1]); return Math.hypot(u, v + 3) > 15 && !(v > 0 && v < 34 && Math.abs(u) < 11); }); return d; };
   o.yap = () => { duvarlar(); tackapi(); pencere(((M) => (u, h, e = 0) => M(u, h - 0.37, e))(M0(0)), RU); pencere(M0(1), 0); pencere(M0(2), -RU); cati(); kubbe(); cevre(); };
 

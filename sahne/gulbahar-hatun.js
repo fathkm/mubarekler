@@ -25,7 +25,7 @@ export function gulbahar(S) {
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g);
   o.ziyaret = () => [
-    { yol: [W(23, 5, 4.4), W(19.5, 2.4, 2.4)], bak: W(1, 0, 4.9), ad: "Gülbahar Hatun Türbesi", yazi: "Gülbahar Hatun, Fatih Sultan Mehmed'in hanımı ve Sultan II. Bayezid'in annesidir. İlk türbesi 1766 depreminde zarar gördü, 1767-1768'de yeniden yapıldı." },
+    { yol: [W(24, 0.6, 1.8), W(20.6, 0.1, 1.75)], bak: W(1, 0, 4.9), ad: "Gülbahar Hatun Türbesi", yazi: "Gülbahar Hatun, Fatih Sultan Mehmed'in hanımı ve Sultan II. Bayezid'in annesidir. İlk türbesi 1766 depreminde zarar gördü, 1767-1768'de yeniden yapıldı." },
     { yol: [W(17, 0.3, 1.7), W(12.4, 0.2, 1.7)], bak: W(AP, 0, 4.3), ad: "Sade taş gövde", yazi: "Kesme taştan sekiz kenarlı, tek kubbeli bir yapıdır. Altta ve üstte birer sıra pencere vardır. Üst pencereler altıgen gözlü alçı kafeslidir; kemerlerini ince bir silme çevirir." },
     { yol: [W(9.4, 0.2, 1.7), W(7.4, 0, 1.75)], bak: W(AP, 0, 3.1), ad: "Kapı", yazi: "Türbe 1782'deki Cibali yangınında hasar gördü. Sultan I. Abdülhamid onarttı ve kapıya iki satırlık kitabe konuldu. İçerideki levhaya göre kitabede Gülbahar Hatun'un adı ve hicrî 1196 yılı yazar. Kapının üstündeki uzun pano fotoğrafta ağaç dalının arkasında kaldığı için burada boş bırakıldı." },
     { yol: [W(5.8, 0, 1.95), I(3.8, -0.1, 1.6), I(3.35, -0.45, 1.85)], bak: I(-0.6, -0.1, 0.85), ad: "Huzura giriş", yazi: "İçeride dört sanduka vardır. Gülbahar Hatun ile kızı Gevherhan Sultan burada yatar. Öteki iki hanımın kimliği bilinmez." },
@@ -33,7 +33,7 @@ export function gulbahar(S) {
     { yol: [I(-3.0, 0, 1.62), I(-2.75, -1.6, 1.62)], bak: I(3.2, 0.8, 5.0), ad: "Renkli camlar", yazi: "Üst pencereler yeşil, kırmızı ve mavi camlıdır. Çevrelerinde yeşil bir bordür, üstlerinde duvardan duvara geçen hardal rengi kemer çizgileri vardır." },
     { yol: [I(-1.2, -2.95, 1.6), I(1.4, -2.8, 1.55)], bak: I(-0.3, 0.2, 9.3), ad: "Kubbe", yazi: "Kubbenin eteğinde yeşil palmetli bir kuşak, ortasında küçük bir göbek görülür. Bordo cam bilezikli billur avize ortadan sarkar." }
   ];
-  o.insan = () => [[...P(10.8, 0.6), Z, P(4, 0), "dua", "ceketli"], [...P(16.8, 4.6), Z, P(6, 0), "bagli", "hanim", 1], [...P(1.2, 2.95), G, P(-0.2, 0.4), "dua", "hanim"]];
+  o.insan = () => [[...P(9.6, 1.35), Z, P(4, 0), "dua", "ceketli"], [...P(16.8, 4.6), Z, P(6, 0), "bagli", "hanim", 1], [...P(1.2, 2.95), G, P(-0.2, 0.4), "dua", "hanim"]];
   o.yap = () => { cep = !!S.cep; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return !(a > -7 && a < 26 && Math.abs(b) < 9); }); dis(); kapi(); yol(); komsular(); mezarlar(); ic(); };
 
   /* ---- Gövde, saçak, kubbe ---- */

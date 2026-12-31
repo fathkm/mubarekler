@@ -13,7 +13,7 @@ import { emMalzeme } from "./emir-mehmed-doku.js";
 import { arac, u4 } from "./bulut-a-ege.js";
 
 const R = {
-  sari: T_(["#d2c28a", "#d6c892", "#cbba80", "#d9cc9c", "#cdbf8c"]), beyaz: T_(["#e2d9bd", "#dbd1b0"]), koyu: T_(["#8f8478", "#867b70", "#978b7e", "#807670", "#8c7d70"]), kizil: T_(["#c39a7a", "#cfa878"]), derz: renk("#a89c7c"), sove: renk("#8a7f76"), nis: renk("#dacfa8"), kur: renk("#4e5154"), kub: renk("#83888b"), kapi: renk("#2b2f38"), demir: renk("#23282a"), kahve: renk("#c79c7c"), kahveK: renk("#3a2c24"), gri: renk("#c0c2c6"),
+  sari: T_(["#e3d6b0", "#e5dab6", "#dacca4", "#e9dfc0", "#dccfaa"]), beyaz: T_(["#ece5d2", "#e4dcc6"]), koyu: T_(["#8f8478", "#867b70", "#978b7e", "#807670", "#8c7d70"]), kizil: T_(["#b49b88", "#bea78a"]), derz: renk("#a89c7c"), sove: renk("#8a7f76"), nis: renk("#e4dabc"), kur: renk("#4e5154"), kub: renk("#83888b"), kapi: renk("#2b2f38"), demir: renk("#23282a"), kahve: renk("#c79c7c"), kahveK: renk("#3a2c24"), gri: renk("#c0c2c6"),
   duv: T_(["#d3c0a0", "#cab694", "#d9c9ac", "#c6b495"]), har: renk("#85805e"), harA: renk("#4b4a40"), dos: T_(["#a8a498", "#9c988c", "#b1ada1"]), kal: T_(["#98958d", "#8d8a83", "#a29f97"]), kab: renk("#5d5048"), ladin: T_(["#33473a", "#405646", "#2b3d32", "#546b56"]), ot: T_(["#5d7f3a", "#6c8f45", "#4d6d30"])
 };
 const A = 3.35, AC = 5.25, Q0 = 3.05, ZG = -0.65, ZS = -1.28, HC = 4.61, T8 = Math.tan(PI / 8), YZ = 2 * A * T8;
@@ -23,7 +23,7 @@ export function emirMehmed(S) {
   // Avlu: köşeleri pahlı kare; yüz sırası önden başlar, dışarıdan bakınca soldan sağa
   const avlu = (k) => { const q = Q0 + k * 0.41, d = AC + k; return [[-q, d], [q, d], [d, q], [d, -q], [q, -d], [-q, -d], [-d, -q], [-d, q]]; }, icA = (a, b, k = 0) => { const x = Math.abs(a), y = Math.abs(b); return x < AC + k && y < AC + k && x + y < AC + Q0 + 1.41 * k; }, sekiz = (a, b, k) => { const x = Math.abs(a), y = Math.abs(b); return x < A + k && y < A + k && x + y < (A + k) * 1.4142; }, G1 = 8.2, alan = (a, b) => Math.hypot(a, b) < G1, sok = (b) => ZS + 0.085 * (5.8 - b);
   const o = sahneO(S, X, {
-    merkez: P(...CC), yari: 6, tepe: 8.6, alttan: 1, vakit: "ogle", icMalzeme: () => emMalzeme(S.cep), hedefKay: P(0, 0.3).map((v, i) => v - P(...CC)[i]), bakisAyar: { u: -0.24, e: 0.07, d: 11.5, dik: { s: -0.24, e: 0.12, d: 12.5 } }, yayDar: [-3, 3], yama: { m: P(0, 0), y: 24 },
+    merkez: P(...CC), yari: 6, tepe: 8.6, alttan: 1, vakit: "ogle", icMalzeme: () => emMalzeme(S.cep), hedefKay: P(0, 0.3).map((v, i) => v - P(...CC)[i]), bakisAyar: { u: -0.24, e: 0.07, d: 14, dik: { s: -0.24, e: 0.12, d: 12.5 } }, yayDar: [-3, 3], yama: { m: P(0, 0), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(a, b); if (icA(a, b, 0.2)) return g + ZG - 0.3; const z = g + sok(b) - (d < G1 + 0.3 ? 0.12 : 0); return z + (h - z) * yum(G1 + 0.4, G1 + 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (sekiz(a, b, 0.35)) return false; if (icA(a, b, -0.3)) return true; if (icA(a, b, 0.9)) return false; return alan(a, b) ? true : undefined; },
     dolu: [pol(sek(A)), ...[...Array(8)].map((_, i) => { const D = avlu(0.55), I = avlu(-0.1); return pol([D[i], D[(i + 1) % 8], I[(i + 1) % 8], I[i]]); })], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b) < 4.5; }, alan: [["zemin", Array.from({ length: 32 }, (_, i) => P((G1 + 0.2) * Math.sin((i / 32) * 2 * PI), (G1 + 0.2) * Math.cos((i / 32) * 2 * PI)))]], agac: [], yuru: [...P(1, 7.3), ...P(-2, 7.2)]

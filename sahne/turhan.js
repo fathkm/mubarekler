@@ -24,7 +24,7 @@ export function turhan(S, odak) {
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); Object.assign(o, { W, I, Fy, cok, dk }); htCevre.hazirla(S, o); if (S.v?.cesme?.length) { const c = S.v.cesme, L = []; for (let i = 0; i < c.length; i += 2) { const [a, b] = ab(c[i], c[i + 1]); if (!(a > -40 && a < 24 && b > 19 && b < 52)) L.push(c[i], c[i + 1]); } S.v = { ...S.v, cesme: L }; } // meydandaki havuz ayrıca modellenir
   o.ziyaret = () => [
-    { yol: [W(13, 45, 1.7), W(12, 35, 1.7), W(10.4, 25.5, 1.7)], bak: W(0, DU, 7.6), ad: "Hatice Turhan Sultan Türbesi", yazi: "Yeni Cami'yi tamamlatan Hatice Turhan Sultan'ın türbesidir. Bilgi levhasına göre 1663'te Mimar Mustafa Ağa yaptı. Mermer cephede alçı petekli iki sıra pencere görülür." },
+    { yol: [W(27, -12, 1.7), W(24.5, -9.5, 1.7)], bak: W(2, -1, 8), ad: "Hatice Turhan Sultan Türbesi", yazi: "Yeni Cami'yi tamamlatan Hatice Turhan Sultan'ın türbesidir. Bilgi levhasına göre 1663'te Mimar Mustafa Ağa yaptı. Mermer cephede alçı petekli iki sıra pencere görülür." },
     { yol: [W(24.6, -4.8, 1.75), W(21, -4.6, 1.75), W(17.6, -2.6, 1.75)], bak: W(RA, 0.4, 5), ad: "Revak", yazi: "Kapının önünde üç kemerli bir revak vardır. İki mermer sütun kemerleri, demir payandalar da altı yaldızlı geniş saçağı taşır." },
     { yol: [W(15.6, 1.2, 2.1), W(12.2, 1.4, 2.25), W(11.2, 0.9, 2.3)], bak: W(9.6, -6.4, 3.9), ad: "Çiniler ve Allah'ın güzel isimleri", yazi: "Mavi ve turkuaz çinilerin üstündeki kuşakta besmeleden sonra Allah'ın güzel isimleri sıralanır. Yazı sağ duvardan başlar, sol duvarda biter." },
     { yol: [W(14.6, 0, 1.9), W(12.9, 0, 2.2)], bak: W(DU, 0, 3.5), ad: "Kapı", yazi: "Kapının üstünde altın yazıyla şu dua okunur: Rabbimiz, bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru." },
@@ -137,10 +137,10 @@ export function turhan(S, odak) {
 
 // Sultan V. Murad bitişikteki Cedid Havatin Türbesi'ndedir: aynı model, kendi yapısına bakan dış tur. İçinin serbest lisanslı fotoğrafı bulunamadığı için içeri girilmez.
 export const HT_ODAK = {
-  "sultan-v-murad": (P, W) => ({ merkez: P(-19.1, 8.55), yari: 8, tepe: 15, yayDar: [-16, 5], bakis: { u: [-0.5, 0.87], e: 0.42, d: 27 }, yuru: [...P(-7, 38), ...P(-6.6, 16)], ziyaret: () => [
+  "sultan-v-murad": (P, W) => ({ merkez: P(-19.1, 8.55), yari: 8, tepe: 15, yayDar: [-16, 5], bakis: { u: [-0.5, 0.87], e: 0.36, d: 21 }, yuru: [...P(-7, 38), ...P(-6.6, 16)], ziyaret: () => [
     { yol: [W(4, 52, 1.7), W(1, 47, 1.7), W(-0.4, 44.6, 1.7)], bak: W(-18.6, 9, 7), ad: "Cedid Havatin Türbesi", yazi: "Sultan V. Murad burada, annesi Şevkefzâ Sultan'ın yanında yatar. Yapı 19. yüzyılda Hatice Turhan Sultan Türbesi'nin yanına eklendi." },
-    { yol: [W(28, 34, 1.7), W(28.4, 6, 1.7), W(27, -4.8, 1.7), W(21, -4.8, 1.7), W(17.4, 2, 1.7), W(16.6, 16.6, 1.7), W(2, 16.6, 1.7), W(-6.2, 16.5, 1.7)], bak: W(-17.5, 11.6, 5.4), ad: "Kurşun kubbe ve sıvalı duvarlar", yazi: "Büyük kubbeli yapının duvarları açık renk sıvalıdır. Yuvarlak kemerli pencereleri mermer levhalarla çevrili ve demir parmaklıklıdır." },
-    { yol: [W(-5, 16.4, 1.7), W(-1.5, 16.6, 1.7)], bak: W(-9.5, 7, 7.4), ad: "Yan yana üç türbe", yazi: "Solda mermer cepheli Hatice Turhan Sultan Türbesi, arkada kesme taştan Havatin Türbesi vardır. Bilgi levhasına göre üç türbede hanedandan 82 kişi yatar." },
-    { yol: [W(-9, 16.4, 1.7), W(-15.6, 16.7, 1.7)], bak: W(-16.6, 13.6, 3.4), ad: "Pencere önü", yazi: "Cedid Havatin'e bitişikteki Havatin Türbesi'nin içinden geçilir. Bu yüzden ziyaret pencerenin önünde, bir dua ile tamamlanır." }
+    { yol: [W(28, 34, 1.7), W(28.4, 6, 1.7), W(27, -4.8, 1.7), W(21, -4.8, 1.7), W(17.4, 2, 1.7), W(16.6, 16.6, 1.7), W(2, 16.6, 1.7), W(-1.5, 16.7, 1.7)], bak: W(-15, 12.4, 5), ad: "Kurşun kubbe ve sıvalı duvarlar", yazi: "Büyük kubbeli yapının duvarları açık renk sıvalıdır. Yuvarlak kemerli pencereleri mermer levhalarla çevrili ve demir parmaklıklıdır." },
+    { yol: [W(0.5, 16.7, 1.7), W(3.2, 16.8, 1.7)], bak: W(-8, 8, 6.6), ad: "Yan yana üç türbe", yazi: "Solda mermer cepheli Hatice Turhan Sultan Türbesi, arkada kesme taştan Havatin Türbesi vardır. Bilgi levhasına göre üç türbede hanedandan 82 kişi yatar." },
+    { yol: [W(-9, 16.4, 1.7), W(-15.6, 16.7, 1.7)], bak: W(-18.4, 13.6, 3), ad: "Pencere önü", yazi: "Cedid Havatin'e bitişikteki Havatin Türbesi'nin içinden geçilir. Bu yüzden ziyaret pencerenin önünde, bir dua ile tamamlanır." }
   ], insan: () => [[...P(-20.5, 15.2), W(0, 0, 0)[2], P(-20, 10), "dua", "ceketli"], [...P(-22, 15.4), W(0, 0, 0)[2], P(-20, 10), "bagli", "hanim"]] })
 };

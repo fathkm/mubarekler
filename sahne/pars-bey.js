@@ -49,7 +49,7 @@ export function parsBey(S) {
     agac: [["cinar", ...K(3.4, 6.3), 0.55], ["cinar", ...K(-2.6, 6.2), 0.5], ["cinar", ...K(-9.4, 6.3), 0.7], ["servi", ...K(-5.5, -10), 0.95], ["servi", ...K(-1, -13.5), 1.1], ["cinar", ...K(11, -12), 0.8]],
     yama: { m: K(0, 0), y: 13 }, bakis: { u: [Math.cos(203 * D2), Math.sin(203 * D2)], e: 0.1, d: 9.6 }, yuru: [...K(-9, 0), ...K(-5, 0.4)], icMalzeme: malzeme
   };
-  o.insanOto = 0; o.insan = () => [[...K(1.6, -4.5), S.h(...K(1.6, -4.5)), K(0, 0), "dua", "hanim"], [...K(4.6, -2.2), S.h(...K(4.6, -2.2)), K(0, 0), "dua", cep ? "ceketli" : "amca"], [...K(-1.6, 5.4), S.h(...K(-1.6, 5.4)), K(0, 2), "bagli", "genc"]];
+  o.insanOto = 0; o.insan = () => [[...K(1.6, -4.5), S.h(...K(1.6, -4.5)), K(0, 0), "dua", "hanim"], [...K(4.2, -3.6), S.h(...K(4.2, -3.6)), K(0, 0), "dua", cep ? "ceketli" : "amca"], [...K(-1.6, 5.4), S.h(...K(-1.6, 5.4)), K(0, 2), "bagli", "genc"]];
   o.ziyaret = () => [
     { yol: [w(-10.2, -1.6, 2.3), w(-8.8, 0.3, 1.72)], bak: w(0, 0, 2.3), ad: "Pars Bey Türbesi", yazi: "Asıl adı Bedreddin Mahmud'dur, I. Murad'ın yakınlarındandı. Şehreküstü'de bir cami ile tekke yaptırdı. Vefat edince caminin kıble tarafına gömüldü. Oğlu Yakup Bey de burada yatar." },
     { yol: [w(-6, -3.4, 1.72), w(1.2, -4.4, 1.7), w(6, -1.6, 1.72)], bak: w(2.6, 0, 2), ad: "Doğu yüzü ve levha", yazi: "Penceresinin üstündeki levhada şöyle yazar: \"Cami banii vakıf ve hayrat sahibi, Osmanlı Devleti ümerasından Bedreddin Mahmud Pars Bey Türbesi. Ruhuna Fatiha. Vefatı: 1437.\"" },

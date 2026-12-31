@@ -29,7 +29,7 @@ export function ebussuud(S) {
     { yol: [Q(4.4, 1.9, 1.75), Q(4.6, 2.5, 1.75)], bak: Q(-2.2, 1.9, 2.5), ad: "Sıbyan mektebi", yazi: "Kabrin hemen arkasındaki geniş saçaklı yapı, Ebüssuûd Efendi'nin sıbyan mektebidir. Duvarında kesme taş sıralarının arasına tuğla hatıllar girer; 1957'de onarılmıştır." },
     { yol: [Q(4.4, 1.8, 1.8), Q(4.4, -1.2, 1.75), Q(3.2, -1.4, 1.75)], bak: Q(-1.4, -4.6, 1.2), ad: "Aile kabirleri", yazi: "Hazirede aileden başka kişilerin kitabesiz büyük lahitleri ve pek çok Osmanlı mezar taşı vardır. En eski taş hicrî 970 (1562) tarihlidir. Taşların sayısı ve dizilişi burada yaklaşık verilmiştir." }
   ];
-  o.insan = () => [[...P(-0.95, 1.75), Z, P(1.2, 0), "dua", "amca"], [...P(4.3, -1.4), Z, P(1.5, 0), "bagli", "ceketli", 1]];
+  o.insan = () => [[...P(-0.95, 1.75), Z, P(1.2, 0), "dua", "amca"], [...P(3.4, -2.6), Z, P(1.5, 0), "bagli", "ceketli", 1]];
   o.yap = () => { suz(); zemin(); lahit(); levha(); mektep(); hazire(); duvarlar(); bitki(); }; return o;
 
   function suz() {

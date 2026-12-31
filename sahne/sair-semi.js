@@ -18,7 +18,7 @@ const AZ = 8, C0 = [-0.35, -2.4], L = 3.16, A = 1.6, HT = 1.79, KL = 0.32, P = [
 export function sairSemi(S) {
   const X = eksen(S, C0, AZ, [12, 12], 0.12), { P: PP, ab, W, g, Q } = X, cep = !!S.cep, V = (u, d, h) => W(u - L / 2, d + A, h), bt = (u, d) => V(u, d, 0).slice(0, 2), yz = (u) => -0.13 - 0.085 * Math.max(-5, Math.min(7, u)); // sokak sağa doğru alçalır
   const o = sahneO(S, X, {
-    yari: 5, tepe: 2.8, vakit: "ogle", icMalzeme: () => ssMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.n[0] * A, X.n[1] * A], bakisAyar: { u: -0.12, e: 0.12, d: 6.6, dik: { s: -0.1, e: 0.13, d: 9 } }, yayDar: [-8, 8], yama: { m: PP(0, 1), y: 13 },
+    yari: 5, tepe: 2.8, vakit: "ogle", icMalzeme: () => ssMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.n[0] * A, X.n[1] * A], bakisAyar: { u: -0.12, e: 0.1, d: 4.6, dik: { s: -0.1, e: 0.13, d: 9 } }, yayDar: [-8, 8], yama: { m: PP(0, 1), y: 13 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 7), Math.max(0, -5 - b, b - 10.5)), z = g - 0.14 + (b > A - 0.1 ? yz(a + L / 2) + 0.02 : Math.min(-0.1, yz(a + L / 2))); return z + (h - z) * yum(0, 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y), d = b - A; if (d > 0.5 && d < 5.5 && Math.abs(a) < 6) return true; if (d <= 0.5 && d > -6 && Math.abs(a) < 7) return false; return undefined; },
     dolu: [Q(-L / 2, L / 2, -A, A)], sil: () => false, alan: [["tasZ", Q(-7, 8, A + 0.2, A + 11)]], agac: [], yuru: [...bt(-1, 4), ...bt(1.2, 1.4)]

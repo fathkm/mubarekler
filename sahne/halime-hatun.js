@@ -17,7 +17,7 @@ import { hlCevre } from "./halime-hatun-cevre.js";
 const DR = Math.PI / 180, T_ = (L) => L.map((c) => renk(c)), kar = (c, k) => c.map((v) => v * k), kat = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), don = (a, b, t, q) => [a + q * Math.cos(t), b + q * Math.sin(t)];
 export const HL = { C: [-1.5, 1.8], A0: 10 * DR, AP: 3.7, IC: 2.75, KAIDE: 2.3, TER: -0.35, KRIPT: -2.75, KB: 3.76, SU: 1.72 }; // SU: mezar odası kapısının ekseni
 const { C, A0, AP } = HL, T15 = Math.tan(15 * DR), W12 = AP * T15;
-export const TAS = T_(["#c9aa8d", "#c2a184", "#cfb296", "#bd9c7f", "#c7a78a", "#ccad8e", "#c4a588"]), BEYAZ = T_(["#d5c8b7", "#cbbdaa", "#dbd0c1", "#c6b6a2"]), LIKEN = T_(["#b98a6e", "#ae7a60", "#c29a7f", "#a87058"]), GRI = T_(["#a19688", "#aa9f91", "#978c80", "#b0a597"]);
+export const TAS = T_(["#c9aa8d", "#c2a184", "#cfb296", "#bd9c7f", "#c7a78a", "#ccad8e", "#c4a588"]), BEYAZ = T_(["#d5c8b7", "#cbbdaa", "#dbd0c1", "#c6b6a2"]), LIKEN = T_(["#957a69", "#8b6c5d", "#9e8777", "#856456"]), GRI = T_(["#a19688", "#aa9f91", "#978c80", "#b0a597"]);
 
 /* ================= Desenler ================= */
 // Niş çerçevesi: köşeli düğüm zinciri
@@ -82,7 +82,7 @@ export function halimeHatun(S) {
     { yol: [Wz(-3, -12.5, 1.9), Wz(-1, -11.6, 1.8)], bak: WG(0, -3.7, 2.6), ad: "Ustanın adı", yazi: "Güney penceresinin üstünde ustanın adı yazılıdır: Ahlatlı Pehlivan oğlu Esed. Burada da yazının yerine bezeme çizildi." },
     { yol: [Wz(13, 6, 2), Wz(17, 9, 2)], bak: Wz(34, 3, 1.6), ad: "Selçuklu mezarlığı", yazi: "Uzun şâhideler 14. ve 15. yüzyıllarda yontulmuştur. Üzerlerini yıldızlar, geçmeler ve kıvrık dallar kaplar; arkada Artos Dağı yükselir." },
     { yol: [Wz(-10.5, 2.2, 1.9), Wz(-10.2, 1.0, 1.8)], bak: WG(-3.7, 0.2, 1.6), ad: "Doğu penceresi", yazi: "Kapının ve üç pencerenin üstü mukarnaslıdır. Pencerelerin arasındaki sekiz yüzde, uçları yelpazeli birer dar niş vardır." },
-    { yol: [Wz(-9.4, 1.72, 1.7), WG(-6.6, 1.72, -0.9), WG(-5.0, 1.78, -1.2), WG(-4.35, 1.98, -1.72)], bak: WG(1.2, 0.2, -2.25), ad: "Mezar odası", yazi: "Kaidenin doğusundaki basamaklarla mezar odasının alçak kapısına inilir; eğilince tonozlu odanın içi görünür. Kabir, odanın kapıdan görünmeyen köşesindedir; başında küçük yazısız taşlar vardır." }
+    { yol: [Wz(-9.4, 1.72, 1.7), WG(-6.6, 1.72, -0.9), WG(-5.9, 1.74, -1.0)], bak: WG(-3.2, 1.6, -2.15), ad: "Mezar odası", yazi: "Kaidenin doğusundaki basamaklarla mezar odasının alçak kapısına inilir; eğilince tonozlu odanın içi görünür. Kabir, odanın kapıdan görünmeyen köşesindedir; başında küçük yazısız taşlar vardır." }
   ];
   o.insan = () => [[...P(3, 13.4), S.h(...P(3, 13.4)), C, "dua", "amca"], [...P(-3.6, 13.2), S.h(...P(-3.6, 13.2)), C, "bagli", "hanim"]];
   const serp = S.serpistir; S.serpistir = function (b) { const d = serp.call(this, b); d.tas = []; d.yeni = []; for (const t of ["cinar", "servi", "cam"]) d.agac[t] = d.agac[t].filter((q) => Math.hypot(q[0] - C[0], q[1] - C[1]) > 85); return d; };

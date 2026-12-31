@@ -162,13 +162,13 @@ export function geliboluKardesler(S, odak) {
 export const GK_ODAK = {
   "ahmed-bican": () => ({}),
   "yazicioglu-mehmed-efendi": (o) => { const { PM, WM, WA } = o; return {
-    odakta: "yazicioglu-mehmed-efendi", vakit: "sabah", merkez: PM(8.5, 2.6), on: [0.651, 0.759], tepe: 5, yari: 7.5, T: (s, n) => PM(s, n), bakis: { u: [0.76, 0.65], e: 0.17, d: 20 }, yuru: [...PM(12, 12), ...PM(8.5, 7.6)],
+    odakta: "yazicioglu-mehmed-efendi", vakit: "sabah", merkez: PM(8.5, 2.6), on: [0.651, 0.759], tepe: 5, yari: 41, T: (s, n) => PM(s, n), bakis: { u: [0.76, 0.65], e: 0.17, d: 20 }, yuru: [...PM(12, 12), ...PM(8.5, 7.6)],
     ziyaret: () => [
       { yol: [WM(15, 15, 6), WM(12.5, 12, 3)], bak: WM(7.6, 4, 2.6), ad: "Yazıcıoğlu Mehmed Efendi", yazi: "Muhammediyye adlı ünlü manzum eserin yazarı Yazıcıoğlu Mehmed, Gelibolu'da yaşamış bir âlim ve mutasavvıftır. Kabri, taş caminin yanındaki sarmaşıklı duvarın ardındadır." },
       { yol: [WM(7, 8.4, 1.65), WM(5.4, 7.9, 1.65)], bak: WM(5.15, 5.3, 2.1), ad: "Mermer levha", yazi: "Yarısını sarmaşığın örttüğü levhada Muhammediyye'nin yazarı olduğu ve 1451'de vefat ettiği yazılıdır." },
       { yol: [WM(8.8, 7.8, 1.65), WM(11.4, 7.4, 1.6)], bak: WM(12, 5.2, 1.65), ad: "Pencere", yazi: "Kabir, duvardaki demir parmaklıklı pencerelerden de görünür. Yanlardaki camlı çerçevelerde türbenin ve çevresinin eski fotoğrafları asılıdır." },
       { yol: [WM(14.6, 7.4, 1.65), WM(15.4, 3.6, 1.65), WM(12.2, 3.6, 1.62)], bak: WM(7.9, 2.35, 0.7), ad: "Kabir", yazi: "Üstü açık küçük bahçedeki kabir gri mermerle çevrilidir, beyaz çakılların arasında kırmızı güller yetişir. Burada ayakta, sessizce Fâtiha okunur." },
       { yol: [WM(11.4, 4.2, 1.6)], bak: WM(9.9, 2.35, 1.1), ad: "Taşlar", yazi: "Başta sekiz köşeli koyu renkli bir taş, öbür uçta yuvarlak soluk bir taş durur. Üzerlerinde fotoğraftan okunabilen bir yazı yoktur." },
-      { yol: [WM(12.4, 3.6, 1.62), WM(15.4, 3.6, 1.65), WM(16, 14.5, 2.1)], bak: WA(0, 0, 3.4), ad: "Kardeşi Ahmed Bîcan", yazi: "Küçük kardeşi Ahmed Bîcan'ın yeşil demir gölgelikli kabri, yolun öbür yanındaki parktadır. İki kardeş Hacı Bayrâm-ı Velî'nin öğrencisiydi." }
+      { yol: [WM(12.4, 3.6, 1.62), WM(15.4, 3.6, 1.65), WM(16, 14.5, 1.7), WA(-9.1, 4.3, 1.7)], bak: WA(0, 0, 2.2), ad: "Kardeşi Ahmed Bîcan", yazi: "Küçük kardeşi Ahmed Bîcan'ın yeşil demir gölgelikli kabri, yolun öbür yanındaki parktadır. İki kardeş Hacı Bayrâm-ı Velî'nin öğrencisiydi." }
     ] }; }
 };

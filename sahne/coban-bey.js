@@ -16,8 +16,8 @@ import { yaprakla } from "./sahabe-ortak.js";
 import { cimen, yamaOrgu, kabukT } from "./bulut-a-hazire.js";
 
 const R = {
-  tas: T_(["#9e8a6a", "#ab9570", "#8c7c62", "#b59d76", "#7c7566", "#a08159", "#927e60"]), acik: T_(["#b8a57e", "#c4b188", "#a8956f", "#ccba90", "#b09a72"]), eski: T_(["#8d8272", "#9c907d", "#a99c86", "#7b7164", "#94846b", "#a78c62"]),
-  tugla: T_(["#a8745a", "#9d6a52", "#b28066", "#946048", "#a5705a"]), harc: renk("#9c8362"), koyuH: renk("#7d6c5a"), kubbe: renk("#b9654a"), sacak: renk("#9c4a36"), kusak: renk("#6d6458"),
+  tas: T_(["#8a7f6c", "#958973", "#7b7263", "#9e907a", "#706c63", "#897760", "#807463"]), acik: T_(["#a29781", "#ada28a", "#938872", "#b5aa92", "#9a8d76"]), eski: T_(["#7f786f", "#8c857a", "#989083", "#6f6961", "#837a6b", "#908068"]),
+  tugla: T_(["#8d6f60", "#836658", "#977a6b", "#7b5d4f", "#8a6c5f"]), harc: renk("#9c8362"), koyuH: renk("#7d6c5a"), kubbe: renk("#b9654a"), sacak: renk("#9c4a36"), kusak: renk("#6d6458"),
   boya: renk("#4fc0b4"), boyaK: renk("#3aa398"), demir: renk("#b9c4bd"), perde: renk("#8f8a80"), levha: renk("#8b908c"), pano: renk("#7f7a72"),
   ot: T_(["#566b30", "#637a38", "#475d28", "#74823f"]), cim: renk("#58692f"), sarmasik: T_(["#2f4828", "#273e22", "#3a552f", "#22381c", "#445c31"]), kizil: T_(["#7a4a2c", "#94562f"]), yaprak: T_(["#8d5f38", "#a8763f", "#6f4a30", "#b8a03f", "#7e5232"]), doseme: T_(["#b08a70", "#a37a62", "#a99c88", "#bb9880"]), incir: renk("#8b8377"), incirY: T_(["#8ea43e", "#a9b04a", "#c2a63c"]), mermer: renk("#c9c5b9")
 };

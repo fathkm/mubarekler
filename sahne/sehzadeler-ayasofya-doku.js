@@ -36,9 +36,9 @@ const dalT = () => cal(512, 96, "#e9e4d7", (x, w, h) => { for (let i = 0; i < 16
 const kapakT = () => cal(512, 1024, "#4a2a1b", (x, w, h, r) => { for (let i = 0; i < 240; i++) { x.fillStyle = `rgba(${r() < 0.5 ? "20,8,4" : "150,96,60"},${0.04 + r() * 0.08})`; x.fillRect(r() * w, 0, 1 + r() * 3, h); } for (const X of [0, 256]) { x.strokeStyle = "#1d0f08"; x.lineWidth = 6; x.strokeRect(X + 3, 3, 250, h - 6); for (const [y0, y1] of [[70, 190], [290, 730], [830, 950]]) { for (let k = 0; k < 5; k++) { x.strokeStyle = k % 2 ? "#6b4129" : "#27140b"; x.lineWidth = 8; x.strokeRect(X + 58 + k * 10, y0 + k * 10, 140 - k * 20, y1 - y0 - k * 20); } x.fillStyle = "#a35a30"; x.fillRect(X + 110, y0 + 52, 36, y1 - y0 - 104); } for (const y of [240, 780]) for (const u of [50, 128, 206]) { for (const [q, c] of [[17, "#2a170e"], [14, "#d8c9b4"], [6, "#8d7660"]]) { x.fillStyle = c; x.beginPath(); x.arc(X + u, y, q, 0, 7); x.fill(); } } } x.fillStyle = "#160b06"; x.fillRect(253, 0, 6, h); }, 83, 0.1);
 // Altıgen camlı alçı pencere; dışarının ışığıyla parlar
 const camT = () => cal(256, 256, "#3a3c3b", (x, w, h, r) => { const a = 64, b = 55.4; for (let j = -1; j < 6; j++) for (let i = -1; i < 6; i++) { const X = i * a + (j % 2 ? a / 2 : 0), Y = (j * h) / 4, t = 214 + r() * 38; x.beginPath(); for (let k = 0; k < 6; k++) { const f = (k * PI) / 3 + PI / 6; x.lineTo(X + Math.cos(f) * 32.5, Y + Math.sin(f) * 32.5); } x.closePath(); x.fillStyle = `rgb(${(t * 0.95) | 0},${t | 0},${(t * 1.01) | 0})`; x.fill(); } void b; }, 85, 0.03);
-export const saMalzeme = (cep) => sekizMalzeme("sa", cep, 1580, { guc: 1.0, mermer: "#efece4", damar: 0.7 }, (Y) => ({
-  saKapi: levhaM(kapakT(), cep, { roughness: 0.6 }),
+export const szayMalzeme = (cep) => sekizMalzeme("szay", cep, 1580, { guc: 1.0, mermer: "#efece4", damar: 0.7 }, (Y) => ({
+  szayKapi: levhaM(kapakT(), cep, { roughness: 0.6 }),
   ...icMalz("Sa", cep, Y, { Zik: { cok: zikzak(), o: { roughness: 0.8 } }, Eski: { cok: eski(), o: { roughness: 0.9 } }, Kubbe: { tek: kubbeT(), o: { roughness: 0.93 } }, Demet: { tek: demet(), o: { roughness: 0.93 } }, Kizil: { cok: kizilT(), o: { roughness: 0.85 } }, Dal: { cok: dalT(), o: { roughness: 0.9 } }, Kapak: { tek: kapakT(), o: { roughness: 0.45 } } }),
-  saVerd: levhaM(verdT(), cep, { roughness: 0.5 }),
+  szayVerd: levhaM(verdT(), cep, { roughness: 0.5 }),
   icSaVitray: Ic({ color: "#000", emissive: "#ffffff", emissiveMap: doku(Y(camT()), { tam: true }), emissiveIntensity: 0.75 })
 }));

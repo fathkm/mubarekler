@@ -21,11 +21,13 @@ const yol = (b) => -0.5 + 0.4 * yum(0.5, -5, b), kot = (a, b) => (kaldS(a, b) > 
 export function mehmedVusuliEfendi(S) {
   const X = eksen(S, C0, AZ, [9, 9], -0.35), { P: PP, ab, W, g, Q, hat } = X, cep = !!S.cep, C = [L / 2, -DR / 2];
   const o = sahneO(S, X, {
-    yari: 9, tepe: 6.6, vakit: "sabah", icMalzeme: () => mvMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.t[0] * 2.5 + X.n[0] * -1.2, X.t[1] * 2.5 + X.n[1] * -1.2], bakisAyar: { u: 0.42, e: 0.22, d: 10.6, dik: { s: 0.34, e: 0.12, d: 12.5 } }, yayDar: [-4, 0], yama: { m: PP(5, -4), y: 24 },
+    yari: 9, tepe: 6.6, vakit: "sabah", icMalzeme: () => mvMalzeme(S.cep), icKat: g, merkez: X.C, hedefKay: [X.t[0] * 2.5 + X.n[0] * -1.2, X.t[1] * 2.5 + X.n[1] * -1.2], bakisAyar: { u: 2.42, e: 0.07, d: 13.6, dik: { s: 0.34, e: 0.12, d: 12.5 } }, yayDar: [-4, 0], yama: { m: PP(5, -4), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a - 5) - 9), Math.max(0, Math.abs(b + 3.5) - 12)), z = g + kot(a, b) - 0.22; return z + (h - z) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.3 && a < L + 0.3 && b > -DR - 0.3 && b < 0.4) return false; if (Math.abs(kaldS(a, b)) < 0.3 && a > -4 && a < 9) return false; if (a > -4 && a < 14 && b > -17 && b < 11) return true; return undefined; },
     dolu: [Q(-0.1, L + 0.1, -DR - 0.1, 0.1)], sil: (q) => { const [a, b] = ab(...q.m); return a > -3 && a < 14 && b > -16 && b < 9; }, alan: [], agac: [], yuru: [...PP(6.5, 9), ...PP(9.5, -11.5)]
   });
+  // Açılış fotoğraftaki yerden: hazirenin taşları arasından türbeye doğru
+  o.bakisSec = () => { const v = [X.t[0] * 0.63 - X.n[0] * 0.777, X.t[1] * 0.63 - X.n[1] * 0.777], dik = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis = { u: v, e: 0.205, d: dik ? 16.6 : 16.2 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(7.6, 9.6, KH + 1.65), W(7.0, 8.2, KH + 1.6)], bak: W(2.7, -0.8, 2.6), ad: "Mehmed Vusûlî Efendi Türbesi", yazi: "Eyüpsultan’da kesme taştan, kare ve tek kubbeli küçük bir türbedir. Hubbî Hatun’un türbesi hemen yakınındadır. Kaldırımdan alçakta kalan kapısı mermer sövelidir. İçinin serbest fotoğrafı bulunamadığı için içi çizilmedi." },
     { yol: [W(6.0, 2.9, 1.35), W(5.2, 2.5, 1.3)], bak: W(2.45, -0.1, 1.45), ad: "Kapı", yazi: "Basık kemerli mermer kapının ahşap kanatlarını kabartma çubuklar süsler. Burada bir Fâtiha okunur." },

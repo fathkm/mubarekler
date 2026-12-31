@@ -59,7 +59,7 @@ export function emirSultan(S) {
     sil: (b) => /emir ?sultan/i.test(b.ad || "") || (/tarihi|turbe/.test(b.tur || "") && Math.hypot(b.m[0] - K(0, -12)[0], b.m[1] - K(0, -12)[1]) < 26),
     dolu, alan: [["andezitZ", dk(-17.3, 22, -23, -3)], ["andezitZ", dk(-22, -17, -23.5, -17.5)], ["andezitZ", dk(-14, 24, -58, -50)], ["andezitZ", dk(15.4, 25, -52, -22)], ["cim", dk(-23, -8.6, -49, -31)], ["cim", dk(-23, -17.6, -17, 4)], ["cim", dk(-12, 15, 3.4, 9)]],
     agac: [["servi", ...K(-20.5, -8), 1.35], ["servi", ...K(-20, -2), 1.2], ["servi", ...K(-14, 6), 1.4], ["servi", ...K(-9.5, 7), 1.25], ["servi", ...K(18, 3.5), 1.2], ["servi", ...K(-20, -27), 1.3], ["servi", ...K(-13, -34), 1.25], ["servi", ...K(-12.4, -40), 1.4], ["cinar", ...K(27, -30), 1.25], ["cinar", ...K(28, -44), 1.15], ["cinar", ...K(26.5, -14), 1.1], ["servi", ...K(-22, -13), 1.15]],
-    bakis: { u: [Math.cos(ACI - 1.26), Math.sin(ACI - 1.26)], e: 0.41, d: 24.4 }, yayDar: [-3, 1], yuru: [...K(3, -17), ...K(0, -10)], icMalzeme: esMalzeme, icCanli: (Q, sahne) => esCanli(o, S, Q, sahne)
+    bakis: { u: [Math.cos(ACI - 1.26), Math.sin(ACI - 1.26)], e: 0.6, d: 24 }, yayDar: [-3, 1], yuru: [...K(3, -17), ...K(0, -10)], icMalzeme: esMalzeme, icCanli: (Q, sahne) => esCanli(o, S, Q, sahne)
   };
   o.ziyaret = () => [
     { yol: [w(6.4, -17.2, 2.1), w(4.2, -16.8, 1.8)], bak: w(0, -7, 4.3), ad: "Emîr Sultan Türbesi", yazi: "Buhara'dan gelip Bursa'ya yerleşen Emîr Sultan burada yatar. İlk türbeyi 15. yüzyılda eşi Hundi Hatun yaptırdı. Yapı 1804'te Sultan III. Selim, 1868'de Sultan Abdülaziz döneminde yenilendi." },

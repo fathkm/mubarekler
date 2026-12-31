@@ -9,7 +9,7 @@ import { PI } from "./cimcime-ortak.js";
 import { genelM } from "./bulut-b-ortak.js";
 
 export const R = {
-  siva: renk("#ffeec6").map((v, i) => v * [1.2, 1.13, 1.05][i]), sivaA: renk("#f2dfb8"), kaide: renk("#eed8b8"), mermer: ["#fff6e4", "#f6ead6", "#fffaf0"].map((c) => renk(c).map((v, i) => v * [1.3, 1.2, 1.06][i])), demir: renk("#5d5a52"), demirIc: renk("#2c3030"), ahsap: renk("#5a2e22"), ahsapIc: renk("#4a2c27"), kursun: renk("#55565c"), levha: renk("#e6e3da"), yazi: renk("#8f8d86"), kilit: renk("#6f695d"),
+  siva: renk("#fff0e0").map((v, i) => v * [1.2, 1.13, 1.05][i]), sivaA: renk("#f2dfce"), kaide: renk("#eed8b8"), mermer: ["#fff6e4", "#f6ead6", "#fffaf0"].map((c) => renk(c).map((v, i) => v * [1.3, 1.2, 1.06][i])), demir: renk("#5d5a52"), demirIc: renk("#2c3030"), ahsap: renk("#5a2e22"), ahsapIc: renk("#4a2c27"), kursun: renk("#55565c"), levha: renk("#e6e3da"), yazi: renk("#8f8d86"), kilit: renk("#6f695d"),
   yer: T_(["#efe8da", "#e6dfd0", "#f6f0e3"]), saksi: renk("#a96a50"), saksiG: renk("#5a5c61"), ot: T_(["#4e7a34", "#658f42", "#3d622a"]), cit: renk("#4a4e55"), duvar: renk("#eadfcb"), toprak: renk("#4a4033"),
   duv: renk("#e9e4e3"), duvK: renk("#dcd5d3"), tavan: renk("#efecea"), yesil: renk("#234b43"), yesilK: renk("#123028"), sacak: renk("#c08a5e"), sacakS: renk("#b9a765"), sacakA: renk("#cf9a34"), mavi: renk("#1c2f58")
 };

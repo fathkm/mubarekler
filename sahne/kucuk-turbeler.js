@@ -182,7 +182,7 @@ export function ziyad(S) {
     insan: () => [[13.35, 11, "dua", "amca"], [14.5, 11.55, "bagli", "genc"], [7.1, 14.2, "dua", "hanim"], [7.75, 14.35, "dua", "kiz"], [6.3, 16, "dua", "carsafli"]].map(([x, y, d, k]) => [x, y, S.h(x, y), [10.2, 18.4], d, k]),
     // Genel ziyaretin durakları, göz yüksekliğinde; yazılar kayıttan
     ziyaret() { const D = (a, b, h = 1.65) => [a, b, S.h(a, b) + h], t = S.t || {}; return [
-      { yol: [D(25.2, 7.4), D(24.05, 5.15)], bak: D(6, 8, 3.2), ad: t.ad || "Muhammed Ziyâd Efendi", yazi: t.ozet || "" },
+      { yol: [D(24.6, 4.6), D(22.6, 2.4)], bak: D(6, 8, 3.2), ad: t.ad || "Muhammed Ziyâd Efendi", yazi: t.ozet || "" },
       { yol: [D(17.65, -1.55)], bak: D(7.6, 9.6, 2.6), ad: "Tekkenin önünde", yazi: t.turbe?.[0] || t.adres || "" },
       { yol: [D(14.05, 0.95), D(12.7, 9.6)], bak: D(10.2, 18.4, 0.7), ad: "Huzurda", yazi: t.hayat?.[0] || t.ozet || "" }
     ]; },

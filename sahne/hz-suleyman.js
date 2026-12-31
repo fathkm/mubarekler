@@ -56,7 +56,7 @@ export function hzSuleyman(S) {
     { yol: [wi(20.4, 6.2, 1.64)], bak: wi(22.3, 2.2, 1.0), ad: "Oymalı taşlar", yazi: "Fotoğraflarda görülen kabir taşları çiçek ve yazı kabartmalarıyla süslüdür. Kabirlerin yerini ve sayısını fotoğraflardan çıkaramadık, modeldeki dizi temsilîdir." },
     { yol: [wi(16.3, 6.7, 1.64), w(16.25, 10.6, 1.75), w(10.4, 13.8, 1.9)], bak: w(27, 15.2, 6.6), ad: "Cami ve minare", yazi: "Yanındaki cami 1160 yılında Nisanoğlu Ebü'l-Kāsım Ali tarafından yaptırıldı. Türbe ve çeşme, 1631-1633 yıllarında Silahtar Murtaza Paşa zamanında eklendi." }
   ];
-  o.insan = () => [[...K(13.6, 4.6), g + kt - 0.05, K(17, 4), "dua", "hanim"], [...K(13.65, 5.9), g + kt - 0.05, K(17, 5), "dua", "amca"], [...K(9.4, 11.6), g, K(15, 6), "bagli", "genc"]];
+  o.insan = () => [[...K(13.6, 7.0), g + kt - 0.05, K(17, 5), "dua", "hanim"], [...K(13.65, 8.0), g + kt - 0.05, K(17, 5.6), "dua", "amca"], [...K(9.4, 11.6), g, K(15, 6), "bagli", "genc"]];
   o.yap = () => { turbe(); hsIc(S, o); hsCami(S, o, r); if (cep) return; for (let i = 0; i < 160; i++) { const p = K(3 + r() * 9, 21 + r() * 3); ot(Y("dzBitki"), [...p, g + 4.4], 0.2 + r() * 0.35, r, [renk("#4f6a2d"), renk("#6b8440")], 5); } };
 
   function turbe() {

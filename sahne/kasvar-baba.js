@@ -25,8 +25,8 @@ export function kasvarBaba(S) {
   });
   o.ziyaret = () => [
     { yol: [W(3.6, 5.0, 1.6), W(3.0, 3.6, 1.6)], bak: W(1.4, 0, 1.6), ad: "Kavsara Mustafa Baba Türbesi", yazi: "Mustafa Baba 17. yüzyılda yaşamış bir Halvetî dervişidir. Ördüğü sepetlerle tanındığı için “Kavsara” diye anıldı. Türbe aslında ahşaptı; bugünkü yapı betondur ve yanındaki camiyle birlikte yenilenmiştir." },
-    { yol: [W(2.4, 2.0, 1.6), W(1.75, 1.45, 1.6)], bak: W(1.5, 0, 1.75), ad: "Dua penceresi", yazi: "Caddeye bakan yüzde ahşap çerçeveli bir dua penceresi vardır. İçinin fotoğrafı bulunmadığı için ziyaret pencerede biter; burada bir Fâtiha okunur. Cam ardındaki yaldızlı yazı ile pirinç levhanın küçük satırları okunamadığı için çizilmedi." },
-    { yol: [W(-1.2, 2.9, 1.7), W(-3.0, 1.6, 1.75)], bak: W(-0.7, -2.2, 1.75), ad: "Avlu ve cami", yazi: "Mustafa Baba Üsküdar’da Kavsara Tekkesi Mescidi’ni kurmuştu. Cami 2021’in sonunda yenilenerek açıldı. Buradaki kapının yeri ve fotoğrafta görünmeyen yüzler tahminle, sade çizildi." }
+    { yol: [W(2.5, 2.9, 1.6), W(2.15, 2.35, 1.6)], bak: W(1.75, 0, 1.8), ad: "Dua penceresi", yazi: "Caddeye bakan yüzde ahşap çerçeveli bir dua penceresi vardır. İçinin fotoğrafı bulunmadığı için ziyaret pencerede biter; burada bir Fâtiha okunur. Cam ardındaki yaldızlı yazı ile pirinç levhanın küçük satırları okunamadığı için çizilmedi." },
+    { yol: [W(-1.2, 3.6, 1.7), W(-3.2, 4.0, 1.75)], bak: W(0.4, -1.6, 2.5), ad: "Avlu ve cami", yazi: "Mustafa Baba Üsküdar’da Kavsara Tekkesi Mescidi’ni kurmuştu. Cami 2021’in sonunda yenilenerek açıldı. Buradaki kapının yeri ve fotoğrafta görünmeyen yüzler tahminle, sade çizildi." }
   ];
   o.insan = () => []; duvarSil(S, (x, y) => alan(...ab(x, y))); takimla(S, "kb", o, R.tra, R.traD, 1067); const { r, T_: T } = o, { Y, pano, yanlar, kutu, sec } = T, uv = [0, 0, 1, 0, 1, 1, 0, 1];
   const yat = (on, L, z, c, ters) => Y(on).duz(X.pol(ters ? [...L].reverse() : L), null, g + z, c, 3);

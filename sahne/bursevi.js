@@ -27,7 +27,7 @@ export function bursevi(S) {
     sil: (b) => /Bursev/i.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 8, alan: [["andezitZ", dk(-8.6, 8.6, -13, 15)], ["andezitZ", dk(-3, 3, 14, 24)]],
     agac: [["cinar", ...K(-6.3, -15.6), 0.75], ["cinar", ...K(9.6, -14.8), 0.62], ["servi", ...K(-8.4, -11.2), 0.6], ["cinar", ...K(-10.6, 14), 0.7], ["servi", ...K(8.2, 13.4), 0.6]],
     bakis: { u: [E[0] - N[0] * 0.03, E[1] - N[1] * 0.03], e: 0.12, d: 7.8 }, yuru: [...K(4.6, -11.6), ...K(1, -11.4)], icMalzeme: buMalzeme,
-    insan: () => [[...K(2.75, -10.35), GP, K(0, -11.4), "dua", "amca", 1], [...K(7.4, -12), GP, K(0, -11.4), "bagli", "hanim"]]
+    insan: () => [[...K(1.7, -10.3), GP, K(0, -11.4), "dua", "amca", 1], [...K(7.4, -12), GP, K(0, -11.4), "bagli", "hanim"]]
   };
   o.ziyaret = () => [
     { yol: [w(3.8, 18, 1.7), w(3.4, 15.9, 1.65)], bak: w(0, 9.6, 3.7), ad: "Tekke camisi", yazi: "İsmail Hakkı Bursevî, 1723'te kendi birikimiyle burada bir tekke ve cami yaptırdı. Bugünkü cami 1964'te, eski semâhânenin yerine yeniden yapıldı. İki yandan on altışar basamakla çıkılır." },

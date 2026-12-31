@@ -25,9 +25,9 @@ const kemerli = () => { const S = kabart(512, 1100, "#d6b172", "#e6c688", (x, c)
   x.globalAlpha = 0.55; x.beginPath(); x.moveTo(263, 190); x.bezierCurveTo(284, 270, 366, 340, 366, 430); x.bezierCurveTo(364, 510, 316, 520, 322, 584); x.lineTo(204, 584); x.bezierCurveTo(210, 520, 162, 510, 160, 430); x.bezierCurveTo(160, 340, 242, 270, 263, 190); x.fill(); x.beginPath(); x.arc(263, 436, 78, 0, 7); x.fill();
   K(140, 252, 690, 760, 872, 12); K(282, 400, 684, 756, 872, 12); for (const a of [196, 341]) { x.beginPath(); x.moveTo(a, 716); x.bezierCurveTo(a + 46, 790, a + 40, 850, a, 868); x.bezierCurveTo(a - 40, 850, a - 46, 790, a, 716); x.fill(); } x.globalAlpha = 1; }), y = S[0].getContext("2d"), r = rasgele(1322);
   for (let i = 0; i < 420; i++) { const f = Math.PI * (1.02 + r() * 0.98) , q = 0.8 + r() * 0.24, X = 256 + Math.cos(f) * 256 * q, Y = 300 + Math.sin(f) * 290 * q + (r() < 0.25 ? r() * 260 : 0); if (X > 110 && X < 410 && Y > 200) continue; y.fillStyle = `rgba(${170 + r() * 40},${84 + r() * 34},${18 + r() * 20},${0.1 + r() * 0.24})`; y.beginPath(); y.ellipse(X, Y, 4 + r() * 24, 4 + r() * 18, r() * 3, 0, 7); y.fill(); } return S; };
-export const aeMalzeme = (cep) => malzeme("ae", cep, () => { const Y = yarim(cep); return {
-  aeKum: isle(Mt({ map: doku(Y(kum())), roughness: 0.96 }), "tas", { uv: [4, 4], guc: 0.3, kabart: 0.8, doy: 0.05 }),
-  aeDos: isle(Mt({ map: doku(Y(blok(1318, ["#b4b4b0", "#aaaba8", "#bcbcb7", "#b8a298", "#c0a59a", "#b1b0ab"], { sira: 6, w0: 0.9, w1: 1.5, derz: "#83817b", dg: 2, yas: 0.3 }))), roughness: 0.95 }), "puruzlu", { uv: [4, 4], guc: 0.35, kabart: 0.7, doy: 0.04 }),
-  aeKald: isle(Mt({ map: doku(Y(blok(1319, ["#b9b9b6", "#b1b2af", "#c1c1bd"], { sira: 8, w0: 0.7, w1: 1.0, derz: "#8c8b87", dg: 2, yas: 0.2 }))), roughness: 0.95 }), "puruzlu", { uv: [4, 4], guc: 0.3, kabart: 0.6, doy: 0.03 }),
-  aeDal: oymaM(dal(), cep, false), aeYazi: oymaM(yazi(), cep, false), aeKemer: oymaM(kemerli(), cep, false), aeCam: Mt({ color: "#22272b", roughness: 0.14, metalness: 0.35 })
+export const aeznMalzeme = (cep) => malzeme("aezn", cep, () => { const Y = yarim(cep); return {
+  aeznKum: isle(Mt({ map: doku(Y(kum())), roughness: 0.96 }), "tas", { uv: [4, 4], guc: 0.3, kabart: 0.8, doy: 0.05 }),
+  aeznDos: isle(Mt({ map: doku(Y(blok(1318, ["#b4b4b0", "#aaaba8", "#bcbcb7", "#b8a298", "#c0a59a", "#b1b0ab"], { sira: 6, w0: 0.9, w1: 1.5, derz: "#83817b", dg: 2, yas: 0.3 }))), roughness: 0.95 }), "puruzlu", { uv: [4, 4], guc: 0.35, kabart: 0.7, doy: 0.04 }),
+  aeznKald: isle(Mt({ map: doku(Y(blok(1319, ["#b9b9b6", "#b1b2af", "#c1c1bd"], { sira: 8, w0: 0.7, w1: 1.0, derz: "#8c8b87", dg: 2, yas: 0.2 }))), roughness: 0.95 }), "puruzlu", { uv: [4, 4], guc: 0.3, kabart: 0.6, doy: 0.03 }),
+  aeznDal: oymaM(dal(), cep, false), aeznYazi: oymaM(yazi(), cep, false), aeznKemer: oymaM(kemerli(), cep, false), aeznCam: Mt({ color: "#22272b", roughness: 0.14, metalness: 0.35 })
 }; });

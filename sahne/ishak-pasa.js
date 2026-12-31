@@ -38,7 +38,7 @@ export function ishakPasa(S) {
     { yol: [Yy(3.4, 5.8), Yy(5.6, 7.6)], bak: V(0.6, 0, 4.6), ad: "Tuğla kubbe", yazi: "Sekizgen tuğla kasnağın üstündeki kubbeye iki sıra küçük üçgen çıkıntı yerleştirilmiştir. Tepede ince bir taş alem durur." },
     { yol: [Yy(1.5, 9.5), Yy(-2.5, 11.5)], bak: V(-1, D, 2.4), ad: "Çevresi", yazi: "İshak Paşa'nın hayatı hakkında güvenilir bilgi bulunamadı. Türbenin sol ve arka yüzleri fotoğrafta görünmediği için sade çizildi." }
   ];
-  o.insan = () => [[...P(-2.3, 5.6), S.h(...P(-2.3, 5.6)), P(0, D), "dua", "amca"]];
+  o.insan = () => [[...P(-4.4, 3.4), S.h(...P(-4.4, 3.4)), P(0, D), "dua", "amca"]];
   o.yap = () => { m.yap(); govdeCiz(); kasnak(); kubbe(); cevre(); };
 
   const r = rasgele(1391), Yb = (a) => S.b(a), sec = (L) => L[(r() * L.length) | 0];
