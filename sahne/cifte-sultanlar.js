@@ -4,6 +4,7 @@
 // Tahminler: şebekenin arka yüzleri, içerideki iki kabir. Üst kuşaktaki şiir harf harf doğrulanamadığından yerine yaldızlı kıvrım dal kondu; tepedeki halkanın içindeki yazı boş bırakıldı.
 // Yandaki Sümbül Efendi Türbesi sitenin kendi modelidir; bugünkü beyaz hâliyle görünür (fotoğraftaki eski boyası maviydi).
 // Yerel eksen (ham ölçü, K ile büyütülür): a ön yüze bakanın sağına, b dışarıya, h yukarı; (0, 0) şebekenin ön yüzünün ortası.
+import { ikiRenk } from "./bulut-c-cevre.js";
 import { doku, tuval } from "./dokular.js";
 import { eskit } from "./bursa-ortak.js";
 import { yum } from "./bursa-ortak.js";
@@ -26,7 +27,7 @@ const yazT = () => { const [c, x] = tuval(1024, 224); x.fillStyle = "#22392d"; x
 const csMalzeme = (cep) => bcMalzeme("cs", cep, 1813, { mermer: { koyu: 0.1, egim: 0.3, adet: 60 }, ek: (Y) => ({ csYazi: Mt({ map: doku(Y(yazT()), { tekrar: false, tam: true }), roughness: 0.55 }), csPik: Mt({ roughness: 0.55, metalness: 0.15 }) }) });
 
 export function cifteSultanlar(S) {
-  const cep = !!S.cep, bos = new (S.b("csDuz").constructor)(), Sm = Object.create(S, { t: { value: { ...S.t, kay: [0, 0] } }, b: { value: (ad) => (/^ic/.test(ad) ? bos : S.b(ad)) } }), so = sumbulEfendi(Sm);
+  const cep = !!S.cep, bos = new (S.b("csDuz").constructor)(), sivaA = new (S.b("csDuz").constructor)(), Sm = Object.create(S, { t: { value: { ...S.t, kay: [0, 0] } }, b: { value: (ad) => (/^ic/.test(ad) ? bos : ad === "smbSiva" ? sivaA : S.b(ad)) } }), so = sumbulEfendi(Sm);
   const X0 = eksen(S, C0, AZ, [12, 12], so.g - S.ham(...C0)), g = X0.g, P = (a, b) => X0.P(a * K, b * K), V = (a, b, h) => X0.W(a * K, b * K, h * K), ab = (x, y) => X0.ab(x, y).map((v) => v / K), X = { ...X0 }, Q = (a0, a1, b0, b1) => X0.Q(a0 * K, a1 * K, b0 * K, b1 * K);
   const hat = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), d = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], M = (u, h, z = 0) => V(p[0] + d[0] * u - d[1] * z, p[1] + d[1] * u + d[0] * z, h); M.l = l; return M; };
   const o = sahneO(S, X, {
@@ -99,7 +100,7 @@ export function cifteSultanlar(S) {
     // Türbeye doğru uzanan ek korkuluk
     const e = [[-2.72, -0.77], [-4.75, -1.5], [-6.8, -2.24], [-8.85, -2.98]]; for (let i = 1; i < e.length; i++) { parca(e[i], e[i - 1]); dirsek(e[i], [-0.34, 0.94]); }
   }
-  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 9 && b > -8 && b < 13; }; aralikAc(S, o, ic); bosalt(S, { ...o, ab }, [[-9, 9, -8, 13]]); const sic = (x, y) => { const X1 = x - 21.6, Y1 = y - 29.8, u = X1 * 0.475 - Y1 * 0.88, v = -X1 * 0.88 - Y1 * 0.475; return u > -6 && u < 24 && v > -22 && v < 13; }; aralikAc(S, o, sic); yolBosalt(S, (x, y) => ic(x, y) || sic(x, y)); so.yap(); S.b("smbParke").duz(Q(-9, 10, -3, 13).reverse(), null, g - 0.012, [1, 1, 1], 4); kaide(); sebeke(); tac(); korkuluk(); };
+  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 9 && b > -8 && b < 13; }; aralikAc(S, o, ic); bosalt(S, { ...o, ab }, [[-9, 9, -8, 13]]); const sic = (x, y) => { const X1 = x - 21.6, Y1 = y - 29.8, u = X1 * 0.475 - Y1 * 0.88, v = -X1 * 0.88 - Y1 * 0.475; return u > -6 && u < 24 && v > -22 && v < 13; }; aralikAc(S, o, sic); yolBosalt(S, (x, y) => ic(x, y) || sic(x, y)); so.yap(); ikiRenk(sivaA, S.b("smbSiva"), g + 0.95, [0.56, 0.27, 0.55], [0.4, 0.64, 0.78]); S.b("smbParke").duz(Q(-9, 10, -3, 13).reverse(), null, g - 0.012, [1, 1, 1], 4); kaide(); sebeke(); tac(); korkuluk(); };
 
   return o;
 }

@@ -15,6 +15,7 @@ import { orgu, dik, kemB, eskime, silmeCok, kubbe, lokma } from "./surici-orgu.j
 import { D4, cerceve, cevre, silK, kasF, kasN, rozet, dal } from "./pasa-ortak.js";
 import { yuvarPetek, kapaF } from "./pasa-petek-ortak.js";
 import { hpMalzeme, R } from "./halil-pasa-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const K = [8.2, 0.1], aL = Math.atan2(0.571, -0.821), aR = aL - PI / 2, HT = 8.3, HS = 3.6, LL = 14.1, KI = 8.0, KY = 0.55, // KI: sol yüzün kırıldığı yer; KY: oradan sonra katın yükselmesi
   LR = 12.2, PH = 0.36;
@@ -102,5 +103,9 @@ export function halilPasa(S) {
     const bit = (s, d, y) => { const p = V(s, d, 0.12); ot(Y("Ot"), p, y, r, R.ot, 5); }; for (let i = 0; i < (cep ? 90 : 420); i++) { const s = r() < 0.5 ? -r() * 15 : PI / 2 + r() * 13; if (s > -4.9 && s < -0.7 && r() < 0.8) continue; bit(s, 0.04 + r() ** 2 * 0.22, 0.05 + r() ** 2 * 0.24); } for (const [s, d, q] of [[-0.5, 0.3, 0.5], [-2.75, 0.25, 0.34], [PI / 2 + 0.7, 0.2, 0.2], [PI / 2 + 4.3, 0.2, 0.24]]) { const p = V(s, d, 0.1); for (let i = 0; i < (cep ? 14 : 44); i++) dal(Y("Ot"), [p[0] + (r() - 0.5) * q, p[1] + (r() - 0.5) * q, p[2]], q * (0.7 + r() * 0.7), r() * 6.28, 0.7 + r() * 0.8, r, R.ot, cep ? 5 : 8); }
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -24 && b > -24 && a < 24 && b < 24; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); solYuz(); sagYuz(); kose(); ust(); sokak(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Duvar dibinde ot öbekleri, köşede ızgara
+    for (const [a, b, R, h] of [[0.18, -0.5, 0.3, 0.5], [0.2, -2.6, 0.24, 0.4], [0.2, -5.4, 0.2, 0.3], [-1.7, 0.2, 0.28, 0.55], [-4.2, 0.2, 0.24, 0.4], [-7.6, 0.2, 0.26, 0.45], [0.2, -8.8, 0.22, 0.32]]) A.cali(Q(a, b), { R, H: h, n: 160, b: 0.045, z: E(a, b) + 0.12, K: YES.acik }); A.direk(Q(2.4, -17), [Q(1, 0)[0] - Q(0, 0)[0], Q(1, 0)[1] - Q(0, 0)[1]], { H: 7.5, z: E(2.4, -17) });
+  });
 }

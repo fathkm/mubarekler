@@ -13,6 +13,7 @@ import { ayikla, dikTas } from "./fatma-hanim-ortak.js";
 import { PI, kar, yayN, aralikAc } from "./cimcime-ortak.js";
 import { uhMalzeme, R } from "./unsi-hasan-doku.js";
 import { icKur, uhCanli } from "./unsi-hasan-ic.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = (326 * PI) / 180, A = 2.3, H = 4.6, HK = 4.92, BA = -3.19, BE = 0.265, BH = 4.75, S1 = 0.64, S2 = 1.62, SX = 6.9; // BA komşu duvarın yüzü, S1 üst sekinin, S2 hazirenin kotu
 const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
@@ -81,5 +82,9 @@ export function unsiHasan(S) {
     const om = (a0 + BA) / 2, e = 0.32, z = g + BH - 0.05, q = (a, b, h = 0) => [...P(a - BE * b, b), z + h], tp = 1.15; for (const [p, s, m] of [[q(BA + e, b1 + e), q(BA + e, b0 - e), q(om, (b0 + b1) / 2, tp)], [q(a0 - e, b0 - e), q(a0 - e, b1 + e), q(om, (b0 + b1) / 2, tp)]]) { const E1 = egik(p, s, m); kiremit(Y("Kiremit"), E1, E1.L, () => E1.l / 2, r, KR, { en: 0.26, boy: 0.5, k: cep ? 3 : 4 }); } for (const Z of [F, G]) { Y("Siva").dort(Z(0, BH), Z(-a0 + BA, BH), Z((-a0 + BA) / 2, BH + tp - 0.05), Z((-a0 + BA) / 2, BH + tp - 0.05), [0, 0, 1, 0, 0.5, 0.3, 0.5, 0.3], R.siva); }
   }
   o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -9.5 && a < 10 && b > -8 && b < 10; }); ayikla(S, o, (x, y) => { const [a, b] = ab(x, y); return !(a > -9.5 && a < 13 && b > -15 && b < 12); }); govde(); cevre(); komsu(); icKur(S, o, T); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Duvar dibindeki örgü sandalye, sağdaki setin üstünü örten yeşillik, yerde dökük yaprak
+    A.sandalye([7.5, 5.4], [-0.72, 0.7]); for (const [x, y, R, H] of [[12.6, -3.0, 0.8, 1.0], [10.9, -3.4, 0.9, 1.15], [9.2, -3.7, 0.75, 0.9]]) A.cali([x, y], { R, H, n: 620, b: 0.08, K: YES.simsir }); A.dokuk([8.6, 2.6], 3.2, 170);
+  });
 }

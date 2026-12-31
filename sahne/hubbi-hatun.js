@@ -12,6 +12,7 @@ import { hazireTas } from "./hazire-tas-ortak.js";
 import { D4, kapa, ahsapYuz, duvarSil } from "./vezir-ortak.js";
 import { sekizGovde, mekikPen, mekikBos, mekikKafes, kemN, kemF, acik, hazDuvar, toprak, otlar, derece, calilik } from "./sekiz-ortak.js";
 import { hubbMalzeme, R } from "./hubbi-hatun-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 135, A = 3.7, KAL = 0.4, B1 = 7.9, SOL = -9.4, SAG = 7.6, ARK = -4.6; // yüz yönü, yüz uzaklığı, kaldırım kotu, ön duvar, hazirenin sınırları
 const yk = (a, b) => { const q = Math.max(Math.abs(a), Math.abs(b), (Math.abs(a) + Math.abs(b)) * 0.7071); return 0.3 * yum(4.2, 7.4, q) - 0.02 + 0.04 * Math.sin(a * 1.2) * Math.sin(b * 1.4 + a * 0.3); };
@@ -95,6 +96,11 @@ const N = [[-2.45, 6.5, 0.1, 0.6], [-2.5, 6.5, 0.9, 0.48], [-2.52, 6.5, 2.1, 0.4
     // Gül fidanları
     for (const [a, b, h] of [[-0.75, 6.0, 2.1], [-4.75, 7.1, 2.0]]) { const top = []; for (let i = 0; i < 6; i++) { let u = [a, b, yk(a, b)]; const f = i * 1.05 + r(); for (let k = 0; k < 5; k++) { const v = [u[0] + Math.cos(f) * 0.11 * (k + 0.6) * 0.8, u[1] + Math.sin(f) * 0.07, u[2] + h / 5 * (0.8 + r() * 0.3)]; cubuk(S, "hubbAhsap", W(...u), W(...v), 0.012, [0.42, 0.32, 0.22], 4); u = v; if (k > 1) top.push(v); } } yaprakla(S, "hubbOt", (q) => { const v = top[(q() * top.length) | 0], f = q() * 6.28; return [W(v[0] + (q() - 0.5) * 0.45, v[1] + (q() - 0.5) * 0.4, v[2] + (q() - 0.5) * 0.4), [Math.sin(f), Math.cos(f)]]; }, 230, r, R.gul, 0.042, true); }
   }
+  // Bankların solunda siyah çöp kutusu; türbenin arkasında kubbeye değen koyu yapraklı ağaç; önde kopmuş yapraklar
+  function yakin() {
+    const A2 = sokakK(S, 431), b = B1 + 2.55, p = P(-4.0, b); agacKoy(S, [["cinar", P(6.6, -7.4), 1.15, "ihlamur"]]); A2.blok("duz", p, X.t, g + KAL, 0.5, 0.42, 1.12, "#17191a"); A2.blok("duz", P(-4.0, b + 0.215), X.t, g + KAL + 0.82, 0.4, 0.012, 0.17, "#050606"); A2.blok("duz", p, X.t, g + KAL + 1.12, 0.56, 0.48, 0.05, "#26292a");
+    A2.yaprak(P, 160, (q) => [-9 + q() * 17, B1 + 2 + q() * 2.6], ["#7a5a34", "#94703f", "#5f4527"], { boy: 0.08, z: g + KAL + 0.02 });
+  }
   function onu() {
     // Duvarın önünde bordürlü çiçeklik: koni şimşirler, kızıl yapraklı çalılar; banklar ve siyah saksılar
     const b0 = B1 + 0.05, b1 = B1 + 1.75, z = KAL; toprak(S, o, "hubbBeton", () => SOL, () => SAG + 1.5, b0, b1, () => z + 0.06, R.toprak, [30, 4]); for (let a = SOL; a < SAG + 1.4; a += 1.0) S.kutu("hubbBeton", P(a + 0.5, b1 + 0.07), X.t, g + z - 0.15, 0.985, 0.14, 0.31, kar(R.bordur, 0.94 + r() * 0.1));
@@ -102,7 +108,7 @@ const N = [[-2.45, 6.5, 0.1, 0.6], [-2.5, 6.5, 0.9, 0.48], [-2.52, 6.5, 2.1, 0.4
     for (const s of [-2.52, -0.5]) { const L = 1.55, m = X.hat([s - L / 2, b1 + 0.62], [s + L / 2, b1 + 0.62]), m2 = (u, h, d = 0) => m(u, h + z, d); for (let i = 0; i < 4; i++) kutu("hubbAhsap", m2, L / 2, 0.44, L, 0.045, -0.12 + i * 0.12, -0.02 + i * 0.12, kar(R.bank, 0.95 + r() * 0.3)); if (s < -1) for (let i = 0; i < 2; i++) kutu("hubbAhsap", m2, L / 2, 0.62 + i * 0.15, L, 0.11, -0.2, -0.15, kar(R.bank, 0.95 + r() * 0.3)); for (const u of [0.14, L - 0.14]) { kutu("hubbBoya", m2, u, 0, 0.05, 0.44, -0.1, 0.32, R.siyah); if (s < -1) kutu("hubbBoya", m2, u, 0.4, 0.05, 0.5, -0.26, -0.2, R.siyah); } }
     for (const a of [-1.5, 0.52]) { S.kutu("hubbBoya", P(a, b1 + 0.72), X.t, g + z, 0.46, 0.46, 0.56, R.siyah); S.kutu("hubbBoya", P(a, b1 + 0.72), X.t, g + z + 0.54, 0.5, 0.5, 0.03, R.siyah); calilik(S, "hubb", P(a, b1 + 0.72), g + z + 0.54, { R: 0.3, H: a < 0 ? 0.68 : 0.98, n: 1800, L: [[0.12, 0.14, 0.04], [0.17, 0.18, 0.055], R.simsir[0], [0.16, 0.12, 0.045]], r, boy: 0.024, sivri: 0.4, koyu: 0.4 }); }
     // Sarı yeşil sürgünlü çalı ve koyu yapraklı küçük ağaç (solda, hazirenin gerisinde)
-    { const KY = [[0.07, 0.12, 0.065], [0.09, 0.15, 0.08], [0.12, 0.19, 0.1], [0.17, 0.24, 0.15]]; for (const [a, b, z0, L, q, n, by] of [[-8.0, 1.6, 2.6, R.sari, 1.3, 1500, 0.04], [-5.3, 1.9, 4.35, KY, 1.3, 2600, 0.07], [5.0, -3.9, 9.6, KY, 1.35, 2200, 0.085], [5.2, -3.9, 8.0, KY, 1.4, 2000, 0.085]]) { for (let i = 0; i < 5; i++) { const f = i * 1.3; cubuk(S, "hubbAhsap", W(a, b, 0), W(a + Math.cos(f) * q * (L === R.sari ? 0.6 : 0.22), b + Math.sin(f) * q * (L === R.sari ? 0.6 : 0.22), z0), L === R.sari ? 0.025 : 0.055, [0.3, 0.24, 0.19], 5); } if (L === KY) ag(Y("Ot"), (i, j) => { const f = -(i / 12) * 2 * PI, t = -PI / 2 + (j / 8) * PI, k = q * 0.72 * (1 + 0.12 * Math.sin(f * 3 + t * 4)); return W(a + Math.cos(f) * Math.cos(t) * k, b + Math.sin(f) * Math.cos(t) * k, z0 + Math.sin(t) * k * 1.05); }, 12, 8, () => [0.025, 0.04, 0.025]); yaprakla(S, "hubbOt", (w) => { const f = w() * 6.28, t = Math.acos(2 * w() - 1), k = q * (0.7 + 0.32 * w()) * (1 + 0.12 * Math.sin(f * 3 + t * 4)); return [W(a + Math.sin(t) * Math.cos(f) * k, b + Math.sin(t) * Math.sin(f) * k, z0 + Math.cos(t) * k * 1.08), [Math.sin(f), Math.cos(f)]]; }, n, r, L, by, true); } }
+    { const KY = [[0.07, 0.12, 0.065], [0.09, 0.15, 0.08], [0.12, 0.19, 0.1], [0.17, 0.24, 0.15]]; for (const [a, b, z0, L, q, n, by] of [[-8.0, 1.6, 2.6, R.sari, 1.3, 1500, 0.04], [-5.3, 1.9, 4.35, KY, 1.3, 2600, 0.07]]) { for (let i = 0; i < 5; i++) { const f = i * 1.3; cubuk(S, "hubbAhsap", W(a, b, 0), W(a + Math.cos(f) * q * (L === R.sari ? 0.6 : 0.22), b + Math.sin(f) * q * (L === R.sari ? 0.6 : 0.22), z0), L === R.sari ? 0.025 : 0.055, [0.3, 0.24, 0.19], 5); } if (L === KY) ag(Y("Ot"), (i, j) => { const f = -(i / 12) * 2 * PI, t = -PI / 2 + (j / 8) * PI, k = q * 0.72 * (1 + 0.12 * Math.sin(f * 3 + t * 4)); return W(a + Math.cos(f) * Math.cos(t) * k, b + Math.sin(f) * Math.cos(t) * k, z0 + Math.sin(t) * k * 1.05); }, 12, 8, () => [0.025, 0.04, 0.025]); yaprakla(S, "hubbOt", (w) => { const f = w() * 6.28, t = Math.acos(2 * w() - 1), k = q * (0.7 + 0.32 * w()) * (1 + 0.12 * Math.sin(f * 3 + t * 4)); return [W(a + Math.sin(t) * Math.cos(f) * k, b + Math.sin(t) * Math.sin(f) * k, z0 + Math.cos(t) * k * 1.08), [Math.sin(f), Math.cos(f)]]; }, n, r, L, by, true); } }
     // Kaldırım
     for (let a = -11.5, i = 0; a < 13; a += 0.82, i++) for (let b = b1 + 0.16, j = 0; b < 16.2; b += 0.6, j++) { const x = a + (j % 2) * 0.41, k = kar(sec(R.yer), 0.93 + r() * 0.1), t = r(), e = 0.006, q = [[x + e, b + e], [x + 0.82 - e, b + e], [x + 0.82 - e, b + 0.6 - e], [x + e, b + 0.6 - e]].map(([u, v]) => W(u, v, z + 0.025)); Y("Beton").dort(q[3], q[2], q[1], q[0], [t, 0, t + 0.2, 0, t + 0.2, 0.15, t, 0.15], k); }
   }
@@ -121,7 +127,7 @@ const N = [[-2.45, 6.5, 0.1, 0.6], [-2.5, 6.5, 0.9, 0.48], [-2.52, 6.5, 2.1, 0.4
   o.yap = () => {
     const bos = (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 13 && b > -9 && b < 19; }; aralikAc(S, o, bos); bosalt(S, o, [[-13, 14, -9, 21]]);
     sekizGovde(S, o, "hubb", R, { a: A, az0: AZ, dip: -0.4, Hs: 6.27, ak: 3.5, Hk: 7.15, kR: 3.24, kH: 1.95, kn: 22, boy: cep ? [0.28, 0.4] : [0.145, 0.24], en: cep ? [0.7, 1.4] : [0.3, 1.0], cik: 0.15, sil: 0.24, kcik: 0.12, yuz, esk: { ak: 0.14, nem: 0.2, leke: 0.05 }, alem: [[0.2, -0.03], [0.18, 0.06], [0.1, 0.1], [0.07, 0.2], [0.15, 0.27], [0.15, 0.32], [0.05, 0.38], [0.05, 0.5], [0.09, 0.55], [0.09, 0.6], [0.04, 0.66], [0.04, 0.74], [0.065, 0.79], [0.03, 0.9], [0.004, 1.02]] });
-    hazire(); agac(); onu(); evler();
+    hazire(); agac(); onu(); evler(); yakin();
   };
   return o;
 }

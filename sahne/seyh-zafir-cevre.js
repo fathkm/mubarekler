@@ -4,6 +4,7 @@ import { ccw, icinde } from "./yapi.js";
 import { TS, TSK, MR, MRK, MR as MR0, MRK as MRK0, KRE, KUR, KURK, YES } from "./seyh-zafir.js";
 import { duz, oval, sarmal, cevre } from "./mihrisah-ortak.js";
 import { P2, UV, kar, kasa, cubuk, ag, cokgen, renk, B } from "./barok-ortak.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const TEK = [[-7.5, -4.5], [-12.5, -4.5], [-12.4, -10], [-15.7, -10.1], [-15.7, -17.2], [-12.5, -17.2], [-12.5, -22.7], [-6.9, -22.7], [-6.8, -19.1], [13.7, -19.1], [13.6, -22.3], [19.5, -22.4], [19.5, -4.5], [14.6, -4.5], [14.6, -7.4], [-7.5, -7.4]];
 const KT = [10.07, 0.1], KH = 2.55, CS = [-11.8, 4.2], SET = 2.72, MI = [-14.1, -8.4], ADA = renk("#c3c6a9"), YE = renk("#6b7a68"), YEK = renk("#536152"), KR = renk("#d3cba8"), KAH = renk("#5a2d1d");
@@ -13,8 +14,8 @@ szCevre.hazirla = (S, o) => {
   const { P } = o, dk = (a, b, c, d) => ccw([P(a, c), P(b, c), P(b, d), P(a, d)]), T = ccw(TEK.map((q) => P(...q))); o.tek = T;
   o.sil = (b) => { const [r, n] = o.ab(...b.m); return Math.hypot(...b.m) < 14 || /Ertuğrul Tekke|Zafir/.test(b.ad || "") || (r > -21 && r < 20 && n > -24 && n < 6); };
   o.dolu.push(T, dk(KT[0] - 3.4, KT[0] + 3.4, KT[1] - 3.4, KT[1] + 3.4), dk(W4, 7.6, 0.9, 4)); o.duz = [22, 40];
-  o.alan.push(["cim", dk(-13.8, 20, -7.4, 4.2)], ["mermerZ", dk(-13.9, -4.1, -0.8, 0.8)], ["mermerZ", dk(-6, -4.1, -4.4, -0.8)], ["andezitZ", dk(-20, -14, -7.4, 7.2)], ["tuglaZ", dk(-14, 34, 4.2, 7.3)], ["kaldirim", dk(-14, 34, 7.3, 7.6)], ["cim", dk(-34, -20, -4, 6)]);
-  o.agac.push(["cinar", ...P(13.8, 6.8), 0.78], ["cinar", ...P(21, 6.7), 0.85], ["cinar", ...P(-24, 1), 0.8], ["cinar", ...P(-27, -12), 0.8], ["cinar", ...P(24, -8), 0.8], ["servi", ...P(16.5, 0.5), 0.6]);
+  o.alan.push(["cim", dk(-13.8, 20, -7.4, 4.2)], ["andezitZ", dk(-13.9, -4.1, -0.8, 0.8)], ["mermerZ", dk(-6, -4.1, -4.4, -0.8)], ["andezitZ", dk(-20, -14, -7.4, 7.2)], ["tuglaZ", dk(-14, 34, 4.2, 7.3)], ["kaldirim", dk(-14, 34, 7.3, 7.6)], ["cim", dk(-34, -20, -4, 6)]);
+  o.agac.push(["cinar", ...P(21, 6.7), 0.85], ["cinar", ...P(-24, 1), 0.8], ["cinar", ...P(-27, -12), 0.8], ["cinar", ...P(24, -8), 0.8], ["servi", ...P(16.5, 0.5), 0.6]);
   o.cevreSerbest = (r, n, x, y) => {
     if (icinde(T, x, y) || (Math.abs(r - KT[0]) < 3.6 && Math.abs(n - KT[1]) < 3.6) || (r > 4 && r < 8 && n > 0.6 && n < 4.4)) return false; if (Math.hypot(r - CS[0], n - CS[1]) < 1.2) return false;
     if (n > 4.7 && n < 30) return true; if (r < -14.3 && r > -19.3) return n > -3; if (Math.abs(n) < 0.7 && r <= -4.7 && r > -14.4) return true; if (r > -6.2 && r < -4.7 && n < 0.7 && n > -4) return true; return r > -13.6 && r < 20 && n > -4.2 && n < 3.9 ? !(Math.abs(n) < 1.2) || true : false;
@@ -24,7 +25,13 @@ const W4 = 4.2;
 
 export function szCevre(S, o) {
   const { P, Q, Z, u, v, cep } = o, hat = (...p) => (S.duvarHat ||= []).push(p); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [r, n] = o.ab(x, y); return !(r > -22 && r < 24 && n > -26 && n < 13); });
-  kutuphane(); cesme(); citler(); bahce(); tekke(); minare(); set();
+  kutuphane(); cesme(); citler(); bahce(); tekke(); minare(); set(); yakinCevre();
+  // Bahçenin arkasında ve yanında yüksek çınarlar; çimde dökülmüş yapraklar, duvar dibinde toprak dolu kovalar
+  function yakinCevre() {
+    const A2 = sokakK(S, 301); agacKoy(S, [["cinar", P(-9.4, -6.2), 0.95, "cinar"], ["cinar", P(6.6, 6.6), 1.25, "cinar"], ["cinar", P(9.4, -10.6), 1.3, "cinar"]]);
+    A2.yaprak(P, 360, (q) => [-13.6 + q() * 9, -6.4 + q() * 10.2], ["#8a5f33", "#a4763f", "#6e4d2b"], { boy: 0.11, disi: (a, b) => Math.abs(b) < 1 });
+    for (const [a, c] of [[-9.7, "#23272a"], [-9.3, "#d8b32a"]]) S.torna("duz", P(a, 3.7), [[0.12, Z], [0.15, Z + 0.24], [0.14, Z + 0.25], [0.004, Z + 0.22]], 12, renk(c));
+  }
 
   /* ================= Kütüphane ================= */
   function kutuphane() {

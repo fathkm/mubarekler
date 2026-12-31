@@ -14,6 +14,7 @@ import { isle } from "./foto.js";
 import { doku } from "./dokular.js";
 import { renk } from "./yapi.js";
 import { eMalzeme, levhaM, karoT, parkeT, kafes, fener, doseme, yerM } from "./bulut-e-ortak.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 335.8, L = 6.65, EN = 4.05, HP = 3.76, HU = 3.95; // uzun yüz, dar yüz, pahın altı ve üstü
 const SR = -2.02, HR = 4.88, SB = 0.5, HB = 4.13, SA = -4.1, HA = 4.36; // mahya, sağ ve sol saçak
@@ -119,5 +120,10 @@ export function huseyinSadik(S) {
     { const x = 1.35, h = 1.35; pano("hsdCamK", B, D4(x - 0.5, x + 0.5, h, h + 1.25), 0.012); for (const e of [-1, 1]) kutu("hsdBoya", B, x + e * 0.5, h, 0.07, 1.25, 0, 0.05, R.beyaz); for (const y of [h, h + 1.2]) kutu("hsdBoya", B, x, y, 1.07, 0.07, 0, 0.05, R.beyaz); for (let i = 0; i <= 8; i++) { const u = x - 0.58 + i * 0.145; let p = null; for (let j = 0; j <= 6; j++) { const t = j / 6, q = B(u, h - 0.1 + t * 1.45, 0.1 + 0.22 * Math.sin(Math.PI * Math.min(1, t * 1.25)) ** 0.8 * (t < 0.8 ? 1 : 0.6)); if (p) cubuk(S, "hsdBoya", p, q, 0.008, R.sac, 4); p = q; } } }
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 9 && b > -7 && b < 8; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 9, -7, 8]]); uzun(); dar(); cati(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Açık gri kilitli parke, duvar dibinde ot, sağda bahçeden taşan sarmaşık
+    A.serit("Parke", P(-4.9, 2.7), P(8.9, 2.7), 4.8, { ust: 0.035, c: [2.3, 2.12, 1.9] }); A.serit("Parke", P(-2.6, -3.9), P(-2.6, 0.3), 4.6, { ust: 0.035, c: [2.3, 2.12, 1.9] });
+    for (const a of [0.8, 2.6, 4.1]) A.cali(P(a, 0.16), { R: 0.12, H: 0.2, n: 60, b: 0.035, K: YES.acik }); A.cali(P(8.7, 0.2), { R: 0.6, H: 2.2, n: 900, b: 0.085, K: YES.acik });
+  });
 }

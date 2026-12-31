@@ -18,6 +18,7 @@ import { hazireTas } from "./hazire-tas-ortak.js";
 import { mezarlar, sacPerde, yonV } from "./dort-turbe-ortak.js";
 import { cdrMalzeme, R } from "./cenderecizade-doku.js";
 import { icKur, cdrCanli } from "./cenderecizade-ic.js";
+import { cevre30, YES } from "./cevre30.js";
 
 export const X0 = -1.4, X1 = 6, Y0 = -6, Y1 = 1.4, C = [2.3, -2.3], F = -0.48; // gövde sınırları, ortası, iç döşeme
 const H = 4.45, BZ = -0.6, PX = -2.97, PA = -4.39, PB = -0.21, HP = 3.3, DW = 0.48; // duvar üstü, bahçe kotu, girişin ön yüzü, yanları, yüksekliği, kapı yarım eni
@@ -110,5 +111,10 @@ export function cenderecizade(S) {
     sacPerde(S, "cdrSac", [10.35, -4.8], [10.35, -12.5], () => g, 2.3, R.sac, r); // sokağın karşısındaki sac perde
   }
   o.yap = () => { const bos = (x, y) => x > -13 && x < 10.6 && y > -28 && y < 5; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); govde(); giris(); hazireDuvari(); cesme(); bahce(); icKur(S, o, T); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Duvar önündeki kısa demir babalar, tek yön levhası, yolda kapak ve duvar dibinde ot
+    for (const y of [-10.6, -8.4, -6.2, -4.2]) A.baba([6.5, y], { H: 0.75, R: 0.06, c: "#3a3a3a", bant: null }); A.direkCubuk([6.16, -2.6, g + 2.55], [6.42, -2.6, g + 2.55], 0.02, "#7d8284"); A.yuvarlakLevha([6.42, -2.6], [0, -1], 2.55, { R: 0.27, z: g });
+    A.tarh([6.2, -16], [6.2, -3], 0.22, { h: 0.16, sik: 80, by: 0.05, K: YES.acik }); S.torna("cvoDemir", [8.3, -7.4], [[0.32, S.h(8.3, -7.4) + 0.04], [0.32, S.h(8.3, -7.4) + 0.05], [0.001, S.h(8.3, -7.4) + 0.051]], 20, A.renk("#57534e"));
+  });
 }

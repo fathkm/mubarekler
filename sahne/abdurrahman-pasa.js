@@ -17,6 +17,7 @@ import { cali } from "./vezir-ortak.js";
 import { yuvarPetek, kapaF } from "./pasa-petek-ortak.js";
 import { hazireTas, tasYuz } from "./hazire-tas-ortak.js";
 import { kupTasT, sacPerde, mezarlar, yonV } from "./dort-turbe-ortak.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const RK = 5.45, A = RK * Math.cos(PI / 8), HB = A * Math.tan(PI / 8), H = 7.8, AZ = 83.5; // köşe yarıçapı, yüz uzaklığı, yarım yüz, duvarın üstü, doğu yüzünün yönü
 const R = {
@@ -41,7 +42,7 @@ export function abdurrahmanPasa(S) {
     serbest: (x, y) => { if (Math.hypot(x, y) < 6.1) return false; if (hazir(x, y) && y < 22 && x > -23) return false; if (Math.abs(x - hx(y)) < 0.7 && y > 2.5 && y < 20) return false; return undefined; },
     dolu: [GOV], sil: (b) => { const [x, y] = b.m; return Math.hypot(x, y) < 6.5 || b.p.some(([a, c]) => a > -13 && a < 17.5 && c > -14 && c < 13) || b.p.some(([a, c]) => Math.hypot(a, c) < 6.2); },
     alan: [["tasZ", [[-14, -17], [15, -17], [14, -6], [9.5, 13], [4.6, 13], [4.8, 3], [-4.6, -2.6], [-14, 0.4]]], ["cim", [[-22, 2.8], [-5, -2], [4.6, 3], [4.4, 11.5], [2, 20], [-22, 20]]]],
-    agac: [["servi", -5.5, 9.5, 1.05], ["servi", 0.4, 9.6, 1.0], ["servi", 1.6, 12.6, 1.15], ["servi", -1.4, 14.2, 1.1], ["servi", -3.4, 11.8, 1.05], ["servi", -1.6, 18, 1.2], ["servi", 1.2, 16.4, 1.15], ["servi", -12.5, 7.5, 1.0], ["servi", -10.5, 13.5, 1.1], ["servi", -17, 9, 0.95], ["servi", 0.2, 19.6, 1.15], ["servi", -5.6, 16.5, 1.1], ["servi", -8.6, 15, 1.05], ["cam", -8.5, 3.2, 0.6]], yuru: [13.5, -9, 0, 0]
+    agac: [["servi", 13.6, 4.5, 1.25], ["servi", 13.2, 9.5, 1.15], ["servi", -9.4, 5.6, 1.2], ["servi", -5.5, 9.5, 1.05], ["servi", 0.4, 9.6, 1.0], ["servi", 1.6, 12.6, 1.15], ["servi", -1.4, 14.2, 1.1], ["servi", -3.4, 11.8, 1.05], ["servi", -1.6, 18, 1.2], ["servi", 1.2, 16.4, 1.15], ["servi", -12.5, 7.5, 1.0], ["servi", -10.5, 13.5, 1.1], ["servi", -17, 9, 0.95], ["servi", 0.2, 19.6, 1.15], ["servi", -5.6, 16.5, 1.1], ["servi", -8.6, 15, 1.05], ["cam", -8.5, 3.2, 0.6]], yuru: [13.5, -9, 0, 0]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis = { u: yonV(dikey ? 130 : 124), e: dikey ? 0.14 : 0.08, d: dikey ? 27 : 19 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -95,5 +96,10 @@ export function abdurrahmanPasa(S) {
     for (let i = 0; i < (cep ? 60 : 320); i++) { const t = r(), x = 11.3 - t * 14.5 + (r() - 0.5) * 0.4, y = -3.0 - t * 6.6 + Math.sin(t * 9) * 0.2 + (r() - 0.5) * 0.3; if (Math.sin(t * 40) + r() < 0.4) continue; ot(Y("Ot"), W(x, y, 0), 0.03 + r() ** 2 * 0.1, r, R.ot, 4); }
   }
   o.yap = () => { const bos = (x, y) => (x > -14 && x < 15 && y > -18 && y < 13) || (hazir(x, y) && x > -22 && y < 20); aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); govde(); perde(); cevre2(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Mezarlığın arasından geçen Arnavut kaldırımı yol, iki kenarında ot, yol kenarında ahşap direk ve servi sırası
+    A.serit("Arnavut", [11.6, -13], [7.2, 12.6], 4.6, { ust: 0.07, c: [2.6, 2.5, 2.35] }); A.tarh([5.3, 3.4], [4.9, 12.6], 0.45, { h: 0.22, sik: 110, by: 0.06, K: YES.acik }); A.tarh([11.6, 0.5], [9.7, 12.6], 0.8, { h: 0.3, sik: 110, by: 0.07, K: YES.acik });
+    A.direkCubuk([11.9, 7.4, S.h(11.9, 7.4) - 0.1], [11.8, 7.4, S.h(11.9, 7.4) + 7.2], 0.075, "#4a3d31", "Ahsap", 8);
+  });
 }

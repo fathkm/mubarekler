@@ -12,6 +12,7 @@ import { sahide } from "./fatma-sultan-mezar.js";
 import { agacEkle, arac, plan } from "./bulut-b-ortak.js";
 import { lekeSer } from "./bulut-b13-ortak.js";
 import { bmMalzeme, R } from "./bulak-mustafa-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 225, A = 2.96, Z = 1.225, KAL = 0.45, SK = -0.604, CK = -1.05, DV = 4.83, HP = 0.238, HQ = -0.559, HD = -0.5; // apotem, yarım kenar, duvar kalınlığı, sokak, çukur, ön duvarın yüzü, korkuluk üstü ve altı, iç döşeme
 // Kaş kemerin yarısı (sağ yan, alttan tepeye): genişleyen alt boşluk, mukarnaslı konsol, yuvarlak omuz, basamak, içbükey tepe
@@ -84,5 +85,9 @@ export function bulakMustafa(S) {
   }
   const W2 = (u, h, d) => W(u, d, h);
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 9.5 && b > -7.5 && b < 15; }; aralikAc(S, o, bos); bosalt(S, o, [[-9.5, 9.5, -7.5, 15]]); agacEkle(S, [["cinar", ...P(5.2, -5.4), 1.75], ["cinar", ...P(0.8, -8.4), 1.9], ["mese", ...P(9.6, -7.0), 1.3], ["ihlamur", ...P(-5.4, -5.6), 1.0], ["servi", ...P(8.6, -6.8), 1.0, "servi"]]); YUZ.forEach(yuz); ust(); kabir(); cevre(); levha("bmBoya", YUZ[0], -0.94, 0.98, 0.026, 0.2, 0.31); };
-  void serit; void gs; return o;
+  void serit; void gs; // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Hazirenin arkasını kapatan koyu, sık ağaçlar
+    A.ladin([9.4, 8.6], { R: 3, H: 9.5, n: 2600, b: 0.26, K: YES.koyu }); A.ladin([7.2, 2.4], { R: 2.5, H: 10, n: 2200, b: 0.26, K: YES.koyu }); A.cali([5.2, 4.2], { R: 0.9, H: 1.5, n: 600, b: 0.08, K: YES.simsir });
+  });
 }

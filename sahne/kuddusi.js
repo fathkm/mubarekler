@@ -1,6 +1,7 @@
 // AHMED KUDDÛSÎ MAKAMI (Bor, Niğde): dört yol ağzında sekizgen, koyu kesme taş görünümlü yapı; geniş dişli saçak, sekizgen kasnak ve yeşil kubbe.
 // Dayanak: Commons'taki tek serbest fotoğraf (Dosseman, 4 Mayıs 2019, CC BY-SA 4.0; güneydoğudan). Üç basamak ve 1985 açılışı: Niğde İl Kültür ve Turizm Müdürlüğü, Türbeler.
 // Ölçüler fotoğraf oranından (yapı çapı 8,2 m kabulüyle). Fotoğrafta görünmeyen üç yüz, görünenlerin sırasıyla sürdürüldü. İç mekânın fotoğrafı yok: içerisi modellenmedi.
+import { komsu, turler } from "./bulut-c-cevre.js";
 import { ccw } from "./yapi.js";
 import { duz, cevre } from "./mihrisah-ortak.js";
 import { P2, UV, kar, cokgen, cubuk, ag, B, renk } from "./barok-ortak.js";
@@ -23,7 +24,7 @@ export function kuddusi(S) {
   const o = {
     merkez: [0, 0], yari: 5.6, on: yon(145), tepe: 9.2, vakit: "ogle", insanOto: 0, duz: [12, 27], yayDar: [-12, 12], bakis: { u: yon(139), e: 0.05, d: 19.5 }, hedefKay: [0, 0], get icKat() { return kat; }, T: (x, y) => [x, y],
     dolu: [ccw(sek(AP)), ccw(KUY), ccw(DUK)], alan: [["kaldirimZ", ccw([[-13, -11], [12.5, -11], [13, 12], [-13, 9]])]], engeller: [], sil: (b) => { const [x, y] = b.m; return Math.hypot(x + 22, y - 14) < 9 || Math.hypot(x + 10, y - 27) < 9 || Math.hypot(x, y) < 9; },
-    agac: [["servi", -1.5, 14.5, 0.98], ["servi", -0.5, 15.2, 0.85], ["servi", -2.5, 15.4, 0.88], ["servi", -1.2, 16.2, 0.92], ["servi", -5.6, 14.2, 0.78], ["servi", -6.5, 14.9, 0.7], ["cinar", 3.6, 19, 0.85], ["cam", -31, 24, 1.1], ["cam", -27, 26, 0.95], ["cam", -36, 21, 1.15], ["cam", -13.5, 40, 1], ["cam", -17.5, 25.5, 0.9]],
+    agac: [["cam", 4.4, 13.4, 1.15, "karacam"], ["cam", 8.2, 15.2, 1.3, "karacam"], ["cam", 1.2, 16.4, 1.2, "karacam"], ["cam", 12.2, 13.2, 1.2, "karacam"], ["cam", -4.6, 17.4, 1.05, "ladin"], ["cam", -9, 15.6, 0.95, "ladin"], ["cam", -13.4, 11.6, 1.0, "ladin"], ["cam", -16.6, 6.8, 1.15, "karacam"], ["cinar", 15, 18, 1.0], ["cam", -31, 24, 1.1], ["cam", -27, 26, 0.95], ["cam", -36, 21, 1.15], ["cam", -13.5, 40, 1], ["cam", -17.5, 25.5, 0.9]],
     yuru: [...n.map((v) => v * 12), ...n.map((v) => v * 6)], icMalzeme: () => yasli(kbMalzeme(S.cep), YAS),
     serbest: (x, y) => { kat = Z; const u = x * n[0] + y * n[1], v = x * t[0] + y * t[1]; if (ic(cv, x, y, -0.35)) { if (Math.abs(v) > 0.62 || u < AP + 0.35) return false; kat = Z + (u > 5.9 ? 0 : u > 5.55 ? PL / 3 : u > 5.2 ? (PL * 2) / 3 : PL); return true; } return undefined; },
     ziyaret: () => [
@@ -33,7 +34,7 @@ export function kuddusi(S) {
       { yol: [Q(12.5, -3, 1.7), K(11, 0, 1.7), K(8.9, 0, 1.68)], bak: K(3.8, 0, 2.15), ad: "Kapıda", yazi: "Makama üç basamakla çıkılır. Ahmed Kuddûsî şiirlerini halkın anlayacağı bir dille yazmıştır. Burada durulur, ruhuna Fâtiha okunur." }
     ],
     insan: () => [[...K(9.6, 0.5, 0).slice(0, 2), Z, [0, 0], "dua", "amca"], [-8.6, -10, Z, [0, 0], "bagli", "ceketli", 1]],
-    yap: () => { govde(); kasnak(); kaide(); korkuluk(); bitki(); bufe(); dukkan(); }
+    yap: () => { turler(S, o); govde(); kasnak(); kaide(); korkuluk(); bitki(); bufe(); dukkan(); }
   };
   return o;
 

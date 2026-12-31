@@ -14,6 +14,7 @@ import { orgu, eskime } from "./surici-orgu.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { D4 } from "./vezir-ortak.js";
 import { bcMalzeme, iz, yolBosalt, yaprakKume, mermerT } from "./bulut-c-ortak.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 144.4, TOP = 1.0, KAP = 1.05, A0 = -2, A1 = 4.2, B1 = 1; // yön, toprak, duvar kapağının üstü, parmaklığın sol ve sağ ucu, ön çizgisi
 const BINA = [[-19.1, 12], [-7.5, -1.8], [-0.1, 3.5], [-7.5, 18.6]];
@@ -67,9 +68,11 @@ export function canfedaHatun(S) {
     for (let i = 0; i < N; i++) { const a = -2.15 + r() * 6.2, b = 0.92 - r() ** 1.3 * 3.6; if (bos(a, b) || (a > 2 && b < -2)) continue; const h = 0.05 + 0.1 * r() + (b < 0.5 ? 0.05 : 0), z = TOP + h, s = 0.009 + r() * 0.01, c = ton(sec(R.yonca), 0.16), f = r() * 6; for (let k = 0; k < 3; k++) { const e = f + k * 2.09, C = Math.cos(e), D = Math.sin(e); Yo.dort(V(a, b, z), V(a + (C + D * 0.55) * s, b + (D - C * 0.55) * s, z + 0.005), V(a + C * 1.7 * s, b + D * 1.7 * s, z), V(a + (C - D * 0.55) * s, b + (D + C * 0.55) * s, z + 0.005), [0, 0, 1, 0, 1, 1, 0, 1], kar(c, 0.85 + r() * 0.3)); } }
     for (let i = 0; i < 170; i++) { const a = -2.1 + r() * 6.1, b = 0.8 - r() * 3.4; if (bos(a, b) || (a > 2 && b < -2)) continue; yaprakKume(S, "cfOt", V, [a, b, TOP + 0.06], 0.17, 0.11, cep ? 30 : 60, R.yonca, 0.03, r, { sark: 0.5, en: 0.6 }); }
   }
+  // Sağdaki komşu bahçenin ağaçları ve yola dökülmüş yapraklar
+  function yakin() { const A2 = sokakK(S, 451); agacKoy(S, [["cam", P(6.4, -4.6), 0.6, "ladin"], ["cinar", P(8.6, -3.0), 0.95, "ihlamur"], ["cinar", P(9.8, -6.8), 1.1, "ihlamur"]]); A2.yaprak(P, 220, (q) => [-3 + q() * 8, 1.5 + q() * 2.4], ["#a8823c", "#8d6a33", "#6f5228"], { boy: 0.06 }); }
   function yapi() { // arkadaki beyaz kaplamalı yapı: yatay derzler; öteki yüzleri sade
     const H = 9.5, L = BINA.map((q) => ab(...q)); L.forEach((p, i) => { const M = hat(p, L[(i + 1) % 4]), D = i === 1; pano("cfBeyaz", M, D4(0, M.l, -0.5, H), 0, R.beyaz); for (let h = 1.95; h < H; h += D ? 0.42 : 1.4) kutu("cfBoya", M, M.l / 2, h, M.l, 0.018, -0.01, 0.004, R.derz); for (const u of [0.35, M.l - 0.35]) kutu("cfBeyaz", M, u, -0.5, 0.7, H + 0.5, -0.02, 0.07, kar(R.beyaz, 0.96)); kutu("cfBeyaz", M, M.l / 2, H, M.l + 0.3, 0.3, -0.4, 0.15, kar(R.beyaz, 0.92)); }); Y("Beton").duz(BINA, null, g + H + 0.02, R.kapak);
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -6 && a < 6.5 && b > -4.5 && b < 5; }; aralikAc(S, o, bos); bosalt(S, o, [[-6, 5.2, -4.5, 5]]); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return a > -3.8 && a < 4.6 && b > -3.6 && b < 1.4; }); taslar(); hazire(); yapi(); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -6 && a < 6.5 && b > -4.5 && b < 5; }; aralikAc(S, o, bos); bosalt(S, o, [[-6, 5.2, -4.5, 5]]); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return a > -3.8 && a < 4.6 && b > -3.6 && b < 1.4; }); taslar(); hazire(); yapi(); yakin(); };
   return o;
 }

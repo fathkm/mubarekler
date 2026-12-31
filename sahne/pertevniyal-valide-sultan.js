@@ -11,6 +11,7 @@ import { tuval, rasgele } from "./dokular.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { yerM, ters, eMalzeme, levhaM, doseme, izSer, dalLevhaT } from "./bulut-e-ortak.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 95, W2 = 2.8, KW = 5.4, KB = -1.47, HC = 4.94, HP = 5.56, ARK = -8.6; // orta yarı en, kanat ucu, kanat geri çekilmesi, saçak, korkuluk, arka yüz
 const R = { siva: renk("#aca199"), sivaK: renk("#9c928a"), kaide: renk("#8d847c"), kursun: renk("#4b4d50"), dam: renk("#77767a"), mermer: T_(["#9b968f", "#908b84", "#a5a099"]), mermerG: T_(["#83827f", "#777674", "#8f8d89"]), demir: renk("#a5a29a"), ic: renk("#6d6257"), kapi: renk("#cfc9bd"), kubbe: renk("#b9b4a9"), altin: renk("#d58a3f"), font: renk("#77797b"), yol: T_(["#bdb9b1", "#b1ada5", "#c7c3bb"]), kum: renk("#c9c0b1"), ot: T_(["#5f7d35", "#6f8c40", "#547030"]), siyah: renk("#26282a"), levha: renk("#b59a78") };
@@ -61,10 +62,17 @@ export function pertevniyal(S) {
     kutu("pvsBoya", M, x - 0.96, 2.42, 0.13, 0.26, 0, 0.05, R.demir); kutu("pvsBoya", M, x + 0.94, 1.62, 0.16, 0.3, 0, 0.04, R.demir);
   }
   /* ---------- Hazire: yol, bordürler, sütun taşlar, dökme demir parmaklıklar ---------- */
+  const CI = [2.1, 1.95, 1.5];
+  // Soldaki eski kesme taş duvar, arkasında büyük çınar, köşedeki koyu yapraklı ağaç; çimde yapraklar
+  function cevre() {
+    const A2 = sokakK(S, 311); agacKoy(S, [["cinar", P(-7.6, -3.4), 0.85, "ihlamur"], ["cinar", P(-1.4, -12.6), 1.5, "cinar"]]);
+    { const M = hat([-22, -9.5], [-10.8, -9.5]), RT = ["#8d8577", "#9b9384", "#7f786b", "#a69d8c"].map((q) => renk(q)); for (let j = 0; j < 9; j++) { let u = 0; while (u < M.l) { const w = Math.min(M.l - u, 0.6 + r() * 0.7); kutu("pvsDuz", M, u + w / 2, -0.2 + j * 0.36, w - 0.012, 0.35, -0.5, r() * 0.02, kar(RT[(r() * 4) | 0], 0.9 + r() * 0.2)); u += w; } } kutu("pvsDuz", M, M.l / 2, 3.04, M.l + 0.1, 0.16, -0.58, 0.08, renk("#8b8477")); }
+    A2.yaprak(P, 420, (q) => [-10.5 + q() * 21, 3.2 + q() * 9], ["#a8742f", "#8c5c2a", "#c08c3a"], { boy: 0.1, z: g + 0.02, disi: (a, b) => (a > 2.4 && a < 4.6 && b > 4.4 && b < 7.6) || (a > -4 && a < -1.7 && b > 6 && b < 9.7) });
+  }
   function bahce() {
     const D = Y("Duz"), tas = (a0, a1, b0, b1, h, c) => { const M = hat([a0, b1], [a1, b1]); kutu("pvsDuz", M, (a1 - a0) / 2, h - 0.35, a1 - a0, 0.35, b0 - b1, 0, c); };
     doseme(D, W, -KW - 1.3, KW + 1.3, KB, 2.75, 0.015, 4, R.kum); for (const s of [-1, 1]) doseme(D, W, s < 0 ? -KW - 1.3 : KW, s < 0 ? -KW : KW + 1.3, ARK - 1, KB, 0.015, 4, R.kum);
-    doseme(Y("Cim"), W, -11.2, 11.6, 2.9, 12.8, 0.012, 3, [1, 1, 1]); doseme(Y("Cim"), W, -11.2, -KW - 1.3, -8.5, 2.9, 0.012, 3, [1, 1, 1]); doseme(Y("Cim"), W, KW + 1.3, 11.6, -8.5, 2.9, 0.012, 3, [1, 1, 1]);
+    doseme(Y("Cim"), W, -11.2, 11.6, 2.9, 12.8, 0.012, 3, CI); doseme(Y("Cim"), W, -11.2, -KW - 1.3, -8.5, 2.9, 0.012, 3, CI); doseme(Y("Cim"), W, KW + 1.3, 11.6, -8.5, 2.9, 0.012, 3, CI);
     // Yol taşları ve iki yanında alçak bordür
     for (let b = 0.8; b < 13.2; b += 0.92) for (let i = 0; i < 2; i++) { const a = -0.62 + i * 0.63; tas(a, a + 0.615, b, b + 0.905, 0.03 + r() * 0.008, kar(sec(R.yol), 0.92 + r() * 0.12)); }
     const bor = (a0, a1, b0, b1) => { const uz = a1 - a0 > b1 - b0, l = uz ? a1 - a0 : b1 - b0, n = Math.max(1, Math.round(l / 1.15)); for (let i = 0; i < n; i++) { const p = (l * i) / n, q = (l * (i + 1)) / n - 0.012, c = kar(sec(R.mermerG), 0.88 + r() * 0.12); uz ? tas(a0 + p, a0 + q, b0, b1, 0.3, c) : tas(a0, a1, b0 + p, b0 + q, 0.3, c); } }; bor(-8.4, -1.25, 2.75, 3.1); bor(0.95, 8.8, 2.75, 3.1); bor(-1.95, -1.05, 3.1, 3.75); bor(0.8, 1.55, 3.1, 3.75); bor(-0.98, -0.78, 3.75, 13.2); bor(0.72, 0.92, 3.75, 13.2); bor(8.5, 8.8, 3.1, 12);
@@ -86,6 +94,6 @@ export function pertevniyal(S) {
     for (const [a, b] of [[-4.3, 2.2], [5.8, 1.9], [-7.3, 1.6]]) { const c = P(a, b); S.torna("pvsBoya", c, [[0.07, 0], [0.05, 0.12], [0.028, 0.2], [0.028, 1.75], [0.06, 1.8], [0.03, 1.85], [0.09, 1.92], [0.13, 2.12], [0.14, 2.14], [0.06, 2.24], [0.01, 2.32]].map(([q, h]) => [q, g + h]), 8, R.siyah); }
     cimen(S, "pvsOt", W, cep ? 300 : 1100, (z) => { let a, b; do { a = -11 + z() * 22; b = 3.2 + z() * 9.5; } while ((a > -1.1 && a < 1.05) || (a > 2.4 && a < 4.6 && b > 4.4 && b < 7.6) || (a > -4 && a < -1.7 && b > 5.9 && b < 9.7)); return [a, b, 0]; }, r, R.ot, [0.04, 0.09]);
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 13 && b > -12 && b < 16; }; aralikAc(S, o, bos); bosalt(S, o, [[-13, 13, -12, 16]]); govde(); bahce(); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 13 && b > -12 && b < 16; }; aralikAc(S, o, bos); bosalt(S, o, [[-13, 13, -12, 16]]); govde(); bahce(); cevre(); };
   return o;
 }

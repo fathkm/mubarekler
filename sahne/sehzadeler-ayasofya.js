@@ -13,6 +13,7 @@ import { ccw } from "./yapi.js";
 import { sacak, mekikPen, mekikBos, kemN, cokgen, otlar, T8, calilik } from "./sekiz-ortak.js";
 import { szayMalzeme, R } from "./sehzadeler-ayasofya-doku.js";
 import { szayIc, szayCanli, IZ } from "./sehzadeler-ayasofya-ic.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const A = 4.2, HS = 6.2, KU = 3.28, RB = 6.2, RW = 1.7, RZ = 0.1, RH = 3.27; // yüz uzaklığı, saçak, orta kuşak, revakın ön sınırı, yarı eni, döşemesi, saçağı
 const MUR = [[-7.5, -18.8], [-6, -8.2], [4.2, -5.0], [12.4, -10.4], [11, -21.5], [1, -25.5]], MRV = [[4.6, -4.7], [8.3, 0.9], [16.8, -5.8], [12.7, -10.9]];
@@ -23,7 +24,7 @@ export function sehzadelerAyasofya(S) {
     yer: (x, y, h) => { const d = Math.hypot(Math.max(0, -13 - x, x - 17), Math.max(0, -26 - y, y - 15)); return g - 0.08 + (h - g + 0.08) * yum(0, 12, d); },
     serbest: (x, y) => { const u = Math.max(Math.abs(x), Math.abs(y), (Math.abs(x) + Math.abs(y)) * 0.7071); if (Math.abs(x) < 0.48 && y > 2.2 && y < 6.8) return true; if (Math.abs(x) < 1.7 && y > 0 && y < 2.3) return true; if (u < A + 0.4 || (Math.abs(x) < RW + 0.3 && y > 0 && y < RB + 0.4)) return false; return undefined; },
     dolu: [cokgen(8, A + 0.1, 0), [[-2, 4], [2, 4], [2, 6.6], [-2, 6.6]], MUR, MRV], sil: (b) => { const [x, y] = b.m; return Math.hypot(x, y) < 3.5 || (x > -7 && x < 13 && y > -25 && y < -4) || (x > 5 && x < 14 && y > -9 && y < 0); },
-    alan: [["tasZ", [[-5, 3], [16, 3], [16, 14.5], [-5, 14.5]]], ["cim", [[-12.5, -14], [-5.2, -14], [-5.2, 13], [-12.5, 13]]]], agac: [["cam", -11.3, 2.4, 0.7]], yuru: [-3, 12, 6, 10]
+    alan: [["tasZ", [[-5, 3], [16, 3], [16, 14.5], [-5, 14.5]]], ["cim", [[-12.5, -14], [-5.2, -14], [-5.2, 13], [-12.5, 13]]]], agac: [], yuru: [-3, 12, 6, 10]
   });
   o.ziyaret = () => [
     { yol: [W(3.6, 12.2, 1.8), W(2.6, 10.6, 1.75)], bak: W(0, 1, 3.6), ad: "Şehzadeler Türbesi", yazi: "Ayasofya haziresinde, III. Murad Türbesi’ne bitişiktir. 1580’e tarihlenir ve Mimar Sinan’a nisbet edilir. Dıştan sekiz kenarlıdır; üstünü iç içe iki kabuktan oluşan, dışı kurşunla kaplı bir kubbe örter." },
@@ -89,14 +90,19 @@ export function sehzadelerAyasofya(S) {
     const K = [0.2, 0.5, 0.8].map((t, i) => [L * t, i === 1 ? 1.55 : 1.3]), alt = [[0, 3.6]]; for (const [x, w] of K) alt.push(...kemN("bas", w, w * 1.05, 3.6, 18, x)); alt.push([L, 3.6]); const Mi = X.hat(ab(...q[1]), ab(...q[2])); pano("szayMermer", on, [...alt, [L, Hr], [0, Hr]], 0.02, R.mermer[0]); pano("szayMermer", Mi, [...alt.map(([u, h]) => [L - u, h]).reverse(), [L, Hr], [0, Hr]], 0.3, R.mermer[1]); for (const [x, w] of K) { yanlar("szayMermer", on, kemN("bas", w, w * 1.05, 3.6, 18, x).slice().reverse(), 0.02, -0.3, R.mermer[1]); kemerTas(Y("Mermer"), on, kemN("bas", w, w * 1.05, 3.6, 18, x), kemN("bas", w + 0.32, w * 1.05 + 0.3, 3.6, 18, x), 13, 0.035, (i) => (i % 2 ? R.kizil : R.beyaz), { dd: 0.012, bos: 0.002 }); } for (let i = 0; i < 4; i++) { const u = [0.2, (K[0][0] + K[1][0]) / 2, (K[1][0] + K[2][0]) / 2, L - 0.2][i], c = on(u, 0, -0.14).slice(0, 2); S.torna("szayMermer", c, [[0.34, g], [0.34, g + 0.9], [0.2, g + 0.92]], 14, R.mermer[1]); S.torna("szayMermer", c, [[0.21, g + 0.9], [0.18, g + 3.1]], 16, kar(R.somaki, 1.1)); S.torna("szayBoya", c, [[0.19, g + 3.04], [0.23, g + 3.08], [0.19, g + 3.14]], 16, R.altin); S.torna("szayMermer", c, [[0.19, g + 3.12], [0.24, g + 3.3], [0.36, g + 3.56], [0.36, g + 3.64]], 12, R.mermer[0]); }
     const rp = ccw(MRV); sacak(T, rp, g + Hr, { tas: R.silme, kursun: R.kursun, kursunK: R.kursunK, cik: 0.7, boy: 0.35, ic: 2.6, egim: 1.1 }); Y("Mermer").duz(rp.slice().reverse(), null, g + Hr, kar(R.mermer[1], 0.7), 4); S.kutu("szayDuz", [10.6, -5.1], [0.785, -0.62], g - 0.2, 10.6, 6.6, 1.0, R.mermer[1], 0.9); for (let i = 0; i < 3; i++) kutu("szayDuz", on, L / 2, 0, 3.2, 0.62 - i * 0.2, 0, 0.35 + i * 0.32, R.mermer[2]);
   }
+  // Revakın yanındaki eğik bilgi kürsüsü ve çim kenarındaki küçük tabela (yazıları okunmadığı için boş), geniş taçlı çamlar
+  function yakin() {
+    const A2 = sokakK(S, 441); A2.levha([3.55, 6.3], [-1, 0], { w: 0.95, h: 0.42, h0: 1.0, c: "#ddd9cc", ck: "#1e2122", egik: 0.55 }); A2.levha([-4.9, 5.4], [-1, 0], { w: 0.34, h: 0.42, h0: 1.35, c: "#1f3a33", ck: "#15191a", ayak: 1 });
+    agacKoy(S, [["cam", [-9.4, 8.6], 1.0, "kizilcam"], ["cam", [-11.2, 1.0], 0.9, "kizilcam"], ["cinar", [-16.5, -4], 1.1, "mese"]]);
+  }
   function cevre() {
     // Düzensiz taş döşeme; batıda çim, birkaç mezar taşı sandığı, çalılar; sokak yanında moloz taş duvar
     for (let y = 3.2, j = 0; y < 14; j++) { const h = 0.5 + r() * 0.55; for (let x = -4.8 + r() * 0.6; x < 15.6; ) { const l = 0.6 + r() * 1.2, m = [x + l / 2, y + h / 2]; if (!(Math.abs(m[0]) < RW + 0.1 && m[1] < RB + 0.1) && Math.max(Math.abs(m[0]), m[1], (Math.abs(m[0]) + m[1]) * 0.707) > A + 0.1) { const e = 0.012 + r() * 0.02, c = kar(sec(R.yer), 0.88 + r() * 0.18), t = r(), k = [[x + e, y + e + r() * 0.03], [x + l - e, y + e], [x + l - e - r() * 0.04, y + h - e], [x + e, y + h - e - r() * 0.03]].map((q) => [...q, g + 0.02 + r() * 0.012]); Y("Beton").dort(...k, [t, t, t + l / 4, t, t + l / 4, t + h / 4, t, t + h / 4], c); } x += l; } y += h; }
     otlar(S, o, "szay", 2600, (z) => { const a = 5.4 + z() * 6.6, b = -13 + z() * 25; return [a, b, -0.07]; }, R.ot, { boy: [0.05, 0.13] });
     for (const [x, y, L, w, h, dn] of [[-7.6, 1.2, 2.0, 0.9, 0.85, 0.2], [-9.2, 6.4, 1.8, 0.8, 0.7, 1.3], [-6.8, -2.6, 2.1, 0.95, 0.9, 0.1]]) { const u = [Math.cos(dn), Math.sin(dn)]; S.kutu("szayMermer", [x, y], u, g - 0.2, L + 0.2, w + 0.2, 0.36, R.mermer[1], 0.85); S.kutu("szayMermer", [x, y], u, g + 0.16, L, w, h - 0.3, R.mermer[0], 0.9); S.kutu("szayMermer", [x, y], u, g + h - 0.14, L + 0.14, w + 0.14, 0.1, R.mermer[2], 0.9); S.kutu("szayMermer", [x, y], u, g + h - 0.04, L - 0.2, w - 0.3, 0.16, R.mermer[1], 0.95); }
-    for (const [x, y, q, h, L] of [[-10.6, 0.4, 0.9, 1.3, R.kizilCali], [-11.0, -2.4, 1.0, 1.4, R.yesil], [-10.8, -5.0, 0.9, 1.2, R.kizilCali], [-5.9, 7.4, 0.6, 0.9, R.yesil], [3.4, 8.6, 0.001, 0.001, R.yesil]]) if (q > 0.1) calilik(S, "szay", [x, y], g - 0.05, { R: q, H: h, n: 1700, L, r, boy: 0.04 });
+    for (const [x, y, q, h, L] of [[-10.6, 0.4, 0.9, 1.3, R.kizilCali], [-11.0, -2.4, 1.0, 1.4, R.yesil], [-10.8, -5.0, 0.9, 1.2, R.kizilCali], [3.4, 8.6, 0.001, 0.001, R.yesil]]) if (q > 0.1) calilik(S, "szay", [x, y], g - 0.05, { R: q, H: h, n: 1700, L, r, boy: 0.04 });
     { const M = X.hat(ab(-12.3, 12.5), ab(-12.3, -15)), or3 = orguYap(T, "szay", [...R.moloz, R.tugla[0]], kar(R.harc, 1.05), { boy: [0.13, 0.3], en: cep ? [0.5, 1.0] : [0.2, 0.6], g: 0.012, kose: 0.03, oyn: 0.012, kal: [0, 0.03], ara: 0.16 }), Mi = X.hat(ab(-11.8, -15), ab(-11.8, 12.5)); for (const m of [M, Mi]) or3(m, 0, 27.5, -0.4, 1.3, [], { ton: eskime(r, { H: 1.3, ak: 0.3, nem: 0.3, leke: 0.1 }) }); S.kutu("szayDuz", [-12.05, -1.25], [0, 1], g + 1.28, 27.6, 0.66, 0.1, R.silme, 0.9); }
   }
-  o.yap = () => { const bos = (x, y) => x > -13 && x < 17 && y > -27 && y < 15; aralikAc(S, o, bos); bosalt(S, o, [[-17, 13, -27, 15]]); govde(); kapi(); revak(); szayIc(S, o); murad(); cevre(); };
+  o.yap = () => { const bos = (x, y) => x > -13 && x < 17 && y > -27 && y < 15; aralikAc(S, o, bos); bosalt(S, o, [[-17, 13, -27, 15]]); govde(); kapi(); revak(); szayIc(S, o); murad(); cevre(); yakin(); };
   return o;
 }

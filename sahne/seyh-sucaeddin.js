@@ -12,6 +12,7 @@ import { doku, tuval, rasgele } from "./dokular.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, inceTas, iz, yolBosalt, yaprakKume, seritOt, dqYap, kabaYap } from "./bulut-c-ortak.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const AZ = 165, A0 = -3.54, A1 = 3.74, G = A1 - A0, CA = 0.1, CB = -3.64, H = 4.42, HC = 4.65, K = 3.25, HK = 6.0;
 // Gözenekli sarı taş yüzü: ince delikler, yatay damar
@@ -28,7 +29,7 @@ export function seyhSucaeddin(S) {
     yari: 4.4, tepe: 9.3, vakit: "ogle", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(CA, CB), hedefKay: [0, 0], bakisAyar: { u: 0.2, e: 0.03, d: 15, dik: { s: 0.2, e: 0.06, d: 21 } }, yayDar: [-7, 7], yama: { m: P(0, -2), y: 13 },
     yer: (x, y, h) => { const [a, b] = ab(x, y); return lr(g - 0.04, h, yum(Math.max(Math.hypot(a - CA, b - CB) - 9, 0) / 8)); },
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > A0 - 0.3 && a < A1 + 0.3 && b > -G - 0.3 && b < 0.3 ? false : (a > -1.7 && a < 2.6 && b > 0 && b < 1.9) ? false : undefined; },
-    dolu: [], sil: (z) => Math.hypot(...(z.m || [99, 99])) < 6, alan: [], agac: [["servi", ...P(6.6, -4.5), 0.85], ["servi", ...P(7.4, -8.5), 0.95], ["servi", ...P(-6.8, -6.5), 0.9], ["cam", ...P(-9.5, -11), 0.9]], yuru: [...P(-10, 7), ...P(-12, 10)]
+    dolu: [], sil: (z) => Math.hypot(...(z.m || [99, 99])) < 6, alan: [], agac: [["cam", ...P(7.2, -3.6), 1.0, "karacam"], ["cam", ...P(8.6, -8.5), 1.15, "karacam"], ["cam", ...P(10.6, -1), 1.05, "karacam"], ["servi", ...P(-7.4, -6.5), 1.0], ["cam", ...P(-9.5, -9), 1.15, "karacam"], ["cam", ...P(-11.6, -3.4), 1.05, "karacam"]], yuru: [...P(-10, 7), ...P(-12, 10)]
   });
   o.alttan = 1; o.insan = () => [];
   o.ziyaret = () => [
@@ -75,6 +76,6 @@ export function seyhSucaeddin(S) {
     { const c = [1.5, 1.28], M = (u, h, d) => V(c[0] + u, c[1] + d, h), m = renk("#c3c5c4"); kutu("scMer", M, 0, -0.05, 1.7, 0.3, -0.36, 0.36, kar(m, 0.92)); kutu("scMer", M, 0, 0.25, 1.78, 0.07, -0.4, 0.4, m); dq("scMer", [M(-0.89, 0.322, 0.4), M(0.89, 0.322, 0.4), M(0.89, 0.322, -0.4), M(-0.89, 0.322, -0.4)], kar(m, 1.05), V(0, 0, 40), [[0, 0], [1.8, 0], [1.8, 0.8], [0, 0.8]]); dq("scKara", [M(0.4, 0.326, 0.1), M(0.72, 0.326, 0.1), M(0.72, 0.326, -0.1), M(0.4, 0.326, -0.1)], [0.05, 0.045, 0.035], V(0, 0, 40)); }
     for (let i = 0; i < (cep ? 160 : 620); i++) { const a = lr(-8, 8, r()), b = lr(-12, 6, r()); if (a > A0 - 0.05 && a < A1 + 0.05 && b > -G - 0.05 && b < 0.05) continue; if (a > 0.5 && a < 2.5 && b > 0.8 && b < 1.75) continue; seritOt(S, "scYap", V, [a, b, -0.05], 0.05 + r() * 0.12, 6, CI, r, { w: 0.005, yat: 0.8, m: 3 }); }
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 6.5 && b > -11 && b < 11; }; aralikAc(S, o, bos); bosalt(S, o, [[-6, 6, -10.5, 8]]); ayikla(S, o, (x, y) => !bos(x, y)); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 5 && b > -8.5 && b < 2; }, {}); govde(); cevre(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 6.5 && b > -11 && b < 11; }; aralikAc(S, o, bos); bosalt(S, o, [[-6, 6, -10.5, 8]]); ayikla(S, o, (x, y) => !bos(x, y)); yolBosalt(S, (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 5 && b > -8.5 && b < 2; }, {}); govde(); cevre(); };
   return o;
 }

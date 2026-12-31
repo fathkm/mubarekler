@@ -11,6 +11,7 @@ import { D4, cali } from "./vezir-ortak.js";
 import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { icKur, nrCanli } from "./neccarzade-ic.js";
 import { nrMalzeme, R } from "./neccarzade-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 336, C0 = [-7.6, 6.3], A = 4.395, EN = 2.7, SA = 5.66, HS = 6.72; // yarı derinlik, yarı cephe, silme altı, saçak
 export const PN = { w: 0.62, a: 1.9, y: 4.09, sv: 0.19 }, KAL = 0.32, TB = 1.16, XC = [-1.13, 1.13], XU = [1.52, 4.24, 6.97]; // pencere; duvar kalınlığı, iç döşeme, cephe ve uzun duvar pencereleri
@@ -60,5 +61,9 @@ export function neccarzade(S) {
     cit([EN + 0.2, A - 1.1], [9, A - 1.1], 2.0); cit([-9, -A - 3.3], [EN, -A - 3.3], 1.6); for (let i = 0; i < 16; i++) cali(S, "nr", P(3.4 + r() * 5, A - 1.8 - r() * 3.0), g + 1.7, { R: 0.45 + r() * 0.3, H: 0.7 + r() * 0.6, n: 200, L: R.ot, r, boy: 0.06 });
     saksi(bt(-2.75, 0.75), 0.27, 0.42, R.saksi); saksi(bt(-3.5, 0.55), 0, 0.42, R.saksiG, 1); saksi(bt(3.35, 0.35), 0.24, 0.36, R.saksiG); saksi(bt(-3.7, -0.5), 0.22, 0.34, R.saksi); }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 16 && Math.abs(b) < 15; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 9, -11, 11]]); agacEkle(S, [["ihlamur", ...P(6.6, 0.2), 1.0], ["cinar", ...P(8.4, -4.4), 0.95]]); govde(); cevre(); icKur(S, o, T, { V, hat, P, A, EN }); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Sağda duvarın ardındaki ağaç, köşelerde kiremit saksılar ve yeşillik
+    A.fidan([-15.4, 5.4], { H: 6.6, R: 2.2, n: 3400, egri: 0.01, b: 0.14, K: YES.acik }); for (const [x, y, R] of [[-12.9, 10.4, 0.3], [-13.6, 9.7, 0.26], [-3.4, 9.4, 0.32]]) { const z = A.saksi([x, y], { R, H: 0.42, c: "#a85d40" }); A.cali([x, y], { R: R * 1.25, H: 0.6, n: 260, b: 0.055, z: z - 0.03, K: YES.simsir }); }
+  });
 }

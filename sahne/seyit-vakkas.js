@@ -3,6 +3,7 @@
 // Tahminler: kayıt noktası kesin değildir; kapının kuzeydeki sokağa baktığı, bahçenin sokaktan yüksek oluşundan ve sokağın sağa doğru inişinden çıkarıldı. Fotoğrafta görünmeyen beş yüz penceresiz, sade bırakıldı.
 // Fotoğrafta kapı açık, içi karanlıktır; içinin fotoğrafı olmadığından kapı kapalı çizildi. Türbenin önünü kapatan budanmış ağaç ile trafik levhası konmadı.
 // Yerel eksen: a cepheye bakanın sağına (batıya), b içeri (güneye); (0, 0) türbenin ortası.
+import { ciplak, komsu } from "./bulut-c-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -23,12 +24,12 @@ export function seyitVakkas(S) {
   const sk = (a) => S.ham(...P(a, -8.6)), g = sk(0) + 0.95, W = (a, b, h) => [...P(a, b), g + h], r = rasgele(1461), cep = !!S.cep, Dk = (a, b, c, d) => [P(a, c), P(b, c), P(b, d), P(a, d)];
   const oct = (a, b) => { let m = -9; for (let k = 0; k < 8; k++) { const t = (k * PI) / 4; m = Math.max(m, a * Math.sin(t) + b * Math.cos(t)); } return m; };
   const o = {
-    C, g, P, W, T: P, merkez: C, yari: 10, on: [-n0[0], -n0[1]], tepe: 10.3, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icMerkez: C, icMalzeme: () => yasli(svMalzeme(S.cep), YAS), yama: { m: P(0, -2), y: 15 },
+    C, g, P, W, T: P, merkez: C, yari: 10, on: [-n0[0], -n0[1]], tepe: 10.3, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMerkez: C, icMalzeme: () => yasli(svMalzeme(S.cep), YAS), yama: { m: P(0, -2), y: 15 },
     yer: (x, y, h) => { const [a, b] = ab(x, y); if (b < BD + 0.9) { const s = sk(a), d = Math.max(0, -12 - b, Math.abs(a) - 14); return s - 0.02 + (h - s + 0.02) * yum(0, 8, d); } const d = Math.hypot(Math.max(0, Math.abs(a) - 7.6), Math.max(0, b - 7)); return g - 0.03 + (h - g + 0.03) * yum(0, 11, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (oct(a, b) < A + 0.4) return false; if (b > BD - 0.35 && b < BD + 0.35 && Math.abs(a) < 8.4) return false; return undefined; },
-    dolu: [Array.from({ length: 8 }, (_, k) => { const t = (k + 0.5) * (PI / 4), q = A / Math.cos(PI / 8); return P(Math.sin(t) * q, Math.cos(t) * q); })], sil: (b) => { const [a, q] = ab(...b.m); return Math.abs(a) < 10 && q > -7 && q < 8; },
+    dolu: [Array.from({ length: 8 }, (_, k) => { const t = (k + 0.5) * (PI / 4), q = A / Math.cos(PI / 8); return P(Math.sin(t) * q, Math.cos(t) * q); })], sil: (b) => { const [a, q] = ab(...b.m); return (Math.abs(a) < 10 && q > -7 && q < 8) || (Math.abs(a) < 22 && q > -6 && q < 11); },
     alan: [["tasZ", Dk(-8.2, 8.2, BD, 7.5)], ["kaldirimZ", Dk(-15, 15, BD - 1.5, BD)]],
-    agac: [["servi", ...P(-6.9, -2.6), 1.15], ["cinar", ...P(-9.5, 7), 0.8], ["cinar", ...P(9.5, 6), 0.75], ["servi", ...P(7.4, 6.6), 0.8]],
+    agac: [["cinar", ...P(-9.5, 7), 0.8], ["cinar", ...P(9.5, 6), 0.75], ["servi", ...P(7.4, 6.6), 0.8]],
     bakis: { u: [-n0[0], -n0[1]], e: 0.1, d: 20 }, yuru: [...P(1, -8), ...P(0.4, -5.6)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 0.78 : 0.12; Object.assign(o.bakis, { u: [e0[0] * s - n0[0], e0[1] * s - n0[1]], e: dik ? 0.13 : 0.11, d: dik ? 27 : 18 }); }; o.bakisSec();
@@ -94,8 +95,13 @@ export function seyitVakkas(S) {
     for (const s of [-1, 1]) { const M = (u, h, z = 0) => W(s * (X + z), s * u, h); moloz(M, dip, 0.02, s > 0 ? BD + 0.38 : -7.2, s > 0 ? 7.2 : -BD - 0.38, R.bazalt, R.harc, { boy: [0.24, 0.36], en: [0.3, 0.6] }); S.kutu("svTas", P(s * (X - 0.12), 0.45), n0, g - 0.05, 13.6, 0.34, 0.13, R.harpusta[1]); } { const M = (u, h, z = 0) => W(-u, 7.2 + z, h); moloz(M, dip - 1.4, 0.02, -X, X, R.bazalt, R.harc, { boy: [0.26, 0.38], en: [0.34, 0.66] }); S.kutu("svTas", P(0, 7.08), e0, g - 0.05, 2 * X, 0.34, 0.13, R.harpusta[2]); }
     const c = R.demir, b0 = BD + 0.19, V = (a, h) => W(a, b0, h), dg = 0.1; for (const h of [0.27, 0.8]) cubuk(S, "svDemir", V(-X + 0.1, h), V(X - 0.1, h), 0.016, c, 6); const nb = Math.round((2 * X - 0.2) / 0.205); for (let i = 0; i <= nb; i++) { const a = -X + 0.1 + (i * (2 * X - 0.2)) / nb, p = P(a, b0); if (i % 16 === 0) { S.torna("svDemir", p, [[0.07, g + dg], [0.07, g + dg + 0.03], [0.026, g + dg + 0.05], [0.026, g + 0.58], [0.036, g + 0.6], [0.036, g + 0.72], [0.026, g + 0.74], [0.026, g + 1.02], [0.045, g + 1.05], [0.045, g + 1.1], [0.01, g + 1.14]], 10, c); continue; } cubuk(S, "svDemir", V(a, 0.2), V(a, 0.97), 0.0085, c, 5); S.torna("svDemir", p, [[0.004, g + 0.95], [0.021, g + 0.99], [0.018, g + 1.03], [0.002, g + 1.09]], 6, R.bakir); if (!cep) S.torna("svDemir", p, [[0.006, g + 0.47], [0.02, g + 0.5], [0.02, g + 0.53], [0.006, g + 0.56]], 6, R.bakir); }
     // Bahçe döşemesi, yıkanmış kireçli servi dibi, duvar dibinde otlar
-    S.b("svYol").duz(Dk(-X + 0.1, X - 0.1, BD + 0.38, 7.1), null, g + 0.005, kar([1, 1, 1], 0.95), 4); S.torna("svDuz", P(-6.9, -2.6), [[0.5, g - 0.1], [0.42, g + 0.5], [0.38, g + 0.85]], 14, [0.84, 0.82, 0.76]); for (let i = 0; i < (cep ? 20 : 70); i++) { const a = -X + r() * 2 * X, q = P(a, BD - 0.06 - r() * 0.1); ot(Y("Ot"), [...q, S.h(...P(a, BD - 0.3))], 0.07 + r() * 0.08, r, R.yaprak, 4); }
+    S.b("svYol").duz(Dk(-X + 0.1, X - 0.1, BD + 0.38, 7.1), null, g + 0.005, kar([1, 1, 1], 0.95), 4); S.torna("svDuz", P(-7.1, -4.9), [[0.74, g - 0.1], [0.68, g + 0.5], [0.65, g + 0.85]], 14, [0.84, 0.82, 0.76]); for (let i = 0; i < (cep ? 20 : 70); i++) { const a = -X + r() * 2 * X, q = P(a, BD - 0.06 - r() * 0.1); ot(Y("Ot"), [...q, S.h(...P(a, BD - 0.3))], 0.07 + r() * 0.08, r, R.yaprak, 4); }
   }
-  o.yap = () => { govde(); cevre(); };
+  o.yap = () => { govde(); cevre(); const X = { P, ab, g }, kb = [0.12, 0.125, 0.11];
+    ciplak(S, X, "svDuz", -7.1, -4.9, 0, 14.5, 0.62, kb, r, { dal: 3, kat: 5, ilk: 0.42, yat: 0.24 });
+    // Duvarın dışında budanmış, eğri gövdeli ağaç ve trafik levhası
+    { const L = [[2.7, 0, 0.21], [2.75, 1.0, 0.19], [2.35, 2.1, 0.18], [2.0, 3.2, 0.17], [2.02, 4.2, 0.19], [2.1, 4.7, 0.23]], b = BD - 1.25, z = S.h(...P(2.7, b)) - 0.1, N = ([a, h]) => [...P(a, b), z + h], c = [0.24, 0.2, 0.16]; for (let i = 1; i < L.length; i++) cubuk(S, "svDuz", N(L[i - 1]), N(L[i]), L[i][2], kar(c, 0.85 + r() * 0.3), cep ? 6 : 10); for (let i = 0; i < (cep ? 24 : 70); i++) { const y = r() * 2 * PI, e = r() * 1.5, q = N([2.1, 4.3 + r() * 0.5]), l = 0.25 + r() * 0.35; cubuk(S, "svDuz", q, [q[0] + Math.cos(y) * Math.sin(e) * l, q[1] + Math.sin(y) * Math.sin(e) * l, q[2] + Math.cos(e) * l], 0.022, kar(c, 0.7 + r() * 0.5), 4); }
+      const h0 = 2.7, T1 = (h, d) => [...P(1.45, b + 0.35 + d), z + h]; cubuk(S, "svDemir", T1(0, 0), T1(3.0, 0), 0.03, [0.5, 0.52, 0.53], 7); for (const [q, d, k] of [[0.3, -0.05, [0.62, 0.03, 0.04]], [0.23, -0.06, [0.03, 0.14, 0.5]]]) for (let i = 0; i < 24; i++) { const a = (i / 24) * 2 * PI, e = ((i + 1) / 24) * 2 * PI, V2 = (f, w) => [...P(1.45 + Math.cos(f) * w, b + 0.35 + d), z + h0 + Math.sin(f) * w]; for (const [m, n] of [[a, e], [e, a]]) S.b("svDuz").dort(V2(m, 0), V2(m, q), V2(n, q), V2(n, 0), [0, 0, 0.1, 0, 0.1, 0.1, 0, 0.1], k); } }
+    komsu(S, X, [-19, -11.5, -4, 8], 0, 9.5, { yuz: "apartman", renk: [0.86, 0.66, 0.36], cati: "kirma" }); komsu(S, X, [11.5, 21, -3, 9], -0.5, 10.5, { yuz: "apartman", renk: [0.72, 0.8, 0.84], cati: "kirma" }); };
   return o;
 }

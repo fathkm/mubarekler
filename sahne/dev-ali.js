@@ -12,6 +12,7 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, iz, plakaT, yolBosalt, yaprakKume, kumbetYap } from "./bulut-c-ortak.js";
 import { tasT } from "./ahi-emir-ahmed.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const A = 4.06, HB = 5.98, HE = 6.14, UC = 11.02, AZ = 62;
 const SR = [-0.25, 0.02, 0.39, 0.81, 1.23, 1.59, 1.87, 2.15, 2.44, 2.72, 2.94, 3.19, 3.6, 4.01, 4.43, 4.75, 5.03, 5.39, 5.72, HB];
@@ -25,7 +26,7 @@ export function devAli(S) {
     yari: 5, tepe: 11, vakit: "sabah", icMalzeme: () => malzeme(cep), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.2, e: 0.02, d: 17, dik: { s: 0.2, e: 0.02, d: 20 } }, yayDar: [-8, 2], yama: { m: P(0, 4), y: 17 },
     yer: (x, y, h) => { const t = Math.max(0, Math.min(1, (Math.hypot(...ab(x, y)) - 20) / 8)); return lr(g - 0.2, h, t * t * (3 - 2 * t)); },
     serbest: (x, y) => (Math.hypot(...ab(x, y)) < 5 ? false : undefined), dolu: [Array.from({ length: 8 }, (_, k) => { const f = ((k + 0.5) * PI) / 4, q = A / Math.cos(PI / 8); return P(q * Math.sin(f), q * Math.cos(f)); }).reverse()],
-    sil: (z) => { const m = z.m || [99, 99]; return Math.hypot(...m) < 20 || Math.hypot(m[0] + 14.5, m[1] + 27.5) < 5; }, alan: [], agac: [["cam", ...P(-14, -1.5), 1.25], ["cam", ...P(-18, 3), 1.05], ["cinar", ...P(-8.6, 2.5), 0.5], ["cinar", ...P(-16, 9), 0.62], ["cam", ...P(8.4, 2.6), 0.42], ["cinar", ...P(13, 0), 0.55], ["cinar", ...P(15, 10.5), 0.6], ["cinar", ...P(-6, -8), 0.6], ["cinar", ...P(11, -7), 0.65], ["cam", ...P(1, -12), 0.8]], yuru: [...P(9, 13), ...P(1, 14)]
+    sil: (z) => { const m = z.m || [99, 99]; return Math.hypot(...m) < 20 || Math.hypot(m[0] + 14.5, m[1] + 27.5) < 5; }, alan: [], agac: [["cam", ...P(-14, -1.5), 1.25], ["cam", ...P(-18, 3), 1.05], ["cinar", ...P(-8.6, 2.5), 0.5], ["cinar", ...P(-16, 9), 0.62], ["cam", ...P(8.4, 2.6), 0.42], ["cinar", ...P(13, 0), 0.55], ["cinar", ...P(15, 10.5), 0.6], ["cam", ...P(-8.4, -6.4), 1.15, "karacam"], ["cam", ...P(-12, -9), 1.3, "karacam"], ["cinar", ...P(-10.6, -2.4), 0.95, "ihlamur"], ["cam", ...P(8.6, -4.6), 0.85, "karacam"], ["cinar", ...P(12, -6.6), 1.0, "ihlamur"], ["cinar", ...P(16, -3), 0.95, "ihlamur"], ["cam", ...P(1, -12), 1.0, "karacam"], ["cinar", ...P(6, -12), 1.05, "ihlamur"]], yuru: [...P(9, 13), ...P(1, 14)]
   });
   o.alttan = 1; o.insan = () => [];
   o.ziyaret = () => [
@@ -60,6 +61,6 @@ export function devAli(S) {
     // Kopçullu Camii'nin tuğla rengi minaresi
     const m = renk("#b08568"), p = MN, z = g; S.torna("daDuz", p, [[1.35, z - 1], [1.35, z + 5], [0.95, z + 6.4], [0.95, z + 14.6], [1.02, z + 14.8], [1.45, z + 15.7], [1.5, z + 15.8], [1.5, z + 16.7], [1.42, z + 16.7], [1.42, z + 15.9], [0.8, z + 15.9], [0.8, z + 18.9], [0.9, z + 19], [0.9, z + 19.2], [0.05, z + 23.4]], cep ? 14 : 28, m); S.torna("daMet", p, [[0.04, z + 23.3], [0.04, z + 23.7], [0.14, z + 23.85], [0.04, z + 24], [0.1, z + 24.2], [0.02, z + 24.4], [0.015, z + 24.9]], 10, renk("#8c7a55"));
   }
-  o.yap = () => { const bos = (x, y) => Math.hypot(...ab(x, y)) < 19; aralikAc(S, o, bos); bosalt(S, o, [[-18, 18, -13, 21]]); ayikla(S, o, (x, y) => Math.hypot(...ab(x, y)) > 19); yolBosalt(S, bos, { ot: 1 }); yuzler(); park(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => Math.hypot(...ab(x, y)) < 19; aralikAc(S, o, bos); bosalt(S, o, [[-18, 18, -13, 21]]); ayikla(S, o, (x, y) => Math.hypot(...ab(x, y)) > 19); yolBosalt(S, bos, { ot: 1 }); yuzler(); park(); };
   return o;
 }

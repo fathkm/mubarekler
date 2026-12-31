@@ -15,6 +15,7 @@ import { ag, ot } from "./uc-kumbetler-orgu.js";
 import { Mt } from "./bursevi-hayrani-doku.js";
 import { eskit, yaz } from "./bursa-ortak.js";
 import { cepheM, kiremitYuz, sarmal, molozT } from "./bulut-k-ortak.js";
+import { sokakK } from "./cevre-k.js";
 
 const AZ = 136, TB = 0.12, L0 = -2.95, W = 0.7, DD = -2.8, UL = -4.0, UR = 4.95, APS = [[-0.47, DD], [0.02, -2.1], [0.92, -2.1], [1.35, DD]], TH = 0.302, HT = 5.4, DER = 16.2; // yön; toprak; lahit boyu ve eni; duvar; mescidin iki köşesi; mihrap; tahta eni; saçak; derinlik
 const isit = (L, k) => L.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
@@ -93,6 +94,12 @@ export function aksekiKemaleddin(S) {
     const yz = (a, b, m) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); let s = 0; const P = Array.from({ length: m }, (_, i) => (l * (i + 0.5)) / m), t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; for (const c of [...P, null]) { const e = c === null ? l : c + l / m / 2; const q = tahtalar([a[0] + t[0] * s, a[1] + t[1] * s], [a[0] + t[0] * e, a[1] + t[1] * e], HT, c === null ? null : [c - s - 0.7, c - s + 0.7, 2.04, 4.0]); if (c !== null) pencere(q.N, c - s, 1.4, 2.04, 4.0, false); s = e; if (c === null || e >= l - 0.01) break; } }; yz([UR, DD], [UR, DD - DER], cep ? 3 : 5); yz([UL, DD - DER], [UL, DD], cep ? 3 : 5); yz([UR, DD - DER], [UL, DD - DER], 2);
     const e = 0.7, zt = HT + 2.3, K = (u, d, h) => M(u, h, d), a = K(UL - e, DD + e, HT), b = K(UR + e, DD + e, HT), c = K(UR + e, DD - DER - e, HT), f = K(UL - e, DD - DER - e, HT), m = (UL + UR) / 2, E = K(m, DD - 4.4, zt), G = K(m, DD - DER + 4.4, zt); kiremitYuz(S, "akskKiremit", a, b, E, E, R.kir, r); kiremitYuz(S, "akskKiremit", b, c, G, E, R.kir, r); kiremitYuz(S, "akskKiremit", c, f, G, G, R.kir, r); kiremitYuz(S, "akskKiremit", f, a, E, G, R.kir, r); for (const [p, q] of [[a, E], [b, E], [c, G], [f, G], [E, G]]) cubuk(S, "akskKiremit", p, q, 0.09, R.kir[1], 7); for (const [u0, u1, d0, d1] of [[UL - e, UR + e, DD, DD + e], [UL - e, UR + e, DD - DER - e, DD - DER], [UL - e, UL, DD - DER, DD], [UR, UR + e, DD - DER, DD]]) Y("Boya").dort(M(u0, HT - 0.01, d0), M(u1, HT - 0.01, d0), M(u1, HT - 0.01, d1), M(u0, HT - 0.01, d1), [0, 0, 1, 0, 1, 1, 0, 1], kar(R.pervaz, 0.8));
   }
+  // Mescit duvarının önündeki iki dış ünite (markası boş) ve bakır boruları; lahdin çevresinde boy atmış otlar, çıplak sürgünler
+  function yakin() {
+    const A2 = sokakK(S, 411), z0 = g + 0.42; for (const [u, L, H] of [[-0.95, 0.88, 0.68], [-1.95, 0.8, 0.6]]) { A2.klima(Q(u, DD + 0.33), nu, z0 + 0.1, { L, H, W: 0.34 }); cubuk(S, "duz", M(u + L * 0.42, 0.75, DD + 0.2), M(u + L * 0.42 + 0.12, 1.6, DD + 0.04), 0.018, [0.8, 0.79, 0.76], 5); }
+    for (const [u, d, H] of [[-2.35, -0.95, 2.1], [-2.6, -1.05, 1.7], [-0.75, -0.95, 1.2]]) for (let i = 0; i < 4; i++) { let p = [u, 0.35, d]; const f = i * 1.7 + u; for (let k = 0; k < 4; k++) { const q = [p[0] + Math.cos(f) * 0.07 * (k + 0.4), p[1] + (H / 4) * (0.8 + r() * 0.3), p[2] + Math.sin(f) * 0.05 * (k + 0.4)]; cubuk(S, "duz", M(p[0], p[1], p[2]), M(q[0], q[1], q[2]), 0.011 - k * 0.002, [0.13, 0.085, 0.05], 4); p = q; } }
+    for (let i = 0; i < (cep ? 60 : 260); i++) { const u = -3.4 + r() * 4.6, d = 0.28 + r() * 0.55, p = Q(u, d); ot(Y("Ot"), [p[0], p[1], g + TB], 0.12 + r() * 0.2, r, R.yap, 7); }
+  }
   function hazire() {
     // Toprak ve yeşillik
     for (let i = -7; i < 6; i++) for (let j = -3; j < 5; j++) { const v = (u, d) => { const q = Q(u, d); return [q[0], q[1], g + TB + 0.045 + 0.03 * Math.sin(u * 1.7 + 1) * Math.cos(d * 1.3)]; }; Y("Toprak").dort(v(i, j + 1), v(i + 1, j + 1), v(i + 1, j), v(i, j), [i / 3, j / 3, (i + 1) / 3, j / 3, (i + 1) / 3, (j + 1) / 3, i / 3, (j + 1) / 3], [1, 1, 1]); }
@@ -107,6 +114,6 @@ export function aksekiKemaleddin(S) {
     // Sol yandaki avlu duvarı: taş ayak ve yeşil parmaklık (yalnız ucu görünüyor)
     const U = -6.6, N = (s, h, k = 0) => M(U + k, h, -s); for (const [s0, s1] of [[-4.2, -0.9], [0.9, 4.2]]) { kutu("akskMoloz", N, (s0 + s1) / 2, -0.4, s1 - s0, 1.35, -0.16, 0.16, [1.1, 1.08, 1.04]); kutu("akskDuz", N, (s0 + s1) / 2, 0.95, s1 - s0, 0.1, -0.21, 0.21, R.duvar); for (let s = s0 + 0.1; s < s1; s += 0.13) cubuk(S, "akskDemir", N(s, 1.05, 0), N(s, 1.95, 0), 0.011, R.yesil, 5); for (const h of [1.15, 1.85]) cubuk(S, "akskDemir", N(s0, h, 0), N(s1, h, 0), 0.014, R.yesil, 5); } for (const s of [-0.9, 0.9, -4.2, 4.2]) { kutu("akskDuz", N, s, -0.4, 0.46, 2.35, -0.23, 0.23, R.duvar); kutu("akskDuz", N, s, 1.95, 0.56, 0.09, -0.28, 0.28, kar(R.duvar, 1.05)); const t = N(s, 2.3, 0), k = [[-0.25, -0.25], [0.25, -0.25], [0.25, 0.25], [-0.25, 0.25]].map(([a, b]) => N(s + a, 2.04, b)); for (let i = 0; i < 4; i++) Y("Duz").dort(k[i], k[(i + 1) % 4], t, t, [0, 0, 0.2, 0, 0.1, 0.1, 0.1, 0.1], kar(R.duvar, [0.95, 1.05, 1, 0.9][i])); } for (let s = -0.6; s <= 0.61; s += 0.1) cubuk(S, "akskDemir", N(s, 0.2, 0), N(s, 1.95, 0), 0.012, R.yesil, 5); for (const h of [0.25, 1.1, 1.9]) cubuk(S, "akskDemir", N(-0.65, h, 0), N(0.65, h, 0), 0.016, R.yesil, 5);
   }
-  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -7.2 && u < 6.2 && d > DD - DER - 1 && d < 5; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); mescit(); lahit(); arka(); hazire(); };
+  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -7.2 && u < 6.2 && d > DD - DER - 1 && d < 5; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); mescit(); lahit(); arka(); hazire(); yakin(); };
   return o;
 }

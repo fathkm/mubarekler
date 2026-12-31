@@ -15,6 +15,7 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { bcMalzeme, yolBosalt } from "./bulut-c-ortak.js";
 import { TAC, BANT, SERIT, UST, SACAK, ALLAH, TEVHID } from "./seyh-izzeddin-nakis.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const HAM = [0, 0], AZ = 2, q = 3, TG = Math.tan(PI / 8), t0 = q * TG, HW = 6.39, HE = 6.67, HC = 5.28, HA = 11.84, r0 = 1.8, ZM = 0.05, HQ = 3.0, HX = 3.93, SB = 0.405, SH = 1.68, SE = 1.22, SP = 0.58, SW = 0.485, A1 = 1.6, A0 = -0.8;
 const RK = { g: "#5b6c50", s: "#2b2722", r: "#83352c", k: "#bd9f66", b: "#efece7" };
@@ -42,7 +43,7 @@ export function seyhIzzeddinTurbesi(S) {
   const o = sahneO(S, X, {
     yari: 6, tepe: 12.6, vakit: "sabah", icMalzeme: () => ziMalzeme(cep), icKat: g, merkez: P(0, 0), hedefKay: [0, 0], bakisAyar: { u: -0.98, e: 0.03, d: 17, dik: { s: -0.98, e: 0.03, d: 21 } }, yayDar: [-8, 1], yama: { m: P(0, 0), y: 34 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, ALAN[0] - a, a - ALAN[1]), Math.max(0, ALAN[2] - b, b - ALAN[3])), t = Math.min(1, d / 9); return g - 0.3 + (h - g + 0.3) * t * t * (3 - 2 * t); },
-    serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; const ic = Math.abs(a) < r0 - 0.25 && Math.abs(b) < r0 - 0.25 && !(b > -0.35 && a > -1.0), kp = Math.abs(a) < 0.35 && b < -1.4; return ic || kp || (Math.max(Math.abs(a), Math.abs(b)) > 3.3 && !(b > FC[1] - 0.4) && !(a < FC[0] + 0.4)); }, dolu: [], sil: (z) => Math.hypot(z.m[0] + kay[0], z.m[1] + kay[1]) < 5, alan: [], agac: [["servi", ...P(4.3, 6.2), 0.42], ["servi", ...P(6.4, 7.0), 0.36], ["servi", ...P(-6.4, -7.6), 0.42]], yuru: [...P(0, -6.2), ...P(0, -5.2)]
+    serbest: (x, y) => { const [a, b] = ab(x, y); if (!bol(a, b)) return undefined; const ic = Math.abs(a) < r0 - 0.25 && Math.abs(b) < r0 - 0.25 && !(b > -0.35 && a > -1.0), kp = Math.abs(a) < 0.35 && b < -1.4; return ic || kp || (Math.max(Math.abs(a), Math.abs(b)) > 3.3 && !(b > FC[1] - 0.4) && !(a < FC[0] + 0.4)); }, dolu: [], sil: (z) => Math.hypot(z.m[0] + kay[0], z.m[1] + kay[1]) < 5, alan: [], agac: [["cam", ...P(-3.6, 9.2), 0.3, "ladin"], ["cam", ...P(-10.2, 1.2), 0.3, "ladin"], ["servi", ...P(-9.4, -1.0), 0.45], ["cam", ...P(-7.2, 5.4), 0.2, "ladin"], ["servi", ...P(4.3, 6.2), 0.42], ["servi", ...P(6.4, 7.0), 0.36], ["servi", ...P(-6.4, -7.6), 0.42]], yuru: [...P(0, -6.2), ...P(0, -5.2)]
   });
   o.alttan = 1;
   o.ziyaret = () => [
@@ -123,6 +124,6 @@ export function seyhIzzeddinTurbesi(S) {
     const SY = renk("#1c1b1c"); for (const [p, e] of [[FC, [4.6, FC[1]]], [[FC[0], -3.6], FC]]) { const M = hat(p, e), l = M.l, N = (u, h, d) => M(l - u, h, -0.3 - d); for (const m of [M, N]) { pano("ziHarc", m, D4(0, l, -0.3, FD - 0.1), 0, HR, (u, h) => [u, h]); const s = 0.313; for (let i = 0; i < 5; i++) for (let u = i % 2 ? -0.3 : 0; u < l;) { const d = 0.5 + r() * 0.2, v = l - u - d < 0.15 ? l : u + d; blok(m, Math.max(0, u), v, FD - 0.1 - s * (i + 1), FD - 0.1 - s * i, r() * 9, { h0: 0, h1: FD - 0.1 }); u = v; } } kutu("ziBlok", M, l / 2, FD - 0.1, l + 0.1, 0.1, -0.36, 0.06, kar(KR, 1.08)); for (const u of [0, l]) kutu("ziHarc", M, u, -0.3, 0.002, FD + 0.2, -0.3, 0, HR);
       const n = Math.round(l / 0.13), at = (u, h) => M(u, FD + h, -0.15); cubuk(S, "ziDem2", at(0, 0.05), at(l, 0.05), 0.011, SY, 5); cubuk(S, "ziDem2", at(0, 0.26), at(l, 0.26), 0.011, SY, 5); for (let i = 0; i <= n; i++) { const u = (l * i) / n, bs = i % 14 === 0; cubuk(S, "ziDem2", at(u, 0), at(u, bs ? 0.8 : 0.68), bs ? 0.026 : 0.008, SY, bs ? 6 : 5); if (!cep) { for (const h of [0.42, 0.7]) S.torna("ziDem2", (() => { const z = at(u, 0); return [z[0], z[1]]; })(), [[0.004, g + FD + h - 0.03], [0.018, g + FD + h - 0.012], [0.019, g + FD + h + 0.01], [0.006, g + FD + h + 0.035]], 8, SY); if (i < n) for (const s of [0, 1]) { const c = u + (l / n) * (0.27 + 0.46 * s); for (let j = 0; j < 7; j++) { const f0 = (j / 7) * PI * 1.5, f1 = ((j + 1) / 7) * PI * 1.5, y = s ? -1 : 1, R0 = 0.032; cubuk(S, "ziDem2", at(c + y * R0 * Math.cos(f0), 0.19 + R0 * Math.sin(f0)), at(c + y * R0 * Math.cos(f1), 0.19 + R0 * Math.sin(f1)), 0.0045, SY, 3); } } } } }
   }
-  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [ALAN]); yolBosalt(S, bos); yerler(); govde(); ic(); sanduka(); kandil(); };
+  o.yap = () => { turler(S, o); const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [ALAN]); yolBosalt(S, bos); yerler(); govde(); ic(); sanduka(); kandil(); };
   return o;
 }

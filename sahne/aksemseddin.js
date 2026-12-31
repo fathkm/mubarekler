@@ -9,6 +9,7 @@ import { cubuk } from "./hudayi.js";
 import { blok } from "./bursa-ortak.js";
 import { yaslandir as tasYasi } from "./kumbet-yas.js";
 import { icMalzeme, avize, rumi } from "./hudayi-ic.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const R = 4.8, AP = R * 0.866, IA = 3.32, IR = IA / 0.866, HT = 4.7, HD = 5.15, H = 5.95; // dış yarıçap, iç duvar uzaklığı, iç ve dış yükseklikler
 const HB = [-0.866, 0.5], YN = [0.5, 0.866]; // sandukaların baş yönü ve ona göre sağ
@@ -28,7 +29,7 @@ export function aksemseddin(S) {
     yer: (x, y, b) => { const d = uz([x, y], P(4, 0)), t = Math.min(1, Math.max(0, (d - 15) / 16)); return b + (G - 0.12 - b) * (1 - t * t * (3 - 2 * t)); },
     sil: (b) => /Gazi Süleyman Paşa/.test(b.ad || "") || uz(b.m || [999, 999], C) < 7, dolu: [D, CAMI],
     alan: [["cim", cokgenP(P(2, 1), 17, 20)], ["mezarlik", HAZ], ["mermerZ", ccw([P(3.6, -3.4), P(9, -4.6), P(16, -6.5), P(22, -5), P(22, 1), P(15, 2.2), P(9, 2.4), P(5, 4.4), P(1.6, 6.2), P(0.6, 5.2), P(4.4, 2.6)])]],
-    agac: [["servi", ...P(-9.5, -6), 1.9], ["cam", ...P(-13, 3), 1.35], ["servi", ...P(-7.5, -11), 1.75], ["servi", ...P(-9, 8), 2], ["cam", ...P(-15, -4), 1.4], ["servi", ...P(1, -13), 1.6], ["servi", ...P(-1.5, 12), 1.8], ["cam", ...P(-13, -13), 1.3], ["servi", ...P(-14, 8.5), 1.9], ["servi", ...P(11, 10), 1.5], ["cam", ...P(-5, 16), 1.3]], eskiMezar: true, cimenSay: 9000,
+    agac: [["cam", ...P(-9.5, -6), 1.6, "karacam"], ["cam", ...P(-13, 3), 1.55, "karacam"], ["cam", ...P(-7.5, -11), 1.6, "karacam"], ["cam", ...P(-9, 8), 1.65, "karacam"], ["cam", ...P(-15, -4), 1.6, "karacam"], ["cam", ...P(1, -13), 1.6, "karacam"], ["cam", ...P(-3.4, -9.6), 1.5, "karacam"], ["cam", ...P(6, -14), 1.55, "karacam"], ["cam", ...P(-4, -16), 1.7, "karacam"], ["servi", ...P(-1.5, 12), 1.8], ["cam", ...P(-13, -13), 1.6, "karacam"], ["servi", ...P(-14, 8.5), 1.9], ["servi", ...P(11, 10), 1.5], ["cam", ...P(-5, 16), 1.45, "karacam"]], eskiMezar: true, cimenSay: 9000,
     vakit: "ogle", bakis: { u: [0.35, 0.936], e: 0.2, d: 17 }, yuru: [...P(13, 0), ...P(7, 0)], engeller: [], P, ab, TR, T: P, G, icMalzeme: akMalzeme, icCanli: (K, sahne) => canli(o, S, K, sahne)
   };
   const W = (q, h) => [...q, G + h];
@@ -43,7 +44,7 @@ export function aksemseddin(S) {
   ];
   o.insan = () => [[...TR(-1.9, -0.7), G + 0.05, TR(0.5, -0.4), "dua", "amca", 1], [...P(7.2, 2.6), S.h(...P(7.2, 2.6)), P(0, 0.5), "dua", "hanim"], [...P(12, -3.6), S.h(...P(12, -3.6)), P(4, 0), "bagli", "genc"]];
   const tas = renk("#f2ead9"), tasK = renk("#d9cfba");
-  o.yap = () => { if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => altig(...ab(x, y)) > AP + 1.5); dis(); sundurma(); bayraklar(); cami(); hazire(); ic(S, o); };
+  o.yap = () => { turler(S, o); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => altig(...ab(x, y)) > AP + 1.5); dis(); sundurma(); bayraklar(); cami(); hazire(); ic(S, o); };
 
   function dis() {
     temel(S, "akTas", ofset(D, 0.12), G - 0.1, tasK); S.silme("akTas", D, G - 0.1, 0.42, 0.1, tasK);

@@ -11,6 +11,7 @@ import { yuz, yum, sekilN, dortN, blok, dalliZemin, kemerN } from "./bursa-ortak
 import { ciz, lekele, yay } from "./fatih.js";
 import { yaslandir } from "./kumbet-yas.js";
 import { egIc, egIcMalzeme, egCanli } from "./ertugrul-gazi-ic.js";
+import { turler } from "./bulut-c-cevre.js";
 
 const RAD = Math.PI / 180, AP = 3.38, R = AP / Math.cos(Math.PI / 6), H = 5.45, KAT = 0.16, GW = 2.45, GB = 10.1, GH = 4.35; // dış apotem, saçak, iç zemin; giriş bölümü yarı en, ön yüz, saçak
 export const EG = { AP, R, H, KAT, GW, GB, GH, IA: 2.62 };
@@ -34,7 +35,7 @@ export function ertugrulGazi(S) {
     sil: (b) => (Math.hypot(b.m[0] - T[0], b.m[1] - T[1]) < 13),
     dolu: [sD, dk(-GW, GW, 3, GB), jk(-3.35, -0.9, -1.45, 0.3), jk(0.9, 3.35, -1.45, 0.3), jk(-22, -3.3, -0.5, 0.1), jk(3.3, 29, -0.5, 0.1), jk(-22, -21.4, -44, 0), jk(28.4, 29, -44, 0), jk(-22, 29, -44.5, -44)],
     alan: [["andezitZ", jk(-22, 27, 0, 17.5)], ["andezitZ", jp([[-1.15, 0.2], [1.15, 0.2], [1.2, -4.6], [-1.2, -4.6]])], ["andezitZ", kp([[-3.3, -5.4], [3.4, -5.4], [6.5, 0], [4.7, 3.6], [4.7, 13.6], [-4.7, 13.6], [-4.7, 5.6], [-5.6, 5.6], [-5.6, 4.4], [-6.3, 0]])], ["andezitZ", kp([[-1.3, 13.5], [1.3, 13.5], [1.3, 24], [-1.3, 24]])], ["andezitZ", kp([[4.6, 8], [16, 8], [16, 9.6], [4.6, 9.6]])], ["cim", jk(-21.4, 28.4, -44, -0.5)], ["cim", jk(5.2, 11.4, 4.4, 7)], ["toprakYol", jk(-7.6, -2.9, 2, 4.4)], ["toprakYol", jk(3.6, 8.2, 2.7, 3.9)]].sort((p, q) => (p[0] === "cim" ? 0 : 1) - (q[0] === "cim" ? 0 : 1)),
-    agac: [...cam.map(([s, d, b]) => ["cam", ...J(s, d), b]), ["cinar", ...J(-16.5, -1.8), 1], ["cinar", ...J(-20, -13), 1.05]],
+    agac: [...cam.map(([s, d, b]) => ["cam", ...J(s, d), b, "karacam"]), ["cinar", ...J(-16.5, -1.8), 1], ["cinar", ...J(-20, -13), 1.05]],
     bakis: { u: [0.3, -0.955], e: 0.3, d: 25 }, yuru: [...J(-0.4, 11), ...J(0.3, 0)], icMalzeme: egMalzeme, icCanli: (Q, sahne) => egCanli(o, S, Q, sahne)
   };
   o.ziyaret = () => [
@@ -48,7 +49,7 @@ export function ertugrulGazi(S) {
     { yol: [wi(-1.2, 1.7, 1.68), w(0, 2.7, 1.85), w(0, 4.8, 1.85), w(1.2, 5.35, 1.85), w(3.4, 5.35, 1.75), w(4.5, 2.6, 1.8)], bak: w(7.2, 0.35, 1.1), ad: "Halime Hatun", yazi: "Ertuğrul Gazi'nin hanımı Halime Hatun'un kabri türbenin doğusundadır. Mermer lahdinin yüzlerinde ışınlı çiçek kabartmaları vardır." }
   ];
   o.insan = () => [[...K(4.2, 8.4), g, K(2.4, 5.4), "bagli", "amca"], [...J(-2.6, 7.6), g, J(0, 0), "dua", "hanim"], [...J(-3.3, 7.4), g, J(0, 0), "bagli", "genc"], [...wi(-0.9, 1.75, 0), T, "dua", "amca", 1]];
-  o.yap = () => { if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => Math.hypot(x - T[0], y - T[1]) > 46); turbe(); giris(); kapi(); duvarlar(); kabirler(); cevre(); egIc(S, o); };
+  o.yap = () => { turler(S, o); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => Math.hypot(x - T[0], y - T[1]) > 46); turbe(); giris(); kapi(); duvarlar(); kabirler(); cevre(); egIc(S, o); };
 
   /* ================= Türbe ================= */
   function turbe() {

@@ -14,6 +14,7 @@ import { iz, yolBosalt, govde as dalGovde } from "./bulut-c-ortak.js";
 import { hazireTas } from "./hazire-tas-ortak.js";
 import { mezarlar } from "./dort-turbe-ortak.js";
 import { R, aaMalzeme } from "./atik-ali-haziresi-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const HZ = 1.5, DH = 3.6, KOR = 12.75; // hazire zemini, duvar üstü, cami silmesi
 const W0 = [7.6, -16.9], W1 = [8.9, 2.6], W2 = [-17.3, 32.9], ARKA = [[-30.7, 41.2], [-37.7, 25.7], [-55, 27.7], [-60.4, -4], [-53.8, -4.5], [-53.8, -11.8]], CEVRE = [W0, W1, W2, ...ARKA];
@@ -27,8 +28,8 @@ export function atikAliHaziresi(S) {
   const o = sahneO(S, X, {
     T: (x, y) => [x, y], yari: 34, tepe: 30, vakit: "ogle", icMalzeme: () => aaMalzeme(cep), icKat: g, merkez: [-7, 1.5], bakisAyar: { u: 0.02, e: 0.03, d: 44, dik: { s: 0.03, e: 0.05, d: 47 } }, yayDar: [-4, 9], yama: { m: [4, 0], y: 26 },
     yer: (x, y, h) => { const d = Math.max(Math.hypot(Math.max(0, -58 - x, x - 46), Math.max(0, -17.6 - y, y - 42)), 0); return g - 0.03 + (h - g + 0.03) * yum(0, 12, d); },
-    serbest: (x, y) => (icinde(CEVRE, x, y) ? false : x > 8 && x < 44 && y > -16 && y < 36 ? !(x < 10.2 && y < 0.6) : undefined), dolu: [CEVRE], sil: (b) => /Atik Ali Pa/.test(b.ad || "") && !/Medrese/.test(b.ad), alan: [["andezitZ", [[8, -17], [45, -17], [45, 40], [-14, 40], [-14, 30], [8.4, 3]]], ["cim", [[8.4, -13.5], [15.4, -12], [18.6, -3.2], [9.2, 0.8]]]],
-    agac: [["cinar", 3.5, -13.2, 0.8], ["cinar", -4, -12.6, 0.9], ["cinar", -11, -14.6, 0.85]], yuru: [30, -5, 12.5, 2.6]
+    serbest: (x, y) => (icinde(CEVRE, x, y) ? false : x > 8 && x < 44 && y > -16 && y < 36 ? !(x < 10.2 && y < 0.6) : undefined), dolu: [CEVRE], sil: (b) => /Atik Ali Pa/.test(b.ad || "") && !/Medrese/.test(b.ad), alan: [["andezitZ", [[8, -17], [45, -17], [45, 40], [-14, 40], [-14, 30], [8.4, 3]]], ["cim", [[8.4, -13.5], [15.4, -12], [18.6, -3.2], [9.2, 0.8]]], ["asfalt", [[18.4, -17], [45, -17], [45, 40], [10, 40], [10.4, 14], [18.4, 8]]]],
+    agac: [], yuru: [30, -5, 12.5, 2.6]
   });
   o.ziyaret = () => [
     { yol: [V(34, -6, 1.7), V(27, -4, 1.7)], bak: V(-4, 1, 8.2), ad: "Meydandan bakış", yazi: "Önde pencereli hazire duvarı, ardında altı ayaklı açık türbenin kubbesi, arkada Atik Ali Paşa Camii görünür. Camiyi yaptıran Hadım Atik Ali Paşa 1511’de savaşta şehit düştü ve buraya gömülmedi. Yalnız meydana bakan yüzler fotoğraftan çizildi; öteki yüzler yaklaşıktır." },
@@ -119,6 +120,14 @@ export function atikAliHaziresi(S) {
   function bank(p, az) { // ahşap sırtlı, döküm ayaklı bank
     const d = [Math.sin(az), Math.cos(az)], t = [-d[1], d[0]], M = (u, h, z = 0) => V(p[0] + t[0] * u + d[0] * z, p[1] + t[1] * u + d[1] * z, h); for (let i = 0; i < 4; i++) kutu("aaAhsap", M, 0, 0.43, 1.8, 0.035, -0.22 + i * 0.12, -0.12 + i * 0.12, sec(R.bank)); for (let i = 0; i < 3; i++) kutu("aaAhsap", M, 0, 0.55 + i * 0.115, 1.8, 0.09, -0.29 - i * 0.03, -0.255 - i * 0.03, sec(R.bank)); for (const u of [-0.8, 0.8]) { for (const [a, b] of [[[0, -0.24], [0.43, -0.2]], [[0, 0.24], [0.43, 0.2]], [[0.43, -0.2], [0.88, -0.35]], [[0.42, -0.22], [0.42, 0.24]], [[0.43, 0.22], [0.64, 0.2]], [[0.64, 0.2], [0.64, -0.26]]]) cubuk(S, "aaBoya", M(u, a[0], a[1]), M(u, b[0], b[1]), 0.022, R.demir, 6); }
   }
+  // Meydan: asfaltın kenarında sarı bordür, yan yana budanmış çınarlar, duvar dibinde yeşil kumbaralar, uçta yazısız gri dikme
+  function cevre() {
+    const A2 = sokakK(S, 331); agacKoy(S, [["cinar", [2.5, -15.5], 1.25, "mese"], ["cinar", [-5, -14.6], 1.3, "ihlamur"], ["cinar", [-13, -16.6], 1.35, "mese"], ["cinar", [5.6, -20], 1.1, "ihlamur"]]);
+    A2.bordur([[18.5, -16.5], [18.5, 8], [10.5, 14], [10.3, 34]], { w: 0.16, h: 0.1, boy: 1.4, c: "#c9a227" });
+    budanmis([17.0, 13.6], 0, 6.4, 0.25); budanmis([15.6, 19.2], 0, 6.0, -0.2); budanmis([17.4, 25.4], 0, 6.2, 0.2);
+    for (const [y, c] of [[20.6, "#2f8a5a"], [21.9, "#2f8a5a"], [23.2, "#dfe3de"]]) { const p = [10.05, y], u = [0, 1]; A2.blok("duz", p, u, S.h(...p), 1.1, 0.75, 1.15, c); A2.blok("duz", p, u, S.h(...p) + 1.15, 1.16, 0.82, 0.1, c === "#dfe3de" ? "#b9bdb8" : "#266f49"); }
+    { const p = [20.4, -1.0]; A2.blok("duz", p, [0, 1], S.h(...p) - 0.1, 0.5, 0.14, 2.7, "#9da1a1"); }
+  }
   function bahce() {
     const Hz = hazireTas(S, "aa", T, r), ic = (x, y) => icinde(CEVRE, x, y) && !icinde(ofset(CAMI, 1.2), x, y) && uz([x, y], TC) > TR + 0.9; mezarlar(S, Hz, 26, (q) => { const x = -13 + q() * 21, y = -14 + q() * 38; return ic(x, y) && ic(x + 1, y) && ic(x, y + 1) && ic(x, y - 1) ? [x, y] : null; }, () => g + HZ, r, R.mezar, 137, { boy: [0.7, 1.25] });
     cimen(S, "aaOt", (a, b, h) => V(b, a, h), 1500, (q) => { const x = -13 + q() * 21, y = -15 + q() * 42; return ic(x, y) ? [y, x, HZ] : null; }, r, R.ot, [0.1, 0.3]);
@@ -126,6 +135,6 @@ export function atikAliHaziresi(S) {
     budanmis([15.2, 3.6], 0, 5.6, -0.2); budanmis([-3.4, 5.9], HZ, 5.2); budanmis([-0.6, 10.6], HZ, 4.2, 0.3); budanmis([-3.6, 14.2], HZ, 4.0); budanmis([-10.4, 22.2], HZ, 4.4, 0.2);
     for (const [x, y] of [[18.3, -8.0], [19.1, -4.8], [20.6, -1.8], [22.6, 1.9], [23.5, 4.3], [25, 6.6]]) bank([x, y], 1.75);
   }
-  o.yap = () => { const bos = (x, y) => x > -60 && x < 44 && y > -17 && y < 41 && (x < 9 || y > -14); aralikAc(S, o, bos); yolBosalt(S, (x, y) => icinde(ofset(CEVRE, 1), x, y) || (x > 8 && x < 15 && y > -14 && y < 0)); cami(); turbe(); duvar(); bahce(); };
+  o.yap = () => { const bos = (x, y) => x > -60 && x < 44 && y > -17 && y < 41 && (x < 9 || y > -14); aralikAc(S, o, bos); yolBosalt(S, (x, y) => icinde(ofset(CEVRE, 1), x, y) || (x > 8 && x < 15 && y > -14 && y < 0)); cami(); turbe(); duvar(); bahce(); cevre(); };
   return o;
 }

@@ -12,6 +12,7 @@ import { goz } from "./hudavend-hatun-oyma.js";
 import { D4 } from "./vezir-ortak.js";
 import { arac } from "./bulut-b-ortak.js";
 import { knMalzeme, R } from "./kurban-nasuh-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = 116, C0 = [2.1, -18.3], WG = 10.2, L = 9.32, L2 = 15.4, HS = 6.45, MC = [0.8, -9.98], MR = 0.94; // yer; mihrap yüzü eni, yan yüz boyu, bütün boy, saçak; minare merkezi ve yarıçapı
 const daire = (c, y, q, n = 32) => Array.from({ length: n }, (_, i) => { const f = (i / n) * PI * 2; return [c + Math.cos(f) * q, y + Math.sin(f) * q]; });
@@ -66,5 +67,9 @@ export function kurbanNasuh(S) {
     const u0 = WG + 0.1, u1 = WG + 3.7, M = hat([u0, -0.5], [u1, -0.5]), kc = 2.3, P = [[kc - 0.6, 0], [kc + 0.6, 0], ...siv(kc, 0.6, 0.72, 0.5, 10).slice().reverse()], h = 1.5; pano("knKesme", M, D4(0, M.l, -0.4, h), 0, R.duvar, u4, [P]); yanlar(ku, M, kenar(P), -0.34, 0, kar(R.duvar, 0.8)); pano(dm, M, P, -0.33, R.demir); pano("knKesme", (u, hh, z = 0) => M(M.l - u, hh, -0.5 - z), D4(0, M.l, -0.4, h), 0, R.duvar, u4); { const N = hat([u1, -0.5], [u1, -1.0]); pano("knKesme", N, D4(0, N.l, -0.4, h), 0, R.duvar, u4); } kutu(ku, M, M.l / 2, h, M.l + 0.14, 0.1, -0.57, 0.07, R.duvar); kutu(ku, M, M.l / 2, h + 0.1, M.l, 0.08, -0.46, -0.04, kar(R.duvar, 1.05)); iz("knNem", M, 0, M.l, -0.3, 1.1, 0.3, 0.005); T.serit(ku, M, [[kc - 0.66, 0], ...siv(kc, 0.66, 0.72, 0.57, 10), [kc + 0.66, 0]], 0.1, 0.002, R.acik, 0.03);
     duzey("knToprak", [[u0, -L], [u0, -1], [u1, -1], [u1, -L]].reverse(), 0.02, R.toprak, 2); for (const [a, b, z, q, H, N] of [[WG + 1.0, -2.2, 1.5, 0.9, 1.2, 1500], [WG + 2.7, -2.5, 1.7, 1.0, 1.3, 1700]]) { yaprakla(S, "knYaprak", (y) => { const f = y() * 6.283, t = Math.asin(2 * y() - 1), k = 0.55 + 0.45 * y() ** 0.5, e = Math.cos(t) * k; return [W(a + Math.cos(f) * e * q, b + Math.sin(f) * e * q, z + Math.sin(t) * k * H), [Math.cos(f), Math.sin(f)]]; }, N, r, R.yaprak, 0.07, true); tel(dm, (u, hh, v = 0) => W(a + u + v, b, hh), [[0, 0], [0.05, z]], 0.05, 0, kar(R.toprak, 0.6), 6); } }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -1 && a < WG + 3.8 && b > -L2 - 0.5 && b < 1.3; }; aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return bos(x, y) || (a > -15 && a < 15 && b > -13 && b < 23); }); bosalt(S, o, [[-1, WG + 3.8, -L2 - 0.5, 1.3]]); yapi(); minare(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Köşedeki girilmez levhası, sağda ağaç, duvar dibinde ot
+    const p = [-0.4, -20.2], n = [0.66, -0.75], z = S.h(...p); A.direkCubuk([...p, z - 0.1], [...p, z + 2.65], 0.03, "#8b9092"); A.yuvarlakLevha(p, n, 2.3, { R: 0.3, ic: "#c02026" }); S.kutu("cvoBoya", [p[0] + n[0] * 0.06, p[1] + n[1] * 0.06], [-n[1], n[0]], z + 2.245, 0.42, 0.012, 0.11, A.renk("#f0f0ec")); A.fidan([13.8, -9.6], { H: 6, R: 2, n: 1700, b: 0.14, K: YES.acik });
+  });
 }

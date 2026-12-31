@@ -3,6 +3,7 @@
 // Tahminler: görünmeyen sağ ve arka yüz (görülen yan yüzün eşi), revakın sağ ucu (fotoğrafta ardıç örter), kubbe içi ve yan iç duvarlar. Arkadaki cami, depodaki mihrimah-turbe-cami.js çizimidir; sağdaki Mihrimah Camii Türbesi yaklaşık. Fotoğrafta sağ önü örten ardıç, bina görünsün diye biraz sağa kaydırıldı.
 // Yazılar: kapı üstündeki kabartma levha ile sanduka örtülerindeki yazılar okunup doğrulanamadı; yerlerine dal bezemesi çizildi.
 // Yerel eksen: a kapıya bakanın sağına (kuzeybatı), b dışarı (kuzeydoğu); (0, 0) kaydın noktası, 0 kotu türbenin dibi.
+import { ciplak } from "./bulut-c-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, yayN, profil, aralikAc } from "./cimcime-ortak.js";
@@ -128,7 +129,7 @@ export function ibrahimEdhem(S) {
     { const p = P(3.75, 5.0); agacGovde(S, "ieAhsap", [...p, g - 0.1], 2.6, 0.1, r, R.gulD); igneTac(S, "ieOt", [[...P(3.8, 5.0), g + 0.9, 0.42, 0.9], [...P(3.95, 5.1), g + 1.9, 0.6, 1.0], [...P(3.55, 4.95), g + 2.6, 0.5, 0.8], [...P(3.25, 5.0), g + 3.1, 0.34, 0.45], [...P(3.8, 5.0), g + 3.4, 0.36, 0.9], [...P(3.75, 5.0), g + 4.2, 0.18, 0.7]], cep ? 1500 : 5200, R.ardic, r, { boy: 0.16, eg: 0.5 }); }
     otlar(S, o, "ie", cep ? 900 : 3200, (z) => { const sol = z() < 0.5, a = sol ? -12 + z() * 7.0 : -4.6 + z() * 9.0, b = sol ? -4.2 + z() * 15 : 5.0 + z() * 7.0; if (sol && Math.abs((a + 6) * 0.55 + (b - 4.6)) < 0.9 && a > -8.4) return null; return [a, b, -0.02]; }, R.ot, { boy: [0.05, 0.2] }); otlar(S, o, "ie", cep ? 80 : 240, (z) => [-3.8 + z() * 8.0, 5.6 + z() * 6.0, -0.02], R.cicek, { boy: [0.03, 0.07] });
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y), [p, q] = X2.ab(x, y); return (a > -13 && a < 24 && b > -10 && b < 17) || (p > -38 && p < 12 && q > -53 && q < -4); }; aralikAc(S, o, bos); bosalt(S, o, [[-13, 24, -10, 17], [-28, 23, -54, -4]]); on_(); yan(yuzler[0], 0.1); yan(yuzler[1], 0.5); arka(); revak(); ust(); komsular(); bahce(); ieIc(S, o); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y), [p, q] = X2.ab(x, y); return (a > -13 && a < 24 && b > -10 && b < 17) || (p > -38 && p < 12 && q > -53 && q < -4); }; aralikAc(S, o, bos); bosalt(S, o, [[-13, 24, -10, 17], [-28, 23, -54, -4]]); on_(); yan(yuzler[0], 0.1); yan(yuzler[1], 0.5); arka(); revak(); ust(); komsular(); bahce(); for (const [a, b, h, k] of [[-7.6, 9.2, 8.6, 0.13], [-10.6, 5.5, 9.5, 0.16], [8.6, 9.6, 6.4, 0.09]]) ciplak(S, o, "ieBoya", a, b, 0, h, k, [0.13, 0.115, 0.1], r, { dal: 3, kat: 4, ilk: 0.3 }); ieIc(S, o); };
   function arka() { const M = yuzler[2], L = M.l; kaide(M, 0, L); const w = 0.72, q = [[L / 2 - w, ZK + 0.1], [L / 2 + w, ZK + 0.1], ...siv(w, 1.0, 3.5, L / 2).slice().reverse()]; or(M, 0, L, ZK, ZS, [dik(L / 2, w + 0.02, ZK, 4.52)], { boy: [0.5, 0.62], en: [0.8, 1.6] }); pano("ieTas", M, D4(L / 2 - w - 0.03, L / 2 + w + 0.03, ZK, 4.53), -0.02, R.tas[0], undefined, [q]); yanlar(dz, M, kapa(q), 0, -0.3, R.silmeK); pano("ieCam", M, q, -0.28); lokma(S, "ieBoya", M, L / 2 - w, L / 2 + w, ZK + 0.1, 4.5, -0.1, R.yesil, { a: 0.15, q: 0.012, k: 0.022, f: (u) => siv(w, 1.0, 3.5, L / 2).reduce((e, p) => (Math.abs(p[0] - u) < Math.abs(e[0] - u) ? p : e))[1] - 0.03 }); }
   void yayN; return o;
 }

@@ -10,7 +10,7 @@ import { nvCevre, GU } from "./naksidil-cevre.js";
 import { P2, UV, KUR as KUR0, KURK, kar, ters, yayY, cokgen, boru, sove, kursunKubbe, kasa, cubuk, yuz, sekilN, ag, ofset, renk, B } from "./barok-ortak.js";
 
 export const N = 14, AP = 7.4, IA = 6.3, FL = 0.5, T1 = P2 / N, TA = Math.tan(Math.PI / N), RV = AP / Math.cos(Math.PI / N);
-export const KUR = renk("#cfc9ba"), MER = renk("#f4eee1"), GRI = renk("#dcd6c8"), TAS = renk("#ece7da"), SIL = renk("#d3ccbd"), CEV = renk("#6e3216"), CEV2 = renk("#8c431e"), PIR = renk("#a88a4c");
+export const KUR = renk("#cfc9ba"), MER = renk("#f4eee1"), GRI = renk("#dcd6c8"), TAS = renk("#ece7da"), SIL = renk("#d3ccbd"), CEV = renk("#a3441c"), CEV2 = renk("#8c431e"), PIR = renk("#a88a4c");
 const PA = 12.1, PB = 4.6, PK = [-PB, -1.65, 1.65, PB], PW = [1.4, 2.5]; // revak ve pencere ölçüleri
 export const uzak = (a, b) => { let m = -1e9; for (let k = 0; k < N; k++) m = Math.max(m, a * Math.cos(k * T1) + b * Math.sin(k * T1)); return m; };
 
@@ -27,7 +27,7 @@ export function naksidil(S, odak) {
   const o = {
     C, merkez: C, yari: 8.4, on: u, P, T: P, ab, G, Z, u, v, kay, M, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 15.4, vakit: "ogle", insanOto: 0, eskiMezar: true,
     yer: (x, y, h) => Z - 0.05 + (h - Z + 0.05) * yum(30, 62, Math.hypot(x - P(12, 6)[0], y - P(12, 6)[1])),
-    dolu: [D], alan: [], agac: [], yayDar: [-10, 2], bakis: { u: [-0.985, 0.17], e: 0.12, d: 23.5 }, yuru: [...P(-13.5, 11.5), ...P(-3, 11.6)], engeller: [], icMalzeme: () => nvMalzeme(S.cep), icCanli: (K, sahne) => nvCanli(o, S, K, sahne)
+    dolu: [D], alan: [], agac: [], yayDar: [-10, 2], bakis: { u: [-0.985, 0.17], e: 0.12, d: 23.5 }, yuru: [...P(-9.6, -9), ...P(-8.4, 4)], engeller: [], icMalzeme: () => nvMalzeme(S.cep), icCanli: (K, sahne) => nvCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); o.W = W; o.I = I; o.Fy = Fy;
   nvCevre.hazirla(S, o);
@@ -42,7 +42,7 @@ export function naksidil(S, odak) {
     { yol: [I(4.4, 1.6, 1.7), I(4.3, -0.4, 1.7), I(3.4, -0.38, 1.7)], bak: I(-5.8, 0.6, 5), ad: "Işıklı duvarlar", yazi: "Alt sıradaki pencereler derin mermer nişlerdedir, üstlerinde oval pencereler sıralanır. Üst pencerelerin hizasından kubbenin tepesine kadar her yer siyah, gri ve sarı kalem işiyle kaplıdır." },
     { yol: [I(3.2, -0.38, 1.6), I(1.2, -0.38, 1.6)], bak: I(-1.4, 0, 9.6), ad: "Kubbe", yazi: "Kubbede askılarla birbirine bağlanan kupa desenleri dolaşır. Eteğindeki yazı kuşağı âyettir, ama fotoğraflardan okunamadığı için burada bezemeyle gösterildi. Ortada cam kandilli halka avize asılıdır." }
   ];
-  o.insan = () => [[...P(-6.2, 14.4), Z, P(-1, 11.7), "bagli", "hanim", 1], [...P(15.4, 1.6), Z, P(6, 0), "dua", "ceketli"], [...P(5.0, 1.9), G, P(0, 1), "dua", "hanim"]];
+  o.insan = () => [[...P(-3.0, 9.6), Z, P(-1, 11.7), "bagli", "hanim", 1], [...P(15.4, 1.6), Z, P(6, 0), "dua", "ceketli"], [...P(5.0, 1.9), G, P(0, 1), "dua", "hanim"]];
   o.yap = () => { cep = !!S.cep; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return !(a > -20 && a < 48 && b > -22 && b < 34); }); govde(); ust(); revak(); kapi(); nvCevre(S, o); if (o.oda !== "yok") nvIc(S, o); };
 
   // i. yüzün düzleminde, merkezden ap uzaktaki nokta; s -1..1 yüzün iki ucu

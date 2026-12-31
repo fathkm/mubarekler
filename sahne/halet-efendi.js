@@ -15,6 +15,7 @@ import { renk } from "./yapi.js";
 import { hfMalzeme } from "./halet-efendi-doku.js";
 import { icKur, hfCanli } from "./halet-efendi-ic.js";
 import { agacEkle, alem, iz } from "./bulut-a-ortak.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const R = { mermer: T_(["#c9c0ae", "#bcb29f", "#d1c9b9", "#b2a998"]), koyu: T_(["#bab09b", "#b0a58f", "#c2b8a4"]), harc: renk("#8d867a"), silme: renk("#c0b6a3"), kor: renk("#8c8270"), cati: T_(["#958c7d", "#898071", "#a09788"]), sebeke: renk("#294c37"), demir: renk("#141617"), altin: renk("#d8ab3c"), pervaz: renk("#6d2f26"), kiremit: renk("#7c5a4c"), parke: T_(["#83817d", "#75736f", "#908d88", "#7c7a76"]), tas: T_(["#b3aea3", "#a59f95", "#c0bab0"]), siva: renk("#b3aca0"), baba: renk("#17191a") };
 const A = 2.88, L = 8.26, F = 0.8, UZ = 3.19, W0 = 0.575, G0 = 2.88, G1 = 5.1, GM = 3.99, GR = 0.99, GU = 2.6, KY = 0.58, KB = 7.66, KH = 7.9;
@@ -114,5 +115,9 @@ export function haletEfendi(S) {
     const bos = (x, y) => { const [a, b] = ab(x, y); return a > -6 && a < 9.5 && b > -13 && b < 8.5; }; aralikAc(S, o, bos); bosalt(S, o, [[-6, 9.5, -13, 8.5]]); agacEkle(S, [["cinar", ...P(0.2, -13.6), 1.75, "ihlamur"], ["cinar", ...P(7, -15.5), 1.1, "ihlamur"], ["cinar", ...P(-4.6, -13.8), 1.7, "ihlamur"], ["cinar", ...P(4.4, -17), 1.8, "ihlamur"]]);
     govde(); giris(); kutuphane(); sokak(); icKur(S, o, T, PEN);
   };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Koyu parke sokak ve iki yandan sarkan sokak ağaçları
+    A.serit("Parke", [-7.4, 9], [-7.4, -9.5], 6.4, { ust: 0.07, c: [1.05, 1.03, 1.02], m: 2.6 }); A.fidan([-4.3, 5.4], { H: 4.6, R: 1.3, n: 2400, b: 0.1, K: YES.simsir }); A.fidan([-4.6, -5.9], { H: 6.6, R: 2.1, n: 4200, b: 0.12, K: YES.simsir });
+  });
 }

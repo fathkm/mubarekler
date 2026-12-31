@@ -81,7 +81,7 @@ const gun = () => cz(256, 512, "#f1f5f8", (x, w, h) => { const g = x.createLinea
 const gunO = () => cz(320, 512, "#f7f9fa", (x, w, h) => { x.globalAlpha = 0.85; x.drawImage(ovalS(), 0, 0, w, h); x.globalAlpha = 1; });
 
 // Cadde kaldırımı: ikişerli dizilmiş koyu küçük taşlar
-const yerT = () => cz(1024, 1024, "#4d463e", (x, w, h, r) => { const b = 64; for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) for (let k = 0; k < 2; k++) { const g = 0.82 + r() * 0.36, d = (i + j) % 2, X = i * b + (d ? 0 : k * 32), Y = j * b + (d ? k * 32 : 0); x.fillStyle = `rgb(${118 * g},${108 * g},${97 * g})`; x.fillRect(X + 1.5, Y + 1.5, (d ? 64 : 32) - 3, (d ? 32 : 64) - 3); } leke(x, w, h, 12, 0.16); }, 1819);
+const yerT = () => cz(1024, 1024, "#3f3f3d", (x, w, h, r) => { const b = 64; for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) for (let k = 0; k < 2; k++) { const g = 0.82 + r() * 0.36, d = (i + j) % 2, X = i * b + (d ? 0 : k * 32), Y = j * b + (d ? k * 32 : 0); x.fillStyle = `rgb(${100 * g},${100 * g},${97 * g})`; x.fillRect(X + 1.5, Y + 1.5, (d ? 64 : 32) - 3, (d ? 32 : 64) - 3); } leke(x, w, h, 12, 0.16); }, 1819);
 let onb = null; unutulacak(() => (onb = null));
 export function nvMalzeme(cep) {
   if (onb) return onb; const { Y, ic, tek, M } = malzemeler(cep, { tas: { renk: ["#cbc5b7", "#beb8a9", "#d3cdbf", "#b8b1a1", "#c6c0b0"], sira: 9, yas: 0.13, derz: "#9a9385" } }), MR = doku(mermer(150)), alt = tek(tavan(), true);

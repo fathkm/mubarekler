@@ -18,6 +18,7 @@ import { hazireTas } from "./hazire-tas-ortak.js";
 import { mezarlar, telCit, yonV } from "./dort-turbe-ortak.js";
 import { mrmMalzeme, R } from "./mirimiran-doku.js";
 import { icKur, mrmCanli } from "./mirimiran-ic.js";
+import { cevre30, YES } from "./cevre30.js";
 
 export const RK = 4.59, A = RK * Math.cos(PI / 12), HB = A * Math.tan(PI / 12), H = 7.0, AZ = 272.8, F = 0.36, SE = 0.36; // köşe yarıçapı, yüz uzaklığı, yarım yüz, silme altı, kapı yönü, iç döşeme, revak döşemesi
 const X1 = 2.84, PW = 2.12, KH = 3.01; // revakın boyu, yarım eni, sütun üstü
@@ -110,5 +111,9 @@ export function mirimiran(S) {
     for (let i = 0; i < (cep ? 50 : 260); i++) { const x = -10.5 + r() * 15, y = -3 + r() * 13, [a, v] = ab(x, y); if (Math.hypot(x, y) < 5.6 || x < dx(y) + 0.3 || (a > -0.5 && Math.abs(v) < PW + 0.3)) continue; ot(Y("Ot"), W(x, y, 0), 0.03 + r() ** 2 * 0.12, r, R.ot, 4); }
   }
   o.yap = () => { const bos = (x, y) => x > -21 && x < 14 && y > -16.5 && y < 12; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); govde(); revak(); avlu(); icKur(S, o, T); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Beyaz plastik sandalye, arkada koyu iğne yapraklılar, taban dibinde ot
+    A.sandalye([5.0, -1.8], [0.2, -1], { c: "#e6e6e2" }); A.ladin([8.8, 9.4], { R: 2.6, H: 9.5, n: 2200, b: 0.25 }); A.ladin([14.6, 7.2], { R: 2.4, H: 8.5, n: 2000, b: 0.25 }); A.ladin([-15.4, -0.6], { R: 2.4, H: 8, n: 1800, b: 0.25 });
+  });
 }

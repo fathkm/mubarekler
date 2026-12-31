@@ -9,6 +9,7 @@ import { takim, sirala, dikis } from "./tahir-zuhre-orgu.js";
 import { PI, kar, aralikAc, profil, yayF, yayN, kemerTas } from "./cimcime-ortak.js";
 import { R, klMalzeme } from "./kilic-ali-pasa-doku.js";
 import { cevreKur, CAMI, CESME, CESME_ALAN } from "./kilic-ali-pasa-cevre.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = (41 * PI) / 180, A = 5.0, E = A * Math.tan(PI / 8), H = 7.45, K2 = 4.4, TEP = 13.2;
 export function kilicAliPasa(S) {
@@ -34,7 +35,7 @@ export function kilicAliPasa(S) {
     { yol: [W(2, 14, 1.75), W(-1, 19, 1.75)], bak: [...hm(-24, 17), g + 11], ad: "Sinan’ın camisi", yazi: "Batıdaki cami, orta kubbesi ve iki yarım kubbesiyle küçük bir Ayasofya’yı andırır. Caddenin karşısında, 1732’de yapılan Tophane Çeşmesi durur." },
     { yol: [W(0.9, 9.4, 1.75), W(0.2, 7.9, 1.65)], bak: W(0, 3.5, 1.7), ad: "Kapının önünde", yazi: "Türbenin içini gösteren serbest bir fotoğraf bulamadık; içeriyi uydurmamak için ziyaret kapıda biter. Burada sessizce Fâtiha okunur." }
   ];
-  o.insan = () => [[...P(-2.4, 8.6), S.h(...P(-2.4, 8.6)), P(0, 4), "dua", cep ? "ceketli" : "amca", 1], [...P(3.6, 9.4), S.h(...P(3.6, 9.4)), P(0, 5), "bagli", "hanim"]];
+  o.insan = () => [[...P(-2.4, 8.6), S.h(...P(-2.4, 8.6)), P(0, 4), "dua", cep ? "ceketli" : "amca", 1], [...P(-4.4, 9.4), S.h(...P(-4.4, 9.4)), P(0, 5), "bagli", "hanim"]];
   const T = takim(S, "kl", { r, L: R.tas, dz: R.derz }), { Y, sec, pano, yanlar, kutu } = T, D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], yuz = (k, ap = A) => duzM(C, AZ + (k * PI) / 4, ap, g);
   const leke = (u, h) => (0.96 + 0.07 * Math.sin(u * 1.7 + h * 0.9) * Math.sin(h * 1.3 + u * 0.5)) * (1 - 0.3 * Math.exp(-Math.max(0, h) / 0.35)) * (0.82 + 0.18 * Math.min(1, Math.max(0, (H - h) / 0.7)));
   const orgu = (M, h0, h1, U, delik = [], s = 0.36, kr = 1) => tasDuvar(Y("Tas"), M, sirala(h0, h1, s), U, { r, en: [0.55, 1.15], g: 0.0028, gu: 0.0024, dd: 0.007, delik, derz: R.derz, kal: () => (r() - 0.5) * 0.006, renk: (_, z, u, h) => { const q = z(); return kar(q < 0.1 ? sec(R.sicak, z) : q < 0.17 ? sec(R.pembe, z) : sec(R.tas, z), (0.93 + z() * 0.1) * kr * leke(u, h)); } });
@@ -97,5 +98,10 @@ export function kilicAliPasa(S) {
     { const m = P(-1.28, A - D + 0.12); S.kutu("klDuz", m, t, g + 0.6, 0.7, 0.03, 1.72, R.levha); S.kutu("klDemir", m, t, g + 0.58, 0.74, 0.02, 1.76, renk("#9aa19a")); kutu("klDuz", M, 1.98, 1.65, 0.16, 0.34, 0, 0.02, renk("#eceeee")); }
   }
   o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y), [d] = duv(x, y); return (a > -7.6 && a < 12.5 && b > -8 && d < 14) || Math.hypot(a, b) < 9.5 || icinde(x, y, cm) || Math.hypot(x + kay[0] + 4, y + kay[1] - 56.4) < 13 || (Math.abs(a) < 9 && b > 0 && b < 36); }); govde(); kapi(); cevreKur(S, o, { T, r, ab, hm, orgu, P, W, dk }); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Kapının iki yanındaki iri iğne yapraklılar ve sağdaki güllük
+    A.ladin([9.4, -2.6], { R: 2.3, H: 10.5 }); A.ladin([-8.4, 3.2], { R: 2.4, H: 10 });
+    A.cali([0.5, 6.7], { R: 0.95, H: 1.9, n: 900, b: 0.075, K: YES.gul, cicek: ["#e8b64a", "#e2a08c"].map(A.renk), co: 0.05 }); A.cali([-0.7, 6.2], { R: 0.7, H: 1.3, n: 480, b: 0.07, K: YES.gul });
+  });
 }

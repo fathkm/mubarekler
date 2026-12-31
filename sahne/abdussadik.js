@@ -11,6 +11,7 @@ import { dikTas } from "./fatma-hanim-ortak.js";
 import { lekele } from "./fatih.js";
 import { renk } from "./yapi.js";
 import { D4, B1, cev, eksen, sahneO, bosalt, takimla, yaprakla, cimen, yuzey } from "./sahabe-ortak.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const R = { tas: renk("#d0bda9"), harp: renk("#998f86"), demir: renk("#3c4a42"), kara: renk("#1d1f1f"), yesil: renk("#2f6a54"), mermer: renk("#dedcd6"), duvar: renk("#b3aa9a"), bitki: T_(["#6f8c52", "#7f9c5c", "#5c7a48", "#8fa866"]), yaprak: T_(["#4f7a34", "#6a9444", "#3e642b", "#85a955"]), sarmasik: T_(["#35552a", "#456b31", "#587f3a"]), mezar: T_(["#c4c3bd", "#d2d1cb", "#b3b2ab"]), ot: T_(["#5f7d38", "#74904a"]) };
 const A = 1.65, BB = 2.5, H0 = 0.4, H1 = 2.27, H2 = 2.62, HT = 3.0, KAL = 0.26, HK = 2.27, PAH = 0.09; // kaide üstü, yan açıklık üstü, kiriş üstü, ortadaki yüksek alın
@@ -102,5 +103,9 @@ export function abdussadik(S) {
     cimen(S, "sasOt", (a, b) => W(a, b, 0), 520, (z) => { const a = -9 + z() * 16, b = -10 + z() * 11.5; return a > -2.3 && b > -5.7 ? null : [a, b]; }, r, R.ot, [0.07, 0.2]);
   }
   o.yap = () => { [On, Sag, Arka, Sol].forEach(yuz); lahit(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Mezarlığın iri iğne yapraklıları ve yere dökülen kuru yaprak
+    A.ladin(P(-6.6, 2.4), { R: 2.4, H: 9.5, n: 2200, b: 0.24, govde: 2.2 }); A.ladin(P(6.8, -5.4), { R: 2.3, H: 9, n: 2000, b: 0.24, govde: 2.4 }); A.dokuk([0, -3.6], 4.2, 420); A.dokuk([3.4, 0.4], 2.6, 160);
+  });
 }

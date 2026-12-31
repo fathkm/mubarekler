@@ -10,6 +10,7 @@ import { takim, sirala } from "./tahir-zuhre-orgu.js";
 import { PI, kar, aralikAc, yayN, kemerTas } from "./cimcime-ortak.js";
 import { R, giMalzeme } from "./gazi-iskender-pasa-doku.js";
 import { icKur, giCanli } from "./gazi-iskender-pasa-ic.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = (47.5 * PI) / 180, A = 3.62, B = 4.6, HD = 2.76, RO = (-7.7 * PI) / 180, CAMI = [[1, -22.8], [12.6, -35.6], [27, -22.7], [15.3, -9.9]];
 export const PEN = { w: [0.54, 0.615, 0.54, 0.615], y0: 0.24, y1: 2.46, X: [[-1.55, 1.55], [-3.18, -1.59, 0.01, 1.61, 3.2], [-2.77, -1.385, 0, 1.385, 2.77], [-3, -1, 1, 3]] };
@@ -93,5 +94,12 @@ export function gaziIskenderPasa(S) {
     if (!cep) for (let i = 0; i < 130; i++) { const kn = i < 60, a = kn ? -A - 0.04 - r() * 0.12 : -4.6 + r() * 8.2, b = kn ? -B + r() * 2 * B : -4.9 - r() * 4.6; if (Math.hypot(a - MU[0], b - MU[1]) < MA + 0.25) continue; ot(Y("Ot"), W(a, b, 0.02), 0.08 + r() * 0.16, r, ["#6b7d42", "#7f8f4d", "#58692f", "#8c9455"].map((q) => renk(q)), 5); }
   }
   o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a, b) < 9 || Math.hypot(a - MU[0], b - MU[1]) < 6 || icinde(x, y, cm) || (a < 0 && a > -19 && b > -16 && b < 7) || Math.hypot(x - CE[0], y - CE[1]) < 4; }); govde(); muvakkithane(); pay(); doseme(); cevre(); icKur(S, o, T, r); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Arkadaki koyu, sık ağaçlar; meydanda sarı-beyaz bordürlü ağaç adası, bank ve direk
+    A.ladin(P(-1.6, 9.6), { R: 2.8, H: 10, n: 2200, b: 0.26 }); A.ladin(P(6.4, 9.8), { R: 2.6, H: 9, n: 2000, b: 0.26 });
+    const m = hm(-10.4, -9.5), H = (R) => Array.from({ length: 17 }, (_, i) => [m[0] + R * Math.cos((i / 16) * 6.2832), m[1] + R * Math.sin((i / 16) * 6.2832)]); A.bordur(H(1.25), { h: 0.2, w: 0.18, tek: 0.5, renkler: ["#e3b21c", "#e3b21c", "#e9e7df", "#e9e7df"] }); A.yama("Toprak", H(1.17).slice(1), { c: A.renk("#6a5a45"), ust: 0.09 });
+    A.bank([m[0] + 2.7, m[1] - 1.6], [0.5, 0.86], { ayak: "demir", c: "#6a4a32", sirt: [1, 0] }); A.direk(P(5.2, 8.2), [0, -1], { H: 7.6 });
+    for (let i = 0; i < 9; i++) A.cali(P(-3.6 + i * 1.0 + A.r() * 0.4, -B - 0.72), { R: 0.12, H: 0.2, n: 50, b: 0.035, K: YES.acik });
+  });
 }

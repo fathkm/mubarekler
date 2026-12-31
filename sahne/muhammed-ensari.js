@@ -11,6 +11,7 @@ import { malzeme, yarim, levhaM, kanat, kar, PI } from "./cimcime-ortak.js";
 import { Mt, T_, sivaD } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { D4, B1, cev, eksen, sahneO, bosalt, takimla, kirmaCati, kitabeT, madalyonT, yaprakla, nem, yuzey, gulce } from "./sahabe-ortak.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const R = {
   tas: T_(["#ccccc6", "#c5c5be", "#d2d2cc", "#c0c0ba", "#c8c5bc"]), derz: renk("#a19e93"), mermer: T_(["#d3d6d4", "#c9cdcb", "#dcdedb"]), kiremit: T_(["#b9694f", "#a95c45", "#c4765c", "#9b5542", "#bd7a64"]), alin: renk("#8a4029"), oluk: renk("#8b9698"), kapi: renk("#8a4527"), demir: renk("#235373"), altin: renk("#d0a63c"),
@@ -104,5 +105,11 @@ export function muhammedEnsari(S) {
     const ku = (u, h) => 0.24 * Math.sin(u * 1.7 + h) + 0.2 * Math.sin(h * 1.9 + u * 0.7) + 0.1; for (const [k, n, h0] of [[0, 5200, 5], [1, 4200, 5], [3, 700, 1]]) yaprakla(S, "smeOt", (z) => { const u = z() * (G[k].l + 0.5) - 0.25, h = h0 + z() * (H - 0.2 - h0); return [G[k](u, h, Math.max(0.02, ku(u, h)) * (h > H - 0.8 ? (H + 0.2 - h) : 1)), N[k]]; }, n, r, R.yaprak, 0.085); yaprakla(S, "smeOt", (z) => { const t = z() * 6.283; return [W(a0 + 0.2 + z() * (a1 - a0 - 0.4), b0 + z() * (b1 - b0 - 0.2), H - 0.5 + z() * 0.5), [Math.cos(t), Math.sin(t)]]; }, 2600, r, R.yaprak, 0.085);
   }
   o.yap = () => { cephe(); konak(); baba(); sarmasik(); oteki(); cati(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Arkadaki koyu ahşap konağın üst katı
+    const u = [P(1, 0)[0] - P(0, 0)[0], P(1, 0)[1] - P(0, 0)[1]], g = X.g, m = P(-1.9, -BB - 5.4), K = A.renk("#33313a"), B0 = A.renk("#4a4650"); S.kutu("cvoAhsap", m, u, g, 8.4, 6.4, 10.3, K); for (let h = 7.4; h < 10.2; h += 0.22) S.kutu("cvoAhsap", m, u, g + h, 8.46, 6.46, 0.025, A.renk("#25232b"));
+    for (const a of [-2.9, -1.45, 0, 1.45, 2.9]) { const p = P(-1.9 + a, -BB - 2.17); S.kutu("cvoBoya", p, u, g + 8.0, 1.0, 0.06, 1.5, B0); for (const e of [-0.23, 0.23]) S.kutu("cvoSu", P(-1.9 + a + e, -BB - 2.13), u, g + 8.08, 0.4, 0.05, 1.34, A.renk("#5d6f86")); }
+    S.kirma({ m, u, L: 8.4, W: 6.4 }, g + 10.3, { tasma: 0.95, egim: 0.4, r: A.renk("#b06a50"), baca: false }); S.kutu("cvoTas", P(-0.6, -BB - 4.6), u, g + 10.8, 0.7, 0.6, 1.9, A.renk("#3a3632"));
+  });
 }

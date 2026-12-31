@@ -14,12 +14,13 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
+import { agacKoy, caliKoy } from "./cevre-k.js";
 
 const AZ = 192, O = [6.7, -7.1], I0 = [0.67, -2.51], PA = 0.96, PC = 2.0, SB = [-2.4, -0.5], SP = [-2.0, -0.417], DW = -2.45, UB = -16.1, DB = -11.1, HS = 5.6; // yön, köşe; iç köşe, pahın iki ayağı; sundurma arkasındaki duvar, batı ve kuzey yüzler, saçak
 const isit = (Q, k) => Q.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
 const R = { tas: isit(T_(["#b6a68c", "#a89880", "#bfb096", "#9f8f77", "#b19f86", "#c4b69d", "#a6967d"]), 1.05), harc: isit(T_(["#857660"]), 1)[0], mer: isit(T_(["#d9d0bd", "#cbc2af", "#e3dac8"]), 1.1), sivaK: isit(T_(["#7f7465"]), 1)[0], ahsap: isit(T_(["#4a3527", "#553d2d", "#402d21"]), 1), kur: isit(T_(["#8d9296"]), 1.08)[0], demir: T_(["#26282a"])[0], pirinc: isit(T_(["#b8a06a"]), 1.1)[0] };
 /* ---------- Kaplamalar ---------- */
-const kayrakT = () => { const n = 768, k = 6, [c, x] = tuval(n), r = rasgele(1734), P = []; for (let i = 0; i < k * k; i++) P.push([((i % k) + 0.5 + (r() - 0.5) * 0.95) / k, (((i / k) | 0) + 0.5 + (r() - 0.5) * 0.95) / k, r()]); const im = x.createImageData(n, n), E = im.data; for (let y = 0; y < n; y++) for (let X = 0; X < n; X++) { const u = X / n, v = y / n, I = Math.floor(u * k), J = Math.floor(v * k); let a = 9, b = 9, s = 0; for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) { const q = P[((J + dj + 2 * k) % k) * k + ((I + di + 2 * k) % k)], d = Math.hypot(q[0] + Math.floor((I + di) / k) - u, q[1] + Math.floor((J + dj) / k) - v); if (d < a) { b = a; a = d; s = q[2]; } else if (d < b) b = d; } const e = (b - a) * k, t = r(), g = e < 0.035 + 0.03 * Math.sin(u * 44) * Math.sin(v * 31), w = 0.86 + s * 0.26 + (t - 0.5) * 0.12, o = (y * n + X) * 4, q = g ? [96, 92, 78] : [146, 141, 130], z = g ? 0.6 + t * 0.7 : w; for (let i = 0; i < 3; i++) E[o + i] = q[i] * z; E[o + 3] = 255; } x.putImageData(im, 0, 0); return c; };
+const kayrakT = () => { const n = 768, k = 6, [c, x] = tuval(n), r = rasgele(1734), P = []; for (let i = 0; i < k * k; i++) P.push([((i % k) + 0.5 + (r() - 0.5) * 0.95) / k, (((i / k) | 0) + 0.5 + (r() - 0.5) * 0.95) / k, r()]); const im = x.createImageData(n, n), E = im.data; for (let y = 0; y < n; y++) for (let X = 0; X < n; X++) { const u = X / n, v = y / n, I = Math.floor(u * k), J = Math.floor(v * k); let a = 9, b = 9, s = 0; for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) { const q = P[((J + dj + 2 * k) % k) * k + ((I + di + 2 * k) % k)], d = Math.hypot(q[0] + Math.floor((I + di) / k) - u, q[1] + Math.floor((J + dj) / k) - v); if (d < a) { b = a; a = d; s = q[2]; } else if (d < b) b = d; } const e = (b - a) * k, t = r(), g = e < 0.035 + 0.03 * Math.sin(u * 44) * Math.sin(v * 31), w = 0.86 + s * 0.26 + (t - 0.5) * 0.12, o = (y * n + X) * 4, q = g ? [58, 55, 47] : [146, 141, 130], z = g ? 0.6 + t * 0.7 : w; for (let i = 0; i < 3; i++) E[o + i] = q[i] * z; E[o + 3] = 255; } x.putImageData(im, 0, 0); return c; };
 const malz = (cep) => soMalzeme("hkmo", cep, 1734, (Y) => ({ hkmoTas: kufekiM(doku(Y(kufekiT(1735, 1.7)), { tam: true })), hkmoMermer: kufekiM(doku(Y(kufekiT(1736, 0.8)), { tam: true })), hkmoKayrak: yerM(Y, kayrakT()), hkmoAhsap: Mt({ roughness: 0.75 }), hkmoDemir: Mt({ roughness: 0.4, metalness: 0.5 }) }));
 
 export function hekimogluAli(S) {
@@ -28,7 +29,7 @@ export function hekimogluAli(S) {
   const o = {
     C, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: C, yari: 5, on: yonV(140), tepe: 5.4, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yama: { m: Q(-2, 0), y: 24 }, yayDar: [-6, 3], yer,
     serbest: (x, y) => { const [u, d] = ters(x, y); return u > -16 && u < 9 && d < 7 && (u > 1.2 ? d > -2.1 : u > -2.2 ? d > 0.4 + Math.max(0, u) * -2 : d > 0.2); },
-    dolu: [[Q(0, 0), Q(...SP), Q(-PC, DW), Q(UB, DW), Q(UB, DB), Q(4.5, DB - 1), Q(8.1, -8), Q(5, -3), Q(...I0)]], alan: [], agac: [["cam", ...Q(-9, 7.4), 1.15], ["cam", ...Q(-17, 8.2), 1.25]], sil: (b) => { const [u, d] = ters(...b.m); return (u > -19 && u < 8 && d > -11 && d < 8); }, yuru: [...Q(5, 4), ...Q(3.2, 0.4)]
+    dolu: [[Q(0, 0), Q(...SP), Q(-PC, DW), Q(UB, DW), Q(UB, DB), Q(4.5, DB - 1), Q(8.1, -8), Q(5, -3), Q(...I0)]], alan: [], agac: [], sil: (b) => { const [u, d] = ters(...b.m); return (u > -19 && u < 8 && d > -11 && d < 8); }, yuru: [...Q(5, 4), ...Q(3.2, 0.4)]
   };
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(k ? 134 : 141), e: k ? 0.08 : 0.09, d: k ? 10.5 : 9.8 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -101,6 +102,8 @@ export function hekimogluAli(S) {
     Z.blok("Mermer", -14.6, -2.75, DW, -1.35, 0, 0.95, R.mer[1], 1.2); Z.blok("Mermer", -14.65, -2.7, DW, -1.28, 0.95, 1.03, R.mer[2], 1.2); for (let u = -14.1; u < -3; u += 0.95) { Z.blok("Mermer", u - 0.475, u - 0.462, -1.355, -1.335, 0, 0.95, kar(R.mer[1], 0.7), 1); cubuk(S, "hkmoDemir", M(u, 0.72, -1.36), M(u, 0.72, -1.25), 0.013, R.pirinc, 6); cubuk(S, "hkmoDemir", M(u, 0.72, -1.255), M(u, 0.67, -1.24), 0.01, R.pirinc, 6); Z.blok("Mermer", u - 0.17, u + 0.17, -0.42 - 0.02, -0.12, -0.02, 0.36, R.mer[0], 1); } Z.blok("Mermer", -14.7, -2.7, -1.34, -0.85, -0.05, 0.03, kar(R.mer[1], 0.85), 1.5);
   }
   function zemin() { const n = 12, a = -17.5, b = 9.5, c = -3.2, d = 7.5; for (let i = 0; i < n; i++) for (let j = 0; j < 5; j++) { const u0 = a + ((b - a) * i) / n, u1 = a + ((b - a) * (i + 1)) / n, d0 = c + ((d - c) * j) / 5, d1 = c + ((d - c) * (j + 1)) / 5, h = (u, v) => 0.006 - Math.max(0, v - 5.5) * 0.03 - Math.max(0, u - 7.5) * 0.03; if (d1 < -1 && u0 > 5) continue; const V = [[u0, d1], [u1, d1], [u1, d0], [u0, d0]]; dort("Kayrak", V.map(([p, q]) => M(p, h(p, q), q)), [1, 1, 1], V.flatMap(([p, q]) => [p / 4.4, q / 4.4])); } }
-  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return u > -18 && u < 10 && d > -13 && d < 8; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); zemin(); kose(); govde(); sebil(); sebilUst(); sundurma(); };
+  // Şadırvan yolunun solunda geniş dallı ibreliler, dibinde alçak çalılar
+  function cevre() { agacKoy(S, [["cam", Q(-9.6, 8.2), 0.95, "ladin"], ["cam", Q(-13.4, 5.0), 0.8, "karacam"], ["cam", Q(-18.5, 3.9), 0.9, "ladin"], ["cam", Q(-24.5, 2.9), 1, "ladin"]]); caliKoy(S, [[Q(-9.8, 7.6), 0.8], [Q(-11.6, 7.8), 0.7], [Q(-16, 4.6), 0.85]]); }
+  o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return u > -18 && u < 10 && d > -13 && d < 8; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); zemin(); kose(); govde(); sebil(); sebilUst(); sundurma(); cevre(); };
   void yanlar; return o;
 }

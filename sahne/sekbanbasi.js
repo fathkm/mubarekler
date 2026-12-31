@@ -13,6 +13,7 @@ import { otlar, calilik } from "./sekiz-ortak.js";
 import { kirSer } from "./bulut-d-ortak.js";
 import { skbnMalzeme, R } from "./sekbanbasi-doku.js";
 import { renk } from "./yapi.js";
+import {  } from "./cevre-k.js";
 
 const AZ = 181, C0 = [-3.95, -5.9], EN = 3.78, CK = 0.36, UB = 2.34, HS = 5.85, YOL = -0.17; // yön, sol alt köşe, ev eni, çıkma, çıkmanın altı, saçak dibi, yolun kotu
 const GB = 1.85, GH = 1.55, KE = 4.9, BS = 7.2; // kemer merkezi (b, kot), surun sokaktaki ucu, sur yüksekliği
@@ -95,6 +96,12 @@ export function sekbanbasi(S) {
     // Karşı sıradaki yapı haritadaki yerinde; görünüşü bilinmediği için sade (sokağa taşan tentesiz)
     const L = [[-13.5, -21.5], [-3.6, -22.7], [-2.2, -10.7], [-13, -11.1]].map((p) => ab(...p)), al = L.reduce((t, p, i) => { const q = L[(i + 1) % 4]; return t + p[0] * q[1] - q[0] * p[1]; }, 0), K = al > 0 ? [...L].reverse() : L, H = 6.4; K.forEach((p, i) => { const M = X.hat(p, K[(i + 1) % 4]), V = [], n = Math.round(M.l / 2.6), w = M.l / n; for (let k = 0; k < n; k++) for (const h of [0.9, 3.9]) V.push(D4((k + 0.5) * w - 0.5, (k + 0.5) * w + 0.5, h, h + 1.5)); pano("skbnSiva", M, D4(0, M.l, -0.8, H), 0, R.krem, undefined, V); for (const v of V) { const [[u0, h0], , [u1, h1]] = v; yanlar("skbnSiva", M, kapa(v), 0, -0.12, R.beyazK); pano("skbnCamK", M, v, -0.12, [1, 1, 1]); for (const x of [u0 + 0.03, (u0 + u1) / 2, u1 - 0.03]) kutu("skbnBoya", M, x, h0, 0.06, h1 - h0, -0.12, -0.07, R.beyaz); } kutu("skbnSiva", M, M.l / 2, H, M.l + 0.2, 0.18, -0.3, 0.15, R.beyazK); }); Y("Yer").duz(X.pol(K), null, g + H + 0.1, R.betonK, 3);
   }
+  // Pencere ile kapı arasındaki ayaklı bilgi levhası (yazısı okunaklı izlenemediği için boş), üstünde küçük beyaz plaka, duvar dibinde saksı
+  function yakin() {
+    const M = X.hat([2.24, 0.42], [2.66, 0.42]), y = renk("#1f6b4d"), b = renk("#e9ece8"); for (const u of [0.05, 0.37]) kutu("skbnBoya", M, u, 0, 0.05, 0.4, -0.05, 0, kar(y, 0.7)); kutu("skbnBoya", M, 0.21, 0.38, 0.44, 1.75, -0.05, 0, y); kutu("skbnBoya", M, 0.21, 0.86, 0.38, 1.22, 0, 0.006, b); pano("skbnBoya", M, [[0.02, 0.86], [0.4, 0.86], [0.4, 1.28], [0.28, 1.14], [0.12, 0.98]], 0.01, y); kutu("skbnBoya", M, 0.1, 1.94, 0.12, 0.1, 0.006, 0.01, y);
+    { const N = X.hat([0, 0], [EN, 0]); kutu("skbnBoya", N, 1.96, 1.98, 0.17, 0.26, 0.05, 0.075, b); }
+    for (const [a, q, h] of [[4.55, 0.15, 0.24], [4.95, 0.12, 0.2]]) { const p = P(a, 0.24); S.torna("skbnBoya", p, [[q * 0.7, g], [q, g + h], [q * 1.08, g + h + 0.02], [q * 0.9, g + h - 0.02], [0.004, g + h - 0.03]], 14, renk("#a55a38")); calilik(S, "skbn", p, g + h - 0.04, { R: q * 1.5, H: 0.42, n: cep ? 120 : 420, L: R.ot, r, boy: 0.035 }); }
+  }
   function zemin() {
     // Desenli karolu kaldırım ve bordürü, kilit taşlı yol
     const b1 = 0.96, d = (a0, a1, b0, b2, z, c, ad) => Y(ad).dort(W(a0, b2, z), W(a1, b2, z), W(a1, b0, z), W(a0, b0, z), [(a0 - 0.54) / 0.4, (b2 - 0.14) / 0.4, (a1 - 0.54) / 0.4, (b2 - 0.14) / 0.4, (a1 - 0.54) / 0.4, (b0 - 0.14) / 0.4, (a0 - 0.54) / 0.4, (b0 - 0.14) / 0.4], c); d(-0.12, 9.5, 0, b1, 0.0, [1, 1, 1], "Karo"); { const N = X.hat([-0.15, 1.12], [9.5, 1.12]); let u = 0; while (u < N.l - 0.1) { const w = Math.min(N.l - u, 0.55 + r() * 0.2); kutu("skbnSiva", N, u + w / 2, YOL - 0.15, w - 0.012, 0.145 - YOL + r() * 0.012, -0.17, 0, kar(R.kapK, 0.9 + r() * 0.14)); u += w; } }
@@ -102,6 +109,6 @@ export function sekbanbasi(S) {
     { const N = X.hat([-1.15, 1.72], [-0.38, 1.72]), k = renk("#3b3a39"); kutu("skbnBoya", N, N.l / 2, YOL - 0.05, N.l, 0.056, -0.5, 0, renk("#191817")); for (let i = 0; i <= 11; i++) kutu("skbnDemir", N, 0.02 + (i * (N.l - 0.04)) / 11, YOL, 0.034, 0.016, -0.5, 0, k); for (const z of [-0.5, -0.27, -0.04]) kutu("skbnDemir", N, N.l / 2, YOL, N.l, 0.017, z, z + 0.04, k); }
     for (const [a, b, z, Rr, H] of [[2.72, 0.07, 0, 0.05, 0.34], [2.78, 0.1, 0, 0.07, 0.12], [3.5, 0.08, 0, 0.08, 0.1], [3.62, 0.09, 0, 0.06, 0.08], [3.95, 0.1, 0, 0.06, 0.12], [0.2, 0.3, 0.03, 0.015, 0.03], [0.5, 0.42, 0, 0.02, 0.035]]) calilik(S, "skbn", P(a, b), g + z, { R: Rr, H, n: cep ? 60 : 150, L: R.ot, r, boy: a < 1 ? 0.011 : 0.024 }); otlar(S, o, "skbn", 40, (q) => [q() * 9, 1.13 + q() * 0.03, YOL], R.ot, { boy: [0.03, 0.12] });
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return bol(a, b) && b > -1; }; aralikAc(S, o, bos); bosalt(S, o, [[-4.5, 9.8, -13, 9]]); ev(); sur(); sag(); karsi(); zemin(); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return bol(a, b) && b > -1; }; aralikAc(S, o, bos); bosalt(S, o, [[-4.5, 9.8, -13, 9]]); ev(); sur(); sag(); karsi(); zemin(); yakin(); };
   return o;
 }

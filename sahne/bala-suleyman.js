@@ -11,6 +11,7 @@ import { egik, kiremit, mahya } from "./ahmed-gazi-becin-ortak.js";
 import { ayikla } from "./fatma-hanim-ortak.js";
 import { PI, kar, yayN, profil, aralikAc } from "./cimcime-ortak.js";
 import { balMalzeme, R } from "./bala-suleyman-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], HB = 2.84, HU = 3.16, HS = 3.42, HC = 3.87, SC = 1.12, LQ = 11.8, QS = 7.35, PM = 8.1, PH = 0.34, HP = 2.06; // ölçüler dört fotoğrafın ortak kamera çözümünden; // HB kuşağın altı, HU üstü, HS saçak alnının altı, HC çatının eteği, SC saçak, QS saçaklı bölümün sonu, PM minare kaidesinin başı, PH köşe pahı, HP pahın bittiği yükseklik
 export function balaSuleyman(S) {
@@ -108,5 +109,9 @@ export function balaSuleyman(S) {
     const b = P(0.12, LQ + L + 0.28); S.kutu("balTas", b, dq, g - 0.5, 0.5, 0.5, 3.1, R.kufeki[1], 0.72); S.kutu("balDuz", b, dq, g + 2.6, 0.62, 0.62, 0.1, R.kufeki[2]); S.torna("balDuz", b, [[0.4, g + 2.7], [0.36, g + 2.8], [0.02, g + 3.12]], 4, R.kirli[0]);
   }
   o.yap = () => { aralikAc(S, o, (x, y) => { const [p, q] = pq(x, y); return p > -4 && p < 25 && q > -4 && q < 25; }); ayikla(S, o, (x, y) => { const [p, q] = pq(x, y); return !(p > -16 && p < 26 && q > -16 && q < 24); }); duvarlar(); sacak(); minare(); camii(); komsu(); cevre(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Bahçedeki iri çamın alçak, yuvarlak tacı ve sokak direği
+    A.ladin(P(4.6, 14.2), { R: 3.4, H: 7.6, n: 3000, b: 0.24, govde: 0.9, K: YES.simsir }); A.direk([1.0, 15.4], [-0.6, -0.8], { H: 7.4 });
+  });
 }

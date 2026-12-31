@@ -14,6 +14,7 @@ import { cali } from "./vezir-ortak.js";
 import { ot } from "./uc-kumbetler-orgu.js";
 import { hazireTas, tasYuz } from "./hazire-tas-ortak.js";
 import { cepheM, acikP, acikYan } from "./bulut-k-ortak.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const isit = (L, k) => L.map((c) => [c[0] * k * 1.02, c[1] * k, c[2] * k * 0.96]);
 const R = { tas: isit(T_(["#dcd5c8", "#d3cbbd", "#e2dcd0", "#cdc5b7", "#d8d2c6", "#c3bbae"]), 1.72), harc: isit(T_(["#b7aea2"]), 1.25)[0], silme: isit(T_(["#d9d1c2"]), 1.62)[0], mermer: isit(T_(["#d9d8d2", "#cfcdc6"]), 1.5), sivaA: isit(T_(["#d6cfbf"]), 1.6)[0], koyuTas: isit(T_(["#8d8276", "#9a8f83", "#857b72"]), 1.05), ahsap: isit(T_(["#774126"]), 1.3)[0], ahsapA: isit(T_(["#874d30"]), 1.3)[0], demir: T_(["#2c2622"])[0], pirinc: T_(["#b9ab8c"])[0], kursun: T_(["#aeb4c0"])[0], alem: T_(["#b99a4a"])[0], kaba: isit(T_(["#a39a8b", "#93897b", "#aca292", "#968878", "#857c6e"]), 1.12), kabaH: T_(["#8f8274"])[0], borduru: T_(["#75736f", "#868480", "#666461"]), yol: T_(["#8b8988"])[0], mezar: isit(T_(["#cfcac0", "#c3beb4", "#d8d3c9"]), 1.32), harp: T_(["#b3aa9c"])[0], yap: T_(["#3f5a2c", "#557038", "#2f4622"]), kuru: T_(["#a08356", "#b89a6c", "#7d6340", "#c9b48e"]) };
@@ -34,7 +35,7 @@ export function asudeHatun(S) {
     C: O, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: [0, 0], yari: 5, on: yonV(AZ + 6), tepe: 11, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, icMalzeme: () => malz(cep), yama: { m: Q(KU, 1), y: 18 }, yayDar: [-2, 2], yer,
     serbest: (x, y) => { const [u, d] = M.ters(x, y); return Math.hypot(x, y) < 4.4 || (u > 2.8 && u < 6.6 && d < 5.4 && d > -6) || (u < -0.8 && u > -5 && d < 3 && d > -2) ? false : undefined; },
     dolu: [GOV], sil: (b) => { const [u, d] = M.ters(...b.m); return Math.hypot(...b.m) < 5.5 || (u > -1.5 && u < 7 && d > -4 && d < 14); }, alan: [["toprak", [Q(-2, 0.4), Q(3.2, 0.4), Q(3, 12), Q(-2, 12)]], ["cim", [Q(7.4, -9), Q(12, -9), Q(12, 5), Q(5, 5), Q(6.6, 0)]]],
-    agac: [["cinar", ...Q(8.6, -3.6), 1.0], ["cam", ...Q(8.0, -7.4), 0.9], ["servi", ...Q(9.6, -0.6), 1.0], ["cinar", ...Q(6.2, -10.5), 0.9], ["cam", ...Q(9.4, 1.6), 0.95], ["cinar", ...Q(11.5, -1.6), 1.15], ["cinar", ...Q(10.4, 4.4), 0.95]], yuru: [...Q(0.6, 7), ...Q(1.1, 1.3)]
+    agac: [["cinar", ...Q(6.2, -10.5), 0.9]], yuru: [...Q(0.6, 7), ...Q(1.1, 1.3)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis = { u: yonV(AZ + 6), e: 0.09, d: dikey ? 21 : 14.5 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -88,10 +89,16 @@ export function asudeHatun(S) {
     for (let i = 0; i < (cep ? 12 : 36); i++) { const u = -2.6 + r() * 2.2, d = 0.4 + r() * 3.4; if (u > -0.35 - (d - 1.2) * 0.62) continue; const p = Q(u, d); cali(S, "ash", p, Zg(u, d) - 0.05, { R: 0.18 + r() * 0.1, H: 0.1 + r() * 0.13, n: cep ? 40 : 110, L: R.yap, r, boy: 0.045 }); }
     for (let i = 0; i < (cep ? 300 : 1500); i++) { const u = 1.6 + r() * 3.6, d = -0.6 + r() * 6; if ((u < 2.9 - (d - 1.7) * 0.72 && d > 1.4) || u + d > 6.3) continue; if (d < 1.4 && u < 3.7) continue; const [x, y] = Q(u, d), z = Zg(u, d) + 0.02, a = r() * 6.3, q = 0.018 + r() * 0.03, e = Math.cos(a) * q, f = Math.sin(a) * q; Y("Ot").dort([x - e, y - f, z], [x + f * 0.6, y - e * 0.6, z + 0.012], [x + e, y + f, z], [x - f * 0.6, y + e * 0.6, z + 0.014], [0, 0, 0.1, 0, 0.1, 0.1, 0, 0.1], r() < 0.35 ? R.mezar[0] : sec(R.kuru)); if (i % 22 === 0) ot(Y("Ot"), [x, y, z - 0.01], 0.05 + r() * 0.12, r, R.yap, 6); }
   }
+  // Yolun iki yanında üst üste atılmış iri kesme bloklar; duvarın ardında koyu çamlar ve sık yapraklı ağaçlar; duvar dibinde kuru yaprak
+  function yakin() {
+    const A2 = sokakK(S, 401); agacKoy(S, [["cam", Q(8.6, -3.2), 0.75, "karacam"], ["cam", Q(9.4, -7.6), 0.85, "karacam"], ["cinar", Q(8.8, 0.6), 1.05, "zeytin"], ["cinar", Q(11.6, -1.4), 1.25, "ihlamur"], ["cinar", Q(9.8, 4.2), 1.0, "ihlamur"], ["cam", Q(12.8, -5.4), 0.95, "karacam"]]);
+    for (const [u, d, L, w, h, a] of [[-0.95, 2.9, 1.25, 0.55, 0.42, -0.55], [-1.55, 4.3, 1.0, 0.6, 0.34, -0.3], [2.35, 2.35, 1.3, 0.5, 0.4, 0.75], [1.75, 3.75, 1.15, 0.48, 0.36, 0.28], [1.45, 5.0, 0.95, 0.5, 0.3, 0.2]]) { const p = Q(u, d), t = ((AZ + 90) * PI) / 180 + a, e = [Math.sin(t), Math.cos(t)]; A2.blok("ashDuz", p, e, Zg(u, d) - 0.2, L, w, h + 0.2, kar(sec(R.borduru), 0.86 + r() * 0.12)); }
+    A2.yaprak((u, d) => Q(u, d), 420, (q) => [2.2 + q() * 4, -3 + q() * 8], ["#8f7a52", "#a48a5c", "#75613f"], { boy: 0.055, z: g - 0.13, disi: (u, d) => u < 2.9 - (d - 1.7) * 0.72 && d > 1.4 });
+  }
   function komsu() { // Soldaki caminin fotoğrafta görünen kaba taş köşesi (haritadaki köşeye giydirildi)
     const a = [-0.7, 6.8], b = [4.9, 12.9], e = [10.7, -3.8], yz = (p, q, uz, ters) => { const L = Math.hypot(q[0] - p[0], q[1] - p[1]), d = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], N = ters ? [d[1], -d[0]] : [-d[1], d[0]]; return (u, h, k = 0) => { const s = ters ? uz - u : u; void s; const w = ters ? u : uz - u; return [p[0] + d[0] * w + N[0] * (0.16 + k), p[1] + d[1] * w + N[1] * (0.16 + k), g + h]; }; }; void e;
     const ton = eskime(r, { H: 5, ak: 0.2, nem: 0.3, leke: 0.14 }), op = { h0: -1.2, h1: 5.2, boy: [0.3, 0.56], en: [0.35, 0.95], g: 0.012, kose: 0.022, oyn: 0.03, kal: [0, 0.04], dip: 0, K: R.kaba, harc: R.kabaH, ara: 0.16, pah: 0.014, r, ton }; orgu(Y("Tas"), Y("Harc"), yz(a, b, 8.28, false), { ...op, u0: 0, u1: 8.44 }); orgu(Y("Tas"), Y("Harc"), yz(a, e, 1.6, true), { ...op, u0: -0.16, u1: 1.6 });
   }
-  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return Math.hypot(x, y) < 6 || (u > -5 && u < 9 && d > -6 && d < 14); }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); yuzler(); kapi(); cevre(); komsu(); };
+  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return Math.hypot(x, y) < 6 || (u > -5 && u < 9 && d > -6 && d < 14); }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); yuzler(); kapi(); cevre(); komsu(); yakin(); };
   return o;
 }

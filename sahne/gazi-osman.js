@@ -7,8 +7,9 @@ import { yum, dortN, cokTorna } from "./bursa-ortak.js";
 import { gopMalzeme } from "./gazi-osman-doku.js";
 import { gopIc } from "./gazi-osman-ic.js";
 import { P2, UV, KUR, KURK, DEM, kar, ters, kemerY, yayY, cerceve, boru, sove, kasa, canliYap, cubuk, yuz, sekilN, ag, ofset, renk, B } from "./barok-ortak.js";
+import {  } from "./cevre-k.js";
 
-const W0 = 0.6435, DU = 3.1, DT = 2.98, IC = 2.6, FL = 0.4, H = 4.74, PA = 3.86, PB = 1.7, MER = renk("#dfd7c7"), GRI = renk("#c6beaf"), KOY = renk("#b8ae9c"), CEV = renk("#7a4622"), YD = renk("#24483a");
+const W0 = 0.6435, DU = 3.1, DT = 2.98, IC = 2.6, FL = 0.4, H = 4.74, PA = 3.86, PB = 1.7, MER = renk("#dfd7c7"), GRI = renk("#c6beaf"), KOY = renk("#b8ae9c"), CEV = renk("#7a4622"), YD = renk("#16282a");
 const IK = [-0.31, 0.31], WY = 1.36, WH = 2.42, WW = 0.5, DW = 0.68, DS = 1.76; // ikiz pencere ve kapı
 export function gaziOsman(S) {
   const u = [Math.cos(W0), Math.sin(W0)], v = [-u[1], u[0]], P = (a, b) => [u[0] * a + v[0] * b, u[1] * a + v[1] * b], ab = (x, y) => [x * u[0] + y * u[1], x * v[0] + y * v[1]], Z = S.ham(0, 0) + 0.05, G = Z + FL, C = [0, 0], cok = (L) => ccw(L.map((q) => P(...q))), dk = (a, b, c, d) => cok(dortN(a, b, c, d)), D = dk(-DU, DU, -DU, DU); let cep = !!S.cep, kat = Z;
@@ -18,7 +19,7 @@ export function gaziOsman(S) {
   const o = {
     merkez: C, yari: 5.4, on: u, P, T: P, ab, G, Z, u, v, get cep() { return !!S.cep; }, serbest, IK, WY, WH, WW, IC, PA, FL, DW, DS, get icKat() { return kat; }, icMerkez: C, tepe: 10.6, vakit: "sabah", insanOto: 0, eskiMezar: true, yer: (x, y, h) => Z - 0.05 + (h - Z + 0.05) * yum(15, 30, Math.hypot(x, y)),
     sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(a, c) < 7 || (b.A < 260 && Math.hypot(a - 2.3, c - 44.5) < 17) || Math.hypot(a - 12.6, c - 15.3) < 5; }, dolu: [D, dk(DU, PA, -PB, PB), cok(cokgenAb(2.3, 44.5, 7, 10)), dk(9, 13.6, 41.8, 47.2), cok(cokgenAb(12.6, 15.3, 5.2, 8))], alan: [["mezarlik", dk(-10, 15, -13, 13)], ["toprak", dk(-4.6, 15, -6.4, 6.4)], ["mermerZ", dk(DU, 17.5, -0.05, 1.75)], ["mermerZ", dk(15.2, 17.5, -13, 13)]],
-    agac: [["servi", ...P(-7.6, 3.4), 1.15], ["servi", ...P(-8, -4.6), 1.3], ["servi", ...P(-6.6, -10.5), 1.2], ["servi", ...P(3.4, 12.8), 1.35], ["servi", ...P(3.6, -5.4), 0.42], ["servi", ...P(-1.5, -13), 0.9], ["cinar", ...P(-11, 9), 0.8]], yayDar: [-10, 3], bakis: { u: [0.657, 0.754], e: 0.16, d: 18 }, yuru: [...P(14, 0), ...P(PA + 1.2, 0)], engeller: [], icMalzeme: () => gopMalzeme(S.cep), icCanli: (K, sahne) => canli(o, S, K, sahne)
+    agac: [["servi", ...P(-7.6, 3.4), 1.15], ["servi", ...P(-8, -4.6), 1.3], ["servi", ...P(-6.6, -10.5), 1.2], ["servi", ...P(3.4, 12.8), 1.35], ["servi", ...P(3.2, -5.6), 0.62], ["servi", ...P(-1.5, -13), 0.9], ["cinar", ...P(-11, 9), 0.8]], yayDar: [-10, 3], bakis: { u: [0.657, 0.754], e: 0.16, d: 18 }, yuru: [...P(14, 0), ...P(PA + 1.2, 0)], engeller: [], icMalzeme: () => gopMalzeme(S.cep), icCanli: (K, sahne) => canli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g);
   o.ziyaret = () => [
@@ -30,7 +31,7 @@ export function gaziOsman(S) {
     { yol: [I(-0.6, 1.8, 1.6), I(1.75, 1.75, 1.55)], bak: I(-1.95, -1.6, 4.35), ad: "Âyetü'l-Kürsî kuşağı", yazi: "Kubbe eteğini iki mermer silme arasında altın renkli kûfî bir yazı dolaşır. Besmeleden sonra Âyetü'l-Kürsî yazılıdır." },
     { yol: [I(1.9, 1.6, 1.6), I(2.15, 0.2, 1.6)], bak: I(-0.4, 0, 5.2), ad: "Kubbe", yazi: "Beyaz sıvalı kubbe, köşelerdeki kademeli kemerlerin üstüne oturur. Ortadan pirinç bir avize sarkar; pencerelerde koyu kadife perdeler vardır." }
   ];
-  o.insan = () => [[...P(9.9, 0.25), Z, P(4, 0), "dua", "ceketli"], [...P(11.6, 2.3), Z, P(4, 0), "bagli", "hanim", 1], [...P(2.1, -1.6), G, P(-0.6, 0), "dua", "amca"]];
+  o.insan = () => [[...P(6.4, 1.35), Z, P(4, 0), "dua", "ceketli"], [...P(9.6, 1.4), Z, P(4, 0), "bagli", "hanim", 1], [...P(2.1, -1.6), G, P(-0.6, 0), "dua", "amca"]];
   o.yap = () => { cep = !!S.cep; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return !(a > -7 && a < 22 && Math.abs(b) < 11); }); govde(); tackapi(); cati(); hazire(); komsular(); gopIc(S, o); };
 
   // Duvarlar yukarı doğru hafifçe daralır
@@ -111,7 +112,14 @@ export function gaziOsman(S) {
     // Yola bakan alçak demir parmaklık; tepeleri boğumlu
     for (const [p, q] of [[[15, -13], [15, -0.2]], [[15, 1.9], [15, 13]]]) { const F = Fy(p, q, 0), n = Math.round(F.l / (cep ? 0.5 : 0.34)), g = (x) => S.h(...F.at(x)); F.kutu("blMermer", 0, g(0) - 0.4, 0, F.l, 0.62, 0.32, GRI); for (let i = 0; i <= n; i++) { const x = -F.l / 2 + (i * F.l) / n, y = g(0) + 0.22, c = F.at(x); cubuk(S, "demir", [...c, y], [...c, y + 1.02], 0.014, DEM, 5); S.torna("demir", c, [[0.014, y + 0.94], [0.034, y + 1.0], [0.014, y + 1.07], [0.002, y + 1.16]], cep ? 4 : 6, DEM); } for (const h of [0.34, 0.98]) F.kutu("demir", 0, g(0) + h, 0, F.l, 0.035, 0.03, DEM); (S.duvarHat ||= []).push([P(...p), P(...q)]); }
     // Mermer kenarlı çiçeklik; gül ve hatmi öbekleri
-    for (const [a, b, l, w] of [[7.0, 2.75, 1.5, 1.3]]) { const L = dk(a - l / 2, a + l / 2, b - w / 2, b + w / 2), I2 = dk(a - l / 2 + 0.14, a + l / 2 - 0.14, b - w / 2 + 0.14, b + w / 2 - 0.14); for (const [p, q] of [[[1, -1], [1, 1]], [[1, 1], [-1, 1]], [[-1, 1], [-1, -1]], [[-1, -1], [1, -1]]]) Fy([a + (p[0] * l) / 2, b + (p[1] * w) / 2], [a + (q[0] * l) / 2, b + (q[1] * w) / 2]).kutu("blMermer", 0, -0.1, -0.07, p[0] === q[0] ? w : l, 0.52, 0.14, MER); S.b("toprakK").duz(I2, null, Z + 0.36, B); for (const e of [-1, 1]) for (const f of [-1, 1]) baba(P(a + (e * (l - 0.14)) / 2, b + (f * (w - 0.14)) / 2), 0.075, 0.78); } for (const [a, b, r, h] of [[7.2, 2.75, 0.5, 0.95], [12.2, -3.0, 0.5, 1.0]]) cali(P(a, b), r, h, a * 7);
+    for (const [a, b, l, w] of [[7.0, 2.75, 1.5, 1.3]]) { const L = dk(a - l / 2, a + l / 2, b - w / 2, b + w / 2), I2 = dk(a - l / 2 + 0.14, a + l / 2 - 0.14, b - w / 2 + 0.14, b + w / 2 - 0.14); for (const [p, q] of [[[1, -1], [1, 1]], [[1, 1], [-1, 1]], [[-1, 1], [-1, -1]], [[-1, -1], [1, -1]]]) Fy([a + (p[0] * l) / 2, b + (p[1] * w) / 2], [a + (q[0] * l) / 2, b + (q[1] * w) / 2]).kutu("blMermer", 0, -0.1, -0.07, p[0] === q[0] ? w : l, 0.52, 0.14, MER); S.b("toprakK").duz(I2, null, Z + 0.36, B); for (const e of [-1, 1]) for (const f of [-1, 1]) baba(P(a + (e * (l - 0.14)) / 2, b + (f * (w - 0.14)) / 2), 0.075, 0.78); } cali(P(12.2, -3.0), 0.5, 1.0, 85); genisYaprak(P(7.0, 2.75), Z + 0.36);
+  }
+  // Çiçeklikteki geniş yapraklı bitki: dipten çıkan saplarda yukarı dönük, ortası çökük iri yapraklar
+  function genisYaprak(c, z0) {
+    const rs = (i) => Math.abs((Math.sin(i * 57.3 + 4) * 9137.7) % 1), X = S.b("blDuz"), RK = ["#5f9a2e", "#78b038", "#4c8527", "#8abf45"].map((q) => renk(q));
+    for (let i = 0; i < (cep ? 5 : 9); i++) { const f = i * 2.4, e = 0.12 + rs(i) * 0.3, H = 0.75 + rs(i + 20) * 0.55, a = [c[0] + Math.cos(f) * 0.12, c[1] + Math.sin(f) * 0.12], U = (t) => [a[0] + Math.cos(f) * e * t, a[1] + Math.sin(f) * e * t, z0 + H * t]; cubuk(S, "blDuz", U(0), U(1), 0.014, renk("#6d8f3a"), 4);
+      for (let j = 0; j < (cep ? 5 : 8); j++) { const t = 0.3 + (0.7 * j) / 7, g = f + j * 2.2, L = 0.3 + rs(i * 9 + j) * 0.12, w = 0.075, D = [Math.cos(g), Math.sin(g)], p = U(t), V = (l, s, y) => [p[0] + D[0] * L * l - D[1] * w * s, p[1] + D[1] * L * l + D[0] * w * s, p[2] + y], dik = 0.16 + 0.2 * t, c1 = kar(RK[(i + j) % 4], 0.85 + rs(j + i * 5) * 0.25);
+        const O = [V(0, 0, 0), V(0.5, 0, dik * 0.62), V(1, 0, dik)]; for (const s of [-1, 1]) { const K1 = V(0.42, s, dik * 0.62 + 0.03), L1 = s > 0 ? [O[0], O[1], O[2], K1] : [O[0], K1, O[2], O[1]]; X.dort(...L1, UV, c1); } } }
   }
   function cali(c, r, h, th) { const y = S.h(...c), rs = (i) => Math.abs((Math.sin(i * 91.7 + th) * 4375.5) % 1), n = cep ? 90 : 170; for (let i = 0; i < n; i++) { const t = rs(i) * P2, q = r * Math.sqrt(rs(i + 300)), z = y + 0.25 + h * rs(i + 600) * (1 - 0.35 * (q / r)), p = [c[0] + q * Math.cos(t), c[1] + q * Math.sin(t)], a = rs(i + 900) * P2, d = [Math.cos(a) * 0.11, Math.sin(a) * 0.11], e = (rs(i + 1200) - 0.3) * 0.12; S.b("blDuz").dort([p[0] - d[0], p[1] - d[1], z], [p[0] + d[1] * 0.6, p[1] - d[0] * 0.6, z + e], [p[0] + d[0], p[1] + d[1], z + e * 1.6], [p[0] - d[1] * 0.6, p[1] + d[0] * 0.6, z + e], UV, renk(["#35562a", "#46702f", "#2a4722", "#5a8238"][i % 4])); if (i % 13 === 0) S.torna("blDuz", p, [[0.01, z - 0.02], [0.055, z + 0.03], [0.045, z + 0.07], [0.01, z + 0.05]], 7, renk("#c2352b")); } for (let i = 0; i < 5; i++) cubuk(S, "blAhsap", [...c, y], [c[0] + (rs(i) - 0.5) * r, c[1] + (rs(i + 9) - 0.5) * r, y + h * 0.8], 0.012, renk("#4a3a26"), 4); }
   function sahide([a, b], h, t) { // 0 yassı bitkisel bezemeli, 1 kavuklu, 2 silindirik

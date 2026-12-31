@@ -39,9 +39,9 @@ const tersMi = (Y, a, b, c) => { const p = (i) => [0, 1, 2].map((k) => Y.p[i * 3
 // Düz direk: aydınlatma ya da elektrik direği, gövdesi yukarı doğru incelir
 export function direk(S, o, ad, a, b, h0, H, r0, c) { S.torna(ad, o.P(a, b).slice(0, 2), [[r0, o.g + h0 - 0.2], [r0, o.g + h0 + 0.6], [r0 * 0.62, o.g + h0 + H], [0.001, o.g + h0 + H + 0.01]], S.cep ? 6 : 10, c); }
 // Tüysü yapraklı hurma: kalın kısa gövde, yay gibi sarkan dallar
-export function hurma(S, o, gAd, yAd, a, b, h0, H, r, { boy = 2.6, n = 34, c = [0.1, 0.16, 0.05], kalin = 0.3 } = {}) {
+export function hurma(S, o, gAd, yAd, a, b, h0, H, r, { boy = 2.6, n = 30, c = [0.1, 0.16, 0.05], kalin = 0.3 } = {}) {
   const p = o.P(a, b).slice(0, 2), z = o.g + h0, m = S.cep ? 8 : 22, K = []; for (let j = 0; j <= m; j++) K.push([kalin * (1.12 - 0.25 * (j / m)) * (j % 2 ? 1.1 : 0.94), z - 0.15 + (H * j) / m]); S.torna(gAd, p, K, S.cep ? 7 : 11, [0.2, 0.15, 0.1]); const Y = S.b(yAd), N = S.cep ? n >> 1 : n;
-  for (let i = 0; i < N; i++) { const f = i * 2.4 + r() * 0.2, e0 = 1.35 - (i / N) * 1.5, L = boy * (0.82 + r() * 0.3), C = Math.cos(f), D = Math.sin(f), q = (t) => { const e = e0 - t * 1.25; return [p[0] + C * L * t * Math.cos((e0 + e) / 2), p[1] + D * L * t * Math.cos((e0 + e) / 2), z + H + L * t * Math.sin((e0 + e) / 2)]; }, k = S.cep ? 7 : 14, t0 = 0.75 + r() * 0.45;
+  for (let i = 0; i < N; i++) { const f = i * 2.4 + r() * 0.2, e0 = 1.35 - (i / N) * 1.5, L = boy * (0.82 + r() * 0.3), C = Math.cos(f), D = Math.sin(f), q = (t) => { const e = e0 - t * 1.25; return [p[0] + C * L * t * Math.cos((e0 + e) / 2), p[1] + D * L * t * Math.cos((e0 + e) / 2), z + H + L * t * Math.sin((e0 + e) / 2)]; }, k = S.cep ? 7 : 11, t0 = 0.75 + r() * 0.45;
     for (let j = 1; j < k; j++) { const t = j / k, A = q(t), B2 = q(t + 0.07), w = 0.42 * Math.sin(Math.PI * Math.min(1, 0.18 + t * 0.82)) + 0.06; for (const s of [-1, 1]) { const u = [A[0] - D * s * w + C * w * 0.55, A[1] + C * s * w + D * w * 0.55, A[2] - w * 0.42], cc = kar(c, t0 * (0.8 + r() * 0.4)); Y.dort(A, B2, [u[0] + C * 0.02, u[1] + D * 0.02, u[2]], u, [0, 0, 1, 0, 1, 1, 0, 1], cc); Y.dort(u, [u[0] + C * 0.02, u[1] + D * 0.02, u[2]], B2, A, [0, 0, 1, 0, 1, 1, 0, 1], cc); } } }
 }
 // Komşu yapının düz sıva yüzlerini iki renge böler: h altı A, üstü B; silme ve saçak kendi renginde kalır
