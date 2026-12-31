@@ -3,6 +3,8 @@
 // Kaydın konum noktası yaklaşıktır ve gerçek yerini göstermez; hazire, Fatih Camii haziresinin güneybatı kenarında, boş zemine yerleştirildi. Bu yüzden fotoğraftaki komşu binalar ve dükkânlar çizilmedi.
 // Tahminler: çeşmenin fotoğrafta levhayla kapanan sol yarısı (sağının eşi), hazirenin arka ve sol duvarı, taşların arka yüzleri. Taşların hangisinin Bahâî Efendi'ye ait olduğu fotoğraftan anlaşılmıyor; okunamayan yüzler boş.
 // Yerel eksen: (0, 0) duvarın sokaktaki sol köşesi; a bakanın sağına, b dışarı (sokağa).
+import { renk as renkD } from "./yapi.js";
+import { cevreEkle, blok, yama } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
@@ -68,7 +70,11 @@ export function bahai(S) {
     const dal = (p, y0, boy, q, k) => { const n = 3, Q = [[...p, q]]; let y = [...y0]; for (let i = 0; i < n; i++) { const e = Q.at(-1); y = [y[0] + (r() - 0.5) * 0.35, y[1] + (r() - 0.5) * 0.35, y[2] + 0.03]; const m = Math.hypot(...y); Q.push([e[0] + (y[0] / m) * (boy / n), e[1] + (y[1] / m) * (boy / n), e[2] + (y[2] / m) * (boy / n), Math.max(0.006, q * (1 - 0.22 * (i + 1)))]); } for (let i = 0; i + 1 < Q.length; i++) cubuk(S, "beKabuk", W(...Q[i].slice(0, 3)), W(...Q[i + 1].slice(0, 3)), (Q[i][3] + Q[i + 1][3]) / 2, kar(R.govde, 0.9 + r() * 0.2), q > 0.05 ? 8 : 4); if (k > 0) for (let i = 1; i < Q.length; i++) for (let j = 0; j < (i === Q.length - 1 ? 2 : 1); j++) { const f = r() * 6.28, m = Math.hypot(...y); dal(Q[i].slice(0, 3), [y[0] / m + Math.cos(f) * 0.8, y[1] / m + Math.sin(f) * 0.8, (y[2] / m) * 0.8 + 0.1], boy * (0.6 + r() * 0.2), Q[i][3] * 0.6, k - 1); } };
     const A = [-0.9, -2.6]; cubuk(S, "beKabuk", W(...A, 1.2), W(A[0] + 0.05, A[1], 3.4), 0.2, R.govde, 12); S.torna("beKabuk", P(A[0] + 0.05, A[1]), [[0.2, g + 3.3], [0.21, g + 3.45], [0.12, g + 3.6], [0.01, g + 3.65]], 12, R.govde, 1, 1); for (const [f, z, q] of [[0.3, 1.6, 0.13], [2.2, 1.3, 0.11], [3.9, 1.5, 0.12], [5.3, 0.9, 0.09]]) dal([A[0] + 0.05, A[1], 3.35], [Math.cos(f) * 0.6, Math.sin(f) * 0.6, z], 3.2, q, cep ? 2 : 3); Y("Yer").duz(X.pol([[-2.6, F - 0.3], [-2.6, ARKA], [0, ARKA], [0, F - 0.3]].reverse()), null, g + ZE - 0.1, R.toprak, 3);
   }
-  function sokak() { const K = [[-6, 5.5], [L + 3, 5.5], [L + 3, F], [-6, F]]; Y("Kald").dort(...K.map(([a, b]) => W(a, b, -0.02)), K.flatMap(([a, b]) => [a / 2.6, b / 2.6]), R.kald); }
+  function sokak() { const K = [[-6, 5.5], [L + 3, 5.5], [L + 3, F], [-6, F]]; Y("Kald").dort(...K.map(([a, b]) => W(a, b, -0.02)), K.flatMap(([a, b]) => [a / 2.6, b / 2.6]), kar(R.kald, 0.72)); }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -6 && a < L + 3 && b > ARKA - 1.5 && b < 9; }; aralikAc(S, o, bos); bosalt(S, o, [[-6, L + 3, ARKA - 1.5, 9]]); duvar(); cesme(); parmaklik(); taslar(); yesillik(); sokak(); };
+  // Hazirenin arkasındaki koyu bordo sağır cephe ve sağdaki sokağa dayanan gri bina
+  cevreEkle(S, o, () => { const B = X.pol([[-3.4, -16], [L + 0.9, -16], [L + 0.9, ARKA - 0.5], [-3.4, ARKA - 0.5]]), G = X.pol([[L + 1.1, -16], [L + 10, -16], [L + 10, 0.25], [L + 1.1, 0.25]]), ccwP = (p) => { let a = 0; p.forEach((q, i) => { const k = p[(i + 1) % p.length]; a += q[0] * k[1] - k[0] * q[1]; }); return a < 0 ? [...p].reverse() : p; };
+    const b = ccwP(B), gr = ccwP(G); S.duvar("siva", b, g - 0.6, g + 13, { genis: 4, aralik: 1, kat: 3, katYuk: 4.3, r: renkD("#33191b") }); S.b("siva").duz(b, null, g + 13, renkD("#8d857c")); const M = X.hat([-3.4, ARKA - 0.5], [L + 0.9, ARKA - 0.5]); for (let h = 0.4; h < 13; h += cep ? 0.6 : 0.3) kutu("beDuz", M, M.l / 2, h, M.l, 0.02, 0, 0.012, renkD("#1f0d0f")); for (const [u, h] of [[5.6, 6.3], [8.8, 9.3], [11.2, 9.3]]) { kutu("beDuz", M, u, h, 0.95, 1.25, 0, 0.05, renkD("#b9b2a8")); kutu("beDuz", M, u, h + 0.09, 0.77, 1.07, 0.04, 0.056, renkD("#20262c")); }
+    S.duvar("dukkan", gr, g - 0.1, g + 3.1, { kat: 1, katYuk: 3.2, koyu: 0.72 }); blok(S, gr, g + 3.1, g + 15.6, "#c9cacb"); const N = X.hat([L + 1.1, 0.25], [L + 10, 0.25]); kutu("beDuz", N, N.l / 2, 2.62, N.l, 0.62, 0, 0.16, renkD("#1d2f2a")); });
   return o;
 }

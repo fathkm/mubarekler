@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki tek serbest fotoğraf (Basak). Ölçüler o fotoğrafın kamera çözümünden (sapma 3 piksel), ölçek ve yön haritadaki 6,1 x 6,9 m'lik sınırdan.
 // Tahminler: sağ ve arka yüzler (soldan görünen dar açıya bakarak ön yüz gibi), kubbenin arkası, caddenin karşısı, komşu yapıların görünmeyen yüzleri. İçinin fotoğrafı bulunamadığı için ziyaret pencerede biter. Âyet kuşakları harf harf doğrulanamadığından yerlerine sade kıvrım dal kondu.
 // Yerel eksen: a cepheye bakanın sağına, b caddeye, h yukarı; (0, 0) ana duvar yüzünün ortası.
+import { cevre, direk } from "./bulut-c-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, profil, yayN, yayF, aralikAc } from "./cimcime-ortak.js";
 import { ot } from "./uc-kumbetler-orgu.js";
@@ -125,6 +126,6 @@ export function mahmudNedim(S) {
     duzl("mnZemin", [-13, 13, -12, 6], 0.0, 6); duzl("mnParke", [-13, 13, 6.2, 14], -0.1, 3); { const M = hat([-13, 6.2], [13, 6.2]); let u = 0; while (u < 26) { const w = Math.min(26 - u, 0.8 + r() * 0.3); kutu("mnTas", M, u + w / 2, -0.3, w - 0.012, 0.31, -0.22, 0, ton(R.tas[0], 0.08)); u += w; } }
     for (let i = 0; i < (cep ? 40 : 160); i++) { const s = r(), a = s < 0.5 ? -3 + r() * 6 : r() < 0.5 ? -3.05 : 3.05, b = s < 0.5 ? 0.3 + r() * 0.05 : -r() * 6; if (r() < 0.6) ot(Y("Ot"), V(a, b, 0), 0.04 + r() ** 2 * 0.1, r, R.ot, 4); }
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 19 && b > -20 && b < 22; }; aralikAc(S, o, bos); bosalt(S, o, [[-19, 19, -20, 22]]); yolBosalt(S, bos); govde(); cevreYap(); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 19 && b > -20 && b < 22; }; aralikAc(S, o, bos); bosalt(S, o, [[-19, 19, -20, 22]]); yolBosalt(S, bos); govde(); cevreYap(); cevre(S, o, { araba: [[5.9, 7.7, [1, 0]]] }); direk(S, o, "mnBeton", -4.4, 1.5, 0, 8.4, 0.11, renk("#a9a9a4")); };
   return o;
 }

@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki üç serbest fotoğraf (Sadrettin 2, Karakalem 1) ve OpenStreetMap'teki türbe çizgisi. Ölçüler üç fotoğrafın birlikte kamera çözümünden; ön yüz eni haritadaki 8,08 m.
 // Tahminler: sokağa ve arkaya bakan yüzler, basık metal kubbenin eteği, avlunun giriş ucu, hazirenin derinliği. İçinin fotoğrafı bulunamadığı için ziyaret pencerede biter.
 // Yerel eksen: a bakana göre sağa (0 = ön yüzün haritadaki sol köşesi), b avluya, h yukarı (0 = avlu döşemesi). Solda sokak avludan 0,85 m yüksektir.
+import { cevre as cevreEk, komsu } from "./bulut-c-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, profil, aralikAc } from "./cimcime-ortak.js";
 import { orgu } from "./surici-orgu.js";
@@ -30,7 +31,7 @@ export function sirkeciDede(S) {
     yari: 7, tepe: 5, vakit: "ogle", icMalzeme: () => sdMalzeme(cep), icKat: g, merkez: P(5.0, 0), hedefKay: [0, -0.35], bakisAyar: { u: 0.12, e: 0.05, d: 9.4, dik: { s: 0.1, e: 0.05, d: 11.6 } }, yayDar: [-2, 1], yama: { m: P(6, 2), y: 22 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), av = a > SD - 0.2 && a < sagA(b) + 0.3 && b > -0.3 && b < BS + 3, hz = a >= sagA(b) + 0.3 && a < 15.6 && b > -10 && b < BS + 2, d = av || hz ? 0 : Math.hypot(Math.max(0, a - 15.6), Math.max(0, b - BS - 3), Math.max(0, -10 - b)), t = av || hz ? 0 : a < SD ? Math.min(1, (SD - a) / 7) : Math.min(1, d / 6), k = g + (av ? -0.12 : hz ? Math.min(ZT - 0.12, -0.15 + Math.max(0, a - sagA(b) - (b > 2.6 && b < 5.6 ? 2.6 : 0.9)) * 0.7) : a < SD ? Math.min(ZS - 0.06, -0.1 + Math.max(0, SD - 0.9 - a) * 0.8) : 0.3); return k + (h - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -1.8 && a < E + 0.5 && b < 0.45 && b > -10) return false; if (a > SD - 0.6 && a < SD + 0.4 && b > 0 && b < BS) return false; if (a > sagA(b) - 0.3 && b > 0 && b < BS) return false; return bol(a, b) ? true : undefined; },
-    dolu: [G4.map((p) => P(...p)), [P(SD - 0.4, 0), P(SD, 0), P(SD, BS), P(SD - 0.4, BS)], [P(E, 0), P(15, 0), P(15, BS), P(sagA(BS), BS), P(8.3, 5.1)]], sil: (q) => { const [a, b] = ab(...q.m); return a > -2 && a < 10 && b < 1 && b > -10; },
+    dolu: [G4.map((p) => P(...p)), [P(SD - 0.4, 0), P(SD, 0), P(SD, BS), P(SD - 0.4, BS)], [P(E, 0), P(15, 0), P(15, BS), P(sagA(BS), BS), P(8.3, 5.1)]], sil: (q) => { const [a, b] = ab(...q.m); return a > -5 && a < 21 && b < 1 && b > -26; },
     alan: [["toprak", Q(8.6, 15, -9.4, BS)], ["tasZ", Q(SD, 8, 0, BS)]], agac: [["servi", ...P(9.3, -2.0), 0.75], ["servi", ...P(11.6, -0.4), 0.42], ["cinar", ...P(12.4, -6.2), 1.15], ["cinar", ...P(13.4, 3.6), 0.6]], yuru: [...P(4.5, 9), ...P(5.6, 3)]
   });
   o.ziyaret = () => [
@@ -82,6 +83,6 @@ export function sirkeciDede(S) {
     for (let i = 0; i < (cep ? 400 : 2600); i++) { const a = 8.7 + r() * 6, b = -9 + r() * (BS + 8.6); if (a < sagA(b) + 0.5 || (b > 3.0 && b < 5.2) || (b > 1.0 && b < 3 && a > 9.6)) continue; const f = r() * 6.28, w = 0.01 + r() * 0.01, h = 0.07 + r() * 0.17, c = ton(r() < 0.35 ? renk("#b7ab6a") : sec(K), 0.15), dx = Math.cos(f) * w, dy = Math.sin(f) * w, e = (r() - 0.5) * 0.06; Y("Ot").dort(V(a - dx, b - dy, ZT - 0.01), V(a + dx, b + dy, ZT - 0.01), V(a + e, b + e, ZT + h), V(a + e - dx * 0.3, b + e, ZT + h), [0, 0, 1, 0, 1, 1, 0, 1], c); }
     bank([7.0, 7.4], [7.25, 9.0]);
   }
-  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-1.4, 15.4, -9.6, BS + 0.6]]); yolBosalt(S, bos); turbe(); duvarlar(); zemin(); };
+  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-1.4, 15.4, -9.6, BS + 0.6]]); yolBosalt(S, bos); turbe(); duvarlar(); zemin(); komsu(S, o, [9.5, 19, -24, -13], 0, 13.5, { yuz: "apartman", renk: renk("#f2f2ee"), ku: 2 }); cevreEk(S, o, { agac: [["ladin", 1.4, -12.5, 0.75], ["ihlamur", 4.6, -12, 1.05], ["karacam", 7.8, -12.4, 0.9], ["zeytin", 11.8, -8.2, 1.2]], sil: (a, b) => a > -4 && a < 22 && b < 0 && b > -26 }); };
   return o;
 }

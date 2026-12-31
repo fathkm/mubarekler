@@ -319,7 +319,7 @@ class Temel {
   hedef(b) {
     const s = this.sehir, kay = s.asil?.hedefKay || [0, 0], m = [s.merkez[0] + kay[0], s.merkez[1] + kay[1]], H = s.tepe - s.kh, yer = (d) => new THREE.Vector3(m[0] + b.u[0] * d * Math.cos(b.e), s.kh + 1.6 + d * Math.sin(b.e), -(m[1] + b.u[1] * d * Math.cos(b.e)));
     const kapali = (c) => s.bina(c.x, -c.z) && this.yorAlt(c) - c.y > 0.15; let c = yer(b.d);
-    if (s.asil?.yayDar && kapali(c)) { let q = 0.4; while (q < 1 && !kapali(yer(b.d * (q + 0.03)))) q += 0.03; if (q > 0.44) c = yer(b.d * (q - 0.02)); }
+    if (s.asil?.yayDar && kapali(c)) { let q = 0.4; while (q < 1 && !kapali(yer(b.d * (q + 0.03)))) q += 0.03; if (q > 0.44) c = yer(Math.max(b.d * 0.42, b.d * (q - 0.02) - 0.7)); }
     const t = new THREE.Vector3(m[0], s.kh + H * 0.4, -m[1]); this.o.minDistance = Math.min(9, c.distanceTo(t) * 0.92); this.o.maxPolarAngle = s.asil?.alttan ? Math.max(1.52, Math.acos((c.y - t.y) / c.distanceTo(t)) + 0.02) : 1.52; return { c, t }; // yakın tasarlanan açılış geriye, karşı binanın içine itilmesin
   }
   giris(b) { // uzaktan süzülerek iniş

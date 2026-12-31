@@ -2,6 +2,7 @@
 // Dayanak: Karakalem'in Commons'taki iki fotoğrafı. Bütün ölçüler ve kapı duvarı ile çeşmenin yeri, iki fotoğrafın birlikte perspektif çözümünden hesaplandı (gövde yarıçapı OpenStreetMap'ten); yön, sabah gölgesinden.
 // Tahminler: fotoğrafta görünmeyen arka yüzler, soldaki komşu türbenin boyu. Kubbeli giriş bölümü ve iç mekân için serbest fotoğraf bulunamadığından çizilmedi.
 // Yerel eksen: x doğu, y kuzey; (0, 0) türbenin ortası.
+import { cevreEkle, yesillik } from "./bulut-d-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cokgenP, renk } from "./yapi.js";
@@ -25,7 +26,7 @@ export function siyavusPasa(S) {
     serbest: (x, y) => { if (az(x, y) < 8.7) return false; if (x < -6.5 && x > -21 && y > -6.6 && y < 2) return false; if (x > 0.8 && x < 14 && y > -11 && y < -6) return false; return undefined; },
     dolu: [GOV, DU, KM, HZ], sil: (b) => { const [x, y] = b.m, z = Math.min(...b.p.map(([a, c]) => Math.hypot(a, c))); return az(x, y) < 7 || (x < 8 && x > -30 && y < -12 && z < 24); }, // caddenin karşısındaki yapı açılış bakışını kestiği için çizilmez
     alan: [["tasZ", [[-23, -23], [16, -23], [16, -9.6], [3, -9.6], [1.5, -8], [-7, -4.6], [-23, -4.8]]], ["cim", [[3.4, -9.2], [13.4, -9.2], [13.4, 2], [8.2, 2], [7.4, -4]]], ["cim", [[-20, 1.4], [-9, 1.4], [-8, 8], [-20, 8]]]],
-    agac: [["cinar", -14.2, 10.4, 1.2], ["cinar", -9.0, 11.2, 1.2], ["servi", -9.7, 3.2, 0.62], ["cinar", 14, 2, 0.8], ["cinar", 4, 14, 0.95]],
+    agac: [["cinar", -14.2, 10.4, 1.7], ["cinar", -9.0, 11.2, 1.5], ["servi", -9.7, 3.2, 0.62], ["cinar", 14, 2, 0.8], ["cinar", 4, 14, 0.95]],
     bakis: { u: [-0.6, -0.8], e: 0.1, d: 20 }, yuru: [-9, -14, 2, -13]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = ((dikey ? 214 : 217) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.11, d: dikey ? 34 : 25 }); }; o.bakisSec();
@@ -97,7 +98,7 @@ export function siyavusPasa(S) {
     for (let i = 0; i < (cep ? 70 : 380); i++) { const u = 1.7 + r() ** 1.4 * 4.6, v = -8.7 + r() * 1.4; dal(Y("Ot"), W(u, v, 2.62 + r() * 1.7 * (1 - (u - 1.9) / 6)), 0.6 + r() * 0.6, -PI / 2 + (r() - 0.5) * 4.4, 0.15 + r() * 0.9, r, R.ote, cep ? 7 : 12); }
     for (let i = 0; i < (cep ? 60 : 330); i++) { const t1 = PI + (r() * 1.25 - 0.45) * 0.9 * (r() < 0.8 ? 1 : 1.3), q = 8.25 + r() ** 2 * 0.5; ot(Y("Ot"), W(Math.sin(t1) * q, Math.cos(t1) * q, 0), 0.07 + r() ** 2 * 0.28, r, R.ot, 5); }
   }
-  function kaldirim() { const p = [[-23, -23], [16, -23], [16, -9.2], [3, -9.2], [1.5, -7.6], [-1, -7], [-6, -4], [-23, -4]], q = 0.012; Y("Dos").duz(p, null, g + q, R.yer, 3.6); }
+  function kaldirim() { const p = [[-23, -23], [16, -23], [16, -9.2], [3, -9.2], [1.5, -7.6], [-1, -7], [-6, -4], [-23, -4]], q = 0.012; Y("Dos").duz(p, null, g + q, kar(R.yer, 0.82), 3.6); }
   function demirler() { // Kapının solundaki demir bariyer ve dört kollu sokak lambası
     const c = kar(R.demir, 0.8), P = (u, h) => W(-11.95 + u, -6.05 + u * 0.12, h), ay2 = (u) => { const q = P(u, 0); for (const [e, h] of [[-0.32, 0.02], [0.32, 0.02]]) cubuk(S, "syBoya", [q[0], q[1] + e, g + h], [q[0], q[1], g + 0.32], 0.022, c, 6); };
     for (const [h, k] of [[0.24, 0.026], [0.34, 0.016], [1.08, 0.016], [1.18, 0.026]]) cubuk(S, "syBoya", P(0.08, h), P(1.82, h), k, c, 6); for (const u of [0, 1.9]) { cubuk(S, "syBoya", P(u, 0.24), P(u, 1.06), 0.026, c, 6); cubuk(S, "syBoya", P(u, 1.06), P(u + (u ? -0.1 : 0.1), 1.18), 0.026, c, 6); ay2(u ? 1.8 : 0.1); }
@@ -105,5 +106,7 @@ export function siyavusPasa(S) {
     const D = (h) => W(-12.15 + h * 0.055, -6.75, h), m = renk("#a9a69b"); S.torna("syBoya", D(0).slice(0, 2), [[0.13, g], [0.13, g + 0.12], [0.075, g + 0.2]], 12, m); for (const [h0, h1, q] of [[0.1, 3.2, 0.068], [3.2, 6.2, 0.056], [6.2, 8.1, 0.045]]) cubuk(S, "syBoya", D(h0), D(h1), q, m, 10); const t = D(8.1); for (let i = 0; i < 4; i++) { const f = (i / 4) * 2 * PI + 0.5, k = [t[0] + Math.cos(f) * 0.5, t[1] + Math.sin(f) * 0.5]; cubuk(S, "syBoya", t, [t[0] + Math.cos(f) * 0.22, t[1] + Math.sin(f) * 0.22, t[2] + 0.05], 0.025, m, 6); S.torna("syBoya", k, [[0.02, t[2] + 0.14], [0.26, t[2] + 0.08], [0.31, t[2] + 0.02], [0.27, t[2] - 0.02], [0.02, t[2] - 0.05]], 18, kar(R.demir, 1.8)); S.torna("syBoya", k, [[0.24, t[2] - 0.022], [0.15, t[2] - 0.07], [0.02, t[2] - 0.09]], 16, renk("#c9c8c0")); }
   }
   o.yap = () => { const bos = (x, y) => x > -24 && x < 18 && y > -26 && y < 10; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); govde(); kapiDuvari(); komsu(); hazireDuvari(); kaldirim(); demirler(); };
+  // Hazire duvarının üstünden taşan yeşillik
+  cevreEkle(S, o, (q) => { for (const [x, y, h, R, H] of [[4.6, -8.6, 2.7, 0.8, 1.3], [5.8, -8.5, 2.5, 0.7, 1.0]]) yesillik(S, [x, y], g + h, { R, H, n: 700, K: ["#6f9638", "#86ad48", "#567a2c"] }, q); });
   return o;
 }

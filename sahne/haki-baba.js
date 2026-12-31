@@ -15,8 +15,9 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { tuval, rasgele } from "./dokular.js";
 import { renk } from "./yapi.js";
 import { aMalzeme, iz, agacEkle, ahsapKapla, evPencere, parke, gurCali, dalBezeme } from "./bulut-a-ortak.js";
+import { direk } from "./bulut-a-cevre.js";
 
-const R = { mermer: T_(["#fbe9d0", "#f2dfc5", "#ffefd9", "#ead7bd"]), bant: T_(["#e8cfa8", "#dec49c"]), bakir: renk("#83a88f"), bakirK: renk("#6b5f4e"), demir: renk("#5b5047"), tunc: renk("#5a493b"), perde: renk("#f3f1ec"), beyaz: renk("#ece9e0"), ev: renk("#7a4f3c"), evK: renk("#5e3c2f"), kiremit: T_(["#a5634a", "#93543f", "#b37257", "#7f4a3a"]), sac: renk("#b3ada0"), gri: renk("#9b978c"), griK: renk("#87827a"), parke: T_(["#d8c9b1", "#ccbda5", "#e2d4bd"]), derz: renk("#8a8172"), tugla: T_(["#8a5545", "#7a4a3c"]), ot: T_(["#5f8a34", "#7ba346", "#4d7029"]) };
+const R = { mermer: T_(["#dcd6cc", "#cec8be", "#e6e1d8", "#c2bcb2"]), bant: T_(["#e8cfa8", "#dec49c"]), bakir: renk("#83a88f"), bakirK: renk("#6b5f4e"), demir: renk("#5b5047"), tunc: renk("#5a493b"), perde: renk("#f3f1ec"), beyaz: renk("#ece9e0"), ev: renk("#7a4f3c"), evK: renk("#5e3c2f"), kiremit: T_(["#a5634a", "#93543f", "#b37257", "#7f4a3a"]), sac: renk("#b3ada0"), gri: renk("#9b978c"), griK: renk("#87827a"), parke: T_(["#c3bfb8", "#b5b1aa", "#cfcbc4"]), derz: renk("#77736c"), tugla: T_(["#8a5545", "#7a4a3c"]), ot: T_(["#5f8a34", "#7ba346", "#4d7029"]) };
 const HL = 2.485, H = 3.2, D = 5.0;
 const dalT = () => { const [c, x] = tuval(1024, 380); x.fillStyle = "#8d8468"; x.fillRect(0, 0, 1024, 380); eskit(c, x, 41, 0.12); x.strokeStyle = "#c9bd97"; x.lineWidth = 8; x.strokeRect(26, 26, 972, 328); dalBezeme(x, 512, 190, 390, 165, "#4e4735", "#d8cda9"); return c; };
 const bordoT = () => { const [c, x] = tuval(256, 1024), q = rasgele(77); x.fillStyle = "#8b6663"; x.fillRect(0, 0, 256, 1024); for (let i = 0; i < 420; i++) { x.fillStyle = ["#6a4447", "#a98681", "#55363b", "#9b7672", "#c2a69c"][Math.floor(q() * 5)]; x.globalAlpha = 0.5; x.beginPath(); x.ellipse(q() * 256, q() * 1024, 6 + q() * 26, 4 + q() * 18, q() * 3, 0, 7); x.fill(); } x.globalAlpha = 0.75; x.strokeStyle = "#dccbc0"; for (let i = 0; i < 46; i++) { let a = q() * 256, b = q() * 1024; x.lineWidth = 0.8 + q() * 2; x.beginPath(); x.moveTo(a, b); for (let j = 0; j < 6; j++) x.lineTo((a += (q() - 0.5) * 60), (b += (q() - 0.3) * 50)); x.stroke(); } x.globalAlpha = 1; return c; };
@@ -25,7 +26,7 @@ const perdeT = () => { const [c, x] = tuval(256, 512); for (let i = 0; i < 256; 
 export function hakiBaba(S) {
   const X = eksen(S, [1.85, 0.77], 67.5, [9, 9], 0.06), { P, ab, W: V, g, hat, pol, t } = X, cep = !!S.cep, EVS = [[HL, 0.02], [HL + 6.6, 0.02], [HL + 6.6, -6.5], [HL, -6.5]], GB = [[-15.6, -0.9], [-7.6, -0.9], [-7.6, -9], [-15.6, -9]];
   const o = sahneO(S, X, {
-    yari: 3, tepe: 4.6, vakit: "ogle", icMalzeme: () => aMalzeme("hk", S.cep, 1992, () => ({ hkDal: levhaM(dalT(), S.cep, { roughness: 0.55 }), hkBordo: levhaM(bordoT(), S.cep, { roughness: 0.35 }), hkPerde: levhaM(perdeT(), S.cep, { roughness: 0.9 }), hkYaprak: Mt({ roughness: 0.75, side: 2 }) })), icKat: g, hedefKay: [X.n[0] * 1.2, X.n[1] * 1.2], bakisAyar: { u: 0.14, e: 0.05, d: 6.3, dik: { s: 0.1, e: 0.06, d: 8.6 } }, yayDar: [-6, 6], yama: { m: P(0, 2), y: 14 },
+    yari: 3, tepe: 4.6, vakit: "ogle", icMalzeme: () => aMalzeme("hk", S.cep, 1992, () => ({ hkDal: levhaM(dalT(), S.cep, { roughness: 0.55 }), hkBordo: levhaM(bordoT(), S.cep, { roughness: 0.35 }), hkPerde: levhaM(perdeT(), S.cep, { roughness: 0.9 }), hkYaprak: Mt({ roughness: 0.75, side: 2 }) })), icKat: g, hedefKay: [X.n[0] * 1.2, X.n[1] * 1.2], bakisAyar: { u: 0.05, e: 0.05, d: 8.4, dik: { s: 0.1, e: 0.06, d: 8.6 } }, yayDar: [-6, 6], yama: { m: P(0, 2), y: 14 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 10), Math.max(0, -7 - b, b - 7)); return g - 0.05 + (h - g + 0.05) * yum(0, 8, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b < 0.35 && a > -8 && a < HL + 7) return false; return Math.abs(a) < 10 && b < 7.4 ? true : undefined; },
     dolu: [pol([[-HL, 0], [HL, 0], [HL, -D], [-HL, -D]]), pol(EVS), pol(GB)], sil: (b) => { const [a, c] = ab(...b.m); return a > -14 && a < 11 && c < 2.6 && c > -9; }, alan: [["tasZ", pol([[-12, 7.4], [11, 7.4], [11, 0], [-12, 0]])]], agac: [], yuru: [...P(0.5, 5), ...P(1.2, 2.5)]
@@ -85,7 +86,7 @@ export function hakiBaba(S) {
   }
   o.yap = () => {
     aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -13 && a < 11 && b > -9 && b < 7.4; }); bosalt(S, o, [[-13, 11, -9, 7.4]]); agacEkle(S, [["cinar", ...P(-4.3, -1.6), 0.8, "ihlamur"], ["cinar", ...P(-2.2, -7.6), 1.1, "ihlamur"], ["cinar", ...P(1.8, -8.2), 1.05, "ihlamur"]]);
-    govde(); komsular(); sokak();
+    govde(); komsular(); sokak(); direk(S, V, -HL - 0.85, 0.95, { H: 7.5, kol: [[0.3, 0.95]], L: 1.4, q: 0.05, c: renk("#77797a") });
   };
   return o;
 }

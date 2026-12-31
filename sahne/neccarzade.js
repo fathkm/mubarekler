@@ -24,7 +24,7 @@ export function parmaklik(T, ad, M, x, d, c) { const { tel, cep } = T, { w, a, y
 export function neccarzade(S) {
   const X = eksen(S, C0, AZ, [12, 12], 0.12), { P, ab, W, g, Q, hat, pol } = X, cep = !!S.cep, V = (u, d, h) => W(u, d + A, h), bt = (a, d) => V(a, d, 0).slice(0, 2), DU = [[-EN, A], [EN, A], [EN, -A], [-EN, -A]];
   const o = sahneO(S, X, {
-    yari: 6, tepe: 7.2, vakit: "ogle", icMalzeme: () => nrMalzeme(S.cep), icKat: g + TB, icMerkez: X.C, icCanli: (K, s) => nrCanli(o, S, K, s), merkez: X.C, hedefKay: [X.n[0] * 1.2, X.n[1] * 1.2], bakisAyar: { u: -0.66, e: 0.12, d: 12, dik: { s: -0.6, e: 0.14, d: 16 } }, yayDar: [-8, 8], yama: { m: P(0, 0), y: 15 },
+    yari: 6, tepe: 7.2, vakit: "ogle", icMalzeme: () => nrMalzeme(S.cep), icKat: g + TB, icMerkez: X.C, icCanli: (K, s) => nrCanli(o, S, K, s), merkez: X.C, hedefKay: [X.n[0] * 1.2, X.n[1] * 1.2], bakisAyar: { u: -2.2, e: 0.15, d: 12.5, dik: { s: -2.6, e: 0.16, d: 17 } }, yayDar: [-8, 8], yama: { m: P(0, 0), y: 15 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 8), Math.max(0, Math.abs(b + 1) - 9.5)), z = g - 0.05; return z + (h - z) * yum(0, 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y), d = b - A; if (Math.abs(a + 1.1) < 0.4 && b < KAL + 0.5 - A && b > -A - 0.4) return true; if (a < EN - KAL - 0.3 && a > -EN + KAL + 0.3 && d < -KAL - 0.3 && d > -2 * A + KAL + 0.3) return a < -1.15; if (Math.abs(a) < EN + 0.3 && Math.abs(b) < A + 0.3) return false; return undefined; },
     dolu: [pol(DU)], sil: (b) => { if (b.tur === "cami") return false; const [a, c] = ab(...b.m); return Math.hypot(a, c) < 5; }, alan: [["tasZ", Q(-9, 9, -8, 9.6)]], agac: [], yuru: [...bt(-3, 4), ...bt(-0.5, 2.6)]

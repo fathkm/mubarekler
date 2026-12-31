@@ -12,16 +12,17 @@ export const kuzeyIsik = (az, k = 0.7) => 1 + k * Math.max(0, Math.cos(az)) ** 1
 /* ---------- Kaplamalar ---------- */
 const gozenekli = (tohum) => { const [c, x] = tuval(1024), r = rasgele(tohum); x.fillStyle = "#e6e3dc"; x.fillRect(0, 0, 1024, 1024); eskit(c, x, tohum + 1, 0.32); for (let i = 0; i < 24000; i++) { const q = 0.5 + r() ** 8 * 2.2; x.fillStyle = r() < 0.72 ? `rgba(44,38,32,${0.12 + r() * 0.32})` : `rgba(255,248,230,${0.15 + r() * 0.35})`; x.beginPath(); x.ellipse(r() * 1024, r() * 1024, q, q * (0.45 + r() * 0.4), r() * 0.8 - 0.4, 0, 7); x.fill(); } return c; };
 const duzD = () => { const [c, x] = tuval(64); x.fillStyle = "#f4f2ee"; x.fillRect(0, 0, 64, 64); return doku(c); };
+// Anahtar yalnız önek değildir: aynı öneki kullanan iki türbe aynı oturumda birbirinin malzemesini almasın
 const depo = new Map(); unutulacak(() => depo.clear());
 export const yarim = (cep) => (c) => { if (!cep) return c; const [y, x] = tuval(c.width / 2, c.height / 2); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, y.width, y.height); return y; };
 // Oyma tuvali çifti → malzeme; tek tuval → levha
 export const oymaM = ([c, k], cep, t, o = {}) => Mt({ map: doku(yarim(cep)(c), { tekrar: t, tam: true }), ...(cep ? {} : { bumpMap: doku(k, { renk: false, tekrar: t }), bumpScale: 3 }), roughness: 0.94, ...o });
 export const levhaM = (c, cep, o = {}) => Mt({ map: doku(yarim(cep)(c), { tekrar: false, tam: true }), roughness: 0.6, ...o });
 export function malzeme(on, cep, ek) {
-  if (depo.has(on)) return depo.get(on); const gz = doku(yarim(cep)(gozenekli(9100 + on.charCodeAt(0)))), M = {
+  const ank = on + "|" + (ek.kaynak ?? ek); if (depo.has(ank)) return depo.get(ank); const gz = doku(yarim(cep)(gozenekli(9100 + on.charCodeAt(0)))), M = {
     [on + "Tas"]: isle(Mt({ map: gz, roughness: 0.96 }), "tas", { uv: [4, 4], guc: 0.6, kabart: 1.7, doy: 0.1, buyut: 0.5 }), [on + "Duz"]: isle(Mt({ map: gz, roughness: 0.95 }), "puruzlu", { uv: [4, 4], guc: 0.5, kabart: 1, doy: 0.08 }),
     [on + "Ahsap"]: isle(Mt({ map: duzD(), roughness: 0.5 }), "ahsap", { uv: [2, 2], guc: 0.55, kabart: 0.5, doy: 0.15 }), [on + "Demir"]: Mt({ roughness: 0.5, metalness: 0.2 }), [on + "Kara"]: Mt({ color: "#0d0b0a", roughness: 0.8 }), [on + "Ot"]: Mt({ roughness: 1 }), ...ek()
-  }; depo.set(on, M); return M;
+  }; depo.set(ank, M); return M;
 }
 // Silme: kaplama yol boyunca uzamasın diye gerçek konumdan yeniden oturtulur
 export function profil(Y, M, yol, kesit, renk, o) {

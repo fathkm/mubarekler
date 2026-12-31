@@ -1,6 +1,7 @@
 // KARA AHMED PAŞA TÜRBESİ (Topkapı, Fatih/İstanbul; Mimar Sinan, 1555 sonrası): altıgen küfeki gövde, köşelerde saçağı aşan yuvarlak kuleler, on iki kenarlı kasnak, kurşun kubbe
 // Dayanak: harita konumu (OpenStreetMap), Commons'taki serbest lisanslı fotoğraflar, Dijital İstanbul (İstanbul Valiliği), KÜRE Ansiklopedi. Ölçüler fotoğraf oranından kestirildi.
 // D3(x,y,h): türbe ortasından doğu, kuzey, yukarı (metre). İçinin serbest fotoğrafı yoktur; kapı kapalı, ziyaret dışarıdadır.
+import { cevreEkle, yesillik, yama } from "./bulut-d-cevre.js";
 import { temel, icinde } from "./yapi.js";
 import { yum, dortN, kemerN } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
@@ -17,7 +18,7 @@ export function karaAhmed(S) {
   const C = [0.1, 0], Z = S.ham(...C) + 0.08, DV = cokgen(6, AP, F0), D = DV.map(([x, y]) => [x + C[0], y + C[1]]), D3 = (x, y, h) => [x + C[0], y + C[1], Z + h], yon = (a) => [Math.cos(a), Math.sin(a)], T = ([x, y]) => [x + C[0], y + C[1]], uzak = (x, y) => { let m = -1e9; for (let k = 0; k < 6; k++) m = Math.max(m, (x - C[0]) * Math.cos(F0 + (k * Math.PI) / 3) + (y - C[1]) * Math.sin(F0 + (k * Math.PI) / 3)); return m; };
   const nk = yon(F0 + Math.PI), tk = [-nk[1], nk[0]], W = (a, b, h) => D3(nk[0] * a + tk[0] * b, nk[1] * a + tk[1] * b, h);
   const o = {
-    C, merkez: C, yari: 9, on: nk, T: (a, b) => [C[0] + a, C[1] + b], Tn: T, Z, G: Z, D3, W, uzak, tepe: 16, vakit: "ogle", insanOto: 0, eskiMezar: true, engeller: [], dolu: [D], alan: [], agac: [], hedefKay: [0.8, -0.8],
+    C, merkez: C, yari: 9, on: nk, T: (a, b) => [C[0] + a, C[1] + b], Tn: T, Z, G: Z, D3, W, uzak, tepe: 16, vakit: "ogle", insanOto: 0, eskiMezar: true, engeller: [], dolu: [D], alan: [], agac: [["cinar", 8.6, 6.4, 0.9]], hedefKay: [0.8, -0.8],
     bakis: { u: yon((214 * Math.PI) / 180), e: 0.035, d: 22.5 }, yuru: [...D3(-9.6, -10.4, 0).slice(0, 2), ...C], icMalzeme: () => kaMalzeme(S.cep)
   };
   kaCevre.hazirla(S, o); o.serbest = (x, y) => (uzak(x, y) < AP + 0.55 ? false : o.serbest2(x, y));
@@ -78,5 +79,8 @@ export function karaAhmed(S) {
     kursunKubbe(S, C, Z + HK + 0.22, AK, 4.0, { nk: cep ? 28 : 36, n: 72, al: 0, r: [0.6, 0.54, 0.47], kal: 0.028 }); for (const e of [0.36, 0.78]) { const R = (AK + 0.014) * Math.cos(e), y = Z + HK + 0.22 + 4.014 * Math.sin(e); S.torna("kursun", C, [[R + 0.012, y - 0.03], [R + 0.014, y + 0.012], [R - 0.02, y + 0.03]], 72, KURK); }
     const y = Z + HK + 4.19; S.torna("kursun", C, [[0.34, y - 0.02], [0.2, y + 0.16], [0.09, y + 0.4]], 16, KUR); S.alem(C, y + 0.36, 0.42);
   }
-  void icinde; void yum; void UV; return o;
+  void icinde; void yum; void UV;
+  // Parmaklığın ardındaki taşkın çalılık ve önündeki koyu taş levha kaldırım
+  cevreEkle(S, o, (q) => { const L = [[-4.9, -1.9], [-6.1, -2.4], [-7.3, -2.6], [-8.5, -2.2], [-9.6, -1.5], [-10.7, -0.6]]; for (const p of L) for (const [k, H, z] of [[0.95, 1.5, 0.3], [0.75, 1.3, 1.3]]) yesillik(S, [p[0] + (q() - 0.5) * 0.5, p[1] + (q() - 0.5) * 0.4], S.h(...p) + z, { R: k, H, n: 700, K: ["#6b7c4c", "#81905c", "#55663c"] }, q); });
+  return o;
 }

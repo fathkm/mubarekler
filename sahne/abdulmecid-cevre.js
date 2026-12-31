@@ -1,5 +1,6 @@
 // Yavuz Selim haziresi: Yavuz Sultan Selim, Şehzadeler ve Hafsa Sultan türbeleri, Servetseza Kadınefendi'nin açık türbesi, caminin kıble yanı, set duvarı ve taşlık.
 // Yerleri ve sınırları haritadan (OpenStreetMap); biçimleri Commons'taki serbest fotoğraflardan, yükseklikler fotoğraf oranından. Yavuz Türbesi'nin ayrıntılı modeli yavuz.js'tedir; burada komşu olarak sadeleştirildi.
+import { hurma } from "./bulut-c-cevre.js";
 import { yum, kemerN } from "./bursa-ortak.js";
 import { kemerTas as kemerTas0 } from "./iii-murad.js";
 import { temel, icinde, ccw } from "./yapi.js";
@@ -15,7 +16,7 @@ const KUR = kar(KUR0, 1.9), GT = renk("#ece8de"), GS = renk("#cfc9bc"), KIR = re
 
 export function amCevre(S, o) {
   const { M, N, Z, cep } = o, kemerTas = (F, ad, x, w, h, y, z, en, n, r, k) => kemerTas0(F, ad, x, w, h, y, z + (cep ? 0.015 : 0), en, n, r, cep ? 0 : k);
-  turbe({ ...SE, H: 10.2, tur: "seh" }); turbe({ ...HA, H: 10.2, tur: "haf", ton: renk("#f6f2e8") }); yavuzT(); servet(); cami(); hazire();
+  turbe({ ...SE, H: 10.2, tur: "seh" }); turbe({ ...HA, H: 10.2, tur: "haf", ton: renk("#f6f2e8") }); yavuzT(); servet(); cami(); hazire(); { let q = 7; const r5 = () => (q = (q * 16807) % 2147483647) / 2147483647; hurma(S, { P: (a, b) => M(a, b), g: Z }, "blDuz", "blDuz", 36.2, 23.2, 0, 1.7, r5); }
 
   /* Şehzadeler ve Hafsa Sultan: kapı yüzü öne taşkın sekizgen, dört sütunlu saçak; ikisi de batıya bakar */
   function turbe({ c: c0, KO, AF, A2, H, tur, ton = GT }) {
@@ -118,7 +119,7 @@ export function amCevre(S, o) {
     // Set duvarı: yola ve Haliç'e bakan yüzü moloz taş
     const L = SET.slice(1, 6).map((q) => M(...q)); for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(l / 4); for (let k = 0; k < n; k++) { const q = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], F = yuz(S, q(k / n), q((k + 1) / n), Z), dip = Math.min(...[0, 0.5, 1].map((t) => S.ham(...F.at((t - 0.5) * F.l, 1.6)) - Z)) - 0.8; F.sek("amDuvarT", sekilN([[-F.l / 2, dip], [F.l / 2, dip], [F.l / 2, 0.95], [-F.l / 2, 0.95]]), -0.3, 0.6, B); F.kutu("blTas", 0, 0.95, 0, F.l + 0.04, 0.12, 0.74, GS); } (S.duvarHat ||= []).push([a, b]); }
     // Moloz döşeme: türbelerin önündeki taşlık ve yollar
-    const dose = (p, y = 0.03) => S.b("amMoloz").duz(ccw(p.map((q) => M(...q))), null, Z + y, B, 4), cim = (p, y = 0.06) => S.b("amCim").duz(ccw(p.map((q) => M(...q))), null, Z + y, B, 2);
+    const dose = (p, y = 0.03) => S.b("amMoloz").duz(ccw(p.map((q) => M(...q))), null, Z + y, B, 4), cim = (p, y = 0.06) => S.b("amCim").duz(ccw(p.map((q) => M(...q))), null, Z + y, renk("#a5ab93"), 2);
     dose(TASLIK);
     // Çim adaları: Şehzadeler ile Abdülmecid arasında bordürlü üçgen, kuzeyde ve doğuda geniş çim
     const ada = (p) => { cim(p, 0.1); const q = ccw(p.map((z) => M(...z))); q.forEach((a, i) => { const F = yuz(S, a, q[(i + 1) % q.length], Z); F.kutu("blTas", 0, -0.1, 0, F.l + 0.1, 0.26, 0.14, GS); }); }; ada([[17.2, 27], [24.5, 25.6], [26.8, 26.8], [20.5, 33.2], [16, 31]]); ada([[31.8, 38.9], [24, 43.8], [26, 48], [37, 47.6], [46.9, 37.5], [41.4, 33.4], [37.2, 37.2]]); cim([[41.8, 33], [47.4, 36], [33, 15], [29, 14.4], [29.2, 24], [32, 23], [37.4, 23], [41.4, 27]]);

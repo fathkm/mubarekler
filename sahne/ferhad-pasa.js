@@ -13,6 +13,7 @@ import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { hazireTas } from "./hazire-tas-ortak.js";
 import { D4, kapa, petek, sebeke, altPen, orguYap, kemL, sutunce, disSira, tepelik, cali, ahsapYuz, duvarSil } from "./vezir-ortak.js";
 import { fpMalzeme, R } from "./ferhad-pasa-doku.js";
+import { direk, baba } from "./bulut-a-cevre.js";
 
 const RK = 6.83, A = RK * Math.cos(PI / 16), HB = RK * Math.sin(PI / 16), HC = 9.4, HF = 3.17, OF = (-9.6 * PI) / 180; // köşe yarıçapı, yüz uzaklığı, yarım yüz, saçak kotu, çit boyu
 const E0 = [11.1, -17.4], K1 = [13.63, -3.23], K2 = [12.72, -1.44], J2 = [6.95, 2.95], J3 = [6.2, 2.6], KP = [14.3, -7.85]; // çit köşeleri ve taçkapının ortası (x doğu, y kuzey)
@@ -20,11 +21,11 @@ export function ferhadPasa(S) {
   const X = eksen(S, [0, 0], 83.4, [28, 24], S.ham(13, -8) + 0.1 - S.ham(0, 0)), { ab, W, g } = X, cep = !!S.cep;
   const ic = (x, y) => { const L = [E0, KP, K1, K2, J2, [0, 0], [-1, -18.4]]; let v = false; for (let i = 0, j = L.length - 1; i < L.length; j = i++) if (L[i][1] > y !== L[j][1] > y && x < ((L[j][0] - L[i][0]) * (y - L[i][1])) / (L[j][1] - L[i][1]) + L[i][0]) v = !v; return v; };
   const o = sahneO(S, X, {
-    yari: 9, tepe: 16.5, vakit: "sabah", icKat: g, icMalzeme: () => fpMalzeme(S.cep), yama: { m: [9, -4], y: 24 }, hedefKay: [4, -1.2], bakisAyar: { u: -0.12, e: 0.12, d: 25, dik: { s: 0.1, e: 0.16, d: 37 } }, yayDar: [-10, 5],
+    yari: 9, tepe: 16.5, vakit: "sabah", icKat: g, icMalzeme: () => fpMalzeme(S.cep), yama: { m: [9, -4], y: 24 }, hedefKay: [4, -1.2], bakisAyar: { u: -0.6, e: 0.1, d: 31, dik: { s: 0.1, e: 0.16, d: 37 } }, yayDar: [-10, 5],
     yer: (x, y, h) => { const d = Math.hypot(Math.max(0, -9 - x, x - 34), Math.max(0, -40 - y, y - 24)); return g - 0.04 + (h - g + 0.04) * yum(0, 14, d); },
     serbest: (x, y) => { const d = Math.hypot(x, y); if (d < RK + 0.5) return false; if (ic(x, y)) return false; const [px, py] = [x, y]; if (px < 14 && px > -8 && py < -17 && py > -40) return false; return undefined; },
     dolu: [cokgenP([0, 0], 7, 16), [E0, KP, K1, K2, J2, [2, 6], [-1, -18.4]], [[-1, -37], [2.6, -37], [12, -18], [9, -18]]], sil: (b) => { const [x, y] = b.m; return Math.hypot(x, y) < 5 || (x > -5 && x < 8 && y > -16 && y < -6) || (x > 2 && x < 26 && y < -33 && y > -45); },
-    alan: [["tasZ", [[-9, 24], [-9, 6.5], [6, 4.2], [13, 0], [14.5, -9], [11.4, -18], [1, -38], [32, -40], [30, 24]]], ["toprak", [[5, 2], [12.4, -2], [13.6, -9], [10.6, -17.4], [-2, -17], [-6, -7]]]], agac: [["cinar", 3.4, -19.5, 0.95], ["cinar", 1.2, -26, 1.1], ["cinar", -3, -34, 1], ["servi", 2.4, -16.6, 0.8]], yuru: [22, 2, 20.5, -14]
+    alan: [["kaldirimZ", [[-9, 24], [-9, 6.5], [6, 4.2], [13, 0], [14.5, -9], [11.4, -18], [1, -38], [32, -40], [30, 24]]], ["toprak", [[5, 2], [12.4, -2], [13.6, -9], [10.6, -17.4], [-2, -17], [-6, -7]]]], agac: [["cinar", 3.4, -19.5, 0.95], ["cinar", 1.2, -26, 1.1], ["cinar", -3, -34, 1], ["servi", 2.4, -16.6, 0.8]], yuru: [22, 2, 20.5, -14]
   });
   o.ziyaret = () => [
     { yol: [[25.5, -1.5, g + 2], [22.5, -2.2, g + 1.8]], bak: [1.5, 0.3, g + 6.2], ad: "Ferhad Paşa Türbesi", yazi: "Eyüp’te, Feshane ve Camii Kebir caddelerinin birleştiği yerdedir. Kesme taştan, on altı kenarlı ve kurşun kubbelidir; yüzleri yuvarlak ayaklarla birbirinden ayrılır, üstte palmet dizili taşkın bir saçak dolaşır." },
@@ -125,10 +126,13 @@ export function ferhadPasa(S) {
     for (const [s, z] of [[-9.4, -0.6], [-12.4, -1.6]]) { const p = D(s, z); S.torna("fpBeton", p, [[0.42, g], [0.52, g + 0.14], [0.55, g + 0.4], [0.5, g + 0.44], [0.44, g + 0.42], [0.4, g + 0.36]], 20, R.saksi); cali(S, "fp", p, g + 0.34, { R: 0.38, H: 0.4, n: 200, L: R.yesil, r, boy: 0.05 }); }
     for (const e of [-1, 1]) { const p = D(e * 1.75, 0.62); S.kutu("fpBoya", p, u, g, 0.3, 0.3, 0.42, R.demir); cali(S, "fp", p, g + 0.42, { R: 0.24, H: 0.52, n: 300, L: R.yesil, r, boy: 0.045 }); }
   }
+  function sokak() { // caddenin iki direği, demir babalar ve çit köşesindeki levha direği
+    const V = (x, y, h) => [x, y, g + h]; for (const [x, y] of [[17.6, -20.5], [14.6, -33]]) direk(S, V, x, y, { H: 7.2, kol: [[0.95, 0.3], [-0.95, -0.3]], L: 0.8 }); baba(S, V, [[21.5, -18.6], [21.1, -20], [20.7, -21.4], [20.3, -22.8], [19.9, -24.2]]);
+  }
   function agacKuru() { // Çitin arkasındaki, dalları kısa kesilmiş büyük ağaç
     const dalla = (p, d, l, q, k) => { let a = p; const m = 4; for (let i = 0; i < m; i++) { const b = a.map((v, j) => v + (d[j] * l) / m); cubuk(S, "fpAhsap", a, b, q * (1 - (0.35 * i) / m), kar(R.dal, 0.85 + r() * 0.3), k > 1 ? 8 : 6); a = b; d = [d[0] + (r() - 0.5) * 0.22, d[1] + (r() - 0.5) * 0.22, d[2] + 0.09]; const n = Math.hypot(...d); d = d.map((v) => v / n); } if (k > 0) for (let i = 0; i < 2 + (k > 1 ? 1 : 0); i++) { const f = r() * 6.28, e = 0.35 + r() * 0.3, y = [d[0] + Math.cos(f) * e, d[1] + Math.sin(f) * e, d[2]], n = Math.hypot(...y); dalla(a, y.map((v) => v / n), l * (0.62 + r() * 0.25), q * 0.55, k - 1); } };
     dalla([9.0, -16.6, g - 0.2], [0.03, 0.02, 1], 3.7, 0.46, cep ? 2 : 3);
   }
-  o.yap = () => { const bos = (x, y) => (x > -9 && x < 34 && y > -40 && y < 24) || Math.hypot(x, y) < 9; aralikAc(S, o, bos); bosalt(S, o, [[-44, 26, -14, 36]]); govde(); tackapi(); giris(); hazire(); ev(); meydan(); agacKuru(); };
+  o.yap = () => { const bos = (x, y) => (x > -9 && x < 34 && y > -40 && y < 24) || Math.hypot(x, y) < 9; aralikAc(S, o, bos); bosalt(S, o, [[-44, 26, -14, 36]]); govde(); tackapi(); giris(); hazire(); ev(); meydan(); agacKuru(); sokak(); };
   return o;
 }

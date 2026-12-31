@@ -2,6 +2,8 @@
 // Dayanak: Commons'taki tek fotoğraf (Ali Osman Dilekoğlu). Kamera iki yüzün köşe, kapı, şerit, pencere ve saçak noktalarından çözüldü; odak, arkadaki iki apartmanın haritadaki köşeleriyle bağlandı. Kapı yüzünün doğuya baktığı böyle bulundu. Ölçek, göz yüksekliğinin 1,8 m olduğu varsayımına dayanır.
 // Tahminler: görünmeyen arka ve sol yüz, çatının arka eğimleri. Haritadaki yapı dikdörtgeni (3135) kabaca doğru yerde ama fotoğrafa göre 90 derece dönük; çizilmedi. Trafik levhaları, araçlar, direk ve dükkân yazıları çizilmedi. İçinin fotoğrafı yok: içi yapılmadı.
 // Yerel eksen: (0, 0) kapı yüzüyle uzun yüzün köşesi; a kapıya bakanın sağına, b dışarı; uzun yüz a = 0'da, -b yönünde uzanır.
+import { renk as renkD } from "./yapi.js";
+import { cevreEkle, yuvarlak, yayBariyer, levha as levhaD } from "./bulut-d-cevre.js";
 import { ayikla } from "./fatma-hanim-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, aralikAc } from "./cimcime-ortak.js";
@@ -102,5 +104,7 @@ export function uykuDede(S) {
     }
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -10 && a < 10 && b > -9 && b < 10; }; aralikAc(S, o, bos); bosalt(S, o, [[-10, 10, -9, 10]]); ayikla(S, o, (x, y) => !bos(x, y)); yapi(); cati(); yer(); arka(); };
+  // Köşedeki yönlendirme direği, girilmez levhası ve yoldaki sarı boru bariyer (levhalar yazısız)
+  cevreEkle(S, o, () => { const on = P(8, 7), yn = (p) => [on[0] - p[0], on[1] - p[1]]; { const p = P(0.95, -1.7), n = yn(p), z = g - 0.02; S.torna("demir", p, [[0.04, z], [0.04, z + 4.0]], 9, renkD("#8f9496")); yuvarlak(S, [p[0] + n[0] * 0.006, p[1] + n[1] * 0.006], z + 2.95, n, 0.3, "ok"); for (const h of [3.45, 3.72]) levhaD(S, p, z + h, n, 0.95, 0.2, "#dfe1df"); } { const p = P(-L1 - 1.3, -0.4), n = yn(p), z = g - 0.13; S.torna("demir", p, [[0.035, z], [0.035, z + 2.75]], 9, renkD("#8f9496")); yuvarlak(S, [p[0] + n[0] * 0.005, p[1] + n[1] * 0.005], z + 2.5, n, 0.3, "girme"); } yayBariyer(S, P(1.5, 2.9), P(3.1, 1.6), g - 0.13, 0.5); });
   return o;
 }

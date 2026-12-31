@@ -3,7 +3,7 @@
 // Ölçüler fotoğrafın kamera çözümünden (sapma birkaç piksel, bakış yüksekliği önsel 1,65 m).
 // Yeri: köşk, mevlevîhânenin haritadaki doğu köşesiyle örtüşüyor; giriş buna göre yolun kenarına kondu (yaklaşık).
 // Tahminler: avlunun içi, köşkün yola bakan kanadının önü, arkadaki yapının duvar ve pencereleri. Kapı üstündeki mermer pano ve küçük levha yazısız bırakıldı.
-// Çizilmeyenler: üniversite tabelası, dubalar, otomobiller. Tabelanın arkasında kalan parmaklık sürdürüldü.
+// Kapının sağındaki büyük tabela ile solundaki küçük levha yazısız çizildi. Çizilmeyenler: dubalar, otomobiller. Tabelanın arkasında kalan parmaklık sürdürüldü.
 // Yerel eksen: a yoldan bakanın sağına, b yola doğru, h kaldırımdan yukarı; (0, 0) kapının ortası.
 import { yum } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
@@ -16,8 +16,9 @@ import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { kiremit } from "./ahmed-gazi-becin-ortak.js";
 import { aMalzeme, iz, parke, gurCali, evPencere, agacEkle } from "./bulut-a-ortak.js";
+import { levha } from "./bulut-a-cevre.js";
 
-const R = { siva: renk("#cbbc97"), sivaK: renk("#b5a785"), kosk: renk("#c9bda5"), mermer: renk("#bdbab4"), mermerA: renk("#c9c6bf"), mermerK: renk("#a3a09a"), kursun: renk("#a9adb0"), kursunK: renk("#6f757b"), altin: renk("#c39a45"), demir: renk("#e3e1dc"), siyah: renk("#26272a"), kapi: renk("#183034"), ahsap: renk("#6f665c"), kiremit: renk("#a4563f"), koyuKir: renk("#6b5650"), tas: T_(["#766e61", "#665e52", "#867d6f", "#5a5348", "#7a7163"]), harc: renk("#8a8272"), kapak: T_(["#8f897d", "#827c70", "#9b9488"]), dose: T_(["#bdb4a4", "#b0a797", "#c7beae", "#b6ad9d"]), basamak: T_(["#8c857a", "#7f786d"]), toprak: renk("#5b5142"), yaprak: T_(["#3f5f33", "#4d703d", "#33502b", "#5b8046"]), ot: T_(["#6a7f3c", "#586f33"]) };
+const R = { siva: renk("#cbbc97"), sivaK: renk("#b5a785"), kosk: renk("#c9bda5"), mermer: renk("#bdbab4"), mermerA: renk("#c9c6bf"), mermerK: renk("#a3a09a"), kursun: renk("#a9adb0"), kursunK: renk("#6f757b"), altin: renk("#c39a45"), demir: renk("#e3e1dc"), siyah: renk("#26272a"), kapi: renk("#183034"), ahsap: renk("#6f665c"), kiremit: renk("#a4563f"), koyuKir: renk("#6b5650"), tas: T_(["#766e61", "#665e52", "#867d6f", "#5a5348", "#7a7163"]), harc: renk("#8a8272"), kapak: T_(["#8f897d", "#827c70", "#9b9488"]), dose: T_(["#a9aaa9", "#9d9e9e", "#b3b4b2", "#a3a4a3"]), basamak: T_(["#8c857a", "#7f786d"]), toprak: renk("#5b5142"), yaprak: T_(["#3f5f33", "#4d703d", "#33502b", "#5b8046"]), ot: T_(["#6a7f3c", "#586f33"]) };
 const G = 1.94, K = 2.35, DR = 4.3, PO = 0.09, HC = 3.7, C0 = [32.5, 3.0], FB = 0.05;
 const SAG = [[G, PO], [G + K, PO], [G + K + 1, PO - 1], [G + K + 1, -DR + 1], [G + K, -DR], [G, -DR]], SOL = [[-G - K, PO], [-G, PO], [-G, -DR], [-G - K, -DR], [-G - K - 1, -DR + 1], [-G - K - 1, PO - 1]];
 // Köşkün çokgen kulesi ve kanadı (fotoğraftaki köşelerden)
@@ -31,7 +32,7 @@ export function kemalAhmedDede(S) {
   const SEM = A([[7.6, -6.6], [32.3, 16.1], [15, 32.4], [-7, 11.3]]), ARA = A([[0.7, -13.6], [7.3, -15.7], [8.6, -7.7], [-0.4, 2.3], [-0.9, -5.9]]), GUN = A([[-18.1, -24.1], [-1.7, -27], [0.7, -13.6], [-0.9, -5.9], [-14.7, -4]]), ZA = -5.1;
   const o = sahneO(S, X, {
     yari: 5.5, tepe: 5.9, vakit: "sabah", icMalzeme: () => aMalzeme("ka", S.cep, 1598, () => ({ kaYaprak: Mt({ roughness: 0.75, side: 2 }) })), icKat: g, hedefKay: P(0.6, -1).map((v, i) => v - C0[i]), bakisAyar: { u: 0.3, e: 0.1, d: 12.5, dik: { s: 0.2, e: 0.12, d: 20 } }, yayDar: [-8, 6], yama: { m: P(0, 0), y: 20 },
-    yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 17), Math.max(0, -16 - b, b - 4.5)); return g - 0.06 + (h - g + 0.06) * yum(0, 6, d); },
+    yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 17), Math.max(0, -16 - b, b - 9.3)); return g - 0.06 + (h - g + 0.06) * yum(0, 6, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b > 0.5 && b < 14 && Math.abs(a) < 14) return true; if (Math.abs(a) < 0.8 && b > -4.6) return true; return a > -17 && a < 18 && b <= 0.5 && b > -16 ? false : undefined; },
     dolu: [SEM, ARA, GUN, KULE, KANAT, SAG, SOL].map((q) => pol(q)), sil: (b) => Math.hypot(b.m[0] - 5, b.m[1] - 2) < 14, alan: [["tasZ", pol([[-15, 5], [17, 5], [17, FB], [-15, FB]])]], agac: [], yuru: [...P(1.5, 9), ...P(0.6, 5)]
   });
@@ -106,9 +107,9 @@ export function kemalAhmedDede(S) {
     for (const [Q, H, tp, m1, m2] of [[SEM, 4.9, 7.6, null, null], [ARA, 4.4, 6.0, null, null], [GUN, 4.9, 7.4, null, null]]) { Q.forEach((q, i) => { const M = hat(q, Q[(i + 1) % Q.length]), l = M.l, D = []; pano(sv, M, D4(0, l, -1.2, H + 0.02), 0, R.siva, undefined, D); const n = Math.floor(l / 2.8); for (let k = 0; k < n; k++) { const u = ((k + 0.5) / n) * l, C = kemer(u, 0.95, 1.5, 3.0, 3.35, 10); pano(dz, M, C, 0.008, SY); kutu(bo, M, u, 1.5, 0.04, 1.8, 0.008, 0.03, R.demir); kutu(bo, M, u, 2.3, 0.95, 0.035, 0.008, 0.03, R.demir); kutu(sv, M, u, 1.42, 1.15, 0.08, 0, 0.06, R.sivaK); } }); let a = m1, b = m2; if (Q.length === 4) { const d = (i, j) => Math.hypot(Q[i][0] - Q[j][0], Q[i][1] - Q[j][1]), k = d(0, 1) > d(1, 2) ? 0 : 1, or = (i, j) => [(Q[i][0] + Q[j][0]) / 2, (Q[i][1] + Q[j][1]) / 2], e0 = or((k + 3) % 4, k), e1 = or(k + 1, k + 2), L = Math.hypot(e1[0] - e0[0], e1[1] - e0[1]), w = Math.min(d(0, 1), d(1, 2)) / 2 / L; a = [e0[0] + (e1[0] - e0[0]) * w, e0[1] + (e1[1] - e0[1]) * w]; b = [e1[0] - (e1[0] - e0[0]) * w, e1[1] - (e1[1] - e0[1]) * w]; } else { a = b = [Q.reduce((s, q) => s + q[0], 0) / Q.length, Q.reduce((s, q) => s + q[1], 0) / Q.length]; } sacak(Q, 0.6, H, tp, a, b, R.kiremit); }
   }
   function yer() {
-    parke(T, "Beton", V, [-14.5, 17.5, FB, 4.6], 0.95, 0.62, R.dose, { der: 0.004, oyn: 0.003 }); parke(T, "Beton", V, [-G, G, -DR, -0.45], 0.6, 0.45, R.dose, { der: 0.004, oyn: 0.003 }); Y("Beton").duz(pol([[-14.5, 4.6], [17.5, 4.6], [17.5, FB], [-14.5, FB]]), null, g - 0.012, R.harc, 4); Y("Beton").duz(pol([[-G, -0.4], [G, -0.4], [G, -DR - 0.6], [-G, -DR - 0.6]]), null, g - 0.012, R.harc, 4);
+    parke(T, "Beton", V, [-14.5, 17.5, FB, 9.2], cep ? 1.4 : 0.95, cep ? 0.95 : 0.62, R.dose, { der: 0.004, oyn: 0.003 }); parke(T, "Beton", V, [-G, G, -DR, -0.45], 0.6, 0.45, R.dose, { der: 0.004, oyn: 0.003 }); Y("Beton").duz(pol([[-14.5, 9.2], [17.5, 9.2], [17.5, FB], [-14.5, FB]]), null, g - 0.012, R.harc, 4); Y("Beton").duz(pol([[-G, -0.4], [G, -0.4], [G, -DR - 0.6], [-G, -DR - 0.6]]), null, g - 0.012, R.harc, 4);
     for (const [a, b, q, h] of [[1.9, -7.4, 0.7, 1.5], [-2.1, -7.6, 0.6, 1.2], [3.2, -6.4, 0.7, 1.7], [-3.4, -6.6, 0.7, 1.5], [0.9, -8.4, 0.5, 1.3]]) gurCali(S, "kaYaprak", P(a, b), g, { R: q, H: h, n: 520, L: R.yaprak, r, boy: 0.08 }); for (let i = 0; i < (cep ? 30 : 160); i++) ot(Y("Ot"), V(r() < 0.5 ? -5.2 - r() * 9 : 5.2 + r() * 12, FB + 0.04 + r() * 0.05, 0), 0.03 + r() * 0.07, r, R.ot, 4);
-    agacEkle(S, [["cinar", ...P(4.6, -7.4), 0.75, "ihlamur"], ["cinar", ...P(-12.5, -4.2), 0.72, "ihlamur"]]);
+    agacEkle(S, [["cinar", ...P(4.6, -7.4), 0.75, "ihlamur"], ["cinar", ...P(-12.5, -4.2), 0.72, "ihlamur"]]); levha(S, hat([5.6, 2.0], [8.9, 2.0]), 1.65, 0.35, 3.1, 2.0, { c: renk("#ddd7c3") }); levha(S, hat([-5.6, 2.2], [-4.6, 2.2]), 0.5, 0.25, 0.42, 1.0, { c: renk("#e6e7e6"), cer: renk("#5c86a5") });
   }
   o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -15 && a < 18 && b > -9 && b < 5; }); bosalt(S, o, [[-15, 18, -16, 5]]); oda(SAG, 1); oda(SOL, -1); kapi(); duvar(); kosk(); yer(); };
   return o;

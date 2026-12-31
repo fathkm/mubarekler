@@ -2,6 +2,7 @@
 // Dayanak: Commons'ta Karakalem'in 19 Eylül 2026 tarihli üç fotoğrafı (CC BY-SA 4.0). Caddeye fotoğrafta görüldüğü gibi üç pencere ve bir kapı açılır.
 // Tahminler: yapının haritada sınırı yoktur; boyu ve eni fotoğraf perspektifinden, yeri cadde çizgisiyle iki komşu binadan bulundu. İçerisi yalnız pencere ve kapı aralığından görünür: kabirlerin tam yeri, merdivenin boyu ve bitkiler buradan kestirildi.
 // Kitabenin yazısı ve tuğra birebir doğrulanmadığı için yerlerine dal ve çiçek bezemesi kondu; soldaki küçük levhanın yazısı fotoğraftan aynen, sağdaki yazısızdır.
+import { cevre as cevreEk, komsu } from "./bulut-c-cevre.js";
 import { doku, tuval } from "./dokular.js";
 import { isle } from "./foto.js";
 import { blok } from "./bursa-ortak.js";
@@ -39,7 +40,7 @@ export function ebudDerda(S) {
   const X = eksen(S, [-3.5, 2.66], 257.6, [9, 7]), { P, ab, W, hat, yuzler, Q } = X, cep = !!S.cep, F = (u, b, h) => W(u - A, b, h);
   const o = sahneO(S, X, {
     yari: 5.4, tepe: 4.6, yayDar: [-7, 7], bakisAyar: { u: 0.36, e: 0.1, d: 11.4, dik: { s: 0.52, e: 0.13, d: 12.4 } }, icMalzeme: () => M_(S.cep), yuru: [...P(3.2, 9.5), ...P(2.9, 5.2)],
-    dolu: [Q(-A, A, -BB, BB)], alan: [["kaldirimZ", Q(-A - 5, A + 4.6, BB, BB + 4.4)], ["otopark", Q(A, A + 4.4, -BB, BB)]], sil: (b) => { const [a, c] = ab(...b.m); return !!b.ek && Math.hypot(a, c) < 26; }, agac: [["cinar", ...P(-0.5, -7.4), 1.0]],
+    dolu: [Q(-A, A, -BB, BB)], alan: [["kaldirimZ", Q(-A - 5, A + 4.6, BB, BB + 4.4)], ["otopark", Q(A, A + 4.4, -BB, BB)]], sil: (b) => { const [a, c] = ab(...b.m); return (!!b.ek && Math.hypot(a, c) < 26) || (c < 1 && c > -19 && ((a > A + 3 && a < A + 17) || (a < -A - 3 && a > -A - 17))); }, agac: [["cinar", ...P(-0.5, -7.4), 1.0]],
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < A + 0.35 && Math.abs(b) < BB + 0.35) return false; if (a < -A && a > -A - 4 && Math.abs(b - 2.8) < 0.5) return false; return undefined; }
   });
   o.ziyaret = () => [
@@ -102,6 +103,6 @@ export function ebudDerda(S) {
     const M = hat([-A - 3.7, 2.75], [-A, 2.75]); for (const [a, b] of [[0.04, 1.84], [1.88, 3.66]]) { const w = b - a, c = (a + b) / 2, n = 11; for (const [h0, h1] of [[0.12, 1.05], [1.1, 2.12]]) for (let i = 0; i < n; i++) kutu("sedAhsap", M, a + ((i + 0.5) * w) / n, h0, w / n - 0.008, h1 - h0, -0.02, 0.01 + r() * 0.006, kar(R.ahsap[(r() * 4) | 0], (h0 < 1 ? 0.8 : 1) + r() * 0.15), 1); for (const h of [0.08, 1.04, 2.1]) kutu("sedDemir", M, c, h, w, 0.06, -0.03, 0.04, R.kara); for (const u of [a, b]) kutu("sedDemir", M, u, 0.05, 0.06, 2.12, -0.03, 0.04, R.kara); }
     cimen(S, "sedOt", (u, b) => F(u, b, 0), 40, (z) => [z() * 0.7, BB + 0.06 + z() * 0.12], r, R.ot, [0.06, 0.16]);
   }
-  o.yap = () => { duvarlar(); kapi(); isik(); ici(); cevre(); };
+  o.yap = () => { duvarlar(); kapi(); isik(); ici(); cevre(); komsu(S, o, [A + 4.5, A + 14, -14, -3.6], 0, 7.9, { yuz: "ahsap", renk: renk("#a9d6e2"), cati: "kirma", catiRenk: renk("#a86f55"), sacak: 1.1, egim: 0.3, ku: 1 }); komsu(S, o, [-A - 15, -A - 4.8, -17, -6], 0, 11.5, { yuz: "apartman", renk: renk("#f3efe8"), ku: 2 }); cevreEk(S, o, { araba: [[A + 2.4, -1.4, [0, 1]]] }); };
   return o;
 }

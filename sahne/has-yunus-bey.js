@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki tek serbest fotoğraf. Ölçüler fotoğrafın kamera çözümünden (tuğla sıralarının uçları, pencere, kapı; ortalama sapma 1,3 piksel), yer kayıttaki noktadan, yön sokaktan.
 // Tahminler: derinlik, komşu yapıların fotoğrafa girmeyen bölümleri. Öndeki çıplak ağaç cepheyi örttüğü için konulmadı. Soldaki levhada iki satırın rakamları kesin okunamadı, o satırlar boş bırakıldı.
 // Yerel eksen: a cepheye bakanın sağına (batı), b sokağa (kuzey), h yukarı; (0, 0) cephenin sol dibi.
+import { ciplak } from "./bulut-c-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, aralikAc, profil } from "./cimcime-ortak.js";
 import { dik, eskime, testere } from "./surici-orgu.js";
@@ -106,6 +107,6 @@ export function hasYunusBey(S) {
     const cicek = (a0, a1, L2) => { const w = a1 - a0, m = hat([a0, 1.66], [a1, 1.66]); kutu("hybDuz", m, w / 2, 0.72, w, 0.24, 0, 0.2, R.saksi); kutu("hybDuz", m, w / 2, 0.93, w + 0.05, 0.045, -0.02, 0.23, kar(R.saksi, 1.04)); const k = cep ? 40 : 150; for (let i = 0; i < k; i++) { const u = r() * (w + 0.16) - 0.08, d = -0.05 + r() * 0.32, h = 1.0 + r() * 0.16 * Math.sin(PI * Math.min(1, Math.max(0, (u + 0.08) / (w + 0.16)))) + 0.02, q = 0.024 + r() * 0.016, c = sec(L2); const V = (f, t, s = 1) => m(u + Math.cos(f) * Math.cos(t) * q * s, h + Math.sin(t) * q * s, d + Math.sin(f) * Math.cos(t) * q * s); for (let y = 0; y < 3; y++) for (let z = 0; z < 5; z++) { const t0a = -0.9 + y * 0.8, t1 = t0a + 0.8, f0 = (z / 5) * 2 * PI, f1 = ((z + 1) / 5) * 2 * PI, s = 0.7 + r() * 0.6; Y("Duz").dort(V(f0, t0a, s), V(f0, t1, s), V(f1, t1, s), V(f1, t0a, s), [0, 0, 0.02, 0, 0.02, 0.02, 0, 0.02], kar(c, 0.82 + y * 0.08 + r() * 0.1)); } } for (let i = 0; i < 22; i++) { const u = r() * w, q = m(u, 0.98, 0.2 * r()); Y("Ot").dort(q, m(u + 0.05, 0.95, 0.24), m(u + 0.09, 1.0, 0.28), m(u + 0.03, 1.03, 0.24), [0, 0, 0.1, 0, 0.1, 0.1, 0, 0.1], sec(R.yaprak)); } }; cicek(0.15, 0.98, R.cicek); cicek(1.72, 2.28, R.cicek); cicek(2.4, 2.86, R.camgobegi);
     doseme(Y("Parke"), W, -6.5, 8.8, 0.05, 8.6, 0.0, 4, [1.05, 0.98, 0.88], 4);
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -8 && a < 10 && b > -8 && b < 11; }; aralikAc(S, o, bos); bosalt(S, o, [[-8, 10, -8, 11]]); cephe(); sacak(); yanlarim(); onu(); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -8 && a < 10 && b > -8 && b < 11; }; aralikAc(S, o, bos); bosalt(S, o, [[-8, 10, -8, 11]]); cephe(); sacak(); yanlarim(); onu(); ciplak(S, o, "hybDuz", 1.72, 1.2, 0, 6.2, 0.07, [0.12, 0.1, 0.085], r, { kat: 3, ilk: 0.62, yat: 0.5 }); };
   return o;
 }

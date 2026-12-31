@@ -1,6 +1,7 @@
 // BALABAN TEKKESİ (Üsküdar): 2009'da yenilenen üç katlı ahşap yapı; solda geri çekilen kanat, sağda payandalı çıkma, yanında tuğla duvarlı hazire ve duvar çeşmesi.
 // Dayanak: Canercangul'un genel görünüş fotoğrafı ile Ahmet Yurtbakan'ın çeşme fotoğrafı (Commons, CC BY-SA 4.0), OSM'deki bina sınırı (496). Ölçüler genel fotoğraftan çözüldü; çıkmanın eğikliği de oradan geldi.
 // Tahminler: hazirenin öteki duvarları, üç kabrin yeri ve biçimi, çeşmenin duvardaki yeri, yapının arka ve yan yüzleri (düz tahta kaplama bırakıldı).
+import { cevreEkle, yama, serit, komsuRenk } from "./bulut-d-cevre.js";
 import { rasgele, tuval } from "./dokular.js";
 import { yum, eskit } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
@@ -110,5 +111,8 @@ export function balabanTekkesi(S) {
     for (let i = 0; i < (cep ? 80 : 260); i++) { const p = [-13 + r() * 18, -4 + r() * 10], [a, b] = ab(...p); if (b < HD(0)[1] + (a - F) * U[1] / U[0] + 0.6 || a > 19) continue; ot(Y("Ot"), [...p, S.h(...p)], 0.07 + r() * 0.1, r, YAPRAK, 4); }
   }
   o.yap = () => { yapi(); krem(); hazire(); };
+  // Yağmurda koyulaşan parke meydan, sarı kılavuz şerit ve sağ arkadaki turuncu lokanta cephesi
+  komsuRenk(S, (b) => { const [a, c] = ab(...b.m); return a > 10 && a < 40 && c > -14 && c < 30 ? "#e2915f" : a >= 40 && a < 75 && c > -20 && c < 45 ? "#dfe2e2" : null; });
+  cevreEkle(S, o, () => { const z = (x, y) => S.h(x, y) + 0.03; yama(S, "dcParke", [P(-15, -14), P(12, -14), P(12, -1.4), P(-15, -1.4)], z, "#8d8f92"); serit(S, P(-11, -9.8), P(12, -4.2), z, 0.45, "#c39a3c"); });
   return o;
 }

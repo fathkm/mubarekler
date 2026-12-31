@@ -30,8 +30,8 @@ export function sokulluMehmed(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, ALAN[0] - a, a - 12), Math.max(0, -15 - b, b - 12)); return g - 0.03 + (h - g + 0.03) * yum(0, 12, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (uz8(a, b) < A + 0.4) return false; if (a > -25 && a < -5.5 && b > -2.7 && b < 16.5) return false; if (a > -70.6 && a < -25.3 && b > -11.2 && b < 18.5) return false; return undefined; },
     dolu: [sek(A + 0.06).map((p) => K(...p)), dk(-13.6, -5.9, DW, DW + 0.5), dk(-24.6, -11.9, DW, 16), dk(-70.3, -25.6, -10.9, 18.2)], sil: (b) => { const [a, c] = ab(...b.m); return (a > -24 && a < 6 && c > -4 && c < 15) || (a > -62 && a < -24 && c > -8 && c < 22) || (a > -8 && a < 4 && c < -14 && c > -40); /* karşıdaki yapının haritadaki sınırı fotoğrafın çekildiği yeri örtüyor */ },
-    alan: [["kaldirimZ", [[-26, -40], [14, -40], [14, -14], [-26, -14]].map((q) => K(...q))], ["kaldirimZ", [[-25, -14], [7, -14], [12, -10], [12, 9], [5.2, 9], [6.3, 0], [6, -2], [-25, -2]].map((q) => K(...q))], ["cim", [[-11.9, -1.5], [-5.9, -1.5], [-6.3, 2.6], [-2.6, 6.3], [-2.6, 8.4], [-11.9, 8.4]].map((q) => K(...q))]],
-    agac: [["cinar", ...K(13.5, 1.5), 0.95], ["cinar", ...K(12.5, 9), 0.9]], bakis: { u: [0, 1], e: 0.1, d: 20 }, yuru: [...K(10.5, -13), ...K(10, 5)]
+    alan: [["tasZ", [[-26, -40], [14, -40], [14, -14], [-26, -14]].map((q) => K(...q))], ["tasZ", [[-25, -14], [7, -14], [12, -10], [12, 9], [5.2, 9], [6.3, 0], [6, -2], [-25, -2]].map((q) => K(...q))], ["cim", [[-11.9, -1.5], [-5.9, -1.5], [-6.3, 2.6], [-2.6, 6.3], [-2.6, 8.4], [-11.9, 8.4]].map((q) => K(...q))]],
+    agac: [["cinar", ...K(12.2, -2.5), 1.45], ["cinar", ...K(12.5, 5.5), 1.3], ["cinar", ...K(16, -8.5), 1.35]], bakis: { u: [0, 1], e: 0.1, d: 20 }, yuru: [...K(10.5, -13), ...K(10, 5)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 0.2 : 0.1, l = Math.hypot(1, s), n = K(s / l, -1 / l); Object.assign(o.bakis, { u: [n[0] - C[0], n[1] - C[1]], e: dik ? 0.13 : 0.1, d: dik ? 34 : 24.5 }); }; o.bakisSec();
   o.ziyaret = () => [

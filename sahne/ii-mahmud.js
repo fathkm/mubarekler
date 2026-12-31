@@ -9,11 +9,12 @@ import { imIc, imCanli, sandikta } from "./ii-mahmud-ic.js";
 import { N, AP, IA, W0, KUR, ZR, ZS, PW, PY, PH, KOL, P, ab, cok, kose, halka, kemerli, baslik } from "./ii-mahmud-ortak.js";
 import { igneliAgac } from "./bulut-a-ortak.js";
 import { imCevre, SEBIL_DOLU } from "./ii-mahmud-cevre.js";
+import { komsuYapi } from "./bulut-a-cevre.js";
 
 const C = [0, 0], v = P(0, 1), BM = renk("#e0daca");
 
 export function iiMahmud(S) {
-  const D = cokgenP(C, AP / Math.cos(Math.PI / 8), N, W0 + Math.PI / N), G = S.ham(0, 0) + 0.45, kol = kose(KOL), T = renk("#d5cfc0"), KU = renk("#a9aaa6");
+  const D = cokgenP(C, AP / Math.cos(Math.PI / 8), N, W0 + Math.PI / N), G = S.ham(0, 0) + 0.45, kol = kose(KOL), T = renk("#cdcac1"), KU = renk("#a9aaa6");
   const serbest = (x, y) => {
     const [a, b] = ab(x, y), q = cok(a, b); if (Math.abs(b) < 0.8 && a > IA - 0.4 && a < 10.4) return true; if (a >= 10.1 && a < 25.3 && b > -2.35 && b < 3.35) return true; if (a >= 25.2 && a < 26.6 && Math.abs(b - 0.5) < 0.6) return true;
     if (q < IA - 0.45) return !sandikta(a, b, 0.25); if (q < AP + 1.7) return a > 0 && q > AP + 0.5 ? undefined : false; if (a > 9 && a < 26.4 && b > -13.9 && b < 14.5 && (Math.abs(b - 0.5) < 4 || (a > 14.9 && a < 22.9))) return false; return undefined;
@@ -22,9 +23,9 @@ export function iiMahmud(S) {
     merkez: C, yari: 17, on: P(1, 0), serbest, icKat: G + KUR, tepe: 21.6, duz: [60, 80], icMerkez: C, dolu: [ofset(D, 0.6), kol, ...SEBIL_DOLU(P)], eskiMezar: true, P, ab, T: P, G, cok,
     // Avlu düz; Divanyolu avludan alçak, doğuya doğru biraz daha iner
     yer: (x, y, h) => { const [a, b] = ab(x, y), yum = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }, cad = G + ZS - 0.45 * yum((-b - 8) / 30), tb = cok(a, b) < 11.6 ? 1 : 0, av = b > 10 && a < 12 ? 0 : 1, n = av && !tb ? yum((-3.55 - a) / 0.9) : 1, k = cad * n + (G + ZR) * (1 - n), d = Math.max(-a - 14, a - 32, b - 16, -b - 58, 0); return h + (k - h) * (1 - yum(d / 14)); },
-    sil: (b) => { const [a, c] = ab(...b.m); return a > -9 && a < 31 && c > -58 && c < 15; },
+    sil: (b) => { const [a, c] = ab(...b.m); return a > -9 && a < 31 && c > -58 && c < 15 || (a > -4 && a < 16 && c > 14 && c < 40); },
     alan: [["toprak", kose([[-3.6, -56.8], [-3.6, -9], [10, -9], [10, 14], [31, 14], [31, -56.8]])], ["tasZ", kose([[-3.6, -21.9], [-3.6, -19], [28, -20.2], [28, -22.2]])], ["tasZ", kose([[26.4, -22.2], [26.4, 6], [29.6, 6], [29.6, -22.2]])], ["tasZ", kose([[28, -20], [30, -20], [30, -56], [28, -56]])], ["kaldirimZ", kose([[-17.5, 18], [-3.6, 18], [-3.6, -58], [-17.5, -58]])], ["kaldirimZ", kose([[-10, 10], [12, 10], [12, 15.6], [-10, 15.6]])]],
-    agac: [["servi", ...P(24.4, 8), 0.6], ["servi", ...P(20.6, -23.4), 0.28], ["servi", ...P(3, -23.6), 0.3], ["cinar", ...P(24.6, -15.4), 0.36], ["cinar", ...P(20.5, -51), 1.05], ["cinar", ...P(12, -52), 1], ["cinar", ...P(-1.5, -46.5), 0.75], ["servi", ...P(27.6, -39), 0.8]],
+    agac: [["servi", ...P(24.4, 8), 0.6], ["servi", ...P(20.6, -23.4), 0.28], ["servi", ...P(3, -23.6), 0.3], ["cinar", ...P(24.6, -15.4), 0.36], ["cinar", ...P(20.5, -51), 1.05], ["cinar", ...P(12, -52), 1], ["cinar", ...P(-1.5, -46.5), 0.75], ["servi", ...P(27.6, -39), 0.8], ["cinar", ...P(-6.6, -27.5), 0.42]],
     vakit: "sabah", yayDar: [-8, 3], bakis: { u: [P(-1, -0.6)[0], P(-1, -0.6)[1]], e: 0.12, d: 35 }, yuru: [...P(28.4, -6), ...P(27.6, 0.3)], engeller: [], icMalzeme: imMalzeme, icCanli: (K, sahne) => imCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), G + h];
@@ -42,7 +43,7 @@ export function iiMahmud(S) {
   const incelt = () => { if (!S.cep) return; const t = Object.getPrototypeOf(S).torna; S.torna = (ad, m, k, n, ...q) => t.call(S, ad, m, k, n > 40 ? Math.round(n * 0.65) : n > 9 ? Math.max(8, Math.round(n * 0.6)) : n, ...q); }; // telefonda yuvarlak parçalar daha az dilimle kurulur
   o.yap = () => { incelt(); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return !(a > -12 && a < 31 && b > -58 && b < 16); }); dis(); ust(); kanat(); for (const [a, b, H, R] of [[7.8, -16.4, 9.2, 2.3], [15.6, -16.2, 10.6, 1.9]]) igneliAgac(S, "im", P(a, b), G + ZR, { H, R, alt: 0.12, n: 2600, boy: 0.85, r: S.r.bind(S), L: ["#2c4a2a", "#365a30", "#24402a", "#40663a"].map(renk), kabuk: renk("#5b4a3d") });
     if (S.serpistir) { const es = S.serpistir; S.serpistir = function (x) { const d = es.call(this, x); if (d.lamba) d.lamba = d.lamba.filter((q) => { const [a, b] = ab(q[0], q[1]); return !(a < -9 && a > -42 && b < 14 && b > -34); }); return d; }; } // açılış bakışının önünde sokak lambası kalmaz
-    imCevre(S, o); imIc(S, o); for (const q of [[3, -22.6], [14, -18.6], [25.9, -23.4]]) feneri(S, P(...q)); delete S.torna; };
+    imCevre(S, o); imIc(S, o); komsuYapi(S, (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), d = [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; return Object.assign((u, h, e = 0) => [...P(p[0] + d[0] * u + d[1] * e, p[1] + d[1] * u - d[0] * e), G + ZR + h], { l }); }, [[-1.5, 36], [-1.5, 18.5], [12, 18.5], [12, 36]], 13.2, { c: renk("#c9bd9b"), kat: [1.2, 5.4, 9.6], pen: [1.15, 1.9], ara: 2.9, kemer: 1, silme: [4.4, 8.6], cer: renk("#ddd4bb"), h0: -1.6 }); /* solda, caddenin köşesindeki okul binası: fotoğrafta kenarı görünür, gerisi yaklaşık */ for (const q of [[3, -22.6], [14, -18.6], [25.9, -23.4]]) feneri(S, P(...q)); delete S.torna; };
 
   const M = "imMermer", DZ = "imDuz";
   function dis() { const F0 = 2 * AP * Math.tan(Math.PI / 8);

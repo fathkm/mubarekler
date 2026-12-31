@@ -14,7 +14,7 @@ import { renk } from "./yapi.js";
 import { aMalzeme, parke, agacEkle } from "./bulut-a-ortak.js";
 import { levhaTas, G_, kabukT, govdeCiz } from "./bulut-a-hazire.js";
 
-const R = { tas: renk("#bcb8b2"), tasK: renk("#a19c95"), yan: renk("#98928a"), harc: renk("#8f877b"), demir: renk("#6fa093"), dose: T_(["#8f8d8a", "#9b9996", "#868481", "#a3a09c"]), mermer: T_(["#d3cbc2", "#c3b8ae", "#dcd6ce"]), pembe: renk("#b98d79"), demirK: renk("#4c6b62"), toprak: renk("#7d6250"), govde: renk("#8d7b6b"), yap: T_(["#5c7a2c", "#7d9434", "#94a03a", "#4a6826"]), kuru: T_(["#8a6a45", "#a07c4e", "#6d4f35"]) };
+const R = { tas: renk("#d2cfca"), tasK: renk("#b5b1ab"), yan: renk("#98928a"), harc: renk("#8f877b"), demir: renk("#6fa093"), dose: T_(["#8f8d8a", "#9b9996", "#868481", "#a3a09c"]), mermer: T_(["#d3cbc2", "#c3b8ae", "#dcd6ce"]), pembe: renk("#b98d79"), demirK: renk("#4c6b62"), toprak: renk("#7d6250"), govde: renk("#8d7b6b"), yap: T_(["#5c7a2c", "#7d9434", "#94a03a", "#4a6826"]), kuru: T_(["#8a6a45", "#a07c4e", "#6d4f35"]) };
 const C0 = [7.9 * 0.669 - 5 * 0.743, -7.9 * 0.743 - 5 * 0.669], SOL = -3.95, SAG = 2.95, DER = 9, KAL = 0.55, H0 = 2.62;
 
 // Cephe taşı: iri blok derzleri, yağmur karası, sıva yamaları; 7 x 2,62 m
@@ -82,7 +82,7 @@ export function izmirliAli(S) {
     const gv = govdeCiz(S, "izKabuk", V, R.govde); gv([[0.75, -6.6, 0.1, 0.15], [0.7, -6.6, 1.2, 0.12], [0.95, -6.5, 2.4, 0.1], [0.8, -6.5, 3.6, 0.07]]); gv([[0.85, -6.5, 2.1, 0.07], [0.0, -6.3, 3.2, 0.05], [-0.4, -6.2, 4.0, 0.03]]); gv([[0.9, -6.5, 2.3, 0.07], [1.6, -6.7, 3.4, 0.05], [1.9, -6.8, 4.2, 0.03]]); gv([[0.8, -6.5, 3.4, 0.08], [0.6, -6.5, 5.2, 0.05], [0.8, -6.5, 6.6, 0.03]]); for (const [a, b, h, q, H] of [[0.7, -6.5, 3.6, 1.5, 2.2], [-0.4, -6.2, 4.4, 1.15, 1.8], [1.7, -6.7, 4.5, 1.2, 1.9], [0.6, -6.6, 5.5, 1.35, 1.9], [0.9, -6.4, 6.6, 0.9, 1.3]]) G(a, b, h, q, H, 1500, R.yap, 0.12);
   }
   function cevre() { T.Y("Beton").duz(pol([[A0, B1], [A1, B1], [A1, 0], [A0, 0]]), null, g + 0.002, R.harc, 1); parke(T, "Beton", V, [A0, A1, 0.06, B1], 0.3, 1.5, R.dose, { z: () => 0.012, der: 0.006 }); for (const [a0, a1, b0, b1] of [[A0, SOL, B0, 0], [SAG, A1, B0, 0], [SOL, SAG, B0, -DER]]) { T.Y("Beton").duz(pol([[a0, b1], [a1, b1], [a1, b0], [a0, b0]]), null, g + 0.002, R.harc, 1); parke(T, "Beton", V, [a0, a1, b0, b1], 0.6, 0.4, R.dose, { z: () => 0.012, der: 0.006 }); }
-    agacEkle(S, [["servi", ...P(-5.0, -11.8), 1.0, "servi"]]); { const gv = govdeCiz(S, "izKabuk", V, R.govde); gv([[-2.6, -10.6, -0.1, 0.2], [-2.6, -10.6, 2.5, 0.16], [-2.6, -10.8, 8.4, 0.05]]); for (const [h, q, H] of [[2.2, 2.0, 2.6], [4.0, 2.2, 2.8], [6.0, 1.9, 2.6], [7.8, 1.3, 2.2]]) G(-2.6, -10.8, h, q, H, 3200, T_(["#8a8a34", "#6f7a2e", "#a39a40", "#5a6a2a"]), 0.075); } }
+    agacEkle(S, [["servi", ...P(-5.0, -11.8), 1.25, "servi"], ["servi", ...P(-6.6, -12.6), 1.1, "servi"]]); { const gv = govdeCiz(S, "izKabuk", V, R.govde); gv([[-2.6, -10.6, -0.1, 0.2], [-2.6, -10.6, 2.5, 0.16], [-2.6, -10.8, 8.4, 0.05]]); for (const [h, q, H] of [[2.2, 2.0, 2.6], [4.0, 2.4, 2.8], [5.4, 2.5, 2.8], [6.6, 2.0, 2.6], [7.8, 1.3, 2.2]]) G(-2.6, -10.8, h, q, H, 3200, T_(["#b08a34", "#8f842e", "#c49a3e", "#77702a"]), 0.075); } }
   o.yap = () => { const icinde = (x, y) => { const [a, b] = ab(x, y); return a > A0 && a < A1 && b > B0 && b < B1; }; aralikAc(S, o, icinde); duvarSil(S, icinde); bosalt(S, o, [[A0, A1, B0, B1]]); govde(); cevre(); };
   return o;
 }

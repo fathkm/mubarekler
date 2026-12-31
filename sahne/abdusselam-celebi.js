@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki serbest fotoğraf. Ölçüler fotoğrafın kamera çözümünden; yer ve yön haritadaki yapıdan. Fotoğraftaki cami köşesi haritadakiyle yarım metre içinde çakıştı; kayıttaki nokta 50 metre kadar güneydedir.
 // Tahminler: arka yüzler ve sağ yan (görünenin eşi sayıldı), caminin görünmeyen bölümleri, içi. Alınlıktaki kitabe okunamadığı için yerinde yalın dal bezemesi var.
 // Yerel eksen: a girişe bakanın sağına (doğu), b dışarı (güney), h yukarı; (0, 0) giriş yüzünün ortası.
+import { cevreEkle, komsuRenk, dokuntu } from "./bulut-d-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, profil, aralikAc } from "./cimcime-ortak.js";
@@ -10,7 +11,7 @@ import { sivF, sivN } from "./ahmed-gazi-becin-ortak.js";
 import { eksen, sahneO, bosalt, takimla, cimen } from "./sahabe-ortak.js";
 import { D4, dalSerit } from "./vezir-ortak.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
-import { tuval } from "./dokular.js";
+import { rasgele as rasgeleD, tuval } from "./dokular.js";
 import { renk } from "./yapi.js";
 import { ters, kemerYuz, siraOr, sirala, topuzlu, eMalzeme, levhaM, doseme, izSer, izT, saydam, asinmaT, parkeT, yerM } from "./bulut-e-ortak.js";
 
@@ -108,12 +109,15 @@ export function abdusselamCelebi(S) {
   }
   /* ---------- Zemin: asfalt yol, bordür, kilit taşlı kaldırım ---------- */
   function zemin() {
-    const n = 46, b0 = -15, b1 = 9, m = 16, yol = -0.32; doseme(Y("Asfalt"), W, -13.5, 13, -15, 13, (a, b) => yol - 0.02 * yum(6, 13, b), 4, [0.36, 0.35, 0.345], 6);
+    const n = 46, b0 = -15, b1 = 9, m = 16, yol = -0.32; doseme(Y("Asfalt"), W, -13.5, 13, -15, 13, (a, b) => yol - 0.02 * yum(6, 13, b), 4, [0.2, 0.2, 0.205], 6);
     for (let j = 0; j < n; j++) { const p = b0 + ((b1 - b0) * j) / n, q = b0 + ((b1 - b0) * (j + 1)) / n, A = (b, i) => ken(b) + ((12.5 - ken(b)) * i) / m; for (let i = 0; i < m; i++) { const L = [[A(p, i), p], [A(q, i), q], [A(q, i + 1), q], [A(p, i + 1), p]], ad = L[0][0] < -2.3 && p < 1.3 ? "Duz" : "Kilit"; Y(ad).dort(...L.map(([a, b]) => W(a, b, zem(a, b))), L.flatMap(([a, b]) => [a / 4, b / 4]), ad === "Duz" ? R.beton : [1, 1, 1]); } }
     // Bordür taşları
     for (let i = 1; i < KEN.length; i++) { const [p, a0] = KEN[i - 1], [q, a1] = KEN[i], M = hat([a0, p], [a1, q]), l = M.l, k = Math.max(1, Math.round(l / 0.8)); for (let z = 0; z < k; z++) { const f = (z + 0.5) / k, ust = zem(a0 + (a1 - a0) * f + 0.1, p + (q - p) * f) + 0.02; kutu("ascDuz", M, f * l, yol - 0.12, l / k - 0.015, ust - yol + 0.12, -0.2, 0.02, kar(sec(R.bordur), 0.92 + r() * 0.12)); } }
     cimen(S, "ascOt", W, 90, (z) => { const b = -8 + z() * 9.5, a = ken(b) + 0.1 + z() * 0.5; return [a, b, zem(a, b)]; }, r, R.ot, [0.04, 0.12]);
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -15 && a < 14 && b > -17 && b < 14; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 14, -17, 14], [-32, -3, -34, -7]]); on(); yan(); govde(); cami(); zemin(); };
+  // Sağ arkadaki turuncu cepheli apartmanlar ve yola dökülmüş kuru yapraklar
+  komsuRenk(S, (b) => { const [a, c] = ab(...b.m); return a > 6 && a < 48 && c < -8 && c > -60 ? "#e0714a" : null; });
+  cevreEkle(S, o, () => dokuntu(S, 420, (q) => { const b = -6 + q() * 17; return P(ken(Math.max(-14, Math.min(8.9, b))) - 9 * q() ** 1.6, b); }, () => g - 0.32, ["#b48a4a", "#8f6a38", "#c9a868", "#7a5a34"], rasgeleD(1530), 0.055));
   return o;
 }

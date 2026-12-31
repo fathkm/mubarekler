@@ -104,7 +104,7 @@ export function mamaHatun(S) {
   const o = {
     merkez: C, yari: 11.6, on: N, serbest, yer, G, Q, ab, get icKat() { return G + (kat ?? 0); }, tepe: 9.3, icMerkez: C, dolu: [cokgenP(C, 10.6, 40)], yama: { m: [C[0] + 0.13, C[1] + 0.09], y: 14 }, T: (x, y) => [C[0] + x, C[1] + y],
     sil: (b) => /Mamahatun Türbesi/i.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 14, alan: [["cim", [[-50, 12], [-30, -14], [-13, -46], [40, -33], [60, -12], [58, 50], [-8, 48], [-36, 52]]], ["tasZ", ccw([Q(-1.3, 12), Q(1.3, 12), Q(3.4, 27), Q(0.8, 27)])], ["toprak", cokgenP(C, 10.4, 40)]],
-    agac: [["cinar", ...Q(-19, 6), 0.5], ["cinar", ...Q(17, -9), 0.75], ["cinar", ...Q(21, -2), 0.85], ["cinar", ...Q(-15, -20), 0.6]], vakit: "ogle", bakis: { u: [N[0] * 0.9 - T[0] * 0.44, N[1] * 0.9 - T[1] * 0.44], e: 0.3, d: 26 }, yuru: [...Q(1.4, 20), ...Q(0, 6)], engeller: [], icMalzeme: mhMalzeme, icCanli: (K, sahne) => mhCanli(ok, S, K, sahne)
+    agac: [["cinar", ...Q(-19, 6), 0.5], ["cinar", ...Q(17, -9), 0.75], ["cinar", ...Q(21, -2), 0.85], ["cinar", ...Q(-15, -20), 0.6]], vakit: "ogle", bakis: { u: [N[0] * 0.9 - T[0] * 0.44, N[1] * 0.9 - T[1] * 0.44], e: 0.6, d: 23 }, yuru: [...Q(1.4, 20), ...Q(0, 6)], engeller: [], icMalzeme: mhMalzeme, icCanli: (K, sahne) => mhCanli(ok, S, K, sahne)
   };
   o.ziyaret = () => [
     { yol: [V(-9, 21, 4), V(-3.5, 17, 2.9)], bak: V(0, 8, 4), ad: "Mama Hatun Türbesi", yazi: "Saltuklu melikesi Mama Hatun için 12. yüzyılın sonu ile 13. yüzyılın başında yapıldı. Kümbeti çepeçevre saran duvarıyla Anadolu'da benzeri az görülen bir türbedir." },

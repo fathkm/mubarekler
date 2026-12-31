@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki altı fotoğraf (Sadrettin, 10.09.2023; CC BY-SA 4.0). Üç dış kareden kamera ve cephe ölçüleri birlikte çözüldü.
 // Yön: fotoğraf saatindeki güneş açısından; cephe kuzeybatıya bakar. Yer: caminin OSM çizimi ve fotoğraf konumları; kayıt noktası türbenin cephesindedir.
 // Yerel düzlem: u cephe boyunca sağa (güneybatı), y içeri (güneydoğu); F(u, h, d) dışa d.
+import { cevreEkle, lambaDirek } from "./bulut-d-cevre.js";
 import { kemerN, yum } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { tasDuvar, duzM, ag } from "./uc-kumbetler-orgu.js";
@@ -21,7 +22,7 @@ export function ramazanEfendi(S) {
   const uy = (x, y) => { const X = x - O[0], Y = y - O[1]; return [X * t[0] + Y * t[1], -(X * n[0] + Y * n[1])]; }, OP = genis(IP, 0.48), kutuP = (a, b, c, d) => [P(a, c), P(b, c), P(b, d), P(a, d)], icte = (u, y, Q = IP) => { let i = false; for (let k = 0, j = Q.length - 1; k < Q.length; j = k++) { const [a, b] = Q[k], [c, d] = Q[j]; if (b > y !== d > y && u < ((c - a) * (y - b)) / (d - b) + a) i = !i; } return i; };
   const o = {
     merkez: P(4.2, 3.5), yari: 8, on: n, T: P, tepe: 6.6, vakit: "ogle", insanOto: 0, dolu: [OP.map(([u, y]) => P(u, y)).reverse(), kutuP(CM.u0, CM.u1, CM.y0, CM.y1)], engeller: [], alan: [["kaldirimZ", kutuP(-9, 27, -13, 0)], ["kaldirimZ", kutuP(8, 27, 0, 3.4)]], yama: { m: P(6, 3), y: 26 }, icMerkez: P(5, 3.5), icMalzeme: reMalzeme,
-    agac: [["cam", ...P(-5.2, 4.2), 1.1], ["cam", ...P(13.6, -4.6), 1.35], ["cinar", ...P(-8.2, 1.8), 0.6], ["servi", ...P(-4.6, 11.5), 1.1], ["servi", ...P(1.5, 14), 1.0], ["cam", ...P(6.5, 17.5), 0.9], ["cinar", ...P(20.5, -10.5), 0.7]],
+    agac: [["cam", ...P(-5.2, 4.2), 1.1], ["cam", ...P(13.6, -4.6), 1.75], ["cinar", ...P(-8.2, 1.8), 0.6], ["servi", ...P(-4.6, 11.5), 1.1], ["servi", ...P(1.5, 14), 1.0], ["cam", ...P(6.5, 17.5), 0.9], ["cinar", ...P(20.5, -10.5), 0.7], ["cam", ...P(11.5, 12), 1.3]],
     yayDar: [-15, 3], bakis: { u: (() => { const a = P(-4.4, -8.6), b = P(4.2, 3.5), l = Math.hypot(a[0] - b[0], a[1] - b[1]); return [(a[0] - b[0]) / l, (a[1] - b[1]) / l]; })(), e: 0.13, d: 15 }, yuru: [...P(-1.2, -7.5), ...P(1.6, -2.4)],
     sil: (b) => { const [u, y] = uy(...b.m); return u > -8 && u < 26 && y > -13 && y < 21; },
     yer(x, y, h) { const [u, w] = uy(x, y), e = Math.hypot(Math.max(0, -10 - u, u - 27), Math.max(0, -13 - w, w - 20)), k = yum(0, 9, e); let z = g - 0.04; if (u < 0.2 && w > 0.4) z += 0.95 * yum(0.4, 0.55, w) * yum(-12, -10, u); if (icte(u, w, OP)) z = g - 0.3; return z * (1 - k) + h * k; }
@@ -46,7 +47,10 @@ export function ramazanEfendi(S) {
   // Kenar haritası: iç yüzden (d içeri) ve dış yüzden (d dışa)
   o.KEN = (i) => { const A = IP[i], B = IP[(i + 1) % 8], l = L(i), e = [(B[0] - A[0]) / l, (B[1] - A[1]) / l], q = [e[1], -e[0]]; return { l, D: (u, h, d = 0) => W(A[0] + e[0] * u + q[0] * (0.48 + d), A[1] + e[1] * u + q[1] * (0.48 + d), h), I: (u, h, d = 0) => W(A[0] + e[0] * (l - u) - q[0] * d, A[1] + e[1] * (l - u) - q[1] * d, h) }; };
   o.icCanli = (K, sahne) => reCanli(o, S, K, sahne);
-  o.yap = () => { cep = !!S.cep; T = takim(S, "id", { r, L: TAS, dz: DERZ }); ({ Y, sec, pano, yanlar, kutu } = T); ayikla(S, o, (x, y) => { const [u, w] = uy(x, y); return u > -11 && u < 27 && w > -13 && w < 21; }); govde(); kapi(); pencere(); cati(); hazire(); cami(); avlu(); reIc(S, o, T, r); }; return o;
+  o.yap = () => { cep = !!S.cep; T = takim(S, "id", { r, L: TAS, dz: DERZ }); ({ Y, sec, pano, yanlar, kutu } = T); ayikla(S, o, (x, y) => { const [u, w] = uy(x, y); return u > -11 && u < 27 && w > -13 && w < 21; }); govde(); kapi(); pencere(); cati(); hazire(); cami(); avlu(); reIc(S, o, T, r); };
+  // Avlunun sağındaki ince aydınlatma direği
+  cevreEkle(S, o, () => lambaDirek(S, P(16.6, -2.6), g + 0.02, 6.4, n, { c: "#4a5053", kol: 0.7, q: 0.05 }));
+  return o;
 
   /* ---- Gövde: sıvalı duvarlar ---- */
   function sekil(q) { const a = q.x - q.w / 2, b = q.x + q.w / 2; return q.H ? [[a, q.a], [b, q.a], [b, q.y], ...kemerN(q.w / 2, q.H, q.y, 18, q.x).reverse().slice(1, -1), [a, q.y]] : [[a, q.a], [b, q.a], [b, q.y], [a, q.y]]; }
@@ -115,7 +119,7 @@ export function ramazanEfendi(S) {
   /* ---- Avlu ---- */
   function avlu() {
     // traverten levhalar: şaşırtmalı sıra
-    const K = ["#cfc0a8", "#c6b69d", "#d8cab4", "#bfae95", "#d2c4ad"].map(renk), e = cep ? 0.9 : 0.45, b = cep ? 1.6 : 0.9; for (let y = -12.6; y < 3.3; y += e) { let u = -9 - r() * b; while (u < 26) { const w = b * (0.8 + r() * 0.4), a = Math.max(-9, u), z = Math.min(26, u + w); u += w; if (z - a < 0.05) continue; if (y > -0.45 && (a < 10 || y > 2.95)) continue; const c = kar(sec(K), 0.93 + r() * 0.12), q = 0.004; Y("Duz").dort(W(a + q, y + e - q, 0.014), W(a + q, y + q, 0.014), W(z - q, y + q, 0.014), W(z - q, y + e - q, 0.014), [a / 4, y / 4, a / 4, y / 4 + 0.1, z / 4, y / 4 + 0.1, z / 4, y / 4], c); } }
+    const K = ["#a8a39a", "#9d988f", "#b3aea4", "#96918a", "#aaa59b"].map(renk), e = cep ? 0.9 : 0.45, b = cep ? 1.6 : 0.9; for (let y = -12.6; y < 3.3; y += e) { let u = -9 - r() * b; while (u < 26) { const w = b * (0.8 + r() * 0.4), a = Math.max(-9, u), z = Math.min(26, u + w); u += w; if (z - a < 0.05) continue; if (y > -0.45 && (a < 10 || y > 2.95)) continue; const c = kar(sec(K), 0.93 + r() * 0.12), q = 0.004; Y("Duz").dort(W(a + q, y + e - q, 0.014), W(a + q, y + q, 0.014), W(z - q, y + q, 0.014), W(z - q, y + e - q, 0.014), [a / 4, y / 4, a / 4, y / 4 + 0.1, z / 4, y / 4 + 0.1, z / 4, y / 4], c); } }
     pano("idDuz", (u, h, d = 0) => W(u, h, d), [[-9, -12.6], [26, -12.6], [26, 3.34], [-9, 3.34]], 0.004, renk("#9a8d79"));
     // ağaç çanağı
     { const M = (u, h, d = 0) => W(13.6 + u, -4.6 - d, h); for (const [x, d, w, l] of [[0, 1, 4, 0.18], [0, -1, 4, 0.18]]) kutu("idMermer", M, x, 0, w, 0.32, d - l / 2, d + l / 2, MER); for (const x of [-1.91, 1.91]) kutu("idMermer", M, x, 0, 0.18, 0.32, -0.92, 0.92, kar(MER, 0.95)); pano("idToprak", (u, h, d = 0) => W(13.6 + u, -4.6 + h, d), [[-1.85, -0.92], [1.85, -0.92], [1.85, 0.92], [-1.85, 0.92]], 0.24, renk("#8a765e")); for (const x of [-1.2, 0.9, 1.4]) yesil(S, P(13.6 + x, -4.6 + (r() - 0.5)), g + 0.22, 0.4, 0.4, 160, r); }

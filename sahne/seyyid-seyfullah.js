@@ -2,6 +2,7 @@
 // Dayanak: vlyalcin'in Commons'taki iki fotoğrafı (güneydoğu ve güneybatıdan), OpenStreetMap sokakları. Duvar boyları, pencere aralıkları ve yükseklikler iki fotoğrafın perspektifinden hesaplandı.
 // Tahminler: içerideki taşların düzeni ve pîrin kabrinin görünüşü (içeriden fotoğraf yok), kuzeyde kapanan duvar, çardağın dört yüzünün aynı oluşu. Sokak kapısı fotoğrafta görünmediği için çizilmedi; yalnız yanındaki yüksek beyaz ayak var.
 // Eksenler: G güney yüzü, E doğu yüzü (Seyfullah Efendi Sokağı), K kuzeybatı yüzü; u her yüzde sokaktan bakanın soldan sağına.
+import { cevreEkle, yama, levha as levhaD } from "./bulut-d-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -26,7 +27,7 @@ export function seyyidSeyfullah(S) {
     yer: (x, y, h) => { const d = uz(x, y), z = g - 0.02 + egim(x, y); return z + (h - z) * yum(6, 18, d); },
     serbest: (x, y) => (uz(x, y) < 0.9 ? false : undefined),
     dolu: [ccw(HAZ)], sil: (b) => uz(...b.m) < 4 || (b.p || []).some((q) => icinde(HAZ, q[0], q[1])) || (b.p || []).some((q, i, L) => { const k = L[(i + 1) % L.length]; for (let j = 0; j <= 10; j++) { const f = j / 10, X = q[0] + (k[0] - q[0]) * f, Y = q[1] + (k[1] - q[1]) * f; if (Y < -20 && Y > -22.5 && X > -14 && X < 6) return true; } return false; }),
-    alan: [["cim", ccw(HAZ)]], agac: [["servi", 0.1, -5.6, 1.35], ["servi", 0.9, -4.6, 1.25], ["servi", 3.4, 6.4, 1.3], ["servi", -7.6, -6.2, 1.1], ["servi", -9.3, -3.2, 0.9], ["cinar", -4.4, -9.8, 1.4], ["cinar", -3.4, -6.4, 1.6], ["cinar", 0.9, 1.6, 1.4], ["cinar", 2.0, -9.2, 0.42], ["cinar", -5.5, 4.5, 1.3]],
+    alan: [["cim", ccw(HAZ)]], agac: [["servi", 0.1, -5.6, 1.75], ["servi", 0.9, -4.6, 1.6], ["servi", 3.4, 6.4, 1.3], ["servi", -7.6, -6.2, 1.1], ["servi", -9.3, -3.2, 0.9], ["cinar", -4.4, -9.8, 1.4], ["cam", -3.4, -6.4, 1.3], ["servi", 0.9, 1.6, 1.9], ["cinar", 2.0, -9.2, 0.42], ["cinar", -5.5, 4.5, 1.3]],
     yayDar: [-6, 13], bakis: { u: u0, e: 0.05, d: 16 }, yuru: [6, -19, 1, -13]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8; Object.assign(o.bakis, { u: u0, e: 0.055, d: dikey ? 20 : 15.5 }); }; o.bakisSec();
@@ -107,5 +108,7 @@ export function seyyidSeyfullah(S) {
     for (let i = 0; i < (cep ? 60 : 300); i++) { const s = (r() * 3) | 0, f = r(), p = [i0[s][0] + (i0[s + 1][0] - i0[s][0]) * f, i0[s][1] + (i0[s + 1][1] - i0[s][1]) * f], q = r() < 0.6 ? 0 : 1, c = q ? [i2[s][0] + (i2[s + 1][0] - i2[s][0]) * f, i2[s][1] + (i2[s + 1][1] - i2[s][1]) * f] : p, l = Math.hypot(i0[s + 1][0] - i0[s][0], i0[s + 1][1] - i0[s][1]), n = [(i0[s + 1][1] - i0[s][1]) / l, -(i0[s + 1][0] - i0[s][0]) / l], e = q ? 0.02 : 0.08; ot(Y("Ot"), [c[0] + n[0] * e, c[1] + n[1] * e, g + zem(...c) + (q ? 0.0 : 0.09)], 0.03 + r() ** 3 * 0.14, r, R.ot, 4); }
   }
   o.yap = () => { const bos = (x, y) => uz(x, y) < 11; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); duvarlar(); cardak(); icerisi(); cevre(); };
+  // Yoldaki düz asfalt; köşede mavi levha (yazısız)
+  cevreEkle(S, o, () => { const z = (x, y) => S.h(x, y) + 0.027, c = "#74757a", M1 = [M0[0] + u0[0] * 5.4, M0[1] + u0[1] * 5.4], t = [-u0[1], u0[0]], at = (a, b) => [M1[0] + t[0] * a + u0[0] * b, M1[1] + t[1] * a + u0[1] * b]; yama(S, "dcAsfalt", [at(-15, -9), at(15, -9), at(13, 11), at(-13, 11)], z, c); const p = at(1.1, -0.35), k = g + egim(...p) + 0.08; S.torna("demir", p, [[0.035, k], [0.035, k + 3]], 9, [0.35, 0.37, 0.38]); levhaD(S, [p[0] + u0[0] * 0.05, p[1] + u0[1] * 0.05], k + 2.45, u0, 0.5, 0.55, "#1c62a8", { cer: "#e8e9e6" }); });
   return o;
 }

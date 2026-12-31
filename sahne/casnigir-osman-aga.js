@@ -18,7 +18,7 @@ import { doku, tuval } from "./dokular.js";
 import { eskit } from "./bursa-ortak.js";
 import { aMalzeme, siraOrgu, iz, agacEkle, yildizKafes, gurCali } from "./bulut-a-ortak.js";
 
-const R = { tas: T_(["#c3b69d", "#b2a58d", "#d0c4ac", "#a39681", "#bcad94"]), kesme: T_(["#c6bba4", "#b9ad97", "#d0c6b0"]), tugla: T_(["#8f5040", "#7c4437", "#9b5e4a", "#6f3d33", "#865646"]), harc: renk("#97786a"), silme: renk("#cfc6b2"), mermer: T_(["#cfcfca", "#c5c6c2", "#d8d7d1"]), kursun: renk("#a9b4bf"), kursunK: renk("#363b44"), demir: renk("#1b2424"), dograma: renk("#8a3a22"), kapi: renk("#7e4321"), kapiK: renk("#7e3f1a"), kafes: renk("#e0d6c4"), beton: T_(["#a9a79c", "#9d9b90", "#b3b1a6"]), moloz: T_(["#857a6c", "#756b5e", "#958a7a", "#6b6257"]), sac: renk("#4f2a24"), toprak: renk("#6b5a48"), ot: T_(["#5f7f38", "#7b9a48", "#4c6b2d"]), yaprak: T_(["#3d5a2b", "#527236", "#2f4822"]), kabuk: renk("#6a564b") };
+const R = { tas: T_(["#b9b0a2", "#a79e91", "#c6beaf", "#989085", "#b1a99b"]), kesme: T_(["#c6bba4", "#b9ad97", "#d0c6b0"]), tugla: T_(["#7b4a45", "#6b3f3d", "#87544c", "#5f3836", "#74504a"]), harc: renk("#8d7770"), silme: renk("#cfc6b2"), mermer: T_(["#cfcfca", "#c5c6c2", "#d8d7d1"]), kursun: renk("#a9b4bf"), kursunK: renk("#363b44"), demir: renk("#1b2424"), dograma: renk("#8a3a22"), kapi: renk("#7e4321"), kapiK: renk("#7e3f1a"), kafes: renk("#e0d6c4"), beton: T_(["#a9a79c", "#9d9b90", "#b3b1a6"]), moloz: T_(["#857a6c", "#756b5e", "#958a7a", "#6b6257"]), sac: renk("#4f2a24"), toprak: renk("#6b5a48"), ot: T_(["#5f7f38", "#7b9a48", "#4c6b2d"]), yaprak: T_(["#3d5a2b", "#527236", "#2f4822"]), kabuk: renk("#40352f") };
 const HY = 3.85, HS = 3.3, HT = 3.64, AP = 3.2, HK = 4.8; // yarı en, örgü üstü, saçak üstü, kasnak yarıçapı ve üst kotu
 // Basık yay: yarı en w, yükselme H (tek merkezli)
 const basF = (w, H, y) => { const q = (w * w + H * H) / (2 * H); return (u) => y + Math.sqrt(Math.max(0, q * q - u * u)) - q + H; }, basN = (w, H, y, n) => { const f = basF(w, H, y); return Array.from({ length: n + 1 }, (_, i) => { const u = -w + (2 * w * i) / n; return [u, f(u)]; }); };
@@ -121,7 +121,7 @@ export function casnigirOsmanAga(S) {
     Y("Beton").duz(pol(APT), null, g + H, R.beton[1], 4); silmeCok(Y("Duz"), pol(APT), g, [[0, H - 0.1, 0.8], [0.35, H - 0.05, 0.8], [0.35, H + 0.15], [0, H + 0.16]], renk("#a9a59c"));
   }
   o.yap = () => {
-    const bos = (x, y) => { const [a, b] = ab(x, y); return a > -7 && a < 8 && b > -5 && b < 15; }; aralikAc(S, o, bos); bosalt(S, o, [[-7, 8, -5, 15]]); agacEkle(S, [["cinar", ...P(6.6, -1.5), 0.62, "ihlamur"]]);
+    const bos = (x, y) => { const [a, b] = ab(x, y); return a > -7 && a < 8 && b > -5 && b < 15; }; aralikAc(S, o, bos); bosalt(S, o, [[-7, 8, -5, 15]]); agacEkle(S, [["cinar", ...P(6.9, 0.6), 0.86, "ihlamur"], ["cinar", ...P(8.4, 5.2), 0.8, "ihlamur"], ["cinar", ...P(-6.4, 0.6), 0.75, "ihlamur"]]);
     for (let i = 0; i < 4; i++) yuz(i); ust(); onBahce(); apartman();
   };
   return o;

@@ -3,6 +3,7 @@
 // Fotoğrafta cepheyi ağaçlar örter: görünen taş, tuğla, silme, üst pencere, alt açıklıklar ve merdiven ölçüyle; örtülü kısımlar tahminidir. Kitabe fotoğrafta görünmediği için çizilmedi.
 // Ağaçlar yapı seçilsin diye seyrek tutuldu. Araç çizilmedi. Yol düz çizildi (gerçekte sağa doğru hafif iner).
 // Yerel eksen: (0, 0) soldaki yapının köşesi; a bahçe duvarı boyunca sağa (güneydoğu), b yola (güneybatı).
+import { cevreEkle, yesillik, komsuRenk } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -84,5 +85,8 @@ export function segbanbasi(S) {
   }
   function yol() { for (const [a0, a1, b0, b1, h] of [[-14, UZ + 2, 0.34, 7.1, 0.02]]) Y("Parke").dort(W(a0, b1, h), W(a1, b1, h), W(a1, b0, h), W(a0, b0, h), [a0 / 1.1, b1 / 1.1, a1 / 1.1, b1 / 1.1, a1 / 1.1, b0 / 1.1, a0 / 1.1, b0 / 1.1], R.parke); }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -15 && a < UZ + 1 && b > -14 && b < 7; }; aralikAc(S, o, bos); bosalt(S, o, [[-15, UZ + 1, -14, 7]]); bahceDuvari(); hazire(); mektep(); komsu(); ev(); agaclar(); yol(); };
+  // Hazireyi örten sık çalılık ve sağ arkadaki tuğla rengi cephe
+  komsuRenk(S, (b) => { const [a, c] = ab(...b.m); return a > 6 && a < 45 && c < -8 && c > -60 ? "#cf9a86" : null; });
+  cevreEkle(S, o, (q) => { for (const [a, b, h, R, H] of [[1.3, -1.2, 0.8, 1.1, 1.9], [2.6, -1.5, 1.5, 1.4, 2.3], [3.9, -1.3, 1.0, 1.2, 2.2], [5.2, -1.6, 1.6, 1.5, 2.4], [6.6, -1.4, 1.0, 1.2, 2.0], [2.0, -2.4, 2.6, 1.4, 2.0], [4.4, -2.6, 2.8, 1.6, 2.2]]) yesillik(S, P(a, b), g + h, { R, H, n: 1000, K: ["#44632f", "#557a3a", "#365026"], boy: 0.085 }, q); });
   return o;
 }

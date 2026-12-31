@@ -1,6 +1,7 @@
 // KOCA HÜSREV MEHMED PAŞA TÜRBESİ (Eyüpsultan, Bostan İskelesi; 1839): sokak köşesinde, üçer kemerli penceresi altın yaldızlı şebekeli, kubbeli mermer oda; doğuya doğru lir şebekeli ikinci bölüm ve Âdile Sultan Türbesi, karşısında kütüphane.
 // Dayanak: Commons'taki on iki fotoğraf (R Prazeres 2014-2016, Dosseman 2015-2019; CC BY-SA 4.0). Ölçek köşe karesinden kamera çözülüp OSM cephe boyuyla bulundu. İçinin fotoğrafı olmadığı için içerisi yapılmadı.
 // Yerel eksen: a sokak boyunca doğu, b güney; (0,0) yuvarlatılmış köşe. Yapı sahne dosyasının ekseninde sabittir; kayıt noktası değişse de yerinde kalır.
+import { cevreEkle, yama, lambaDirek, levha as levhaD, yuvarlak, kablo } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { unutulacak } from "./foto.js";
 import { yum } from "./bursa-ortak.js";
@@ -158,5 +159,7 @@ export function kocaHusrev(S) {
     // karşı köşedeki kemerli pencereli hazire duvarı
     const N = (a, h, d = 0) => W(a, 1.6 - d, h), z0 = -34, z1 = -9.5, ns = 11, ad = (z1 - z0) / ns, L = Array.from({ length: ns }, (_, i) => yari(z0 + (i + 0.5) * ad, 1.1, 1.0, 2.5, 12)); pano("hpDuz", N, [[z0, 0], [z1, 0], [z1, 3.9], [z0, 3.9]], 0, renk("#c9c1b0"), undefined, L); for (const [i, q2] of L.entries()) { yanlar("hpDuz", N, [...q2, q2[0]], 0, -0.4, renk("#b0a897")); const x = z0 + (i + 0.5) * ad; T.izgara(N, x - 0.53, x + 0.53, 1.02, 3.04, -0.15, { a: 0.16, b: 0.6, q: 0.012, c: R.demir, ust: (u) => 2.5 + Math.sqrt(Math.max(0, 0.3 - (u - x) ** 2)) }); } S.kutu("hpDuz", P((z0 + z1) / 2, 1.8), ea, g + 3.9, z1 - z0, 0.6, 0.16, renk("#bdb5a5")); pano("hpDuz", (b3, h, d = 0) => W(z1 + d, b3, h), [[1.6, 0], [2.0, 0], [2.0, 3.9], [1.6, 3.9]], 0, renk("#c9c1b0"));
   }
+  // Düz gri levha kaldırım, sağ uçta lamba ile yazısız levhalar, köşeden inen siyah kablo
+  cevreEkle(S, o, () => { const z = () => g + 0.034, c = "#94938f"; yama(S, "dcPlak", dk(-14, 31, -6.1, -0.52), z, c, { uv: 6, aci: Math.atan2(ea[1], ea[0]) }); yama(S, "dcPlak", dk(-9.4, -0.52, -0.52, 24), z, c, { uv: 6, aci: Math.atan2(ea[1], ea[0]) }); const p = P(23, -1.3), n = yon(-0.92, -0.39); lambaDirek(S, p, g + 0.03, 7.4, yon(0, -1), { c: "#6d7274" }); levhaD(S, [p[0] + n[0] * 0.08, p[1] + n[1] * 0.08], g + 3.5, n, 1.3, 0.5, "#223a5e", { cer: "#dfe2e2" }); yuvarlak(S, [p[0] + n[0] * 0.08, p[1] + n[1] * 0.08], g + 2.7, n, 0.3, "girme"); let e = null; for (const [h, k, a] of [[5.7, 0.3, 0], [4.2, 0.32, 0.1], [2.6, 0.35, -0.08], [1.2, 0.37, 0.12], [0.1, 0.5, 0.02]]) { const w = W(-k + a, -k - a, h); if (e) kablo(S, e, w, 0.02, 0.016); e = w; } kablo(S, W(-0.3, -0.3, 5.7), [...p, g + 7.3], 0.7); });
   return o;
 }

@@ -3,6 +3,7 @@
 // Tahminler: duvarın arkasındaki bölüm, sol duvarın fotoğraf dışında kalan ucu, ağaçların yeri. Kabrin fotoğrafı bulunamadığı için içine kabir çizilmedi; ziyaret pencerede biter.
 // Kitabe ve küçük levha harf harf doğrulanamadığından boş kartuş ve boş levha olarak bırakıldı.
 // Yerel eksen: a bakana göre sağa (0 = kapı açıklığının solu), b sokağa, h yukarı (0 = kapı eşiği). Sokak sağa doğru yüzde 13 yükselir.
+import { cevre as cevreEk, komsu, direk } from "./bulut-c-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, profil, aralikAc } from "./cimcime-ortak.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
@@ -27,7 +28,7 @@ export function gulBaba(S) {
   const o = sahneO(S, X, {
     yari: 6.5, tepe: 5, vakit: "ogle", icMalzeme: () => gbMalzeme(cep), icKat: g, merkez: P(3.9, 0), hedefKay: [0, -0.4], bakisAyar: { u: -0.42, e: 0.02, d: 10.4, dik: { s: -0.35, e: 0.03, d: 14 } }, yayDar: [-2, 3], yama: { m: P(3, 0), y: 21 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -7 - a, a - 11.5), Math.max(0, -7.4 - b, b - YOL - 0.4)), t = Math.min(1, d / 11), k = g + zem(a) - (b > K1 ? 0.2 : 0.12); return k + (h - k) * t * t * (3 - 2 * t); },
-    serbest: (x, y) => { const [a, b] = ab(x, y); if (a > UL - 0.3 && a < UR + 0.4 && b < 0.45 && b > -7.6) return false; return cevre(a, b) ? true : undefined; }, dolu: [Q(UL, UR, -7.4, 0)], sil: (q) => { const [a, b] = ab(...q.m); return ic(a, b); },
+    serbest: (x, y) => { const [a, b] = ab(x, y); if (a > UL - 0.3 && a < UR + 0.4 && b < 0.45 && b > -7.6) return false; return cevre(a, b) ? true : undefined; }, dolu: [Q(UL, UR, -7.4, 0)], sil: (q) => { const [a, b] = ab(...q.m); return ic(a, b) || (a > UR - 1 && a < UR + 20 && b < 1 && b > -11); },
     alan: [["toprak", Q(UL, UR, -7.4, -0.3)]], agac: [["cinar", ...P(2.5, -2.4), 0.85], ["cinar", ...P(4.1, -3.3), 0.95], ["servi", ...P(-2.6, -4.6), 0.7]], yuru: [...P(-2, 5), ...P(8, 6)]
   });
   const at = (a, b, h = 1.62) => V(a, b, zem(a) + h);
@@ -86,6 +87,6 @@ export function gulBaba(S) {
     for (const [p, q] of [[[UL, -7.4], [UR, -7.4]], [[UL, -0.3], [UL, -7.4]], [[UR, -7.4], [UR, -0.3]]]) { const N = hat(p, q), l = Math.hypot(q[0] - p[0], q[1] - p[1]); pano("gbSiva", N, D4(0, l, 0.6, 2.6), 0, R.sivaK, uvs); pano("gbSiva", hat(q, p), D4(0, l, -2, 2.6), 0.22, R.sivaK, uvs); kutu("gbSiva", N, l / 2, 2.58, l, 0.07, -0.25, 0.03, R.siva); }
     const K = T_(["#4c6a34", "#5d7b3f", "#3d5829", "#6d8a48"]); for (const [a, b, s] of [[6.6, -3.2, 0.5], [7.9, -2.4, 0.6], [5.0, -5.4, 0.7], [-1.6, -2.2, 0.5], [8.8, -4.6, 0.8], [6.0, -6.4, 0.8]]) cali(S, "gb", P(a, b), g + 0.98, { R: s, H: s * 1.3, n: cep ? 90 : 300, L: K, r, boy: 0.07 }); const ot = Y("Ot"); for (let i = 0; i < (cep ? 300 : 1800); i++) { const a = UL + 0.3 + r() * (UR - UL - 0.6), b = -0.5 - r() * 6.6; if (a > -0.6 && a < 1.7 && b > -3.3) continue; const f = r() * 6.28, w = 0.012 + r() * 0.012, h = 0.07 + r() * 0.13, c = kar(sec(K), 0.8 + r() * 0.4), dx = Math.cos(f) * w, dy = Math.sin(f) * w; ot.dort(V(a - dx, b - dy, 0.97), V(a + dx, b + dy, 0.97), V(a + dx * 0.2, b + dy * 0.2, 0.97 + h), V(a - dx * 0.2, b - dy * 0.2, 0.97 + h), [0, 0, 1, 0, 1, 1, 0, 1], c); }
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 13 && b > -8 && b < YOL + 1.4; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 13, -8, YOL + 1.4]]); yolBosalt(S, bos); kapi(); duvar(); zemin(); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 13 && b > -8 && b < YOL + 1.4; }; aralikAc(S, o, bos); bosalt(S, o, [[-9, 13, -8, YOL + 1.4]]); yolBosalt(S, bos); kapi(); duvar(); zemin(); const z = (a) => zem(a) - 0.1; komsu(S, o, [UR + 0.25, UR + 4.6, -9, -0.25], z(UR), 12.5, { yuz: "siva", renk: renk("#6f7470") }); komsu(S, o, [UR + 4.6, UR + 11, -10, 0.1], z(UR + 4), 12, { yuz: "apartman", renk: renk("#d9ae58"), ku: 1 }); komsu(S, o, [UR + 11, UR + 19, -10, 0.2], z(UR + 8), 14.5, { yuz: "tas", renk: renk("#dcc6a2"), ku: 2 }); direk(S, o, "gbBoya", UR + 1.2, K1 - 0.35, zem(UR + 1.2), 4.6, 0.07, renk("#3a3f42")); };
   return o;
 }

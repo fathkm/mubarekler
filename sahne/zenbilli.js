@@ -2,6 +2,7 @@
 // Dayanak: Canercangul'un Commons'taki fotoğrafı (güneydoğu ve kuzeydoğu yüzler). Mektebin yeri OpenStreetMap'teki kubbe çemberinden, ölçüler fotoğrafın perspektifinden hesaplandı.
 // Tahminler: arka yüzler, avlunun içi (fotoğrafta yalnız pencere aralığından mermer taşlar seçiliyor), kabrin avludaki yeri. Avlunun kapısı fotoğrafta görünmediği için çizilmedi.
 // Yerel eksen: a sokağa bakan yüzde bakanın sağına (kuzeydoğu), b sokağa doğru (güneydoğu); (0, 0) mektebin ortası.
+import { cevreEkle, yama, komsuRenk } from "./bulut-d-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cokgenP } from "./yapi.js";
@@ -25,8 +26,8 @@ export function zenbilliAliEfendi(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -5 - a, a - 13), Math.max(0, -5 - b, b - 9)), z = g - 0.05 + eg(a, b); return z + (h - z) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -5 && a < yanA(b) + 0.35 && b > -5 && b < 5) return false; if (a > -0.2 && a < U1 + 0.3 && b > 0 && b < 5.9) return false; return undefined; },
     dolu: [[P(-A, -A), P(U1 + KAY, -A), P(U1, A), P(-A, A)]], sil: (b) => { const [a, c] = ab(...b.m); return a > -13 && a < 13 && c > -6 && c < 8; },
-    alan: [["asfalt", Q(-6, 11.5, 5.2, 11)], ["tasZ", [P(yanA(-9) + 0.9, -9), P(17.5, -9), P(15, 9), P(yanA(5.2) + 0.9, 5.2), P(10.3, 9)]], ["cim", Q(-6, 10.3, 4.6, 6.6)], ["cim", Q(-5, 10, -12, -4.6)]], agac: [["servi", ...P(7.2, -10.4), 0.8], ["cam", ...P(8.4, -10.6), 0.95], ["cam", ...P(6.0, -12.4), 0.9], ["servi", ...P(6.4, -10.8), 0.85]],
-    yayDar: [-14, 5], bakis: { u: n, e: 0.1, d: 17 }, yuru: [...P(14, 8), ...P(3, 9)]
+    alan: [["asfalt", Q(-6, 11.5, 5.2, 11)], ["tasZ", [P(yanA(-9) + 0.9, -9), P(17.5, -9), P(15, 9), P(yanA(5.2) + 0.9, 5.2), P(10.3, 9)]], ["cim", Q(-6, 10.3, 4.6, 6.6)], ["cim", Q(-5, 10, -12, -4.6)]], agac: [["servi", ...P(7.2, -10.4), 0.8], ["cam", ...P(8.4, -10.6), 1.45], ["cam", ...P(6.0, -12.4), 0.9], ["servi", ...P(6.4, -10.8), 0.85]],
+    yayDar: [-11, 5], bakis: { u: n, e: 0.1, d: 17 }, yuru: [...P(14, 8), ...P(3, 9)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = (110 * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.12, d: dikey ? 26 : 18.5 }); }; o.bakisSec();
   o.ziyaret = () => [
@@ -87,7 +88,7 @@ export function zenbilliAliEfendi(S) {
     { const M = duzM(P(-9.4, 7.85), AZ - 0.12, 0, g), H1 = 3.5; pano("zeBeton", M, D4(-8, 0, -0.3, H1), 0, R.beton); kutu("zeBeton", M, -4, H1, 8.1, 0.08, -0.3, 0.05, kar(R.beton, 0.9)); for (let h = 0.55; h < H1; h += 0.42) pano("zeHarc", M, D4(-8, 0, h, h + 0.02), 0.006, kar(R.beton, 0.62)); kutu("zeBeton", M, 0, -0.3, 0.02, H1 + 0.3, -0.3, 0, R.beton); }
     // Köşeyi dönen koyu bordür
     const yol = [[8.2, 6.6], [9, 6.45], [10.2, 6.1], [10.75, 5.2], [yanA(0) + 0.75, 0], [yanA(-8) + 0.75, -8]]; for (let i = 0; i + 1 < yol.length; i++) { const [p, q] = [yol[i], yol[i + 1]], d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d), m = Math.max(1, Math.round(l / 0.8)); for (let j = 0; j < m; j++) { const f = (j + 0.5) / m, A1 = P(p[0] + d[0] * f, p[1] + d[1] * f), z = [t[0] * d[0] + n[0] * d[1], t[1] * d[0] + n[1] * d[1]]; S.kutu("zeBeton", A1, [z[0] / l, z[1] / l], g - 0.2 + eg(p[0] + d[0] * f, p[1] + d[1] * f), l / m - 0.015, 0.16, 0.32, kar(R.bordur, 0.92 + r() * 0.16), 0.7); } }
-    for (let i = 0; i < (cep ? 70 : 420); i++) { const k = r(), b = k < 0.6 ? 5.86 + r() ** 1.5 * 0.7 : -4 + r() * 8.6, a = k < 0.6 ? -4 + r() * 13.8 : yanA(b) + 0.08 + r() * 0.6; ot(Y("Ot"), V(a, b, eg(a, b) - 0.04), 0.08 + r() ** 2 * 0.32, r, R.ot, 5); }
+    for (let i = 0; i < (cep ? 120 : 900); i++) { const k = r(), b = k < 0.6 ? 5.86 + r() ** 1.5 * 0.7 : -4 + r() * 8.6, a = k < 0.6 ? -4 + r() * 13.8 : yanA(b) + 0.08 + r() * 0.6; ot(Y("Ot"), V(a, b, eg(a, b) - 0.04), 0.08 + r() ** 2 * 0.32, r, R.ot, 5); }
     // Avlu: toprak zemin, pîr kabri ve aile kabirleri (yaklaşık)
     Y("Harc").duz([P(A, -A + 0.6), P(U1 + KAY - 0.9, -A + 0.6), P(U1 - 0.55, A - 0.6), P(A, A - 0.6)], null, g + 0.05, R.toprak, 4);
     const kabir = (a, b, L, H1, H2, w) => { const c = P(a, b), mr = kar(sec(R.mermer), 0.92 + r() * 0.08), K = (u, v, h) => [c[0] + t[0] * v + n[0] * u, c[1] + t[1] * v + n[1] * u, g + 0.05 + h]; for (const [x, y, lx, ly] of [[0, w, L, 0.1], [0, -w, L, 0.1], [L / 2, 0, 0.1, 2 * w], [-L / 2, 0, 0.1, 2 * w]]) S.kutu("zeDuz", K(x, y, 0).slice(0, 2), n, g + 0.02, lx, ly, 0.36, mr, 0.75); Y("Harc").duz([K(-L / 2, -w, 0), K(L / 2, -w, 0), K(L / 2, w, 0), K(-L / 2, w, 0)].map((q) => q.slice(0, 2)), null, g + 0.3, kar(R.toprak, 0.8), 4); for (let i = 0; i < (cep ? 6 : 26); i++) ot(Y("Ot"), K((r() - 0.5) * L * 0.9, (r() - 0.5) * w * 1.6, 0.24), 0.1 + r() * 0.14, r, R.ot, 5); dikTas(S, "zeDuz", K(-L / 2 + 0.05, 0, 0).slice(0, 2), g + 0.3, t, { tip: "kavuk", H: H1, w: 0.13, c: mr, r, cep, eg: 0, ey: 0 }); dikTas(S, "zeDuz", K(L / 2 - 0.05, 0, 0).slice(0, 2), g + 0.3, t, { tip: "yuvarlak", H: H2, w: 0.11, c: mr, r, cep, eg: 0, ey: 0 }); };
@@ -95,5 +96,8 @@ export function zenbilliAliEfendi(S) {
     for (let i = 0; i < (cep ? 20 : 120); i++) ot(Y("Ot"), V(A + 0.1 + r() * 4.3, -3.9 + r() * 7.8, 0.04), 0.08 + r() * 0.2, r, R.ot, 5);
   }
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -18 && a < 20 && b > -6 && b < 13; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); hazire(); mektep(); cevre(); };
+  // Öndeki eski asfalt ve sol arkadaki gül kurusu apartmanlar
+  komsuRenk(S, (b) => { const [a, c] = ab(...b.m); return a < -8 && a > -70 && c < 30 && c > -60 ? "#e3c3b6" : null; });
+  cevreEkle(S, o, () => { const z = (x, y) => S.h(x, y) + 0.03; yama(S, "dcAsfalt", [P(-9, 6.7), P(9.6, 6.7), P(9.6, 13), P(-9, 13)], z, "#626366"); });
   return o;
 }

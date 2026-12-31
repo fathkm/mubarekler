@@ -10,7 +10,7 @@ import { renk } from "./yapi.js";
 
 export const R = {
   mermer: T_(["#a9a9a4", "#9b9c98"]), harc: renk("#77766f"), sahide: T_(["#a3a29b", "#97968f", "#adaca4", "#8e8d87"]), eski: renk("#84806f"), yesil: renk("#1f3b2e"), levha: [renk("#a19f99"), renk("#9b968c")], kapak: renk("#928e83"), taban: T_(["#8e8d86", "#99978f"]), koyu: renk("#24282a"), demir: renk("#2a2420"),
-  kaya: renk("#6f6b5f"), set: renk("#b9b08f"), toprak: renk("#6d6045"), ibre: T_(["#37502f", "#43603a", "#2d4428", "#507044"]), palm: T_(["#4d6a3c", "#5e7d48", "#3f5932"]), genis: T_(["#3b5a30", "#4a6d3a", "#304a28", "#597a44"]), kabuk: renk("#54412f"), dal: T_(["#8d6f5c", "#7b5f4e", "#9b7f69"]), ot: T_(["#42652a", "#4f7630", "#385724", "#5e833a", "#456529"])
+  kaya: renk("#6f6b5f"), set: renk("#b9b08f"), toprak: renk("#6d6045"), ibre: T_(["#37502f", "#43603a", "#2d4428", "#507044"]), palm: T_(["#4d6a3c", "#5e7d48", "#3f5932"]), genis: T_(["#3b5a30", "#4a6d3a", "#304a28", "#597a44"]), kabuk: renk("#3b322b"), dal: T_(["#8d6f5c", "#7b5f4e", "#9b7f69"]), ot: T_(["#42652a", "#4f7630", "#385724", "#5e833a", "#456529"])
 };
 // Dikey damarlı mermer (döşenir): gri-mavi akıntılar
 const damar = () => { const n = 512, [c, x] = tuval(n), r = rasgele(893); x.fillStyle = "#e9e9e7"; x.fillRect(0, 0, n, n); for (let i = 0; i < 90; i++) { const X = r() * n, w = 1 + r() ** 2 * 16, a = 0.05 + r() * 0.16; x.strokeStyle = r() < 0.7 ? `rgba(70,80,92,${a})` : `rgba(255,255,252,${a * 1.6})`; x.lineWidth = w; for (const o of [-n, 0, n]) { x.beginPath(); for (let y = 0; y <= n; y += 16) x.lineTo(X + o + Math.sin((y / n) * 2 * Math.PI + i) * (3 + w * 0.5), y); x.stroke(); } } eskit(c, x, 894, 0.2); return c; };

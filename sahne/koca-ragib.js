@@ -1,6 +1,7 @@
 // KOCA RÂGIB PAŞA (Laleli): türbesinin bulunduğu Ragıp Paşa Kütüphanesi'nin Ordu Caddesi cephesi. Moloz taş ve tuğla sıralı üst kat, tuğla boşaltma kemerli altı parmaklıklı pencere, kirpi saçak, kitabeli mermer taçkapı, altta sonradan açılmış dükkânlar.
 // Dayanak: Commons'taki tek serbest fotoğraf (ölçüler ve kamera ondan çözüldü), yapı izi haritadan. Kapıdaki ayet (Beyyine 98/3, "fîhâ kütübün kayyime") fotoğrafta açık okunuyor.
 // Tahminler: açık türbenin, avlunun ve kütüphane yapısının serbest fotoğrafı yok; türbe çizilmedi, arka duvar ve kütüphane gövdesi yaklaşık. Dükkân tabelaları boş bırakıldı.
+import { cevreEkle, yama, serit } from "./bulut-d-cevre.js";
 import { rasgele, tuval } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { takim } from "./tahir-zuhre-orgu.js";
@@ -88,5 +89,7 @@ export function kocaRagib(S) {
   }
   function sokak() { const z = (u, d) => { const q = Q(u, d); return [...q, yer(...q, S.ham(...q)) + 0.04]; }, n = 28, b = 0.85; for (let i = 0; i < n; i++) for (let j = 0; j < 4; j++) { const a = -12 + i * b, e = 0.02 + j * 0.82, f = e + 0.82; Y("Yol").dort(z(a, f), z(a + b, f), z(a + b, e), z(a, e), [a / 4, f / 4, (a + b) / 4, f / 4, (a + b) / 4, e / 4, a / 4, e / 4], [1, 1, 1]); } for (let i = 0; i < 24; i++) { const p = z(-12 + i, 3.36), q = z(-11 + i, 3.36), l = Math.hypot(q[0] - p[0], q[1] - p[1]); S.kutu("krpTas", [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], [(q[0] - p[0]) / l, (q[1] - p[1]) / l], (p[2] + q[2]) / 2 - 0.3, l - 0.012, 0.18, 0.34, kar(R.m[i % 3], 0.8), 0.8); } }
   o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return Math.abs(u) < 14 && d > -48 && d < 26; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); ustKat(); tonoz(); tackapi(); dukkan(); arka(); sokak(); };
+  // Önündeki cadde: koyu asfalt, kaldırım dibinde beyaz çizgi
+  cevreEkle(S, o, () => { const z = (x, y) => S.h(x, y) + 0.035; yama(S, "dcAsfalt", [Q(-14, 3.5), Q(14, 3.5), Q(14, 27), Q(-14, 27)], z, "#303134"); serit(S, Q(-14, 3.95), Q(14, 3.95), z, 0.12, "#e9e8e2"); });
   return o;
 }

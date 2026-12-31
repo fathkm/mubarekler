@@ -1,6 +1,8 @@
 // OĞLAN ŞEYH İBRÂHİM EFENDİ TÜRBESİ, SEBİLİ VE ÇEŞMESİ (Aksaray, Murad Paşa Camii avlusu): mermer kaplı alçak uzun cephe; solda taşkın köşeli sebil, ortada kemerli kapı ve iki sivri pencere, sağda çift sütunlu çeşme.
 // Dayanak: Commons'taki tek serbest dış fotoğraf (ölçüler ve kamera ondan çözüldü).
 // Tahminler: yapının haritada izi yok; yeri kayıttaki noktadan, doğrultusu yanındaki sokaktan alındı. Sebilin sol ucu, arka ve yan yüzler, dam görünmüyor, sade tutuldu. Kitabeler okunacak kadar net olmadığından yerlerine kıvrık dal kondu.
+import { renk } from "./yapi.js";
+import { cevre as cevreEk, komsu } from "./bulut-c-cevre.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { takim } from "./tahir-zuhre-orgu.js";
@@ -27,7 +29,7 @@ export function oglanSeyh(S) {
   const o = {
     C: O, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0.9, 0.2), yari: 9, on: yonV(AZ - 4), tepe: 6, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, icMalzeme: () => yasli(malz(cep), YAS), yama: { m: Q(0.5, 1), y: 16 }, yayDar: [-8, 8], yer,
     serbest: (x, y) => { const [u, d] = M.ters(x, y); return u > SOL - 0.4 && u < SAG + 0.4 && d > ARKA - 0.4 && d < (u < 0 ? SD + 0.4 : 0.75) ? false : undefined; },
-    dolu: [POL], sil: (b) => { const [u, d] = M.ters(...b.m); return u > SOL - 2 && u < SAG + 2 && d < 9 && d > -5; }, alan: [["kaldirimZ", [Q(SOL - 3, TER + 9), Q(SAG + 4, TER + 9), Q(SAG + 4, ARKA - 1), Q(SOL - 3, ARKA - 1)]]],
+    dolu: [POL], sil: (b) => { const [u, d] = M.ters(...b.m); return u > SOL - 2 && u < SAG + 3 && d < 9 && d > -26; }, alan: [["kaldirimZ", [Q(SOL - 3, TER + 9), Q(SAG + 4, TER + 9), Q(SAG + 4, ARKA - 1), Q(SOL - 3, ARKA - 1)]]],
     agac: [["cinar", ...Q(SOL - 1.2, 3.4), 1.0], ["cinar", ...Q(SAG + 4.2, -0.8), 0.85], ["cinar", ...Q(SAG + 5.4, 4.6), 0.8]], yuru: [...Q(2, 8), ...Q(2, 0)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8; o.bakis = { u: yonV(AZ - 4), e: 0.05, d: dikey ? 35 : 14.8 }; }; o.bakisSec();
@@ -97,6 +99,6 @@ export function oglanSeyh(S) {
     // Sebilin önündeki alçak demir korkuluk
     const D = [[SOL - 0.4, 2.6], [-1.3, 2.6], [-1.3, 1.35]]; for (let i = 1; i < 3; i++) { const [a, b] = [D[i - 1], D[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.round(l / (cep ? 0.26 : 0.13)), p = (t, h) => M(a[0] + (b[0] - a[0]) * t, h, a[1] + (b[1] - a[1]) * t); for (const h of [0.12, 0.98]) cubuk(S, "ogsDemir", p(0, h), p(1, h), 0.018, R.cit, 6); for (let j = 0; j <= m; j++) cubuk(S, "ogsDemir", p(j / m, 0), p(j / m, j % 12 ? 0.98 : 1.06), j % 12 ? 0.008 : 0.022, R.cit, 5); }
   }
-  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -14 && u < 15 && d > -6 && d < 18; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); sebil(); govde(); cesme(); sacak(); cevre(); };
+  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -14 && u < 15 && d > -6 && d < 18; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); sebil(); govde(); cesme(); sacak(); cevre(); const X = { P: (a, b) => Q(a, b), ab: (x, y) => M.ters(x, y), g }; komsu(S, X, [-7, 1.5, -25, -12], 0, 13.6, { yuz: "apartman", renk: renk("#eceae4"), ku: 1 }); komsu(S, X, [1.5, 9.5, -24, -11.5], 0, 11.8, { yuz: "apartman", renk: renk("#c9b79c"), ku: 2 }); cevreEk(S, X, { agac: [["cinar", SOL - 4.6, 0.6, 1.25], ["cinar", SOL - 7, 5, 1.1], ["ihlamur", SAG + 7, -5, 1.15]] }); };
   return o;
 }

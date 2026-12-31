@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki üç cephe fotoğrafı (ikisi Ali Osman Dilekoğlu'nun), OpenStreetMap cami sınırı ve minare noktası, KÜRE Ansiklopedi'deki tarif (türbe 13,5 x 5,5 m, uzun yüzde üç, kısa yüzde bir pencere).
 // Tahminler: uzun yüzdeki üçüncü pencerenin yeri, arka yüzler, tevhidhânenin çatısı, girintideki camlı bölümün ardı, mezar taşlarının arka sıraları. İçinin serbest fotoğrafı bulunamadığı için içi yapılmadı.
 // Yerel eksen: b kısa yüzden geçide (batı-kuzeybatı), a geçitten bakanın sağına (güney); (0, 0) türbenin geçit ile hazire arasındaki köşesi.
+import { ciplak } from "./bulut-c-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -26,7 +27,7 @@ export function mehmedNasuhi(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, SOL - 0.5 - a, a - 21), Math.max(0, ARKA - b, b - 10)); return g - 0.04 + (h - g + 0.04) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > SOL - 0.6 && a < 19 && b > ARKA && b < 0.6) return false; if (Math.hypot(a - MN[0], b - MN[1]) < 1.7) return false; if (a > 8 && a < 17 && b < 1.9 && b > 0) return false; return undefined; },
     dolu: [Q(0, 18, -B, 0), Q(SOL, 0, ARKA, 0)], sil: (b) => /nasuhi/i.test(b.ad || "") || (([a, c]) => (a > -18 && a < 17 && c > -17 && c < 5) || (a >= 17 && a < 27 && c > -7 && c < 9))(ab(...b.m)),
-    alan: [["tasZ", Q(-22, 20, 0, 9)]], agac: [["servi", ...P(-7.2, -8.6), 1.05], ["servi", ...P(-4.3, -11.5), 1.0], ["servi", ...P(-5.6, -12.4), 1.1], ["cinar", ...P(-7.4, -4.9), 1.3]],
+    alan: [["tasZ", Q(-22, 20, 0, 9)]], agac: [["servi", ...P(-8.6, -7.4), 1.3], ["servi", ...P(-4.3, -10.5), 1.35], ["servi", ...P(-5.6, -11.6), 1.45], ["servi", ...P(-10.4, -9), 1.4]],
     yayDar: [-3, 4], bakis: { u: n, e: 0.06, d: 15 }, yuru: [...P(-5, 6), ...P(3, 3)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ + ((dikey ? 50 : 50) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.06, d: dikey ? 21 : 18.5 }); }; o.bakisSec();
@@ -130,6 +131,6 @@ export function mehmedNasuhi(S) {
     // Köşedeki saksı ve ince gül fidanı
     { const p = P(-0.35, 0.62), z = g; S.torna("nsBeton", p, [[0.42, z], [0.42, z + 0.42], [0.34, z + 0.42], [0.34, z + 0.36], [0.01, z + 0.36]], 14, R.mermer); for (let i = 0; i < 9; i++) { const f = r() * 6.28, e = 0.15 + r() * 0.35, q = [p[0] + Math.cos(f) * e, p[1] + Math.sin(f) * e, z + 1.0 + r() * 0.75]; cubuk(S, "nsBoya", [p[0], p[1], z + 0.36], [p[0] + Math.cos(f) * e * 0.4, p[1] + Math.sin(f) * e * 0.4, z + 0.8], 0.011, [0.16, 0.13, 0.08], 4); cubuk(S, "nsBoya", [p[0] + Math.cos(f) * e * 0.4, p[1] + Math.sin(f) * e * 0.4, z + 0.8], q, 0.007, [0.2, 0.2, 0.1], 4); for (let j = 0; j < (cep ? 5 : 16); j++) { const u = 0.3 + r() * 0.7, s = 0.03 + r() * 0.02, v = [p[0] + Math.cos(f) * e * u + (r() - 0.5) * 0.16, p[1] + Math.sin(f) * e * u + (r() - 0.5) * 0.16, z + 0.75 + u * (q[2] - z - 0.75) + (r() - 0.5) * 0.1], w = r() * 6.28, d = [Math.cos(w) * s, Math.sin(w) * s], hh = (r() - 0.5) * s; Y("Ot").dort([v[0] - d[0], v[1] - d[1], v[2] - hh], [v[0] + d[1] * 0.6, v[1] - d[0] * 0.6, v[2]], [v[0] + d[0], v[1] + d[1], v[2] + hh], [v[0] - d[1] * 0.6, v[1] + d[0] * 0.6, v[2]], [0, 0, 1, 0, 1, 1, 0, 1], kar(sec(R.ot), 0.6 + r() * 0.5)); } } }
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > SOL - 1 && a < 19 && b > ARKA && b < 13; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); minare(); cami(); sariBina(); set(); hazire(); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > SOL - 1 && a < 19 && b > ARKA && b < 13; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); minare(); cami(); sariBina(); set(); hazire(); const X = { P, ab, g }, kd = [0.11, 0.095, 0.08]; ciplak(S, X, "nsDuz", -7.4, -4.9, 0.6, 9.4, 0.24, kd, r, { dal: 4 }); ciplak(S, X, "nsDuz", -10.6, -3.4, 0.6, 7.6, 0.15, kd, r); };
   return o;
 }

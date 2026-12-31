@@ -2,6 +2,7 @@
 // Dayanak: Canercangul'un Commons'taki 23.12.2023 tarihli iki fotoğrafı (çeşme ve sebil). Cephe ölçüleri iki fotoğrafın birlikte perspektif çözümünden; türbenin planı OpenStreetMap'ten.
 // Tahminler: fotoğrafta görünmeyen eyvanlar ve büyük kubbe, sıvalı bölümün derinliği, karşı köşedeki sarmaşıklı duvarın boyu. Öndeki iki yapraksız kaldırım ağacı bakışı kestiği için çizilmedi. İç mekânın serbest fotoğrafı bulunamadı.
 // Yerel eksen: x doğu, y kuzey. a: caddeden duvara bakana göre sağa, b: duvardan caddeye; (a, b) = (0, 0) küçük kapının önü.
+import { ciplak } from "./bulut-c-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cokgenP } from "./yapi.js";
@@ -111,6 +112,6 @@ export function bayramPasa(S) {
       for (const [u, e] of pen) { pano("bpBoya", F, D4(u - e, u + e, 1.5, 3.1), -0.25, R.kepenk); yanlar("bpDuz", F, [...D4(u - e, u + e, 1.5, 3.1), [u - e, 1.5]], 0, -0.25, R.duvar[1]); lokma(S, "bpBoya", F, u - e, u + e, 1.5, 3.1, -0.05, R.demir, { a: 0.24, q: 0.012, k: 0.02 }); kutu("bpDuz", F, u, 3.1, 2 * e + 0.5, 0.26, -0.1, 0.03, R.duvar[2]); } const nn = [Math.sin(az), Math.cos(az)]; const sark = Array.from({ length: 40 }, () => 0.7 + r() ** 1.4 * 2.7); yaprakla(S, "bpOt", (z) => { const u = -l / 2 + z() * l, s = sark[Math.floor(((u + l / 2) / l) * 39.9)], h = h1 + 0.35 - z() ** 1.2 * s; return [F(u, h, 0.02 + z() * 0.12), nn]; }, Math.round(l * (cep ? 110 : 330)), r, R.sarma, 0.085); kutu("bpDuz", F, 0, h1, l, 0.12, -0.6, 0.05, R.duvar[1]); for (let i = 0; i < l * 30; i++) { const u = -l / 2 + r() * l, q2 = F(u, h1 + 0.1, -r() * 0.6); ot(Y("Ot"), q2, 0.15 + r() * 0.35, r, R.sarma, 5); } }
     Y("Beton").duz(saat([c0, c1, P(-30, -12), c2]), null, g + h1 - 0.1, R.duvar[1], 4);
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -32 && a < 22 && b > -17 && b < 28; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); duvar(); sebil(); turbe(); cadde(); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -32 && a < 22 && b > -17 && b < 28; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); duvar(); sebil(); turbe(); cadde(); const X = { P, ab, g }, kk = [0.13, 0.11, 0.095]; ciplak(S, X, "bpDuz", -4.6, 2.6, 0, 8.6, 0.13, kk, r, { kat: 4 }); ciplak(S, X, "bpDuz", 1.7, 2.9, 0, 9, 0.14, kk, r, { kat: 4 }); };
   return o;
 }

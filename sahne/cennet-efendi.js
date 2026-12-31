@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki üç fotoğraf: Özgür Arda Bayram (CC BY-SA 4.0), M. Pınarcı (CC BY-SA 3.0), Slnsnturk (CC0). Ölçüler üç fotoğrafın birlikte kamera çözümünden; ölçek kapı yüksekliği 2,1 m sayılarak kuruldu (haritadaki iz daha küçüktür).
 // Tahminler: arka ve sağ yüz, dam, komşu binaların ayrıntısı, kapı aralığından görünenin gerisi. İçinin fotoğrafı yalnız kapı aralığındandır; ziyaret kapıda biter. Kitabenin sekiz mısraı güvenle okunamadı; yatakların içinde yalnız fotoğraftan alınan gölge izi vardır (cennet-efendi-iz.js).
 // Yerel eksen: a bakana göre sağa (0 = sol ön köşe), b sokağa doğru, h yukarı (0 = ahşap kaplamanın altı).
+import { cevreEkle, duba, yama } from "./bulut-d-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, profil, aralikAc } from "./cimcime-ortak.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
@@ -110,5 +111,7 @@ export function cennetEfendi(S) {
     const Ko = T_(["#6f9040", "#5c7d33", "#83a352"]); for (const [a, b] of [[-0.3, -0.35], [-0.5, -4.9], [-3.5, -5.2], [-3.55, -1.2]]) cali(S, "cn", P(a, b), g - 0.12, { R: 0.13, H: 0.2, n: cep ? 20 : 60, L: Ko, r, boy: 0.03 }); for (let i = 0; i < (cep ? 40 : 200); i++) { const a = r() * 12.4, b = 0.05 + r() * 0.05, f = r() * 6.28, h = 0.02 + r() * 0.07; Y("Ot").dort(V(a - 0.004, b, -0.17), V(a + 0.004, b, -0.17), V(a + Math.cos(f) * 0.03, b + Math.abs(Math.sin(f)) * 0.04, h - 0.17), V(a + Math.cos(f) * 0.03, b + Math.abs(Math.sin(f)) * 0.04, h - 0.17), [0, 0, 1, 0, 1, 1, 0, 1], ton(sec(Ko), 0.2)); }
   }
   o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-11.5, 14, -15, 6.6]]); yolBosalt(S, bos); govde(); komsu(); };
+  // Sokağın küçük parkesi ve kaldırım kenarındaki turuncu esnek dubalar
+  cevreEkle(S, o, () => { yama(S, "dcParke", Q(-11, 13.5, 1.38, 6.4), () => g - 0.312, "#8c847a", { aci: (AZ * Math.PI) / -180 }); for (const a of [2.6, 5.6, 8.4, 10.6, 12.6]) duba(S, P(a, 1.1), g - 0.17, { H: 0.78, q: 0.04, n: 1, b: "#e9a27c" }); });
   return o;
 }

@@ -1,6 +1,8 @@
 // KASAP İLYAS (Cerrahpaşa, Kasap İlyas Camii haziresi): sokağa bakan mermer dua penceresi, ferforje parmaklığın ardında yeşil tepeli mezar taşı ve mermer lahit kapağı; çevresinde eski mezar taşları.
 // Dayanak: Commons'taki üç serbest fotoğraf (pencere, hazire, mezar taşı); caminin yeri haritadan, pencerenin yönü kayıttan.
 // Tahminler: pencerenin caminin köşesine göre tam yeri, bahçe duvarının uzunluğu, eski taşların tek tek yerleri. Mezar taşındaki eski yazı yakın fotoğraftan çizgi çizgi izlendi; Türkçe levha fotoğrafta açık okunuyor.
+import { renk as renkD } from "./yapi.js";
+import { cevreEkle, yama, levha } from "./bulut-d-cevre.js";
 import { rasgele, tuval, doku } from "./dokular.js";
 import { Mt } from "./bursevi-hayrani-doku.js";
 import { iz as izle } from "./kasap-ilyas-iz.js";
@@ -89,5 +91,7 @@ export function kasapIlyas(S) {
     const z = (u, d) => { const q = Q(u, d); return [...q, yer(...q, S.ham(...q)) + 0.03]; }; for (let i = 0; i < 12; i++) for (let j = 0; j < 3; j++) { const a = -3.4 + i * 0.8, b = a + 0.8, e = 0.02 + j * 0.65, f = e + 0.65; Y("Yol").dort(z(a, f), z(b, f), z(b, e), z(a, e), [a / 4, f / 4, b / 4, f / 4, b / 4, e / 4, a / 4, e / 4], [1, 1, 1]); }
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -7 && u < 8 && d > -6 && d < 11; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); pencere(); parmaklik(); mezar(); duvarlar(); };
+  // Soldaki otopark bariyeri, yazısız yön levhaları ve cadde asfaltı
+  cevreEkle(S, o, () => { const zy = (x, y) => S.h(x, y) + 0.03, at = (u, d) => Q(u, d), n = [Q(0, 1)[0] - Q(0, 0)[0], Q(0, 1)[1] - Q(0, 0)[1]], t = [n[1], -n[0]], p = at(-1.75, 1.35), z = zy(...p); yama(S, "dcAsfalt", [at(-9, 2.1), at(8, 2.1), at(8, 9), at(-9, 9)], zy, "#5e5f63"); yama(S, "dcAsfalt", [at(-12, -9), at(-2.45, -9), at(-2.45, 2.1), at(-12, 2.1)], zy, "#5e5f63"); S.kutu("duz", p, t, z, 0.34, 0.34, 1.02, renkD("#dfa21d"), 1); S.kutu("duz", p, t, z + 1.02, 0.2, 0.2, 0.12, renkD("#e7c33a"), 1); for (let i = 0; i < 8; i++) { const q = at(-2.1 - i * 0.4, 1.6); S.kutu("duz", q, t, z + 0.84, 0.4, 0.05, 0.09, renkD(i % 2 ? "#e9e6df" : "#b8252a"), 1); } const d = at(-2.05, 0.5), zd = zy(...d); S.torna("demir", d, [[0.03, zd], [0.03, zd + 3.3]], 8, renkD("#8f9496")); levha(S, [d[0] + n[0] * 0.05, d[1] + n[1] * 0.05], zd + 2.85, n, 0.9, 0.35, "#a5232a", { cer: "#e4e4e0" }); levha(S, [d[0] + n[0] * 0.05, d[1] + n[1] * 0.05], zd + 2.35, n, 0.9, 0.4, "#c3cacd", { cer: "#eceae4" }); });
   return o;
 }

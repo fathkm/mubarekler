@@ -11,7 +11,7 @@ import { T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 import { agacEkle } from "./bulut-a-ortak.js";
 import { cimen } from "./bulut-a-hazire.js";
-import { haMalzeme } from "./hatice-ana-doku.js";
+import { htcaMalzeme } from "./hatice-ana-doku.js";
 import { arac, u4 } from "./bulut-a-ege.js";
 
 const R = {
@@ -24,7 +24,7 @@ const tav = (a) => HY + (HM - HY) * (1 - Math.abs(a - AM) / (AR - AM)), zz = (a,
 export function haticeAna(S) {
   const X = eksen(S, [0, 0], 150, [OR, 2.7], 0.35), { P, ab, W: V, g, hat, pol } = X, cep = !!S.cep, CC = [0, 2.5], evde = (a, b, k = 0) => a > OL - k && a < OR + k && b > OB - k && b < OF + k, alan = (a, b) => Math.hypot(a, b - 2.5) < G1;
   const o = sahneO(S, X, {
-    merkez: P(...CC), yari: 4, tepe: 3.5, alttan: 1, vakit: "ogle", icKat: g, icMerkez: P(0, 2.5), icMalzeme: () => haMalzeme(S.cep), icCanli: (K, s) => canli(K, s), hedefKay: [0, 0], bakisAyar: { u: 0.5, e: 0.08, d: 8.6, dik: { s: 0.5, e: 0.1, d: 10.4 } }, yayDar: [-3, 3], yama: { m: P(0, 2.5), y: 26 },
+    merkez: P(...CC), yari: 4, tepe: 3.5, alttan: 1, vakit: "ogle", icKat: g, icMerkez: P(0, 2.5), icMalzeme: () => htcaMalzeme(S.cep), icCanli: (K, s) => canli(K, s), hedefKay: [0, 0], bakisAyar: { u: 0.5, e: 0.08, d: 8.6, dik: { s: 0.5, e: 0.1, d: 10.4 } }, yayDar: [-3, 3], yama: { m: P(0, 2.5), y: 26 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(a, b - 2.5), z = g + zz(a, b) - (evde(a, b, -0.1) ? 0.3 : d < G1 ? 0.1 : 0); return z + (h - z) * yum(G1, G1 + 5, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < 0.3 && b > BO - 0.7 && b < OF + 0.5) return true; if (a > AL + 0.3 && a < AR - 0.3 && b > 0.3 && b < BO - 0.3) return b > 2.6; if (evde(a, b, 0.4)) return false; return alan(a, b) ? true : undefined; },
     dolu: [pol([[OL, OF], [OR, OF], [OR, OB], [OL, OB]])], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b - 2.5) < 5; }, alan: [["zemin", Array.from({ length: 28 }, (_, i) => P(G1 * Math.sin((i / 28) * 2 * PI), 2.5 + G1 * Math.cos((i / 28) * 2 * PI)))]], agac: [], yuru: [...P(0, 8.5), ...P(3.5, 9)]
@@ -36,14 +36,14 @@ export function haticeAna(S) {
     { yol: [V(-0.2, 3.5, 1.5), V(0, 3.6, 1.5)], bak: V(-0.1, 1.2, 0.95), ad: "Dua", yazi: "Hatice Ana, Urla’da ziyaret edilen hanım velîlerdendir. Hayatı hakkında güvenilir bir bilgi bulunamadı. Ruhuna bir Fâtiha okunur." }
   ];
   o.insan = () => [];
-  const o2 = {}; takimla(S, "icHa", o2, [R.beyaz], R.beyaz, 62); takimla(S, "ha", o, R.tas, R.beyaz, 61); const { r, T_: T } = o, { Y, sec, pano, yanlar } = T, Q = arac(S, "ha", X, [0, 0], r, T), { kut, cb } = Q, I = o2.T_, J = arac(S, "icHa", X, [0, 0], r, I), BIR = [1, 1, 1];
-  const canli = (K, sahne) => { const at = (a, b, h) => { const q = V(a, b, h); return [q[0], q[2], -q[1]]; }; return canliYap(S, K, sahne, haMalzeme(S.cep), { at, spot: [0.3, 4.6, 2.2], hedef: [0, 1.4, 0.7], guc: 2.8, isik: [["#f2f0ea", [0, 3.6, 2.0], 1.05, 9], ["#ffb81e", [1.4, 1.85, 1.4], 0.9, 2.8], ["#eef2f6", [-0.9, 2.9, 1.6], 0.5, 6]], gun: ["icHaGun"], kam: [0, 3.4, 1.4], icerde: (x, y, h) => { const [a, b] = ab(x, y); return a > AL - 0.2 && a < AR + 0.2 && b > -0.2 && b < OF + 0.35 && h > g - 0.3 && h < g + 3; } }); };
+  const o2 = {}; takimla(S, "icHa", o2, [R.beyaz], R.beyaz, 62); takimla(S, "htca", o, R.tas, R.beyaz, 61); const { r, T_: T } = o, { Y, sec, pano, yanlar } = T, Q = arac(S, "htca", X, [0, 0], r, T), { kut, cb } = Q, I = o2.T_, J = arac(S, "icHa", X, [0, 0], r, I), BIR = [1, 1, 1];
+  const canli = (K, sahne) => { const at = (a, b, h) => { const q = V(a, b, h); return [q[0], q[2], -q[1]]; }; return canliYap(S, K, sahne, htcaMalzeme(S.cep), { at, spot: [0.3, 4.6, 2.2], hedef: [0, 1.4, 0.7], guc: 2.8, isik: [["#f2f0ea", [0, 3.6, 2.0], 1.05, 9], ["#ffb81e", [1.4, 1.85, 1.4], 0.9, 2.8], ["#eef2f6", [-0.9, 2.9, 1.6], 0.5, 6]], gun: ["icHaGun"], kam: [0, 3.4, 1.4], icerde: (x, y, h) => { const [a, b] = ab(x, y); return a > AL - 0.2 && a < AR + 0.2 && b > -0.2 && b < OF + 0.35 && h > g - 0.3 && h < g + 3; } }); };
   const PB = [1.4, 2.26], kemer = (u0, u1, h0, hs, hk, n = 12) => { const c = (u0 + u1) / 2, w = (u1 - u0) / 2, L = [[u0, h0], [u1, h0]]; for (let i = 0; i <= n; i++) { const t = (i / n) * PI; L.push([c + w * Math.cos(t), hs + (hk - hs) * Math.sin(t) ** 0.92]); } return L; };
   const KU = 0.52, HK = 1.98;
   function dis() {
     const f = hat([OL, OF], [OR, OF]), sg = hat([OR, OF], [OR, OB]), ar = hat([OR, OB], [OL, OB]), sl = hat([OL, OB], [OL, OF]), L = f.l, d = D4(-OL - KU, -OL + KU, 0, HK), w = kemer(OF - PB[1], OF - PB[0], 0.82, 1.48, 1.95);
-    pano("haSiva", f, [[0, KZ - 0.3], [L, KZ - 0.3], [L, HY], [L / 2, HM + 0.03], [0, HY]], 0, R.beyaz, undefined, [d]); pano("haSiva", ar, [[0, KZ - 0.3], [L, KZ - 0.3], [L, HY], [L / 2, HM + 0.03], [0, HY]], 0, R.beyaz); pano("haSiva", sg, D4(0, sg.l, KZ - 0.3, HY), 0, R.beyaz, undefined, [w]); pano("haSiva", sl, D4(0, sl.l, KZ - 0.3, HY), 0, R.beyaz);
-    yanlar("haSiva", f, [...d, d[0]].reverse(), 0, -T0, R.beyaz); yanlar("haSiva", sg, [...w, w[0]].reverse(), 0, -0.05, R.beyaz); pano("icHaGun", sg, w, -0.05, BIR);
+    pano("htcaSiva", f, [[0, KZ - 0.3], [L, KZ - 0.3], [L, HY], [L / 2, HM + 0.03], [0, HY]], 0, R.beyaz, undefined, [d]); pano("htcaSiva", ar, [[0, KZ - 0.3], [L, KZ - 0.3], [L, HY], [L / 2, HM + 0.03], [0, HY]], 0, R.beyaz); pano("htcaSiva", sg, D4(0, sg.l, KZ - 0.3, HY), 0, R.beyaz, undefined, [w]); pano("htcaSiva", sl, D4(0, sl.l, KZ - 0.3, HY), 0, R.beyaz);
+    yanlar("htcaSiva", f, [...d, d[0]].reverse(), 0, -T0, R.beyaz); yanlar("htcaSiva", sg, [...w, w[0]].reverse(), 0, -0.05, R.beyaz); pano("icHaGun", sg, w, -0.05, BIR);
     for (const M of [f, sg, ar, sl]) { let k = [[0, M.l]]; if (M === f) k = [[0, d[0][0]], [d[1][0], L]]; for (const [p, q] of k) kut("Tas", M, p, q, KZ - 0.3, 0.1, 0.03, R.tas[1]); }
     kut("Ahsap", f, d[0][0] - 0.07, d[0][0] + 0.03, 0, HK + 0.07, 0.02, R.ahs, -0.1); kut("Ahsap", f, d[1][0] - 0.03, d[1][0] + 0.07, 0, HK + 0.07, 0.02, R.ahs, -0.1); kut("Ahsap", f, d[0][0], d[1][0], HK - 0.03, HK + 0.07, 0.02, R.ahs, -0.1); kut("Tas", f, d[0][0] - 0.2, d[1][0] + 0.2, KZ - 0.2, 0, 0.42, R.tas[0], -T0);
     // Dışa açık duran sade ahşap kanat
@@ -87,7 +87,7 @@ export function haticeAna(S) {
   function cevre() {
     Q.ortu("Harc", -G1, G1, 2.5 - G1, 2.5 + G1, 0.5, (a, b, u) => (!u && (Math.hypot(a, b - 2.5) > G1 || evde(a, b, -0.3)) ? null : [zz(a, b), kar(R.top, 0.92 + 0.1 * Math.sin(a * 1.1 + b * 0.8))]), 2);
     for (let i = 0; i < 8; i++) for (let j = 0; j < 3; j++) { const a = -0.62 + j * 0.42, b = OF + 0.45 + i * 0.6, L = [[a, b], [a + 0.4, b], [a + 0.4, b + 0.58], [a, b + 0.58]]; Y("Tas").dort(...L.map(([x, y]) => V(x, y, zz(x, y) + 0.015)), u4, kar(sec(R.kal), 0.95 + r() * 0.1)); }
-    cimen(S, "haYap", V, cep ? 5000 : 17000, (k) => { const t = k() * 2 * PI, d = Math.sqrt(k()) * G1, a = d * Math.sin(t), b = 2.5 + d * Math.cos(t); return evde(a, b, 0.05) || (Math.abs(a) < 0.75 && b > 4) ? null : [a, b]; }, r, R.ot, [0.05, 0.2], zz);
+    cimen(S, "htcaYap", V, cep ? 5000 : 17000, (k) => { const t = k() * 2 * PI, d = Math.sqrt(k()) * G1, a = d * Math.sin(t), b = 2.5 + d * Math.cos(t); return evde(a, b, 0.05) || (Math.abs(a) < 0.75 && b > 4) ? null : [a, b]; }, r, R.ot, [0.05, 0.2], zz);
     agacEkle(S, [["servi", ...P(-6.4, -1.6), 0.9, "servi"], ["servi", ...P(-7.4, 1.6), 0.8, "servi"], ["cinar", ...P(6.6, -3.2), 1.1, "zeytin"], ["cam", ...P(-3.5, -6.5), 0.85, "karacam"], ["cinar", ...P(3.2, -6.8), 1.05, "zeytin"]]);
   }
   o.yap = () => { const icinde = (x, y) => alan(...ab(x, y)); aralikAc(S, o, icinde); duvarSil(S, icinde); bosalt(S, o, [[-G1, G1, 2.5 - G1, 2.5 + G1]]); dis(); ic(); cevre(); };

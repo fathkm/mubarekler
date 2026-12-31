@@ -2,6 +2,7 @@
 // Dayanak: Ali Osman Dilekoğlu'nun Commons'taki cephe fotoğrafı; bina sınırı OpenStreetMap'ten, ölçüler sınır ile fotoğraftan.
 // Tahminler: sokaktan görünmeyen yüzler, tevhidhânenin fotoğraf dışında kalan kısmı. İçinin fotoğrafı bulunamadığı için içi yapılmadı.
 // Yerel eksen: a cepheye bakanın sağına (kuzeybatı, tevhidhâne yönü), b sokağa (kuzeydoğu); (0, 0) sokak cephesinin ortası.
+import { cevre as cevreEk } from "./bulut-c-cevre.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -24,7 +25,7 @@ export function ummiSinan(S) {
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -9 - a, a - 23), Math.max(0, -21 - b, b - 8)), z = g - 0.16 + EG(a); return z + (h - z) * yum(0, 8, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b < 0.3 && b > -21 && a > -12 && a < 23.5) return false; if (a > 4 && a < 23.5 && b < 0.3 && b > -21) return false; return undefined; },
     dolu: [ccw(Q(-A, A, -D, 0)), ccw(Q(A, 22.7, -12.6, TB)), ccw(Q(12.8, 23.2, -20.7, -12.6))], sil: (b) => { const [a, c] = ab(...b.m); return a > -5 && a < 24 && c > -21 && c < 2; },
-    alan: [["tasZ", ccw(Q(-11, 23, 1, 9))], ["cim", ccw(Q(-13, -A, -14, 0))]], agac: [["servi", ...P(-0.4, -15.2), 1.25], ["servi", ...P(1.7, -16), 1.35], ["cinar", ...P(-9.2, -5.5), 0.75]],
+    alan: [["tasZ", ccw(Q(-11, 23, 1, 9))], ["cim", ccw(Q(-13, -A, -14, 0))]], agac: [["servi", ...P(-0.4, -13.6), 1.65], ["servi", ...P(1.7, -14.4), 1.75]],
     yayDar: [-3, 0], bakis: { u: n, e: 0.08, d: 14 }, yuru: [...P(-5, 5), ...P(3, 4)]
   };
   o.bakisSec = () => { const dikey = globalThis.innerWidth < globalThis.innerHeight * 0.8, f = AZ + ((dikey ? 4 : 8) * PI) / 180; Object.assign(o.bakis, { u: [Math.sin(f), Math.cos(f)], e: 0.08, d: dikey ? 21 : 14 }); }; o.bakisSec();
@@ -81,6 +82,6 @@ export function ummiSinan(S) {
     for (const a of [-1.55, 0.89]) { const p = P(a, a < 0 ? 4.5 : 4.05), z = g - 0.13 + EG(a); S.torna("umBoya", p, [[0.05, z], [0.05, z + 0.68], [0.002, z + 0.685]], 14, R.pas); for (const h1 of [0.44, 0.57]) S.torna("umBoya", p, [[0.052, z + h1], [0.052, z + h1 + 0.07]], 14, R.sari); }
     for (let i = 0; i < (cep ? 50 : 260); i++) { const k = r(), a = k < 0.5 ? -12 + r() * 8 : -8 + r() * 14, b = k < 0.5 ? 0.02 + r() * 0.2 : 1.17 + r() ** 2 * 0.3; ot(Y("Ot"), W(a, b, (k < 0.5 ? 0 : -0.13) + EG(a)), 0.06 + r() ** 2 * 0.26, r, R.ot, 5); }
   }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -8.5 && a < 24 && b > -13 && b < 17; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); tevhidhane(); cevre(); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -8.5 && a < 24 && b > -13 && b < 17; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); tevhidhane(); cevre(); cevreEk(S, { P, ab, g }, { agac: [["mese", -10.4, -4.2, 1.15], ["mese", -13.4, -7.5, 1.3], ["mese", -8.2, -13.5, 1.35]] }); };
   return o;
 }

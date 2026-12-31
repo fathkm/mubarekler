@@ -9,7 +9,7 @@ import { Mt, Ic, T_ } from "./bursevi-hayrani-doku.js";
 import { renk } from "./yapi.js";
 
 export const R = {
-  siva: renk("#f5b07a"), mermer: T_(["#d3d0c9", "#c9c6bf", "#dcd9d2"]), traverten: T_(["#cbc3b4", "#c1b9aa", "#d4ccbe", "#b9b1a3"]), tas: T_(["#a89f8f", "#9b9283", "#b4ab9b", "#8e8577"]), derz: renk("#7d7568"), harc: renk("#b8b0a2"),
+  siva: renk("#e9b48a"), mermer: T_(["#d3d0c9", "#c9c6bf", "#dcd9d2"]), traverten: T_(["#cbc3b4", "#c1b9aa", "#d4ccbe", "#b9b1a3"]), tas: T_(["#a89f8f", "#9b9283", "#b4ab9b", "#8e8577"]), derz: renk("#7d7568"), harc: renk("#b8b0a2"),
   ahsap: renk("#985426"), ahsapK: renk("#75401f"), sacak: renk("#80482a"), kiremit: ["#a5533f", "#974835", "#b1614b", "#8b4131", "#ba6c54"].map((c) => renk(c)), oluk: renk("#5f6564"), demir: renk("#2b2622"), yesil: renk("#34502f"), kure: renk("#efede8"), sari: renk("#c9a13a"),
   parke: ["#8f8078", "#84766f", "#9b8b82"], ot: T_(["#5f7a38", "#74893f", "#4d662f"]), koyu: renk("#33302d"),
   ic: renk("#f3f1e2"), tavan: renk("#f3eee1"), pervaz: renk("#8c4d2a"), hali: renk("#dccbbb"), kadife: renk("#0f4a48"), ortu: renk("#0c5534"), sacakS: renk("#cfb27c"), sarik: renk("#4a4a26"), tepe: renk("#0d3f3c"), yaldiz: [0.74, 0.47, 0.11], pirinc: [0.76, 0.52, 0.16]

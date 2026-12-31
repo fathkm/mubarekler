@@ -16,6 +16,7 @@ import { tuval } from "./dokular.js";
 import { renk } from "./yapi.js";
 import { kiremit } from "./ahmed-gazi-becin-ortak.js";
 import { aMalzeme, iz, parke, gurCali, evPencere, ahsapKapla, agacEkle } from "./bulut-a-ortak.js";
+import { komsuYapi, kutuM, direk } from "./bulut-a-cevre.js";
 
 const R = { yesil: renk("#587567"), yesilA: renk("#678576"), yesilK: renk("#4b6759"), demir: renk("#1f2023"), altin: renk("#b07a35"), toprak: renk("#5d4a36"), kaldirim: T_(["#c4bbad", "#b8afa1", "#cec5b7"]), koyuK: renk("#5f5b57"), bord: T_(["#a59c90", "#968d82", "#b2a99c"]), tugla: T_(["#8a6652", "#7b5a48", "#99745f", "#6f5142"]), mermer: T_(["#e2dbce", "#d6cfc2"]), krem: renk("#f3e3bd"), pembe: renk("#d3b3c6"), beyaz: renk("#efe9df"), ahsap: renk("#cdbb9a"), oluk: renk("#8a9298"), briket: T_(["#a59a8b", "#968b7d", "#b3a899"]), harc: renk("#7d7468"), direk: renk("#a7a49e"), govde: renk("#6b5947"), govdeK: renk("#40342b"), zakkum: T_(["#4a6f3e", "#5a824a", "#3c5f34", "#6a9055"]), cicek: T_(["#d8385f", "#e34f74", "#c72a50", "#ea6d8b"]), yaprak: T_(["#4f7f34", "#60923d", "#3f6b2b", "#719f49"]), ot: T_(["#6a8f3c", "#587d33", "#83a04f"]), kiremit: renk("#a9553c") };
 const HW = 2.615, D = 2.86, HC = 0.63, S0 = 0.11, PW = 0.24, HP = 0.54, C0 = [-9.82, 1.13], KE = (a) => 1.92 - 0.283 * a;
@@ -27,10 +28,10 @@ export function tezverenDedePasabahce(S) {
   // Komşu yapılar (yerel poligonlar): sıvalı ev, pembe ev, ahşap ev, alçak beyaz yapı
   const EV = { krem: [[-0.8, -6.4], [4.9, -8.0], [4.9, -15], [-0.8, -15]], pembe: [[4.9, -8.0], [9.4, -9.2], [9.4, -15.4], [4.9, -15]], ahsap: [[-8.3, -8.6], [-1.6, -8.6], [-1.6, -15], [-8.3, -15]], alcak: [[-15, 3.6], [-9.5, 3.6], [-9.5, -3.7], [-15, -3.7]] };
   const o = sahneO(S, X, {
-    yari: 3, tepe: 3.2, vakit: "ogle", icMalzeme: () => aMalzeme("tz", S.cep, 1453, () => ({ tzLevha: levhaM(levT(), S.cep, { roughness: 0.5 }), tzYaprak: Mt({ roughness: 0.7, side: 2 }) })), icKat: g, hedefKay: P(0.1, -1.2).map((v, i) => v - C0[i]), bakisAyar: { u: 0.75, e: 0.17, d: 7.6, dik: { s: 0.75, e: 0.18, d: 9.5 } }, yayDar: [-8, 5], yama: { m: P(0, -2), y: 13 },
+    yari: 3, tepe: 3.2, vakit: "ogle", icMalzeme: () => aMalzeme("tz", S.cep, 1453, () => ({ tzLevha: levhaM(levT(), S.cep, { roughness: 0.5 }), tzYaprak: Mt({ roughness: 0.7, side: 2 }) })), icKat: g, hedefKay: P(0.1, -1.2).map((v, i) => v - C0[i]), bakisAyar: { u: 0.3, e: 0.07, d: 9.6, dik: { s: 0.4, e: 0.12, d: 13 } }, yayDar: [-8, 5], yama: { m: P(0, -2), y: 13 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), z = 0.2 * yum(0, 3, -b), d = Math.hypot(Math.max(0, Math.abs(a) - 6), Math.max(0, -8 - b, b - KE(a) - 0.2)); return b > KE(a) ? g - 0.13 + (h - g + 0.13) * yum(0, 5, b - KE(a)) : g - 0.05 + z + (h - g + 0.05 - z) * yum(0, 6, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < HW + 0.35 && b < 0.35 && b > -D - 0.35) return false; if (a > -8.5 && a < 7 && b > -D - 0.9 && b < 9) return true; return undefined; },
-    dolu: Object.values(EV).map((q) => pol(q)), sil: (b) => [[-3.5, -7.8], [-0.1, 0], [5, 7.2]].some(([p, q]) => Math.hypot(b.m[0] - p, b.m[1] - q) < 2), alan: [["kaldirimZ", pol([[-9, KE(-9)], [8, KE(8)], [8, -8], [-9, -8]])]], agac: [], yuru: [...P(4, 6.5), ...P(3.6, 2.5)]
+    dolu: Object.values(EV).map((q) => pol(q)), sil: (b) => ((q) => q[0] > -18 && q[0] < 1 && q[1] > 7 && q[1] < 23)(ab(...b.m)) || [[-3.5, -7.8], [-0.1, 0], [5, 7.2]].some(([p, q]) => Math.hypot(b.m[0] - p, b.m[1] - q) < 2), alan: [["kaldirimZ", pol([[-9, KE(-9)], [8, KE(8)], [8, -8], [-9, -8]])]], agac: [], yuru: [...P(4, 6.5), ...P(3.6, 2.5)]
   });
   o.ziyaret = () => [
     { yol: [V(5.0, 4.6, 1.7), V(4.2, 3.4, 1.65)], bak: V(0.2, -0.8, 1.1), ad: "Tezveren Dede", yazi: "Bu kabirde yatan kişinin adı, yaşadığı devir ve hayatı bilinmez. Bir söylentiye göre Beykoz’daki türbesiyle bilinen Hz. Yûşâ’nın silah arkadaşıdır. Ötekine göre İstanbul’un fethine katılan erenlerdendir." },
@@ -91,6 +92,8 @@ export function tezverenDedePasabahce(S) {
     { const M = hat([-9.6, -3.9], [-9.6, -8.4]); orgu(Y("Beton"), Y("Harc"), M, { u0: 0, u1: M.l, h0: -0.2, h1: 3.6, boy: [0.2, 0.2], en: [0.38, 0.42], g: 0.012, kose: 0.004, oyn: 0.006, pah: 0.006, kal: [0, 0.004], dip: -0.012, K: R.briket, harc: R.harc, r, ince: false }); kutu(bt, M, M.l / 2, -0.2, M.l, 3.8, -0.25, -0.02, R.briket[1]); }
     agacEkle(S, [["cinar", ...P(-2, -21), 1.5, "ihlamur"], ["cinar", ...P(4, -22), 1.6, "cinar"], ["cinar", ...P(-9, -19), 1.3, "ihlamur"], ["cinar", ...P(-13, -9), 0.9, "ihlamur"]]);
   }
-  o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -15.5 && a < 9.6 && b > -16 && b < KE(a); }); bosalt(S, o, [[-15.5, 9.6, -16, 1.6]]); set(); bitki(); yer(); evler(); };
+  o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -15.5 && a < 9.6 && b > -16 && b < KE(a); }); bosalt(S, o, [[-15.5, 9.6, -16, 1.6]]); set(); bitki(); yer(); evler(); direk(S, V, -3.5, KE(-3.5) - 0.75, { H: 7.4, kol: [[0.25, 0.95]], L: 0.9, q: 0.07, c: renk("#8d9296") });
+    // Caddenin karşısındaki iki katlı dükkânlı evler: beyaz sıva, kahverengi doğrama; altta inik kepenk ve tente (yazısız), arkaları yaklaşık
+    for (const [a0, a1, H, c] of [[-2.2, -8.6, 5.6, "#ece7da"], [-8.7, -15.5, 5.2, "#f1ede2"]]) { const b0 = KE(a0) + 7, b1 = KE(a1) + 7, Q = [[a0, b0], [a1, b1], [a1 + 1.6, b1 + 6.5], [a0 + 1.6, b0 + 6.5]]; komsuYapi(S, hat, Q, H, { c: renk(c), kat: [3.5], pen: [1.25, 1.25], ara: 2.2, cer: renk("#6b4230"), cati: renk("#7d5546"), silme: [2.95] }); const M = hat(Q[0], Q[1]); for (const [x0, x1, k] of [[0.3, 2.9, "#5a332a"], [3.3, 6.2, "#39474a"]]) { kutuM(S, "duz", M, x0, x1, 0, 2.35, 0, 0.05, renk(k)); for (let h = 0.2; h < 2.3; h += cep ? 0.5 : 0.22) kutuM(S, "duz", M, x0, x1, h, h + 0.03, 0.05, 0.075, kar(renk(k), 0.75)); kutuM(S, "duz", M, x0 - 0.1, x1 + 0.1, 2.4, 2.8, 0, 0.12, renk("#d9d4c6")); } } };
   return o;
 }

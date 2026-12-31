@@ -137,7 +137,7 @@ export function turhan(S, odak) {
 
 // Sultan V. Murad bitişikteki Cedid Havatin Türbesi'ndedir: aynı model, kendi yapısına bakan dış tur. İçinin serbest lisanslı fotoğrafı bulunamadığı için içeri girilmez.
 export const HT_ODAK = {
-  "sultan-v-murad": (P, W) => ({ merkez: P(-19.1, 8.55), yari: 8, tepe: 15, yayDar: [-16, 5], bakis: { u: [-0.5, 0.87], e: 0.36, d: 21 }, yuru: [...P(-7, 38), ...P(-6.6, 16)], ziyaret: () => [
+  "sultan-v-murad": (P, W) => ({ merkez: P(-19.1, 8.55), yari: 8, tepe: 15, yayDar: [-16, 5], bakis: { u: [-0.5, 0.87], e: 0.6, d: 20 }, yuru: [...P(-7, 38), ...P(-6.6, 16)], ziyaret: () => [
     { yol: [W(4, 52, 1.7), W(1, 47, 1.7), W(-0.4, 44.6, 1.7)], bak: W(-18.6, 9, 7), ad: "Cedid Havatin Türbesi", yazi: "Sultan V. Murad burada, annesi Şevkefzâ Sultan'ın yanında yatar. Yapı 19. yüzyılda Hatice Turhan Sultan Türbesi'nin yanına eklendi." },
     { yol: [W(28, 34, 1.7), W(28.4, 6, 1.7), W(27, -4.8, 1.7), W(21, -4.8, 1.7), W(17.4, 2, 1.7), W(16.6, 16.6, 1.7), W(2, 16.6, 1.7), W(-1.5, 16.7, 1.7)], bak: W(-15, 12.4, 5), ad: "Kurşun kubbe ve sıvalı duvarlar", yazi: "Büyük kubbeli yapının duvarları açık renk sıvalıdır. Yuvarlak kemerli pencereleri mermer levhalarla çevrili ve demir parmaklıklıdır." },
     { yol: [W(0.5, 16.7, 1.7), W(3.2, 16.8, 1.7)], bak: W(-8, 8, 6.6), ad: "Yan yana üç türbe", yazi: "Solda mermer cepheli Hatice Turhan Sultan Türbesi, arkada kesme taştan Havatin Türbesi vardır. Bilgi levhasına göre üç türbede hanedandan 82 kişi yatar." },

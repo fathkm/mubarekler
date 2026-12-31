@@ -2,6 +2,7 @@
 // Dayanak: Ali Osman Dilekoğlu'nun Commons'taki üç fotoğrafı (CC BY-SA 4.0). Ölçüler iki dış fotoğrafın birlikte kamera çözümünden; ölçek kapı eni 1,10 m sayılarak kuruldu.
 // Tahminler: sağ ve arka yüz, sarmaşığın altı, yapının tam eni, hazirenin sol ucu, komşu beyaz evin görünmeyen yüzleri. İçinin fotoğrafı yok; kapının içi koyu bırakıldı. Kapı numaraları, camdaki kâğıtlar ve duvar boyaları çizilmedi.
 // Yerel eksen: a bakana göre sağa (0 = ön yüzün sol köşesi), b bakana doğru, h yukarı (0 = ön avlu). Solda hazire 0,85 m aşağıdadır.
+import { cevre as cevreEk } from "./bulut-c-cevre.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, profil, aralikAc } from "./cimcime-ortak.js";
 import { orgu } from "./surici-orgu.js";
@@ -28,7 +29,7 @@ export function ishakKaramani(S) {
   const X = eksen(S, C0, AZ, [6, 8], 0.0), { P, ab, W: V, g, hat, Q } = X, cep = !!S.cep, bol = (a, b) => a > -9 && a < 9 && b > -9.5 && b < 8, bz = (b) => GZ + (GZ * -0.45) * Math.max(0, Math.min(1, (b + 0.6) / 1.5));
   const zem = (a, b) => (a < 0.16 && b < 1.12 ? bz(b) : a < 0.16 ? Math.max(bz(b), -0.45) + 0.45 * Math.min(1, (b - 1.12) / 0.5) : b > 0 ? 0 : a < E ? GZ : -0.1);
   const o = sahneO(S, X, {
-    yari: 5.5, tepe: 3.4, vakit: "ogle", icMalzeme: () => ikMalzeme(cep), icKat: g, merkez: P(1.9, -1.0), hedefKay: [0, 0], bakisAyar: { u: 0.02, e: 0.21, d: 8.2, dik: { s: 0.02, e: 0.19, d: 9.6 } }, yayDar: [-4, 3], yama: { m: P(1, -1), y: 24 },
+    yari: 5.5, tepe: 3.4, vakit: "ogle", icMalzeme: () => ikMalzeme(cep), icKat: g, merkez: P(1.9, -1.0), hedefKay: [0, 0], bakisAyar: { u: 0.02, e: 0.1, d: 8.2, dik: { s: 0.02, e: 0.19, d: 9.6 } }, yayDar: [-4, 3], yama: { m: P(1, -1), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -9 - a, a - 9), Math.max(0, b - 8, -9.5 - b)), t = Math.min(1, d / 7), k = GZ - 0.35; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.4 && a < E + 0.4 && b < 0.35 && b > -D - 0.4) return false; if (a < -2.6 && b < -5 && b > -14) return false; return bol(a, b) ? true : undefined; },
     dolu: [[P(0, 0), P(E, 0), P(E, -D), P(0, -D)], [P(-9, -5.3), P(-2.9, -5.3), P(-2.9, -13), P(-9, -13)]], sil: (q) => { const [a, b] = ab(...q.m); return a > -14 && a < 9 && b < 9 && b > -13; },
@@ -108,6 +109,6 @@ export function ishakKaramani(S) {
     const q = [[-9, -5.3], [-2.92, -5.3], [-2.92, -12.6], [-9, -12.6]], HE = 1.95; for (let i = 0; i < 4; i++) { const M = hat(q[i], q[(i + 1) % 4]), pn = i === 0 ? [D4(M.l - 0.99, M.l - 0.64, 0.57, 1.28)] : []; if (i === 0) pn.push(D4(M.l - 3.6, M.l - 2.9, 0.4, 1.35)); pano("ikSiva", M, D4(0, M.l, GZ - 0.3, HE), 0, kar(R.sivaA, 1.02), uvs, pn); for (const p of pn) { yanlar("ikSiva", M, kapa(p), 0, -0.1, kar(R.sivaA, 0.85)); pano("ikCam", M, p, -0.09, [0.8, 0.8, 0.8], uvs); profil(Y("Boya"), M, p, [[-0.045, 0.0, 0.95], [-0.045, 0.02, 1], [0.0, 0.02, 1], [0.03, -0.06, 0.9]], R.sivaA, { kapali: true }); const c = (p[0][0] + p[1][0]) / 2; cz(M, [c, p[0][1]], [c, p[2][1]], 0.012, R.sivaA, -0.07); } iz(T, "ikNem", M, D4(0, M.l, GZ, GZ + 0.6), GZ - 0.1, GZ + 0.7, 0.004, { en: 3.4 }); }
     { const e = 0.4, z0 = HE - 0.08, z1 = HE + 1.25, k = [[-9 - e, -5.3 + e], [-2.92 + e, -5.3 + e], [-2.92 + e, -12.6 - e], [-9 - e, -12.6 - e]], m0 = [-5.96, -8.2], m1 = [-5.96, -9.7], y = Y("Kiremit"), u = (p, t) => [p / 2, t / 2]; const yuz = (A, B, C, F, l, w) => y.dort(V(...A, z0), V(...B, z0), V(...C, z1), V(...F, z1), [...u(0, 0), ...u(l, 0), ...u(l * 0.6, w), ...u(l * 0.4, w)], R.kir[0]); yuz(k[0], k[1], m0, m0, 6.9, 3.4); yuz(k[1], k[2], m1, m0, 8.1, 3.6); yuz(k[2], k[3], m1, m1, 6.9, 3.4); yuz(k[3], k[0], m0, m1, 8.1, 3.6); for (let i = 0; i < 4; i++) { const M = hat(k[i], k[(i + 1) % 4]); kutu("ikAhsap", M, M.l / 2, z0 - 0.05, M.l, 0.07, -0.42, 0, R.ah); for (let v = 0.09; v < M.l; v += 0.19) cubuk(S, "ikKiremit", M(v, z0 + 0.03, 0.03), M(v, z0 + 0.09, -0.16), 0.07, ton(sec(R.kir), 0.08), 7); } }
   }
-  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-9, 9, -12.8, 8]]); yolBosalt(S, bos); onYuz(); yanYuz(); dam(); cit(); mezarlar(); cevre(); bitki(); };
+  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-9, 9, -12.8, 8]]); yolBosalt(S, bos); onYuz(); yanYuz(); dam(); cit(); mezarlar(); cevre(); bitki(); cevreEk(S, o, { agac: [["mese", -5.6, -7.6, 1.45], ["mese", -8.6, -2.6, 1.2]] }); };
   return o;
 }

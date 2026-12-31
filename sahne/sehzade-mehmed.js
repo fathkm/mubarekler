@@ -1,6 +1,7 @@
 // ŞEHZADE MEHMED TÜRBESİ (Şehzade Camii haziresi, Fatih/İstanbul; Mimar Sinan, 1543-1544)
 // Dayanak: türbedeki müze levhasının planı, Commons'taki serbest fotoğraflar (R. Prazeres, Dosseman; CC BY-SA) ve haritadaki hazire sınırı. Yükseklikler fotoğraf oranından kestirildi.
 // Yerel eksen: P(a,b) a kapının baktığı yön (kuzeydoğu, caminin kıble duvarına koşut), b camiye doğru (kuzeybatı).
+import { komsu } from "./bulut-c-cevre.js";
 import { renk, B, ccw, ofset, cokgenP, temel, cepheYap, feneri } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -25,10 +26,10 @@ export function sehzadeMehmed(S) {
   const o = {
     merkez: C, yari: 8.2, on: u, serbest, icKat: G + 0.3, tepe: 17.4, duz: [30, 48], icMerkez: C, dolu: [D, REV, ...CAMI_DOLU(P), ...KOMSU(P)], eskiMezar: true, P, ab, T: P, G, ZR, cok,
     yer: (x, y, b) => { const [a, c] = ab(x, y), d = Math.max(Math.hypot(x - C[0], y - C[1]) * 0.8, Math.abs(c + 4) * 0.7, Math.abs(a)), t = Math.min(1, Math.max(0, (d - 15) / 16)); return b + (G + ZR - b) * (1 - t * t * (3 - 2 * t)); },
-    sil: (b) => /Damat İbrahim Paşa Camii|Şehzadebaşı Camii|Şehzade Mehmed? Camii/.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 24 || Math.hypot(b.m[0] - 49, b.m[1] + 28.4) < 14,
+    sil: (b) => /Damat İbrahim Paşa Camii|Şehzadebaşı Camii|Şehzade Mehmed? Camii/.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 24 || Math.hypot(b.m[0] - 49, b.m[1] + 28.4) < 14 || (([a, c]) => a > -52 && a < -26 && c > -56 && c < -14)(ab(...b.m)),
     alan: [["mezarlik", ccw([[-29.5, 38], [-20, 38], [1.4, 9], [23, 7.8], [24.3, -16], [-12.8, -24], [-18, -8.8], [-23, 8.7]].map((q) => P(...q)))], ["kaldirimZ", ccw([[-35, 42], [-29.6, 41], [-21.8, 8.7], [-16.8, -8.2], [-12, -22.4], [23, -15], [22.2, -5], [27, -5], [28, -19.6], [-15.5, -28.2], [-22, -10], [-27, 8]].map((q) => P(...q)))], ["tasZ", ccw([P(-9.4, -9.6), P(9, -10.5), P(9.4, -3.4), P(23.6, -3), P(23.4, 3.2), P(9.4, 3.6), P(4.4, 8.6), P(-4.6, 9.2), P(-9.6, 4.5)])], ["tasZ", ccw([P(-9.4, 4.4), P(-16, 14), P(-13.8, 15.4), P(-6.6, 7)])], ["cim", ccw([P(-17, 39), P(3, 11), P(24, 10), P(24, 39)])]],
     agac: [["servi", ...P(12.5, -8.5), 1.15], ["servi", ...P(-8, 13.6), 1.1], ["cinar", ...P(-2, -21), 1.05], ["cinar", ...P(-11, -14.5), 0.9], ["servi", ...P(19, -13), 1.3], ["cam", ...P(20.5, 17), 1], ["servi", ...P(-24, 17), 1.2], ["cinar", ...P(8, 27), 1], ["cinar", ...P(-6, 28), 0.85], ["cinar", ...P(10.6, 7.3), 0.34], ["cinar", ...P(16.4, 6.4), 0.3], ["cam", ...P(13.6, 7.0), 0.36]],
-    vakit: "sabah", yayDar: [-20, 3], bakis: { u: P(1, 0.18).map((q, i) => q - P(0, 0)[i]), e: 0.2, d: 27 }, yuru: [...P(15.4, 0.6), ...P(11.4, 0)], engeller: [], icMalzeme: smMalzeme, icCanli: (K, sahne) => smCanli(o, S, K, sahne)
+    vakit: "ogle", yayDar: [-20, 3], bakis: { u: P(1, 0.18).map((q, i) => q - P(0, 0)[i]), e: 0.2, d: 27 }, yuru: [...P(15.4, 0.6), ...P(11.4, 0)], engeller: [], icMalzeme: smMalzeme, icCanli: (K, sahne) => smCanli(o, S, K, sahne)
   };
   const W = (a, b, h) => [...P(a, b), G + h];
   o.ziyaret = () => [
@@ -43,7 +44,7 @@ export function sehzadeMehmed(S) {
   o.insan = () => [[...P(3.3, -1.6), G + 0.3, P(0, -0.4), "dua", "amca", 1], [...P(13.2, 2.1), G + ZR, P(8, 0), "dua", "hanim"], [...P(17, -1.6), G + ZR, P(4, 0), "bagli", "genc"]];
   const T2 = renk("#e6ddcd"), KU = renk("#8f969c"), KZ = ["#8f5f50", "#7f5145", "#9d6a56", "#744a40", "#a5715b"].map(renk), r = rasgele(1543), kz = () => KZ[(r() * 5) | 0];
   const incelt = () => { if (!S.cep) return; const t = Object.getPrototypeOf(S).torna; S.torna = (ad, m, k, n, ...q) => t.call(S, ad, m, k, n > 40 ? Math.round(n * 0.65) : n > 9 ? Math.max(8, Math.round(n * 0.6)) : n, ...q); }; // telefonda yuvarlak parçalar daha az dilimle kurulur
-  o.yap = () => { incelt(); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return cok(a, b) > AP + 3.5 && !(a > 4 && a < 24 && Math.abs(b) < 5); }); dis(); ust(); revak(); smCevre(S, o); smIc(S, o); for (const q of [[13.5, -4.6], [21, 4.6]]) feneri(S, P(...q)); delete S.torna; };
+  o.yap = () => { incelt(); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return cok(a, b) > AP + 3.5 && !(a > 4 && a < 24 && Math.abs(b) < 5); }); dis(); ust(); revak(); smCevre(S, o); smIc(S, o); const X = { P, ab, g: S.ham(...C) }; komsu(S, X, [-46, -30, -52, -20], 0, 17.5, { yuz: "kamu", renk: [0.86, 0.87, 0.88], katYuk: 3.4 }); for (const q of [[13.5, -4.6], [21, 4.6]]) feneri(S, P(...q)); delete S.torna; };
 
   // Dört yanı silmeli çerçeve: [dıştan pay, genişlik, çıkıntı]
   function cerceve(F, x0, x1, y0, y1, L, ad = "smTas", c = T2) { for (const [p, e, z] of L) { const a = x0 + p, b = x1 - p, h0 = y0 + p, h1 = y1 - p; for (const X of [a + e / 2, b - e / 2]) F.kutu(ad, X, h0, z / 2, e, h1 - h0, z, c); for (const Y of [h0, h1 - e]) F.kutu(ad, (a + b) / 2, Y, z / 2, b - a - 2 * e, e, z, c); } }

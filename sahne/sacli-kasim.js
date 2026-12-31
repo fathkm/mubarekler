@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki tek fotoğraf (vlyalcin). Kamera, iki yüzün pencere ve saçak noktalarından çözüldü (kalan hata 14 pikselin altında, 1920 genişlikte); bulunan 83 derecelik köşe açısı haritadaki iki sokağın açısıyla aynı çıktı, yapı ona göre yerleştirildi. Ölçek, göz yüksekliğinin 1,6 m olduğu varsayımına dayanır.
 // Tahminler: görünmeyen iki arka yüz (sade), çatının tepesi, arkadaki avlunun içi. Direk, afiş, karekod ve sokak levhaları çizilmedi. İçinin fotoğrafı yok: içi yapılmadı.
 // Yerel eksen: (0, 0) yapının sokak köşesi; a sol yüze (Hacı Piri) bakanın sağına, b dışarı.
+import { cevreEkle, yama, lambaDirek, bordur } from "./bulut-d-cevre.js";
 import { ayikla } from "./fatma-hanim-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
 import { egik, kiremit, mahya } from "./ahmed-gazi-becin-ortak.js";
@@ -129,5 +130,7 @@ export function sacliKasim(S) {
   }
   void kesit;
   o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -16 && a < 14 && b > -16 && b < 14; }; aralikAc(S, o, bos); bosalt(S, o, [[-16, 14, -16, 14]]); ayikla(S, o, (x, y) => !bos(x, y) || o.agac.some((q) => Math.hypot(q[1] - x, q[2] - y) < 0.3)); sol(); sag(); pah(); arka(); cati(); duvarlar(); yer(); arkaPlan(); };
+  // Temiz asfalt ve köşenin önündeki galvaniz aydınlatma direği
+  cevreEkle(S, o, () => { const z = (x, y) => S.h(x, y) + 0.03, c = "#85868a"; yama(S, "dcAsfalt", X.pol([[1.6, -15], [9, -15], [9, 2.2], [1.6, 2.2]]), z, c); yama(S, "dcAsfalt", X.pol([[-15, 2.2], [9, 2.2], [9, 9], [-15, 9]]), z, c); lambaDirek(S, P(0.55, 0.95), g + 0.05, 8.2, X.n, { c: "#b4b9ba", kol: 1.3, q: 0.06 }); });
   return o;
 }

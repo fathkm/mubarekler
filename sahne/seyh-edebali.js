@@ -44,9 +44,9 @@ export function seyhEdebali(S) {
     { yol: [w(-1.5, 12.4, 1.7), w(1.4, 12.4, 1.7), w(12.6, 12.5, 1.7), w(19, 11.5, 1.7)], bak: w(13.8, 10.3, 1.5), ad: "Avlu ve hayat", yazi: "Orhan Gazi'nin yaptırdığı kabul edilir. Sultan II. Abdülhamid 1889-90'da yapıları onarttı. Ahşap direkli, üstü kapalı geçit hayat diye anılır." },
     { yol: [w(16.5, 12.6, 1.7), w(12.6, 12.5, 1.7), w(8, 12.4, 1.7)], bak: w(1, 12.2, 1.5), ad: "Hayat", yazi: "Taş döşeli hayat kuzeye, vadiye bakar. Sol yandaki geniş pencere mescidin önündeki odaya açılır." },
     { yol: [w(12.6, 12.5, 1.7), w(15.7, 12.7, 1.75), w(14.5, 11.9, 2), w(14.5, 10.2, 2.6), wi(14.5, 8.4, 1.65), wi(13.7, 7.1, 1.65), wi(12.5, 7.6, 1.65)], bak: wi(9.2, 9.2, 1.35), ad: "Mescidin önündeki oda", yazi: "Üç gözlü geniş pencere hayata açılır. Güneyde mescidin kapısı ile iki penceresi, batıda türbenin kapısı vardır." },
-    { yol: [wi(10.4, 7.4, 1.65), wi(8.1, 7.25, 1.62), wi(7.3, 7.35, 1.65)], bak: wi(4.6, 2.3, 1.25), ad: "Türbe", yazi: "Alçak kubbe iki geniş kemerin arasında yükselir. Burada on bir ahşap sanduka vardır. Eteğindeki yazı kuşağında besmele ve âyetler okunur." },
+    { yol: [wi(10.4, 7.4, 1.65), wi(8.6, 6.93, 1.62), wi(7.7, 6.93, 1.62), wi(7.3, 6.93, 1.65)], bak: wi(4.6, 2.3, 1.25), ad: "Türbe", yazi: "Alçak kubbe iki geniş kemerin arasında yükselir. Burada on bir ahşap sanduka vardır. Eteğindeki yazı kuşağında besmele ve âyetler okunur." },
     { yol: [wi(7.35, 6, 1.65), wi(7.2, 4.75, 1.68)], bak: wi(4.6, 1.7, 1.15), ad: "Şeyh Edebâli", yazi: "Siyah kadife örtülü sanduka Şeyh Edebâli'nindir. Osman Gazi'nin kayınpederi ve hocasıdır. Huzurunda sessizce Fâtiha okunur." },
-    { yol: [wi(7.35, 7.2, 1.65), wi(8.3, 7.25, 1.62), wi(10.9, 7.4, 1.65), wi(11, 6.2, 1.62), wi(11, 5.1, 1.6)], bak: wi(11, 1, 1.3), ad: "Mescit", yazi: "Küçük mescidin tavanı ahşaptır. Mihrabın iki yanında alçı petekli, mavi camlı pencereler vardır." },
+    { yol: [wi(7.3, 6.7, 1.65), wi(7.7, 6.93, 1.62), wi(8.6, 6.93, 1.62), wi(10.9, 7.4, 1.65), wi(11, 6.2, 1.62), wi(11, 5.1, 1.6)], bak: wi(11, 1, 1.3), ad: "Mescit", yazi: "Küçük mescidin tavanı ahşaptır. Mihrabın iki yanında alçı petekli, mavi camlı pencereler vardır." },
     { yol: [wi(11, 7.2, 1.65), wi(13.7, 7.1, 1.65), wi(14.5, 8.6, 1.65), w(14.5, 10.4, 2.6), w(14.6, 12.6, 1.8), w(21.8, 12.4, 1.7), w(21.8, 14.7, 1.6), w(18, 14.7, -0.35), wm(18, 16.05, 1.6), wm(18.1, 16.45, 1.68)], bak: wm(19.75, 18.4, 0.3), ad: "Bala Hatun", yazi: "Merdivenle inilen küçük kare türbede Osman Gazi'nin eşi yatar. Şeyh Edebâli'nin kızıdır; Râbia adıyla da geçer. Orhan Gazi'nin annesi Mal Hatun'la karıştırıldığı için burası onun adıyla da anılır." }
   ];
   if (S.t.id !== "mal-hatun") { // Bala Hatun'un türbesine avludan, merdivenden inilir; sonra hayata dönülür
@@ -56,7 +56,7 @@ export function seyhEdebali(S) {
     const tam = o.ziyaret; o.merkez = K(15, 12.5); o.bakis = { u: [-0.1, 1], e: 0.42, d: 30 };
     o.ziyaret = () => { const z = tam(), son = z[z.length - 1]; return [z[1], { ...son, yol: [w(21.6, 11.2, 1.7), ...son.yol.slice(5)] }, { ...z[2], yol: [...son.yol.slice(5).reverse(), ...z[2].yol] }, ...z.slice(3, -1), z[0]]; };
   }
-  o.insan = () => [[...K(18.6, 10.7), g, K(14, 11), "bagli", "genc"], [...K(20, 11.9), g, K(14, 11), "bagli", "hanim"], [...K(7.35, 6), P, K(4.6, 2.2), "dua", "amca", 1], [...K(9.4, 12.7), g, K(9, 20), "bagli", "amca"]];
+  o.insan = () => [[...K(18.6, 10.7), g, K(14, 11), "bagli", "genc"], [...K(20, 11.9), g, K(14, 11), "bagli", "hanim"], [...K(7.4, 8.1), P, K(5.6, 9.45), "dua", "amca", 1], [...K(9.4, 12.7), g, K(9, 20), "bagli", "amca"]];
   o.yap = () => { if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return !(a > -14 && a < 27 && b > -16 && b < 25) && Math.hypot(x - tepe[0], y - tepe[1]) > 14; }); govdeler(); hayat(); cati(); bala(); setler(); kayalar(); sedirler(); cami(); edIc(S, o); };
 
   /* ================= Duvarlar ================= */

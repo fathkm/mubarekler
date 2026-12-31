@@ -25,7 +25,7 @@ export function burgacHatun(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y), q = alti(a, b); if (q < A + 0.3) return Math.abs(a) < 0.35 && b > 0 ? true : false; if (q < PA - 0.2) return true; if (a > 4 && a < X2 + 0.2) { if (Math.abs(b) < 0.45) return true; if (Math.abs(b) < 1.75) return false; } if (q < PA + 0.6) return false; return undefined; },
     dolu: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 7, alan: [["cim", altigen(9.5)], ["tasZ", altigen(PA + 0.5)], ["tasZ", [P(4, -1.75), P(X2, -1.75), P(X2, 1.75), P(4, 1.75)]], ["kaldirimZ", [P(X2 - 0.1, -2.4), P(X2 + 1.6, -2.4), P(X2 + 1.6, 2.4), P(X2 - 0.1, 2.4)]]],
     agac: [["cam", ...P(8.6, 5.4), 1.15], ["cam", ...P(9.6, -6), 1.05], ["cam", ...P(1.5, 9.6), 1.2], ["cam", ...P(-4.8, 8.6), 1], ["cam", ...P(2.4, -9.8), 1.2], ["cam", ...P(-7.6, -5.8), 1.05]],
-    bakis: { u: [0.9998, 0.018], e: 0.25, d: 14 }, hedefKay: [0, 0], yayDar: [0, 3], yuru: [...P(8.4, 0), ...P(4.5, 0.2), ...P(2.3, 3.4), ...P(0, 3.95), ...P(0, 1.6)]
+    bakis: { u: [0.9998, 0.018], e: 0.25, d: 14 }, hedefKay: [0, 0], yayDar: [0, 1], yuru: [...P(8.4, 0), ...P(4.5, 0.2), ...P(2.3, 3.4), ...P(0, 3.95), ...P(0, 1.6)]
   };
   o.bakisSec = () => { Object.assign(o.bakis, globalThis.innerWidth < globalThis.innerHeight * 0.8 ? { e: 0.24, d: 17.5 } : { e: 0.25, d: 14 }); }; o.bakisSec();
   o.ziyaret = () => [

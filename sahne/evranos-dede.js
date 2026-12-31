@@ -2,6 +2,7 @@
 // Dayanak: Karakalem'in Commons'taki iki fotoğrafı (6 Eylül 2026, CC BY-SA 4.0), OSM'deki bina sınırı, kayıttaki anlatım (üstü açık, alçak duvarla çevrili, yan yana üç kabir).
 // Ölçü: iki fotoğraf birlikte çözüldü; kapı 1,95 m alınınca cephe 6,5 m çıkıyor. Haritada 5,1 m'dir; fark sağdaki ve soldaki komşudan alındı.
 // Tahminler: içerideki kabirlerin yeri, yönü ve biçimi (fotoğrafı yok, yalnız sıraları kaynaktan), komşuların yan ve arka yüzleri.
+import { cevreEkle, yama, komsuRenk } from "./bulut-d-cevre.js";
 import { rasgele, tuval } from "./dokular.js";
 import { yum, eskit } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
@@ -82,5 +83,8 @@ export function evranosDede(S) {
     for (const [p, q] of [[[-L, 0], [-L, 7]], [[-L, 7], SA], [SA, SOL]]) { const d = duv(p, q); pano("evBadana", d, D4(-d.l / 2, d.l / 2, -0.8, 4.1), 0, renk("#b3a797")); }
   }
   o.yap = () => { cephe(); hazire(); sag(); sol(); };
+  // Sokağın asfaltı ve arkada yükselen turuncu, sarı cepheler
+  komsuRenk(S, (b) => { const [a, q] = ab(...b.m); return q > 5 && q < 45 && a > -4 && a < 14 ? "#e0a088" : q > 0 && q < 45 && a >= 14 && a < 40 ? "#ecc685" : q > 5 && q < 45 && a <= -4 && a > -30 ? "#ddb9a8" : null; });
+  cevreEkle(S, o, () => { const z = (x, y) => S.h(x, y) + 0.03; yama(S, "dcAsfalt", [P(-13, -1.45), P(13, -1.45), P(13, -10), P(-13, -10)], z, "#46474b"); });
   return o;
 }
