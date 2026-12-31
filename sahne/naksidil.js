@@ -10,7 +10,7 @@ import { nvCevre, GU } from "./naksidil-cevre.js";
 import { P2, UV, KUR as KUR0, KURK, kar, ters, yayY, cokgen, boru, sove, kursunKubbe, kasa, cubuk, yuz, sekilN, ag, ofset, renk, B } from "./barok-ortak.js";
 
 export const N = 14, AP = 7.4, IA = 6.3, FL = 0.5, T1 = P2 / N, TA = Math.tan(Math.PI / N), RV = AP / Math.cos(Math.PI / N);
-export const KUR = kar(KUR0, 1.35), MER = renk("#f1efea"), GRI = renk("#d6d4ce"), TAS = renk("#ece7da"), SIL = renk("#d3ccbd"), CEV = renk("#63371a"), CEV2 = renk("#7f4a24"), PIR = renk("#caa24e");
+export const KUR = renk("#cfc9ba"), MER = renk("#f4eee1"), GRI = renk("#dcd6c8"), TAS = renk("#ece7da"), SIL = renk("#d3ccbd"), CEV = renk("#6e3216"), CEV2 = renk("#8c431e"), PIR = renk("#a88a4c");
 const PA = 12.1, PB = 4.6, PK = [-PB, -1.65, 1.65, PB], PW = [1.4, 2.5]; // revak ve pencere ölçüleri
 export const uzak = (a, b) => { let m = -1e9; for (let k = 0; k < N; k++) m = Math.max(m, a * Math.cos(k * T1) + b * Math.sin(k * T1)); return m; };
 
@@ -32,17 +32,17 @@ export function naksidil(S, odak) {
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g); o.W = W; o.I = I; o.Fy = Fy;
   nvCevre.hazirla(S, o);
   o.ziyaret = () => [
-    { yol: [W(-22, 19, 7), W(-20, 12, 3.6), W(-18.4, 5, 2.4)], bak: W(-2, 1.5, 6.2), ad: "Nakşidil Vâlide Sultan Türbesi", yazi: "Nakşidil Sultan, Sultan I. Abdülhamid'in hanımı ve Sultan II. Mahmud'un annesidir. 1817'de vefat etti. Türbenin aynı yıl başlanıp bir yıl içinde bittiği kabul edilir." },
+    { yol: [W(-22, 19, 3), W(-20, 12, 3), W(-18.4, 5, 1.7)], bak: W(-2, 1.5, 6.2), ad: "Nakşidil Vâlide Sultan Türbesi", yazi: "Nakşidil Sultan, Sultan I. Abdülhamid'in hanımı ve Sultan II. Mahmud'un annesidir. 1817'de vefat etti. Türbenin aynı yıl başlanıp bir yıl içinde bittiği kabul edilir." },
     { yol: [W(-15.6, 1.5, 1.8), W(-13.4, -1.6, 1.75)], bak: W(-6.6, -1.2, 5.2), ad: "Dalgalı mermer cephe", yazi: "Caddeye bakan yüzde iki sıra pencere, dalgalanan silmelerin arasına yerleşir. Sütunçelerin üstünde iri kenger yaprakları, oval pencerelerin üstünde kabartma askılar vardır." },
     { yol: [W(-14.4, 9, 1.75), W(-14.8, 17.6, 1.75)], bak: W(-3.4, 20, 3.6), ad: "Sebil", yazi: "Sultan II. Mahmud, 1818 tarihli bu sebili annesinin anısına yaptırdı. Yarım daire biçimindedir ve dört büyük penceresi vardır. Saçak altındaki manzume Yesârîzâde Mustafa İzzet'in hattıdır; okunamadığı için yerine bezeme kondu." },
     { yol: [W(-9.6, 13.2, 1.7), W(-7.2, 11.7, 1.7)], bak: W(-1.2, 11.7, 3.9), ad: "Avlu kapısı", yazi: "Kapının üstünde Mü'minûn sûresinin 61. âyeti yazılıdır: \"İşte onlar hayır işlerine koşarlar ve o uğurda öne geçerler.\" Külliyenin âyet kitabeleri Mustafa Râkım Efendi'nin hattıdır." },
-    { yol: [W(-3, 11.7, 1.65), W(2, 11.7, 1.65), W(11, 11.5, 1.8), W(19, 5.5, 1.85)], bak: W(8, 0, 4.6), ad: "Revak", yazi: "Türbenin girişi avluya bakar. Önündeki geniş saçaklı revak mermer sütunlara oturur; tavanı aynalı tonozdur." },
+    { yol: [W(-3, 11.7, 1.65), W(2, 11.7, 1.65), W(11, 11.5, 1.8), W(19, 5.5, 1.7)], bak: W(8, 0, 4.6), ad: "Revak", yazi: "Türbenin girişi avluya bakar. Önündeki geniş saçaklı revak mermer sütunlara oturur; tavanı aynalı tonozdur." },
     { yol: [W(14.6, 0.4, 1.7), W(10.6, 0, 1.78)], bak: W(7.4, 0, 3.7), ad: "Türbe kapısı", yazi: "Siyah zeminli kitabede Zümer sûresinin 53. âyetinden bir bölüm yazılıdır: \"Şüphesiz Allah bütün günahları bağışlar. O, çok bağışlayan, çok merhamet edendir.\" Revak tavanını gri tonlu kalem işleri süsler." },
     { yol: [W(8.6, 0, 1.75), I(6, -0.2, 1.6), I(4.6, -0.4, 1.68)], bak: I(-1.6, -0.3, 1.1), ad: "Huzura giriş", yazi: "Nakşidil Sultan burada on dört kişiyle birlikte yatar. Sultan II. Mahmud'u ölümden kurtaran Cevrî Kalfa da aralarındadır. Hangi sandukanın kime ait olduğu fotoğraflardan anlaşılmaz." },
     { yol: [I(4.4, 1.6, 1.7), I(4.3, -0.4, 1.7), I(3.4, -0.38, 1.7)], bak: I(-5.8, 0.6, 5), ad: "Işıklı duvarlar", yazi: "Alt sıradaki pencereler derin mermer nişlerdedir, üstlerinde oval pencereler sıralanır. Üst pencerelerin hizasından kubbenin tepesine kadar her yer siyah, gri ve sarı kalem işiyle kaplıdır." },
     { yol: [I(3.2, -0.38, 1.6), I(1.2, -0.38, 1.6)], bak: I(-1.4, 0, 9.6), ad: "Kubbe", yazi: "Kubbede askılarla birbirine bağlanan kupa desenleri dolaşır. Eteğindeki yazı kuşağı âyettir, ama fotoğraflardan okunamadığı için burada bezemeyle gösterildi. Ortada cam kandilli halka avize asılıdır." }
   ];
-  o.insan = () => [[...P(-13.2, 6.4), Z, P(-4, 11.7), "bagli", "hanim", 1], [...P(15.4, 1.6), Z, P(6, 0), "dua", "ceketli"], [...P(5.0, 1.9), G, P(0, 1), "dua", "hanim"]];
+  o.insan = () => [[...P(-6.2, 14.4), Z, P(-1, 11.7), "bagli", "hanim", 1], [...P(15.4, 1.6), Z, P(6, 0), "dua", "ceketli"], [...P(5.0, 1.9), G, P(0, 1), "dua", "hanim"]];
   o.yap = () => { cep = !!S.cep; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => { const [a, b] = ab(x, y); return !(a > -20 && a < 48 && b > -22 && b < 34); }); govde(); ust(); revak(); kapi(); nvCevre(S, o); if (o.oda !== "yok") nvIc(S, o); };
 
   // i. yüzün düzleminde, merkezden ap uzaktaki nokta; s -1..1 yüzün iki ucu
@@ -65,7 +65,7 @@ export function naksidil(S, odak) {
     S.kutu("nvMermer", c, w, Z + y2 + h * 0.74, r * 2.9, r * 2.9, h * 0.14, MER); S.kutu("nvMermer", c, w, Z + y2 + h * 0.86, r * 3.2, r * 3.2, h * 0.14, GRI); void r2; if (y0 !== null) { const H = y1 - y0 - 0.05, a = r * 1.75; cokTorna(S, "nvMermer", c, [[1.5, 0], [1.5, 0.1], [1.22, 0.15], [1.42, 0.32], [1.36, 0.45], [1.05, 0.68], [1.0, 0.82], [1.3, 0.88], [1.35, 1]].map(([x, h2]) => [x * a, Z + y0 + H * h2]), 4, t + Math.atan2(u[1], u[0]) + Math.PI / 4, MER); S.kutu("nvMermer", c, w, Z + y1 - 0.06, a * 2, a * 2, 0.02, MER); } }
   o.sutun = sutun;
 
-  const SM = [[0, 0], [0.05, 0], [0.05, 0.1], [0.12, 0.14], [0.14, 0.24], [0.24, 0.3], [0.28, 0.38], [0.28, 0.46], [0, 0.52]], SU = [[0, -0.06], [0.06, -0.06], [0.06, 0.12], [0.14, 0.16], [0.16, 0.32], [0.3, 0.42], [0.34, 0.54], [0.5, 0.62], [0.52, 0.74], [0.02, 0.86]];
+  const SM = [[0, 0], [0.05, 0], [0.05, 0.1], [0.12, 0.14], [0.14, 0.24], [0.24, 0.3], [0.28, 0.38], [0.28, 0.46], [0, 0.52]], SU = [[0, -0.06], [0.06, -0.06], [0.06, 0.05], [0.13, 0.07], [0.13, 0.2], [0.24, 0.24], [0.26, 0.38], [0.4, 0.42], [0.42, 0.56], [0.56, 0.6], [0.58, 0.74], [0.02, 0.86]];
   const caddede = (i) => i >= 4 && i <= 10;
   function govde() {
     temel(S, "nvMermer", ofset(D, 0.85), Z + 0.14, GRI); S.b("nvMermer").duz(ofset(D, 0.85), null, Z + 0.16, GRI); S.silme("nvMermer", D, Z + 0.15, 0.17, 0.5, GRI);
@@ -74,7 +74,7 @@ export function naksidil(S, odak) {
       const L = i ? [ters(yayY(0, PW[0], 1.42, PW[1], 0.24))] : [ters(yayY(0, 1.78, FL + 0.001, 2.9, 0.36))]; if (cad) L.push(ters(elips(0, 6.35, 0.56, 0.92)));
       mermer(F, ad, sekilN(dort(-l, l, -0.3, rev ? 4.7 : 8.5), L), -0.35, 0.35, r, i * 1.3); if (rev) mermer(F, "blTas", sekilN(dort(-l, l, 4.7, 8.5)), -0.35, 0.35, TAS, i);
       // Kaide silmeleri ve taban kuşağı
-      dalga(ad, i, 0.32, 0, [[0, 0], [0.2, 0], [0.2, 0.1], [0.1, 0.18], [0, 0.2]], s2, { n: 1 }); dalga(ad, i, 1.18, 0, [[0, -0.05], [0.07, 0], [0.12, 0.06], [0.12, 0.14], [0, 0.18]], s2, { n: 1 });
+      if (i) dalga(ad, i, 0.32, 0, [[0, 0], [0.2, 0], [0.2, 0.1], [0.1, 0.18], [0, 0.2]], s2, { n: 1 }); if (i) dalga(ad, i, 1.18, 0, [[0, -0.05], [0.07, 0], [0.12, 0.06], [0.12, 0.14], [0, 0.18]], s2, { n: 1 }); else for (const e of [-1, 1]) { F.kutu(ad, e * (l + 1.15) / 2, 1.18, 0.05, l - 1.15, 0.16, 0.1, s2); F.kutu(ad, e * (l + 1.15) / 2, 0.32, 0.07, l - 1.15, 0.18, 0.14, s2); }
       if (i) pencere(F, 0, PW[0], 1.42, PW[1]); if (cad) { boru(S, "nvMermer", F, [[-1.2, 1.4], [-1.2, 3.75], ...yayY(0, 2.4, 0, 4.42, 0.26).slice(1, -1).reverse(), [1.2, 3.75], [1.2, 1.4]], 0.0, 0.035, GRI, false, 5); }
       // İki dalgalı silme
       dalga(ad, i, 4.3, i ? 0.42 : 0.62, SM, i % 2 ? r : kar(r, 0.98), { ek: 0.06 }); dalga(ad, i, 8.02, 0.34, SU, r, { ek: 0.13, sk: 0.78 }); dalga("kursun", i, 8.87, 0.34, [[0, 0], [0.56, -0.09], [0.56, -0.02], [-0.1, 0.12]], KUR, { ek: 0.13, sk: 0.78 });
@@ -96,12 +96,12 @@ export function naksidil(S, odak) {
   function ust() {
     const m = cep ? 4 : 10, ks = (j) => { const q = j / m; return [AP + 0.42 - 1.28 * yum(0, 1, q) ** 0.8, 8.92 + 1.72 * q]; }; for (let i = 0; i < N; i++) { ag(S.b("kursun"), (k, j) => nk(i, k / 6 - 1, ...((q) => [q[0], q[1] + 0.3 * dal(k / 6 - 1) * (1 - j / m) ** 2])(ks(j))), 12, m, (k, j) => kar(KUR, 0.86 + 0.12 * (j / m)), (k, j) => [k / 5, j / 6]); if (!cep) for (const s of [-0.34, 0, 0.34]) { let e = null; for (let j = 0; j <= m; j += 2) { const q = ks(j), z = nk(i, s, q[0] + 0.02, q[1] + 0.3 * dal(s) * (1 - j / m) ** 2); if (e) cubuk(S, "kursun", e, z, 0.022, KUR, 4); e = z; } } }
     const R1 = AP - 0.86, D2 = cokgen(N, R1).map((q) => P(...q)); for (const [y, h, d, c] of [[10.56, 0.14, 0.06, TAS], [10.7, 0.12, 0.16, SIL], [10.82, 0.12, 0.28, SIL]]) S.silme("blTas", D2, Z + y, h, d, c); S.silme("kursun", D2, Z + 10.94, 0.06, 0.36, KURK); S.b("kursun").duz(ofset(D2, 0.34), [ters(Array.from({ length: 48 }, (_, i) => P(5.96 * Math.cos((i / 48) * P2), 5.96 * Math.sin((i / 48) * P2))))], Z + 10.99, KUR);
-    for (let k = 0; k < N; k++) { const t = (k - 0.5) * T1, d = [Math.cos(t), Math.sin(t)], e = [-d[1], d[0]], w = P(...d).map((q, j) => q - C[j]), pr = [[8.05, 8.96, 0.62], [8.12, 9.1, 0.64], [8.04, 9.34, 0.62], [7.8, 9.66, 0.53], [7.5, 10.0, 0.42], [7.36, 10.34, 0.38], [7.36, 10.62, 0.4]], nq = (s, z, j) => W(d[0] * z + e[0] * s * pr[j][2], d[1] * z + e[1] * s * pr[j][2], pr[j][1]); ag(S.b("blTas"), (i, j) => nq(i - 1, pr[j][0], j), 2, 6, (i, j) => kar(TAS, j < 2 ? 0.86 : 0.98), (i, j) => [i * 0.12 + k * 0.3, j * 0.09]); for (const s of [-1, 1]) ag(S.b("blTas"), (i, j) => nq(s, pr[j][0] - i * 0.9, j), 1, 6, kar(TAS, 0.9), (i, j) => [i * 0.2, j * 0.09]);
+    for (let k = 0; k < N; k++) { const t = (k - 0.5) * T1, d = [Math.cos(t), Math.sin(t)], e = [-d[1], d[0]], w = P(...d).map((q, j) => q - C[j]), pr = [[8.0, 8.96, 0.54], [8.03, 9.14, 0.55], [7.93, 9.4, 0.53], [7.72, 9.72, 0.47], [7.54, 10.05, 0.42], [7.46, 10.36, 0.4], [7.46, 10.62, 0.41]], nq = (s, z, j) => W(d[0] * z + e[0] * s * pr[j][2], d[1] * z + e[1] * s * pr[j][2], pr[j][1]); ag(S.b("blTas"), (i, j) => nq(i - 1, pr[j][0], j), 2, 6, (i, j) => kar(TAS, j < 2 ? 0.86 : 0.98), (i, j) => [i * 0.12 + k * 0.3, j * 0.09]); for (const s of [-1, 1]) ag(S.b("blTas"), (i, j) => nq(s, pr[j][0] - i * 0.9, j), 1, 6, kar(TAS, 0.9), (i, j) => [i * 0.2, j * 0.09]);
       const c = P(...d.map((q) => q * 7.0)); S.kutu("blTas", c, w, Z + 10.56, 0.9, 0.9, 0.16, TAS); S.kutu("blTas", c, w, Z + 10.72, 1.04, 1.06, 0.12, SIL); S.kutu("blTas", c, w, Z + 10.84, 1.2, 1.24, 0.12, SIL); S.kutu("kursun", c, w, Z + 10.96, 1.3, 1.34, 0.06, KURK);
       S.torna("nvMermer", P(...d.map((q) => q * 6.95)), [[0.28, 11.0], [0.26, 11.08], [0.11, 11.18], [0.1, 11.24], [0.24, 11.4], [0.29, 11.56], [0.27, 11.68], [0.12, 11.8], [0.1, 11.84], [0.075, 11.92], [0.01, 12.0]].map(([q, h]) => [q, Z + h]), cep ? 8 : 12, kar(GRI, 0.93)); }
     // Basık, geniş kaburgalı kurşun kubbe
-    const R = 6.05, HK = 3.75, y = Z + 10.98; S.torna("kursun", C, [[R + 0.16, y], [R + 0.1, y + 0.12], [R, y + 0.16]], 56, KUR); kursunKubbe(S, C, y + 0.08, R, HK, { nk: cep ? 28 : 42, n: 56, al: 0, r: KUR, kal: 0.02 }); for (let k = 0; k < N; k++) { const t = (k - 0.5) * T1; ag(S.b("kursun"), (i, j) => { const e = (j / 12) * 1.46, w = [-0.3, -0.24, 0.24, 0.3][i] * (0.3 + 0.7 * Math.cos(e)), q = R * Math.cos(e) + (i % 3 ? 0.09 : -0.02), x = Math.cos(t) * q - Math.sin(t) * w, z = Math.sin(t) * q + Math.cos(t) * w; return W(x, z, 11.06 + (HK + (i % 3 ? 0.07 : 0)) * Math.sin(e)); }, 3, 12, kar(KURK, 1.35), (i, j) => [i / 6, j / 3]); }
-    S.torna("blAltin", C, [[0.5, y + HK + 0.02], [0.42, y + HK + 0.16], [0.16, y + HK + 0.24]], 16); S.alem(C, y + HK + 0.16, 0.95);
+    const R = 6.55, HK = 3.95, y = Z + 10.98; S.torna("kursun", C, [[R + 0.16, y], [R + 0.1, y + 0.12], [R, y + 0.16]], 56, KUR); kursunKubbe(S, C, y + 0.08, R, HK, { nk: cep ? 28 : 42, n: 56, al: 0, r: KUR, kal: 0.02 }); for (let k = 0; k < N; k++) { const t = (k - 0.5) * T1; ag(S.b("kursun"), (i, j) => { const e = (j / 12) * 1.46, w = [-0.3, -0.24, 0.24, 0.3][i] * (0.3 + 0.7 * Math.cos(e)), q = R * Math.cos(e) + (i % 3 ? 0.09 : -0.02), x = Math.cos(t) * q - Math.sin(t) * w, z = Math.sin(t) * q + Math.cos(t) * w; return W(x, z, 11.06 + (HK + (i % 3 ? 0.07 : 0)) * Math.sin(e)); }, 3, 12, kar(KURK, 1.35), (i, j) => [i / 6, j / 3]); }
+    S.torna("blAltin", C, [[0.5, y + HK + 0.02], [0.42, y + HK + 0.16], [0.16, y + HK + 0.24]], 16); S.alem(C, y + HK + 0.16, 1.3);
   }
 
   /* ---- Revak ---- */

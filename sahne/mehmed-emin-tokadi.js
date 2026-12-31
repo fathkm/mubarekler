@@ -50,8 +50,8 @@ export function mehmedEminTokadi(S) {
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(AZ + 6), e: k ? 0.12 : 0.07, d: k ? 7.6 : 6.2 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [Wp(-0.2, 7.4, ZA + 1.75), Wp(0.1, 5.4, ZA + 1.8)], bak: M(0.6, 0.85, -0.4), ad: "Mehmed Emîn Tokadî’nin kabri", yazi: "Kabir, Zeyrek’te Soğukkuyu adıyla da bilinen Pîrî Paşa Camii’nin haziresindedir. Demir kafes fotoğrafa göre çizildi; ağaç dallarının örttüğü üst kısmı ile arka yüzleri yaklaşıktır." },
-    { yol: [Wp(0.3, 2.4, 1.0), Wp(0.42, 1.25, 1.05)], bak: M(0.3, 0.75, -0.8), ad: "Kafesin içi", yazi: "1664’te Tokat’ta doğan Mehmed Emîn Efendi, 12 Eylül 1745’te vefat etti. Kaynağa göre mezar taşındaki beyti Müstakimzâde söylemiş, yazısını Kâtibzâde Mehmed Refî yazmıştır; fotoğrafta okunmadığı için çizilmedi." },
-    { yol: [Wp(0.0, 4.4, 0.55), Wp(0.3, 3.3, 0.45)], bak: M(0.67, 0.05, 1.92), ad: "Müstakimzâde levhası", yazi: "Setin köşesindeki küçük levha, Tokadî’nin talebesi Müstakimzâde Süleyman Sâdeddin Efendi’yi anar; o da bu hazirededir. Burada bir Fâtiha okunur." }
+    { yol: [Wp(0.0, 4.4, 0.55), Wp(0.3, 3.3, 0.45)], bak: M(0.67, 0.05, 1.92), ad: "Müstakimzâde levhası", yazi: "Setin köşesindeki küçük levha, Tokadî’nin talebesi Müstakimzâde Süleyman Sâdeddin Efendi’yi anar; o da bu hazirededir." },
+    { yol: [Wp(0.3, 2.4, 1.0), Wp(0.42, 1.25, 1.05)], bak: M(0.3, 0.75, -0.8), ad: "Kafesin içi", yazi: "1664’te Tokat’ta doğan Mehmed Emîn Efendi, 12 Eylül 1745’te vefat etti. Kaynağa göre mezar taşındaki beyti Müstakimzâde söylemiş, yazısını Kâtibzâde Mehmed Refî yazmıştır; fotoğrafta okunmadığı için çizilmedi. Burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   const T = takim(S, "met", { r, L: R.mer, dz: R.mer[0] }), { Y, pano, yanlar } = T, Z = mezarTakim(S, "met", M, { r });

@@ -10,6 +10,10 @@ import { tasDuvar, ag, ot } from "./uc-kumbetler-orgu.js";
 import { takim, sirala } from "./tahir-zuhre-orgu.js";
 import { PI, kar, yayN, yayF, kemerTas, profil, aralikAc } from "./cimcime-ortak.js";
 import { svMalzeme, R } from "./seyit-vakkas-doku.js";
+import { yasli } from "./bulut-c-yas.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { svTas: { tane: 0.35, liken: 0.2, iz: 0.3, lk: [0.33, 0.32, 0.28] }, svDuz: { tane: 0.3, liken: 0.2, iz: 0.3, lk: [0.33, 0.32, 0.28] }, svKursun: { tane: 0.25, liken: 0.1, iz: 0.3, ton: [1.42, 1.62, 1.55], lk: [0.33, 0.32, 0.28] } };
 
 const TH = PI - 0.027, e0 = [Math.cos(TH), -Math.sin(TH)], n0 = [Math.sin(TH), Math.cos(TH)], A = 4.7, T8 = A * Math.tan(PI / 8), D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
 const HB = 3.6, HS = 4.06, HC = 4.52, BD = -6.65; // koyu kuşak, saçak silmesi, kurşun kenar; ön bahçe duvarı
@@ -19,7 +23,7 @@ export function seyitVakkas(S) {
   const sk = (a) => S.ham(...P(a, -8.6)), g = sk(0) + 0.95, W = (a, b, h) => [...P(a, b), g + h], r = rasgele(1461), cep = !!S.cep, Dk = (a, b, c, d) => [P(a, c), P(b, c), P(b, d), P(a, d)];
   const oct = (a, b) => { let m = -9; for (let k = 0; k < 8; k++) { const t = (k * PI) / 4; m = Math.max(m, a * Math.sin(t) + b * Math.cos(t)); } return m; };
   const o = {
-    C, g, P, W, T: P, merkez: C, yari: 10, on: [-n0[0], -n0[1]], tepe: 10.3, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icMerkez: C, icMalzeme: () => svMalzeme(S.cep), yama: { m: P(0, -2), y: 15 },
+    C, g, P, W, T: P, merkez: C, yari: 10, on: [-n0[0], -n0[1]], tepe: 10.3, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icMerkez: C, icMalzeme: () => yasli(svMalzeme(S.cep), YAS), yama: { m: P(0, -2), y: 15 },
     yer: (x, y, h) => { const [a, b] = ab(x, y); if (b < BD + 0.9) { const s = sk(a), d = Math.max(0, -12 - b, Math.abs(a) - 14); return s - 0.02 + (h - s + 0.02) * yum(0, 8, d); } const d = Math.hypot(Math.max(0, Math.abs(a) - 7.6), Math.max(0, b - 7)); return g - 0.03 + (h - g + 0.03) * yum(0, 11, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (oct(a, b) < A + 0.4) return false; if (b > BD - 0.35 && b < BD + 0.35 && Math.abs(a) < 8.4) return false; return undefined; },
     dolu: [Array.from({ length: 8 }, (_, k) => { const t = (k + 0.5) * (PI / 4), q = A / Math.cos(PI / 8); return P(Math.sin(t) * q, Math.cos(t) * q); })], sil: (b) => { const [a, q] = ab(...b.m); return Math.abs(a) < 10 && q > -7 && q < 8; },

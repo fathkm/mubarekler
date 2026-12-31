@@ -35,7 +35,7 @@ export function ozdemiroglu(S) {
     dolu: [oct.map((p) => K(...p)), dk(-AW, AW, 2, B1), ...camiDolu(C)], engeller: [], sil: (b) => { const [a, q] = ab(...b.m); return (a > -58 && a < 8 && q > -34 && q < 12) || /fatih|kurşun|özdemir/i.test(b.ad || ""); },
     alan: [["tasZ", dk(-8, 9, -9, 14)], ["cim", dk(-7.6, -4.9, -8, 6.4)], ["cim", dk(5.6, 8.6, -7, 3)], ["tasZ", dk(-46, -8.4, 5, 26)], ["tasZ", dk(-52, -8, -34, -4)], ["cim", C.dk(-9, 14, -44, -29.5)]],
     agac: [["cinar", ...K(-9.9, 8.4), 0.55], ["servi", ...K(7.6, -4.2), 0.55], ["servi", ...K(8.2, 1.6), 0.6], ["cinar", ...K(12.5, 7), 0.75], ...[[-17, -33], [17, -36], [-20, -26], [20, -20]].map(([a, b], i) => [i % 2 ? "servi" : "cam", ...C.K(a, b), 0.55]), ["cinar", ...C.K(-22.5, -14), 1], ["cinar", ...C.K(11, 14), 0.7]],
-    yayDar: [-9, 1], bakis: { u: [-0.62, -0.78], e: 0.2, d: 20 }, yuru: [...K(-5.8, 12.6), ...K(0, 9.6)],
+    yayDar: [-5, 5], bakis: { u: [-0.282, -0.956], e: 0.2, d: 20 }, yuru: [...K(-5.8, 12.6), ...K(0, 9.6)],
     icMalzeme: () => { const M = dzMalzeme(cep); return Object.assign(M, (lv ||= { ozTabela: levhaDoku(768, 512, tabela) })); }, icCanli: (Z, sahne) => ozCanli(o, S, Z, sahne)
   };
   const wt = (a, b, h) => w(a, b, KT + h);

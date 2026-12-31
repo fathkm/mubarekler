@@ -7,6 +7,7 @@ import { amMalzeme, AB } from "./abdulmecid-doku.js";
 import { amIc, amCanli, shIc, shCanli } from "./abdulmecid-ic.js";
 import { amCevre, YER, SE, HA } from "./abdulmecid-cevre.js";
 import { KURK, KUR as KUR0, DEM, kar, ters, cokgen, cerceve, boru, izgara, sove, kursunKubbe, kasa, cubuk, yuz, sekilN, cepheYap, ofset, renk, B } from "./barok-ortak.js";
+import { yasli } from "./bulut-c-yas.js";
 
 const KUR = kar(KUR0, 2.0), KO = 0.42, AP = 5.78, H = 9.95, TAS = renk("#fbf5e8"), SIL = renk("#e4dac4"), ESK = renk("#a89c86"), { IA } = AB, R2 = Math.SQRT1_2;
 // Dilimli, soğan uçlu basık kemerli üst pencere
@@ -90,10 +91,10 @@ export const AM_ODAK = {
       { yol: [N(7.4, -1.6, 1.75), N(8.3, 2.2, 1.75)], bak: N(14, 2.2, 2.6), ad: "Saçak ve nişler", yazi: "Dört mermer sütunlu saçağın altında, kapının iki yanında birer mermer niş vardır. Yandaki türbede bu yerleri çini panolar kaplar. Ziyaret burada, kapının önünde biter." },
       { yol: [N(7.6, 7, 1.8), N(8.2, 9.4, 1.8)], bak: N(18, 12.5, 4.2), ad: "Yan yana iki türbe", yazi: "Kuzeydeki türbe torunlarınındır. İki yapı aynı yöne açılır ve birbirine çok benzer; ayrıldıkları yer kasnaklarıdır." }
     ] }; },
-  "servetseza-kadinefendi": (P, W, o) => { const { N } = o, c = o.M(31.1, 20.3); return { oda: "yok", merkez: c, icMerkez: undefined, icCanli: undefined, tepe: 6.4, yari: 4, T: (a, b) => [c[0] + a, c[1] + b], yayDar: [-7, 8], bakis: { u: [0.94, -0.34], e: 0.1, d: 11.5 }, yuru: [c[0] + 8, c[1] + 4, c[0] + 4.6, c[1] + 0.6], insan: () => [[...N(27.4, 23.6, 0).slice(0, 2), o.Z, c, "dua", "hanim", 1]], ziyaret: () => [
-      { yol: [N(43, 17, 5), N(41, 21.5, 2.4), N(39.4, 22, 1.8)], bak: N(31.1, 20.3, 2.7), ad: "Servetseza Kadınefendi Türbesi", yazi: "Servetseza Kadınefendi, Sultan Abdülmecid'in başkadınıdır; 25 Eylül 1878'de vefat etti. Kabri, eşinin türbesinin hemen yanında, altı sütunlu açık bir türbedir." },
-      { yol: [N(37.6, 21.6, 1.7), N(36.4, 22, 1.65)], bak: N(31.1, 20.3, 1.7), ad: "Açık türbe", yazi: "Sütunların altında kademeli kaidesiyle mermer bir lahit durur. Üstünü demir kaburgalardan yapılmış bir kafes örter; ziyaret çitin dışından yapılır." },
-      { yol: [N(28.4, 24.2, 1.7), N(27, 23.8, 1.7)], bak: N(34.2, 29.4, 4.4), ad: "Eşinin türbesi", yazi: "Kuzeydeki taş türbe Sultan Abdülmecid'indir. Haziredeki türbelerin en son yapılanıdır." }
+  "servetseza-kadinefendi": (P, W, o) => { const { N } = o, c = o.M(31.1, 20.3); return { oda: "yok", icMalzeme: () => yasli(amMalzeme(o.cep, "yok"), { blMermer: { tane: 0.4, liken: 0.34, iz: 0.5, ton: [0.95, 0.95, 0.92], lk: [0.36, 0.36, 0.29] } }), merkez: c, icMerkez: undefined, icCanli: undefined, tepe: 6.4, yari: 4, T: (a, b) => [c[0] + a, c[1] + b], yayDar: [-1, 4], bakis: { u: [-0.2, -0.98], e: 0.09, d: 7.6 }, yuru: [c[0] - 0.8, c[1] - 7, c[0] - 0.9, c[1] - 4.4], insan: () => [[...N(34.9, 20.9, 0).slice(0, 2), o.Z, c, "dua", "hanim", 1]], ziyaret: () => [
+      { yol: [N(28, 11, 3), N(29.2, 13.1, 1.75), N(29.4, 13.9, 1.65)], bak: N(31.3, 20.3, 2.6), ad: "Servetseza Kadınefendi Türbesi", yazi: "Servetseza Kadınefendi, Sultan Abdülmecid'in başkadınıdır; 25 Eylül 1878'de vefat etti. Kabri, eşinin türbesinin hemen yanında, altı sütunlu açık bir türbedir." },
+      { yol: [N(28.6, 14.6, 1.7), N(29.0, 15.4, 1.65)], bak: N(31.1, 20.3, 1.75), ad: "Açık türbe", yazi: "Sütunların altında kademeli kaidesiyle mermer bir lahit durur. Üstünü demir kaburgalardan yapılmış bir kafes örter; ziyaret çitin dışından yapılır." },
+      { yol: [N(28.8, 14.6, 1.7), N(28.5, 14.3, 1.7)], bak: N(31.2, 28.6, 4.9), ad: "Eşinin türbesi", yazi: "Kuzeydeki taş türbe Sultan Abdülmecid'indir. Haziredeki türbelerin en son yapılanıdır." }
     ] }; }
 };
 const SH_IC = 4.65;

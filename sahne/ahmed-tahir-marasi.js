@@ -45,7 +45,7 @@ export function ahmedTahirMarasi(S) {
   o.ziyaret = () => [
     { yol: [Wp(-0.6, 3.6, 1.45), Wp(0.3, 1.75, 1.35)], bak: M(1.0, 0.95, -1.4), ad: "Ahmed Tâhir Maraşî’nin kabri", yazi: "Kabir Fatih Camii haziresindedir. Vasiyeti üzerine hocası Ahmed Amîş Efendi’nin yanına defnedildi; sağdaki parmaklık onundur. Kabrin yeri ve yönü yaklaşık çizildi." },
     { yol: [Wp(0.35, 1.35, 1.2), Wp(0.24, 0.8, 0.95)], bak: M(0.2, 0.74, 0), ad: "Parmaklıktaki levha", yazi: "Levhada adı yazar. 1885’te Maraş’ta doğan Ahmed Tâhir Memiş Efendi, Halvetî-Şâbânî yolunun şeyhiydi. “Memiş” soyadını hocası Amîş Efendi’ye saygısından aldı." },
-    { yol: [Wp(0.55, 0.9, 1.35), Wp(0.5, 0.2, 1.4)], bak: M(0.92, 1.25, -2.9), ad: "Baş taşı", yazi: "Taşta Halvetiyye’nin Şâbâniyye kolundan olduğu ve vefat tarihi yazılıdır. Satırlar fotoğrafta okunamadığı için yerlerine sade dal çizildi. 11 Temmuz 1954’te vefat eden Ahmed Tâhir Efendi’ye burada bir Fâtiha okunur." }
+    { yol: [Wp(0.4, 0.95, 1.4), Wp(0.5, 1.05, 1.45)], bak: M(0.92, 1.25, -2.9), ad: "Baş taşı", yazi: "Taşta Halvetiyye’nin Şâbâniyye kolundan olduğu ve vefat tarihi yazılıdır. Satırlar fotoğrafta okunamadığı için yerlerine sade dal çizildi. 11 Temmuz 1954’te vefat eden Ahmed Tâhir Efendi’ye burada bir Fâtiha okunur." }
   ];
   o.insan = () => [];
   const T = takim(S, "atm", { r, L: R.mer, dz: R.mer[0] }), { Y, pano, kutu } = T, Z = mezarTakim(S, "atm", M, { r });

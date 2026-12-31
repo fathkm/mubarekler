@@ -9,6 +9,10 @@ import { tasDuvar, profil, duzM, ag } from "./uc-kumbetler-orgu.js";
 import { takim, kf, sirala } from "./tahir-zuhre-orgu.js";
 import { yiMalzeme, A, R, AZ0 } from "./yirmi-iki-doku.js";
 import { yiIc, yiCanli } from "./yirmi-iki-ic.js";
+import { yasli } from "./bulut-c-yas.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { yiTas: { tane: 0.35, liken: 0.2, iz: 0.3, ton: [1.24, 1.18, 1.04], lk: [0.33, 0.32, 0.28] }, yiDuz: { tane: 0.35, liken: 0.2, iz: 0.3, lk: [0.33, 0.32, 0.28] } };
 
 const PI = Math.PI, T8 = Math.tan(PI / 8), kar = (c, k) => c.map((v) => v * k), s2 = A.AP * T8, UV0 = [0, 0, 0.05, 0, 0.05, 0.05, 0, 0.05];
 export const PENC = [1, 2, 3, 5, 6, 7], ALT = { w: 0.33, h0: 0.55, h1: 1.57 }, UST = { w: 0.28, h0: 3.03, y: 3.72, H: 0.28 }, KAPI = { w: 0.62, h: 1.97 };
@@ -24,7 +28,7 @@ export function yirmiIki(S) {
     A, C, g, P, W, ab, uzak, eng, serbest, get icKat() { return kat; }, T: P, merkez: C, yari: 9, on: n, tepe: A.TEP, vakit: "ogle", duz: [14, 30], hedefKay: [0, 0], icMerkez: C, dolu: [oct(A.AP), Q(-A.TW, A.TW, 5, A.TB)], engeller: [], sil: (b) => /sultanlar/i.test(b.ad || ""),
     alan: [["cim", Q(-13, 6.5, -14, 15)], ["kaldirimZ", oct(A.AP + 1.3)], ["kaldirimZ", Q(-3, 3, 6, 10.6)], ["kaldirimZ", Q(-4.2, 4.2, 10.6, 14.5)], ["kaldirimZ", Q(-2, 2, 14.5, 22)]],
     agac: [["cam", ...P(-7.6, 10.6), 0.62], ["cinar", ...P(14.5, 5.5), 0.6], ["cinar", ...P(12.5, -2.5), 0.7], ["cinar", ...P(-3, -13), 0.6]],
-    yayDar: [-8, 3], bakis: { u: [Math.sin(AZ0 - 0.24), Math.cos(AZ0 - 0.24)], e: 0.02, d: 20 }, yuru: [...P(0.6, 17), ...P(0, 8.6)], icMalzeme: () => yiMalzeme(S.cep), icCanli: (K, sahne) => yiCanli(o, S, K, sahne)
+    yayDar: [-8, 3], bakis: { u: [Math.sin(AZ0 - 0.24), Math.cos(AZ0 - 0.24)], e: 0.02, d: 20 }, yuru: [...P(0.6, 17), ...P(0, 8.6)], icMalzeme: () => yasli(yiMalzeme(S.cep), YAS), icCanli: (K, sahne) => yiCanli(o, S, K, sahne)
   };
   o.ziyaret = () => [
     { yol: [W(4, 17.5, 3), W(1.5, 14.5, 2.2)], bak: W(0, 5, 4), ad: "Yirmi İki Sultanlar", yazi: "Bu türbe, Osmanlı hanedanının Manisa'da vefat eden çocukları için yapıldı. Kitabesi yoktur. II. Bayezid'in oğlu Şehinşah'ın 1490-1503 arasında yaptırdığı kabul edilir." },
@@ -73,9 +77,9 @@ export function yirmiIki(S) {
       yanlar("yiDuz", MM, [...NL, NL[0]], 0, -0.02, kar(R.tas[3], 0.6)); ag(Y("Duz"), (i, j) => { const f = (PI * i) / 12, h = [0.95, 1.4, 2.0, 2.15, 2.26, 2.33][j], k = h <= 2.0 ? 1 : Math.sqrt(Math.max(0.02, 1 - ((h - 2.0) / 0.34) ** 2)); return MM(-0.27 * k * Math.cos(f), h, -0.24 * k * Math.sin(f)); }, 12, 5, (i, j) => kar(R.tas[2], 0.72 + 0.05 * j)); ag(Y("Duz"), (i, j) => { const f = (PI * i) / 12, k = j ? 1.04 : 0; return MM(-0.27 * k * Math.cos(f), 0.953, j ? -0.24 * k * Math.sin(f) : 0.004); }, 12, 1, kar(R.tas[2], 0.9)); }
     // arka duvar, kapı çerçevesi, kapının üstündeki basık kemer
     const G = (u, h, d = 0) => TM(u, h, GER + d), KC = 0.86, KU = 2.17; tasDuvar(Y("Tas"), G, [0, ...sirala(0, 2.98, 0.263).slice(1)], () => [-A.NW, A.NW], { r, en: [0.3, 0.7], g: 0.003, dd: 0.008, derz: R.derz, delik: [{ u0: -KC, u1: KC, alt: -1, ust: () => KU }], renk: (j, z, u, h) => kar(tasR(z), (0.9 + z() * 0.13) * ton(0, u, h)) }); kemer(G, 0, 0.62, 0.32, KU + 0.01, 0.4, { d: 0.018, K: R.tas, ad: "Tas", a: 0.27 }); pano("yiDuz", G, [[-0.62, KU], ...kemerN(0.62, 0.32, KU + 0.01, 18), [0.62, KU]], 0.004, R.tas[4]);
-    { const w = KAPI.w, h = KAPI.h, yol = [[w, 0], [w, h], [-w, h], [-w, 0]]; profil(Y("Duz"), G, yol.slice().reverse(), [[0, -0.12, 0.6], [0, 0.0, 0.8], [0.03, 0.02, 1], [0.055, 0.0, 0.65], [0.08, 0.03, 0.95], [0.115, 0.035, 1.05], [0.13, 0.015, 0.65], [0.165, 0.055, 1], [0.215, 0.06, 1.08], [0.24, 0.02, 0.8]], R.cerceve); const D1 = -0.62; yanlar("icSiva", G, [[-w, 0], [-w, h], [w, h], [w, 0]], -0.12, D1, kar(R.siva, 0.8)); Y("Duz").dort(TM(-w, A.F0, 0), TM(w, A.F0, 0), TM(w, A.F0, GER - 0.62), TM(-w, A.F0, GER - 0.62), [0, 0, 0.3, 0, 0.3, 0.4, 0, 0.4], kar(R.tas[5], 0.9)); kutu("yiDuz", TM, 0, 0, 2 * A.NW, A.F0, GER, 0.06, kar(R.tas[5], 0.9));
+    { const w = KAPI.w, h = KAPI.h, yol = [[w, 0], [w, h], [-w, h], [-w, 0]]; profil(Y("Duz"), G, yol.slice().reverse(), [[0, -0.12, 0.6], [0, 0.0, 0.8], [0.03, 0.02, 1], [0.055, 0.0, 0.65], [0.08, 0.03, 0.95], [0.115, 0.035, 1.05], [0.13, 0.015, 0.65], [0.165, 0.055, 1], [0.215, 0.06, 1.08], [0.24, 0.02, 0.8]], R.cerceve); const D1 = -0.62; yanlar("icSiva", G, [[w, 0], [w, h], [-w, h], [-w, 0]], -0.12, D1, kar(R.siva, 0.8)); Y("Duz").dort(TM(-w, A.F0, 0), TM(w, A.F0, 0), TM(w, A.F0, GER - 0.62), TM(-w, A.F0, GER - 0.62), [0, 0, 0.3, 0, 0.3, 0.4, 0, 0.4], kar(R.tas[5], 0.9)); kutu("yiDuz", TM, 0, 0, 2 * A.NW, A.F0, GER, 0.06, kar(R.tas[5], 0.9));
       // açık duran yeşil kapı kanatları
-      for (const e of [-1, 1]) { const K2 = (u, h2, d = 0) => TM(e * (w - 0.03 - d), h2, GER - 0.16 - u); kutu("icBoya", K2, 0.21, A.F0, 0.4, h - A.F0, 0, 0.04, renk("#1f7f66")); for (const [q, b] of [[0.3, 0.6], [1.05, 0.7]]) kutu("icBoya", K2, 0.21, q, 0.28, b, 0.04, 0.055, renk("#269078")); } }
+      for (const e of [-1, 1]) { const K2 = (u, h2, d = 0) => TM(e * (w - 0.03 - d), h2, GER - 0.16 - u); kutu("icKanat", K2, 0.21, A.F0, 0.4, h - A.F0, 0, 0.04, renk("#1f7f66")); for (const [q, b] of [[0.3, 0.6], [1.05, 0.7]]) kutu("icKanat", K2, 0.21, q, 0.28, b, 0.04, 0.055, renk("#269078")); } }
     // levhalar
     pano("yiTabela", TM, [[1.44, 1.96], [2.04, 1.96], [2.04, 2.27], [1.44, 2.27]], 0.035, B, uvK(1.44, 2.04, 1.96, 2.27)); kutu("yiDuz", TM, 1.74, 1.96, 0.6, 0.31, 0, 0.033, R.beyaz[0]); pano("yiAdab", TM, [[1.36, 1.38], [2.08, 1.38], [2.08, 1.85], [1.36, 1.85]], 0.03, B, uvK(1.36, 2.08, 1.38, 1.85)); kutu("yiDemir", TM, 1.72, 1.375, 0.73, 0.48, 0, 0.028, renk("#cfd6da"));
     kutu("yiCam", G, -1.05, 1.5, 0.34, 0.66, 0.02, 0.028, renk("#8f8a78")); for (let i = 0; i < 9; i++) kutu("yiKara", G, -1.05, 1.56 + i * 0.045, 0.26 * (0.7 + 0.3 * Math.sin(i * 2.1) ** 2), 0.008, 0.028, 0.03); kutu("yiDemir", G, -0.05, 2.9, 0.26, 0.07, 0.02, 0.12, renk("#5b5d5a"));

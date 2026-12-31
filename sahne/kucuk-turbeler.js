@@ -1,5 +1,6 @@
 // İstanbul'daki küçük türbelerin elle modelleri. Yerel düzlem: x doğu, y kuzey, metre. S: Sehir nesnesi.
 import { renk, B, uz, alan, ccw, orta, dizi, kutuP, temel, feneri, kusak, cepheYap, govde, direkHat, bahce, lahit, metalCati } from "./yapi.js";
+import { kapiMalzeme, cepheAcik, govdeAcik, basamaklar } from "./bulut-d-kapi.js";
 import { yuMalzeme, yusaKabir } from "./kucuk-yusa.js";
 import { zyMalzeme, ziyadTekke } from "./kucuk-ziyad.js";
 import { krMalzeme, kirklarIci, kirklarCanli } from "./kucuk-kirklar.js";
@@ -11,14 +12,14 @@ export function devati(S) {
   const p = ccw([[-7, -0.1], [-1.6, 6.8], [7, 0.1], [1.6, -6.8]]), u = [0.788, -0.616];
   const hz = ccw([[-4.4, -9.4], [-2.6, -15.4], [11, -28], [23.4, -15.6], [31, -21], [34, -33], [22, -37], [4, -38], [-12, -27.5]]);
   return {
-    merkez: [0, 0], yari: 6.2, on: [-0.61, -0.79], duz: [9, 24], sil: (b) => b.tur === "turbe" || /Devati/.test(b.ad || ""), tepe: 7,
+    merkez: [0, 0], yari: 20.5, on: [-0.61, -0.79], duz: [9, 24], sil: (b) => b.tur === "turbe" || /Devati/.test(b.ad || ""), tepe: 7,
     dolu: [p, ccw([[-1.5, -14.6], [11.4, -26.6], [22.3, -15], [15, -8.2], [20.7, -2.1], [15.2, 3.1]])], alan: [["molozZ", hz], ["tasZ", ccw([[-8.5, -1], [1, -8], [-1.5, -14], [-5.5, -8.5]])], ["kaldirimZ", ccw([[-8.5, 0], [-1.6, 8], [8.5, 0.6], [15, 3.6], [8, -4], [-1.5, -14], [-6, -8]])]],
     agac: [["servi", 1.0, -30.0, 1.15], ["servi", -4.4, -29.6, 1.2], ["servi", 2.6, -26.2, 1.05], ["servi", -1.2, -23.8, 1.2], ["cinar", 22.5, -28.4, 1.25], ["servi", 25.9, -28.4, 1.1], ["servi", 23.4, -25.0, 1.05], ["servi", 29.6, -29.6, 1.1], ["servi", 28, -23.4, 1], ["cinar", -8.6, -25.6, 0.95]],
-    vakit: "ogle", yayDar: [-8, 10], bakis: { u: [-0.926, 0.378], e: 0.2, d: 17 }, yuru: [-4.6, -12.5, 1, 1], icMalzeme: () => dvMalzeme(S),
+    vakit: "ogle", yayDar: [-8, 10], bakis: { u: [-0.926, 0.378], e: 0.2, d: 17 }, yuru: [-4.6, -12.5, 1, 1], insan: () => [[-5.9, -4.6, "dua", "amca"], [-5.3, -5.6, "dua", "carsafli"], [0.6, -7.2, "bagli", "genc"]].map(([x, y, d, k]) => [x, y, S.h(x, y), [-2.2, -2.8], d, k]), icMalzeme: () => dvMalzeme(S),
     ziyaret() { const D = (a, b, h) => [a, b, S.h(a, b) + h], G = (K, k, d) => D(K.c[0] - K.d[0] * k, K.c[1] - K.d[1] * k, d), bk = (K, m, h) => D(K.c[0] + K.d[0] * m, K.c[1] + K.d[1] * m, h); return [
       { yol: [D(-1.9, -10.6, 1.9), D(-3.6, -8.6, 1.7)], bak: D(-2.2, -2.8, 2.1), ad: "Devâtî Mustafa Efendi Türbesi", yazi: "Devâtî Mustafa Efendi 1660’ta vefat edince dergâhının bahçesine defnedildi. Dergâh, Şeyh Camii Tekkesi adıyla da bilinir. 1679’da vefat eden oğlu Mehmed Efendi de yanındadır." },
-      { yol: [G(DV.A, 1.2, 1.6), G(DV.A, 0, 1.4)], bak: bk(DV.A, 6, 0.95), ad: "Hazîre", yazi: "Caminin yanındaki hazîrede servilerin altında eski mezar taşları sıralanır. Taşların yuvarlak çukurlu kaideleri, silmeli sanduka mezarlarla yan yanadır." },
-      { yol: [G(DV.B, 1, 1.5), G(DV.B, 0, 1.3)], bak: bk(DV.B, 6, 1.05), ad: "Kavuklu taşlar", yazi: "Kimi taşın başında iri burma kavuk, kiminde fes vardır. Yazıları fotoğraflardan okunamadığı için burada boş bırakıldı." }
+      { yol: [G(DV.A, 1.2, 1.6), G(DV.A, 0, 1.55)], bak: bk(DV.A, 6, 0.95), ad: "Hazîre", yazi: "Caminin yanındaki hazîrede servilerin altında eski mezar taşları sıralanır. Taşların yuvarlak çukurlu kaideleri, silmeli sanduka mezarlarla yan yanadır." },
+      { yol: [G(DV.B, 1, 1.5), G(DV.B, 0, 1.62)], bak: bk(DV.B, 6, 1.05), ad: "Kavuklu taşlar", yazi: "Kimi taşın başında iri burma kavuk, kiminde fes vardır. Yazıları fotoğraflardan okunamadığı için burada boş bırakıldı." }
     ]; },
     yap() {
       const g = S.h(0, 0) + 0.25, bz = "#efe9dc"; temel(S, "kesme", p, g); S.silme("kesme", p, g - 0.02, 0.3, 0.08);
@@ -75,17 +76,17 @@ export function yahya(S) {
     alan: [["mezarlik", ccw([P(-13, 14.5), P(20, 14), P(26, 26), P(8, 40), P(-20, 34)])], ["mezarlik", dk(11.5, 24, -8.5, 10)], ["mezarlik", dk(-22, -12, -12, 0)], ["molozZ", serit(yol, 1.7)], ["tuglaZ", dk(-10, 9, -24.5, -20)]],
     agac: [["servi", ...P(-16, -6), 1.2], ["servi", ...P(16, 9), 1.2], ["servi", ...P(20, 2), 1], ["servi", ...P(-8, 19), 1.3], ["servi", ...P(3, 22), 1.35], ["servi", ...P(12, 18), 1.15], ["cinar", ...P(14, -3), 0.85], ["cinar", ...P(-18, 12), 0.95], ["cinar", ...P(8, 27), 1.05]],
     vakit: "ogle", yayDar: [-8, 8], bakis: { u: [0.42, -0.9], e: 0.33, d: 50 }, yuru: [...P(-13.4, 8), 0, 0],
-    T: P, icMerkez: P(-4.5, -2.2), icMalzeme: yhMalzeme, get icKat() { return ic?.kat; }, serbest: (x, y) => ic?.serbest(x, y), icCanli: (K, s) => yahyaCanli(S, () => ic)(K, s),
+    T: P, icMerkez: P(-4.5, -2.2), icMalzeme: () => ({ ...yhMalzeme(), ...kapiMalzeme() }), get icKat() { return ic?.kat; }, serbest: (x, y) => ic?.serbest(x, y), icCanli: (K, s) => yahyaCanli(S, () => ic)(K, s),
     ziyaret() { const V = (x, y, h) => [...P(x - 7.25, -4.1 - y), S.h(0, 0) + 0.23 + h], D = (a, b, h) => { const q = P(a, b); return [...q, S.h(...q) + h]; }; return [
-      { yol: [D(-20, 11, 5), D(-15, 12.6, 2.6)], bak: [...P(-4, 7), S.h(0, 0) + 2.4], ad: "Yahyâ Efendi Türbesi", yazi: "Dışarıdan beyaz ahşap bir yapı görünür. 1873 onarımında yapılan basık kubbe bu ahşap çatının altında gizlidir. İlk türbeyi II. Selim, Mimar Sinan’a yaptırmıştı." },
-      { yol: [V(13.4, -1.6, 1.65), V(11.7, -1.61, 1.62)], bak: V(7.65, -1.61, 1.95), ad: "Giriş holü", yazi: "Taş kapının üstündeki levhada Yahyâ Efendi “Kutbü’l-ârifîn, gavsü’l-vâsılîn” diye anılır. İki yanda sedirler, arkalarında mezar taşları vardır." },
+      { yol: [D(-20, 11, 1.8), D(-13.4, 12.8, 1.7)], bak: [...P(-4, 7), S.h(0, 0) + 2.4], ad: "Yahyâ Efendi Türbesi", yazi: "Dışarıdan beyaz ahşap bir yapı görünür. 1873 onarımında yapılan basık kubbe bu ahşap çatının altında gizlidir. İlk türbeyi II. Selim, Mimar Sinan’a yaptırmıştı." },
+      { yol: [[...P(-5.2, 9), S.h(0, 0) + 1.85], V(2.05, -9, 1.65), V(13.1, -8.6, 1.65), V(13.1, -4, 1.65), V(11.7, -1.61, 1.62)], bak: V(7.65, -1.61, 1.95), ad: "Giriş holü", yazi: "Taş kapının üstündeki levhada Yahyâ Efendi “Kutbü’l-ârifîn, gavsü’l-vâsılîn” diye anılır. İki yanda sedirler, arkalarında mezar taşları vardır." },
       { yol: [V(6.2, -1.5, 1.62), V(6.0, -0.55, 1.6), V(3.5, -0.46, 1.6), V(-0.9, -0.55, 1.55), V(-1.05, -0.9, 1.5)], bak: V(1.9, 0.75, 1.25), ad: "Yahyâ Efendi’nin sandukası", yazi: "Yahyâ Efendi yaklaşık 1495’te Trabzon’da doğdu, 1571’de vefat etti. Annesi Afîfe Hatun, Kanûnî Sultan Süleyman’ı da emzirmişti. Sandukanın çevresinde sedef kakmalı ahşap şebeke vardır." },
       { yol: [V(-1.18, 0.1, 1.5)], bak: V(1.7, -2.6, 0.75), ad: "Yanındakiler", yazi: "Türbede on bir sanduka bulunur. Annesi Afîfe Hatun, hanımı Şerife Hatun, oğulları İbrâhim ve Ali Efendiler, Kanûnî’nin kızı Râziye Sultan ve bazı dervişleri burada yatar." }
     ]; },
     yap() {
       const g = S.h(0, 0) + 0.2, bey = renk("#f7f5ef"), O = { r: bey, uv: 0.5, kalin: 0.22 }, gri = renk("#9aa1a4"), L2 = (L, n, y, h, w = 1.05) => dizi(L, n, { w, y, h, t: "duz", ...pen, denizlik: true }, 0.6);
       // Türbe ve koridor kütlesi: beyaz ahşap kaplama, su yeşili doğramalar
-      const tb = dk(-9.7, 9.7, -7.3, 7.3); temel(S, "siva", tb, g, renk("#efe9dc")); govde(S, "lambri", tb, g, 4.6, (i, L, a, b) => { const kuz = (b[1] - a[1]) * v[0] - (b[0] - a[0]) * v[1] > 0; return L > 16 && kuz ? [...L2(L, 7, 1.2, 1.9).filter((q, n) => n !== 5), { x: 0.6 + (5.5 * (L - 1.2)) / 7, w: 1.05, y: 0.05, h: 2.7, t: "duz", ...pen, iz: "kapi", kr: "#a9c7b6", kr2: "#8fb5a6" }] : L2(L, Math.round(L / 2.7), 1.2, 1.9); }, O); S.silme("duz", tb, g + 4.35, 0.25, 0.1, renk(mt)); S.silme("duz", tb, g + 0.02, 0.12, 0.05, renk(mt)); metalCati(S, { m: [0, 0], u, L: 19.5, W: 14.7 }, g + 4.75, { r: gri, tasma: 0.7, alt: false });
+      const tb = dk(-9.7, 9.7, -7.3, 7.3); temel(S, "siva", tb, g, renk("#efe9dc")); govdeAcik(S, "lambri", tb, g, 4.6, (i, L, a, b) => { const kuz = (b[1] - a[1]) * v[0] - (b[0] - a[0]) * v[1] > 0; return L > 16 && kuz ? [...L2(L, 7, 1.2, 1.9).filter((q, n) => n !== 5), { x: 0.6 + (5.5 * (L - 1.2)) / 7, w: 1.2, y: 0.02, h: 2.55, t: "duz", ...pen, iz: "acik", kanat: 2, don: 86, kr: "#a9c7b6", kr2: "#8fb5a6" }] : L2(L, Math.round(L / 2.7), 1.2, 1.9); }, O); S.silme("duz", tb, g + 4.35, 0.25, 0.1, renk(mt)); S.silme("duz", tb, g + 0.02, 0.12, 0.05, renk(mt)); metalCati(S, { m: [0, 0], u, L: 19.5, W: 14.7 }, g + 4.75, { r: gri, tasma: 0.7, alt: false });
       // Saçak altı: ortası açık, içerideki basık kubbe çatı boşluğuna yükselir
       { const o = [[-10.45, -8.05], [10.45, -8.05], [10.45, 8.05], [-10.45, 8.05]], k = [[-9.6, -7.2], [9.6, -7.2], [9.6, 7.2], [-9.6, 7.2]], h = g + 4.59; o.forEach((q, i) => { const j = (i + 1) % 4; S.b("duz").dort([...P(...o[j]), h], [...P(...q), h], [...P(...k[i]), h], [...P(...k[j]), h], [0, 0, 1, 0, 1, 1, 0, 1], renk("#8a6a4c")); }); S.silme("duz", ccw(o.map((q) => P(...q))), h, 0.16, 0.05, renk("#e9e0cf")); }
       ic = yahyaIci(S, g + 0.03, P); ic.kat = g + 0.03;
@@ -117,7 +118,7 @@ export function yusa(S) {
     vakit: "sabah", bakis: { u: [0.6, -0.8], e: 0.42, d: 17 }, yuru: [...P(10.5, W + 6.6), ...P(1.4, W)], 
     yayDar: [-4, 4],
     ziyaret() { const g = S.h(...P(4, 0)), W3 = (a, b, h) => [...P(a, b), g + h]; return [
-      { yol: [W3(24.1, 1.2, 1.9), W3(22.75, 0.1, 1.95)], bak: W3(9, 0, 1.3), ad: "Kabir", yazi: "Demir parmaklıkla çevrili kabir yaklaşık 17 metre uzunluğunda ve 4 metre genişliğindedir. Üstünde bir türbe binası yoktur; toprağına çiçek dikilir, içinden kıvrımlı gövdeleriyle yaşlı bir ağaç yükselir." },
+      { yol: [W3(24.1, 1.2, 1.75), W3(22.75, 0.1, 1.75)], bak: W3(9, 0, 1.3), ad: "Kabir", yazi: "Demir parmaklıkla çevrili kabir yaklaşık 17 metre uzunluğunda ve 4 metre genişliğindedir. Üstünde bir türbe binası yoktur; toprağına çiçek dikilir, içinden kıvrımlı gövdeleriyle yaşlı bir ağaç yükselir." },
       { yol: [W3(18, 3.6, 1.7), W3(12.5, 3.7, 1.65)], bak: W3(8.6, 0, 1.6), ad: "Ağacın yanı", yazi: "Burası Hz. Yûşâ’nın kabri değil, makamı kabul edilir. Hadîkatü’l-cevâmi‘ yazarı Ayvansarâyî, asıl mezarın Nablus veya Halep yakınlarında olduğunu, buradaki kabrin bir velîye ait olabileceğini yazar." },
       { yol: [W3(8, 9.5, 1.8), W3(4.5, 9, 1.75)], bak: W3(1.5, 4, 1.6), ad: "Avlu kapısı", yazi: "Sadrazam Mehmed Said Paşa 1755-56’da burada mescid ve tekke yaptırdı, kabrin çevresine duvar ördürdü. Yanan yapılar 1863-64’te yenilendi." }
     ]; },
@@ -151,18 +152,18 @@ export function kirklar(S) {
   const p = ccw([[-17.5, 1.3], [-7.4, 6.1], [-1.1, -6.8], [-11.3, -11.7]]), u = [0.439, -0.898], n = [0.898, 0.439], on = [[-6.4, 6.5], [0.7, 9], [1.5, -5.2], [-0.2, -6.1]];
   const P0 = (x, y) => [-9.325 - n[0] * (x - 2.8) + u[0] * (y + 0.6), -2.775 - n[1] * (x - 2.8) + u[1] * (y + 0.6)]; let ic = null;
   return {
-    T: P0, icMerkez: P0(2.8, 0.4), icMalzeme: krMalzeme, get icKat() { return ic?.kat; }, serbest: (x, y) => ic?.serbest(x, y), icCanli: (K, s) => kirklarCanli(S, () => ic)(K, s),
+    T: P0, icMerkez: P0(2.8, 0.4), icMalzeme: () => ({ ...krMalzeme(), ...kapiMalzeme() }), get icKat() { return ic?.kat; }, serbest: (x, y) => ic?.serbest(x, y), icCanli: (K, s) => kirklarCanli(S, () => ic)(K, s),
     ziyaret() { const V = (x, y, h) => [...P0(x, y), S.h(-4, 0) + 0.15 + h], D = (a, b, h) => [a, b, S.h(a, b) + h]; return [
       { yol: [D(6.6, 3.4, 2.4), D(4.3, 2.4, 1.75)], bak: V(-2.8, 0.6, 1.9), ad: "Kırklar Sultan Türbesi", yazi: "Dereseki’deki bu mescid-türbe 1989’da köylülerin desteğiyle yenilendi. İki yanı genişletildi, içine mihrap eklendi." },
-      { yol: [V(-1.9, 1.08, 1.6), V(-2.05, 2.3, 1.35)], bak: V(3.4, -0.9, 1.25), ad: "Uzun sanduka", yazi: "Kaynaklar sandukanın yaklaşık dokuz metre olduğunu yazar. Kırklar Sultan’ın asıl adı ve vefat tarihi bilinmez." },
-      { yol: [V(1.2, 1.0, 1.5), V(3.4, 1.0, 1.5)], bak: V(5.4, -2.7, 2.5), ad: "Âyetü’l-Kürsî kuşağı", yazi: "Kiriş boyunca Bakara sûresinin 255. âyeti yazılıdır. Sandukanın örtüsünde Besmele ile Fetih sûresinin ilk âyeti altın iplikle işlenmiştir." },
-      { yol: [V(5.9, 1.0, 1.5), V(7.3, 1.2, 1.5)], bak: V(3.6, -0.2, 0.85), ad: "Kabrin bulunuşu", yazi: "Rivayete göre kırk müridiyle İstanbul’un fethine katılmak için gelmiş, Beykoz’da şehit düşmüştür. Unutulan kabrini Kanûnî devrinde Şeyh Kemal Efendi’nin bulduğu anlatılır." }
+      { yol: [V(-1.9, 1.08, 1.6), V(-2.05, 2.3, 1.55)], bak: V(3.4, -0.9, 1.25), ad: "Uzun sanduka", yazi: "Kaynaklar sandukanın yaklaşık dokuz metre olduğunu yazar. Kırklar Sultan’ın asıl adı ve vefat tarihi bilinmez." },
+      { yol: [V(1.2, 1.0, 1.65), V(3.4, 1.0, 1.65)], bak: V(5.4, -2.7, 2.5), ad: "Âyetü’l-Kürsî kuşağı", yazi: "Kiriş boyunca Bakara sûresinin 255. âyeti yazılıdır. Sandukanın örtüsünde Besmele ile Fetih sûresinin ilk âyeti altın iplikle işlenmiştir." },
+      { yol: [V(5.9, 1.0, 1.65), V(7.3, 1.2, 1.65)], bak: V(3.6, -0.2, 0.85), ad: "Kabrin bulunuşu", yazi: "Rivayete göre kırk müridiyle İstanbul’un fethine katılmak için gelmiş, Beykoz’da şehit düşmüştür. Unutulan kabrini Kanûnî devrinde Şeyh Kemal Efendi’nin bulduğu anlatılır." }
     ]; },
     merkez: [-5.5, -1], yari: 8.6, on: n, duz: [16, 34], sil: (b) => b.d < 12, tepe: 7, dolu: [p], alan: [["kaldirimZ", ccw([[-8, 8.5], [3.5, 11], [4.5, -6.5], [-1, -9]])]], agac: [["cinar", 1, 16, 0.8], ["cinar", -13, 12, 0.9], ["cinar", -1, -15.5, 0.85], ["servi", -19, -4, 0.8]], vakit: "sabah", yayDar: [-10, 10], bakis: { u: [0.93, 0.36], e: 0.17, d: 24 }, yuru: [7.6, 3.6, -4.4, -0.4],
     yap() {
       const g = S.h(-4, 0) + 0.15, kh = "#5d3320", W = { w: 1.55, y: 0.85, h: 1.5, t: "duz", c: kh, cg: 0.08, iz: "lokma", ir: "#1c1c1c", ara: 0.24 }; temel(S, "moloz", p, g);
       // Doğal taş kaplama, üstte yeşil camlı basık kemerler, kahverengi doğrama
-      govde(S, "moloz", p, g, 4.3, (i, L, a, b) => { const m = orta([a, b]), yuz = (m[0] + 9.4) * n[0] + (m[1] + 2.8) * n[1] > 4; const k = Math.round(L / 3.5), bas = (m[0] + 9.4) * n[0] + (m[1] + 2.8) * n[1] < -4; return (bas ? [3.45, 7, 10.9].map((x) => ({ ...W, x })) : dizi(L, k, W, 0.5)).flatMap((q, j) => { const kp = yuz && j === 1; return [kp ? { ...q, w: 1.7, y: 0.05, h: 2.35, iz: "kapi", kr: "#5d3320", kr2: "#74452b" } : q, { x: q.x, w: 1.75, y: 2.75, h: 0.95, t: "yuvarlak", c: kh, cg: 0.08, iz: "yok" }]; }); }, { uv: 0.4, camAd: "yesilCam" });
+      govdeAcik(S, "moloz", p, g, 4.3, (i, L, a, b) => { const m = orta([a, b]), yuz = (m[0] + 9.4) * n[0] + (m[1] + 2.8) * n[1] > 4; const k = Math.round(L / 3.5), bas = (m[0] + 9.4) * n[0] + (m[1] + 2.8) * n[1] < -4; return (bas ? [3.45, 7, 10.9].map((x) => ({ ...W, x })) : dizi(L, k, W, 0.5)).flatMap((q, j) => { const kp = yuz && j === 1; return [kp ? { ...q, w: 1.5, y: 0.03, h: 2.35, iz: "acik", kanat: 0, kr: "#5d3320", kr2: "#74452b" } : q, { x: q.x, w: 1.75, y: 2.75, h: 0.95, t: "yuvarlak", c: kh, cg: 0.08, iz: "yok" }]; }); }, { uv: 0.4, camAd: "yesilCam" });
       S.silme("duz", p, g + 4.15, 0.22, 0.25, renk("#efe9dc")); S.kirma({ m: orta(p), u, L: 14.4, W: 11.3 }, g + 4.5, { tasma: 0.6, baca: false }); ic = kirklarIci(S, g, P0); ic.kat = g;
       // Yeşil çelik makaslı, oluklu sac sundurma
       const [a, b, c, d] = on, y0 = g + 3, y1 = g + 4; S.b("metal").dort([...c, y0], [...b, y0], [...a, y1], [...d, y1], [0, 0, 5, 0, 5, 2, 0, 2], renk("#c9c65f")); S.b("metal").dort([...d, y1 - 0.05], [...a, y1 - 0.05], [...b, y0 - 0.05], [...c, y0 - 0.05], [0, 0, 5, 0, 5, 2, 0, 2], renk("#d6d27a")); const cel = renk("#2fa294");
@@ -179,6 +180,12 @@ export function ziyad(S) {
     merkez: [10.2, 18.4], yari: 6.2, on: [0.45, -0.89], duz: [16, 34], sil: (b) => b.ad === "Bayezid-i Cedid Cami" || (b.d < 15 && b.A > 400), tepe: 8, dolu: [], alan: [["mezarlik", hz], ["kaldirimZ", ccw([[6.6, 9.6], [9.6, 10.8], [5.6, 19], [2.6, 19.4]])]], hepsi: true,
     agac: [["servi", 17, 16.4, 0.95], ["servi", 14.8, 25.4, 1.1], ["cinar", 4.8, 23.6, 0.95], ["servi", 2.8, 22, 0.9], ["cinar", 19.4, 21, 0.8], ["cinar", -28.5, 16.8, 0.9]], vakit: "ogle", icMalzeme: zyMalzeme, yayDar: [-10, 10], bakis: { u: [0.72, -0.69], e: 0.17, d: 24 }, hedefKay: [-6.5, -6.5], yuru: [17.6, -1.6, 0, 11], insanOto: 0,
     insan: () => [[13.35, 11, "dua", "amca"], [14.5, 11.55, "bagli", "genc"], [7.1, 14.2, "dua", "hanim"], [7.75, 14.35, "dua", "kiz"], [6.3, 16, "dua", "carsafli"]].map(([x, y, d, k]) => [x, y, S.h(x, y), [10.2, 18.4], d, k]),
+    // Genel ziyaretin durakları, göz yüksekliğinde; yazılar kayıttan
+    ziyaret() { const D = (a, b, h = 1.65) => [a, b, S.h(a, b) + h], t = S.t || {}; return [
+      { yol: [D(25.2, 7.4), D(24.05, 5.15)], bak: D(6, 8, 3.2), ad: t.ad || "Muhammed Ziyâd Efendi", yazi: t.ozet || "" },
+      { yol: [D(17.65, -1.55)], bak: D(7.6, 9.6, 2.6), ad: "Tekkenin önünde", yazi: t.turbe?.[0] || t.adres || "" },
+      { yol: [D(14.05, 0.95), D(12.7, 9.6)], bak: D(10.2, 18.4, 0.7), ad: "Huzurda", yazi: t.hayat?.[0] || t.ozet || "" }
+    ]; },
     yap() {
       const b = this.bina.p, g = S.h(-4, 3) + 0.1; ziyadTekke(S, b, g); S.sacak(b, g + 6.32, 0.62, 2.6);
       // Bahçe duvarı, demir kapı, hazire ve üstü açık kabir

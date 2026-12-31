@@ -11,6 +11,10 @@ import { soMalzeme, silmeCok, lokma } from "./surici-orgu.js";
 import { D4, mermerM, sutun, yerM } from "./pasa-ortak.js";
 import { yonV, kupTasT } from "./dort-turbe-ortak.js";
 import { cepheM, acikP, acikYan, yolCubuk, dalT, zeminK } from "./bulut-k-ortak.js";
+import { yasli } from "./bulut-c-yas.js";
+
+// Tane, liken ve yağmur izi: fotoğraftaki yıpranmaya göre, ek doku belleği istemeden
+const YAS = { ogsMermer: { tane: 0.45, liken: 0.4, iz: 0.45, ton: [0.9, 0.9, 0.88], lk: [0.33, 0.32, 0.28] }, ogsKit: { tane: 0.3, liken: 0.2, iz: 0.25, lk: [0.33, 0.32, 0.28] }, ogsKit2: { tane: 0.3, liken: 0.2, iz: 0.25, lk: [0.33, 0.32, 0.28] } };
 
 const R = { m: T_(["#ebe6db", "#e0dcd2", "#f0ebdf", "#d8d5cd"]), eski: T_(["#c2beb3", "#b2afa5", "#cbc6ba"]), ayna: T_(["#d9d2c3"])[0], koyu: T_(["#83857f"])[0], demir: T_(["#1c2124"])[0], cit: T_(["#25363a"])[0], beyaz: T_(["#cfd4d9"])[0], gri: T_(["#8f98a3"])[0], derz: T_(["#8b8880"])[0], sari: T_(["#8a7440"])[0] };
 const AZ = 145, SOL = -7.63, SAG = 8.64, SD = 1.12, PAH = -1.12, ARKA = -4.2, OR = [4.6, 1.4]; // OR: cephenin ortası
@@ -21,7 +25,7 @@ export function oglanSeyh(S) {
   const yuz = (a, b) => { const A = Q(...P[a]), B = Q(...P[b]), l = Math.hypot(B[0] - A[0], B[1] - A[1]), T = [(B[0] - A[0]) / l, (B[1] - A[1]) / l], N = [T[1], -T[0]], F = (u, h, d = 0) => [A[0] + T[0] * u + N[0] * d, A[1] + T[1] * u + N[1] * d, g + h]; F.l = l; return F; };
   const TER = 3.1, yer = zeminK(g, [[M, SOL - 0.6, SAG + 1.2, ARKA - 0.5, TER, () => -0.06, 1.2], [M, SOL - 2, SAG + 3, TER + 0.4, TER + 7, () => -0.42, 6]]);
   const o = {
-    C: O, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0.9, 0.2), yari: 9, on: yonV(AZ - 4), tepe: 6, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, icMalzeme: () => malz(cep), yama: { m: Q(0.5, 1), y: 16 }, yayDar: [-8, 8], yer,
+    C: O, g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(0.9, 0.2), yari: 9, on: yonV(AZ - 4), tepe: 6, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g, icMalzeme: () => yasli(malz(cep), YAS), yama: { m: Q(0.5, 1), y: 16 }, yayDar: [-8, 8], yer,
     serbest: (x, y) => { const [u, d] = M.ters(x, y); return u > SOL - 0.4 && u < SAG + 0.4 && d > ARKA - 0.4 && d < (u < 0 ? SD + 0.4 : 0.75) ? false : undefined; },
     dolu: [POL], sil: (b) => { const [u, d] = M.ters(...b.m); return u > SOL - 2 && u < SAG + 2 && d < 9 && d > -5; }, alan: [["kaldirimZ", [Q(SOL - 3, TER + 9), Q(SAG + 4, TER + 9), Q(SAG + 4, ARKA - 1), Q(SOL - 3, ARKA - 1)]]],
     agac: [["cinar", ...Q(SOL - 1.2, 3.4), 1.0], ["cinar", ...Q(SAG + 4.2, -0.8), 0.85], ["cinar", ...Q(SAG + 5.4, 4.6), 0.8]], yuru: [...Q(2, 8), ...Q(2, 0)]
@@ -35,8 +39,8 @@ export function oglanSeyh(S) {
   ];
   o.insan = () => [];
   const T = takim(S, "ogs", { r, L: R.m, dz: R.derz }), { Y, sec, pano, kutu } = T, uv = (u, h) => [u / 4 + 0.13, h / 4];
-  // İç içe halkalı sade göbek (fotoğraftaki kabartmanın ayrıntısı seçilmiyor)
-  const gobek = (F, x, h, q, d, c) => { const m = cep ? 12 : 26, P = (k, i, z) => { const f = (i / m) * 2 * PI; return F(x + q * k * Math.cos(f), h + q * k * Math.sin(f), d + z); }; for (const [a, b, z0, z1, t] of [[0.86, 1, 0.03, 0.004, 0.9], [0.72, 0.86, 0.006, 0.03, 0.75], [0.44, 0.72, 0.02, 0.006, 0.95], [0.3, 0.44, 0.006, 0.02, 0.75], [0, 0.3, 0.034, 0.012, 1.02]]) for (let i = 0; i < m; i++) Y("Mermer").dort(P(a, i, z0), P(b, i, z1), P(b, i + 1, z1), P(a, i + 1, z0), [0, 0, 0.03, 0, 0.03, 0.03, 0, 0.03], kar(c, t)); };
+  // Alçak, sade göbek (fotoğraftaki kabartmanın ayrıntısı seçilmiyor)
+  const gobek = (F, x, h, q, d, c) => { const m = cep ? 12 : 26, P = (k, i, z) => { const f = (i / m) * 2 * PI; return F(x + q * k * Math.cos(f), h + q * k * Math.sin(f), d + z); }; for (const [a, b, z0, z1, t] of [[0.88, 1, 0.022, 0.004, 0.96], [0, 0.88, 0.022, 0.022, 1]]) for (let i = 0; i < m; i++) Y("Mermer").dort(P(a, i, z0), P(b, i, z1), P(b, i + 1, z1), P(a, i + 1, z0), [0, 0, 0.03, 0, 0.03, 0.03, 0, 0.03], kar(c, t)); };
   const derz = (F, L) => { for (const [u, h, w, b] of L) kutu("ogsBoya", F, u, h, w, b, 0, 0.003, R.derz); };
   // Demir şebekeli kemerli sebil penceresi
   function sebilPen(F, x, w, a, y, c) {

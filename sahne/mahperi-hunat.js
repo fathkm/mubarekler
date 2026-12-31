@@ -14,7 +14,8 @@ import { mhCevre } from "./mahperi-hunat-cevre.js";
 const DR = Math.PI / 180, T22 = Math.tan(22.5 * DR), kar = (c, k) => c.map((v) => v * k), RENK = (L) => L.map((c) => renk(c));
 // C merkez, A0 batı yüzünün yönü, AP yüzlerin uzaklığı, RS köşe sütuncesi, IC iç duvar, GH gövde tabanı, HS saçak, HT tepe, KA kaide yarı genişliği
 export const MH = { C: [-0.2, 0.65], A0: 254 * DR, AP: 3.72, RS: 0.24, IC: 3.05, GH: 4.07, HS: 6.0, HT: 12.8, KA: 4.05, ZEM: 0.05, KW: 0.46 };
-export const TAS = RENK(["#8d867b", "#857e74", "#968e81", "#7e776d", "#9a9082", "#8a8175", "#918677"]), SICAK = RENK(["#9c8570", "#a08c74", "#94806c"]), MER = RENK(["#c3c0b8", "#b8b5ad", "#cdcac2", "#aeaba4"]), KUL = RENK(["#c2beb5", "#b4afa5", "#cbc7be", "#aaa59b", "#bdb7ab"]);
+const bazalt = (L, s, k) => L.map((c) => { const g = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11; return c.map((v) => (v + (g - v) * s) * k); });
+export const TAS = bazalt(RENK(["#8d867b", "#857e74", "#968e81", "#7e776d", "#9a9082", "#8a8175", "#918677"]), 0.45, 0.84), SICAK = bazalt(RENK(["#9c8570", "#a08c74", "#94806c"]), 0.62, 0.82), MER = RENK(["#c3c0b8", "#b8b5ad", "#cdcac2", "#aeaba4"]), KUL = RENK(["#c2beb5", "#b4afa5", "#cbc7be", "#aaa59b", "#bdb7ab"]);
 export const siv = (w, y, h) => { const R = (w * w + h * h) / (2 * w), c = R - w; return (u) => y + Math.sqrt(Math.max(0, R * R - (Math.abs(u) + c) ** 2)); };
 export const sivYol = (w, y, h, n = 14, alt = null) => { const R = (w * w + h * h) / (2 * w), c = R - w, a1 = Math.acos(c / R), L = Array.from({ length: n + 1 }, (_, i) => { const a = (a1 * i) / n; return [R * Math.cos(a) - c, y + R * Math.sin(a)]; }); L[n][0] = 0; const T = [...L, ...L.slice(0, -1).reverse().map(([u, v]) => [-u, v])]; return alt === null ? T : [[w, alt], ...T, [-w, alt]]; };
 
@@ -35,12 +36,13 @@ export function mahperiHunat(S) {
   const ig = (a, b, h) => [...P(a, b), G + MH.ZEM + h];
   o.ziyaret = () => [
     { yol: [w(-34, 1.5, 2.2), w(-27, -0.8, 1.8)], bak: w(-6, -2, 7.4), ad: "Hunat Hatun Külliyesi", yazi: "Sağda 635/1238'de tamamlanan cami, solda medrese var. Kümbet ikisinin arasındaki duvarın ardında kalır; meydandan yalnız külâhı görünür." },
-    { yol: [w(-24, 1, 8), w(-15.5, 3.2, 11.4)], bak: w(0, 0, 7.6), ad: "Avludaki kümbet", yazi: "Mahperi Huand Hatun, Selçuklu sultanı I. Alâeddin Keykubad'ın eşi, II. Gıyâseddin Keyhusrev'in annesidir. Kümbetin yapım tarihi yazılı değildir." },
-    { yol: [w(-12, 3.4, 8), w(-9.6, 2.2, 2.4), w(-8.4, 1.4, 1.9)], bak: w(-4.2, 0.2, 3.6), ad: "Mukarnaslı mermer kaide", yazi: "Alttaki kare kaide, sıra sıra taşan mermer mukarnasla genişler. Mezarın kendisi bu bölümün içindeki kapalı alt kattadır." },
-    { yol: [w(-8.6, 1.6, 4.5), w(-7.8, 0.6, 7.2)], bak: w(-3.7, 0.4, 7.9), ad: "Bezemeli yüzler", yazi: "Her yüzde sivri kemeri iki geçme kuşak çevirir. İkiz pencereyi ince mermer bir sütunce ayırır; köşelerde bezemeli sütunceler yükselir." },
-    { yol: [w(-8.6, 1.2, 8.0), w(-7.4, 0.9, 8.2)], bak: w(-3.7, 0.2, 8.75), ad: "Âyetü'l-Kürsî", yazi: "Kemerlerin üstünde gövdeyi dolanan kabartma yazı Âyetü'l-Kürsî'dir. Yukarıda bir sıra mukarnas ve zincir bezemeli saçak uzanır." },
-    { yol: [w(-9, 4, 12), w(-15, 14, 11.5), w(-18.5, 19.6, 4), w(-12.4, 16.6, 1.8)], bak: w(-7.3, 15.7, 2.1), ad: "Medresedeki kapı", yazi: "Kümbetin meydana açılan bir kapısı yoktur. Medrese avlusunda, büyük eyvanın yanındaki bu kapıdan basamaklı bir geçitle çıkılır." },
-    { yol: [w(-8, 15.6, 1.7), w(-0.6, 15.5, 1.7), w(0, 14.6, 1.8), w(0, 7.4, GH + 1.75), ig(0, 3.3, 1.65), ig(0.5, 1.9, 1.65)], bak: ig(-0.25, -1.6, 0.85), ad: "Üst kat", yazi: "Burada üç sembolik sanduka var. Mermer olanı eski bir lahit kapağından işlenmiştir ve Mahperi Huand Hatun'undur; biri torunu Selçuk Hatun'a aittir." },
+    { yol: [w(-24, 1, 1.7), w(-9.4, 4.2, 1.75)], bak: w(-1.2, 0.2, 8.0), ad: "Avludaki kümbet", yazi: "Mahperi Huand Hatun, Selçuklu sultanı I. Alâeddin Keykubad'ın eşi, II. Gıyâseddin Keyhusrev'in annesidir. Kümbetin yapım tarihi yazılı değildir." },
+    { yol: [w(-9.4, 2.4, 1.7), w(-8.4, 1.4, 1.7)], bak: w(-4.2, 0.2, 3.6), ad: "Mukarnaslı mermer kaide", yazi: "Alttaki kare kaide, sıra sıra taşan mermer mukarnasla genişler. Mezarın kendisi bu bölümün içindeki kapalı alt kattadır." },
+    { yol: [w(-9.4, 0.6, 1.7), w(-10.2, -1.6, 1.7)], bak: w(-3.7, 0.0, 7.2), ad: "Bezemeli yüzler", yazi: "Her yüzde sivri kemeri iki geçme kuşak çevirir. İkiz pencereyi ince mermer bir sütunce ayırır; köşelerde bezemeli sütunceler yükselir." },
+    { yol: [w(-11, 0.2, 1.7), w(-11.6, 1.2, 1.75)], bak: w(-3.7, 0.4, 8.7), ad: "Âyetü'l-Kürsî", yazi: "Kemerlerin üstünde gövdeyi dolanan kabartma yazı Âyetü'l-Kürsî'dir. Yukarıda bir sıra mukarnas ve zincir bezemeli saçak uzanır." },
+    { yol: [w(-18.5, 19.6, 1.7), w(-12.4, 16.6, 1.7)], bak: w(-7.3, 15.7, 2.1), ad: "Medresedeki kapı", yazi: "Kümbetin meydana açılan bir kapısı yoktur. Medrese avlusunda, büyük eyvanın yanındaki bu kapıdan basamaklı bir geçitle çıkılır." },
+    { yol: [w(-8, 15.6, 1.7), w(-0.6, 15.6, 1.7), w(0, 14.6, 1.8), w(0, 10.5, o.basamak(10.5) + 1.62)], bak: w(0, 6, GH + 1.3), ad: "Basamaklı geçit", yazi: "Medrese kapısından başlayan basamaklar, avlunun üstünden geçen örtülü bir koridorla kümbetin üst kat kapısına çıkar. Geçidin içi yazılı tarife göre kuruldu." },
+    { yol: [w(0, 7.4, GH + 1.7), ig(0, 3.3, 1.65), ig(0.12, 2.0, 1.65)], bak: ig(-0.25, -1.6, 0.85), ad: "Üst kat", yazi: "Burada üç sembolik sanduka var. Mermer olanı eski bir lahit kapağından işlenmiştir ve Mahperi Huand Hatun'undur; biri torunu Selçuk Hatun'a aittir." },
     { yol: [ig(1.3, 1.5, 1.65), ig(1.7, 1.2, 1.5)], bak: ig(-0.9, -1.4, 3.4), ad: "Mihrap ve kubbe", yazi: "Güneyde mihrap, üstte kubbe bulunur; kubbe dışarıda taş külâhın altında kalır. Serbest iç fotoğraf bulunamadığı için oda yazılı tarife göre kuruldu." }
   ];
   o.insan = () => [[...P(-22, 1.5), Z0, P(-13, 1), "dua", "amca"], [...P(-24, -6), Z0, P(-13, -10), "bagli", "hanim"], [...P(-17.5, 17.8), Z0, P(-7, 15), "dua", "genc"]];
@@ -54,6 +56,8 @@ export function mahperiHunat(S) {
   function kaide() {
     for (let k = 0; k < 4; k++) {
       const F = duzM(C, A0 + k * 90 * DR, KA, Z0), M = (u, h, d = 0) => F(u * (1 + d / KA), h, d), mc = (z = r) => kar(sec(MER, z), 0.86 + z() * 0.16), y = Y("mhMermer");
+      // Kalın kaide duvarının iç yüzü (dışarıdan görünmez; yürüyüş yolu kaideyi dolu sayar)
+      Y("mhTas").dort(M(KA, -0.4, -1.1), M(-KA, -0.4, -1.1), M(-KA, 3.7, -1.1), M(KA, 3.7, -1.1), [0, 0, 2, 0, 2, 1, 0, 1], TAS[3]);
       tasDuvar(Y("mhTas"), M, [-0.4, 0.12, 0.5, 0.9, 1.3, 1.7, 2.1], () => [-KA, KA], { r, en: [0.6, 1.2], g: 0.004, gu: 0.004, renk: (j) => ts(j < 2 ? 0.84 : 0.95) }); profil(y, M, [[-KA, 2.1], [KA, 2.1]], [[0, 0, 0.6], [0.01, 0.03, 0.95], [0.06, 0.035, 1]], mc());
       const sira = [[2.15, 2.52, 0.0, 0.14, 0], [2.52, 2.93, 0.12, 0.29, 1], [2.93, 3.35, 0.27, 0.45, 0]], en = 0.58, N = Math.round((2 * KA) / en), b = (2 * KA) / N;
       sira.forEach(([h0, h1, d0, d1, kay], j) => { for (let i = 0; i < N + kay; i++) { const u0 = Math.max(-KA, -KA + (i - kay / 2) * b), u1 = Math.min(KA, -KA + (i + 1 - kay / 2) * b), c = mc(); goz(ag, y, M, u0, u1, h0, h1, d0, d1, c, { ek: 0.11, w: 0.9, n: N0, m: M0, tepe: 0.95, yay: 0.35 }); if (j && u1 - u0 > 0.3) yaprak(y, M, (u0 + u1) / 2, h0 - 0.02, h1 - 0.05, d0 - 0.07, 0.12, kar(c, 0.86), 1.45); } });
@@ -75,7 +79,7 @@ export function mahperiHunat(S) {
     // Niş dibindeki eşik: duvarla taban silmesi arasını kapatır
     for (const [a, b] of kapi ? [[-w1 - 0.06, -MH.KW], [MH.KW, w1 + 0.06]] : [[-w1 - 0.06, w1 + 0.06]]) sl.dort(M(a, 0.484, 0.03), M(b, 0.484, 0.03), M(b, 0.484, Dp - 0.04), M(a, 0.484, Dp - 0.04), [a / 4, 0, b / 4, 0, b / 4, 0.05, a / 4, 0.05], TAS[2]);
     // İki geçme kuşak: içteki bir kat içeride
-    const kademe2 = (j) => (u, h) => { const z = Math.floor(h * 1.55 + (u > 0 ? 3 : 0) + j * 5); return kar(TAS[(z * 5 + i * 3) % 7], 1.22 + 0.12 * Math.sin(z * 7.3)); };
+    const kademe2 = (j) => (u, h) => { const z = Math.floor(h * 1.55 + (u > 0 ? 3 : 0) + j * 5); return kar(TAS[(z * 5 + i * 3) % 7], 1.14 + 0.12 * Math.sin(z * 7.3)); };
     oy(M, sivYol(w1 + 0.2, KY, oth(0.2), 14, 0.48), 0.205, -0.045, "ince", kademe2(0)); oy(M, sivYol(w1 + 0.42, KY, oth(0.42), 14, 0.48), 0.215, 0, "iri", kademe2(1));
     profil(sl, M, sivYol(w1, KY, h1, 14, 0.48), [[0.0, Dp, 0.5], [0, -0.045, 0.75]], TAS[0]); profil(sl, M, sivYol(w1 + 0.2, KY, oth(0.2), 14, 0.48), [[0, -0.045, 0.45], [0, 0.006, 0.8], [-0.008, 0.006, 1]], TAS[0]);
     // Kemer köşelikleri: batı yüzünde basamaklı, kuzeybatıda kancalı geçme; ötekiler sırayla
@@ -93,7 +97,7 @@ export function mahperiHunat(S) {
     { const N = 28, d = Dp - 0.035, y0 = (u) => { const q = Math.abs(Math.abs(u) - 0.115) / 0.088; return q >= 1 ? 2.98 : 2.98 + 0.15 * (0.55 * Math.sqrt(1 - q * q) + 0.45 * (1 - q)); }; for (let k = 0; k < N; k++) { const a = -w + (2 * w * k) / N, b = a + (2 * w) / N, ya = y0(a), yb = y0(b), ta = Math.max(ya, f(a)), tb = Math.max(yb, f(b)), U = (u) => (MK.dal + 0.06 + (0.88 * (u + w)) / (2 * w)) / KM; Y("mhOyma").dort(M(a, ya, d), M(b, yb, d), M(b, tb, d), M(a, ta, d), [U(a), ya, U(b), yb, U(b), tb, U(a), ta], kar(TAS[4], 1.15)); sl.dort(M(a, ya, d - 0.1), M(b, yb, d - 0.1), M(b, yb, d), M(a, ya, d), [0, 0, 0.01, 0, 0.01, 0.03, 0, 0.03], kar(z, 0.5)); } }
     // Mermer sütunce: kaideli, başlıklı, pahlı
     { const mr = MER[2], y = Y("mhMermer"), m = Dp - 0.075, kt = (h0, h1, q0, q1) => { const F = (q) => [[-q, m + q], [q, m + q], [q, m - q], [-q, m - q]]; const A = F(q0), B2 = F(q1); for (let k = 0; k < 4; k++) { const a = A[k], b = A[(k + 1) % 4], c = B2[(k + 1) % 4], d = B2[k]; y.dort(M(a[0], h0, a[1]), M(b[0], h0, b[1]), M(c[0], h1, c[1]), M(d[0], h1, d[1]), [0, h0 / 4, q0 / 2, h0 / 4, q0 / 2, h1 / 4, 0, h1 / 4], kar(mr, 1.12)); } }; kt(2.44, 2.5, 0.062, 0.062); kt(2.5, 2.545, 0.062, 0.036); kt(2.545, 2.86, 0.036, 0.036); kt(2.86, 2.885, 0.036, 0.055); kt(2.885, 2.91, 0.055, 0.055); kt(2.91, 2.925, 0.044, 0.044); kt(2.925, 2.985, 0.066, 0.07); }
-    q4("mhCam", M, -w, w, 2.44, 3.32, d1 + 0.01, [1, 1, 1]); for (const [a, b] of [[-w, -w + 0.035], [-0.02, 0.02], [w - 0.035, w]]) q4("mhAhsap", M, a, b, 2.44, 3.3, d1 + 0.03, [1, 1, 1]);
+    q4("mhKara", M, -w, w, 2.44, 3.32, d1 + 0.01, [1, 1, 1]); for (const [a, b] of [[-w, -w + 0.035], [-0.02, 0.02], [w - 0.035, w]]) q4("mhAhsap", M, a, b, 2.44, 3.3, d1 + 0.03, [1, 1, 1]);
     // Sivri alınlık çerçevesi
     const u = 0.33; oy(M, [[u + 0.03, 2.93], ...sivYol(u, 3.0, 0.45, 9)].concat([[-u - 0.03, 2.93]]), 0.105, Dp + 0.03, "dal", kar(TAS[2], 1.22)); profil(sl, M, [[u + 0.03, 2.93], ...sivYol(u, 3.0, 0.45, 9), [-u - 0.03, 2.93]], [[0, Dp, 0.55], [0, Dp + 0.03, 1]], TAS[1]);
   }

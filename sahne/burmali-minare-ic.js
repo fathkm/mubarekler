@@ -56,7 +56,7 @@ export function bmIc(S, o) {
   { // giriş duvarı: 2,55 m'ye kadar kesme taş; u doğuya
     const kap = [[-0.86, 0], ...kemerN(0.86, 0.3, 2.2, 14), [0.86, 0]], L = [dortN(-3.5, -2.9, 2.62, 3.35), dortN(2.55, 3.15, 2.62, 3.35), kemL(0, 3.1, 0.6, 0.55, 0.3)], md = kemL(-6.2, 2.7, 0.75, 1.75, 0.5), kd = kemL(6.2, 1.9, 0.86, 1.75, 0.5); yuzN("icBmTas", G1, dortN(-IA, IA, 0, 2.55), 0.02, 0.25, B, [kap, [[kd[0][0], 1.9], [kd.at(-1)[0], 1.9], [kd.at(-1)[0], 2.54], [kd[0][0], 2.54]]]); kut("icBmTas", G1, -1.5, 2.53, 11.4, 0.04, 0, 0.05, kar(B, 0.9)); yuzN("icBmSiva", G1, [[-IA, 2.4], [kd[0][0], 2.4], ...kd.slice(1, -1), [kd.at(-1)[0], 2.4], [IA, 2.4], [IA, 6.2], [-IA, 6.2]], 0, 0.25, SW, [...L, md]); L.forEach((q) => pen(G1, q, 0.5));
     { const A = kemerN(1.35, 0.95, 2.56, 18), A2 = kemerN(1.05, 0.72, 2.56, 18); seritK("icBmTas", G1, A2, ofs(A2, 0.3), 0.02, 4); }
-    yan("icBmTas", G1, kap, 0.02, -0.55, kar(B, 0.85)); yuzN("icBmAhsap", G1, kap, -0.5, 0.6, renk("#8a5a33")); for (const s of [-1, 1]) for (const [h0, h1] of [[0.12, 0.8], [0.95, 1.95]]) kut("icBmAhsap", G1, s * 0.42, h0, 0.56, h1 - h0, -0.5, -0.46, renk("#744826")); kut("icBmAhsap", G1, 0, 0, 0.07, 2.4, -0.5, -0.45, AH2);
+    yan("icBmTas", G1, kap, 0.02, -0.55, kar(B, 0.85));
     // minareye çıkan yüksek kapı
     yan("icBmSiva", G1, md, 0, -0.45, kar(SW, 0.9)); yuzN("icBmAhsap", G1, md, -0.42, 0.6, KY); 
     // kümbete çıkan basamaklar ve kapı

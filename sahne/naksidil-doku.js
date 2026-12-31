@@ -9,9 +9,9 @@ const YAZI = ["قال الله تعالى أولئك يسارعون في الخ�
 const GR = ["#d6d3c8", "#8d8f8b", "#45494a"], GRA = ["#c9c6ba", "#7c7f7c", "#33383a"], SARI = "#b99a55", KREM = "#e2dccf";
 
 // Gri damarlı Marmara mermeri; damarlar çoğunlukla dikine akar
-const mermer = (n) => cz(1024, 1024, "#dcdad4", (x, w, h, r) => {
+const mermer = (n) => cz(1024, 1024, "#dfdbd0", (x, w, h, r) => {
   const say = [["#d3d2ce", 5], ["#e6e4de", 6], ["#cbccca", 3]]; for (const [c, k] of say) for (let i = 0; i < k; i++) { x.globalAlpha = 0.35; x.fillStyle = c; x.fillRect(((r() * 4) | 0) * 256, ((r() * 4) | 0) * 256, 256, 256); } x.globalAlpha = 1;
-  for (let i = 0; i < n; i++) { const X = r() * w, Y = r() * h, L = 160 + r() * 620, e = 0.18 + (r() - 0.5) * 0.35, g = 1 + r() * r() * 22, q = [r() - 0.5, r() - 0.5, r() - 0.5].map((v) => v * 90); x.strokeStyle = `rgba(${r() < 0.75 ? "104,112,121" : "250,249,245"},${0.05 + r() * 0.15})`; x.lineWidth = g; x.lineCap = "round"; for (const a of [-w, 0, w]) for (const b of [-h, 0, h]) { x.beginPath(); x.moveTo(X + a, Y + b); x.bezierCurveTo(X + a + L * e * 0.3 + q[0], Y + b + L * 0.33, X + a + L * e * 0.7 + q[1], Y + b + L * 0.66, X + a + L * e + q[2] * 0.4, Y + b + L); x.stroke(); } }
+  for (let i = 0; i < n; i++) { const X = r() * w, Y = r() * h, L = 160 + r() * 620, e = 0.18 + (r() - 0.5) * 0.35, g = 1 + r() * r() * 22, q = [r() - 0.5, r() - 0.5, r() - 0.5].map((v) => v * 90); x.strokeStyle = `rgba(${r() < 0.75 ? "112,112,108" : "250,249,245"},${0.04 + r() * 0.12})`; x.lineWidth = g; x.lineCap = "round"; for (const a of [-w, 0, w]) for (const b of [-h, 0, h]) { x.beginPath(); x.moveTo(X + a, Y + b); x.bezierCurveTo(X + a + L * e * 0.3 + q[0], Y + b + L * 0.33, X + a + L * e * 0.7 + q[1], Y + b + L * 0.66, X + a + L * e + q[2] * 0.4, Y + b + L); x.stroke(); } }
   x.strokeStyle = "rgba(96,98,98,.34)"; x.lineWidth = 2; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(0, i * 256 + 1); x.lineTo(w, i * 256 + 1); x.stroke(); } leke(x, w, h, 9, 0.12);
 }, 1817);
 
@@ -30,13 +30,13 @@ const ovalS = () => cz(320, 512, null, (x, w, h) => {
     for (const s of [-1, 1]) { ha(X, Y + s * B * 0.935, 15); ha(X, Y + s * B * 0.585, 17); ha(X + s * A * 0.92, Y, 11); ha(X + s * A * 0.57, Y, 10); for (const q of [-1, 1]) { ha(X + s * A * 0.83, Y + q * B * 0.4, 11); ha(X + s * A * 0.48, Y + q * B * 0.33, 11); x.beginPath(); x.moveTo(X + s * A * 0.75, Y + q * B * 0.4); x.lineTo(X + s * A * 0.56, Y + q * B * 0.35); x.stroke(); }
       x.beginPath(); x.moveTo(X, Y + s * B * 0.66); x.quadraticCurveTo(X + 16, Y + s * B * 0.76, X, Y + s * B * 0.87); x.quadraticCurveTo(X - 16, Y + s * B * 0.76, X, Y + s * B * 0.66); x.stroke(); for (const q of [-1, 1]) { x.beginPath(); x.moveTo(X + q * 6, Y + s * B * 0.68); x.bezierCurveTo(X + q * 40, Y + s * B * 0.68, X + q * 22, Y + s * B * 0.85, X + q * 50, Y + s * B * 0.8); x.stroke(); }
       x.beginPath(); x.ellipse(X + s * A * 0.745, Y, A * 0.085, 9, 0, 0, 7); x.stroke(); } };
-  tek("#3a2c1b", 9); tek("#7c6038", 5.5); });
+  tek("#3a2c1b", 9); tek("#8f8a7c", 5.5); });
 
 // Kitabeler: 0 avlu kapısının sokak yüzü, 1 avlu yüzü, 2 türbe kapısı, 3 sebil panosu (okunamayan manzumenin yerine bezeme)
 const yazilar = () => cz(1024, 1024, "#1d3b34", (x) => {
   const kenar = (y, h, z) => { x.fillStyle = z; x.fillRect(0, y, 1024, h); x.strokeStyle = "#d9bd6d"; x.lineWidth = 7; x.strokeRect(16, y + 16, 992, h - 32); x.lineWidth = 2.5; x.strokeRect(30, y + 30, 964, h - 60); };
-  kenar(0, 272, "#1f4038"); yaz(x, YAZI[0], 512, 140, 920, 150, "#ecdca0"); kenar(272, 272, "#24463b"); yaz(x, YAZI[1], 512, 412, 900, 172, "#ecdca0"); x.fillStyle = "#15181d"; x.fillRect(0, 544, 1024, 300); yaz(x, "إن الله يغفر الذنوب جميعا", 512, 660, 560, 118, "#d9bb6a"); yaz(x, "إنه هو الغفور الرحيم", 512, 768, 700, 122, "#d9bb6a");
-  kenar(844, 180, "#24463b"); for (const [X, s] of [[190, 1], [512, -1], [834, 1]]) { sarma(x, X - 75, 934, 52, s, { dal: "#d9bd6d", yaprak: ["#ecdca0", "#d9bd6d"], cicek: ["#ecdca0", "#d9bd6d", "#24463b"], kalin: 4 }); sarma(x, X + 75, 934, 52, -s, { dal: "#d9bd6d", yaprak: ["#ecdca0", "#d9bd6d"], cicek: ["#ecdca0", "#d9bd6d", "#24463b"], kalin: 4 }); } });
+  kenar(0, 272, "#7d9184"); yaz(x, YAZI[0], 512, 140, 920, 150, "#ece6c6"); kenar(272, 272, "#24463b"); yaz(x, YAZI[1], 512, 412, 900, 172, "#ecdca0"); x.fillStyle = "#15181d"; x.fillRect(0, 544, 1024, 300); yaz(x, "إن الله يغفر الذنوب جميعا", 512, 660, 560, 118, "#d9bb6a"); yaz(x, "إنه هو الغفور الرحيم", 512, 768, 700, 122, "#d9bb6a");
+  kenar(844, 180, "#6f877b"); for (const [X, s] of [[190, 1], [512, -1], [834, 1]]) { sarma(x, X - 75, 934, 52, s, { dal: "#d9bd6d", yaprak: ["#ecdca0", "#d9bd6d"], cicek: ["#ecdca0", "#d9bd6d", "#6f877b"], kalin: 4 }); sarma(x, X + 75, 934, 52, -s, { dal: "#d9bd6d", yaprak: ["#ecdca0", "#d9bd6d"], cicek: ["#ecdca0", "#d9bd6d", "#6f877b"], kalin: 4 }); } });
 
 /* ---- Gri kalem işi parçaları ---- */
 const palmet = (x, X, Y, t, R, p = GR) => { for (let i = -3; i <= 3; i++) yaprak(x, X, Y, t + i * 0.33, R * (1 - Math.abs(i) * 0.09), i % 2 ? p[1] : p[0]); for (let i = -3; i <= 3; i++) { x.strokeStyle = p[2]; x.lineWidth = 1.4; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + Math.cos(t + i * 0.33) * R * 0.8, Y + Math.sin(t + i * 0.33) * R * 0.8); x.stroke(); } };
@@ -80,12 +80,14 @@ const sedef = () => cz(64, 256, "#3a2a20", (x, w, h) => { for (let i = 0; i < 8;
 const gun = () => cz(256, 512, "#f1f5f8", (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#f7fafc"); g.addColorStop(0.62, "#e6ecec"); g.addColorStop(1, "#c4cfbf"); x.fillStyle = g; x.fillRect(0, 0, w, h); x.globalAlpha = 0.62; x.drawImage(sebeke("#8d9191", "#8d9191"), 0, 0, w, h); x.globalAlpha = 1; });
 const gunO = () => cz(320, 512, "#f7f9fa", (x, w, h) => { x.globalAlpha = 0.85; x.drawImage(ovalS(), 0, 0, w, h); x.globalAlpha = 1; });
 
+// Cadde kaldırımı: ikişerli dizilmiş koyu küçük taşlar
+const yerT = () => cz(1024, 1024, "#4d463e", (x, w, h, r) => { const b = 64; for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) for (let k = 0; k < 2; k++) { const g = 0.82 + r() * 0.36, d = (i + j) % 2, X = i * b + (d ? 0 : k * 32), Y = j * b + (d ? k * 32 : 0); x.fillStyle = `rgb(${118 * g},${108 * g},${97 * g})`; x.fillRect(X + 1.5, Y + 1.5, (d ? 64 : 32) - 3, (d ? 32 : 64) - 3); } leke(x, w, h, 12, 0.16); }, 1819);
 let onb = null; unutulacak(() => (onb = null));
 export function nvMalzeme(cep) {
   if (onb) return onb; const { Y, ic, tek, M } = malzemeler(cep, { tas: { renk: ["#cbc5b7", "#beb8a9", "#d3cdbf", "#b8b1a1", "#c6c0b0"], sira: 9, yas: 0.13, derz: "#9a9385" } }), MR = doku(mermer(150)), alt = tek(tavan(), true);
-  const yz = tek(yazilar(), true), ku = tek(kubbe(cep ? 1024 : 1536), true), se = tek(sebeke("#8b6c3c", "#3a2b18"), true), us = doku(ustKat());
+  const yz = tek(yazilar(), true), ku = tek(kubbe(cep ? 1024 : 1536), true), se = tek(sebeke("#6e5133", "#2a1d12"), true), us = doku(ustKat());
   return (onb = { ...M,
-    nvMermer: Y({ map: MR, roughness: 0.5 }), nvYazi: Y({ map: yz, roughness: 0.45 }), nvSebeke: Y({ map: se, alphaTest: 0.45, roughness: 0.5, metalness: 0.3 }), nvOval: Y({ map: tek(ovalS(), true), alphaTest: 0.45, roughness: 0.5, metalness: 0.3 }), nvTavan: Y({ map: alt, roughness: 0.95 }), nvKalem: Y({ map: doku(kalem()), roughness: 0.95 }), nvSiva: isle(Y({ color: "#e4e1da", roughness: 0.95 }), "siva", { uv: [4, 4] }), nvAhsap: Y({ roughness: 0.42 }),
+    nvMermer: Y({ map: MR, roughness: 0.5 }), nvYazi: Y({ map: yz, roughness: 0.45 }), nvSebeke: Y({ map: se, alphaTest: 0.45, roughness: 0.5, metalness: 0.3 }), nvOval: Y({ map: tek(ovalS(), true), alphaTest: 0.45, roughness: 0.5, metalness: 0.3 }), nvTavan: Y({ map: alt, roughness: 0.95 }), nvKalem: Y({ map: doku(kalem()), roughness: 0.95 }), nvSiva: isle(Y({ color: "#e4e1da", roughness: 0.95 }), "siva", { uv: [4, 4] }), nvAhsap: Y({ roughness: 0.42 }), nvYer: Y({ map: doku(yerT()), roughness: 0.95 }),
     icNvMermer: ic({ map: MR, roughness: 0.42, color: "#d9d6cf" }), icNvUst: ic({ map: us, roughness: 0.95 }), icNvKubbe: ic({ map: ku, roughness: 0.95 }), icNvKusak: ic({ map: doku(kusak()), roughness: 0.8 }), icNvHali: isle(ic({ color: "#a5142a", roughness: 1 }), "hali", { uv: [2, 2], guc: 0.4, kabart: 0.7, doy: 0.1, dik: false }),
     icNvYesil: ic({ map: doku(kumas("#0f6a60")), roughness: 0.95 }), icNvGri: ic({ map: doku(kumas("#4a4747", "#83807a", "#6d6a66")), roughness: 0.95 }), icNvLaci: ic({ map: doku(kumas("#152a38", "#8f8455", "#6f6a4a")), roughness: 0.95 }), icNvBej: ic({ map: doku(kumas("#a9a183", "#857c5c")), roughness: 0.95 }), icNvSedef: ic({ map: doku(sedef()), roughness: 0.35 }), icNvAhsap: ic({ roughness: 0.45 }), icNvSirma: ic({ color: "#b89a4e", metalness: 0.5, roughness: 0.45 }), icNvGun: ic({ map: tek(gun(), true), emissive: "#ffffff", emissiveMap: tek(gun(), true), emissiveIntensity: 0.9 }), icNvGunO: ic({ map: tek(gunO(), true), emissive: "#ffffff", emissiveMap: tek(gunO(), true), emissiveIntensity: 1 })
   });

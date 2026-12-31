@@ -11,7 +11,7 @@ import { PI, kar, yayN, yayF, kemerTas, kanat, aralikAc } from "./cimcime-ortak.
 import { sbMalzeme, R } from "./sirvanli-baba-doku.js";
 
 const HAM = [2.29, 5.07], TH = PI - 0.123, e0 = [Math.cos(TH), -Math.sin(TH)], n0 = [Math.sin(TH), Math.cos(TH)], D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], K8 = 2 - Math.SQRT2, T22 = Math.tan(PI / 8);
-const MES = { c: [0, 4.85], q: 4.85, p: 0.75, h1: 5.3, q2: 4.2, h2: 6.55, h3: 7.75, R: 3.85, H: 3.0 }, TUR = { c: [-9.0, 8.35], q: 4.15, p: 0.05, h1: 5.2, q2: 3.7, h2: 6.45, q3: 3.4, h3: 7.45, R: 2.75, H: 2.35 };
+const MES = { c: [0, 4.85], q: 4.85, p: 0.75, h1: 5.3, q2: 4.2, h2: 6.55, h3: 7.75, R: 3.66, H: 2.74 }, TUR = { c: [-9.0, 8.35], q: 4.15, p: 0.05, h1: 5.15, q2: 3.7, h2: 6.6, q3: 3.4, h3: 7.95, R: 2.5, H: 1.75, pk: 1.17 };
 // Köşesi pahlı kare: d kadar dışa taşınabilir
 const sekiz = ([x, y], q, c, d = 0) => { const h = q + d, k = c + d * K8; return [[-h + k, -h], [h - k, -h], [h, -h + k], [h, h - k], [h - k, h], [-h + k, h], [-h, h - k], [-h, -h + k]].map(([a, b]) => [x + a, y + b]); };
 
@@ -19,7 +19,7 @@ export function sirvanliBaba(S) {
   const kay = S.t?.kay || [0, 0], C = [HAM[0] - kay[0], HAM[1] - kay[1]], P = (a, b) => [C[0] + e0[0] * a + n0[0] * b, C[1] + e0[1] * a + n0[1] * b], g = S.ham(...P(-2, -3)) + 0.1, W = (a, b, h) => [...P(a, b), g + h], ab = (x, y) => { const p = x - C[0], q = y - C[1]; return [p * e0[0] + q * e0[1], p * n0[0] + q * n0[1]]; }, r = rasgele(1867), cep = !!S.cep, Dk = (a, b, c, d) => [P(a, c), P(b, c), P(b, d), P(a, d)];
   const ici = (a, b, d) => (Math.abs(a) < 4.85 + d && b > -d && b < 9.7 + d) || (a > -13.15 - d && a < -4 && b > 4.2 - d && b < 12.5 + d);
   const o = {
-    C, g, P, W, T: P, merkez: P(-3.5, 5), yari: 14, on: [-n0[0], -n0[1]], tepe: 12, vakit: "aksam", hedefKay: [0, 0], engeller: [], insanOto: 0, icMerkez: P(0, 5), icMalzeme: () => sbMalzeme(S.cep), yama: { m: P(-3, 2), y: 22 },
+    C, g, P, W, T: P, merkez: P(-3.5, 5), yari: 14, on: [-n0[0], -n0[1]], tepe: 12, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icMerkez: P(0, 5), icMalzeme: () => sbMalzeme(S.cep), yama: { m: P(-3, 2), y: 22 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -14.5 - a, a - 7), Math.max(0, -8 - b, b - 13.5)); return g - 0.03 + (h - g + 0.03) * yum(0, 16, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (ici(a, b, 0.4)) return false; if (Math.abs(a) < 1.6 && b > -2.4 && b <= 0) return false; if (a < -4.4 && a > -14 && b > -2 && b < 4.2) return false; return undefined; },
     dolu: [Dk(-4.85, 4.85, 0, 9.7), Dk(-13.15, -4.85, 4.2, 12.5)], sil: (b) => { const [a, q] = ab(...b.m); return a > -16 && a < 8 && q > -7 && q < 16; },
@@ -45,8 +45,8 @@ export function sirvanliBaba(S) {
   function almasik(M, h0, h1, u0, u1, { bos = () => [], delik = [] } = {}) {
     pano("sbDuz", M, D4(u0, u1, h0, h1), -0.014, kar(R.harc, M.k * 0.95), undefined, delik); let h = h0;
     const ara = (y0, y1) => { let L = [[u0, u1]]; for (const [a, b] of [...bos(y0 + 0.01), ...bos(y1 - 0.01)]) L = L.flatMap(([p, q]) => (b <= p || a >= q ? [[p, q]] : [[p, a], [b, q]].filter(([s, t]) => t - s > 0.05))); return L; }, K = R.moloz.map((c) => kar(c, M.k)), Hr = kar(R.harc, M.k * 0.95);
-    while (h < h1 - 0.02) { let b = 0.17 + r() * 0.15; if (h + b > h1 - 0.1) b = h1 - h; for (const [p, q] of ara(h, h + b)) moloz(M, h, h + b, p, q, K, Hr, { boy: [b, b], en: cep ? [0.3, 0.7] : [0.16, 0.44], ton: nem }); h += b; if (h >= h1 - 0.12) continue;
-      const n = 1 + ((r() * 2.6) | 0); for (let i = 0; i < n && h < h1 - 0.06; i++) { for (const [p, q] of ara(h, h + 0.07)) { let u = p; while (u < q - 0.03) { const w = Math.min(q - u, 0.2 + r() * 0.2); if (r() > 0.1) { const y = h + 0.018 + (r() - 0.5) * 0.008, t = 0.036 + r() * 0.01, z = 0.004 + r() * 0.012, a = u + 0.008, e = u + w - 0.008, c = kar(sec(R.tugla), M.k * (0.88 + r() * 0.22) * nem(u, h)); Y("Duz").dort(M(a, y, z), M(e, y, z), M(e, y + t, z), M(a, y + t, z), [a / 4, y / 4, e / 4, y / 4, e / 4, (y + t) / 4, a / 4, (y + t) / 4], c); Y("Duz").dort(M(a, y, -0.014), M(e, y, -0.014), M(e, y, z), M(a, y, z), [0, 0, 0.06, 0, 0.06, 0.01, 0, 0.01], kar(c, 0.6)); } u += w; } } h += 0.066; } }
+    while (h < h1 - 0.02) { let b = 0.15 + r() * 0.15; if (h + b > h1 - 0.1) b = h1 - h; for (const [p, q] of ara(h, h + b)) moloz(M, h, h + b, p, q, K, Hr, { boy: [b, b], en: cep ? [0.3, 0.7] : [0.18, 0.5], ton: nem }); h += b; if (h >= h1 - 0.12) continue;
+      const n = 2 + ((r() * 2.3) | 0); for (let i = 0; i < n && h < h1 - 0.06; i++) { for (const [p, q] of ara(h, h + 0.07)) { let u = p; while (u < q - 0.03) { const w = Math.min(q - u, 0.2 + r() * 0.2); if (r() > 0.1) { const y = h + 0.018 + (r() - 0.5) * 0.008, t = 0.036 + r() * 0.01, z = 0.004 + r() * 0.012, a = u + 0.008, e = u + w - 0.008, c = kar(sec(R.tugla), M.k * (0.88 + r() * 0.22) * nem(u, h)); Y("Duz").dort(M(a, y, z), M(e, y, z), M(e, y + t, z), M(a, y + t, z), [a / 4, y / 4, e / 4, y / 4, e / 4, (y + t) / 4, a / 4, (y + t) / 4], c); Y("Duz").dort(M(a, y, -0.014), M(e, y, -0.014), M(e, y, z), M(a, y, z), [0, 0, 0.06, 0, 0.06, 0.01, 0, 0.01], kar(c, 0.6)); } u += w; } } h += 0.066; } }
   }
   const kose = (M, u0, u1, h0, h1, yan) => { const H = [h0]; while (H.at(-1) < h1 - 0.5) H.push(H.at(-1) + 0.34 + r() * 0.14); H.push(h1); tasDuvar(Y("Tas"), (u, h, z = 0) => M(u, h, z + 0.034), H, (h) => { let j = 0; while (j < H.length - 2 && H[j + 1] <= h) j++; const e = j % 2 ? 0.28 : 0; return [u0 - (yan < 0 ? e : 0), u1 + (yan > 0 ? e : 0)]; }, { r, en: [0.42, 0.85], g: 0.004, gu: 0.004, dd: 0.03, derz: kar(R.derz, M.k), kal: () => (r() - 0.5) * 0.01, renk: (_, z, u, h) => kar(sec(R.kesme, z), M.k * (0.93 + z() * 0.12) * nem(u, h)) }); };
 
@@ -76,9 +76,9 @@ export function sirvanliBaba(S) {
   }
   /* ---------- Pencere ---------- */
   const PW = 0.6, PA = 1.25, PY = 3.25, PH = 0.6, pf = (x, k = 0) => yayF(PW + k, PH + k, PY, 0.05, x);
-  const pencDelik = (x) => [[x - PW, PA], ...yayN(PW, PH, PY, 0.05, 24, x), [x + PW, PA]], pencBos = (x) => (h) => { if (h < PA - 0.12) return []; let q = PW + 0.14; const f = pf(x, 0.14); if (h > PY) { while (q > 0 && f(x + q) < h) q -= 0.02; } return q > 0.02 ? [[x - q, x + q]] : []; };
-  function pencere(M, x) {
-    const N = (u, h, z = 0) => M(x + u, h, z), c = () => kar(sec(R.kesme), M.k * (0.94 + r() * 0.1)), ic = yayN(PW, PH, PY, 0.05, 28), dis = yayN(PW + 0.31, PH + 0.31, PY, 0.05, 28), z = -0.3; kemerTas(Y("Tas"), N, ic, dis, 9, 0.034, c, { derz: kar(R.derz, M.k), bos: 0.003, dd: 0.03 });
+  const pencDelik = (x, m = 1) => [[-PW, PA], ...yayN(PW, PH, PY, 0.05, 24), [PW, PA]].map(([u, h]) => [x + u * m, PA + (h - PA) * m]), pencBos = (x, m = 1) => (h0) => { const h = PA + (h0 - PA) / m; if (h < PA - 0.12) return []; let q = PW + 0.14; const f = pf(0, 0.14); if (h > PY) { while (q > 0 && f(q) < h) q -= 0.02; } return q > 0.02 ? [[x - q * m, x + q * m]] : []; };
+  function pencere(M, x, m = 1) {
+    const N = (u, h, z = 0) => M(x + u * m, PA + (h - PA) * m, z), c = () => kar(sec(R.kesme), M.k * (0.94 + r() * 0.1)), ic = yayN(PW, PH, PY, 0.05, 28), dis = yayN(PW + 0.31, PH + 0.31, PY, 0.05, 28), z = -0.3; kemerTas(Y("Tas"), N, ic, dis, 9, 0.034, c, { derz: kar(R.derz, M.k), bos: 0.003, dd: 0.03 });
     for (const s of [-1, 1]) { let y = PA; for (const h of [0.52, 0.44, 0.56, 0.48]) { kutu("sbTas", N, s * (PW + 0.155), y, 0.306, h - 0.005, -0.1, 0.034, c()); y += h; } } kutu("sbTas", N, 0, PA - 0.2, 2 * PW + 0.62, 0.195, -0.1, 0.045, c());
     const p = [[-PW, PA], ...ic, [PW, PA]]; yanlar("sbDuz", N, [...p, p[0]], 0.034, z, kar(R.silme, M.k * 0.72)); pano("sbCam", N, p, z);
     // Beyaz boyalı doğrama ve demir parmaklık
@@ -89,7 +89,7 @@ export function sirvanliBaba(S) {
   function yapi(B, { pen = [], kapi = false }) {
     const A = sekiz(B.c, B.q, B.p), q3 = B.q3 || B.q2, F2 = sekiz(B.c, B.q2, 0.55), O = sekiz(B.c, q3, q3 * K8);
     for (let i = 0; i < 8; i++) { const M = duv(A[i], A[(i + 1) % 8]), L = M.l / 2, h1 = B.h1; if (L < 0.06) continue;
-      if (i % 2) kose(M, -L, L, -0.7, h1, 0); else { const on = i === 0, xs = on ? pen : [], kd = on && kapi, dl = [...xs.map(pencDelik), ...(kd ? [D4(-0.92, 0.92, 0, 2.5)] : [])], bs = xs.map(pencBos), e = B.p > 0.3 ? 0.78 : 0.5; almasik(M, -0.7, h1, -L + e * 0.6, L - e * 0.6, { delik: dl, bos: (h) => [...bs.flatMap((f) => f(h)), ...(kd && h < 2.5 + 0.2 ? [[-1.05, 1.05]] : [])] }); kose(M, -L, -L + e, -0.7, h1, 1); kose(M, L - e, L, -0.7, h1, -1); for (const x of xs) pencere(M, x); if (kd) giris(M); }
+      if (i % 2) kose(M, -L, L, -0.7, h1, 0); else { const on = i === 0, xs = on ? pen : [], kd = on && kapi, dl = [...xs.map((x) => pencDelik(x, B.pk)), ...(kd ? [D4(-0.92, 0.92, 0, 2.5)] : [])], bs = xs.map((x) => pencBos(x, B.pk)), e = B.p > 0.3 ? 0.78 : 0.5; almasik(M, -0.7, h1, -L + e * 0.6, L - e * 0.6, { delik: dl, bos: (h) => [...bs.flatMap((f) => f(h)), ...(kd && h < 2.5 + 0.2 ? [[-1.05, 1.05]] : [])] }); kose(M, -L, -L + e, -0.7, h1, 1); kose(M, L - e, L, -0.7, h1, -1); for (const x of xs) pencere(M, x, B.pk); if (kd) giris(M); }
       kirpi(M, h1); etek(M, h1 + 0.31, 0.4, -(B.q - B.q2) - 0.02, 0.4); }
     // Kasnak ve köşelerdeki omuzlar
     const h0 = B.h1 + 0.35; for (let i = 0; i < 8; i++) { const M = duv(O[i], O[(i + 1) % 8]), L = M.l / 2, kp = kapi && i === 0, dl = kp ? [[[-0.2, 6.0], ...yayN(0.2, 0.2, 6.2, 0, 12), [0.2, 6.0]]] : []; almasik(M, h0, B.h3, -L, L, { delik: dl, bos: kp ? (h) => (h > 5.9 && h < 6.45 ? [[-0.24, 0.24]] : []) : undefined });

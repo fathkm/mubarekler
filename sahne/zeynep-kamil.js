@@ -38,8 +38,8 @@ export function zeynepKamil(S) {
     { yol: [W(10.4, -2.7, 1.7), W(9.6, -2.4, 1.7)], bak: W(1.5, 0, 3.4), ad: "Zeynep Hanım ve Yusuf Kâmil Paşa Türbesi", yazi: "Hastane, okul ve çeşme gibi hayırlar yaptıran çiftin türbesidir. Sadrazam Yusuf Kâmil Paşa 1876’da vefat edince hastanenin bahçesine defnedildi; türbeyi 1880’de eşi Zeynep Hanım yaptırdı." },
     { yol: [W(8.8, -2.0, 1.72), W(7.9, -1.5, 1.75)], bak: W(3.1, 0.1, 3.05), ad: "Mermer pencere", yazi: "Sarı sıvalı duvarda, üçgen alınlıklı mermer bir çerçeve ve demir parmaklık vardır. Köşelerde uzunlu kısalı mermer taşlar, üstte geniş bir saçak dolaşır. Kurşun kubbenin yüksekliği yaklaşık çizildi." },
     { yol: [W(6.6, 3.0, 1.8), W(5.4, 6.6, 1.8), W(1.6, 7.4, 1.8)], bak: W(0, 3.0, 2.5), ad: "Giriş", yazi: "Türbe sekizgen planlıdır, fakat köşeleri dar olduğu için dışarıdan dört yüzlü görünür. Kapı hiçbir fotoğrafta görünmediğinden yeri ve biçimi yaklaşık çizildi." },
-    { yol: [W(0, 5.6, 1.95), W(0, 3.05, F + 1.72)], bak: W(0, -0.6, F + 1.32), ad: "Türbenin içi", yazi: "Yeşil örtülü sandukalardan soldakinin levhasında Yusuf Kâmil Paşa’nın, ortadakinde Zeynep Hanım’ın adı yazar. Sağdaki üçüncü sandukada ad levhası görünmüyor. Burada bir Fâtiha okunur." },
-    { yol: [W(0, 2.2, F + 1.6)], bak: W(0, -1.4, F + 4.3), ad: "Boyalı tavan", yazi: "Duvarlar ve sekiz dilimli tavan, kıvrık yapraklar ve çiçeklerle boyanmıştır. Tavanın üst bölümü fotoğrafta görünmediği için yaklaşık çizildi." }
+    { yol: [W(0, 5.6, 1.95), W(0, 2.55, F + 1.68)], bak: W(0, -0.6, F + 1.32), ad: "Türbenin içi", yazi: "Yeşil örtülü sandukalardan soldakinin levhasında Yusuf Kâmil Paşa’nın, ortadakinde Zeynep Hanım’ın adı yazar. Sağdaki üçüncü sandukada ad levhası görünmüyor. Burada bir Fâtiha okunur." },
+    { yol: [W(0, 2.1, F + 1.6)], bak: W(0, -1.4, F + 4.3), ad: "Boyalı tavan", yazi: "Duvarlar ve sekiz dilimli tavan, kıvrık yapraklar ve çiçeklerle boyanmıştır. Tavanın üst bölümü fotoğrafta görünmediği için yaklaşık çizildi." }
   ];
   o.insan = () => [];
   const T = takim(S, "zyk", { r, L: R.tas, dz: R.harc }), { Y, sec, pano, kutu } = T;

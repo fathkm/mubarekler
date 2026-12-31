@@ -28,9 +28,9 @@ export function serefHan(S) {
     { yol: [w(-14, 13, 4.5), w(-9.8, 9.6, 1.9)], bak: w(1, 4, 4.6), ad: "Şerefiye avlusu", yazi: "Şeref Han, 1529'da Bitlis'te cami, medrese, imaret, hamam ve türbeden oluşan Şerefiye Külliyesi'ni yaptırdı. Türbe avlunun doğu ucundadır." },
     { yol: [w(-7, 6.4, 1.8), w(-5.2, 4.0, 1.7)], bak: w(0, 4.45, 2.7), ad: "Taç kapı", yazi: "Kapı, geçmeli taş bezemeyle çevrili sivri kemerli bir nişin içindedir. Üstündeki kitabe aşınmıştır ve fotoğraflardan güvenle okunamadı, modelde yüzeyi sade bırakıldı. İçeriden fotoğraf bulunmadığı için kapı kapalıdır. Burada ayakta, sessizce Fâtiha okunur." },
     { yol: [w(-1.5, 14, 2.2), w(-0.8, 12.4, 1.8)], bak: w(3, 5.5, 4.6), ad: "Kareden sekizgene", yazi: "Gövde altta karedir. Köşeler ters üçgen yüzeylerle kesilir ve sekizgene döner. Üstünü sekiz dilimli taş külah örter." },
-    { yol: [w(22, 20, 7), w(20.5, 14.5, 5)], bak: w(4.4, 2.4, 3.6), ad: "Dere cephesi", yazi: "Türbenin doğu yüzü dereye bakar. Taş şebekeli penceresi bu cephededir. Soldaki yüksek duvar avluya geçilen taç kapının yan yüzüdür." },
-    { yol: [w(-3, 17, 3), w(-7, 13.5, 2.0)], bak: w(-9, 0, 4.2), ad: "Son cemaat yeri", yazi: "Caminin önünde yuvarlak sütunlara oturan beş sivri kemerli son cemaat yeri uzanır. Arkada caminin taş külahlı büyük kubbesi yükselir." },
-    { yol: [w(26, 30, 26), w(22, 27, 21)], bak: w(-3, 2, 4), ad: "Cami, türbe, medrese", yazi: "Dere kıyısındaki külliyede cami, türbe ve medrese aynı avluyu paylaşır. Minare camiden ayrı, medresenin yanındadır." }
+    { yol: [w(1.0, 12.6, 1.75), w(2.0, 12, 1.7)], bak: w(6.6, 3.0, 2.8), ad: "Dere kenarı", yazi: "Avlu burada alçak bir duvarla biter, ötesi deredir. Türbenin dereye bakan yüzü duvarın gerisinde kalır; taş şebekeli penceresi o yüzdedir ve buradan yandan seçilir." },
+    { yol: [w(-3, 17, 1.75), w(-7, 13.5, 1.75)], bak: w(-9, 0, 4.2), ad: "Son cemaat yeri", yazi: "Caminin önünde yuvarlak sütunlara oturan beş sivri kemerli son cemaat yeri uzanır. Arkada caminin taş külahlı büyük kubbesi yükselir." },
+    { yol: [w(-4, 17, 1.75), w(-1, 20, 1.75)], bak: w(-2.5, 2, 4.6), ad: "Cami, türbe, medrese", yazi: "Dere kıyısındaki külliyede cami, türbe ve medrese aynı avluyu paylaşır. Minare camiden ayrı, medresenin yanındadır." }
   ];
   o.yap = () => { suz(); turbe(); cami(); kapi(); medrese(); kiyi(); ot(); };
   const F_ = (a, b, z = g) => yuzS(S, yuz(S, a, b, z)), dv = (F, ad, sh, z, kal, c = B) => F.sek(ad, sh, z, kal, c, UV), EP = 0.012;

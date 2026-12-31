@@ -18,6 +18,6 @@ const Im = (f, o = {}) => Ic({ map: doku(f()), roughness: 0.95, side: 2, ...o })
 // Avlu döşemesi: düz taş plaklar
 const dosT = () => { const n = 1024, [c, x] = tuval(n, n), r = rasgele(4030); x.fillStyle = "#a59b88"; x.fillRect(0, 0, n, n); for (let j = 0; j < 4; j++) for (let i = 0; i < 3; i++) { const w = n / 3, X = i * w + (j % 2 ? w / 2 : 0); for (const d of [0, -n]) { x.fillStyle = ["#cbbfa8", "#c2b69e", "#d3c8b3", "#bdb098"][(r() * 4) | 0]; x.fillRect(X + d + 3, j * 256 + 3, w - 6, 250); } } for (let i = 0; i < 16000; i++) { x.fillStyle = `rgba(${r() < 0.55 ? "92,82,66" : "240,232,214"},${r() * 0.2})`; x.fillRect(r() * n, r() * n, 1 + r() * 3, 1 + r() * 2); } return c; };
 export const hqMalzeme = (cep) => sekizMalzeme("hq", cep, 4000, { guc: 0.5 }, () => ({
-  hqYan: M(siraT(BLOK, 1.78, ILK, SON, 4001, 1.0, "#a89c86")), hqKes: M(siraT(CB, 2, 0, 4, 4007, 1.0, "#c2b496")), hqDos: M(dosT), ...ortakM("hq", cep, 4012, "#cfc3ac"),
+  hqYan: M(siraT(BLOK, 1.78, ILK, SON, 4001, 1.0, "#a89c86")), hqKes: M(siraT(CB, 2, 0, 4, 4007, 1.0, "#c2b496")), hqDos: M(dosT), hqDosIsik: M(dosT), ...ortakM("hq", cep, 4012, "#cfc3ac"), hqDemir: Mt({ roughness: 0.6, metalness: 0.3, side: 2 }),
   icHqHarc: Im(purT(4002)), icHqTas: Im(purT(4003, 1.5)), icHqOrtu: Im(ortuT, { roughness: 0.85 }), icHqLev: Ic({ map: doku(levT(), { tekrar: false }), roughness: 0.4, side: 2 }), icHqDuz: Ic({ roughness: 0.6, side: 2 })
 }));

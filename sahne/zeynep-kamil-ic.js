@@ -25,7 +25,7 @@ export function icKur(S, o, T) {
   }
   for (let i = 0; i < 8; i++) {
     const az = AZ - 45 * i, M = icYuz(C, az, i % 2 ? AC : A, Z), ana = i % 2 === 0, B = ana ? BA : BC, uvY = (u, h) => [(u + B) / (2 * B), (h - HD) / (HW - HD)], uvD = (u, h) => [(u + B) / (2 * B), h / HD], kapi = i === 2, h0 = P0 - F, h1 = P1 - F;
-    if (kapi) { const w = KW + 0.04, D = [[-w, 0.002], [w, 0.002], [w, KH], [-w, KH]]; pano(G("Dado"), M, D4(-B, B, 0, HD), 0, [1, 1, 1], uvD, [D4(-w, w, 0.002, HD - 0.001)]); pano(G("Yuz"), M, D4(-B, B, HD, HW), 0, [1, 1, 1], uvY, [D4(-w, w, HD + 0.001, KH)]); yanlar(G("Siva"), M, [D[1], D[2], D[3], D[0]], 0, -0.1, R.krem); baslik(M, w + 0.2, KH + 0.16, KH - 0.45, 0.12); }
+    if (kapi) { const w = KW + 0.04, D = [[-w, 0.002], [w, 0.002], [w, KH], [-w, KH]]; for (const [a, b] of [[-B, -w], [w, B]]) { pano(G("Dado"), M, D4(a, b, 0, HD), 0, [1, 1, 1], uvD); pano(G("Yuz"), M, D4(a, b, HD, HW), 0, [1, 1, 1], uvY); } pano(G("Yuz"), M, D4(-w, w, KH, HW), 0, [1, 1, 1], uvY); yanlar(G("Siva"), M, [D[1], D[2], D[3], D[0]], 0, -0.1, R.krem); baslik(M, w + 0.2, KH + 0.16, KH - 0.45, 0.12); }
     else if (ana) { // derin pencere: açık mavi yanlar, yeşil sürme çerçeve
       const w = PW + 0.04, D = D4(-w, w, h0, h1); pano(G("Dado"), M, D4(-B, B, 0, HD), 0, [1, 1, 1], uvD, [D4(-w, w, h0, HD - 0.001)]); pano(G("Yuz"), M, D4(-B, B, HD, HW), 0, [1, 1, 1], uvY, [D4(-w, w, HD + 0.001, h1)]); yanlar(G("Siva"), M, [...D, D[0]], 0, -0.235, R.mavi); pano(G("Bahce"), M, D, -0.235, [1, 1, 1], (u, h) => [(u + w) / (2 * w), (h - h0) / (h1 - h0)]);
       for (const x of [-w + 0.04, 0, w - 0.04]) kutu(G("Ahsap"), M, x, h0, x ? 0.08 : 0.04, h1 - h0, -0.23, -0.17, R.dograma); for (const h of [h0, h0 + 0.52, h0 + 1.02, h0 + 1.56, h1 - 0.08]) kutu(G("Ahsap"), M, 0, h, 2 * w, h === h0 + 1.02 ? 0.08 : 0.045, -0.23, -0.175, R.dograma); if (!cep) for (let j = 1; j < 9; j++) kutu(G("Demir"), M, -w + (j * 2 * w) / 9, h0, 0.014, h1 - h0, -0.233, -0.224, [0.75, 0.78, 0.76]); baslik(M, w + 0.2, 3.2, 2.2, 0.2);
@@ -40,7 +40,7 @@ export function icKur(S, o, T) {
     const n = cep ? 10 : 18, v = (j) => (j / n) * 1.5472, e = yonV(az), V = (x, j) => { const s = 0.94 * Math.cos(v(j)), q = (ana ? A : AC) * s, u = x * B * s; return [C[0] + e[0] * q + e[1] * u, C[1] + e[1] * q - e[0] * u, Z + ZT + HT * Math.sin(v(j))]; };
     ag(Y("Dilim"), (a, j) => V(a - 1, j), 2, n, () => [1, 1, 1], (a, j) => [0.5 + (a - 1) * 0.5 * Math.cos(v(j)), j / n]); for (let j = 1; j <= n; j++) cubuk(S, G("Siva"), V(1, j - 1), V(1, j), 0.022, R.mor, 5);
   }
-  silmeCok(Y("Siva"), ters(A), Z + HW - 0.04, [[0, 0, 0.8], [0.03, 0.02, 0.9], [0.03, 0.04, 1]], R.mor); silmeCok(Y("Siva"), ters(A), Z + HW + HF, [[0, 0, 0.7], [0.05, 0.02, 0.8], [0.06, 0.09, 1], [0.1, 0.11, 0.8], [0.15, 0.17, 0.95], [0.16, 0.27, 1.05], [0.19, 0.29, 0.85], [0.17, 0.33, 1.1]], renk("#9c7758"));
+  silmeCok(Y("Siva"), ters(A), Z + HW - 0.04, [[0, 0, 0.8], [0.03, 0.02, 0.9], [0.03, 0.04, 1]], R.mor); silmeCok(Y("Siva"), ters(A), Z + HW + HF, [[0, 0, 0.7], [0.05, 0.02, 0.8], [0.06, 0.09, 1], [0.1, 0.11, 0.8], [0.15, 0.17, 0.95], [0.16, 0.27, 1.05], [0.19, 0.29, 0.85], [0.17, 0.33, 1.1]], renk("#a08170"));
   { const h = Z + ZT + HT - 0.05; ag(Y("Gobek"), (i, j) => { const f = (i / 24) * 2 * PI, q = Math.max(0.002, j * 0.25); return [C[0] + Math.sin(f) * q, C[1] + Math.cos(f) * q, h - j * 0.012]; }, 24, 2, () => [1, 1, 1], (i, j) => [0.5 + (j / 4) * Math.sin((i / 24) * 2 * PI), 0.5 + (j / 4) * Math.cos((i / 24) * 2 * PI)]); }
   avize(S, Z + 2.66, Z + ZT + HT - 0.05);
   // Üç sanduka; başları güneybatıda
@@ -61,5 +61,5 @@ function avize(S, y, tavan) {
 }
 export function zykCanli(o, S, K, sahne) {
   const at = (a, b, h) => { const q = [...Q(a, b), o.g + F + h]; return [q[0], q[2], -q[1]]; };
-  return canliYap(S, K, sahne, zykMalzeme(S.cep), { at, spot: [1.4, 1.7, 4.0], hedef: [0, -0.4, 0.8], guc: 8, isik: [["#ffe6bd", [0, 0, 3.0], 5, 8], ["#ffeccc", [0, 1.6, 2.4], 2.2, 6], ["#ffe9c8", [0, 0, 4.4], 2.6, 5]], gun: ["icZykBahce"], bas: [["icAlev", 2.2]], kam: [0, 1.9, 1.7], icerde(x, y, h) { return Math.hypot(x - C[0], y - C[1]) < 3.3 && h > o.g + 0.4 && h < o.g + 7.4; } });
+  return canliYap(S, K, sahne, zykMalzeme(S.cep), { at, spot: [1.4, 1.7, 4.0], hedef: [0, -0.4, 0.8], guc: 8, isik: [["#fff0dc", [0, 0, 3.0], 3.6, 8], ["#f2f1ee", [0, 1.6, 2.4], 1.9, 6], ["#fff1dd", [0, 0, 4.4], 1.8, 5]], gun: ["icZykBahce"], bas: [["icAlev", 2.2]], kam: [0, 1.9, 1.7], icerde(x, y, h) { return Math.hypot(x - C[0], y - C[1]) < 3.3 && h > o.g + 0.4 && h < o.g + 7.4; } });
 }

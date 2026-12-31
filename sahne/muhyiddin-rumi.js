@@ -5,8 +5,8 @@
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
-import { tasDuvar, duzM, ot, ag } from "./uc-kumbetler-orgu.js";
-import { takim, sirala } from "./tahir-zuhre-orgu.js";
+import { duzM, ot, ag } from "./uc-kumbetler-orgu.js";
+import { takim } from "./tahir-zuhre-orgu.js";
 import { PI, kar, aralikAc } from "./cimcime-ortak.js";
 import { icinde } from "./yapi.js";
 import { muMalzeme, R } from "./muhyiddin-rumi-doku.js";
@@ -23,25 +23,27 @@ export function muhyiddinRumi(S) {
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < K + 0.35 && Math.abs(b) < K + 0.35) return false; if (a > EK.a0 - 0.2 && a < EK.a1 + 0.3 && b > EK.b0 - 0.3 && b < EK.b1 + 0.25) return false; if (a > 4.95 && a < 7.4 && b > 1.75 && b < 4.2) return false; if (a > -3 && a < 2.7 && b > 2 && b < 3.6) return false; if ([solb, arka, arka2].some((p) => icinde(p, x, y))) return false; return undefined; },
     dolu: [solb, arka, arka2, Q(-K, EK.a1, -K, K)], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 5 || [solb, arka, arka2].some((p) => icinde(p, ...b.m)),
     alan: [["kaldirimZ", Q(-16, 22, 8.5, 12.6)], ["tasZ", Q(-7.2, 12, -4.6, 8.6)], ["cim", Q(-9, 14, -7.4, -4.4)], ["cim", Q(-9.5, -5.2, -6, 3.4)]],
-    agac: [["servi", ...P(...TA), 0.55], ["cinar", ...P(-14, 11.5), 0.75]],
+    agac: [["cinar", ...P(-14, 11.5), 0.75]],
     bakis: { u: n, e: 0.12, d: 15 }, yuru: [...P(1.5, 11), ...P(1.2, 5.6)]
   };
   o.bakisSec = () => { const dik = globalThis.innerWidth < globalThis.innerHeight * 0.8, s = dik ? 0.02 : 0.1; Object.assign(o.bakis, { u: [n[0] + t[0] * s, n[1] + t[1] * s], e: dik ? 0.16 : 0.11, d: dik ? 21 : 14.5 }); }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(3.2, 13.2, 1.7), W(2.8, 11.8, 1.7)], bak: W(1.3, 0, 2.8), ad: "Muhyiddin-i Rumi Türbesi", yazi: "Türbe Burhaniye'de, binaların arasındaki küçük bir avludadır. Kare gövdesi kaba moloz taştan örülmüştür. Üstünü yeşile boyanmış bir kubbe örter." },
-    { yol: [W(3.1, 7.4, 1.65), W(2.4, 5.35, 1.5)], bak: W(1.95, K, 0.72), ad: "Tanıtım levhası", yazi: "Muhyiddin-i Rumi hakkında bilinenler bu mermer levhadan gelir. Levhaya göre Yanya doğumludur, Emir Sultan'ın öğrencilerindendir ve Burhaniye'deki Koca Cami'yi yaptırmıştır." },
+    { yol: [W(3.1, 7.4, 1.65), W(2.4, 5.35, 1.6)], bak: W(1.95, K, 0.85), ad: "Tanıtım levhası", yazi: "Muhyiddin-i Rumi hakkında bilinenler bu mermer levhadan gelir. Levhaya göre Yanya doğumludur, Emir Sultan'ın öğrencilerindendir ve Burhaniye'deki Koca Cami'yi yaptırmıştır." },
     { yol: [W(0.6, 5.6, 1.65), W(-1.0, 5.3, 1.65)], bak: W(-0.8, K, 1.75), ad: "Taş duvar ve pencereler", yazi: "Taşların arasındaki kalın harç, taşlardan daha önde durur. Ön yüzde demir parmaklıklı iki alçak pencere vardır. Soldaki levha türbenin onarımını anlatır." },
     { yol: [W(2.6, 6.4, 1.65), W(4.1, 5.2, 1.65)], bak: W(4.3, EK.b1, 1.5), ad: "Giriş bölümü", yazi: "Türbeye sağ yandaki küçük bölümden girilir. Ahşap kapının iki yanı cam tuğladır. İçerinin fotoğrafı bulunamadığı için içi çizilmedi; ziyaret burada biter. Levhada, türbede oğlu Hasan Çelebi'nin de yattığı yazar. Burada sessizce Fâtiha okunur." }
   ];
   o.insan = () => [[...P(8.6, 1.2), g, P(4, -0.5), "dua", cep ? "ceketli" : "amca", 1]];
   const T = takim(S, "mu", { r, L: R.tas, dz: R.harc }), { Y, sec, pano, yanlar, kutu, izgara } = T, yuz = (k, A = K, c = C) => duzM(c, AZ + (k * PI) / 2, A, g), PZ = [0.945, -1.225];
 
+  // Eksiz moloz yüz: gözeler tek düzlemde, delikler boş
+  function duvar(M, u0, u1, h0, h1, ad, del, renk) { const bol = (a, b, ek) => { const n = Math.ceil((b - a) / ad), L = [...Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n), ...ek].sort((p, q) => p - q); return L.filter((v, i) => !i || v - L[i - 1] > 1e-4); }, A = bol(u0, u1, del.flatMap((q) => [q.u0, q.u1])), B = bol(h0, h1, del.flatMap((q) => [q.alt, q.ust()])), F = Y("Orgu"); for (let i = 1; i < A.length; i++) for (let j = 1; j < B.length; j++) { const [a, b, c, e] = [A[i - 1], A[i], B[j - 1], B[j]], u = (a + b) / 2, h = (c + e) / 2; if (del.some((q) => u > q.u0 && u < q.u1 && h > q.alt && h < q.ust())) continue; F.dort(M(a, c), M(b, c), M(b, e), M(a, e), [a / 4, c / 4, b / 4, c / 4, b / 4, e / 4, a / 4, e / 4], renk(u, h)); } }
   function govde() {
     // Dört moloz yüz: k = 0 ön (cadde), 1 sol, 2 arka, 3 sağ (giriş bölümü tarafı)
     const leke = Array.from({ length: 10 }, () => [r() * 6 - 3, 0.35 + r() * 0.8, r() * 6]);
     for (let k = 0; k < 4; k++) { const M = yuz(k), wx = 0.315, y0 = 0.72, y1 = 1.76, del = k ? [] : PZ.map((u) => ({ u0: u - wx, u1: u + wx, alt: y0, ust: () => y1 }));
       const ton = (u, h) => { let q = 1 - 0.2 * Math.exp(-Math.max(0, h) / 0.3); const s = HD - h; q *= 1 - 0.34 * Math.exp(-s / 0.35); for (const [x, w, f] of leke) q *= 1 - 0.1 * Math.exp(-(((u - x) / w) ** 2)) * Math.max(0, 1 - s / (1.6 + Math.sin(f) * 0.8)); return q * (0.97 + 0.05 * Math.sin(u * 1.7 + k * 2 + h * 1.1)); };
-      tasDuvar(Y("Orgu"), M, sirala(-0.5, HD, 0.22), () => [-K, K], { r: () => 0.5, en: [0.25, 0.25], g: 0, gu: 0, dd: 0.02, delik: del, renk: (_, z, u, h) => { const q = ton(u, h), s = Math.max(0, Math.min(1, (h - 3.3) / 0.6)); return [q * 1.0, q * (1 - 0.05 * s), q * (1 - 0.1 * s)]; } }); if (k) continue;
+      duvar(M, -K, K, -0.5, HD, 0.25, del, (u, h) => { const q = ton(u, h), s = Math.max(0, Math.min(1, (h - 3.3) / 0.6)); return [q * 1.0, q * (1 - 0.03 * s), q * (1 - 0.06 * s)]; }); if (k) continue;
       // Pencereler: çimento pervaz, kaba lento, ince mermer denizlik, lokmalı demir
       PZ.forEach((x, i) => { const p = [[x - wx, y0], [x - wx, y1], [x + wx, y1], [x + wx, y0], [x - wx, y0]]; pano("muTas", M, [[x - wx - 0.07, y0 - 0.02], [x + wx + 0.06, y0 - 0.04], [x + wx + 0.08, y1 + 0.02], [x - wx - 0.08, y1 + 0.03]], 0.012, kar(R.harc, 1.04), undefined, [D4(x - wx, x + wx, y0, y1)]); yanlar("muDuz", M, p, 0.012, -0.34, kar(R.harc, 0.86)); pano("muCam", M, D4(x - wx, x + wx, y0, y1), -0.33); kutu("muDuz", M, x, y0 - 0.055, 2 * wx + 0.1, 0.055, -0.06, 0.05, kar(R.mermer, 0.86));
         const lt = i ? [[-0.43, 1.79], [0.42, 1.78], [0.4, 2.1], [0.3, 2.13], [-0.32, 2.11], [-0.4, 2.0]] : [[-0.56, 1.8], [0.55, 1.79], [0.56, 2.1], [0.2, 2.09], [-0.1, 2.12], [-0.5, 2.09], [-0.57, 1.95]]; pano("muTas", M, lt.map(([u, h]) => [x + u, h]), 0.022, i ? kar(R.tas[2], 0.98) : R.lento); yanlar("muTas", M, [...lt, lt[0]].map(([u, h]) => [x + u, h]).reverse(), 0.022, -0.01, kar(R.harc, 0.6)); if (!i) for (const [u, w, c] of [[-0.12, 0.2, 0.5], [0.12, 0.13, 0.4]]) pano("muDuz", M, [[x + u - w, 1.84], [x + u + w, 1.83], [x + u + w * 0.7, 2.07], [x + u - w * 0.8, 2.08]], 0.024 + c * 0.004, R.lento.map((v, j) => v + (R.pas[j] - v) * c));
@@ -93,14 +95,17 @@ export function muhyiddinRumi(S) {
     for (const [a, b, w, H, e] of [[-6.1, 1.1, 0.5, 1.05, 0.05], [-6.6, -0.5, 0.42, 0.72, -0.05], [-6.3, -2.4, 0.4, 0.8, 0.04]]) { const f = 0.35, M = (u, h, d = 0) => W(a + u * Math.cos(f) + d * Math.sin(f), b - u * Math.sin(f) + (d - h * 0.05) * Math.cos(f), h), E = [[-w / 2, -0.2], [w / 2, -0.2], [w / 2 + e, H * 0.95], [w * 0.2, H], [-w * 0.1, H * 0.95], [-w / 2, H * 1.02]]; pano("muEski", M, E, 0.05, [1, 1, 1], (u, h) => [0.5 + u / (w * 1.25), h / (H * 1.05)]); pano("muBoya", M, E, -0.05, R.yesilK); yanlar("muBoya", M, [...E, E[0]].reverse(), 0.05, -0.05, kar(R.yesilK, 0.85)); for (let i = 0; i < 5; i++) ot(Y("Ot"), W(a + (r() - 0.5) * 0.9, b + 0.1 + (r() - 0.5) * 0.4, 0), 0.12 + r() * 0.16, r, R.ot, 6); }
     for (let i = 0; i < (cep ? 40 : 190); i++) { const s = r() < 0.5; ot(Y("Ot"), W(s ? -9 + r() * 1.9 : -5 + r() * 15, s ? -4 + r() * 7 : -6.6 + r() * 2.1, 0), 0.05 + r() * 0.14, r, R.ot, 5); }
   }
+  // Çiçeklikteki servi: gövdesi 1,4 m'ye kadar çıplak, tacı ince ve pürüzlü
+  function servi() { const [a, b] = [6.02, 2.95], p = P(a, b), prof = (s) => (0.16 + 0.62 * Math.sin(Math.min(1, s * 2.5 + 0.12) * PI * 0.5)) * Math.pow(1 - s, 0.62) + 0.02; S.torna("muOt", p, [[0.1, g + 0.02], [0.065, g + 0.3], [0.055, g + 1.5], [0.05, g + 3], [0.01, g + 6.6]], 9, R.govde); const kop = Array.from({ length: 110 }, () => [r() * 2 * PI, r(), r()]);
+    for (let i = 0; i < (cep ? 4500 : 24000); i++) { const o = kop[i % 110], s = Math.min(0.995, Math.max(0, o[1] ** 1.25 + (r() - 0.5) * 0.09)), h = 1.36 + s * 5.9, d0 = r(), q = prof(s) * (0.25 + 0.75 * Math.sqrt(d0)) * (0.66 + 0.42 * o[2]), f = o[0] + (r() - 0.5) * 0.7, X = Math.cos(f), V = Math.sin(f), w = (cep ? 0.035 : 0.014) + r() * 0.013, l = (cep ? 0.17 : 0.08) + r() * 0.1, c = kar(sec(R.servi), 0.3 + 0.3 * o[2] + 0.6 * d0), F = (k, y, e) => W(a + X * (q + e) - V * k, b + V * (q + e) + X * k, y); Y("Ot").dort(F(-w, h, 0), F(w, h, 0), F(w * 0.3, h + l, 0.05), F(-w * 0.3, h + l, 0.05), [0, 0, 1, 0, 1, 1, 0, 1], c); } }
   // Komşu binalar: türbeye bakan yüzleri penceresiz, krem sıvalı
   function komsu() {
     const yap1 = (p, H, bos, moloz, c) => { const N = p.length, dip = Math.min(...p.map((q) => S.ham(...q))) - g - 1; p.forEach((a, i) => { const b = p[(i + 1) % N], l = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], M = (u, h, e = 0) => [a[0] + d[0] * u + d[1] * e, a[1] + d[1] * u - d[0] * e, g + h], L = [];
-        if (!bos.includes(i)) for (let h = 0.95; h < H - 1.6; h += 3) for (let k = 0, m = Math.max(1, Math.floor(l / 3.2)); k < m; k++) L.push(D4((l * (k + 0.5)) / m - 0.6, (l * (k + 0.5)) / m + 0.6, h, h + 1.35)); const m0 = moloz === i ? 1.95 : dip; if (moloz === i) { tasDuvar(Y("Orgu"), M, sirala(dip, m0, 0.4), () => [0, l], { r: () => 0.5, en: [0.5, 0.5], g: 0, gu: 0, dd: 0.02, renk: (_, z, u, h) => { const q = 0.93 - 0.14 * Math.exp(-Math.max(0, h) / 0.3); return [q, q * 0.98, q * 0.96]; } }); kutu("muDuz", M, l / 2, m0 - 0.03, l, 0.06, -0.05, 0.05, kar(R.krem, 0.9)); }
+        if (!bos.includes(i)) for (let h = 0.95; h < H - 1.6; h += 3) for (let k = 0, m = Math.max(1, Math.floor(l / 3.2)); k < m; k++) L.push(D4((l * (k + 0.5)) / m - 0.6, (l * (k + 0.5)) / m + 0.6, h, h + 1.35)); const m0 = moloz === i ? 1.95 : dip; if (moloz === i) { duvar(M, 0, l, dip, m0, 0.5, [], (u, h) => { const q = 0.93 - 0.14 * Math.exp(-Math.max(0, h) / 0.3); return [q * 0.9, q * 0.8, q * 0.74]; }); kutu("muDuz", M, l / 2, m0 - 0.03, l, 0.06, -0.05, 0.05, kar(R.krem, 0.9)); }
         const m = Math.max(1, Math.round(l / 5)), u5 = (j) => (l * j) / m; if (L.length) pano("muSiva", M, D4(0, l, m0, H), 0, c, undefined, L); else for (let j = 0; j < m; j++) pano("muSiva", M, D4(u5(j), u5(j + 1), m0, H), 0, c); for (const q of L) { yanlar("muSiva", M, [...q, q[0]].reverse(), 0, -0.14, kar(c, 0.82)); pano("muCam", M, q, -0.12); const [x0, y0] = q[0], [x1, y1] = q[2]; for (const [u, h, w, b] of [[(x0 + x1) / 2, y0, x1 - x0, 0.06], [(x0 + x1) / 2, y1 - 0.06, x1 - x0, 0.06], [x0 + 0.03, y0, 0.06, y1 - y0], [x1 - 0.03, y0, 0.06, y1 - y0], [(x0 + x1) / 2, y0, 0.06, y1 - y0]]) kutu("muDuz", M, u, h, w, b, -0.12, -0.07, [0.86, 0.86, 0.84]); kutu("muDuz", M, (x0 + x1) / 2, y0 - 0.07, x1 - x0 + 0.16, 0.07, -0.05, 0.06, kar(c, 0.92)); } }); };
     const cati = (p, H, eg, c) => { const u = [p[1][0] - p[0][0], p[1][1] - p[0][1]], l = Math.hypot(...u), e = u.map((v) => v / l), w = Math.hypot(p[2][0] - p[1][0], p[2][1] - p[1][1]), m = [0, 1].map((i) => (p[0][i] + p[1][i] + p[2][i] + p[3][i]) / 4); S.kirma({ m, u: e, L: l, W: w }, g + H, { tasma: 0.28, egim: eg, r: c, baca: false }); };
     yap1(solb, 8.7, [0, 1], -1, R.krem); cati(solb, 8.7, 0.34, [0.86, 0.8, 0.76]); yap1(arka, 4.5, [1], 1, R.krem); { const p = [arka[1], arka[2], arka[3], arka[0]]; cati(p, 4.5, 0.3, [0.86, 0.8, 0.76]); } yap1(arka2, 7.4, [1], -1, R.krem2); S.b("muDuz").duz(arka2.slice(), null, g + 7.4, kar(R.krem2, 0.8)); S.silme("muDuz", arka2, g + 7.2, 0.35, 0.12, kar(R.krem2, 0.95));
   }
-  o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 14 && b > -7 && b < 17; }); govde(); giris(); cevre(); komsu(); };
+  o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 14 && b > -7 && b < 17; }); govde(); giris(); cevre(); servi(); komsu(); };
   return o;
 }

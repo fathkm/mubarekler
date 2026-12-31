@@ -73,7 +73,12 @@ export function hzSitMakami(S) {
     { const N = hat([0, 0], [AR, 0]); kutu("Acik", N, 3.37, 2.86, 0.62, 0.17, 0, 0.3, R.tasA); }
   }
   function zemin() {
-    const n = cep ? 6 : 12, m = cep ? 12 : 26; ag(I("Hali"), (i, j) => W(AR - (AR * i) / n, (L * j) / m, 0), n, m, (i, j) => sic(kar(R.hali, 0.86 + 0.14 * yum((j / m) * 1.6))), (i, j) => [(AR - (AR * i) / n) / 0.95, ((L * j) / m) / 0.95]); for (const a of [1.71, 2.87, 3.99, 5.19]) for (const w of [0.115]) I("Serit").dort(W(a + w, 0.02, 0.004), W(a - w, 0.02, 0.004), W(a - w, L, 0.004), W(a + w, L, 0.004), [1, 0, 0, 0, 0, L / 0.46, 1, L / 0.46], sic(kar(R.hali, 0.95)));
+    const n = cep ? 6 : 12, m = cep ? 12 : 26; ag(I("Hali"), (i, j) => W(AR - (AR * i) / n, (L * j) / m, 0), n, m, (i, j) => sic(kar(R.hali, (0.72 + 0.28 * yum((j / m) * 1.5)) * (0.8 + 0.2 * yum((i / n) * 2.2)))), (i, j) => [(AR - (AR * i) / n) / 0.95, ((L * j) / m) / 0.95]); for (const a of [1.71, 2.87, 3.99, 5.19]) for (const w of [0.115]) I("Serit").dort(W(a + w, 0.02, 0.004), W(a - w, 0.02, 0.004), W(a - w, L, 0.004), W(a + w, L, 0.004), [1, 0, 0, 0, 0, L / 0.46, 1, L / 0.46], sic(kar(R.hali, 0.95)));
+  }
+  // Güney pencerelerinden düşen güneş: dörder gözlü ışık lekeleri (yerleri birinci fotoğraftan ölçüldü)
+  function gunes() {
+    const gz = (h, c, L0, ad = "Hali", k = 0.95) => L0.forEach(([a0, a1, b0, b1, e = 0.05]) => I(ad).dort(W(a0, b0, h), W(a1, b0, h), W(a1 + e, b1, h), W(a0 + e, b1, h), [a0 / k, b0 / k, a1 / k, b0 / k, a1 / k, b1 / k, a0 / k, b1 / k], sic(c)));
+    const L0 = [[1.0, 1.11, 10.23, 10.6], [0.94, 1.12, 9.9, 10.03], [1.35, 1.74, 9.94, 10.08, 0], [1.28, 1.76, 10.27, 10.6]]; gz(0.004, R.gunes, L0); gz(0.004, R.gunes, L0.map(([a, c, b, d, e]) => [a, c, b - 8.27, d - 8.27, e]).filter((q) => q[2] < 1 || q[0] > 9)); gz(0.2275, R.gunesM, [[0.77, 0.98, 12.17, 12.49, 0.07], [1.2, 1.38, 12.25, 12.49], [1.17, 1.5, 12.66, 12.86, 0.06]], "Mermer", 0.8); gz(0.2275, R.gunesM, [[0.8, 1.0, 4.5, 4.82, 0.07], [1.05, 1.3, 4.62, 4.86, 0.02]], "Mermer", 0.8);
   }
   // Makam: koyu ahşap kaide, mermer tabla, üstünde yuvarlak sırtlı taş ve eğik levha
   function makam(a0, a1, b0, b1, tb, yazili) {
@@ -90,7 +95,7 @@ export function hzSitMakami(S) {
   }
   function esya() {
     // Kitaplık: iki bölüm, şaşırtmalı gözler
-    const N = hat([6.06, 2.52], [6.06, 5.64]), D = -0.36, c = kar(R.ahsap, 0.8), H = 1.05; pano("icStAhsap", hat([6.42, 2.52], [6.42, 5.64]), D4(0, N.l, 0, H), 0.02, sic(kar(R.ahsapK, 0.6)), u2(1)); for (const u of [0.013, 1.55, 1.58, N.l - 0.013]) kutu("Ahsap", N, u, 0, 0.026, H, D, 0, c); for (let i = 0; i <= 5; i++) kutu("Ahsap", N, N.l / 2, 0.06 + i * 0.195, N.l, 0.022, D, 0, c); for (const o0 of [0, 1.57]) for (let i = 0; i < 5; i++) for (const t of i % 2 ? [0.36, 0.74] : [0.26, 0.54, 0.8]) kutu("Ahsap", N, o0 + t * 1.55, 0.08 + i * 0.195, 0.02, 0.175, D, -0.01, c); kutu("Ahsap", N, N.l / 2, H, N.l + 0.04, 0.022, D, 0.015, kar(c, 1.1));
+    const N = hat([6.06, 2.52], [6.06, 5.64]), D = -0.36, c = kar(R.ahsap, 0.72), H = 1.05; pano("icStAhsap", hat([6.42, 2.52], [6.42, 5.64]), D4(0, N.l, 0, H), 0.02, sic(kar(R.ahsapK, 0.75)), u2(1)); for (const u of [0.013, 1.55, 1.58, N.l - 0.013]) kutu("Ahsap", N, u, 0, 0.026, H, D, 0, c); for (let i = 0; i <= 5; i++) kutu("Ahsap", N, N.l / 2, 0.06 + i * 0.195, N.l, 0.022, D, 0, c); for (const o0 of [0, 1.57]) for (let i = 0; i < 5; i++) for (const t of i % 2 ? [0.36, 0.74] : [0.26, 0.54, 0.8]) kutu("Ahsap", N, o0 + t * 1.55, 0.08 + i * 0.195, 0.02, 0.175, D, -0.01, c); kutu("Ahsap", N, N.l / 2, H, N.l + 0.04, 0.022, D, 0.015, kar(c, 1.1));
     { const V = hat([5.98, 1.86], [5.98, 2.46]); kutu("Ahsap", V, 0.3, 0, 0.6, 0.98, -0.5, 0, kar(c, 0.75)); for (const h of [0.08, 0.52]) kutu("Ahsap", V, 0.3, h, 0.48, 0.4, 0, 0.02, kar(c, 0.55)); kutu("Mermer", V, 0.3, 0.98, 0.66, 0.035, -0.53, 0.03, R.mermer); }
     // Tabure
     { const c0 = [6.05, 6.15], z = 0.42, q = (i, k, h) => { const f = PI / 4 + (i * PI) / 2; return W(c0[0] + Math.cos(f) * k, c0[1] + Math.sin(f) * k, h); }; for (let i = 0; i < 4; i++) { cubuk(S, "icStPlastik", q(i, 0.27, 0), q(i, 0.2, z), 0.024, sic(R.plastik), 8); cubuk(S, "icStPlastik", q(i, 0.21, z - 0.03), q(i + 1, 0.21, z - 0.03), 0.022, sic(R.plastik), 8); } const T = hat([c0[0] - 0.17, c0[1] + 0.17], [c0[0] + 0.17, c0[1] + 0.17]); kutu("Plastik", T, 0.17, z - 0.02, 0.34, 0.035, -0.34, 0, R.plastik); }
@@ -102,6 +107,6 @@ export function hzSitMakami(S) {
     const yuz = (L0, ad) => L0.forEach((p, i) => { const N = hat(p, L0[(i + 1) % L0.length]), U = (u, h) => [u / 1.8, h / 1.45]; pano("stDis", N, D4(0, N.l, -1.6, HD), 0, R.dis, U); kirSer(K, "stKir", N, [0, N.l, -0.3, HD], undefined, i * 0.2, 0.006, 9); K.kutu("stTas", N, N.l / 2, HD, N.l + 0.24, 0.16, -0.4, 0.12, R.silme); void ad; }); yuz(DI); yuz(AV); for (const [a0, a1, b0, b1] of [[-0.9, 11.1, -6.7, 16.2], [-0.9, 6.35, -50.3, -6.7], [6.35, 33.5, -50.3, -41.9], [17, 31, -41.9, -6.7], [11.1, 31, -6.7, 0.6]]) Y("Yer").dort(W(a0, b1, HD + 0.08), W(a1, b1, HD + 0.08), W(a1, b0, HD + 0.08), W(a0, b0, HD + 0.08), uv, R.dam);
     const Zd = (a, b) => S.ham(...P(a, b)) - g + 0.03; ortu(ag, Y("Zemin"), W, [-4, -0.85, -3, 20], Zd, [6, 26], [0.95, 0.94, 0.9]); ortu(ag, Y("Zemin"), W, [-0.9, 14, 16.15, 20], Zd, [16, 6], [0.95, 0.94, 0.9]);
   }
-  o.yap = () => { uc(); yanduvar(); sutunlar(); zemin(); makam(0.35, 1.35, 3.86, 5.5, 4.48, false); makam(0.53, 1.55, 12.1, 14.0, 13.4, true); uctaki(); esya(); dis(); void r; bosalt(S, o, [[-1, 11.2, -51, 16.4], [11, 33.6, -51, 0.7]]); };
+  o.yap = () => { uc(); yanduvar(); sutunlar(); zemin(); makam(0.35, 1.35, 3.86, 5.5, 4.48, false); makam(0.53, 1.55, 12.1, 14.0, 13.4, true); uctaki(); gunes(); esya(); dis(); void r; bosalt(S, o, [[-1, 11.2, -51, 16.4], [11, 33.6, -51, 0.7]]); };
   return o;
 }
