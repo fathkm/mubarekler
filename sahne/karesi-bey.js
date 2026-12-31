@@ -1,5 +1,6 @@
 // KARESİ BEY TÜRBESİ (Balıkesir, 1920'de yeniden yapıldı): iki sokağın köşesini dönen kavisli taş cephe, dokuz sivri kemerli göz; içeride kûfî yazılı yüksek lahit ve beş alçak sanduka.
 // Dayanak: Dosseman'ın Commons'taki fotoğrafları (CC BY-SA 4.0) ve Ollios'un iç fotoğrafı. Cephe yayı OSM bina çizgisinden; yükseklikler pencere eninden ve göz aralığından.
+import { icIsik } from "./bulut-k-isik.js";
 import { B, renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -123,6 +124,6 @@ export function karesiBey(S) {
       ag(Yi("Kadife"), (i, j) => { const f = (i / 40) * 2 * PI, [e, h] = [[0.13, 0.18], [0.165, 0.2], [0.17, 0.3], [0.165, 0.4], [0.14, 0.47], [0.08, 0.52], [0.004, 0.53]][j], k = 1 + 0.018 * Math.sin(i * 1.57 + j * 0.6); return [md[0] + e * k * Math.cos(f), md[1] + e * k * Math.sin(f), z + h]; }, 40, 6, R.kavuk); const b = V(-1.27, 0, 0); S.torna("icKrMermer", [b[0], b[1]], [[0.1, g + F0 + GH], [0.13, g + F0 + GH + 0.05], [0.165, g + F0 + GH + 0.17], [0.15, g + F0 + GH + 0.28], [0.08, g + F0 + GH + 0.36], [0.002, g + F0 + GH + 0.39]], 18, R.mermer); }
   }
   o.yap = () => { for (const ad of ["cephe", "gozler", "cati", "cevre", "ic"]) fn[ad](); };
-  o.icCanli = (K, sahne) => { const at = (a, b, h) => [a, g + h, -b]; return canliYap(S, K, sahne, krMalzeme(S.cep), { at, spot: [0.8, -3.2, 3.3], hedef: [-0.8, 0.6, 0.9], guc: 13, isik: [["#fff6ea", [-0.6, -1.6, 3.0], 24, 15], ["#eef3ff", [3, 0.4, 2.4], 9, 9]], bas: [["icKrLamba", 1.2]], kam: [-1.4, -2.6, 1.9], icerde: (x, y, h) => h > g - 0.1 && h < g + 3.65 && PIP(IC, x, y) }); };
+  o.icCanli = (K, sahne) => { const at = (a, b, h) => [a, g + h, -b]; const n = K.children.length, pen = N.slice(0, -1).map((_, i) => { const u = (U[i] + U[i + 1]) / 2, p = M(u, 2.2, -0.5), q = M(u, 2.2, -1.5); return [[p[0], g + 2.4, -p[1]], [q[0] - p[0], 0, p[1] - q[1]], 1.5]; }); return icIsik(canliYap(S, K, sahne, krMalzeme(S.cep), { at, spot: [0.8, -3.2, 3.3], hedef: [-0.8, 0.6, 0.9], guc: 13, isik: [["#fff6ea", [-0.6, -1.6, 3.0], 24, 15], ["#eef3ff", [3, 0.4, 2.4], 9, 9]], bas: [["icKrLamba", 1.2]], kam: [-1.4, -2.6, 1.9], icerde: (x, y, h) => h > g - 0.1 && h < g + 3.65 && PIP(IC, x, y) }), K, n, krMalzeme(S.cep), { pen, orta: at(-1, -1, 2), guc: 7, renk: "#e8efe6", noktaRenk: "#eceee4", spot: 0.35, nokta: 0.22, ortam: 0.6, ton: { icKrSiva: [1.14, 1.16, 1.15], icKrZemin: [0.82, 0.84, 0.88], icKrOrtu: [0.75, 0.8, 0.8] } }); };
   return o;
 }

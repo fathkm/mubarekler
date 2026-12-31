@@ -17,7 +17,7 @@ const kursun = () => cz(512, 512, "#85888b", (x, w, h, r) => { for (let i = 0; i
 // Kabartma: açık taş üstünde kıvrık dallar
 const oyma = (z, k, ac, o = 1) => () => cz(1024 * o, 512 * o, z, (x, w, h) => { x.scale(o, o); for (const [d, c] of [[4, k], [0, ac]]) for (let j = 0; j < 4; j++) for (let i = 0; i < 8; i++) sarma(x, 64 + i * 128 + d, 64 + j * 128 + d, 62, (i + j) % 2 ? 1 : -1, { dal: c, yaprak: [c, c], cicek: [c, c, z], kalin: 9, bas: i + j }); leke(x, w / o, h / o, 5, 0.14); });
 const meander = () => cz(256, 64, "#6b5a58", (x, w) => { x.strokeStyle = "#e0dcd6"; x.lineWidth = 6; for (let i = 0; i < 4; i++) { const X = i * 64; x.beginPath(); x.moveTo(X, 52); x.lineTo(X + 6, 52); x.lineTo(X + 6, 14); x.lineTo(X + 52, 14); x.lineTo(X + 52, 40); x.lineTo(X + 24, 40); x.lineTo(X + 24, 28); x.lineTo(X + 38, 28); x.stroke(); x.beginPath(); x.moveTo(X + 6, 52); x.lineTo(X + 64, 52); x.stroke(); } x.fillStyle = "#d8d2c8"; x.fillRect(0, 0, w, 4); x.fillRect(0, 60, w, 4); });
-const kadife = (z) => () => cz(256, 256, z, (x, w, h, r) => { for (let i = 0; i < 900; i++) { x.fillStyle = r() < 0.5 ? "rgba(0,0,0,.09)" : "rgba(255,255,255,.035)"; x.fillRect(r() * w, r() * h, 3 + r() * 18, 2 + r() * 8); } leke(x, w, h, 7, 0.22); });
+const kadife = (z) => () => cz(256, 256, z, (x, w, h, r) => { for (let i = 0; i < 5200; i++) { x.strokeStyle = r() < 0.55 ? "rgba(0,0,0,.1)" : "rgba(255,225,250,.05)"; x.lineWidth = 0.6 + r(); const X = r() * w, Y = r() * h; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + (r() - 0.5) * 5, Y + 2 + r() * 6); x.stroke(); } leke(x, w, h, 7, 0.16); });
 
 let onb = null; unutulacak(() => (onb = null));
 export function gopMalzeme(cep) {

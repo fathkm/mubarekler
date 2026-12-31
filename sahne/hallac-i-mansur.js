@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki dört fotoğraf (güneyden dış, kapı, iki iç). Dış kamera haritadaki bina sınırıyla birlikte, içtekiler kapı ve pencerelerle birlikte çözüldü.
 // Tahmin: kuzey ve doğu yüzler, giriş bölümünün batı yüzü, kemer sayısı ve tavanı, kubbe içinin fotoğrafta görünmeyen üst bölümü, ağaçların yeri.
 // Yerel eksen: a doğuya, b güneye (bahçeye) doğru, h yerden yukarı; (0, 0) kare odanın ortası.
+import { icIsik } from "./bulut-k-isik.js";
 import { izTakim } from "./bulut-k-iz.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI, aralikAc } from "./cimcime-ortak.js";
@@ -29,7 +30,7 @@ export function hallacMansur(S) {
   const X = eksen(S, C0, 172.6, [A, B], 0.1), { P, ab, W: V, g, hat, pol } = X, cep = !!S.cep, CC = [-1.6, 0], A1 = 12, B0 = -8, B1 = 18, A0 = (b) => Math.max(-15, -12.7 - 0.547 * b);
   const icB = (a, b, p = 0) => a > PA - p && a < A + p && Math.abs(b) < B + p, alan = (a, b) => a > A0(b) && a < A1 && b > B0 && b < B1;
   const o = sahneO(S, X, {
-    merkez: P(...CC), yari: 9, tepe: 8.9, alttan: 1, vakit: "ogle", icKat: g + FI, icMerkez: P(0, 0), icMalzeme: () => hlcmMalzeme(S.cep), icCanli: (K, s) => canli(K, s), hedefKay: P(-1.9, 0.5).map((v, i) => v - P(...CC)[i]), bakisAyar: { u: -0.42, e: 0.03, d: 16, dik: { s: -0.42, e: 0.06, d: 25 } }, yayDar: [-3, 3], yama: { m: P(-1, 4), y: 30 },
+    merkez: P(...CC), yari: 9, tepe: 8.9, alttan: 1, vakit: "ogle", icKat: g + FI, icMerkez: P(0, 0), icMalzeme: () => hlcmMalzeme(S.cep), icCanli: (K, s) => { const n = K.children.length; return icIsik(canli(K, s), K, n, hlcmMalzeme(S.cep), { cam: ["icHmGun"], orta: [P(0, 0)[0], g + FI + 2.2, -P(0, 0)[1]], guc: 9, renk: "#e8edf2", taban: 0.08, spot: 0.5, nokta: 0.24, ortam: 0.6 }); }, hedefKay: P(-1.9, 0.5).map((v, i) => v - P(...CC)[i]), bakisAyar: { u: -0.42, e: 0.03, d: 16, dik: { s: -0.42, e: 0.06, d: 25 } }, yayDar: [-3, 3], yama: { m: P(-1, 4), y: 30 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), b2 = Math.max(B0, Math.min(B1, b)), a2 = Math.max(A0(b2), Math.min(A1, a)), d = Math.hypot(a - a2, b - b2), z = g - (d ? 0.08 : 0.35); return z + (h - z) * yum(0, 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(b - BD) < 0.25 && a > -A - 0.9 && a < -IA + 0.5) return true; if (Math.abs(a) < IA - 0.35 && Math.abs(b) < IB - 0.35) return !(a > -2.3 && a < 0.7 && b > 0.1) && !(a > -1.9 && a < 1.75 && b < -1.0); if (a > PA + 0.9 && a < -A - 0.5 && Math.abs(b) < 2.3) return true; if (a < PA + 1 && a > PA - 1 && Math.abs(b) < 0.8) return true; return icB(a, b, 0.4) ? false : alan(a, b) ? true : undefined; },
     dolu: [pol([[-A, B], [A, B], [A, -B], [-A, -B]])], sil: (q) => { const [a, b] = ab(...q.m); return icB(a, b, 1); }, alan: [["zemin", pol([[A0(B1) - 2, B1 + 2], [A1 + 2, B1 + 2], [A1 + 2, B0 - 2], [A0(B0) - 1, B0 - 2]])]], agac: [], yuru: [...P(-6, 9), ...P(-10.5, 0.5)]
@@ -39,7 +40,7 @@ export function hallacMansur(S) {
     { yol: [V(-7.4, 14.2, 1.7), V(-6.2, 11.4, 1.7)], bak: V(-1, 0, 3.6), ad: "Hallâc-ı Mansûr", yazi: "Gelibolu’da, Hallâc-ı Mansûr adına yapılmış makamın bahçesindeyiz. Kaynağa göre burada kabri yoktur; asıl hatıra yeri Bağdat’tadır." },
     { yol: [V(-1.2, 8.4, 1.7), V(-0.9, 7.2, 1.7)], bak: V(0.2, 3.4, 3.0), ad: "Duvarlar", yazi: "Taşlar tek tek tuğlayla çevrilmiş. Üstte petek biçimli, altta sarı taş çerçeveli pencereler var. İki pencerenin arasındaki duvar sıraları fotoğraftan ölçülerek çizildi." },
     { yol: [V(-11.0, 1.4, 1.9), V(-8.6, 0.4, 1.95), V(-6.6, 0.1, 1.95)], bak: V(-3.4, 0.05, 2.7), ad: "Kapı", yazi: "Kapının üstündeki mermerde kelime-i tevhid yazılıdır. Hallâc’ın “Enelhak” sözü çok tartışıldı; Gazzâlî gibi âlimler onu, kulun kendinden geçtiği bir hâlin ifadesi saydı." },
-    { yol: [V(-4.2, 0.05, 2.1), V(-2.6, 0.0, 2.22), V(-1.9, -0.35, FI + 1.6)], bak: V(0.1, 0.9, FI + 0.7), ad: "Sandukalar", yazi: "İçeride örtülü iki sanduka var. Kaynağa göre burası makam olduğundan sandukalar hatırayı temsil eder; ikincisinin kime ait sayıldığı bilinmiyor." },
+    { yol: [V(-4.2, 0.05, 2.1), V(-2.6, 0.0, 2.22), V(-2.2, -0.2, FI + 1.6)], bak: V(-0.4, 1.3, FI + 1.15), ad: "Sandukalar", yazi: "İçeride örtülü iki sanduka var. Kaynağa göre burası makam olduğundan sandukalar hatırayı temsil eder; ikincisinin kime ait sayıldığı bilinmiyor." },
     { yol: [V(1.2, -0.45, FI + 1.6), V(1.85, -0.6, FI + 1.6)], bak: V(-0.9, -1.6, FI + 0.8), ad: "Dua", yazi: "Bağdat’ta yıllarca hapsedildi ve 922’de idam edildi. Onun ruhuna ve bütün Hak dostlarına bir Fâtiha okunur." }
   ];
   o.insan = () => [];

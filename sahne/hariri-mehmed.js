@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki tek serbest fotoğraf (iç mekân; kamera ve ölçüler ondan çözüldü, 9,6 × 9,8 m'lik oda haritadaki yapı izine oturdu).
 // Tahminler: dış yüzler ve çatı (dış fotoğraf yok, sade), kapının yeri, odanın fotoğrafta görünmeyen iki duvarı, büyük sandukanın ardında kalan pencere. Kaynağa göre içeride sekiz sanduka vardır; fotoğrafta dördü görünüyor, yalnız onlar çizildi. Duvar levhalarının yazısı okunamadığı için içleri düz satır çerçevesidir.
 // Yerel eksen (M): fotoğrafın karşısındaki oda köşesi (0, 0); u doğu duvarına, d kapı yönüne artar.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { rasgele, tuval, doku } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { takim } from "./tahir-zuhre-orgu.js";
@@ -48,7 +49,7 @@ export function haririMehmed(S) {
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(k ? 280 : 288), e: k ? 0.2 : 0.17, d: k ? 28 : 17 }; }; o.bakisSec();
   o.ziyaret = () => [
     { yol: [W(-21.6, 1.6, 1.6), W(-19.6, 3.0, 1.6)], bak: M(-10.2, 1.8, dikMi() ? 7.4 : 5.6), ad: "Harîrî Mehmed Efendi Türbesi", yazi: "Harîrî Mehmed Efendi, Ümmî Sinan’ın damadı ve halifesi, Pazar Tekkesi’nin ilk şeyhiydi. Yapının dışını gösteren serbest fotoğraf bulunamadı; dış yüzler, çatı ve kapının yeri sade ve tahminîdir. İçi fotoğrafa göre çizildi." },
-    { yol: [W(-10.6, KAPI, 1.6), W(-9.2, KAPI, 1.55), W(-8.3, dikMi() ? 9.3 : 9.2, 1.5)], bak: dikMi() ? M(-4.9, 1.6, 6.2) : M(-4.3, 1.62, 4.9), ad: "Türbenin içi", yazi: "Odanın ortasında iki ahşap direk durur. Kaynağa göre içeride sekiz sanduka vardır; fotoğrafta görünen dördü çizildi. Duvardaki levhaların yazısı okunamadığı için boş bırakıldı." },
+    { yol: [W(-10.6, KAPI, 1.6), W(-9.2, KAPI, 1.55), W(-8.7, 9.5, 1.6)], bak: dikMi() ? M(-5.2, 1.25, 6.4) : M(-4.9, 1.3, 5.2), ad: "Türbenin içi", yazi: "Odanın ortasında iki ahşap direk durur. Kaynağa göre içeride sekiz sanduka vardır; fotoğrafta görünen dördü çizildi. Duvardaki levhaların yazısı okunamadığı için boş bırakıldı." },
     { yol: [W(-7.4, 8.9, 1.6), W(-6.7, 5.9, 1.6)], bak: M(-3.4, 3.75, 7.1), ad: "Ahşap tavan", yazi: "Tavan yeşil ve beyaz boyalı ahşaptır. Odanın bir yarısı düz ve çıtalıdır; öbür yarısında, ortası oymalı göbekli sığ bir kubbe açılır." },
     { yol: [W(-7.2, 6.9, 1.62), W(-6.95, 7.35, 1.6)], bak: M(-5.0, dikMi() ? 1.35 : 1.45, 7.32), ad: "Huzurda", yazi: "Harîrî Mehmed Efendi’nin sandukası en büyüğüdür ve oymalı ahşap parmaklıkla çevrilidir. İpekçilikle uğraştığı için Harîrî ve Kazzâz lakaplarıyla tanındı; 1640’ta vefat etti. Burada bir Fâtiha okunur." }
   ];
@@ -115,7 +116,7 @@ export function haririMehmed(S) {
     // Kırma kiremit çatı (içerideki kubbe çatının altında kalır)
     const e = 0.42, u0 = UB - KD - e, u1 = KD + e, d0 = -KD - e, d1 = DB + KD + e, zt = T0 + 2.15, mh = [(u0 + u1) / 2, (d0 + d1) / 2], A = M(u0, T0, d0), B1 = M(u1, T0, d0), C1 = M(u1, T0, d1), D1 = M(u0, T0, d1), E = M(mh[0] - 0.15, zt, mh[1] - 0.2), F1 = M(mh[0] + 0.15, zt, mh[1] + 0.2); kiremitYuz(S, "hrrKiremit", B1, A, E, E, R.kir, r); kiremitYuz(S, "hrrKiremit", C1, B1, E, F1, R.kir, r); kiremitYuz(S, "hrrKiremit", D1, C1, F1, F1, R.kir, r); kiremitYuz(S, "hrrKiremit", A, D1, F1, E, R.kir, r); for (const p of [A, B1]) cubuk(S, "hrrKiremit", p, E, 0.09, R.kir[1], 7); for (const p of [C1, D1]) cubuk(S, "hrrKiremit", p, F1, 0.09, R.kir[1], 7); cubuk(S, "hrrKiremit", E, F1, 0.1, R.kir[1], 7); for (const [a, b, p, q] of [[u0, u1, d0, -KD], [u0, u1, DB + KD, d1], [u0, UB - KD, -KD, DB + KD], [KD, u1, -KD, DB + KD]]) Y("Siva").dort(M(a, T0 - 0.01, p), M(b, T0 - 0.01, p), M(b, T0 - 0.01, q), M(a, T0 - 0.01, q), [0, 0, 1, 0, 1, 0.1, 0, 0.1], kar(R.dis, 0.7));
   }
-  function canli(K, sahne) { const at = (u, d, h) => { const q = M(u, h, d); return [q[0], q[2], -q[1]]; }; return canliYap(S, K, sahne, hrrMalzeme(cep), { at, spot: [-7.0, 8.4, 3.3], hedef: [-3.6, 4.6, 0.4], guc: 7, isik: [["#f4f6f8", [-6.8, 5.6, 2.6], 4.2, 14], ["#eef3f8", [-1.2, 6.8, 2.2], 3, 10], ["#eef3f8", [-6.6, 1.2, 2.2], 2.6, 10], ["#eef3f8", [-1.6, 1.8, 2.3], 2.4, 9]], gun: ["icHrrGun"], bas: [], kam: [-7.2, 6.2, 1.7], icerde(x, y, h) { const [u, d] = M.ters(x, y); return u > UB - 0.3 && u < 0 && d > 0 && d < DB && h > o.g - 0.3 && h < o.g + 5.2; } }); }
+  function canli(K, sahne) { const at = (u, d, h) => { const q = M(u, h, d); return [q[0], q[2], -q[1]]; }; return gunlu(canliYap(S, K, sahne, hrrMalzeme(cep), { at, spot: [-7.0, 8.4, 3.3], hedef: [-3.6, 4.6, 0.4], guc: 7, isik: [["#f4f6f8", [-6.8, 5.6, 2.6], 3.0, 14], ["#eef3f8", [-1.2, 6.8, 2.2], 2.6, 10], ["#eef3f8", [-6.6, 1.2, 2.2], 2.4, 10], ["#eef3f8", [-1.6, 1.8, 2.3], 2.2, 9]], gun: ["icHrrGun"], bas: [], kam: [-7.2, 6.2, 1.7], icerde(x, y, h) { const [u, d] = M.ters(x, y); return u > UB - 0.3 && u < 0 && d > 0 && d < DB && h > o.g - 0.3 && h < o.g + 5.2; } }), K, at, { sahne, cevre: 0.6 }); }
   o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > UB - 5 && u < 1.4 && d > -1.4 && d < DB + 1.4; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); dis(); duvarlar(); tavan(); direk(-6.25, 4.73); direk(-3.26, 4.73); kucukler(); buyuk(); esya(); };
   return o;
 }

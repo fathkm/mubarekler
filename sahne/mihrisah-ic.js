@@ -1,5 +1,6 @@
 // Mihrişah Vâlide Sultan Türbesi, iç: gri mermer duvarlar, on iki kırmızı sütun, Mülk sûresi kuşağı, renkli camlar, madalyonlar, dalgalı kuşaklı kubbe, demir avize ve beş sanduka.
 // Düzen, ziyaretçi fotoğraflarından ve sandukaların önündeki isim levhalarından. Ölçüler ve kapı yanındaki duvarların ayrıntısı kestirmedir.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { ccw } from "./yapi.js";
 import { mhMalzeme, kusakYer, madYer } from "./mihrisah-doku.js";
 import { N, AP, IA, FL, BA, KAPI } from "./mihrisah.js";
@@ -74,5 +75,5 @@ export function mhIc(S, o) {
 }
 export function mhCanli(o, S, K, sahne) {
   const M = mhMalzeme(S.cep), g = o.G, at = (a, b, h) => { const p = o.P(a, b); return [p[0], g + h, -p[1]]; };
-  return canliYap(S, K, sahne, M, { at, spot: [2.2, 0.6, 8.0], hedef: [-1.2, -0.2, 0], guc: 26, isik: [["#f3f2ee", [0, 0, 5.4], 13, 17], ["#eef3f8", [-3.0, 1.4, 3.0], 5, 10], ["#ffeed8", [3.4, -1.2, 2.8], 4.5, 9]], bas: [["icMhGun", 0.95], ["icMhRevzen", 0.9]], kam: [3.7, 0, 2.4], icerde: (x, y, h) => { const [a, b] = o.ab(x, y); let q = -1e9; for (let k = 0; k < N; k++) q = Math.max(q, a * Math.cos(k * T1) + b * Math.sin(k * T1)); return h > g - 0.3 && h < g + 12.5 && (q < IA + 0.05 || (Math.abs(b) < 0.75 && a > 0 && a < AP)); } });
+  return gunlu(canliYap(S, K, sahne, M, { at, spot: [2.2, 0.6, 8.0], hedef: [-1.2, -0.2, 0], guc: 24, isik: [["#f6f1ea", [0, 0, 5.4], 8.5, 17], ["#f3f4f6", [-3.0, 1.4, 3.0], 3.2, 10], ["#ffeed8", [3.4, -1.2, 2.8], 2.6, 9]], bas: [["icMhGun", 0.95], ["icMhRevzen", 0.9]], kam: [3.7, 0, 2.4], icerde: (x, y, h) => { const [a, b] = o.ab(x, y); let q = -1e9; for (let k = 0; k < N; k++) q = Math.max(q, a * Math.cos(k * T1) + b * Math.sin(k * T1)); return h > g - 0.3 && h < g + 12.5 && (q < IA + 0.05 || (Math.abs(b) < 0.75 && a > 0 && a < AP)); } }), K, at, { sahne, cevre: 0.72, leke: [yerLeke(2.6, 0.2, 0.8, 1.5, 0.5, { g: 0.7, h: 0.02 }), yerLeke(-3.2, 2.4, 0.8, 1.4, 0.5, { g: 0.6, h: 0.02 }), yerLeke(-0.4, -3.9, 0.8, 1.3, 0.5, { g: 0.6, h: 0.02 })] });
 }

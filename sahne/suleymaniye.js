@@ -42,7 +42,7 @@ export function suleymaniye(S, odak) {
     vakit: odak?.ic ? "ogle" : "sabah", yayDar: odak ? odak.yayDar : [-4, 4], bakis: odak?.bakis || { u: [0.137, 0.991], e: 0.13, d: 27.5 }, hedefKay: [0, 0], yuru: odak ? odak.yuru(W, X, H, parP) : [...X(17.4, 9.5), ...X(12.5, 0.4)],
     cicek: { p: ccw([W(26.6, -14.1), W(41.4, -14.1), W(41.4, -15.6), W(26.6, -15.6)]), n: 420, renk: ["#e58fb4", "#d9709c", "#f0c3d6", "#c9a0d8", "#f3e4ea"] }
   };
-  if (!odak || odak.ic) o.icCanli = (K, sahne) => { const L = [{ X, y0: g + KAT, r: 7.2, h: 9, guc: 1.25 }, { X: H, y0: g + KAT, r: 5.4, h: 7.4, guc: 0.95 }]; return slCanli(o, S, K, sahne, odak?.ic === "h" ? L.reverse() : L); };
+  if (!odak || odak.ic) o.icCanli = (K, sahne) => { const L = [{ X, y0: g + KAT, r: 7.2, h: 9, guc: 1.25 }, { X: H, y0: g + KAT, r: 5.4, h: 7.4, guc: 0.66 }]; return slCanli(o, S, K, sahne, odak?.ic === "h" ? L.reverse() : L); };
   const V = (c, a, b, h) => [...c(a, b), g + h], N = (p, q, h) => [...W(p, q), g + h], y0 = KAT;
   const cami = { yol: [N(51, -35, 1.7), N(48.5, -37, 1.7)], bak: N(34, 30, 27), ad: "Süleymaniye Camii", yazi: "Hazirenin önündeki cami, Kanûnî'nin emriyle Mimar Sinan'ın eseridir. 1550'de başlandı, 1557'de açıldı. Ana kubbenin yüksekliği yaklaşık 53 metredir. Öbür yanındaki avluyu dört yandan kubbeli revaklar çevirir; ortasında mermer bir şadırvan durur, dört minare avlunun köşelerinde yükselir." };
   if (!odak) o.ziyaret = () => [
@@ -58,7 +58,7 @@ export function suleymaniye(S, odak) {
   else if (odak.ic === "h") o.ziyaret = () => [
     { yol: [V(H, 20, -3, 2.6), V(H, 14, -1.5, 1.75)], bak: V(H, 0, 0, 6), ad: "Türbenin dışı", yazi: "Hürrem Sultan'ın türbesini Mimar Sinan yaptı. Kesme taş yapı dıştan sekiz kenarlıdır; kubbe kasnağına âyetler kabartma olarak işlenmiştir." },
     { yol: [V(H, 11, 0, 1.75), V(H, 9, 0.05, y0 + 1.6)], bak: V(H, 6, 0, y0 + 2.6), ad: "Kapı", yazi: "Kapının üstünde Kelime-i tevhid yazılıdır. İki yanındaki çini panolarda bahar dalları açar." },
-    { yol: [V(H, 6, 0, y0 + 1.65), V(H, 3.5, 0, y0 + 1.65), V(H, 2.9, -2.4, y0 + 1.7)], bak: V(H, 0.3, 0.3, y0 + 1.15), ad: "Hürrem Sultan", yazi: "Yıldız geçmeli ahşap parmaklığın içindeki sanduka Hürrem Sultan'ındır. Burada sessizce Fâtiha okunur." },
+    { yol: [V(H, 6, 0, y0 + 1.65), V(H, 3.5, 0, y0 + 1.65), V(H, 3.1, -2.3, y0 + 1.7)], bak: V(H, -0.2, 0.55, y0 + 1.25), ad: "Hürrem Sultan", yazi: "Yıldız geçmeli ahşap parmaklığın içindeki sanduka Hürrem Sultan'ındır. Burada sessizce Fâtiha okunur." },
     { yol: [V(H, 1.6, -3.1, y0 + 1.7), V(H, -0.4, -3.4, y0 + 1.8)], bak: V(H, -1.8, 0.6, y0 + 1.15), ad: "Şehzade Mehmed ve Hanım Sultan", yazi: "Kavuklu ahşap sanduka Şehzade Mehmed'in, yanındaki Hanım Sultan'ındır." },
     { yol: [V(H, 0.6, -3.2, y0 + 1.6), V(H, 2.2, -2.8, y0 + 1.6)], bak: V(H, -2.4, 3.4, y0 + 3.1), ad: "Çiniler ve nişler", yazi: "İçerisi on altı kenarlıdır: bir pencere, bir niş sırayla dizilir. Nişlerin üstündeki köşeler bahar dallı çinilerle kaplıdır." },
     { yol: [V(H, 3.5, 0, y0 + 1.65), V(H, 8, 0, y0 + 1.65), V(H, 14.5, -4.5, 1.75)], bak: V(X, 0, 0, 7), ad: "Kanûnî'nin türbesi", yazi: "Birkaç adım ötede eşi Kanûnî Sultan Süleyman'ın türbesi durur. Ondan sekiz yıl önce, 1558'de vefat etmişti." }, cami ];

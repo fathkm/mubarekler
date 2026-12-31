@@ -2,6 +2,8 @@
 // Cami, çinili türbe ve içi sitede bulunan ramazanoglu.js modelinden alınır (o dosyaya dokunulmaz); haritadaki duvar çizgisine oturması için bütünüyle kaydırılır. Altıgen türbe bu kaydın birinci fotoğrafına göre baştan çizildi.
 // Altıgen türbenin yalnız iki yüzü fotoğrafta görünür; öteki dört yüz parmaklıklı yüz gibi sade çizildi. Onun içinin fotoğrafı yoktur, içi çizilmedi.
 // Yerel eksen (altıgen): (0,0) ortası, u kapıya bakana göre sağa (kuzey), d dışa (doğu), h taş setin üstünden metre.
+import { haliMavi } from "./ramazanoglu-doku.js";
+import { icIsik } from "./bulut-k-isik.js";
 import { rasgele, doku } from "./dokular.js";
 import { ramazanoglu } from "./ramazanoglu.js";
 import { rhCanli } from "./ramazanoglu-ic.js";
@@ -21,6 +23,8 @@ import { budanmis } from "./bulut-a-cevre.js";
 
 const DX = -6.2, DY = 8, AP = 2.7, HK = 4.95, HU = 6.38, PR = 5.25, PH = 0.52;
 const R = { tas: T_(["#e3d3b4", "#d9c8a6", "#ebdcc0", "#cfbd9b", "#dfceae", "#e7d7b9"]), harc: T_(["#a8967a"])[0], ust: T_(["#ead9b6", "#e2d0ab", "#f0e1c2"]), mer: T_(["#e2d6c4", "#d5c7b3", "#e9dece", "#cdbfab"]), set: T_(["#cdbda2", "#c0af94", "#d6c7ad", "#b5a488"]), dem: T_(["#2a2c2e"])[0], kap: T_(["#1f2123", "#292b2d"]), koyu: T_(["#121314"])[0], ak: T_(["#dedcd6"])[0], kur: T_(["#6f7577", "#777d7f"]), yer: T_(["#9a8f86", "#8d827a", "#a69b91"]) };
+// Fotoğrafta sandukaların çevresi mavi halı kaplı
+const mavi = () => soMalzeme("icRhm", false, 1543, () => ({ icRhHali: Mt({ map: doku(haliMavi(), { tam: true }), roughness: 1 }) }));
 const malz = (cep) => soMalzeme("rzt", cep, 1541, (Y) => ({ rztTas: kufekiM(doku(Y(kufekiT(1542, 3)), { tam: true })), rztDemir: Mt({ roughness: 0.55, metalness: 0.4 }) }));
 
 export function ramazanogluTurbesi(S) {
@@ -30,7 +34,7 @@ export function ramazanogluTurbesi(S) {
     ...p, W: (...a) => k3(p.W ? p.W(...a) : p.P(...a)), T: (...a) => k2(p.T(...a)), C: k2(p.C), icMerkez: k2(p.icMerkez), merkez: [0.3, 5], hedefKay: [0, -2.2], yari: 9, on: yonV(128), tepe: 9, alttan: 1, vakit: "sabah", insanOto: 0, yama: { m: k2(p.yama.m), y: p.yama.y },
     dolu: [...p.dolu.map((d) => d.map(k2)), Array.from({ length: 6 }, (_, k) => Q(...kose(k, PR)))], alan: p.alan.map(([a, d]) => [a, d.map(k2)]).concat([["kaldirimZ", [[-9, -9], [12, -9], [12, 5], [-9, 5]]]]), agac: p.agac.map(([a, x, y, b]) => [a, ...k2([x, y]), b]).filter((a) => !(a[1] > -6 && a[2] < 5 && a[2] > -10)), yuru: [13, 13, 9.5, 24], yayDar: [-5, 4],
     serbest: (x, y) => { if (Math.hypot(x, y) < 4.9) return false; if (Math.hypot(x, y) < 9 && y < 5) return undefined; return p.serbest(x - DX, y - DY); }, sil: (b) => Math.hypot(...b.m) < 4 || p.sil({ ...b, m: [b.m[0] - DX, b.m[1] - DY] }),
-    icMalzeme: () => ({ ...p.icMalzeme(), ...malz(cep) }), icCanli: (K, sahne) => rhCanli({ g: p.g, P: PP, ab: (x, y) => p.ab(x - DX, y - DY) }, S, K, sahne)
+    icMalzeme: () => ({ ...p.icMalzeme(), ...mavi(), ...malz(cep) }), icCanli: (K, sahne) => { const n = K.children.length, m = PP(0, 0); return icIsik(rhCanli({ g: p.g, P: PP, ab: (x, y) => p.ab(x - DX, y - DY) }, S, K, sahne), K, n, { ...p.icMalzeme(), ...mavi() }, { cam: ["icRhGun"], orta: [m[0], p.g + 2, -m[1]], guc: 11, renk: "#e9ecee", noktaRenk: "#ece6de", spot: 0.25, nokta: 0.3, ortam: 0.6, ton: { icRhYazi: [1.8, 1.8, 1.8], icRhUc: [1.6, 1.6, 1.6], icRhAltigen: [0.66, 0.74, 0.76], icRhHatayi: [0.86, 0.88, 0.95], icRhSu: [0.75, 0.8, 0.85], icRhTas: [0.92, 0.9, 0.95] } }); }
   };
   Object.defineProperty(o, "icKat", { get: () => p.icKat, configurable: true, enumerable: true });
   o.bakisSec = () => { const k = dikMi(); o.bakis = { u: yonV(k ? 132 : 126), e: 0.07, d: k ? 18.5 : 15.5 }; }; o.bakisSec();

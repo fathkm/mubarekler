@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki iki serbest fotoğraf (dış ve iç); yer ve doğrultu OpenStreetMap'ten, ölçüler fotoğraf oranlarından.
 // Tahminler: kapının yönü ve biçimi (hiçbir fotoğrafta görünmüyor; sandukaların duruşundan kuzeydoğuya kondu), fotoğraftaki yüzün hangi yöne baktığı, arka yüzler, kubbenin yüksekliği.
 // Yerel eksen: a güneydoğuya (128.5°), b kuzeydoğuya (38.5°).
+import { icIsik } from "./bulut-k-isik.js";
 import { izTakim } from "./bulut-k-iz.js";
 import { rasgele } from "./dokular.js";
 import { ofset } from "./yapi.js";
@@ -29,7 +30,7 @@ export function zeynepKamil(S) {
   const yer = (x, y, h) => { const d = Math.max(0, Math.hypot(x - C[0], y - C[1]) - 13), t = Math.min(1, d / 7); return g - 0.03 + (h - g + 0.03) * t * t * (3 - 2 * t); };
   const ic = (x, y) => { const d = [x - C[0], y - C[1]]; return [d[0] * ea[0] + d[1] * ea[1], d[0] * eb[0] + d[1] * eb[1]]; };
   const o = {
-    C, g, W: (x, y, h) => [x, y, g + h], F, T: (x, y) => [x, y], merkez: C, yari: 5, on: yonV(AZ + 14), tepe: 8.6, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + F, icMerkez: C, icMalzeme: () => zykMalzeme(S.cep), icCanli: (K, s) => zykCanli(o, S, K, s), yama: { m: C, y: 15 }, yayDar: [-7, 9], yer,
+    C, g, W: (x, y, h) => [x, y, g + h], F, T: (x, y) => [x, y], merkez: C, yari: 5, on: yonV(AZ + 14), tepe: 8.6, vakit: "sabah", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + F, icMerkez: C, icMalzeme: () => zykMalzeme(S.cep), icCanli: (K, s) => { const n = K.children.length; return icIsik(zykCanli(o, S, K, s), K, n, zykMalzeme(S.cep), { cam: ["icZykBahce"], orta: [C[0], g + F + 2, -C[1]], guc: 6, renk: "#cfe4ea", spot: 0.5, nokta: 0.4, ortam: 0.6, ton: { icZykYuz: [0.83, 0.67, 0.72], icZykKose: [0.83, 0.67, 0.72], icZykOrtu: [1.05, 0.72, 0.85], icZykDado: [0.8, 0.74, 0.74] } }); }, yama: { m: C, y: 15 }, yayDar: [-7, 9], yer,
     serbest: (x, y) => { const [a, b] = ic(x, y), m = Math.max(Math.abs(a), Math.abs(b), (Math.abs(a) + Math.abs(b)) * 0.7071); if (m < 2.4) return !(b < 0.95 && Math.abs(a) < 1.9); if (b > 2.4 && b < 5 && Math.abs(a) < 0.4) return true; if (Math.max(Math.abs(a), Math.abs(b)) < 3.5) return false; return undefined; },
     dolu: [POL], sil: (b) => { const [a, q] = ic(...b.m); return Math.hypot(a, q) < 6 || b.p.some(([x, y]) => { const [u, v] = ic(x, y); return Math.abs(u) < 4 && Math.abs(v) < 4; }); },
     alan: [["cim", [Q(5.4, -14), Q(14, -14), Q(14, 14), Q(5.4, 14)]], ["cim", [Q(-14, -14), Q(3, -14), Q(3, -6.6), Q(-14, -6.6)]], ["tasZ", [Q(-6, -6.4), Q(5.2, -6.4), Q(5.2, 7), Q(-6, 7)]]],
@@ -40,7 +41,7 @@ export function zeynepKamil(S) {
     { yol: [W(10.4, -2.7, 1.7), W(9.6, -2.4, 1.7)], bak: W(1.5, 0, 3.4), ad: "Zeynep Hanım ve Yusuf Kâmil Paşa Türbesi", yazi: "Hastane, okul ve çeşme gibi hayırlar yaptıran çiftin türbesidir. Sadrazam Yusuf Kâmil Paşa 1876’da vefat edince hastanenin bahçesine defnedildi; türbeyi 1880’de eşi Zeynep Hanım yaptırdı." },
     { yol: [W(8.8, -2.0, 1.72), W(7.9, -1.5, 1.75)], bak: W(3.1, 0.1, 3.05), ad: "Mermer pencere", yazi: "Sarı sıvalı duvarda, üçgen alınlıklı mermer bir çerçeve ve demir parmaklık vardır. Köşelerde uzunlu kısalı mermer taşlar, üstte geniş bir saçak dolaşır. Kurşun kubbenin yüksekliği yaklaşık çizildi." },
     { yol: [W(6.6, 3.0, 1.8), W(5.4, 6.6, 1.8), W(1.6, 7.4, 1.8)], bak: W(0, 3.0, 2.5), ad: "Giriş", yazi: "Türbe sekizgen planlıdır, fakat köşeleri dar olduğu için dışarıdan dört yüzlü görünür. Kapı hiçbir fotoğrafta görünmediğinden yeri ve biçimi yaklaşık çizildi." },
-    { yol: [W(0, 5.6, 1.95), W(0, 2.55, F + 1.68)], bak: W(0, -0.6, F + 1.32), ad: "Türbenin içi", yazi: "Yeşil örtülü sandukalardan soldakinin levhasında Yusuf Kâmil Paşa’nın, ortadakinde Zeynep Hanım’ın adı yazar. Sağdaki üçüncü sandukada ad levhası görünmüyor. Burada bir Fâtiha okunur." },
+    { yol: [W(0, 5.6, 1.95), W(0, 2.85, F + 1.68)], bak: W(0, -0.6, F + 1.45), ad: "Türbenin içi", yazi: "Yeşil örtülü sandukalardan soldakinin levhasında Yusuf Kâmil Paşa’nın, ortadakinde Zeynep Hanım’ın adı yazar. Sağdaki üçüncü sandukada ad levhası görünmüyor. Burada bir Fâtiha okunur." },
     { yol: [W(0, 2.1, F + 1.6)], bak: W(0, -1.4, F + 4.3), ad: "Boyalı tavan", yazi: "Duvarlar ve sekiz dilimli tavan, kıvrık yapraklar ve çiçeklerle boyanmıştır. Tavanın üst bölümü fotoğrafta görünmediği için yaklaşık çizildi." }
   ];
   o.insan = () => [];

@@ -1,6 +1,7 @@
 // SULTAN III. MEHMED TÜRBESİ (Ayasofya haziresi, Fatih/İstanbul; Dalgıç Ahmed Ağa ve Sedefkâr Mehmed Ağa, 1604-1608/09)
 // Dayanak: harita sınırı (OpenStreetMap), Commons'taki serbest lisanslı fotoğraflar, KÜRE Ansiklopedi "Mehmed III Türbesi" maddesi. Yükseklikler fotoğraf oranından kestirildi.
 // Yerel eksen: P(a,b) a kapının baktığı yön (kuzeydoğu), b dışarıdan bakana göre sağ. h avlu döşemesinden metre.
+import { icIsik } from "./bulut-k-isik.js";
 import * as THREE from "three";
 import { renk, B, ccw, ofset, temel, cepheYap, feneri } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
@@ -32,7 +33,7 @@ export function iiiMehmed(S) {
     sil: (b) => /Selim Türbesi|Selim II|III\. Mura[dt]|III\. Mehme[dt]|Şehzadeler Türbesi/.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 12 || komsular(kay).some((q) => Math.hypot(b.m[0] - q[0], b.m[1] - q[1]) < 5),
     dolu: [D, cok([[3.7, -9.9], [PA + 0.4, -9.9], [PA + 0.4, 9.9], [3.7, 9.9]]), ...komsular(kay).map(([x, y, R]) => Array.from({ length: 8 }, (_, i) => [x + R * Math.cos((i + 0.5) * 0.7854), y + R * Math.sin((i + 0.5) * 0.7854)]))],
     alan: [["tasZ", cok([[-11, -9.9], [22.6, -9.6], [22.6, 60], [-21, 62], [-19.5, -9]])]], agac: [["cinar", ...P(-13.5, 9), 1.0], ["servi", ...P(-11.6, -4), 1.1], ["cinar", ...P(-24, -20), 1.05], ["cinar", ...P(16, -27), 0.95], ["cinar", ...P(20, -23), 1.0]],
-    yayDar: [-20, 6], bakis: { u: [-v[0] * 0.86 - u[0] * 0.5, -v[1] * 0.86 - u[1] * 0.5], e: 0.17, d: 40 }, yuru: [...P(20.5, 1.5), ...P(PA + 1.2, 0)], engeller: [], icMalzeme: () => mmMalzeme(S.cep), icCanli: (K, sahne) => mmCanli(o, S, K, sahne)
+    yayDar: [-20, 6], bakis: { u: [-v[0] * 0.86 - u[0] * 0.5, -v[1] * 0.86 - u[1] * 0.5], e: 0.17, d: 40 }, yuru: [...P(20.5, 1.5), ...P(PA + 1.2, 0)], engeller: [], icMalzeme: () => mmMalzeme(S.cep), icCanli: (K, s) => { const n = K.children.length; return icIsik(mmCanli(o, S, K, s), K, n, mmMalzeme(S.cep), { cam: ["icMmGun", "icMmVitray"], orta: [P(0, 0)[0], o.G + 4.5, -P(0, 0)[1]], guc: 9, renk: "#e6ecee", spot: 0.5, nokta: 0.24, ortam: 0.6, ton: { icMmOrtu: [1.3, 1.25, 1.4], icMmHali: [0.85, 0.8, 1], icMmKusak: [0.8, 0.8, 0.85] } }); }
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], halka = (t, q, h) => I(q * Math.cos(t), q * Math.sin(t), h), D_ = Math.PI / 180;
   o.ziyaret = () => [
@@ -40,7 +41,7 @@ export function iiiMehmed(S) {
     { yol: [W(24, -17, 9), W(21.6, -4.2, 3), W(20.6, -3.2, 1.8)], bak: W(13.5, 0.4, 3.6), ad: "Revak", yazi: "Ayasofya'nın avlusuna bakan üç gözlü revak sonradan yenilendi; yanları kapatılıp odalara çevrildi. Bu odalarda da sandukalar vardır." },
     { yol: [W(15.6, 0.2, 2.3), W(12.9, -0.9, 2.4)], bak: W(AP, 3.0, 2.9), ad: "Duvar resimleri", yazi: "Kapının iki yanında çini gibi boyanmış panolar, üstlerinde ağaçlı ve sulu manzara resimleri görülür. Bunlar türbe yapıldıktan sonraki bir onarımdan kalmadır." },
     { yol: [W(13.8, -0.3, 2.3), W(14.0, 0, 2.3)], bak: W(AP, 0, 3.4), ad: "Kapı", yazi: "Kapının üstünde altı mısralık kitâbe ve istiridye biçimli bir alınlık bulunur. Modelde kitâbenin yalnız okunabilen ilk mısraı yazıldı, ötekiler bezemeyle geçildi." },
-    { yol: [W(10.4, 0, 2.2), I(7.4, 0, 1.6), I(6.1, 0.4, 1.8)], bak: I(-2, -0.2, 1.7), ad: "Huzura giriş", yazi: "Ortadaki en büyük sanduka Sultan III. Mehmed'indir. Eşi Handan Sultan, Sultan III. Murad'ın kızları, Sultan I. Ahmed'in kızları ve şehzadeleri de burada yatar. İçeride on dört sanduka vardır." },
+    { yol: [W(10.4, 0, 2.2), I(7.4, 0, 1.6), I(6.1, 0.4, 1.8)], bak: I(-2, -0.2, 2.3), ad: "Huzura giriş", yazi: "Ortadaki en büyük sanduka Sultan III. Mehmed'indir. Eşi Handan Sultan, Sultan III. Murad'ın kızları, Sultan I. Ahmed'in kızları ve şehzadeleri de burada yatar. İçeride on dört sanduka vardır." },
     { yol: [I(6.2, 2.2, 1.9), halka(45 * D_, 6.2, 1.9), halka(90 * D_, 6.1, 1.95), halka(135 * D_, 6.0, 1.9)], bak: halka(196 * D_, 8.3, 3.6), ad: "Cum'a sûresi", yazi: "Lacivert çini kuşakta beyaz sülüsle Cum'a sûresi yazılıdır. Yazı kapının karşısında başlar, odayı dolaşır ve kırmızı bir gülçeyle biter. Altında düz yeşil çiniler vardır." },
     { yol: [halka(160 * D_, 6.1, 1.9), halka(174 * D_, 6.3, 2.9)], bak: I(8.3, 0, 5.6), ad: "Kapı üstündeki mahfil", yazi: "Kapının üstünde konsollara oturan ahşap korkuluklu bir mahfil bulunur. Kırmızı ve lacivert boyalı konsollar kıvrık dallarla süslüdür." },
     { yol: [halka(200 * D_, 6.2, 1.8), halka(225 * D_, 6.0, 1.75)], bak: I(1.2, 1.0, 14), ad: "Kubbe", yazi: "Kubbeyi sekiz mermer sütun ve kalem işi kemerler taşır. Kemer aralarındaki madalyonlarda Allah, Hz. Muhammed, dört halife, Hz. Hasan ve Hz. Hüseyin'in adları okunur." }

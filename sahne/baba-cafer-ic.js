@@ -1,5 +1,5 @@
 // Baba Cafer Türbesi'nin içi. Dayanak: Commons'taki tek iç fotoğraf (Karakalem): Zindancı Ali Baba'nın sandukası, demir korkuluğu, taş duvarlı niş, kuyu ve çıkrığı; ölçüleri bu fotoğraftan çözüldü.
-// Tahminler: odanın sağ ve ön yarısı, tavanı, kapı geçidinin boyu. Baba Cafer'in sandukasının fotoğrafı olmadığı için çizilmedi. Şerit direkleri ve kablo da çizilmedi.
+// Tahminler: odanın sağ ve ön yarısı, tavanı, kapı geçidinin boyu. Baba Cafer'in sandukasının fotoğrafı olmadığı için çizilmedi. Şeridin fotoğrafta görünmeyen öbür direği aynı biçimde tamamlandı; kablo çizilmedi.
 import { cubuk } from "./hudayi.js";
 import { canliYap } from "./barok-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
@@ -7,6 +7,7 @@ import { ag } from "./uc-kumbetler-orgu.js";
 import { D4 } from "./vezir-ortak.js";
 import { egri } from "./bulut-b-ortak.js";
 import { bcfMalzeme, R } from "./baba-cafer-doku.js";
+import { renk } from "./yapi.js";
 
 const G = (a) => "icBcf" + a, INC = (q) => (t) => q * (0.55 + 0.45 * Math.min(1, 6 * Math.min(t, 1 - t))), HV = 2.55, HK = 0.8;
 export const IC = { a: -3.28, d: -5.3, h: 0.2, N: 0.68, U1: 4.75, D1: 3.7 }; // odanın sol arka alt köşesi (kapı ekseninden), niş derinliği, sağ duvar, ön duvar
@@ -42,6 +43,9 @@ export function icKur(S, o, T, { V: V0, kapi }) {
     duvar(M, 2.075, 5, [0.01, 2.075]); duvar(K, 1.05, 3, [1.05]);
     for (const s of [-1, 1]) { const x = 0.68, h = h1; tel(bo, K, [...sarmal(x + s * 0.26, h + 0.065, 0.05, -PI / 2, s * 1.3, 0.7, 11).reverse(), ...egri([[x + s * 0.24, h + 0.012], [x + s * 0.1, h + 0.05], [x + s * 0.12, h + 0.16], [x + s * 0.04, h + 0.25], [x + s * 0.035, h + 0.34]], cep ? 3 : 6), ...sarmal(x + s * 0.05, h + 0.36, 0.045, s > 0 ? PI : 0, -s * 1.2, 0.7, 11)], INC(q), 0, c, 6); } kure(bo, K, 0.68, h1 + 0.26, 0, 0.026, c, 8);
     pano(G("AliL"), M, D4(1.37, 1.7, h0 - 0.06, h0 + 0.21), 0.024, [1, 1, 1], (u, h) => [(u - 1.37) / 0.33, (h - h0 + 0.06) / 0.27]); kutu(G("Pirinc"), M, 1.535, h0 - 0.06, 0.33, 0.27, 0.014, 0.022, R.levha); }
+  // Parlak ayaklı şerit direkleri ve kırmızı şerit
+  { const D = [[2.33, 1.72], [4.35, 1.72]], k = cep ? 12 : 24, c = renk("#c9c6c0"); for (const [u, w] of D) { const p = V(u, w, 0.006); S.torna(G("Krom"), [p[0], p[1]], [[0.165, p[2]], [0.165, p[2] + 0.012], [0.15, p[2] + 0.028], [0.05, p[2] + 0.05], [0.032, p[2] + 0.07], [0.032, p[2] + 0.86], [0.04, p[2] + 0.865], [0.04, p[2] + 0.95], [0.034, p[2] + 0.96], [0.001, p[2] + 0.962]], k, c); }
+    const n = 10, y = S.b(ku), f = (t, h) => { const s = 0.05 * 4 * t * (1 - t); return V(2.37 + 1.94 * t, 1.72, 0.87 + h - s); }; for (let i = 0; i < n; i++) for (const z of [0, 1]) { const A = [f(i / n, 0), f((i + 1) / n, 0), f((i + 1) / n, 0.055), f(i / n, 0.055)]; y.dort(...(z ? A : A.reverse()), [0, 0, 1, 0, 1, 1, 0, 1], [0.85, 0.008, 0.012]); } }
   /* ---------- Kuyu ve çıkrığı ---------- */
   { const c = R.demir, d0 = 0.74, h0 = CB.h, M = (u, h, z = 0) => V(u, d0 + z, h), p = V(2.78, 0.787, h0), k = cep ? 18 : 36; S.torna(G("Kaba"), [p[0], p[1]], [[0.262, p[2] - 0.03], [0.262, p[2] + 0.045], [0.245, p[2] + 0.062], [0.205, p[2] + 0.062], [0.2, p[2] + 0.03]], k, kar(R.tas, 1.2)); S.torna(G("Demir"), [p[0], p[1]], [[0.215, p[2] + 0.055], [0.213, p[2] + 0.07], [0.1, p[2] + 0.078], [0.001, p[2] + 0.08]], k, [0.035, 0.05, 0.036]);
     for (const u of [2.43, 3.08]) { tel(bo, M, [[u, h0 - 0.02], [u, 1.57]], 0.016, 0, c, 6); const t = V(u, d0, 1.57); S.torna(bo, [t[0], t[1]], [[0.012, t[2]], [0.022, t[2] + 0.02], [0.012, t[2] + 0.045], [0.022, t[2] + 0.075], [0.01, t[2] + 0.1], [0.018, t[2] + 0.12], [0.001, t[2] + 0.125]], 8, c); } tel(bo, M, [[2.4, 1.49], [3.11, 1.49]], 0.012, 0, c, 6); tel(bo, M, [[2.38, 1.2], [3.13, 1.2]], 0.011, 0, c, 6);
@@ -50,4 +54,4 @@ export function icKur(S, o, T, { V: V0, kapi }) {
     { const n = cep ? 90 : 260; let p0 = null; for (let i = 0; i <= n; i++) { const t = i / n, f = t * 2 * PI * 13, kat = Math.floor(t * 3), u = 2.6 + 0.12 * (kat % 2 ? 1 - (t * 3 - kat) : t * 3 - kat), a = 0.075 + kat * 0.011, q = V(u, d0 + a * Math.cos(f), 1.2 + a * Math.sin(f)); if (p0) cubuk(S, G("Demir"), p0, q, i % 2 ? 0.0075 : 0.0045, kar(R.zincir, i % 2 ? 1.1 : 0.8), 4); p0 = q; } } }
 }
 export function bcfCanli(o, S, K, sahne) { const at = (u, d, h) => { const q = o.icAt(u, d, h); return [q[0], q[2], -q[1]]; };
-  return canliYap(S, K, sahne, bcfMalzeme(S.cep), { at, spot: [2.6, 2.6, 3.1], hedef: [1.5, 0.6, 0.6], guc: 7, isik: [["#fff0dc", [3.2, 1.9, 2.7], 3.4, 7], ["#fff2e2", [1.4, 2.4, 1.9], 2.2, 5], ["#fff0dc", [3.3, 3.2, 1.8], 1.4, 4]], gun: [], bas: [], kam: [2.6, 2.2, 1.6], icerde(x, y, h) { const q = o.uv(x, y), u = q[0] - IC.a, d = q[1] - IC.d; return h > o.g - 0.1 && h < o.g + 3.7 && ((u > 0 && u < IC.U1 && d > 0 && d <= IC.D1) || (Math.abs(q[0]) < 0.55 && d > IC.D1 - 0.1 && q[1] < -0.15)); } }); }
+  return canliYap(S, K, sahne, bcfMalzeme(S.cep), { at, spot: [2.6, 2.6, 3.1], hedef: [1.5, 0.6, 0.6], guc: 8, isik: [["#fff4e8", [3.2, 1.9, 2.7], 2.6, 7], ["#fff2e2", [1.4, 2.4, 1.9], 2.2, 5], ["#fff0dc", [3.3, 3.2, 1.8], 1.4, 4]], gun: [], bas: [], kam: [2.6, 2.2, 1.6], icerde(x, y, h) { const q = o.uv(x, y), u = q[0] - IC.a, d = q[1] - IC.d; return h > o.g - 0.1 && h < o.g + 3.7 && ((u > 0 && u < IC.U1 && d > 0 && d <= IC.D1) || (Math.abs(q[0]) < 0.55 && d > IC.D1 - 0.1 && q[1] < -0.15)); } }); }

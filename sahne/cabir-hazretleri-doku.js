@@ -11,9 +11,9 @@ import { genelM } from "./bulut-b-ortak.js";
 const isik = (L, k = [1.25, 1.2, 1.1]) => L.map((c) => c.map((v, i) => v * k[i]));
 export const R = {
   tas: isik(T_(["#cfc6b4", "#c2b8a5", "#d8cfbe", "#b8ad9a"])), tugla: T_(["#a85f48", "#b36c53", "#98533f"]), harc: isik([renk("#c4b7a4")])[0], derz: isik([renk("#a59b8b")])[0], kiremit: renk("#94523d"), kursun: renk("#6a6e76"), siva: renk("#d9d2c4"), demir: renk("#1d1d1f"), yer: isik(T_(["#bdb7ab", "#b1ab9f"])), kapi: renk("#4a3022"), mermer: renk("#cfccc6"),
-  duvar: renk("#e6dcd0"), beyaz: renk("#f0e9e2"), yesil: renk("#173a2c"), altin: renk("#cfa75c"), pirinc: renk("#b39a5c"), kadife: renk("#17382f"), sarik: renk("#3d4a42"), sacak: renk("#64766a"), hali: renk("#64898a"), bant: renk("#aebfb8"), dog: renk("#6d4a36"), cerceve: renk("#b7ad9f"), perde: renk("#1d3b46"), kizil: renk("#7c2f33"), mavi: renk("#27365c"), avize: renk("#2a211d"), cam: renk("#e9eef0")
+  duvar: renk("#ebe5df"), beyaz: renk("#f0e9e2"), yesil: renk("#173a2c"), altin: renk("#cfa75c"), pirinc: renk("#b39a5c"), kadife: renk("#143029"), sarik: renk("#3d4a42"), sacak: renk("#64766a"), hali: renk("#6b8485"), bant: renk("#aebfb8"), dog: renk("#6d4a36"), cerceve: renk("#b7ad9f"), perde: renk("#1d3b46"), kizil: renk("#7c2f33"), mavi: renk("#27365c"), avize: renk("#2a211d"), cam: renk("#e9eef0")
 };
-const kadifeZ = (x, w, h, r) => { x.fillStyle = "#17382f"; x.fillRect(0, 0, w, h); for (let i = 0; i < 26000; i++) { x.fillStyle = r() < 0.5 ? "rgba(70,130,110,.08)" : "rgba(0,10,8,.13)"; x.fillRect(r() * w, r() * h, 1 + r() * 2, 2 + r() * 10); } };
+const kadifeZ = (x, w, h, r) => { x.fillStyle = "#143029"; x.fillRect(0, 0, w, h); for (let i = 0; i < 26000; i++) { x.fillStyle = r() < 0.5 ? "rgba(70,130,110,.08)" : "rgba(0,10,8,.13)"; x.fillRect(r() * w, r() * h, 1 + r() * 2, 2 + r() * 10); } };
 const W0 = 2048, OLC = W0 / 2.946; // sanduka boyu 2,946 m
 // Ön yüz: altın işlemeli tek sıra şemse, küçük rozet ve uç palmetleri; altta saçak
 const onT = () => { const w = W0, h = Math.round(0.83 * OLC), [c, x] = tuval(w, h), r = rasgele(3311); kadifeZ(x, w, h, r); const A = "#c7b482", m = OLC, U = (a) => (a + 2.58) * m, y0 = h - 0.39 * m; x.strokeStyle = A; x.fillStyle = A; x.lineCap = "round";

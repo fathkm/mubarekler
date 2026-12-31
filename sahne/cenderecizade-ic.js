@@ -46,5 +46,5 @@ export function icKur(S, o, T) {
 }
 export function cdrCanli(o, S, K, sahne) {
   const C = o.C, at = (a, b, h) => { const q = o.W(C[0] + a, C[1] + b, h + o.F); return [q[0], q[2], -q[1]]; };
-  return canliYap(S, K, sahne, cdrMalzeme(S.cep), { at, spot: [-1.6, 0.8, 4.6], hedef: [0.5, -0.2, 0.8], guc: 9, isik: [["#fff8ee", [0, 0, 3.1], 4.6, 9], ["#f4f6ff", [-1.6, -1.2, 2.2], 1.8, 6], ["#fff4e6", [0, 0, 4.6], 2.6, 6]], gun: ["icCdrGun", "icCdrCam"], bas: [["icCdrAmpul", 0.5]], kam: [-1.6, 0, 1.7], icerde(x, y, h) { return ((Math.abs(x - C[0]) < 3 && Math.abs(y - C[1]) < 3) || (x > C[0] - 3.8 && x < C[0] && Math.abs(y - C[1]) < 0.6)) && h > o.g - 0.3 && h < o.g + 7.6; } });
+  return canliYap(S, K, sahne, cdrMalzeme(S.cep), { at, spot: [-1.6, 0.8, 4.6], hedef: [0.5, -0.2, 0.8], guc: 9, isik: [["#ffdfb4", [0, 0, 3.1], 4.4, 9], ["#fff1dc", [-1.6, -0.4, 1.5], 2.2, 6], ["#ffe6c8", [0, 0, 4.6], 2.2, 6]], gun: ["icCdrGun", "icCdrCam"], bas: [["icCdrAmpul", 0.5]], kam: [-1.6, 0, 1.7], icerde(x, y, h) { return ((Math.abs(x - C[0]) < 3 && Math.abs(y - C[1]) < 3) || (x > C[0] - 3.8 && x < C[0] && Math.abs(y - C[1]) < 0.6)) && h > o.g - 0.3 && h < o.g + 7.6; } });
 }

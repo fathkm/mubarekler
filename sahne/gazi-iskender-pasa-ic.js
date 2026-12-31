@@ -37,5 +37,5 @@ export function icKur(S, o, T, r) {
 }
 export function giCanli(o, S, K, sahne) {
   const at = (a, b, h) => { const q = o.W(a, b, h + Z); return [q[0], q[2], -q[1]]; };
-  return canliYap(S, K, sahne, giMalzeme(S.cep), { at, spot: [-2.9, 2.6, 2.6], hedef: [0.6, -0.8, 0.4], guc: 12, isik: [["#fff0d8", [-1.2, 0.6, 1.85], 3.4, 9], ["#eef4ff", [-3, -0.5, 1.6], 2.4, 7], ["#eef4ff", [0.4, -3, 1.6], 2.2, 7], ["#f3f4f2", [2.9, 1, 1.6], 1.8, 7]], kam: [1.6, 2.4, 1.6], icerde(x, y, h) { const [a, b] = o.ab(x, y); return Math.abs(a) < QA + 0.1 && Math.abs(b) < QB + 0.25 && h > o.g - 0.2 && h < o.g + 3; } });
+  return canliYap(S, K, sahne, giMalzeme(S.cep), { at, spot: [-2.9, 2.6, 2.6], hedef: [0.6, -0.8, 0.4], guc: 6, isik: [["#f4f3ee", [-1.2, 0.6, 1.85], 1.8, 9], ["#e6eeF8", [-3, -0.5, 1.6], 2.2, 7], ["#e6eef8", [0.4, -3, 1.6], 2, 7], ["#eceff2", [2.9, 1, 1.6], 1.4, 7]], kam: [1.6, 2.4, 1.6], icerde(x, y, h) { const [a, b] = o.ab(x, y); return Math.abs(a) < QA + 0.1 && Math.abs(b) < QB + 0.25 && h > o.g - 0.2 && h < o.g + 3; } });
 }

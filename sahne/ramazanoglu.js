@@ -1,6 +1,7 @@
 // RAMAZANOĞLU HALİL BEY TÜRBESİ (Adana): Ulu Cami'nin güneydoğu köşesine bitişik, kubbeli türbe; kuzeyinde giriş mekânı ve sütunlu sundurma. Yanında siyah-beyaz taş taçkapısı, minaresi ve revaklı avlusuyla Adana Ulu Camii.
 // Dayanak: Commons'taki yüzü aşkın serbest fotoğraf (Dosseman, Zeynel Cebeci ve başkaları, CC BY-SA), OpenStreetMap çevre çizgisi. Yükseklikler fotoğraf oranından.
 // Yerel eksen: a doğuya, b kuzeye; (0,0) türbe odasının ortası, h avlu döşemesinden metre.
+import { icIsik } from "./bulut-k-isik.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { kemerN, yum } from "./bursa-ortak.js";
@@ -27,7 +28,7 @@ export function ramazanoglu(S) {
   };
   const o = {
     O, C, g, L, P, ab, r, cep, yuz, serbest, T: L, get icKat() { return kat; }, icMerkez: C, merkez: L(-1, 10.2), yari: 20, on: [1, 0], tepe: 35, vakit: "sabah", duz: [30, 60], yama: { m: L(-8, 9), y: 48 }, dolu: [dik(O.HB, O.AV, O.G, O.KZ), dik(-39.5, O.HB, 15.5, O.KZ)], engeller: [], sil: (b) => { const [a, y] = ab(...b.m); return (a > -40 && a < 6 && y > -5 && y < 28) || Math.hypot(a, y + 9.3) < 4; },
-    alan: [["andezitZ", dik(4.5, 15.5, -2, 34)], ["andezitZ", dik(15.5, 32, 14.5, 34)], ["cim", dik(-24, 6, -26, -13)], ["kaldirimZ", dik(-24, 6, -13, -3.8)]], agac: [["cinar", ...L(8.4, -10.5), 1.2], ["servi", ...L(-9, -7.6), 0.45], ["servi", ...L(-16, -8), 0.5], ["cinar", ...L(-21, -15), 0.8], ["cinar", ...L(-6, -21), 0.75]], yayDar: [-1, 38], bakis: { u: [Math.sin(0.96), Math.cos(0.96)], e: 0.08, d: 48 }, yuru: [...L(11, 14), ...L(8, 6)], icMalzeme: () => rhMalzeme(S.cep), icCanli: (K, sahne) => rhCanli(o, S, K, sahne)
+    alan: [["andezitZ", dik(4.5, 15.5, -2, 34)], ["andezitZ", dik(15.5, 32, 14.5, 34)], ["cim", dik(-24, 6, -26, -13)], ["kaldirimZ", dik(-24, 6, -13, -3.8)]], agac: [["cinar", ...L(8.4, -10.5), 1.2], ["servi", ...L(-9, -7.6), 0.45], ["servi", ...L(-16, -8), 0.5], ["cinar", ...L(-21, -15), 0.8], ["cinar", ...L(-6, -21), 0.75]], yayDar: [-1, 38], bakis: { u: [Math.sin(0.96), Math.cos(0.96)], e: 0.08, d: 48 }, yuru: [...L(11, 14), ...L(8, 6)], icMalzeme: () => rhMalzeme(S.cep), icCanli: (K, sahne) => { const n = K.children.length; return icIsik(rhCanli(o, S, K, sahne), K, n, rhMalzeme(S.cep), { cam: ["icRhGun"], orta: [L(0, 0)[0], o.g + 2, -L(0, 0)[1]], guc: 12, renk: "#f1ede6", noktaRenk: "#f4ead8", spot: 0.35, nokta: 0.4, ortam: 0.7, ton: { icRhYazi: [1.8, 1.8, 1.8], icRhUc: [1.6, 1.6, 1.6], icRhAltigen: [0.66, 0.74, 0.76], icRhHatayi: [0.86, 0.88, 0.95], icRhSu: [0.75, 0.8, 0.85], icRhTas: [0.92, 0.9, 0.95] } }); }
   };
   o.ziyaret = () => [
     { yol: [P(27, 20, 1.6), P(19, 15.5, 1.5)], bak: P(1, 9, 6), ad: "Ulu Cami ve türbe", yazi: "Adana Ulu Camii'nin yapımını Ramazanoğlu Halil Bey 1509'da başlattı, cami oğlu Pîrî Mehmed Paşa zamanında 1541'de tamamlandı. Soldaki kubbe, caminin köşesine bitişik aile türbesidir." },

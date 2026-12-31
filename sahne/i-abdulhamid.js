@@ -1,6 +1,7 @@
 // SULTAN I. ABDÜLHAMİD ve SULTAN IV. MUSTAFA TÜRBESİ (Bahçekapı, İstanbul, Mehmed Tahir Ağa): kavşak köşesinde barok mermer türbe, güneyinde sütunlu revak, avlu ve hazire.
 // Dayanak: Commons'taki serbest lisanslı fotoğraflar ve OpenStreetMap yapı sınırları; yükseklikler fotoğraf oranından kestirildi.
 // Yerel eksen: a kapı yönü (güneybatı), b Mimar Vedat Sokağı yönü (güneydoğu). h avlu döşemesinden metre.
+import { icIsik } from "./bulut-k-isik.js";
 import { renk, B, ofset, cepheYap } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -35,7 +36,7 @@ export function iAbdulhamid(S) {
     dolu: [cok(plan(AP + 0.3, HF, 0.4)), dort(6, 12.9, -7.1, -2.4), dort(6, 12.9, 2.4, 6.4), dort(9.2, 13.4, -11.6, -7.7), dort(12.9, 13.75, 5.6, 6.7), dort(15.85, 32, 5.7, 6.6)],
     alan: [["tasZ", dort(6, 32, -12, 6)], ["andezitZ", dort(-10.5, 33, 6, 9.2)], ["andezitZ", dort(-10.5, -6, -34, 9.2)], ["cim", dort(18, 31.4, -11.6, 3.2)]],
     agac: [["servi", ...P(19, -4.6), 0.42], ["servi", ...P(21.4, 1.4), 0.36], ["servi", ...P(25.5, -8.5), 0.5], ["cinar", ...P(29.2, -4), 0.95], ["cinar", ...P(25, 9), 0.9]], yama: { m: P(12, -2), y: 20 }, vakit: "sabah",
-    yayDar: [-2, 5], bakis: { u: [Math.cos(0.33), Math.sin(0.33)], e: 0.1, d: 28 }, hedefKay: [-0.6, 0.4], yuru: [...P(-9, 8.5), ...P(16, 8)], engeller: [], icMalzeme: () => ahMalzeme(S.cep), icCanli: (Kk, sahne) => ahCanli(o, S, Kk, sahne)
+    yayDar: [-2, 5], bakis: { u: [Math.cos(0.33), Math.sin(0.33)], e: 0.1, d: 28 }, hedefKay: [-0.6, 0.4], yuru: [...P(-9, 8.5), ...P(16, 8)], engeller: [], icMalzeme: () => ahMalzeme(S.cep), icCanli: (K, s) => { const n = K.children.length; return icIsik(ahCanli(o, S, K, s), K, n, ahMalzeme(S.cep), { cam: ["icAhGun", "icAhVitray"], orta: [P(0, 0)[0], o.G + 4.5, -P(0, 0)[1]], guc: 9, renk: "#e8ebe8", spot: 0.5, nokta: 0.24, ortam: 0.6 }); }
   };
   o.ziyaret = () => [
     { yol: [[...[21, 8.5], G + 3], W(-9.5, 11, 2)], bak: W(-2, 2, 6), ad: "Kavşaktaki türbe", yazi: "Sultan I. Abdülhamid 1789'da vefat edince Bahçekapı'da kendi yaptırdığı külliyenin türbesine defnedildi. Mermer cepheli barok yapının mimarı Mehmed Tahir Ağa'dır." },

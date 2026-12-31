@@ -1,6 +1,7 @@
 // ŞEYH MUHAMMED ZÂFİR TÜRBESİ (Yıldız/İstanbul, 1903-1904): Raimondo D'Aronco'nun yeni sanat üslubundaki türbesi, kütüphanesi ve çeşmesi; arkada Ertuğrul Tekkesi
 // Dayanak: Commons'taki serbest lisanslı fotoğraflar (Dosseman, Chapultepec, M. Şükrü Kuran ve başkaları), fotoğrafların koordinatları ve OpenStreetMap sınırları. Ölçüler fotoğraf oranından kestirildi.
 // Yerel eksen P(r, n): r caddeden bakınca sağa (güneydoğu, kütüphane), n caddeye doğru (güneybatı); h bahçe zemininden metre.
+import { icIsik } from "./bulut-k-isik.js";
 import { ccw, icinde } from "./yapi.js";
 import { szMalzeme } from "./seyh-zafir-doku.js";
 import { szIc, szCanli } from "./seyh-zafir-ic.js";
@@ -18,7 +19,7 @@ export function seyhZafir(S) {
   const Q = (r, n, h) => [...P(r, n), Z + h], I = (r, n, h) => [...P(r, n), G + h];
   const o = {
     C: [0, 0], merkez: [0, 0], yari: 6.2, on: v, P, T: P, ab, Q, I, Z, G, u, v, get cep() { return !!S.cep; }, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: [0, 0], tepe: 12.6, vakit: "ogle", insanOto: 0,
-    dolu: [ccw([P(-W, -W), P(W, -W), P(W, W), P(-W, W)])], alan: [], agac: [], yayDar: [-12, 2], bakis: { u: P(-1, 0.0), e: 0.08, d: 17 }, yuru: [...P(-13, 0.2), ...P(-4, 0)], engeller: [], icMalzeme: () => szMalzeme(S.cep), icCanli: (K, sahne) => szCanli(o, S, K, sahne)
+    dolu: [ccw([P(-W, -W), P(W, -W), P(W, W), P(-W, W)])], alan: [], agac: [], yayDar: [-12, 2], bakis: { u: P(-1, 0.0), e: 0.08, d: 17 }, yuru: [...P(-13, 0.2), ...P(-4, 0)], engeller: [], icMalzeme: () => szMalzeme(S.cep), icCanli: (K, s) => { const n = K.children.length; return icIsik(szCanli(o, S, K, s), K, n, szMalzeme(S.cep), { cam: ["icBlGun"], orta: [P(0, 0)[0], o.G + 2.6, -P(0, 0)[1]], guc: 5, renk: "#dfe6ee", spot: 0.5, nokta: 0.24, ortam: 0.6, ton: { icSzBrokar: [0.6, 0.62, 0.66], icSzYesil: [0.55, 0.6, 0.55], icSzHali: [0.6, 0.62, 0.66], icSzLambri: [0.55, 0.5, 0.48], icSzKubbe: [0.86, 0.86, 0.9] } }); }
   };
   o.serbest = (x, y) => {
     const [r, n] = ab(x, y); kat = Z; const kx = -(KAPI.x), dn = n + kx; // kapı n = -2.84 ekseninde
@@ -36,7 +37,7 @@ export function seyhZafir(S) {
     { yol: [Q(6.5, 8.6, 1.75), Q(8.2, 8.4, 1.75)], bak: Q(9.8, 0.2, 3.5), ad: "Kütüphane", yazi: "Türbenin yanındaki küçük kütüphane de aynı mimarındır. Köşe ayaklarının arasından camlı çıkmalar taşar, taşa işlenmiş yuvarlaklar yukarı doğru iki sıra hâlinde dizilir." },
     { yol: [Q(-3, 8.4, 1.75), Q(-9.4, 7.8, 1.7), Q(-11.6, 7.3, 1.65)], bak: Q(-11.8, W, 1.55), ad: "Çeşme", yazi: "Bahçe duvarının üstündeki mermer çeşme külliyenin üçüncü parçasıdır. Alnındaki defneli arma ile boş bırakılmış kitabe yeri olduğu gibi durur." },
     { yol: [Q(-15.4, 6.0, 1.8), Q(-15.2, 0.8, 1.75), Q(-12, 0.1, 1.72), Q(-10.8, 0.5, 1.7)], bak: Q(-W, -0.5, 1.95), ad: "Türbe kapısı", yazi: "Kapı, bahçeye bakan cephenin sol köşesindedir. Sağdaki mermer levhada Şâzelî tarikatı şeyhlerinden Kutbul Ârifîn Tunuslu Şeyh Muhammed Zâfirî'nin adı ve vefat yılı 1321 yazılıdır." },
-    { yol: [Q(-5.6, -2.84, 1.75), Q(-4.4, -2.84, 1.85), I(-3.1, -2.8, 1.65), I(-2.85, 0.6, 1.66), I(-2.6, 2.3, 1.68)], bak: I(0.7, -1.3, 0.85), ad: "Huzurda", yazi: "Öndeki büyük sanduka Şeyh Muhammed Zâfir'indir. Yanındaki iki sanduka Şeyh Hamza Zâfir ile Şeyh Beşir Zâfir'e aittir." },
+    { yol: [Q(-5.6, -2.84, 1.75), Q(-4.4, -2.84, 1.85), I(-3.1, -2.8, 1.65), I(-2.85, 0.6, 1.66), I(-2.6, 2.3, 1.68)], bak: I(0.7, -1.3, 2.3), ad: "Huzurda", yazi: "Öndeki büyük sanduka Şeyh Muhammed Zâfir'indir. Yanındaki iki sanduka Şeyh Hamza Zâfir ile Şeyh Beşir Zâfir'e aittir." },
     { yol: [I(-2.6, 2.0, 1.6), I(-2.6, 1.6, 1.55)], bak: I(0.5, -0.6, 7.2), ad: "Kubbenin içi", yazi: "Kubbe sekiz kemere oturur. Gül kurusu sekiz kaburga göbekte birleşir; aralarında gri zemin üstüne beyaz kabartma gibi işlenmiş dallar ve güller vardır. Köşe nişlerinde duvarın taşı sıvasız bırakılmıştır." }
   ];
   o.insan = () => [[...P(-5.5, 1.5), Z, P(0, 0), "dua", "hanim", 1], [...P(2.6, 6.6), Z, P(0, 0), "bagli", "amca", 1], [...P(-2.6, 1.9), G, P(1, -0.8), "dua", "ceketli"]];

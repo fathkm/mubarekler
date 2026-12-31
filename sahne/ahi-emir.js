@@ -2,6 +2,7 @@
 // Dayanak: Ali Osman Dilekoğlu'nun Commons'taki 1 Ağustos 2024 tarihli altı fotoğrafı, OpenStreetMap sekizgeni (kenar 3,7 m) ve yolları. Yükseklikler taş sırası sayısından ve pencere boyundan.
 // Kümbetin ölçüleri, duvarların yönü ve sandukanın yeri fotoğrafların çözülen kameralarından. Tahminler: fotoğrafı olmayan güney ve batı yüzleri düz çizildi, kapının yeri bilinmediği için kapı çizilmedi; avlu duvarlarının güney ucu. Sandukanın güneşli yüzündeki yazı fotoğraftan iz sürüldü; gölgedeki yüzüne bezeme kondu. İçinin fotoğrafı yok; içi çizilmedi.
 // Yerel eksen: b kuzey-kuzeydoğuya (pencereli yüz), a oradan bakanın sağına (batıya, caddeye); yükseklikler kaidenin üstünden.
+import { izTakim } from "./bulut-k-iz.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -100,6 +101,7 @@ export function ahiEmir(S) {
     const e = 0.19, c = R.eski[0], V = Mk(6.1, -1.0, AV, -PI / 2), govde1 = [[-1, 0.1], [1, 0.1], [1.0, 0.36], [0.97, 0.42], [0.86, 0.46], [0.8, 0.53], [-1, 0.53]], uv = (u, h) => [(u + 1) / 2, (h - 0.1) / 0.43];
     { const m = 9; for (let i = 0; i < m; i++) { const w = 2.12 / m; kutu("aeznKum", V, -1.06 + w * (i + 0.5), -0.04, w + 0.002, 0.14 + (r() - 0.5) * 0.015, -e - 0.06 - r() * 0.02, e + 0.06 + r() * 0.02, kar(R.eski[1], 0.98 + r() * 0.1)); } }
     { const [G, E2] = kalin(V, govde1, e, c, "aeznYazi", uv); pano("aeznDal", G, E2, e, [1, 1, 1], uv); kutu("aeznKum", V, -0.12, 0.52, 1.7, 0.03, -e + 0.03, e - 0.03, kar(R.eski[2], 0.9)); const T1 = [[-1.0, 0.53], [-0.7, 0.53], [-0.72, 0.66], [-0.78, 0.7], [-0.92, 0.71], [-0.99, 0.68]]; const [G2, E3] = kalin(V, T1, e + 0.005, kar(c, 1.02)); pano("aeznKum", G2, E3, e + 0.005, c); }
+    { const rk = rasgele(1331), iz = izTakim({ pano, r: rk, cep: S.cep }), G = (u, h, z = 0) => V(-u, h, -z); for (const [M, g] of [[V, 1], [G, -1]]) for (let i = 0; i < (S.cep ? 20 : 80); i++) { const w = 0.006 + rk() ** 2 * 0.05, u = (rk() * 2 - 1) * 0.93, t = rk(), h = t < 0.45 ? 0.11 + rk() * 0.07 : t < 0.7 ? 0.46 + rk() * 0.05 : 0.14 + rk() * 0.34; if (u * g > 0.8 && h > 0.4) continue; iz.leke("aeznKum", M, u, h, w, w * (0.4 + rk() * 0.5), e + 0.004, kar(R.eski[1], t < 0.45 ? 0.28 + rk() * 0.2 : 0.4 + rk() * 0.3)); } }
     // Baş taşı: üstü yuvarlak, altı aşınmış kalın taş
     { const B = Mk(5.9, -5.65, AV, -35 * D2), E1 = [[-0.26, -0.08], [0.24, -0.1], [0.31, 0.06], [0.31, 0.45], [0.325, 0.75], [0.33, 1.05]]; for (let i = 0; i <= 12; i++) { const f = (i / 12) * PI; E1.push([0.33 * Math.cos(f) + (i % 5 === 2 ? 0.006 : 0), 1.1 + 0.32 * Math.pow(Math.sin(f), 0.85)]); } E1.push([-0.33, 1.02], [-0.32, 0.62], [-0.29, 0.42], [-0.28, 0.12]); const [G, E2] = kalin(B, E1, 0.1, R.eski[1], "aeznKemer", (u, h) => [0.5 + u / 0.66, h / 1.42]); pano("aeznKum", G, E2, 0.1, R.eski[1]); }
     // Yazısız, aşınmış ikinci sanduka

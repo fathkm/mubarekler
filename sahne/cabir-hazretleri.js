@@ -25,7 +25,7 @@ export function cabirHazretleri(S) {
   o.ziyaret = () => [
     { yol: [W(-10.5, 24, 1.35), W(-8.5, 21.0, 1.35)], bak: W(-4.6, 12.1, 3.4), ad: "Atik Mustafa Paşa Camii", yazi: "Câbir Hazretleri’nin makamı bu caminin içindedir. Elde yalnız iç fotoğrafları olduğu için caminin dışı, kapısı ve minaresi sade ve yaklaşık çizildi." },
     { yol: [W(0, 10.4, 1.62), W(0.65, 4.7, 1.62)], bak: W(0.02, 0, 2.05), ad: "Makamın kapısı", yazi: "Mihrabın sağındaki hücreye yeşil boyalı, yaldızlı ahşap bir cepheden girilir. Alınlıktaki oval levhada buranın Câbir bin Abdullah el-Ensârî’nin makamı olduğu yazar. Girişten buraya gelen yol ve minber yaklaşıktır." },
-    { yol: [W(0, 0.9, 1.6), W(0.3, -0.95, 1.55)], bak: W(-0.5, -2.6, 0.72), ad: "Câbir Hazretleri makamı", yazi: "Sanduka işlemeli yeşil kadifeyle örtülüdür; örtüde kelime-i tevhid yazar. Burası makamdır; Câbir Hazretleri’nin burada yattığı kesin değildir. Burada bir Fâtiha okunur." },
+    { yol: [W(0, 0.9, 1.6), W(0.5, -0.75, 1.6)], bak: W(-0.42, -3.2, 0.9), ad: "Câbir Hazretleri makamı", yazi: "Sanduka işlemeli yeşil kadifeyle örtülüdür; örtüde kelime-i tevhid yazar. Burası makamdır; Câbir Hazretleri’nin burada yattığı kesin değildir. Burada bir Fâtiha okunur." },
     { yol: [W(0.7, -1.0, 1.55), W(0.9, -1.35, 1.55)], bak: W(-0.55, -3.7, 1.25), ad: "Hücrenin içi", yazi: "Solda sıvası açılmış tuğla kemer görünür. Karşıda yarım yuvarlak duvar ve taş çerçeveli, demir parmaklıklı pencere vardır. Tavan yaklaşık çizildi; içeri girilebilsin diye kapının kanatları açık gösterildi." }
   ];
   o.insan = () => []; takimla(S, "ch", o, R.tas, R.derz, 3371); const T = arac(S, o, "ch"), { r, Y, pano, yanlar, kutu, serit, tel, zemin } = T, dm = "chDuzM", ku = "chKufeki";

@@ -1,6 +1,7 @@
 // SULTAN I. MUSTAFA VE SULTAN İBRAHİM TÜRBESİ (Ayasofya'nın 6. yüzyıldan kalma vaftizhanesi, Sultanahmet, Fatih/İstanbul)
 // Dayanak: harita sınırı (OpenStreetMap) ve Commons'taki serbest lisanslı fotoğraflar. Yükseklikler fotoğraf oranından kestirildi.
 // Yerel eksen: P(a,b) a sundurmanın baktığı yön (güneydoğu, Ayasofya'nın kıble yönü), b dışarıdan bakana göre sağ (kuzeydoğu, Ayasofya tarafı). h avlu döşemesinden metre.
+import { icIsik } from "./bulut-k-isik.js";
 import { ccw, temel, icinde } from "./yapi.js";
 import { vhMalzeme, VH, tugKemer } from "./vaftizhane-doku.js";
 import { vhIc, vhCanli, CIT } from "./vaftizhane-ic.js";
@@ -22,7 +23,7 @@ export function vaftizhane(S) {
   const o = {
     C, merkez: P(9, 1), yari: 14, on: u, P, T: P, ab, uzak, G, Z, u, v, kay, M, HB, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, set icKat(k) { kat = k; }, icMerkez: C, tepe: 19, vakit: "ogle", insanOto: 0, eskiMezar: true, yer: vhYer(Z, P), duz: [70, 110],
     sil: (b) => { const [a, c] = ab(...b.m), A = a - 28.2, K = c - 53.8, x = b.m[0] + kay[0], y = b.m[1] + kay[1]; return /Ayasofya|Selim Türbesi|Selim II|III\. Mura[dt]|III\. Mehme[dt]|Şehzadeler Türbesi/.test(b.ad || "") || (Math.abs(A) < 62 && Math.abs(K) < 52) || Math.hypot(a, c) < 11 || [[0, 0, 5], [2.7, -14.7, 9], [25, -13.2, 10], [39, -30, 9], [43.9, -25.7, 6]].some(([X, Y, r]) => Math.hypot(x - X, y - Y) < r); },
-    dolu: [D, [[7.6, 1.8], [18.4, 1.8], [18.4, 11.6], [16, 11.6], [16, 18], [7.6, 18]].map((q) => P(...q))], alan: [], agac: [], yayDar: [-2, 3], bakis: { u: [u[0] * 0.96 - v[0] * 0.28, u[1] * 0.96 - v[1] * 0.28], e: 0.09, d: 24 }, yuru: [...P(24, -1), ...P(17, HB)], engeller: [], icMalzeme: () => vhMalzeme(S.cep), icCanli: (K, sahne) => vhCanli(o, S, K, sahne)
+    dolu: [D, [[7.6, 1.8], [18.4, 1.8], [18.4, 11.6], [16, 11.6], [16, 18], [7.6, 18]].map((q) => P(...q))], alan: [], agac: [], yayDar: [-2, 3], bakis: { u: [u[0] * 0.96 - v[0] * 0.28, u[1] * 0.96 - v[1] * 0.28], e: 0.09, d: 24 }, yuru: [...P(24, -1), ...P(17, HB)], engeller: [], icMalzeme: () => vhMalzeme(S.cep), icCanli: (K, s) => { const n = K.children.length; return icIsik(vhCanli(o, S, K, s), K, n, vhMalzeme(S.cep), { cam: ["icBlGun", "icVhCam", "icVhPetek"], orta: [P(0, 0)[0], o.G + 3.5, -P(0, 0)[1]], guc: 10, renk: "#eee9e6", spot: 0.5, nokta: 0.24, ortam: 0.6, ton: { icVhOrtu: [0.9, 0.95, 1.15], icVhKandil: [1, 1, 1], icBlAhsap: [0.6, 0.5, 0.46], icVhHali: [0.8, 0.75, 0.9] } }); }
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g);
   o.W = W; vhCevre.hazirla(S, o);
@@ -31,7 +32,7 @@ export function vaftizhane(S) {
     { yol: [W(23.5, -5, 1.8), W(19.9, 0.2, 1.75)], bak: W(18.9, 17.6, 6), ad: "Ayasofya'nın yanı", yazi: "Türbe Ayasofya'nın güneybatı köşesine bitişiktir. Sağda taş payandalar, karşıda mermer ızgaralı üç sıra pencere görülür. Arada kalan avlu çimdir." },
     { yol: [W(24, 0.4, 1.75), W(21, 3.4, 1.75)], bak: W(14.6, 5.6, 2.7), ad: "Sundurma", yazi: "Girişi ahşap direkli bir sundurma örter. Saçağın altı krem ve altın çizgilidir; tavanda yeşil zemine beyaz baklava kafesli panolar vardır." },
     { yol: [W(17, HB, 1.85), I(13.2, HB, 1.65)], bak: I(8.1, HB, 2.5), ad: "Tonozlu giriş", yazi: "Kemerin ardında tonozlu bir giriş holü vardır. Tonozu gri yaprak dizileri ve kırmızı çizgilerle bezenmiştir. Yerdeki taşlar altı köşelidir; türbenin kapısı kalın mermer sövelidir." },
-    { yol: [I(9.4, HB, 1.6), I(4.4, HB, 1.6), I(2.75, 4.35, 1.68)], bak: I(-1.3, -1.6, 1.35), ad: "Huzura giriş", yazi: "Kavuklu iki büyük sanduka iki padişahı gösterir: Sultan I. Mustafa ve Sultan İbrahim. Yanlarında Sultan I. Ahmed ile Sultan IV. Murad'ın kızları ve bazı şehzadeler yatar. On dokuz sanduka vardır." },
+    { yol: [I(9.4, HB, 1.6), I(4.4, HB, 1.6), I(2.75, 4.35, 1.68)], bak: I(-1.3, -1.6, 2.0), ad: "Huzura giriş", yazi: "Kavuklu iki büyük sanduka iki padişahı gösterir: Sultan I. Mustafa ve Sultan İbrahim. Yanlarında Sultan I. Ahmed ile Sultan IV. Murad'ın kızları ve bazı şehzadeler yatar. On dokuz sanduka vardır." },
     { yol: [I(2.6, 4.5, 1.65), I(1.9, 4.9, 1.6)], bak: I(-0.9, -0.6, 9.4), ad: "Kubbe ve kandiller", yazi: "Kubbede sekiz bordo madalyon ve ortada mavi yıldız kuşaklı bir göbek vardır. Köşelere inen sivri üçgenler de aynı renklerle doludur. Kandiller iç içe iki demir halkaya asılıdır." },
     { yol: [I(1.4, 5.1, 1.65), I(0.35, 5.2, 1.75)], bak: W(0, 12.4, 0.5), ad: "Vaftiz havuzu", yazi: "Parmaklıklı büyük pencere vaftizhanenin avlusuna bakar. Tek parça mermerden oyulmuş vaftiz havuzu, yapı türbeye çevrilirken içeriden bu avluya çıkarılmıştır." }
   ];

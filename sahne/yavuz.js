@@ -1,6 +1,7 @@
 // YAVUZ SULTAN SELİM TÜRBESİ (Yavuz Selim Camii haziresi, Fatih/İstanbul)
 // Dayanak: OpenStreetMap yapı sınırı ve Wikimedia Commons'taki serbest fotoğraflar (dış, revak, çini pano, iç, kubbe). Yükseklikler fotoğraf oranından kestirildi.
 // Yerel eksen: P(a,b) a revakın baktığı yön (kuzeydoğu), b onun solu.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import * as THREE from "three";
 import { doku } from "./dokular.js";
 import { isle, unutulacak } from "./foto.js";
@@ -37,7 +38,7 @@ export function yavuz(S) {
     { yol: [W(P(11.6, 0), 1), W(P(8.4, -0.9), 1.6), W(P(8.5, -2.1), 1.62)], bak: W(P(5.9, 1.3), 2), ad: "Çini panolar", yazi: "Kapının iki yanını renkli sır tekniğiyle yapılmış 16. yüzyıl çinileri kaplar. Desen fotoğraftan çizildi; üstteki levhada Şuarâ sûresinin 88 ve 89. âyetleri yazılıdır." },
     { yol: [W(P(7.4, 0), 1.64), W(P(4.35, 0), 1.68)], bak: W(P(0, 0), 1.4), ad: "Huzura giriş", yazi: "Dokuzuncu Osmanlı padişahı Yavuz Sultan Selim burada tek başına yatar." },
     { yol: [W(P(3.2, -2.6), 1.66), W(TR(-0.3, -3.35), 1.64)], bak: W(TR(0.3, 0), 1.2), ad: "Sandukası", yazi: "Siyah örtüsü sırma işlemelidir; yan yüzlerin deseni görülmediği için sade bırakıldı. Parmaklığı cam bir bölme çevreler." },
-    { yol: [W(TR(2.1, -3.1), 1.64), W(TR(3.35, -1.9), 1.62)], bak: W(TR(1.4, 0), 1.75), ad: "Baş ucu", yazi: "Baş ucunda beyaz sarık durur. Örtüde “Cennetmekân, firdevs-âşiyan, Mısır fâtihi” diye anılır; seçilemeyen üçüncü satır boş bırakıldı. 1517'den sonra Mekke ve Medine'nin hizmetini üstlenmiş, 1520'de vefat etmiştir." },
+    { yol: [W(TR(2.1, -3.1), 1.64), W(TR(3.5, -2.2), 1.62), W(TR(4.45, -0.5), 1.62)], bak: W(TR(1.0, 0), 2.35), ad: "Baş ucu", yazi: "Baş ucunda beyaz sarık durur. Örtüde “Cennetmekân, firdevs-âşiyan, Mısır fâtihi” diye anılır; seçilemeyen üçüncü satır boş bırakıldı. 1517'den sonra Mekke ve Medine'nin hizmetini üstlenmiş, 1520'de vefat etmiştir." },
     { yol: [W(TR(2.6, 2.6), 1.6), W(TR(-0.5, 3.6), 1.5)], bak: W(TR(0.1, -0.7), 8.5), ad: "Kubbenin içi", yazi: "Göbekteki yuvarlakta A‘râf sûresinin 54. âyeti yazılıdır; fotoğraftan iz sürülerek çizildi. Köşe madalyonlarından altısının adı okundu, fotoğrafta görünmeyen ikisi çiçekle gösterildi." }
   ];
   o.insan = () => [[...TR(-1.2, -2.7), G + 0.05, TR(0.4, 0), "dua", "amca", 1], [...P(12.6, 2.6), S.h(...P(12.6, 2.6)), P(8, 0), "dua", "hanim"], [...P(14.2, -7), S.h(...P(14.2, -7)), P(4, 0), "bagli", "genc"]];
@@ -140,17 +141,17 @@ function ic(S, o) {
 }
 
 function canli(o, S, K, sahne) {
-  const M = ysMalzeme(), g = o.G, isik = new THREE.SpotLight("#fff1df", 0, 18, 1.2, 0.8, 1.4); isik.position.set(2.6, g + 7.6, 1.4); isik.target.position.set(0, g, 0); isik.castShadow = true; isik.shadow.mapSize.set(1024, 1024); isik.shadow.camera.near = 0.8; isik.shadow.camera.far = 12; isik.shadow.bias = -0.0015; isik.shadow.normalBias = 0.02; isik.shadow.radius = 4; K.add(isik, isik.target);
+  const M = ysMalzeme(), g = o.G, isik = new THREE.SpotLight("#f8f4ec", 0, 18, 1.2, 0.8, 1.4); isik.position.set(2.6, g + 7.6, 1.4); isik.target.position.set(0, g, 0); isik.castShadow = true; isik.shadow.mapSize.set(1024, 1024); isik.shadow.camera.near = 0.8; isik.shadow.camera.far = 12; isik.shadow.bias = -0.0015; isik.shadow.normalBias = 0.02; isik.shadow.radius = 4; K.add(isik, isik.target);
   { // Avize taneleri
     const c = o.TR(0.1,0),z = g + 0.05 + AV,D = [],ek = (r,t,h,k,uz = 1) => D.push([c[0] + r * Math.cos(t),z + h,-(c[1] + r * Math.sin(t)),k,uz]);
     for (let i = 0; i < 26; i++) { const t = (i / 26) * 6.2832; for (let j = 0; j < 26; j++) { const f = j / 25; ek(0.25 + 0.47 * f ** 1.7,t,1.92 - 1.06 * f,0.017); } for (let j = 0; j < 5; j++) ek(0.34 + 0.1 * Math.sin((j / 4) * 3.14),t,2.16 - j * 0.055,0.016); ek(0.36,t,1.86,0.02,2.4); for (let j = 0; j < 15; j++) { const f = j / 14; ek(0.8 - 0.42 * f ** 1.6,t + 0.12,0.8 - 0.62 * Math.sin(f * 1.5708),0.018,j % 3 ? 1 : 2); } for (let j = 0; j < 9; j++) { const f = j / 8; ek(0.52 - 0.4 * f,t,0.48 - 0.42 * Math.sin(f * 1.5708),0.018,1.6); } }
     for (let i = 0; i < 48; i++) { const t = (i / 48) * 6.2832; ek(0.86,t,0.76,0.02,2.6); ek(0.62,t,0.84,0.02,2.6); ek(0.42,t,0.14,0.018,2.4); } const m = new THREE.InstancedMesh(new THREE.OctahedronGeometry(1),M.icYsKristal,D.length),q = new THREE.Matrix4(); m.geometry.setAttribute("color",new THREE.BufferAttribute(new Float32Array(72).fill(1),3)); D.forEach(([x,y,w,k,u],i) => m.setMatrixAt(i,q.makeScale(k,k * u,k).setPosition(x,y,w))); m.computeBoundingSphere(); K.add(m);
   }
-  const L = [["#ffeccb", o.TR(0.1, 0), 5.3, 11, 15], ["#fff0dc", o.TR(0, 0), 2.6, 4, 4]].map(([r, c, h, k, m]) => { const l = new THREE.PointLight(r, 0, m, 1.35); l.position.set(c[0], g + h, -c[1]); l.userData.k = k; K.add(l); return l; });
-  return {
+  const L = [["#f3f4f3", o.TR(0.1, 0), 5.3, 7.5, 15], ["#fff6ea", o.TR(0, 0), 2.6, 2.6, 4]].map(([r, c, h, k, m]) => { const l = new THREE.PointLight(r, 0, m, 1.35); l.position.set(c[0], g + h, -c[1]); l.userData.k = k; K.add(l); return l; });
+  return gunlu({
     isik, dolgu: L[0], icerde(x, y, h) { const [a, b] = o.ab(x, y); return h > g - 0.5 && h < g + 13 && (Math.hypot(a, b) < 5.35 || (Math.abs(b) < 0.72 && a > 0 && a < AP - 0.1)); },
     zaman(z) { const e = z.gece > 0.7 ? 1.4 : z.gece > 0.1 ? 1.2 : 1; isik.userData.g = 18 * e; for (const l of L) l.userData.g = l.userData.k * e; M.icYsGun.emissiveIntensity = z.gece > 0.7 ? 0.03 : 1.2; M.icYsCam.emissiveIntensity = z.gece > 0.7 ? 0.05 : 1; },
     yak(a) { isik.intensity = a ? isik.userData.g ?? 18 : 0; for (const l of L) l.intensity = a ? l.userData.g ?? l.userData.k : 0; },
     ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.15, 80, rt)), c = o.TR(-2.2, -2.6); kam.position.set(c[0], g + 3, -c[1]); sahne.s.add(kam); const Q = Object.entries(M).filter(([a, m]) => a.startsWith("ic") && m.isMaterial).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const q of Q) { q.envMap = p.texture; q.envMapIntensity = i ? 1 : 0.9; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
-  };
+  }, K, null, { sahne, cevre: 0.7 });
 }

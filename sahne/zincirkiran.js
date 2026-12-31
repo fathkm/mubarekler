@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki serbest fotoğraflar (Brbbl 2006, Paul VanDerWerf 2007, Dosseman 2011-2015 ve merdivenli yol, tramvay caddesi görünüşleri), OpenStreetMap sınırları.
 // Kapının güneye baktığı, merdivenin soldaki mevlevîhane duvarıyla aynı hizada çıkışından bulundu. Tahminler: yükseklikler (kapı boyundan), teras ve cadde kotları, mevlevîhanenin sade kütlesi, burcun yüksekliği.
 // Yerel eksen: a kapıya bakanın sağına (doğuya), b kapıdan dışa (güneye); (0, 0) türbenin ortası.
+import { icIsik } from "./bulut-k-isik.js";
 import { izTakim } from "./bulut-k-iz.js";
 import { yum } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
@@ -24,7 +25,7 @@ export function zincirkiran(S) {
   const icte = (p, x, y) => { let v = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > y !== p[j][1] > y && x < ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) v = !v; return v; };
   const B0 = 6.5, B1 = 10.1, SA = -4.9, SB = 1.3, zem = (a, b) => (b < -6.6 ? CD : b > B0 ? (a > SA - 0.6 && a < SB && b < B1 ? AS * ((b - B0) / (B1 - B0)) - 0.12 : AS) : a > 7.4 ? CD * 0.7 + (AS - CD * 0.7) * yum(0, 7, b) : 0);
   const o = {
-    C, g, P, W, T: P, merkez: C, yari: 6.5, on: n, tepe: HP + 0.2, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + 0.06, icMerkez: C, icMalzeme: () => zkMalzeme(S.cep), icCanli: (K, s) => zkCanli(o, S, K, s), yama: { m: P(0, 1), y: 16 },
+    C, g, P, W, T: P, merkez: C, yari: 6.5, on: n, tepe: HP + 0.2, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icKat: g + 0.06, icMerkez: C, icMalzeme: () => zkMalzeme(S.cep), icCanli: (K, s) => { const n = K.children.length; return icIsik(zkCanli(o, S, K, s), K, n, zkMalzeme(S.cep), { cam: ["icZkGun"], orta: [C[0], g + 2, -C[1]], guc: 8, taban: 0.08, renk: "#e9ecee", noktaRenk: "#efe6da", spot: 0.5, nokta: 0.24, ortam: 0.6, ton: { icZkKumas: [1.6, 0.98, 1.3], icZkOrtu: [1.3, 1.15, 1.2], icZkSiva: [0.9, 0.93, 1.02], icZkYer: [0.95, 1, 1.15] } }); }, yama: { m: P(0, 1), y: 16 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -8 - a, a - 10), Math.max(0, -9 - b, b - 13)), z = g + zem(a, b) - 0.03; return z + (h - z) * yum(0, 12, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y), q = sek(a, b); if (q < 3.3) return !(q > -1 && a > -2.3 && a < 1.9 && b < 2 && b > -3); if (q < A + 0.4) return Math.abs(a) < 0.4 && b > 0; if (icte(mev, x, y) || icte(burc, x, y) || icte(med, x, y) || icte(nig, x, y)) return false; if (b > B0 - 0.3 && b < B0 + 0.4 && a > SB) return false; if (a > SB - 0.2 && a < SB + 0.7 && b > B0 && b < B1) return false; if (a > 7 && a < 7.7 && b < B0) return false; if (Math.abs(b + 6.6) < 0.4 && a < 7.6 && a > -5) return false; return undefined; },
     dolu: [mev, burc, med, nig], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 5 || [mev, burc, med, nig].some((p) => icte(p, ...b.m)),

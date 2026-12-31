@@ -1,5 +1,6 @@
 // İbrahim Edhem Paşa Türbesi'nin içi: beyaz sıva üstünde mavi kuşaklar, kahverengi çift kanatlı kapı, yeşil boyalı sandukalar.
 // Dayanak: caminin son cemaat yerine bakan pencereden çekilmiş tek fotoğraf (camdaki yansımalar yüzünden sol yanı bulanık). Ölçüler, kapı duvarının genişliğinden çözüldü. En soldaki sandukanın yeri, sol ve sağ duvarın düzeni, kubbe içi yaklaşık.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, profil } from "./cimcime-ortak.js";
 import { canliYap } from "./barok-ortak.js";
@@ -48,5 +49,5 @@ export function ieIc(S, o) {
 }
 export function ieCanli(o, S, K, sahne) {
   const at = (a, b, h) => { const q = o.X.W(a, b, h); return [q[0], q[2], -q[1]]; };
-  return canliYap(S, K, sahne, ieMalzeme(S.cep), { at, spot: [2.2, -4.3, 4.9], hedef: [-0.4, -1.2, 0.7], guc: 9, isik: [["#f1f3ff", [0, -2.2, 4.4], 3.6, 10], ["#fff1df", [0, -4.0, 2.9], 2.4, 8], ["#eef4ff", [-2.2, -1.6, 2.8], 1.8, 7]], gun: ["icIeGun"], kam: [0, -2.2, 2.4], icerde(x, y, h) { const [a, b] = o.ab(x, y); return h > o.g && h < o.g + 8.6 && Math.abs(a) < IA + 0.2 && b > IB0 - 0.2 && b < IB1 + 0.3; } });
+  return gunlu(canliYap(S, K, sahne, ieMalzeme(S.cep), { at, spot: [2.2, -4.3, 4.9], hedef: [-0.4, -1.2, 0.7], guc: 8, isik: [["#f1f3ff", [0, -2.2, 4.4], 1.7, 10], ["#fff1df", [0, -4.0, 2.9], 1.3, 8], ["#eef4ff", [-2.2, -1.6, 2.8], 1.2, 7]], gun: ["icIeGun"], kam: [0, -2.2, 2.4], icerde(x, y, h) { const [a, b] = o.ab(x, y); return h > o.g && h < o.g + 8.6 && Math.abs(a) < IA + 0.2 && b > IB0 - 0.2 && b < IB1 + 0.3; } }), K, at, { sahne, cevre: 0.36, golge: [[0.76, -2.62, 1.75], [-0.92, -2.3, 1.8], [0.86, -0.8, 1.4], [-0.88, -0.52, 1.35], [2.3, -1.05, 1.7]].map(([a, b, L]) => ({ m: [a, b], w: 0.86, l: L / 2 + 0.4, t: Math.PI / 2, h: HF + 0.008, g: 0.6 })) });
 }

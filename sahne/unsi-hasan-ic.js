@@ -52,5 +52,5 @@ export function icKur(S, o, T) {
 }
 export function uhCanli(o, S, K, sahne) {
   const at = (a, b, h) => { const q = o.W(a, b, h + Z); return [q[0], q[2], -q[1]]; };
-  return canliYap(S, K, sahne, uhMalzeme(S.cep), { at, spot: [-0.9, 0.9, 3.0], hedef: [0.4, -0.5, 0.5], guc: 7, isik: [["#fff6e8", [-0.2, 0.3, 2.7], 3.0, 8], ["#eef4f0", [0.2, -1.4, 1.9], 1.3, 5], ["#fff6e8", [-1.3, 1.3, 1.9], 1.5, 5]], gun: ["icUhGun"], kam: [-1.2, 1.0, 1.7], icerde(x, y, h) { const c = o.C, u = o.n, X = x - c[0], Q = y - c[1], b = X * u[0] + Q * u[1], a = X * -u[1] + Q * u[0]; return Math.max(Math.abs(a), Math.abs(b)) < A + 0.3 && h > o.g - 0.2 && h < o.g + 5; } });
+  return canliYap(S, K, sahne, uhMalzeme(S.cep), { at, spot: [-0.9, 0.9, 3.0], hedef: [0.4, -0.5, 0.5], guc: 5.5, isik: [["#fdf8f0", [-0.2, 0.3, 2.7], 2.1, 8], ["#eef4f0", [0.2, -1.4, 1.9], 1.3, 5], ["#fff6e8", [-1.3, 1.3, 1.9], 1.5, 5]], gun: ["icUhGun"], kam: [-1.2, 1.0, 1.7], icerde(x, y, h) { const c = o.C, u = o.n, X = x - c[0], Q = y - c[1], b = X * u[0] + Q * u[1], a = X * -u[1] + Q * u[0]; return Math.max(Math.abs(a), Math.abs(b)) < A + 0.3 && h > o.g - 0.2 && h < o.g + 5; } });
 }

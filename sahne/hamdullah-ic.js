@@ -13,7 +13,7 @@ import { isle } from "./foto.js";
 import { sirmaYaz } from "./ebu-seybe-yazi.js";
 
 export const HF = 0.22; const A0 = -3.8, B0 = -10.3, B2 = -3.3, HT = 3.68, KB = HB + 1.15, PB = -5.75, TA = [[-2.12, -8.9], [-0.44, B2]]; // TA: taş duvarın iki ucu (kamera çözümünden)
-const R = { ...R0, icSiva: [0.6, 0.315, 0.2] }; // fotoğraftaki koyu somon sıva
+const R = { ...R0, icSiva: [0.62, 0.35, 0.25] }; // fotoğraftaki koyu somon sıva
 // Sanduka: ölçüler fotoğrafın kamera çözümünden
 const X0 = -3.55, X1 = -1.7, bm = -4.97, HW = 0.55, H0 = 0.86, H1 = 1.0, KES = [[HW + 0.05, 0.07], [HW + 0.015, H0 * 0.5], [HW, H0 - 0.04], [HW - 0.05, H0 + 0.02], [HW * 0.55, H1 - 0.03], [0, H1]], UZ = [0]; for (let i = 1; i < KES.length; i++) UZ.push(UZ[i - 1] + Math.hypot(KES[i][0] - KES[i - 1][0], KES[i][1] - KES[i - 1][1])); const TL = UZ.at(-1), PER = (X1 - X0) / 6;
 // Koyu yeşil kadife üstüne sırma yazı: fotoğrafta sırttan eteğe inen iki ibare sırayla, bitişikteki Ebû Şeybe örtüsünden izlenen aynı istifle. yazili: yan yüzler; öbürü uçlardaki düz kadife
@@ -23,7 +23,7 @@ const ortuT = (yazili) => { const w = 480, h = 2048, k = h / TL, [c, x] = tuval(
   if (yazili) for (const [t, u] of [[0, 0.25], [1, 0.75]]) for (const o of [-1, 0, 1]) { x.save(); x.translate(w * (u + o), h * 0.5); x.rotate(-PI / 2); for (const [q, c1] of [[3, "rgba(0,0,0,.6)"], [0, gz]]) { x.save(); x.translate(q, q); sirmaYaz(x, t, h - 0.1 * k, 0.46 * w, c1); x.restore(); } x.restore(); }
   return c; };
 // Sur duvarı (5,6 m x HT): altta ve üstte iri küfeki bloklar, arada harç içinde yassı ince taşlar; ilki renk, ikincisi kabartı
-const SW = 5.6, duvarT = (n) => { const m = [0, 1].map(() => tuval(n)), k = n / SW, kh = n / HT, r = rasgele(1454); for (const [q, [c, x]] of m.entries()) { x.fillStyle = q ? "#505050" : "#a39079"; x.fillRect(0, 0, n, n); }
+const SW = 5.6, duvarT = (n) => { const m = [0, 1].map(() => tuval(n)), k = n / SW, kh = n / HT, r = rasgele(1454); for (const [q, [c, x]] of m.entries()) { x.fillStyle = q ? "#505050" : "#9f9384"; x.fillRect(0, 0, n, n); }
   for (let i = 0; i < 1500; i++) { const X = r() * n, Y = r() * n, a = 3 + r() * 24, b = 2 + r() * 8, t = r(); m[0][1].fillStyle = t < 0.5 ? "rgba(92,72,50,.13)" : "rgba(206,186,154,.14)"; m[0][1].beginPath(); m[0][1].ellipse(X, Y, a, b, 0, 0, 7); m[0][1].fill(); }
   const tas = (X, Y, w, h, e, ince) => { const P = [], N = ince ? 12 : 26, z = rasgele((r() * 1e6) | 0); for (let i = 0; i < N; i++) { const a = (i / N) * 2 * PI + 0.1, cx = Math.cos(a), cy = Math.sin(a), s = 1 / Math.pow(Math.abs(cx) ** (ince ? 5 : 16) + Math.abs(cy) ** (ince ? 5 : 16), ince ? 0.2 : 0.0625), q = 1 - z() * (ince ? 0.3 : 0.07); P.push([X + w / 2 + (cx * s * w * q) / 2, Y + h / 2 + (cy * s * h * q) / 2 + e * cx * w * 0.5]); }
     for (const [q, [, x]] of m.entries()) { x.save(); x.beginPath(); P.forEach((p, i) => { const s = P[(i + 1) % N], y = [(p[0] + s[0]) / 2, (p[1] + s[1]) / 2]; i ? x.quadraticCurveTo(...p, ...y) : x.moveTo(...y); }); x.quadraticCurveTo(...P[0], (P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2); x.closePath(); const v = 165 + z() * 50; x.fillStyle = q ? `rgb(${v},${v},${v})` : ["#cbc8bf", "#b6b1a6", "#d6d2c8", "#a39d91", "#c0b8a8"][(z() * 5) | 0]; x.fill(); if (!q) { x.strokeStyle = "rgba(84,64,44,.5)"; x.lineWidth = ince ? 1.5 : 3; x.stroke(); } x.clip();
@@ -66,5 +66,5 @@ export function hmIc(S, o) {
 }
 export function hmCanli(o, S, K, sahne) {
   const at = (a, b, h) => { const q = o.W(a, b, h); return [q[0], q[2], -q[1]]; };
-  return canliYap(S, K, sahne, hmMalzeme(S.cep), { at, spot: [-2.2, -3.6, 3.4], hedef: [-2.4, -5.6, 0.8], guc: 8, isik: [["#ffeeda", [-2.6, -6.4, 2.7], 3.0, 9], ["#eef4ff", [-3.1, -5.9, 2.1], 4, 8], ["#fff0de", [-1.1, -4.0, 2.2], 1.4, 6]], gun: ["icEbGun"], bas: [["icEbAlev", 1.3]], kam: [-1.7, -3.7, 1.7], icerde(x, y, h) { const [a, b] = o.ab(x, y); return h > o.g && h < o.g + HF + HT + 0.1 && a > A0 - 0.2 && a < 0 && b > B0 - 0.1 && b < B2 + 0.1; } });
+  return canliYap(S, K, sahne, hmMalzeme(S.cep), { at, spot: [-2.2, -3.6, 3.4], hedef: [-2.4, -5.6, 0.8], guc: 6, isik: [["#ffeeda", [-2.6, -6.4, 2.7], 2.6, 9], ["#eef4ff", [-3.1, -5.9, 2.1], 3.2, 8], ["#fff0de", [-1.1, -4.0, 2.2], 0.7, 6]], gun: ["icEbGun"], bas: [["icEbAlev", 1.3]], kam: [-1.7, -3.7, 1.7], icerde(x, y, h) { const [a, b] = o.ab(x, y); return h > o.g && h < o.g + HF + HT + 0.1 && a > A0 - 0.2 && a < 0 && b > B0 - 0.1 && b < B2 + 0.1; } });
 }

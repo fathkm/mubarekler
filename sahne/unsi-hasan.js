@@ -33,7 +33,7 @@ export function unsiHasan(S) {
     { yol: [W(5, 7.2, 1.75), W(2.9, 6.6, 1.7)], bak: W(-0.2, 0.4, 2.35), ad: "Ünsî Hasan Efendi Türbesi", yazi: "Gülhane yakınında, 1960’larda yıkılan Aydınoğlu Tekkesi’nin yerindedir. Kare planlı bu küçük yapı moloz taş ve tuğlayla örülmüştür; üstünü basık bir kubbe örter." },
     { yol: [W(0.4, 6.2, 1.7), W(-0.7, 5.3, 1.6)], bak: W(-0.4, A, 1.95), ad: "Taş ve tuğla duvar", yazi: "Pencereyi taş söve çevirir, üstünde tuğladan bir hafifletme kemeri bulunur. Duvarın dibindeki mermer levha, burada yatan zatı ve tekkeyi tanıtır." },
     { yol: [W(-2.4, 5.6, 1.7), W(-3.05, 4.3, 1.65)], bak: W(-2.6, -0.9, 1.5), ad: "Kapıya giden aralık", yazi: "Türbenin kapısı, yandaki yapıyla arasında kalan dar geçide açılır." },
-    { yol: [W(-2.62, -0.9, 1.65), W(-1.95, -0.95, 1.7), W(-1.45, 0.9, 1.78)], bak: W(1.0, -0.75, 1.3), ad: "Türbenin içi", yazi: "Kabri yeşil demir bir parmaklık çevirir. Örtüde kelime-i tevhid ile “Şefaatim, ümmetimden büyük günah işleyenler içindir” hadisi yazılıdır; duvardaki levhada besmele vardır." },
+    { yol: [W(-2.62, -0.9, 1.65), W(-1.95, -0.95, 1.7), W(-1.45, 0.95, 1.78)], bak: W(0.75, -0.6, 1.12), ad: "Türbenin içi", yazi: "Kabri yeşil demir bir parmaklık çevirir. Örtüde kelime-i tevhid ile “Şefaatim, ümmetimden büyük günah işleyenler içindir” hadisi yazılıdır; duvardaki levhada besmele vardır." },
     { yol: [W(-0.6, 1.0, 1.8), W(0.35, 1.05, 1.82)], bak: W(1.2, -0.75, 1.3), ad: "Huzurda", yazi: "Hasan Ünsî Efendi, Karabaş-ı Velî’nin yanında yetişti ve bu tekkede uzun yıllar irşad etti. 1723’te vefat etti. Burada sessizce Fâtiha okunur." }
   ];
   o.insan = () => [];

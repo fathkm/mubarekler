@@ -1,5 +1,6 @@
 // Yavuz Selim haziresindeki iki türbenin içi: Sultan Abdülmecid (altın sarısı kubbe, vitray, levhalar) ve Şehzadeler (beyaz duvar, gri kalemişi).
 // Düzen ve renk Commons'taki serbest fotoğraflardan. Abdülmecid'in sandukalarının fotoğrafı bulunamadı; dizilişleri ve örtüleri tahmindir.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { icKubbe } from "./bursa-ortak.js";
 import { ccw } from "./yapi.js";
 import { amMalzeme, AB, SH } from "./abdulmecid-doku.js";
@@ -74,5 +75,5 @@ export function shIc(S, o) {
 }
 export function shCanli(o, S, K, sahne) {
   const g = o.G, c = o.C, at = (a, b, h) => [c[0] - a, g + h, -(c[1] - b)];
-  return canliYap(S, K, sahne, amMalzeme(S.cep, "seh"), { at, spot: [1.6, -1.2, 8.4], hedef: [-1, 0.3, 0], guc: 10, isik: [["#f3f5f8", [0, 0, 5.6], 9, 18], ["#f1eee6", [3.2, 0, 2.6], 1.6, 9]], gun: ["icBlGun"], vitray: ["icShCam"], kam: [2.7, 0, 2.4], icerde: (x, y, h) => { const a = c[0] - x, b = c[1] - y; return h > g - 0.4 && h < g + 12.8 && (o.uzak(a, b) < SH.IA + 0.05 || (Math.abs(b) < 0.62 && a > 0 && a < SE.A2 - 3.0)); } });
+  return gunlu(canliYap(S, K, sahne, amMalzeme(S.cep, "seh"), { at, spot: [1.6, -1.2, 8.4], hedef: [-1, 0.3, 0], guc: 10, isik: [["#f3f5f8", [0, 0, 5.6], 6, 18], ["#f1eee6", [3.2, 0, 2.6], 1.6, 9]], gun: ["icBlGun"], vitray: ["icShCam"], kam: [2.7, 0, 2.4], icerde: (x, y, h) => { const a = c[0] - x, b = c[1] - y; return h > g - 0.4 && h < g + 12.8 && (o.uzak(a, b) < SH.IA + 0.05 || (Math.abs(b) < 0.62 && a > 0 && a < SE.A2 - 3.0)); } }), K, at, { sahne, cevre: 0.62, leke: [yerLeke(3.3, 2.5, 0.7, 1.3, 0.5, { g: 0.6, h: 0.02 }), yerLeke(-0.6, -3.7, 0.7, 1.2, 0.5, { g: 0.5, h: 0.02 })] });
 }

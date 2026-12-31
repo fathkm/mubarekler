@@ -1,5 +1,6 @@
 // Seyyid Nizam Türbesi'nin içi. Dayanak: Commons'taki iki iç fotoğraf ("Tomb of Seyyid Nizam, Istanbul" ve "Tomb of Seyyid Nizam"): yaldızlı ferforje parmaklıklı sanduka ile üç yeşil örtülü sanduka.
 // Yön: fotoğraftaki üç pencereli duvar güney yüzüdür (dışarıdan aynı aralıkla görünür). Tahminler: odanın doğu sınırı, giriş holü, tavan yüksekliği. Örtülerdeki yazıların yerine bezeme çizildi.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -61,5 +62,5 @@ export function icKur(S, o, T) {
 }
 export function snCanli(o, S, K, sahne) {
   const at = (a, b, h) => { const q = o.W(a, b, h + Z); return [q[0], q[2], -q[1]]; };
-  return canliYap(S, K, sahne, snMalzeme(S.cep), { at, spot: [6.4, -8.2, 3.9], hedef: [3.4, -13, 0.6], guc: 9, isik: [["#fffaf0", [4.6, -10.5, 3.4], 7, 13], ["#fff1da", [2.4, -14.6, 2.6], 2.2, 7], ["#fff1da", [7.4, -14, 2.6], 2.0, 7], ["#fffaf0", [9.2, -3.4, 2.6], 2.4, 7]], gun: ["icSnGun"], kam: [5, -9.5, 1.8], icerde(x, y, h) { const X = x - o.P(0, 0)[0], Q = y - o.P(0, 0)[1], a = X * o.t[0] + Q * o.t[1], b = X * o.n[0] + Q * o.n[1], ic = ([p, q, s, e]) => a > p - 0.2 && a < q + 0.2 && b > s - 0.2 && b < e + 0.1; return (ic(ODA) || ic(HOL)) && h > o.g - 0.2 && h < o.g + 4.3; } });
+  return gunlu(canliYap(S, K, sahne, snMalzeme(S.cep), { at, spot: [6.4, -8.2, 3.9], hedef: [3.4, -13, 0.6], guc: 10, isik: [["#eef2f7", [4.6, -10.5, 3.4], 6.5, 13], ["#fff6e8", [2.4, -14.6, 2.6], 1.5, 7], ["#fff6e8", [7.4, -14, 2.6], 1.4, 7], ["#f6f6f4", [9.2, -3.4, 2.6], 2.0, 7]], gun: ["icSnGun"], kam: [5, -9.5, 1.8], icerde(x, y, h) { const X = x - o.P(0, 0)[0], Q = y - o.P(0, 0)[1], a = X * o.t[0] + Q * o.t[1], b = X * o.n[0] + Q * o.n[1], ic = ([p, q, s, e]) => a > p - 0.2 && a < q + 0.2 && b > s - 0.2 && b < e + 0.1; return (ic(ODA) || ic(HOL)) && h > o.g - 0.2 && h < o.g + 4.3; } }), K, at, { sahne, cevre: 0.5 });
 }

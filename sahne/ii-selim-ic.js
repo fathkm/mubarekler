@@ -1,5 +1,6 @@
 // II. Selim Türbesi'nin içi: sekiz sütunlu baldaken, kalemişi kubbe, İznik çinileri, lacivert yazı kuşağı, sandukalar, kandil çemberi.
 // Düzen ve renkler Commons'taki serbest fotoğraflardan; yazının duvarlardaki yeri fotoğrafla aynıdır. Giriş duvarındaki yazı okunamadığı için yerinde bezeme vardır.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import * as THREE from "three";
 import { renk, B, ccw } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -109,11 +110,11 @@ export function isIc(S, o) {
 
 export function isCanli(o, S, K, sahne) {
   const M = isMalzeme(S.cep), g = o.G, at = (a, b, h) => { const p = o.P(a, b); return [p[0], g + h, -p[1]]; }, isik = new THREE.SpotLight("#fff0dc", 0, 26, 1.25, 0.85, 1.3); isik.position.set(...at(1.2, 2.2, 8.9)); isik.target.position.set(...at(-0.6, -0.4, 0)); isik.castShadow = true; isik.shadow.mapSize.set(1024, 1024); isik.shadow.camera.near = 0.8; isik.shadow.camera.far = 16; isik.shadow.bias = -0.0015; isik.shadow.normalBias = 0.02; isik.shadow.radius = 4; K.add(isik, isik.target);
-  const L = [["#ffeed2", [0, 0, 6.4], 26, 22], ["#ffe6c0", [6, 0, 4.4], 6, 11], ["#ffe6c0", [-6.3, 0, 4.6], 6, 11]].map(([r, p, k, m]) => { const l = new THREE.PointLight(r, 0, m, 1.25); l.position.set(...at(...p)); l.userData.k = k; K.add(l); return l; });
-  return {
+  const L = [["#f3ece2", [0, 0, 6.4], 9, 22], ["#ffdcae", [5.4, 0, 3.3], 3.2, 9], ["#ffdcae", [-6.3, 0, 3.6], 3.2, 9]].map(([r, p, k, m]) => { const l = new THREE.PointLight(r, 0, m, 1.25); l.position.set(...at(...p)); l.userData.k = k; K.add(l); return l; });
+  return gunlu({
     isik, dolgu: L[0], icerde(x, y, h) { const [a, b] = o.ab(x, y); return h > g - 0.5 && h < g + 15 && ((Math.abs(a) < IW + 0.05 && Math.abs(b) < IW + 0.05) || (Math.abs(b) < 0.75 && a > 0 && a < 9.6)); },
-    zaman(z) { const gc = z.gece > 0.7, e = gc ? 1.35 : z.gece > 0.1 ? 1.15 : 1; isik.userData.g = 26 * e; for (const l of L) l.userData.g = l.userData.k * e; M.icIsGun.emissiveIntensity = gc ? 0.03 : 1.1; M.icIsVitray.emissiveIntensity = gc ? 0.05 : 0.9; M.icIsPetek.emissiveIntensity = gc ? 0.04 : 0.8; M.icIsFanus.emissiveIntensity = gc ? 1 : 0.5; },
-    yak(a) { isik.intensity = a ? isik.userData.g ?? 26 : 0; for (const l of L) l.intensity = a ? l.userData.g ?? l.userData.k : 0; },
+    zaman(z) { const gc = z.gece > 0.7, e = gc ? 1.35 : z.gece > 0.1 ? 1.15 : 1; isik.userData.g = 14 * e; for (const l of L) l.userData.g = l.userData.k * e; M.icIsGun.emissiveIntensity = gc ? 0.03 : 1.1; M.icIsVitray.emissiveIntensity = gc ? 0.05 : 0.9; M.icIsPetek.emissiveIntensity = gc ? 0.04 : 0.8; M.icIsFanus.emissiveIntensity = gc ? 1 : 0.8; },
+    yak(a) { isik.intensity = a ? isik.userData.g ?? 14 : 0; for (const l of L) l.intensity = a ? l.userData.g ?? l.userData.k : 0; },
     ortam() { const rt = (this.rt ||= new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), kam = (this.kam ||= new THREE.CubeCamera(0.15, 80, rt)); kam.position.set(...at(5.3, 0, 3.0)); sahne.s.add(kam); const Q = Object.entries(M).filter(([a, m]) => a.startsWith("ic") && m.isMaterial).map((q) => q[1]); for (let i = 0; i < 2; i++) { kam.update(sahne.g, sahne.s); const p = sahne.pm.fromCubemap(rt.texture); for (const q of Q) { q.envMap = p.texture; q.envMapIntensity = i ? 1 : 0.9; q.needsUpdate = !this.pm1; } this.pm0?.dispose(); this.pm0 = p; } this.pm1 = true; sahne.s.remove(kam); }
-  };
+  }, K, at, { sahne, cevre: 0.42 });
 }

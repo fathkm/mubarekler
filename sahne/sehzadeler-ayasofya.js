@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki "Tomb of Princes at Hagia Sophia" fotoğrafları (2009-2018) ve batıdan çekilen yeni sokak fotoğrafı. Yer, çap ve yön: OpenStreetMap; kapının kuzeye baktığı fotoğraflardan.
 // Tahminler: doğu yüzünün alt panoları, güney yüzü (III. Murad Türbesi'ne çok yakın), III. Murad Türbesi'nin ayrıntıları (burada sade komşu olarak çizildi; kendi sahnesi ayrıdır).
 // Yerel eksen: a kapıya bakanın sağına (batı), b dışarı (kuzey); (0, 0) türbenin ortası, 0 kotu avlu döşemesi.
+import { icIsik } from "./bulut-k-isik.js";
 import { yum } from "./bursa-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, profil, aralikAc, yayN, kemerTas } from "./cimcime-ortak.js";
@@ -20,7 +21,7 @@ const MUR = [[-7.5, -18.8], [-6, -8.2], [4.2, -5.0], [12.4, -10.4], [11, -21.5],
 export function sehzadelerAyasofya(S) {
   const X = eksen(S, [0, 0], 0, [18, 18], 0.1), { ab, W, P, g } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 6, tepe: 10.4, vakit: "ogle", icKat: g + IZ, icMerkez: [0, 0], icMalzeme: () => szayMalzeme(S.cep), icCanli: (K, s) => szayCanli(o, S, K, s), yama: { m: [0, 2], y: 20 }, hedefKay: [0, 0.8], bakisAyar: { u: 0.16, e: 0.05, d: 15.5, dik: { s: 0.42, e: 0.14, d: 24 } }, yayDar: [-15, 10],
+    yari: 6, tepe: 10.4, vakit: "ogle", icKat: g + IZ, icMerkez: [0, 0], icMalzeme: () => szayMalzeme(S.cep), icCanli: (K, s) => { const n = K.children.length; return icIsik(szayCanli(o, S, K, s), K, n, szayMalzeme(S.cep), { cam: ["icSaGun", "icSaVitray"], orta: [0, g + 2.6, 0], guc: 9, renk: "#e4e8ea", noktaRenk: "#f3dfc0", spot: 0.5, nokta: 0.24, ortam: 0.6, ton: { icSaAhsap: [0.5, 0.42, 0.36], icSaDuz: [0.72, 0.68, 0.64], icSaOrtu: [0.7, 0.8, 1], icSaHali: [0.65, 0.62, 0.72] } }); }, yama: { m: [0, 2], y: 20 }, hedefKay: [0, 0.8], bakisAyar: { u: 0.16, e: 0.05, d: 15.5, dik: { s: 0.42, e: 0.14, d: 24 } }, yayDar: [-15, 10],
     yer: (x, y, h) => { const d = Math.hypot(Math.max(0, -13 - x, x - 17), Math.max(0, -26 - y, y - 15)); return g - 0.08 + (h - g + 0.08) * yum(0, 12, d); },
     serbest: (x, y) => { const u = Math.max(Math.abs(x), Math.abs(y), (Math.abs(x) + Math.abs(y)) * 0.7071); if (Math.abs(x) < 0.48 && y > 2.2 && y < 6.8) return true; if (Math.abs(x) < 1.7 && y > 0 && y < 2.3) return true; if (u < A + 0.4 || (Math.abs(x) < RW + 0.3 && y > 0 && y < RB + 0.4)) return false; return undefined; },
     dolu: [cokgen(8, A + 0.1, 0), [[-2, 4], [2, 4], [2, 6.6], [-2, 6.6]], MUR, MRV], sil: (b) => { const [x, y] = b.m; return Math.hypot(x, y) < 3.5 || (x > -7 && x < 13 && y > -25 && y < -4) || (x > 5 && x < 14 && y > -9 && y < 0); },
@@ -29,7 +30,7 @@ export function sehzadelerAyasofya(S) {
   o.ziyaret = () => [
     { yol: [W(3.6, 12.2, 1.8), W(2.6, 10.6, 1.75)], bak: W(0, 1, 3.6), ad: "Şehzadeler Türbesi", yazi: "Ayasofya haziresinde, III. Murad Türbesi’ne bitişiktir. 1580’e tarihlenir ve Mimar Sinan’a nisbet edilir. Dıştan sekiz kenarlıdır; üstünü iç içe iki kabuktan oluşan, dışı kurşunla kaplı bir kubbe örter." },
     { yol: [W(0.9, 9.4, 1.75), W(0.05, 8.3, 1.75)], bak: W(0, 4.2, 2.1), ad: "Revak ve kapı", yazi: "Girişinin önünde mermer bir revak bulunur. Kapının üstündeki, koyu yeşil damarlı taşla çevrili levha boştur." },
-    { yol: [W(0, 6.2, 1.75), W(0, 3.8, 1.85), W(0.05, 2.0, 1.9)], bak: W(0.1, -2.2, 1.3), ad: "Şehzadelerin sandukaları", yazi: "III. Murad’ın küçük yaşta vefat eden dört oğlu ile bir kızının burada yattığı kabul edilir. Çocukların salgın hastalık (veba) yüzünden vefat ettiği aktarılır. Türbede beş sanduka vardır. Burada bir Fâtiha okunur." },
+    { yol: [W(0, 6.2, 1.75), W(0, 3.8, 1.85), W(0.05, 2.0, 1.9)], bak: W(0.1, -2.2, 1.85), ad: "Şehzadelerin sandukaları", yazi: "III. Murad’ın küçük yaşta vefat eden dört oğlu ile bir kızının burada yattığı kabul edilir. Çocukların salgın hastalık (veba) yüzünden vefat ettiği aktarılır. Türbede beş sanduka vardır. Burada bir Fâtiha okunur." },
     { yol: [W(-0.6, 1.5, 1.9), W(-0.9, 1.1, 1.9)], bak: W(2.6, -0.5, 0.85), ad: "Tek sanduka", yazi: "Dört sandukanın yanında, ayrı bir parmaklığın içinde kavuksuz, küçük bir sanduka daha vardır." },
     { yol: [W(-0.3, 1.5, 1.9), W(0.2, 1.8, 1.85)], bak: W(-0.1, -0.7, 5.9), ad: "Kalem işleri ve kubbe", yazi: "Hanedan türbelerinin çoğunda görülen çiniler burada yoktur; 19. yüzyıldan kalma kalem işleri vardır. 2006’da başlayan onarımda bunların altından daha eski kabartmalı süslemeler çıkmıştır." }
   ];

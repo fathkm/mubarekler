@@ -2,6 +2,7 @@
 // Dayanak: Commons'taki serbest fotoğraflar (2015, 2016, 2022, 2023, 2026). Yön, içinde güneş görünen fotoğrafın saatinden; boy oranları fotoğraftan, en haritadaki bina sınırıyla fotoğrafın arasında (iç teğet 4,9 m).
 // Tahminler: kubbenin yüksekliği, sokağa bakan arka yüzler (görünenlerin benzeri), hazire duvarının ayrıntısı, dolap içleri. Şehzade Mahmud ve Bostanzâde türbeleri bakışın önünü kapattığı için çizilmedi.
 // Yerel eksen: a revağa bakana göre sağa (güneybatı), b dışarıya (kuzeybatı); (0, 0) türbenin ortası.
+import { gunlu, yerLeke } from "./bulut-c-ic.js";
 import { yum, icKubbe } from "./bursa-ortak.js";
 import { rasgele } from "./dokular.js";
 import { duzM, ot, ag } from "./uc-kumbetler-orgu.js";
@@ -34,7 +35,7 @@ export function ibrahimPasa(S) {
   o.ziyaret = () => [
     { yol: [[19.4, 11.4, g + 1.8], [16.4, 9.6, g + 1.7]], bak: [1.0, 0.8, g + 5.4], ad: "Damat İbrahim Paşa Türbesi", yazi: "Şehzade Camii’nin cami tarafındaki kapısının önündedir. Eşi Ayşe Sultan, Mimar Dalgıç Ahmed’e yaptırmıştır; 1603’te tamamlanmıştır. Kesme taştandır, sekiz kenarlıdır." },
     { yol: [[4.6, 8.2, g + 1.8], W(-4.4, 9.2, 1.75), W(-1.6, 11, 1.7), W(-0.1, 8.0, 1.8)], bak: W(0, ARK, 2.62), ad: "Revak ve kapı", yazi: "Üç gözlü mermer revaktan girilir. Kapının üstünde kelime-i şehadet yazılıdır. Yanlardaki mermer levhalar kabartma dallar ve yaldızlı çiçeklerle bezelidir." },
-    { yol: [W(0, 7.6, 1.75), W(0, 4.6, 1.9), W(-0.12, 3.55, 1.95)], bak: W(0.02, 0.2, 1.3), ad: "Damat İbrahim Paşa’nın sandukası", yazi: "Kanije’yi alan sadrazam 10 Temmuz 1601’de Belgrad’da vefat etti; naaşı sonra buraya getirildi. Yeşil sandukanın üstüne altın işlemeli bir örtü serilidir; arkasında yaldızlı iki küçük mermer lahit vardır. Burada bir Fâtiha okunur." },
+    { yol: [W(0, 7.6, 1.75), W(0, 4.6, 1.9), W(-0.05, 4.05, 1.95)], bak: W(0.02, 0.2, 1.35), ad: "Damat İbrahim Paşa’nın sandukası", yazi: "Kanije’yi alan sadrazam 10 Temmuz 1601’de Belgrad’da vefat etti; naaşı sonra buraya getirildi. Yeşil sandukanın üstüne altın işlemeli bir örtü serilidir; arkasında yaldızlı iki küçük mermer lahit vardır. Burada bir Fâtiha okunur." },
     { yol: [W(-0.6, 3.0, 1.95), W(-1.2, 2.5, 1.95)], bak: W(0.9, -3.7, 5.0), ad: "Çiniler ve Mülk sûresi", yazi: "İçi on altı kenarlıdır; pencerelerle ahşap kapaklı dolaplar sırayla dizilir. Duvarları İznik çinileri kaplar. İki lacivert kuşakta Mülk sûresi yazılıdır; satırların bölünüşü yaklaşıktır." },
     { yol: [W(0, 2.75, 1.95), W(0.9, 2.7, 1.95)], bak: W(0.25, -1.6, 9.6), ad: "Kubbe", yazi: "Kubbenin içinde kızıl zemin üstüne işlenmiş kıvrık dal bezemeleri vardır. Zincirlerle asılı halkalardan kandiller ve yaldızlı toplar sarkar." }
   ];
@@ -139,5 +140,5 @@ export function ibrahimPasa(S) {
 }
 function ibCanli(o, S, K, sahne) {
   const at = (a, b, h) => { const q = o.W(a, b, h); return [q[0], q[2], -q[1]]; };
-  return canliYap(S, K, sahne, ibMalzeme(S.cep), { at, spot: [-1.6, 1.9, 5.6], hedef: [0.4, -0.4, 1.0], guc: 14, isik: [["#fff2e0", [0, 0, 5.6], 4.0, 11], ["#eef3f6", [-1.8, 1.6, 2.6], 2.4, 7], ["#eef3f6", [1.8, -1.6, 2.6], 2.2, 7], ["#f4efe4", [0, 0, 8.6], 2.6, 6]], gun: ["icIbGun", "icIbVitray"], bas: [["icIbAmpul", 0.6]], kam: [-2.3, 1.2, 1.95], icerde(x, y, h) { return Math.hypot(x, y) < IR + 0.45 && h > o.g - 0.4 && h < o.g + 12.5; } });
+  return gunlu(canliYap(S, K, sahne, ibMalzeme(S.cep), { at, spot: [-1.6, 1.9, 5.6], hedef: [0.4, -0.4, 1.0], guc: 11, isik: [["#fff2e0", [0, 0, 5.6], 2.6, 11], ["#eef3f6", [-1.8, 1.6, 2.6], 2.0, 7], ["#eef3f6", [1.8, -1.6, 2.6], 1.1, 7], ["#f4efe4", [0, 0, 8.6], 2.0, 6]], gun: ["icIbGun", "icIbVitray"], bas: [["icIbAmpul", 0.6]], kam: [-2.3, 1.2, 1.95], icerde(x, y, h) { return Math.hypot(x, y) < IR + 0.45 && h > o.g - 0.4 && h < o.g + 12.5; } }), K, at, { sahne, cevre: 0.62, leke: [yerLeke(1.3, 1.5, 0.42, 0.75, 0.9, { h: IZ + 0.02, g: 0.75 }), yerLeke(0.35, 1.72, 0.3, 0.5, 0.9, { h: IZ + 0.02, g: 0.55 }), yerLeke(-2.2, 1.2, 0.5, 0.8, 0.5, { h: IZ + 0.02, g: 0.5 })], golge: [{ m: [-0.05, 0.12], l: 2.1, w: 1.15, h: IZ + 0.01, g: 0.7 }] });
 }

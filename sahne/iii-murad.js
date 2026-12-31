@@ -1,6 +1,7 @@
 // SULTAN III. MURAD TÜRBESİ (Ayasofya haziresi, Fatih/İstanbul; Mimar Davud Ağa ve Dalgıç Ahmed Ağa, 1595-1599)
 // Dayanak: harita sınırı (OpenStreetMap), Commons'taki serbest lisanslı fotoğraflar, KÜRE Ansiklopedi "Murad III Türbesi" maddesi (İ. Orman). Yükseklikler fotoğraf oranından kestirildi.
 // Yerel eksen: P(a,b) a kapının baktığı yön (kuzeydoğu), b dışarıdan bakana göre sağ. h avlu döşemesinden metre.
+import { icIsik } from "./bulut-k-isik.js";
 import * as THREE from "three";
 import { renk, B, ccw, ofset, temel, cepheYap, feneri } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
@@ -43,8 +44,8 @@ export function iiiMurad(S) {
     merkez: C, yari: 12.5, on: u, P, T: P, ab, G, Z, u, v, get cep() { return !!S.cep; }, serbest, get icKat() { return kat; }, icMerkez: C, tepe: 21.4, vakit: "sabah", eskiMezar: true, yer: (x, y, h) => Z + (h - Z) * yum(36, 62, Math.hypot(x - C[0], y - C[1])), duz: [36, 62],
     sil: (b) => /Selim Türbesi|Selim II|III\. Mura[dt]|III\. Mehme[dt]|Şehzadeler Türbesi/.test(b.ad || "") || Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 11 || komsu(kay).some((q) => Math.hypot(b.m[0] - q[0], b.m[1] - q[1]) < 5),
     dolu: [D, cok([[AP - 0.3, -5.2], [PA + 0.2, -5.2], [PA + 0.2, 5.2], [AP - 0.3, 5.2]]), ...komsu(kay).map(([x, y, R]) => Array.from({ length: 8 }, (_, i) => [x + R * Math.cos((i + 0.5) * 0.7854), y + R * Math.sin((i + 0.5) * 0.7854)]))],
-    alan: [["tasZ", cok([[-11.2, -34], [33, -40], [33, 22], [-11.2, 24]])]], agac: [["servi", ...P(-14.6, 13), 1.15], ["cinar", ...P(-17.5, 4), 1.6], ["cinar", ...P(-18, -9), 1.6], ["cinar", ...P(-17, 16), 1.5]],
-    yayDar: [-8, 2], bakis: { u: [u[0] * 0.995 - v[0] * 0.09, u[1] * 0.995 - v[1] * 0.09], e: 0.09, d: 33 }, yuru: [...P(21, 1.5), ...P(14, 0)], engeller: [], icMalzeme: () => imMalzeme(S.cep), icCanli: (K, sahne) => imCanli(o, S, K, sahne)
+    alan: [["tasZ", cok([[-11.2, -34], [33, -40], [33, 22], [-11.2, 24]])]], agac: [["servi", ...P(-14.6, 13), 1.15], ["cinar", ...P(-17.5, 4), 1.05], ["cinar", ...P(-18, -9), 1], ["cinar", ...P(-17, 16), 0.95]],
+    yayDar: [-8, 2], bakis: { u: [u[0] * 0.995 - v[0] * 0.09, u[1] * 0.995 - v[1] * 0.09], e: 0.13, d: 33 }, yuru: [...P(21, 1.5), ...P(14, 0)], engeller: [], icMalzeme: () => imMalzeme(S.cep), icCanli: (K, s) => { const n = K.children.length; return icIsik(imCanli(o, S, K, s), K, n, imMalzeme(S.cep), { cam: ["icImGun", "icImVitray"], orta: [P(0, 0)[0], o.G + 4.5, -P(0, 0)[1]], guc: 9, renk: "#e8ecee", spot: 0.5, nokta: 0.24, ortam: 0.6 }); }
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], halka = (t, q, h) => I(q * Math.cos(t), q * Math.sin(t), h), D_ = Math.PI / 180;
   o.ziyaret = () => [
@@ -52,7 +53,7 @@ export function iiiMurad(S) {
     { yol: [W(20, 0.6, 1.8), W(17.2, 0.3, 1.9)], bak: W(11, 0, 6.9), ad: "Üç gözlü revak", yazi: "Orta kemer yüksek, yanlardakiler alçaktır. Tavandaki lacivert kalem işleri ve kûfî yazılar 1978'de sıvanın altından çıkarıldı." },
     { yol: [W(14.2, 0.9, 2.25), W(12.9, 0.4, 2.3)], bak: W(AP, 3.44, 3.9), ad: "Çini panolardaki dualar", yazi: "Sağdaki panonun üstünde “Allah'ım, senden dünyada ve âhirette af ve âfiyet dilerim” duası, soldakinin üstünde “Sen affedicisin, affı seversin, beni affet” duası yazılıdır." },
     { yol: [W(13.6, -0.3, 2.25), W(13.5, 0, 2.25)], bak: W(AP, 0, 3.9), ad: "Kapı", yazi: "Kapı, mukarnaslı bir nişin içindedir. Sedef kakmalı ahşap kanatları Dalgıç Ahmed Ağa, madenî parçalarını İsmail adlı usta yaptı." },
-    { yol: [W(10.4, 0, 2.2), I(7.4, 0, 1.6), I(6.0, 0.3, 1.75)], bak: I(-3, -0.4, 1.9), ad: "Huzura giriş", yazi: "Karşıdaki en büyük sanduka Sultan III. Murad'ındır. Eşi Safiye Sultan, şehzadeleri ve kızları da burada yatar. İçeride bugün elli sanduka vardır." },
+    { yol: [W(10.4, 0, 2.2), I(7.4, 0, 1.6), I(6.0, 0.3, 1.75)], bak: I(-3, -0.4, 2.4), ad: "Huzura giriş", yazi: "Karşıdaki en büyük sanduka Sultan III. Murad'ındır. Eşi Safiye Sultan, şehzadeleri ve kızları da burada yatar. İçeride bugün elli sanduka vardır." },
     { yol: [I(7.0, 2.2, 1.7), halka(30 * D_, 8.75, 1.7), halka(48 * D_, 7.6, 1.8)], bak: halka(-92 * D_, 8.3, 3.7), ad: "Lacivert yazı kuşağı", yazi: "Beyaz celî sülüs yazı kapının solunda besmele ve Mülk sûresiyle başlar, bütün odayı dolaşır. Kapının sağında aynı sûrenin 22. âyeti okunur." },
     { yol: [halka(75 * D_, 7.8, 1.7), halka(90 * D_, 8.75, 1.7), halka(110 * D_, 6.75, 1.8)], bak: halka(140 * D_, 8.3, 2.5), ad: "İznik çinileri", yazi: "Pencerelerin arasını mercan kırmızısı madalyon zincirleri ve mavi hatâyîler süsler. Kapının karşısındaki üç duvarda altta üçer pencere vardır." },
     { yol: [halka(136 * D_, 7.5, 1.7), halka(150 * D_, 8.75, 1.65), halka(172 * D_, 7.0, 1.6)], bak: I(0.6, 0, 15), ad: "Kubbe", yazi: "Kubbeyi altı mermer sütun ve kırmızı-beyaz geçmeli kemerler taşır. Kalem işi göbekte Fâtiha sûresi yazılıdır. Dıştaki kurşun kaplı kubbe bundan ayrıdır." }

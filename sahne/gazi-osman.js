@@ -1,6 +1,7 @@
 // GAZİ OSMAN PAŞA TÜRBESİ — Fatih Camii haziresi, İstanbul (1900 sonrası, Mimar Kemaleddin)
 // Dayanak: harita konumu (OpenStreetMap) ve Commons'taki serbest lisanslı fotoğraflar. Ölçüler dört fotoğrafın kamerası çözülerek bulundu; kapının yönü kabrin yatışından ve komşu türbelerden kestirildi.
 // Yerel eksen: P(a,b) a kapının baktığı yön (kuzeydoğu), b onun solu; h hazire yolundan metre.
+import { icIsik } from "./bulut-k-isik.js";
 import { rasgele } from "./dokular.js";
 import { izTakim, yelpaze } from "./bulut-k-iz.js";
 import * as THREE from "three";
@@ -21,14 +22,14 @@ export function gaziOsman(S) {
   const o = {
     merkez: C, yari: 5.4, on: u, P, T: P, ab, G, Z, u, v, get cep() { return !!S.cep; }, serbest, IK, WY, WH, WW, IC, PA, FL, DW, DS, get icKat() { return kat; }, icMerkez: C, tepe: 10.6, vakit: "sabah", insanOto: 0, eskiMezar: true, yer: (x, y, h) => Z - 0.05 + (h - Z + 0.05) * yum(15, 30, Math.hypot(x, y)),
     sil: (b) => { const [a, c] = ab(...b.m); return Math.hypot(a, c) < 7 || (b.A < 260 && Math.hypot(a - 2.3, c - 44.5) < 17) || Math.hypot(a - 12.6, c - 15.3) < 5; }, dolu: [D, dk(DU, PA, -PB, PB), cok(cokgenAb(2.3, 44.5, 7, 10)), dk(9, 13.6, 41.8, 47.2), cok(cokgenAb(12.6, 15.3, 5.2, 8))], alan: [["mezarlik", dk(-10, 15, -13, 13)], ["toprak", dk(-4.6, 15, -6.4, 6.4)], ["mermerZ", dk(DU, 17.5, -0.05, 1.75)], ["mermerZ", dk(15.2, 17.5, -13, 13)]],
-    agac: [["servi", ...P(-7.6, 3.4), 1.15], ["servi", ...P(-8, -4.6), 1.3], ["servi", ...P(-6.6, -10.5), 1.2], ["servi", ...P(3.4, 12.8), 1.35], ["servi", ...P(3.2, -5.6), 0.62], ["servi", ...P(-1.5, -13), 0.9], ["cinar", ...P(-11, 9), 0.8]], yayDar: [-10, 3], bakis: { u: [0.657, 0.754], e: 0.16, d: 18 }, yuru: [...P(14, 0), ...P(PA + 1.2, 0)], engeller: [], icMalzeme: () => gopMalzeme(S.cep), icCanli: (K, sahne) => canli(o, S, K, sahne)
+    agac: [["servi", ...P(-7.6, 3.4), 1.15], ["servi", ...P(-8, -4.6), 1.3], ["servi", ...P(-6.6, -10.5), 1.2], ["servi", ...P(3.4, 12.8), 1.35], ["servi", ...P(3.2, -5.6), 0.62], ["servi", ...P(-1.5, -13), 0.9], ["cinar", ...P(-11, 9), 0.8]], yayDar: [-10, 3], bakis: { u: [0.657, 0.754], e: 0.16, d: 18 }, yuru: [...P(14, 0), ...P(PA + 1.2, 0)], engeller: [], icMalzeme: () => gopMalzeme(S.cep), icCanli: (K, s) => { const n = K.children.length; return icIsik(canli(o, S, K, s), K, n, gopMalzeme(S.cep), { cam: ["icGoCam"], orta: [P(0, 0)[0], o.G + 2.2, -P(0, 0)[1]], guc: 11, renk: "#e6ebf4", noktaRenk: "#efe9e4", spot: 0.5, nokta: 0.24, ortam: 0.6, ton: { icBlAhsap: [0.42, 0.34, 0.27], icGoMor: [0.95, 0.75, 0.82], icGoFes: [0.7, 0.75, 1.05], icGoHali: [1.15, 1, 1.4] } }); }
   };
   const W = (a, b, h) => [...P(a, b), Z + h], I = (a, b, h) => [...P(a, b), G + h], Fy = (p, q, g = Z) => yuz(S, P(...p), P(...q), g);
   o.ziyaret = () => [
     { yol: [W(17.5, 4.0, 2.9), W(14.6, 2.0, 2.0)], bak: W(3, 0, 3.9), ad: "Gazi Osman Paşa Türbesi", yazi: "Plevne kahramanı Gazi Osman Paşa, Fatih Camii'nin haziresinde yatar. Türbesini Sultan II. Abdülhamid'in emriyle Mimar Kemaleddin yaptı." },
     { yol: [W(12.4, 1.2, 1.65), W(8.2, 0.9, 1.65)], bak: W(PA, 0, 3.7), ad: "Mermer taçkapı", yazi: "Kapıyı bilezikli iki sütunce ile boz ve beyaz mermer taşlı bir kemer çevirir. Kemerin içindeki mermer levhayı Eski Muharipler Cemiyeti koydurdu." },
     { yol: [W(12.0, 1.3, 1.8), W(10.4, 1.0, 1.9)], bak: W(3, -1.4, 4.9), ad: "Köşe kuleleri ve kubbe", yazi: "Dört köşede yarım küre başlıklı küçük kuleler, yanlarında uzun taş çörtenler görülür. Yüksek kubbe kurşunla kaplıdır." },
-    { yol: [W(PA + 1.6, 0, 1.75), I(2.9, 0, 1.6), I(2.2, 0.15, 1.68)], bak: I(-1.2, 0, 0.8), ad: "Huzura giriş", yazi: "Paşa 5 Nisan 1900'de vefat etti. Sandukasını oymalı meşe bir korkuluk çevirir; mor kadife örtünün kenarlarında gümüş renkli şerit vardır." },
+    { yol: [W(PA + 1.6, 0, 1.75), I(2.9, 0, 1.6), I(2.2, 0.15, 1.68)], bak: I(-1.2, 0, 1.35), ad: "Huzura giriş", yazi: "Paşa 5 Nisan 1900'de vefat etti. Sandukasını oymalı meşe bir korkuluk çevirir; mor kadife örtünün kenarlarında gümüş renkli şerit vardır." },
     { yol: [I(1.9, 1.85, 1.66), I(-0.2, 1.75, 1.66), I(-2.1, 1.5, 1.7)], bak: I(-1.0, 0, 0.95), ad: "Baş ucu", yazi: "Baş ucunda turkuaz renkli, fes biçimli bir başlık durur. 1877'de Plevne'yi beş ay savunan Osman Paşa, bu savunmayla Gazi unvanını aldı." },
     { yol: [I(-0.6, 1.8, 1.6), I(1.75, 1.75, 1.55)], bak: I(-1.95, -1.6, 4.35), ad: "Âyetü'l-Kürsî kuşağı", yazi: "Kubbe eteğini iki mermer silme arasında altın renkli kûfî bir yazı dolaşır. Besmeleden sonra Âyetü'l-Kürsî yazılıdır." },
     { yol: [I(1.9, 1.6, 1.6), I(2.15, 0.2, 1.6)], bak: I(-0.4, 0, 5.2), ad: "Kubbe", yazi: "Beyaz sıvalı kubbe, köşelerdeki kademeli kemerlerin üstüne oturur. Ortadan pirinç bir avize sarkar; pencerelerde koyu kadife perdeler vardır." }

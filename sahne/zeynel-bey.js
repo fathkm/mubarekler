@@ -1,6 +1,7 @@
 // ZEYNEL BEY TÜRBESİ (Hasankeyf Yeni Kültürel Park, Batman): silindir gövde, sırlı tuğla mozaik, çift kabuklu kubbe
 // Dayanak: OpenStreetMap yapı ve duvar çizgileri, Wikimedia Commons fotoğrafları (serbest lisanslı) ve H. Yurttaş, "Hasankeyf Zeynel Bey Türbesi", Atatürk Üniv. GSED (DergiPark 28531): plan, kesit, kitabe metni.
 // Gövde bezemesi bir fotoğraftan tuğla tuğla okundu (P1040941, Commons). Yerel eksen: merkez C, x doğu, y kuzey; s = dışarıdan bakana göre sağa doğru yay uzunluğu, 0 kuzey kapısının ortası.
+import { icIsik } from "./bulut-k-isik.js";
 import * as THREE from "three";
 import { renk, B, uz, ccw, cokgenP } from "./yapi.js";
 import { doku, rasgele } from "./dokular.js";
@@ -98,7 +99,7 @@ export function zeynelBey(S) {
   const o = {
     merkez: C, yari: 6.4, on: [0, 1], serbest, icKat: G + ZEM, tepe: 15.6, icMerkez: C, G, P, dolu: [cokgenP(C, 4.6, 32), plat], yer: (x, y, h) => G - 0.12 + (h - G + 0.12) * ust(x, y), T: P,
     sil: (b) => /Zeynel Bey/.test(b.ad || "") || Math.hypot(...b.m) < 100, alan: [["#b7a184", cokgenP(C, 21, 48)], ["tasZ", ccw([P(-1.6, 6.3), P(1.6, 6.3), P(1.6, 14), P(-1.6, 14)])]], agac: [],
-    vakit: "sabah", bakis: { u: [0.3, 0.95], e: 0.06, d: 23.5 }, yuru: [...P(1.6, 15), ...P(0, 0)], engeller: [], icMalzeme: zbMalzeme, icCanli: (K, sahne) => zbCanli(o, S, K, sahne)
+    vakit: "sabah", bakis: { u: [0.3, 0.95], e: 0.06, d: 23.5 }, yuru: [...P(1.6, 15), ...P(0, 0)], engeller: [], icMalzeme: zbMalzeme, icCanli: (K, sahne) => { const n = K.children.length, m = o.icMalzeme(); return icIsik(zbCanli(o, S, K, sahne), K, n, m, { cam: ["icZbGun"], orta: [o.merkez[0], o.icKat + 6, -o.merkez[1]], guc: 30, taban: 0.07, renk: "#e9edf2", noktaRenk: "#e9e8e6", spot: 0.5, nokta: 0.35, ortam: 0.6, ton: { icZbDuvar: [0.78, 0.86, 0.98], icZbSiva: [0.78, 0.86, 0.98], icZbKubbe: [0.8, 0.88, 1], icZbTugla: [0.8, 0.88, 1], icZbMuk: [0.85, 0.9, 1] } }); }
   };
   const W = (x, y, h) => [...P(x, y), G + h];
   o.ziyaret = () => [
