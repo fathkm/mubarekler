@@ -11,6 +11,7 @@ import { ciz, lekele } from "./fatih.js";
 import { yum, blok } from "./bursa-ortak.js";
 import { PI2, yon, duzM, silM, donelM, tasDuvar, profil, yayN, ag, ot, gozenekDoku, uvDuzelt } from "./uc-kumbetler-orgu.js";
 import { ukIc, ukIcMalzeme, ukCanli } from "./uc-kumbetler-ic.js";
+import { sokakK } from "./cevre-k.js";
 
 const DR = Math.PI / 180, siv = (s) => 0.62 * Math.sqrt(Math.max(0, 1 - Math.min(1, s) ** 2.4)) + 0.38 * (1 - Math.min(1, s));
 const siy = (s) => 0.9 * Math.sqrt(Math.max(0, 1 - Math.min(1, s) ** 2.1)) + 0.1 * (1 - Math.min(1, s)); // sağır kemerler: yaya yakın, tepesi hafif sivri
@@ -275,5 +276,7 @@ export function ucKumbetler(S) {
   }
   // Açık park: genel serpiştirmenin yakındaki ağaçları azaltılır
   const serp = S.serpistir; S.serpistir = function (b) { const d = serp.call(this, b), y = new Set(o.agac.map((q) => q[1])), m = U(8, -2); for (const t of ["cinar", "servi", "cam"]) d.agac[t] = d.agac[t].filter((q) => y.has(q[0]) || Math.max(Math.abs(q[0] - m[0]) - 6, Math.abs(q[1] - m[1])) > 25); d.cimen = d.cimen.filter((q, i) => i % 3).map(([x, y, b, c]) => [x, y, b * 0.42, c]); return d; }; // bakımlı, kısa çim
+  // Kümbetlerin çevresindeki kuru ot öbekleri
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 604); A2.otK((a, b) => U(a, b), 420, (q) => [-22 + q() * 52, -18 + q() * 36], ["#8a8048", "#a3945a", "#6f7038"], { boy: [0.22, 0.55], tel: 2 }); }; }
   return o;
 }

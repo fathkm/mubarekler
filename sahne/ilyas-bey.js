@@ -4,6 +4,7 @@
 // Yön: fotoğrafta cami duvarı sağdadır; haritada cami güneybatıda olduğundan görünen yüz kuzeybatıya konur, yaklaşıktır.
 // Tahminler: arka ve sağ yüz, kapının yeri (görünen iki yüzde kapı yok), ağacın tepesi. İçi görülmediği için çizilmedi. Bilgi levhasının yazısı okunmadığı için boş bırakıldı.
 // Yerel eksen: sol ön köşe; u bakanın sağı, d bakana doğru.
+import { renk } from "./yapi.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla, yaprakla } from "./sahabe-ortak.js";
@@ -12,14 +13,14 @@ import { D4 } from "./vezir-ortak.js";
 import { kutuK, cub } from "./bulut-b9-ortak.js";
 import { yatay } from "./bulut-b10-ortak.js";
 import { ilbMalzeme, R, MO, KI } from "./ilyas-bey-doku.js";
-import { cevre30, YES } from "./cevre30.js";
+import { budanmis } from "./bulut-a-cevre.js";
 
 const AZ = 326.5, W = 4.63, L = 4.98, H = 1.9, HD = 1.72, PN = [2.19, 2.71, 0.94, 1.46], AG = [2.62, 1.3], DO = { u0: -7, u1: 9, d0: -10, d1: 10 };
 export function ilyasBey(S) {
   if (S.v?.bina) S.v = { ...S.v, bina: S.v.bina.filter((q) => !(q.ad === "İlyas Bey Türbesi" || (q.tur === "turbe" && !q.ek))) };
   const f = (AZ * PI) / 180, n = [Math.sin(f), Math.cos(f)], t = [-n[1], n[0]], X = eksen(S, [-(W / 2) * t[0] + (L / 2) * n[0], -(W / 2) * t[1] + (L / 2) * n[1]], AZ, [10, 10], 0.05), { P: PP, ab, W: I, g } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 3.6, tepe: 3.6, vakit: "ogle", icMalzeme: () => ilbMalzeme(S.cep), icKat: g, merkez: PP(W / 2, -L / 2), hedefKay: [0, 0], bakisAyar: { u: -0.36, e: 0.12, d: 9.6, dik: { s: -0.34, e: 0.16, d: 13 } }, alttan: 1, yayDar: [-4, 1], yama: { m: PP(2, 0), y: 26 },
+    yari: 3.6, tepe: 3.6, vakit: "ogle", icMalzeme: () => ilbMalzeme(S.cep), icKat: g, merkez: PP(W / 2, -L / 2), hedefKay: [0, 0], bakisAyar: { u: -0.36, e: 0.03, d: 9.8, dik: { s: -0.34, e: 0.16, d: 13 } }, alttan: 1, yayDar: [-4, 1], yama: { m: PP(2, 0), y: 26 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, DO.u0 - a, a - DO.u1), Math.max(0, DO.d0 - b, b - DO.d1)); return g - 0.06 + (h - g + 0.06) * yum(0, 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > DO.u0 && a < DO.u1 && b > DO.d0 && b < DO.d1) return false; return undefined; }, dolu: [X.Q(0, W, -L, 0)], sil: (q) => { const [a, b] = ab(...q.m); return a > -0.5 && a < W + 0.5 && b < 0.5 && b > -L - 0.5; }, alan: [], agac: [], yuru: [...PP(-2, 4), ...PP(5, 5)]
   });
@@ -54,13 +55,6 @@ export function ilyasBey(S) {
     for (const [x, sx] of [[a + 0.025, 1], [b - 0.025, -1]]) for (const [h, sy] of [[h0 - 0.08, 1], [h1 + 0.09, -1]]) { const V = [...Array(22)].map((_, i) => { const u = i / 21, w = u * 8.4, e = 0.055 * (1 - u * 0.8); return [x + sx * (0.065 - Math.cos(w) * e), h + sy * (0.045 + Math.sin(w) * e)]; }); tel(d2, M, V, 0.006, 0, c, 4); tel(d2, M, [[x + sx * 0.07, h], [x + sx * 0.2, h + sy * 0.035], [x + sx * 0.24, h + sy * 0.07]], 0.006, 0, c, 4); }
     // Arkada açık yeşil çalılar
     for (const [u, v, e, h] of [[5.9, -5.6, 0.9, 2.3], [7.3, -6, 1, 2.5], [-1.2, -8.4, 0.8, 1.9], [3.4, -7.4, 0.9, 2.6]]) yaprakla(S, "ilbYaprak", (z) => { const a = z() * 6.283, f = Math.acos(1 - 1.8 * z()), k = e * (0.75 + 0.35 * z()); return [I(u + Math.cos(a) * Math.sin(f) * k, v + Math.sin(a) * Math.sin(f) * k, h * 0.52 + Math.cos(f) * h * 0.5 * (0.8 + 0.3 * z())), [Math.cos(a), Math.sin(a)]]; }, 1500, r, R.cali, 0.085, true); }
-  o.yap = () => { govde(); cati(); cevre(); agacEkle(S, [["cinar", ...PP(-2.0, -5.2), 0.8], ["servi", ...PP(-3.6, -10.6), 0.9], ["cinar", ...PP(8.6, -11.5), 0.8]]); };
-  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
-  return cevre30(S, o, (A) => {
-    // Fotoğrafta avluyu iki yandan daraltan yapılar: solda geniş saçaklı alçak bina, sağda taş kaideli, yatay kaplamalı bina
-    const Bk = (m, L, W, H, c, k) => { const z = S.h(...m) - 0.2; S.kutu("cvoTas", m, [0, 1], z, L, W, H, A.renk(c), 0.95); S.kutu("cvoTas", m, [0, 1], z, L + 0.12, W + 0.12, k, A.renk("#8f897c"), 0.85); return z; };
-    { const m = [6.3, 5.6], z = Bk(m, 6.4, 3, 3.6, "#cfc7ae", 0.45); S.kutu("cvoAhsap", m, [0, 1], z + 3.6, 7.6, 4.2, 0.14, A.renk("#6d4a33"), 0.8); S.kirma({ m, u: [0, 1], L: 6.4, W: 3 }, z + 3.74, { tasma: 0.6, egim: 0.45, r: A.renk("#9a5a42"), baca: false });
-      for (const y of [4.1, 7.0]) { S.kutu("cvoAhsap", [4.79, y], [0, 1], z + 1.35, 1.1, 0.1, 1.5, A.renk("#5c3b28"), 0.8); S.kutu("cvoDemir", [4.75, y], [0, 1], z + 1.45, 0.9, 0.06, 1.3, A.renk("#1c2328"), 0.9); } }
-    { const m = [-9.4, 0.6], z = Bk(m, 9, 4, 7.6, "#c9c6bb", 1.5), C = A.renk("#a9a69b"); for (let i = 0; i < (A.cep ? 10 : 26); i++) S.kutu("cvoTas", [-7.39, 0.6], [0, 1], z + 1.6 + i * 0.23, 9, 0.03, 0.03, C, 0.7); S.kirma({ m, u: [0, 1], L: 9, W: 4 }, z + 7.6, { tasma: 0.4, egim: 0.4, r: A.renk("#a5664c"), baca: false }); }
-  });
+  o.yap = () => { govde(); cati(); cevre(); agacEkle(S, [["servi", ...PP(-3.6, -10.6), 1.1], ["cinar", ...PP(8.6, -11.5), 0.8]]); for (const [a, b, H] of [[-1.9, -5.4, 9.5], [6.6, -8.5, 8], [-6.2, -9, 8.5]]) { const p = PP(a, b); budanmis(S, (x, y, h) => [x, y, h], [...p, S.h(...p)], { H, q: 0.03 * H, k: 4, ince: 0.58, r: S.r.bind(S), c: renk("#75695e") }); } };
+  return o;
 }

@@ -18,6 +18,7 @@ import { cepheM, dalT } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN, sivri } from "./bulut-k-almasik.js";
 import { molozTakim, kemerP } from "./bulut-k-moloz.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 355, O = [3.45, 0.8], L = 10.89; // yön, orta nokta, yarı boy
 const UA = -5.15, UB = 5.14, HH = 7.42, B0 = -6.33, D1 = -14.4, D2 = -20.34, G1 = 3.55, G2 = -4.74, HR = 5.22, HP = 6.41; // yüksek orta bölüm, batı kanadın kademesi, arka bölüm
@@ -36,7 +37,7 @@ export function yorgucPasa(S) {
   const o = {
     C: Q(0, -8), g, W: (x, y, h) => [x, y, g + h], F: 0, T: (x, y) => [x, y], merkez: Q(4.7, -1), yari: 13, on: yonV(AZ + 24), tepe: 7.4, alttan: 1, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMalzeme: () => malz(cep), yama: { m: Q(1, -4), y: 30 }, yayDar: [-7, 3], yer,
     serbest: (x, y) => { const [u, d] = ters(x, y); if (Math.abs(u) < L + 0.4 && d < 0.3 && d > D1 - 0.3) return d > -0.9 && u > 5 && u < 8.6; if (u > G2 - 0.4 && u < G1 + 0.4 && d < 0 && d > D2 - 0.4) return false; if (Math.hypot(u - 9.2, d - 6.2) < 2.6) return false; return Math.abs(u) < 16 && d > -23 && d < 14 ? true : undefined; },
-    dolu: [[Q(-L, 0), Q(L, 0), Q(L, D1), Q(-L, D1)], [Q(G2, D1), Q(G1, D1), Q(G1, D2), Q(G2, D2)], [Q(7.2, 4.2), Q(11.2, 4.2), Q(11.2, 8.2), Q(7.2, 8.2)]], alan: [["cim", [Q(-16, -16), Q(-6, -16), Q(-6, -24), Q(-16, -24)]], ["cim", [Q(-6, -21.6), Q(8, -21.6), Q(8, -26), Q(-6, -26)]]], agac: [["servi", ...Q(-14.5, -5), 1.15], ["servi", ...Q(-15.5, -9), 1.2], ["cam", ...Q(-15, -1), 0.95], ["cam", ...Q(16, 13), 1.0], ["cam", ...Q(13, 17), 0.9], ["cinar", ...Q(17, 3), 0.6], ["servi", ...Q(-1, -25), 1.0], ["cam", ...Q(6, -26), 0.9], ["cinar", ...Q(17, -14), 0.7]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u, d + 9) < 11; }, yuru: [...Q(-9, 3), ...Q(6, 2.4)]
+    dolu: [[Q(-L, 0), Q(L, 0), Q(L, D1), Q(-L, D1)], [Q(G2, D1), Q(G1, D1), Q(G1, D2), Q(G2, D2)], [Q(7.2, 4.2), Q(11.2, 4.2), Q(11.2, 8.2), Q(7.2, 8.2)]], alan: [["cim", [Q(-16, -16), Q(-6, -16), Q(-6, -24), Q(-16, -24)]], ["andezitZ", [Q(-6, -21.6), Q(8, -21.6), Q(8, -26), Q(-6, -26)]]], agac: [["servi", ...Q(-14.5, -5), 1.15], ["servi", ...Q(-15.5, -9), 1.2], ["cam", ...Q(-15, -1), 0.95], ["cam", ...Q(16, 13), 1.0], ["cam", ...Q(13, 17), 0.9], ["cinar", ...Q(17, 3), 0.6], ["servi", ...Q(-1, -25), 1.0], ["cam", ...Q(6, -26), 0.9], ["cinar", ...Q(17, -14), 0.7]], sil: (b) => { const [u, d] = ters(...b.m); return Math.hypot(u, d + 9) < 11; }, yuru: [...Q(-9, 3), ...Q(6, 2.4)]
   };
   o.bakisSec = () => { const k = dikMi(); const a = Q(0.2, -0.5), b = Q(4.7, -1); o.hedefKay = k ? [0, 0] : [a[0] - b[0], a[1] - b[1]]; o.bakis = { u: yonV(AZ + (k ? 16 : 31)), e: k ? 0.0 : -0.02, d: k ? 17 : 22.5 }; }; o.bakisSec();
   o.ziyaret = () => [
@@ -139,5 +140,7 @@ export function yorgucPasa(S) {
     for (let i = 0; i < (cep ? 40 : 160); i++) { const k = r(), u = k < 0.5 ? 4 + r() * 5 : k < 0.8 ? 6 + r() * 6 : -L - 0.2, d = k < 0.5 ? -14.6 - r() * 5 : k < 0.8 ? 5 + r() * 7 : -r() * 14; ot(Y("Ot"), M(u, zm(u, d) + 0.01, d), 0.05 + r() * 0.14, r, R.ot, 5); }
   }
   o.yap = () => { if (S.v?.minare) S.v = { ...S.v, minare: S.v.minare.filter((q) => { const p = q.p || q.m || q, [u, d] = ters(p[0], p[1]); return !(Math.hypot(u, d + 8) < 18); }) }; const bos = (x, y) => { const [u, d] = ters(x, y); return u > -13 && u < 14 && d > -22 && d < 13; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); govde(); eyvan(); turbe(); cevre(); };
+  // Caminin solundaki koyu serviler
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 713); agacKoy(S, [["servi", Q(-12.6, -7), 1.35, "servi"], ["servi", Q(-13.4, -3.6), 1.3, "servi"], ["cam", Q(-13.8, -10.5), 1.0, "karacam"]]); }; }
   return o;
 }

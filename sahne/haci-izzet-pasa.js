@@ -3,6 +3,7 @@
 // Yön: çözülen duvarın sol ucu haritadaki Saatli Medrese köşesine bir metre içinde, altıgenin yüzleri de haritadaki ize dört derece içinde oturuyor.
 // Tahminler: arkadaki dört yüz. Kaynak beş pencere saydığı için pencereler beş yüze kondu, girişin olduğu arka yüz düz bırakıldı. Avlunun arkası ve kapının ardı görünmüyor. Projektör direği ile kapıdaki ilanlar çizilmedi.
 // Yerel eksen: altıgenin ortası; d öndeki pahlı köşeye doğru, u bakanın sağı, h türbe dibinden.
+import { renk } from "./yapi.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla, cimen } from "./sahabe-ortak.js";
@@ -11,6 +12,7 @@ import { D4 } from "./vezir-ortak.js";
 import { cub } from "./bulut-b9-ortak.js";
 import { yatay } from "./bulut-b10-ortak.js";
 import { hipMalzeme, R, MG, MD } from "./haci-izzet-pasa-doku.js";
+import { direk } from "./bulut-a-cevre.js";
 
 const AZ = 252, A = 2.482, SK = 0.19, HE = 3.55, G = 2.97, WX = -5.745, WD = 4.69, WA = 0.278, X1 = 4.69, X2 = 14.2, C3 = Math.cos(PI / 6);
 const kos = (a, s) => { const Q = [], Rr = a / C3; for (let k = 0; k < 6; k++) for (const y of [-1, 1]) { const t = (k * PI) / 3, e = ((k + y) * PI) / 3, f = s / Rr, V = [Rr * Math.sin(t), Rr * Math.cos(t)], U = [Rr * Math.sin(e), Rr * Math.cos(e)]; Q.push([V[0] + (U[0] - V[0]) * f, V[1] + (U[1] - V[1]) * f]); } return Q; };
@@ -20,7 +22,7 @@ export function haciIzzet(S) {
   // Komşu iki medrese fotoğrafta tek katlı; haritadaki izleri korunup boyları buna göre alındı
   for (const b of S.binalar || []) if (b.ad === "Saatli Medrese" || b.ad === "Peykler Medresesi") Object.assign(b, { h: 3.6, kat: 1 });
   const o = sahneO(S, X, {
-    yari: 9, tepe: 7.4, vakit: "ogle", icMalzeme: () => hipMalzeme(S.cep), icKat: g, merkez: PP(0, 0), hedefKay: [0, 0], bakisAyar: { u: -0.16, e: 0.03, d: 15.6, dik: { s: -0.14, e: 0.0, d: 17 } }, alttan: 1, yayDar: [-2, 2], yama: { m: PP(0, 6), y: 30 },
+    yari: 9, tepe: 10.4, vakit: "ogle", icMalzeme: () => hipMalzeme(S.cep), icKat: g, merkez: PP(0, 0), hedefKay: [0, 0], bakisAyar: { u: -0.1, e: 0.03, d: 20.5, dik: { s: -0.14, e: 0.0, d: 17 } }, alttan: 1, yayDar: [-2, 2], yama: { m: PP(0, 6), y: 30 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), [p, q] = dx(a, b), yol = g - G - 0.06 + Math.max(0, p - 5) * 0.03, d = Math.hypot(Math.max(0, -1 - p, p - 15), Math.max(0, q - 5, -q - 10)); return yol + (h - yol) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y), [p, q] = dx(a, b); if (p > -1 && p < 15 && q < 0.4 && q > -9) return false; return p > -2 && p < 15 && q < 14 && q >= 0.4 ? true : undefined; }, dolu: [X.Q(-2.6, 2.6, -2.6, 2.6)], sil: (q) => { const [p, t] = dx(...ab(...q.m)); return p > -1 && p < 15 && t > -9 && t < 9; }, alan: [], agac: [], yuru: [...PP(-5, 9), ...PP(3, 7)]
   });
@@ -55,6 +57,6 @@ export function haciIzzet(S) {
     const parm = (M, a, b, h0, b0, ara, buyuk) => { const n = Math.round((b - a) / ara); for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n, q = i % buyuk === 0, t = h0 + b0 + (q ? 0.1 : 0), k = q ? 0.022 : 0.011; tel(d2, M, [[x, h0], [x, t]], k, -0.25, R.demir, q ? 6 : 4); kure(d2, M, x, t + 0.02, -0.25, q ? 0.045 : 0.021, R.demir); if (!q || !cep) tel(d2, M, [[x, t], [x, t + (q ? 0.13 : 0.075)]], q ? 0.014 : 0.008, -0.25, R.demir, 4); } for (const h of [h0 + 0.13, h0 + b0 - 0.15]) tel(d2, M, [[a, h], [b, h]], 0.016, -0.25, R.demir, 5); }; parm(F, 0.06, X1 - 0.12, L1 + 0.02, 0.86, 0.196, 12); parm(F, X1 + 0.08, X2 - 0.3, L2 + 0.01, 1.2, 0.178, 9); parm(hat(du(X2, -0.05), du(X2, -9)), 0.3, 8.6, L2 + 0.01, 1.2, 0.178, 9);
     // Set üstü çim, kaldırım
     ust("hipCim", [du(-0.9, -0.5), du(X1, -0.5), du(X1, -0.4), du(X2, -0.4), du(X2 - 0.1, -9), du(-0.9, -9)], (a, b) => { const [p] = dx(a, b); return p < X1 - 0.02 ? -0.02 : -0.02 - 0.14 * Math.max(0, 1 - Math.hypot(a, b) / 9) * 0; }, R.cim, 2.6); cimen(S, "hipYaprak", (a, b, h) => I(a, b, h), 7000, (z) => { const p = -0.5 + z() * 14.4, q = -0.45 - z() * 5, [a, b] = du(p, q); return Math.hypot(a, b) < 2.7 ? null : [a, b, -0.03]; }, r, R.ot, [0.04, 0.12]); ust("hipYer", [du(-2.5, 7), du(X2 + 2, 7), du(X2 + 2, 0), du(-2.5, 0)], (a, b) => -G + Math.max(0, dx(a, b)[0] - 5) * 0.03, R.yer, 4.4); }
-  o.yap = () => { govde(); kubbe(); avlu(); agacEkle(S, [["ihlamur", ...PP(4.7, -0.6), 0.85]]); };
+  o.yap = () => { govde(); kubbe(); avlu(); agacEkle(S, [["ihlamur", ...PP(4.9, -0.8), 1.15]]); direk(S, (x, y, h) => [...PP(x, y), h], 2.9, 5.6, { H: 9, q: 0.06, L: 0.7, kol: [[-1, 0]], h0: S.h(...PP(2.9, 5.6)), c: renk("#7f8486") }); };
   return o;
 }

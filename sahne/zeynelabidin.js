@@ -9,6 +9,7 @@ import { takim, sirala } from "./tahir-zuhre-orgu.js";
 import { ayikla } from "./istanbul-dort-ortak.js";
 import { canliYap, billurAvize } from "./barok-ortak.js";
 import { zaMalzeme, R, renk } from "./zeynelabidin-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const PI = Math.PI, TH = (2 * PI) / 180, A = 7.3, SO = 6.26, SM = 7.68, PB = 2.36, kar = (c, k) => c.map((v) => v * k); // A yarı kenar, SO köşe saçağı, SM alınlık tepesi, PB pencere aralığı
 const AI = 6.35, KE = 5.7, IA = 4.85, IM = 1.77, KD = 6.2, KH0 = 7.44, KH1 = 11.42; // iç yarı kenar, kemer düzlemi, kemer yarı açıklığı, ayak üstü; kasnak
@@ -21,8 +22,8 @@ export function zeynelabidin(S) {
   const g = S.ham(...C) - 0.15, W = (a, b, h) => [...P(a, b), g + h], AZ = (k) => TH + PI - (k * PI) / 2, YUZ = (k, m = A) => duzM(C, AZ(k), m, g), IC = (k, m = AI) => duzM(C, AZ(k) + PI, -m, g), dk = (a0, a1, b0, b1) => [P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)];
   const zem = (b) => 0.45 * (1 - yum(-A, A + 1, b)), DN = [[-12.5, 15.7], [-5.5, 14.95], [-5.0, 19.55], [-12, 20.4]]; // zemin güneye doğru 45 cm yükselir; DN: yandaki danışma binası
   const o = {
-    merkez: P(0, 0), yari: 11, on: P(0.6, -0.8).map((v, i) => v - C[i]), T: P, tepe: 18.6, vakit: "ogle", insanOto: 0, dolu: [dk(-A, A, -A, A), DN.map((q) => P(...q))], engeller: [], alan: [["tasZ", dk(-22, 22, -24, 26)]], yama: { m: C, y: 34 }, icMerkez: P(0, 0), icMalzeme: () => zaMalzeme(S.cep),
-    agac: [["cam", ...P(2.6, 13.6), 1.0], ["cam", ...P(-1.9, 10.4), 0.95], ["cam", ...P(-2.4, 15.2), 1.05], ["cinar", ...P(-10.4, -4.4), 1.15], ["cinar", ...P(-13.5, 1.5), 1.0], ["cinar", ...P(-13, -10), 0.95]],
+    merkez: P(0, 0), yari: 11, on: P(0.6, -0.8).map((v, i) => v - C[i]), T: P, tepe: 18.6, vakit: "ogle", insanOto: 0, dolu: [dk(-A, A, -A, A), DN.map((q) => P(...q))], engeller: [], alan: [["andezitZ", dk(-22, 22, -24, 26)]], yama: { m: C, y: 34 }, icMerkez: P(0, 0), icMalzeme: () => zaMalzeme(S.cep),
+    agac: [["cam", ...P(2.6, 13.6), 1.0], ["cam", ...P(-1.9, 10.4), 0.95], ["cam", ...P(-2.4, 15.2), 1.05], ["cinar", ...P(-13, -10), 0.95]],
     yayDar: [-14, 6], bakis: { u: [0, 0], e: 0.1, d: 27 }, yuru: [...P(7, 14), ...P(0.4, 8.6)],
     sil: (b) => { const [a, c] = ab(...b.m); return (Math.abs(a) < 7 && Math.abs(c) < 7) || (a > -13 && a < -4.5 && c > 14 && c < 21); },
     yer(x, y, h) { const [a, b] = ab(x, y), e = Math.max(Math.abs(a) - 20, Math.abs(b) - 22, 0), k = yum(0, 14, e); return (Math.abs(a) < A - 0.3 && Math.abs(b) < A - 0.3 ? g - 0.4 : g + zem(b) - 0.03) * (1 - k) + h * k; }
@@ -42,7 +43,10 @@ export function zeynelabidin(S) {
   ];
   o.insan = () => [[...P(-3.5, 9.3), g, P(-2, 7), "dua", cep ? "ceketli" : "amca"], [...P(-9.2, -9.5), g + 0.45, P(0, 0), "bagli", "hanim"]];
   o.icCanli = (K, sahne) => { const at = (a, b, h) => { const q = W(a, b, h); return [q[0], q[2], -q[1]]; }; return canliYap(S, K, sahne, zaMalzeme(S.cep), { at, spot: [3.6, -3.2, 5.6], hedef: [-0.6, 0.6, 0.6], guc: 22, isik: [["#fff4e2", [0, 2.6, 4.6], 17, 9.5], ["#f4f7ff", [-3.4, -3, 3.4], 11, 8.5], ["#fff6ea", [0, 0, 9.4], 12, 7.5]], gun: ["icZaGun"], bas: [["icAlev", 2]], kam: [1.6, 3.4, 2.4], icerde(x, y, h) { const [a, b] = ab(x, y); return h > g - 0.3 && h < g + 15 && ((Math.abs(a) < AI && Math.abs(b) < AI) || (Math.abs(a) < 0.5 && b > 0 && b < 7)); } }); };
-  o.yap = () => { cep = !!S.cep; T = takim(S, "za", { r, L: R.ust, dz: R.derz }); ({ Y, sec, pano, yanlar, kutu } = T); ayikla(S, o, (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 20 && b > -24 && b < 24; }); for (let k = 0; k < 4; k++) { yuz(k); icYuz(k); } cati(); kasnak(); kubbe(); kapi(); danisma(); zemin(); icKubbe(); sanduka(); }; return o;
+  o.yap = () => { cep = !!S.cep; T = takim(S, "za", { r, L: R.ust, dz: R.derz }); ({ Y, sec, pano, yanlar, kutu } = T); ayikla(S, o, (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < 20 && b > -24 && b < 24; }); for (let k = 0; k < 4; k++) { yuz(k); icYuz(k); } cati(); kasnak(); kubbe(); kapi(); danisma(); zemin(); icKubbe(); sanduka(); }; 
+  // Türbenin solundaki koyu yapraklı büyük ağaçlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 607); agacKoy(S, [["cinar", P(-10.4, -4.4), 1.4, "ihlamur"], ["cinar", P(-13.5, 1.5), 1.3, "ihlamur"]]); }; }
+  return o;
 
   /* ---- Dış yüzler ---- */
   function tas(M, k) { return (j, z, u, h) => { const t = yum(2.2, 3.5, h + (z() - 0.5) * 1.1), c = sec(z() < t ? R.ust : R.alt, z), q = 0.4 * Math.exp(-Math.max(0, h - (k === 2 ? 0 : 0.35)) / 0.3), v = 0.97 + z() * 0.06 - (z() < 0.08 ? 0.06 : 0) - 0.07 * yum(6.2, 7.6, h + Math.abs(u) * 0.19); return c.map((a, i) => (a * (1 - q) + R.kir[i] * q) * v); }; }

@@ -1,6 +1,7 @@
 // Döner Kümbet (Kayseri, Şah Cihan Hatun): kare kaide, on iki yüzlü oymalı gövde, bilezik kuşak ve konik taş külâh.
 // Dayanak: Commons fotoğrafları (CC BY-SA ve benzeri), M. Akok'un rölöveleri (Türk Arkeoloji Dergisi), harita sınırı.
 // Kapı üstündeki aslan, hurmaların yanındaki kuş ve insan başlı kabartmalar yapılmadı, yerleri sade taştır. Mermer kitâbenin yazısı kesin okunamadığı için yerine bezeme kondu.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import * as THREE from "three";
 import { renk, B, ccw } from "./yapi.js";
 import { doku, rasgele } from "./dokular.js";
@@ -172,5 +173,5 @@ export function donerKumbet(S) {
     for (const [u, d] of [[-8.6, 3], [8.6, 4.5], [8.7, -3]]) { const p = P(u, d), z = h(p); for (const e of [-0.65, 0.65]) S.kutu("dkYol", [p[0] + n0[0] * e, p[1] + n0[1] * e], t0, z - 0.1, 0.46, 0.14, 0.5, KOYU[1]); for (const e of [-0.15, 0, 0.15]) S.kutu("dkAhsap", [p[0] + t0[0] * e, p[1] + t0[1] * e], n0, z + 0.4, 1.7, 0.12, 0.05, B); }
     const Ot = T_(["#4f6a33", "#64803e", "#41582a"]); for (const [u, d, s] of [[-9.4, 6.5, 0.7], [9.8, 1, 0.6], [-9.6, -2.5, 0.8], [10, 11.5, 0.6], [-4, -9.5, 0.6], [4.5, -9.8, 0.7]]) { const p = P(u, d), z = h(p); for (let i = 0; i < 40; i++) { const a = r() * PI2, q = s * 0.55 * Math.sqrt(r()); ot(Y("dkOt"), [p[0] + q * Math.cos(a), p[1] + q * Math.sin(a), z + s * r() * 0.6], s * 0.5, r, Ot, 6); } }
   }
-  void cerceve; return o;
+  void cerceve; return cevre30(S, o, "doner-kumbet");
 }

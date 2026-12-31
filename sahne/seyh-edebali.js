@@ -11,6 +11,7 @@ import { yuz, yum, sekilN, dortN, kemerN } from "./bursa-ortak.js";
 import { ciz, lekele } from "./fatih.js";
 import { bayrakC } from "./ertugrul-gazi-ic.js";
 import { edIc, edIcMalzeme, edCanli } from "./seyh-edebali-ic.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AH = renk("#3a2820"), SV = renk("#d6dfd2"), KOY = 0.95, HS = 4.1; // iç zemin ve saçak, avluya göre
 const G0 = -0.9, DB = 22.6, BT = -4, KZ = 14.1; // düzlüğün sınırları
@@ -133,6 +134,8 @@ export function seyhEdebali(S) {
     oc.forEach((p, i) => { const q = oc[(i + 1) % 8], F = yuz(S, p, q, h + H + 1.1); F.sek("siva", sekilN(dortN(-F.l / 2, F.l / 2, 0, 1.55)), -0.3, 0.3, renk("#f0eee6")); }); S.silme("kursun", oc, h + H + 2.6, 0.12, 0.15, kr); S.kubbe(c, h + H + 2.7, 6.25, 4.15, 48); S.alem(c, h + H + 6.8, 0.8);
     const min = (m, Hm, k = 1) => { const q = 0.82 * k, G = S.h(...m), t = "tugla", r = [1.5, 1.75, 1.75]; S.torna(t, m, [[q * 1.75, G - 1.5], [q * 1.7, G + 3.4 * k], [q, G + 5.4 * k]], 12, r, 3, 0.5); S.torna(t, m, [[q, G + 5.4 * k], [q * 0.92, G + Hm * 0.62]], 20, r, 3, 0.5); S.kademe(t, m, [[q * 0.95, G + Hm * 0.6], [q * 1.15, G + Hm * 0.62], [q * 1.4, G + Hm * 0.645], [q * 1.62, G + Hm * 0.665]], 20, r); S.torna("mermer", m, [[q * 1.66, G + Hm * 0.665], [q * 1.66, G + Hm * 0.71], [q * 1.58, G + Hm * 0.71], [q * 1.58, G + Hm * 0.672]], 20); S.torna(t, m, [[q * 0.8, G + Hm * 0.665], [q * 0.78, G + Hm * 0.83]], 18, r, 3, 0.5); S.torna("kursun", m, [[q * 0.95, G + Hm * 0.83], [0.05, G + Hm]], 18, kr, 4); S.alem(m, G + Hm - 0.1, 0.42); }; min([-57.2, -45.4], 26.6); min([-41.3, -38.9], 26.6); min([-78, -44], 13, 0.95);
   }
+  // Yamaçtaki yapraksız ağaçlar ve sık serviler
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 605); for (const [a, b, h] of [[-8, 21, 6], [-4.5, 24.5, 5.5], [25.5, 18, 6], [24.4, 22.5, 5]]) A2.kuruAgac(K(a, b), h, { c: "#7a6a5a" }); agacKoy(S, [["servi", K(-14, 11), 1.2, "servi"], ["servi", K(-11.5, 13), 1.05, "servi"], ["servi", K(-16.6, 9), 1.25, "servi"]]); }; }
   return o;
 }
 

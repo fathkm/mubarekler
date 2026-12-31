@@ -3,6 +3,7 @@
 // Yön: görünen yüzün eni ile sağda çıkma yapan arka bölümün toplamı haritadaki yapının enine uyuyor; akşam ışığı da bu yüzün güneye baktığını gösteriyor.
 // Tahminler: arka bölümün derinliği (haritadaki izden), çatısı ve bütün arka yüzleri, sol yüz, kasnak çatısının tepesi. İçi görülmediği için çizilmedi. Pencereye asılı bezler çizilmedi.
 // Yerel eksen: ön yüzün sol alt köşesi; u bakanın sağı, d bakana doğru.
+import { renk } from "./yapi.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla, cimen } from "./sahabe-ortak.js";
@@ -12,12 +13,13 @@ import { kutuK, cub } from "./bulut-b9-ortak.js";
 import { yatay } from "./bulut-b10-ortak.js";
 import { cift, kiremitli, kirpi } from "./bulut-b11-ortak.js";
 import { bgaMalzeme, R, MO } from "./adi-bilinmeyen-turbe-bergama-doku.js";
+import { budanmis } from "./bulut-a-cevre.js";
 
 const AZ = 178.6, L = 6.65, C = 0.36, D = 6.2, H1 = 3.07, HS = 3.47, A = 2.7, HK = 4.3, HT = 5.6, B = [-0.6, 8.06, -13.1, -D], PN = [2.95, 3.67, 0.3, 1.38], DEL = [2.32, 2.85, 1.95, 2.15];
 export function bergamaTurbe(S) {
   const X = eksen(S, [-3.75, -6.55], AZ, [9, 9], 0.12), { P: PP, ab, W: I, g, hat } = X, cep = !!S.cep, ic = (a, b) => (a > 0 && a < L && b > -D && b < 0) || (a > B[0] && a < B[1] && b > B[2] && b < B[3]);
   const o = sahneO(S, X, {
-    yari: 8, tepe: 5.6, vakit: "ogle", icMalzeme: () => bgaMalzeme(S.cep), icKat: g, merkez: PP(L / 2, -D / 2), hedefKay: [0, 0], bakisAyar: { u: 0.42, e: 0.05, d: 13.2, dik: { s: 0.4, e: 0.08, d: 17 } }, alttan: 1, yayDar: [-5, 2], yama: { m: PP(3, 1), y: 26 },
+    yari: 8, tepe: 5.6, vakit: "ogle", icMalzeme: () => bgaMalzeme(S.cep), icKat: g, merkez: PP(L / 2, -D / 2), hedefKay: [0, 0], bakisAyar: { u: 0.5, e: 0.0, d: 11.4, dik: { s: 0.4, e: 0.08, d: 17 } }, alttan: 1, yayDar: [-5, 2], yama: { m: PP(3, 1), y: 26 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -3 - a, a - 10.4), Math.max(0, -13.6 - b, b - 6)); return g - 0.07 + (h - g + 0.07) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (ic(a, b)) return false; return a > -4 && a < 11 && b > -5 && b < 9 ? true : undefined; }, dolu: [X.Q(0, L, -D, 0), X.Q(...B)], sil: (q) => { const [a, b] = ab(...q.m); return a > -2 && a < 9 && b > -14 && b < 1; }, alan: [], agac: [], yuru: [...PP(6, 7), ...PP(3.3, 2)]
   });
@@ -42,7 +44,7 @@ export function bergamaTurbe(S) {
   /* Arka bölüm: yalnız sağdaki çıkması görünüyor; gerisi haritadaki ize göre sade */
   function arka() { const Q = [[B[0], B[3]], [B[1], B[3]], [B[1], B[2]], [B[0], B[2]]], N = Q.map((p, i) => hat(p, Q[(i + 1) % 4])); N.forEach((M, i) => pano(Or, M, D4(0, M.l, -0.3, H1 + 0.1), 0, kar(c, 0.96), uv(i * 1.9 + 0.8))); kirpi(T, d1, N, H1 - 0.02, r, { tug: R.kir, sv: R.bant, koyu: R.koyu }); const e = 0.22, E = [[B[0] - e, B[3] + e], [B[1] + e, B[3] + e], [B[1] + e, B[2] - e], [B[0] - e, B[2] - e]]; ust(d1, E, HS - 0.015, R.bant, 1, true); kiremitli(S, "bgaKir", I, E, HS + 0.01, [(B[0] + B[1]) / 2, (B[2] + B[3]) / 2], HS + 1.15, r, R.kiremit, {}); }
   function cevre() { const dv = (P, h) => ust("bgaDos", P, h, R.dos, 2.6); dv([[-2.6, 1.25], [8.9, 1.25], [8.9, -D], [L, -D], [L, 0], [0, 0], [0, -0.2], [-2.6, -0.2]], 0.0); const M = hat([-2.6, 1.42], [8.9, 1.42]); for (let i = 0; i < 12; i++) kutu("bgaKufeki", M, (i + 0.5) * (M.l / 12), -0.2, M.l / 12 - 0.015, 0.23, -0.17, 0, kar(R.dos, 0.95 + r() * 0.2)); kt("bgaKufeki", 8.9, 9.05, -D, 1.42, -0.2, 0.03, R.dos, 1.4);
-    cimen(S, "bgaYaprak", (a, b, h) => I(a, b, h), 5200, (z) => { const a = -5 + z() * 16, b = 1.45 + z() * z() * 7; return [a, b, -0.07]; }, r, R.cim, [0.03, 0.1]); cimen(S, "bgaYaprak", (a, b, h) => I(a, b, h), 240, (z) => [0.4 + z() * 5.8, 0.03 + z() * 0.14, 0], r, [[0.3, 0.24, 0.12], [0.24, 0.22, 0.1]], [0.03, 0.09]); agacEkle(S, [["servi", ...PP(-2.6, -2.4), 0.85], ["servi", ...PP(-4.6, -5.5), 0.95], ["ihlamur", ...PP(-4.4, -11), 0.9], ["ihlamur", ...PP(12.4, -10), 0.85], ["ihlamur", ...PP(13.5, -3.5), 0.75]]); }
-  o.yap = () => { turbe(); arka(); cevre(); };
+    cimen(S, "bgaYaprak", (a, b, h) => I(a, b, h), 5200, (z) => { const a = -5 + z() * 16, b = 1.45 + z() * z() * 7; return [a, b, -0.07]; }, r, R.cim, [0.03, 0.1]); cimen(S, "bgaYaprak", (a, b, h) => I(a, b, h), 240, (z) => [0.4 + z() * 5.8, 0.03 + z() * 0.14, 0], r, [[0.3, 0.24, 0.12], [0.24, 0.22, 0.1]], [0.03, 0.09]); agacEkle(S, [["servi", ...PP(-2.6, -2.4), 0.85], ["servi", ...PP(-4.6, -5.5), 0.95], ["ihlamur", ...PP(12.4, -14), 1.0]]); }
+  o.yap = () => { turbe(); arka(); cevre(); for (const [a, b, H] of [[-3.4, -9.5, 9], [10.5, -2.8, 8], [3.5, -16.5, 9]]) { const p = PP(a, b); budanmis(S, (x, y, h) => [x, y, h], [...p, S.h(...p)], { H, q: 0.03 * H, k: 4, ince: 0.58, r: S.r.bind(S), c: renk("#5c5048") }); } };
   return o;
 }

@@ -11,6 +11,7 @@ import { ciz, lekele } from "./fatih.js";
 import { yum, blok, sarma, gul, yaz } from "./bursa-ortak.js";
 import { ot } from "./uc-kumbetler-orgu.js";
 import { mhIc, mhIcMalzeme, mhCanli } from "./mama-hatun-ic.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 export const AC = (219 * Math.PI) / 180, C0 = [3.7, -3.6], RD = 8.7, RI = 6.75, RP = 8.85, PV = 1.15, UST = 5, SK = 1.55, ZB = 7.8, KG = 0.35;
 const S0 = -4.4, S1 = 4.95, TH = 7.56, SY = 4.6, SH = 1.02, AW = 0.8; // kapı yüzünün yay sınırları, tepe, kemer üzengisi ve yüksekliği, açıklık yarısı
@@ -244,5 +245,8 @@ export function mamaHatun(S) {
     const r = rasgele(1206); for (const [t, z] of [[-4.6, 13.2], [-5.6, 13.6], [-7.4, 15.4], [-9.2, 14.2], [-8.6, 18], [6.4, 17], [7.6, 17.8], [8.4, 15.6], [-11.5, 12], [-12.8, 9.5]]) { const c = Q(t, z), y = S.h(...c), a = 0.5 + (r() - 0.5) * 0.4, u = [Math.cos(a), Math.sin(a)], h = 0.5 + r() * 0.5, k = 0.78 + r() * 0.15; S.kutu("mhKaldirim", c, u, y - 0.3, 0.46, 0.13, 0.3 + h, [k, k, k * 0.94]); for (const [w, z] of [[0.36, 0], [0.24, 0.07], [0.1, 0.14]]) S.kutu("mhKaldirim", c, u, y + h + z, w, 0.125, 0.07, [k, k, k * 0.94]); }
     for (const [a, b] of [[Q(-1.35, 12.6), Q(0.7, 27)], [Q(1.35, 12.6), Q(3.5, 27)]]) { const n = 9; for (let i = 0; i < n; i++) { const p = [a[0] + ((b[0] - a[0]) * (i + 0.5)) / n, a[1] + ((b[1] - a[1]) * (i + 0.5)) / n], l = uz(a, b) / n, u = [(b[0] - a[0]) / (l * n), (b[1] - a[1]) / (l * n)]; S.kutu("mhKaldirim", p, u, S.h(...p) - 0.3, l - 0.02, 0.2, 0.42, [0.92, 0.9, 0.86]); } }
   }
-  void doku; void renk; return o;
+  void doku; void renk; 
+  // Arkadaki koyu çamlık ve çevredeki sararmış otlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 703); const G = A2.goz(o, C); agacKoy(S, [["cam", G(-15, -14), 0.95, "karacam"], ["cam", G(-19, -11), 1.0, "karacam"], ["cam", G(-22, -16), 1.05, "ladin"], ["cam", G(-11, -18), 0.95, "karacam"], ["cam", G(-6, -20), 0.9, "karacam"]]); A2.otK((a, b) => G(a, b), 700, (q) => [-20 + q() * 40, -6 + q() * 24], ["#b8a86a", "#a89a58", "#8f8a48"], { boy: [0.15, 0.42], tel: 3, disi: (a, b) => Math.hypot(a, b) < 13 }); }; }
+  return o;
 }

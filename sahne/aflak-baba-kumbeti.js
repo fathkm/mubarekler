@@ -19,7 +19,7 @@ export function aflakBaba(S) {
   S.v = { ...S.v, bina: S.v.bina.filter((b) => { let x = 0, y = 0; for (let i = 0; i < b.p.length; i += 2) { x += b.p[i]; y += b.p[i + 1]; } return Math.hypot(x, y) / (b.p.length / 2) > 3; }) };
   const yuk = (a, b) => 0.75 * yum(2.2, 8, Math.max(b - 0.4 * Math.max(0, a - 5), -a * 0.55 + b * 0.75)), ic = (a, b) => a > 0 && a < K && b < 0 && b > -K;
   const o = sahneO(S, X, {
-    yari: 11, tepe: 9.1, vakit: "ogle", icMalzeme: () => aflMalzeme(S.cep), icKat: g, merkez: PP(...m), hedefKay: [0, 0], bakisAyar: { u: -0.62, e: 0.13, d: 15.5, dik: { s: -0.6, e: 0.14, d: 19 } }, yayDar: [-4, 6], yama: { m: PP(1, -2), y: 32 },
+    yari: 11, tepe: 9.1, vakit: "ogle", icMalzeme: () => aflMalzeme(S.cep), icKat: g, merkez: PP(...m), hedefKay: [0, 0], bakisAyar: { u: -0.62, e: 0.06, d: 15, dik: { s: -0.6, e: 0.14, d: 19 } }, yayDar: [-4, 6], yama: { m: PP(1, -2), y: 32 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -11 - a, a - 13), Math.max(0, -12 - b, b - 11)); return g - 0.1 + yuk(a, b) + (h - g + 0.1 - yuk(a, b)) * yum(0, 12, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (ic(a, b)) return false; return a > -9 && a < 11 && b > -9 && b < 9 ? true : undefined; }, dolu: [X.Q(0, K, -K, 0)], sil: (q) => { const [a, b] = ab(...q.m); return a > -6 && a < 12 && b > -12 && b < 6; }, alan: [], agac: [], yuru: [...PP(-6, 6), ...PP(-1.2, 1)]
   });

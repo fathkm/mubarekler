@@ -4,6 +4,7 @@
 // Yön bilinmiyor; açık yüz güneybatıya kondu. Haritadaki nokta da yaklaşıktır.
 // Tahminler: arka yüzler ön yüzün aynısıdır, kabrin arkası ve kubbenin altı sade çizildi. Kabirde yazı görünmüyor.
 // Yerel eksen: altıgenin ortası; u bakanın sağı, d bakana doğru, h sütun dibinden.
+import { renk } from "./yapi.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla, yaprakla, cimen } from "./sahabe-ortak.js";
@@ -11,13 +12,14 @@ import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { kutuK, cub } from "./bulut-b9-ortak.js";
 import { kemerTugla, yatay, serme } from "./bulut-b10-ortak.js";
 import { krgMalzeme, R } from "./karagoz-ahmed-pasa-doku.js";
+import { budanmis } from "./bulut-a-cevre.js";
 
 const AZ = 205, RK = 3.0, RD = 3.226, RI = 2.62, HK = 2.47, HB = 2.96, HW = 4.76, KW = 1.05, KH = 0.88, HD = 5.36, HT = 6.81;
 const kose = (R, i) => { const a = PI / 2 + PI / 6 - (PI / 3) * i; return [R * Math.cos(a), R * Math.sin(a)]; };
 export function karagozAhmed(S) {
   const X = eksen(S, [0, 0], AZ, [10, 10], 0.05), { P: PP, ab, W: I, g, hat } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 11, tepe: 7.1, vakit: "ogle", icMalzeme: () => krgMalzeme(S.cep), icKat: g, merkez: PP(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.1, e: 0.03, d: 12.2, dik: { s: 0.06, e: 0.06, d: 15.5 } }, alttan: 1, yayDar: [-4, 4], yama: { m: PP(0, 3), y: 30 },
+    yari: 11, tepe: 7.1, vakit: "ogle", icMalzeme: () => krgMalzeme(S.cep), icKat: g, merkez: PP(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.1, e: 0.0, d: 11.6, dik: { s: 0.06, e: 0.06, d: 15.5 } }, alttan: 1, yayDar: [-4, 4], yama: { m: PP(0, 3), y: 30 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(a, Math.max(0, Math.abs(b - 4) - 4)); return g - 0.09 + (h - g + 0.09) * yum(10.5, 19, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); return Math.hypot(a, b) < 3.2 ? false : Math.hypot(a, b - 3) < 11 ? true : undefined; }, dolu: Array.from({ length: 6 }, (_, i) => { const [a, b] = kose(RK, i); return X.Q(a - 0.3, a + 0.3, b - 0.3, b + 0.3); }).concat([X.Q(-1.35, 1.45, -0.3, 1.7)]), sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b) < 5; }, alan: [], agac: [], yuru: [...PP(-3, 6), ...PP(4, 6)]
   });
@@ -51,6 +53,6 @@ export function karagozAhmed(S) {
   function cevre() { serme(S.b("krgCim"), I, 0, 4.0, 9.2, 10.5, -0.012, R.cim, { n: 64, k: 3, dal: 0.05 }); cimen(S, "krgYaprak", (a, b, h) => I(a, b, h), 15000, (z) => { const f = z() * 6.283, q = Math.sqrt(z()), a = Math.cos(f) * q * 8.8, b = 4 + Math.sin(f) * q * 9.9; return Math.hypot(a, b) < 2.9 ? null : [a, b, -0.01]; }, r, R.ot, [0.03, 0.085]); serme(S.b("krgSutun"), I, -1.35, 2.95, 1.25, 0.42, 0.035, kar(R.sutun, 0.85), { n: 26, k: 1.6, dal: 0.09 }); serme(S.b(d1), I, 0, 0.3, 2.3, 2.0, 0.008, R.toprak, { k: 2 }); cimen(S, "krgYaprak", (a, b, h) => I(a, b, h), 1100, (z) => { const a = -3 + z() * 6, b = -2.8 + z() * 5.4; return (a > -1.5 && a < 1.55 && b > -0.5 && b < 1.8) || Math.hypot(a, b) > 3.1 ? null : [a, b, 0]; }, r, R.yaprak, [0.05, 0.13]);
     // Sağ ön sütunun dibindeki gül çalısı
     const u = 1.45, d = 3.3; for (let i = 0; i < 14; i++) { const a = r() * PI * 2, e = 0.12 + r() * 0.42, h = 0.5 + r() * 0.75, q = [u + Math.cos(a) * e * 0.45, d + Math.sin(a) * e * 0.45, h * 0.55], p = [u + Math.cos(a) * e, d + Math.sin(a) * e, h]; cub(S, "krgYaprak", I, [u + Math.cos(a) * 0.06, d + Math.sin(a) * 0.06, -0.03], q, 0.011, R.dal, 5); cub(S, "krgYaprak", I, q, p, 0.007, R.dal, 5); yaprakla(S, "krgYaprak", (z) => { const t = z() * z(), b = z() * 6.283; return [I(p[0] + (q[0] - p[0]) * t + Math.cos(b) * 0.05, p[1] + (q[1] - p[1]) * t + Math.sin(b) * 0.05, p[2] + (q[2] - p[2]) * t), [Math.cos(b), Math.sin(b)]]; }, 34, r, R.yaprak, 0.045, true); } }
-  o.yap = () => { sutunlar(); govde(); ortu(); kabir(); cevre(); agacEkle(S, [["ihlamur", ...PP(-1.5, -12), 1], ["servi", ...PP(3.4, -10), 0.9], ["karacam", ...PP(7.6, -5), 0.8], ["ihlamur", ...PP(-7.5, -9), 0.95], ["servi", ...PP(6.2, -12), 1], ["cinar", ...PP(-11, -4), 0.85], ["ihlamur", ...PP(1.8, -16), 1.05]]); };
+  o.yap = () => { sutunlar(); govde(); ortu(); kabir(); cevre(); agacEkle(S, [["ihlamur", ...PP(-1.5, -10), 1.35], ["servi", ...PP(3.4, -10), 0.9], ["karacam", ...PP(7.6, -5), 0.8], ["ihlamur", ...PP(-6.8, -7.5), 1.3], ["servi", ...PP(6.2, -10), 1.2], ["cinar", ...PP(-11, -4), 0.85], ["ihlamur", ...PP(1.8, -16), 1.05]]); for (const [a, b, H] of [[4.8, -7.5, 7], [-4.4, -6.5, 6.5]]) { const p = PP(a, b); budanmis(S, (x, y, h) => [x, y, h], [...p, S.h(...p)], { H, q: 0.03 * H, k: 4, ince: 0.58, r: S.r.bind(S), c: renk("#6a5e55") }); } };
   return o;
 }

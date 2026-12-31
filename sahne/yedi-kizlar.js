@@ -16,7 +16,7 @@ const AZ = 78.3, U0 = -3.76, U1 = 4.6, DR = 11.3, HT = 1.86, HS = 5.2, P0 = -3.2
 export function yediKizlar(S) {
   const X = eksen(S, [5.65, 0.72], AZ, [10, 10], -0.75), { P: PP, ab, W: I, g, hat } = X, cep = !!S.cep, icte = (a, b, k = 0) => a > U0 - k && a < U1 + k && b < k && b > -DR - k;
   const o = sahneO(S, X, {
-    yari: 5.5, tepe: 7.6, vakit: "sabah", icMalzeme: () => ydkMalzeme(S.cep), icKat: g, merkez: PP(0.42, -4.4), hedefKay: [0, 0], bakisAyar: { u: 0.1, e: 0.14, d: 14.5, dik: { s: 0.08, e: 0.16, d: 21 } }, alttan: 1, yayDar: [-4, 4], yama: { m: PP(0, 3), y: 28 },
+    yari: 5.5, tepe: 7.6, vakit: "sabah", icMalzeme: () => ydkMalzeme(S.cep), icKat: g, merkez: PP(0.42, -4.4), hedefKay: [0, 0], bakisAyar: { u: 0.1, e: 0.1, d: 13.8, dik: { s: 0.08, e: 0.16, d: 21 } }, alttan: 1, yayDar: [-4, 4], yama: { m: PP(0, 3), y: 28 },
     // Kapı önü çukurdur: çevre zemin avluya doğru iner
     yer: (x, y, h) => { const [a, b] = ab(x, y), e = Math.hypot(Math.max(0, U0 - a, a - U1), Math.max(0, -DR - b, b)); if (b > -DR - 0.4 && b < 1.2 && a > U0 - 0.4 && a < U1 + 0.4) return g - 0.06; if (b < 0) return g - 0.06 + (h - g + 0.06) * yum(0.4, 5, e); const d = Math.hypot(Math.max(0, U0 - 0.2 - a, a - U1 - 1.5), Math.max(0, b - 4.6)); return g - 0.06 + (h - g + 0.06) * yum(0.3, 7, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (icte(a, b, 0.2)) return false; if (a > U0 - 0.2 && a < U1 + 1.4 && b > -0.2 && b < 4.6) return false; return a > -9 && a < 11 && b > -2 && b < 20 ? true : undefined; }, dolu: [X.Q(U0, U1, -DR, -ND)], sil: (q) => { const [a, b] = ab(...q.m); return a > U0 && a < U1 && b < 0 && b > -DR; }, alan: [], agac: [], yuru: [...PP(-2, 7), ...PP(4, 8)]

@@ -17,7 +17,7 @@ export function helvaciBaba(S) {
   // Yer: sağda arkaya doğru yükselen toprak
   const yk = (a, b) => 0.86 * yum(0.2, 5.4, a) * yum(5.5, 0.5, b) - 0.06 * yum(0, -5, b) * yum(1, 0, a), ic = (a, b) => a > 0 && a < L && b < 0 && b > -L;
   const o = sahneO(S, X, {
-    yari: 9, tepe: 5.1, vakit: "sabah", icMalzeme: () => hlvMalzeme(S.cep), icKat: g, merkez: PP(...m), hedefKay: [0, 0], bakisAyar: { u: -1.15, e: 0.06, d: 12.5, dik: { s: -1.1, e: 0.08, d: 15.5 } }, alttan: 1, yayDar: [-3, 4], yama: { m: PP(1.5, -1.5), y: 28 },
+    yari: 9, tepe: 5.1, vakit: "sabah", icMalzeme: () => hlvMalzeme(S.cep), icKat: g, merkez: PP(...m), hedefKay: [0, 0], bakisAyar: { u: -1.0, e: 0.02, d: 10.2, dik: { s: -1.1, e: 0.08, d: 15.5 } }, alttan: 1, yayDar: [-3, 4], yama: { m: PP(1.5, -1.5), y: 28 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a - 1.5) - 5), Math.max(0, Math.abs(b + 1) - 5.5)), z = g - 0.08 + yk(a, b); return z + (h - z) * yum(1, 10, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (ic(a, b)) return false; return Math.hypot(a - 1.5, b + 1.5) < 13 ? true : undefined; }, dolu: [X.Q(0, L, -L, 0)], sil: (q) => { const [a, b] = ab(...q.m); return a > -7 && a < 9 && b > -8 && b < 7; }, alan: [], agac: [], yuru: [...PP(-3, 2), ...PP(-3, -3)]
   });
@@ -49,6 +49,6 @@ export function helvaciBaba(S) {
     for (let i = 0; i < 150; i++) { const f = r(), a = f < 0.5 ? -0.1 - r() * r() * 1.1 : -6 + r() * 13, b = f < 0.5 ? -4.9 + r() * 5 : -6 + r() * 11; if (ic(a, b)) continue; const q = f < 0.5 ? 0.03 + r() * r() * 0.12 : 0.015 + r() * r() * 0.08; tasP(S, "hlvToprak", I, [a, b, yk(a, b) + q * 0.3], [q * 1.3, q, q * 0.6], r() * 3, r, tn(1.1)); } tasP(S, "hlvToprak", I, [-0.35, -2.65, 0.1], [0.24, 0.36, 0.14], 0.2, r, tn(1.25));
     // Sağ yüzün önünde eğik duran uzun taş
     { const P = [[2.05, 0.78, 0.1], [2.95, 0.55, 0.95]], w = 0.17, b = 0.09, ek = (p, s, e) => I(p[0] + s * w * 0.8 + e * b, p[1] + s * w * 0.6 - e * b * 0.6, p[2] + e * b * 0.7), A = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, e]) => ek(P[0], s, e)), B = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, e]) => ek(P[1], s * 0.85, e)); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; iki("hlvToprak", [A[i], A[j], B[j], B[i]], [i * 0.1, 0, i * 0.1 + 0.1, 0, i * 0.1 + 0.1, 0.4, i * 0.1, 0.4], kar(R.toprak, 1)); } iki("hlvToprak", B, null, kar(R.toprak, 1.1)); } }
-  o.yap = () => { duvarlar(); dam(); cevre(); agacEkle(S, [["ihlamur", ...PP(-1.5, -9.5), 0.8], ["ihlamur", ...PP(1.5, -11.5), 0.75], ["badem", ...PP(8.4, -3.8), 1.1]]); };
+  o.yap = () => { duvarlar(); dam(); cevre(); agacEkle(S, [["ihlamur", ...PP(-2.5, -8.5), 1.05], ["ihlamur", ...PP(1.5, -11.5), 1.0], ["badem", ...PP(8.2, -2.8), 1.5]]); };
   return o;
 }

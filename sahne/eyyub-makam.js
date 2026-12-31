@@ -106,7 +106,7 @@ export function eyyubMakam(S) {
     { const k = [[17, -26], [18.4, -66], [22.9, -66], [21.2, -13], [17, -13]], L = ccw(k.slice()); L.forEach((p, i) => { const F = duz(S, p, L[(i + 1) % L.length], Z); F.kut(T, -F.l / 2, F.l / 2, -0.2, 0.8, -0.3, 0, kar(TAS, 0.8)); F.kut("emDuz", -F.l / 2 - 0.04, F.l / 2 + 0.04, 0.8, 1.0, -0.4, 0.08, TAS); }); S.b("emZemin").duz(L, null, Z + 0.99, B, 4); }
   }
   function seyrelt() {
-    if (S.serpistir) { const es = S.serpistir, el = new Set(o.agac.map((q) => q[1] + "_" + q[2])), uz = ([x, y]) => !(x > -52 && x < 31 && y > -100 && y < -2); S.serpistir = function (b) { const d = es.call(this, b); for (const u of ["cinar", "servi", "cam"]) if (d.agac?.[u]) d.agac[u] = d.agac[u].filter((q) => el.has(q[0] + "_" + q[1]) || uz(q)).map((q) => (u === "cam" && el.has(q[0] + "_" + q[1]) ? [q[0], q[1], q[2] * 1.05, "kizilcam"] : q)); if (d.lamba) d.lamba = d.lamba.filter(uz); if (d.yeni) d.yeni = d.yeni.filter(uz); if (d.tas) d.tas = d.tas.filter(uz); return d; }; }
+    if (S.serpistir) { const es = S.serpistir, el = new Set(o.agac.map((q) => q[1] + "_" + q[2])), uz = ([x, y]) => !(x > -52 && x < 31 && y > -100 && y < -2); S.serpistir = function (b) { const d = es.call(this, b); for (const u of ["cinar", "servi", "cam"]) if (d.agac?.[u]) d.agac[u] = d.agac[u].filter((q) => el.has(q[0] + "_" + q[1]) || uz(q)).map((q) => (u === "cam" && el.has(q[0] + "_" + q[1]) ? [q[0], q[1], q[2] * 1.32, "kizilcam"] : q)); if (d.lamba) d.lamba = d.lamba.filter(uz); if (d.yeni) d.yeni = d.yeni.filter(uz); if (d.tas) d.tas = d.tas.filter(uz); return d; }; }
     if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !(x > -52 && x < 31 && y > -100 && y < -2));
   }
 }

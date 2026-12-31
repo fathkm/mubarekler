@@ -1,6 +1,7 @@
 // ŞAH KUTLUĞ HATUN KÜMBETİ, Kayseri, 1349-50: dikdörtgen gövdenin güneyindeki kare bölümü taş külah örter; güney yüzünde şehrin en süslü taçkapılarından biri, öteki üç yüzde iki katlı pencereler.
 // Dayanak: Dosseman'ın Commons'taki fotoğrafları (CC BY-SA 4.0). Yer, yön ve plan ölçüsü haritadan; düşey ölçüler fotoğraf oranından.
 // Mermer kitabe fotoğraflarda satır satır okunamadı, yerine bezeme kondu. Bezeme şeritleri örneğe bakılarak yeniden çizildi, birebir kopya değildir. İç fotoğraf bulunamadı; ziyaret kapıda biter.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { skMalzeme } from "./kayseri-kumbet-sah-kutlug-doku.js";
 import { kur, seyrelt, kavsaraN, sivriF, sivriN, kemerYolu, cerceveYolu, lekeTon, ag, T_, kar, sirala, yum, renk, YESIL, profil, PI2 } from "./kayseri-kumbet-ortak.js";
 
@@ -114,5 +115,5 @@ export function sahKutlug(S) {
     K.otlar(Array.from({ length: cep ? 30 : 110 }, () => { const k = (r() * 4) | 0, M = kenar(p[k], p[(k + 1) % 4]); let u = (r() * 2 - 1) * M.w; if (!k && Math.abs(u) < 1.3) u = 3; const q = M(u, 0, 0.12 + r() * 0.1); return [q[0], q[1]]; }), YESIL, 0.13);
     K.bank(P(FX + 3.4, 2.5), K.t0.map((v, i) => K.n0[i] * 1), renk("#7d5b3f"));
   }
-  return o;
+  return cevre30(S, o, "sah-kutlug-hatun-kumbeti");
 }

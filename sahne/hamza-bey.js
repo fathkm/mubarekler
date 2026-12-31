@@ -1,6 +1,7 @@
 // HAMZA BEY KÜLLİYESİ (Bursa, Hamzabey): sekizgen Hamza Bey Türbesi, Hamza Bey Camii ve köşesine bitişik hanım türbesi, Kara Mustafa Paşa Türbesi. Yalnız dış.
 // Dayanak: OpenStreetMap sınırları, Commons'taki tek serbest fotoğraf (Canercangul, CC BY-SA 4.0) ve KÜRE Ansiklopedi'deki külliye tarifi (kapı yönü, pencere sayısı, kubbe ve saçak düzeni).
 // Hamza Bey Türbesi ile bitişik türbenin kuzey yüzü fotoğraftan ölçüldü; caminin yükseklikleri, son cemaat yeri, minare ve Kara Mustafa Paşa Türbesi'nin oranları tahmindir.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import * as THREE from "three";
 import { B, renk, uz, ccw } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -157,5 +158,5 @@ export function hamzaBey(S) {
     // Banklar
     for (const [a, b, t] of [[13.4, -1.8, 0.2], [10.4, 9.8, 1.2]]) { const q = K(a, b), h = S.h(...q), d = [Math.cos(t), Math.sin(t)], n = [-d[1], d[0]], c = renk("#8a5a38"); for (let i = 0; i < 4; i++) S.kutu("hbAhsap", [q[0] + n[0] * (i * 0.12 - 0.18), q[1] + n[1] * (i * 0.12 - 0.18)], d, h + 0.44, 1.7, 0.1, 0.035, c); for (let i = 0; i < 3; i++) S.kutu("hbAhsap", [q[0] + n[0] * (0.26 + i * 0.03), q[1] + n[1] * (0.26 + i * 0.03)], d, h + 0.56 + i * 0.13, 1.7, 0.035, 0.1, c); for (const s of [-0.7, 0.7]) { const e = [q[0] + d[0] * s, q[1] + d[1] * s]; S.kutu("hbDemir", e, d, h - 0.1, 0.05, 0.5, 0.54, R.demir); cubuk(S, "hbDemir", [e[0] + n[0] * 0.24, e[1] + n[1] * 0.24, h + 0.42], [e[0] + n[0] * 0.38, e[1] + n[1] * 0.38, h + 0.96], 0.022, R.demir, 5); } }
   }
-  return o;
+  return cevre30(S, o, "hamza-bey");
 }

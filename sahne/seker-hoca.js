@@ -15,6 +15,7 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN, kemBos, dikBos, sivri } from "./bulut-k-almasik.js";
+import { sokakK } from "./cevre-k.js";
 
 const AZ = 118.5, O = [1.87, -1.58], W = 4.61, D = 4.6, HD = 4.46, HA = 0.12; // yön, köşe, türbe eni, derinliği, saçak altı; hazire döşemesi
 const CA = [12.58, -14.3], CB = [6.15, -4.56], CC = [15.45, 1.66], CD = [21.88, -8.08], HS = 6.2; // caminin dört köşesi (haritadan), saçak altı
@@ -100,5 +101,7 @@ export function sekerHoca(S) {
     for (let i = 0; i < (cep ? 90 : 260); i++) { const u = W + r() * 4.4, d = 0.02 + r() * 0.08; ot(Y("Ot"), M(u, 0, d), 0.04 + r() * 0.1, r, R.ot, 4); } for (let i = 0; i < (cep ? 60 : 200); i++) ot(Y("Ot"), M(3 + r() * 6, 0.01, -13 + r() * 7), 0.03 + r() * 0.06, r, R.ot, 4);
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return (u > -2 && u < 10 && d > -5.2 && d < 8) || (u > -1.5 && u < 13 && d > -15.5 && d <= -5.2); }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); duvarlar(); cami(); hazire(); };
+  // Sağ öndeki ahşap elektrik direği, telleri ve pencerenin önündeki boru iskele
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 709); const z = S.h(...Q(6.4, 1.3)); A2.kiris([...Q(6.4, 1.3), z - 0.2], [...Q(6.28, 1.25), z + 8.6], 0.17, "#4a3a2e"); A2.tel(Q(6.28, 1.25), Q(-9, 3), 8.2, { n: 2, z, sark: 0.35 }); A2.tel(Q(6.28, 1.25), Q(17, 2.5), 8.2, { n: 2, z, sark: 0.3 }); { const y = S.h(...Q(2.55, 0.5)); A2.kiris([...Q(2.55, 0.5), y], [...Q(2.55, 0.5), y + 2.55], 0.045, "#9a9d9e"); A2.kiris([...Q(2.55, 0.5), y + 2.55], [...Q(6.3, 1.0), y + 2.6], 0.045, "#9a9d9e"); } }; }
   return o;
 }

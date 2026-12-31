@@ -9,6 +9,7 @@ import { oyma, SERIT, kirp, dolu } from "./hudavend-hatun-oyma.js";
 import { T_, Mt } from "./bursevi-hayrani-doku.js";
 import { takim, sirala } from "./tahir-zuhre-orgu.js";
 import { PI, kar, der, kuzeyIsik, malzeme, oymaM, levhaM, yarim, yayF, yayN, nisF, kavsara, halka, kaval, dikD, kanat, kulahTas, aralikAc, profil } from "./cimcime-ortak.js";
+import { sokakK } from "./cevre-k.js";
 
 const A = { R: 3.95, KAI: 0.95, SPR: 2.81, KW: 0.9, KH: 0.86, YUZ: 5.12, SAC: 5.72, RSAC: 4.32, TEP: 12.55, CER: 1.43, CH: 3.98, NW: 0.58, ND: -0.36, KAPI: [0.5, 1.88] };
 const R = { tas: T_(["#9d8f75", "#94866f", "#a3957b", "#9a8c72", "#908470", "#9f9075", "#968973", "#8d8270", "#a6997f"]), gri: T_(["#8d8575", "#948b7a", "#878071", "#989080"]), alt: T_(["#94897a", "#8a7f70", "#a09484", "#80766a"]), kulah: T_(["#a59a8b", "#b0a492", "#998f82", "#b4aa9b", "#a19687", "#b2a28f"]), koyu: T_(["#87817a", "#918a81"]), derz: renk("#c4bba8"), derzK: renk("#7d7567"), silme: T_(["#a89c84", "#b3a78f", "#9d917b", "#b8ad97"]), sari: renk("#a2916a"), kapi: renk("#8a4826") };
@@ -29,7 +30,7 @@ export function cimcime(S) {
   const serbest = (x, y) => { return Math.hypot(...ab(x, y)) < 4.3 ? false : undefined; }, bos = (x, y) => { const [a, b] = ab(x, y), q = Math.hypot(a, b); return q < 10 || (q < 36 && (-0.6 * a + 0.8 * b) / q > 0.55); };
   const o = {
     A, C, g, P, W, serbest, T: P, merkez: C, yari: 6, on: [0, 1], tepe: A.TEP, vakit: "ogle", duz: [17, 34], dolu: [cok(4.05, 24)], engeller: [], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 6.5,
-    alan: [["kaldirimZ", cok(8.4)]], agac: [], bakis: { u: [-0.45, 0.893], e: 0.03, d: 21 }, yuru: [...P(-7, 13), ...P(-1.5, 7)], icMalzeme: () => mlz(S.cep)
+    alan: [["andezitZ", cok(17)], ["kaldirimZ", cok(8.4)]], agac: [], bakis: { u: [-0.45, 0.893], e: 0.03, d: 21 }, yuru: [...P(-7, 13), ...P(-1.5, 7)], icMalzeme: () => mlz(S.cep)
   };
   o.ziyaret = () => [
     { yol: [W(-13, 17, 3), W(-8, 12, 1.8)], bak: W(0, 0, 5), ad: "Cimcime Hatun Kümbeti", yazi: "Selçuklu geleneğinde, kesme taştan yuvarlak gövdeli bir kümbet. Kitabesinde tarih olmadığından yapım yılı kesin bilinmez; biçimine bakılarak 14. yüzyıla verilir." },
@@ -97,5 +98,7 @@ export function cimcime(S) {
     const p = P(2.5, 4.6), n = [0.12, 0.99], t = [-n[1], n[0]], F = (u, h, d = 0) => [p[0] + t[0] * u + n[0] * d, p[1] + t[1] * u + n[1] * d, g + h], c = renk("#aeb2b5"); for (const e of [-1, 1]) cubuk(S, "cimcDemir", F(e * 0.27, -0.1), F(e * 0.27, 1.82), 0.028, c, 10); cubuk(S, "cimcDemir", F(-0.27, 1.82), F(0.27, 1.82), 0.028, c, 10); kutu("cimcDemir", F, 0, 0.72, 0.48, 1.02, -0.012, 0.012, renk("#d9d9d5")); pano("cimcPano", F, [[-0.24, 0.72], [0.24, 0.72], [0.24, 1.74], [-0.24, 1.74]], 0.014, B, (u, h) => [(u + 0.24) / 0.48, (h - 0.72) / 1.02]);
     const K = ["#6d7a3c", "#7e8447"].map((v) => renk(v)); for (let i = 0; i < (cep ? 12 : 36); i++) { const a = r() * 2 * PI, z = P(4.1 * Math.sin(a), 4.1 * Math.cos(a)); if (Math.cos(a) < 0.93) ot(Y("Ot"), [...z, g + 0.03], 0.05 + r() * 0.1, r, K, 5); }
   }
+  // Kümbetin dibindeki otlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 706); const G = A2.goz(o, C); A2.otK((a, b) => G(a, b), 150, (q) => { const t = q() * 6.28, R0 = 5.4 + q() * 0.4; return [R0 * Math.cos(t), R0 * Math.sin(t)]; }, ["#6f8a3c", "#87994a", "#8a8048"], { boy: [0.1, 0.35], tel: 2 }); }; }
   return o;
 }

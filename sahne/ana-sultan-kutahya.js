@@ -22,7 +22,7 @@ const arka = (P, k = 1.4 / 1.52, q = 0.855) => P.map(([w, h]) => [w * k, 1.2 + (
 export function anaSultan(S) {
   const X = eksen(S, [0, 0], AZ, [9, 9], 0.3), a0 = (AZ * PI) / 180, t = [-Math.cos(a0), Math.sin(a0)], n0 = [Math.sin(a0), Math.cos(a0)], X2 = eksen(S, [-t[0] * (L / 2) + n0[0] * (D / 2), -t[1] * (L / 2) + n0[1] * (D / 2)], AZ, [9, 9], 0.3), { P: PP, ab, W: I, g, hat } = X2, cep = !!S.cep; void X;
   const o = sahneO(S, X2, {
-    yari: 10, tepe: 5.3, vakit: "sabah", icMalzeme: () => anslMalzeme(S.cep), icKat: g, merkez: PP(L / 2, -D / 2), hedefKay: [0, 0], bakisAyar: { u: -0.05, e: 0.03, d: 11.8, dik: { s: -0.05, e: 0.05, d: 15 } }, alttan: 1, yayDar: [-4, 4], yama: { m: PP(2.5, 1), y: 30 },
+    yari: 10, tepe: 5.3, vakit: "sabah", icMalzeme: () => anslMalzeme(S.cep), icKat: g, merkez: PP(L / 2, -D / 2), hedefKay: [0, 0], bakisAyar: { u: -0.05, e: 0.0, d: 11.2, dik: { s: -0.05, e: 0.05, d: 15 } }, alttan: 1, yayDar: [-4, 4], yama: { m: PP(2.5, 1), y: 30 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a - 2.5) - 3), Math.max(0, Math.abs(b - 1) - 5)); return g + Z0 - 0.1 + (h - g - Z0 + 0.1) * yum(7, 17, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.2 && a < L + 0.2 && b > -D - 0.2 && b < 0.2) return false; return Math.hypot(a - 2.5, b - 2) < 10 ? true : undefined; }, dolu: [X2.Q(0, L, -D, 0)], sil: (q) => { const [a, b] = ab(...q.m); return a > -3 && a < 8 && b > -7 && b < 3; }, alan: [], agac: [], yuru: [...PP(-1, 4), ...PP(5, 4)]
   });
@@ -60,6 +60,6 @@ export function anaSultan(S) {
     for (const [u, d, n, q, h] of [[0.75, 1.75, 90, 0.3, 0.4], [-0.5, 2.4, 60, 0.35, 0.35], [4.75, 0.9, 130, 0.5, 0.55], [5.6, 0.4, 130, 0.5, 0.6], [3.75, 0.35, 60, 0.2, 0.42], [6.8, -0.6, 120, 0.7, 0.6]]) cimen(S, "anslYaprak", (a, b, k) => I(a, b, k), n * 2, (z) => { const f = z() * 6.28, s = Math.sqrt(z()) * q; return [u + Math.cos(f) * s, d + Math.sin(f) * s, d < 1.3 && u < L ? 0 : Z0]; }, r, R.sari, [h * 0.6, h * 1.1]);
     // Arkadaki alçak taş duvar
     { const F = hat([-13, -9.5], [17, -9.5]), B = (x, h, z = 0) => F(F.l - x, h, -0.45 - z); for (const M of [F, B]) pano(Or, M, D4(0, 30, -0.9, 0.42), 0, kar(c, 0.8), uv(0.4)); kutu("anslBeton", F, 15, 0.42, 30, 0.07, -0.5, 0.05, kar(R.beton, 1.2)); } }
-  o.yap = () => { yuzler(); ortu(); kabirler(); cevre(); agacEkle(S, [["mese", ...PP(2.6, -7.4), 1.45], ["mese", ...PP(7.6, -6), 1.25], ["servi", ...PP(-1.6, -7.5), 0.8], ["karacam", ...PP(10.5, -7.5), 1.05], ["mese", ...PP(8.4, -10), 1.3], ["ihlamur", ...PP(-7, -14), 0.7], ["servi", ...PP(-4.6, -8.2), 0.3], ["karacam", ...PP(13, -4), 0.95]]); };
+  o.yap = () => { yuzler(); ortu(); kabirler(); cevre(); agacEkle(S, [["karacam", ...PP(3.4, -8.4), 1.5], ["karacam", ...PP(8.2, -5.4), 1.45], ["servi", ...PP(-1.6, -7.5), 0.8], ["karacam", ...PP(10.5, -7.5), 1.05], ["karacam", ...PP(8.4, -10), 1.5], ["karacam", ...PP(-5, -14), 1.2], ["servi", ...PP(-4.6, -8.2), 0.3], ["karacam", ...PP(13, -4), 0.95]]); };
   return o;
 }

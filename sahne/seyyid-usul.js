@@ -16,6 +16,7 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
+import { sokakK } from "./cevre-k.js";
 
 const AZ = 276, K = 1.2, O = [-3.5, -0.05], KU = -0.984, KD = -4.025, A1 = -0.243, A2 = 0.22, CW = 0.3, ZC = 0.41; // yön, ölçek, yer; parmaklık köşesi ve iki kolun açısı; duvar eni ve boyu
 const isit = (Q, k) => Q.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
@@ -92,5 +93,7 @@ export function seyyidUsul(S) {
     const a = [2.0, 4.4], b = [1.86, -4.35], N = yuzN(M, b, a), ust = (s) => (s < 4 ? 1.45 + (s / 4) * 1.1 : 2.55), n = 20; for (let i = 0; i < n; i++) { const s0 = (i / n) * N.l, s1 = ((i + 1) / n) * N.l; orgu(Y("Tas"), Y("Harc"), N, { K: R.mol, harc: R.molH, r, ton: () => 0.95, boy: [0.09, 0.19], en: [0.12, 0.3], g: 0.008, kose: 0.035, oyn: 0.014, pah: 0.018, kal: [0, 0.045], dip: -0.012, u0: s0, u1: s1, h0: -0.05, h1: ust((s0 + s1) / 2) }); bx("Tas", N, s0, s1, ust((s0 + s1) / 2) - 0.02, ust((s0 + s1) / 2) + 0.04, -0.5, 0.03, R.mol[i % 5]); } const N2 = yuzN(M, [2.36, -4.35], b); taslar(N2, N2.l, -0.6, 1.45, R.mol, R.molH, [0.09, 0.19], [0.12, 0.3]); const D = yuzN(M, [2.5, 4.4], [2.36, -4.35]); for (let i = 0; i < n; i++) { const s0 = (i / n) * D.l, s1 = ((i + 1) / n) * D.l; bx("Tas", D, s0, s1, -2.4, ust(D.l - (s0 + s1) / 2), -0.03, 0, R.mol[1]); }
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y), [a, b] = icte(u, d); return (a > -0.8 && b > -0.8 && u < 3 && d < 6) || Math.hypot(u - 0, d + 1) < 4; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); zemin(); parmaklik(); kabirler(); agaclar(); sagDuvar(); };
+  // Döşemeye ve toprağa dökülen kuru yapraklar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 708); A2.yaprak(Q, 420, (q) => [-1.5 + q() * 4, -5 + q() * 6.5], ["#8a6a3c", "#a5803f", "#6f5230", "#b59a50"], { boy: 0.05, z: g + 0.02 }); }; }
   return o;
 }

@@ -10,6 +10,7 @@ import { takim } from "./tahir-zuhre-orgu.js";
 import { PI, kar, profil, aralikAc } from "./cimcime-ortak.js";
 import { apMalzeme, R } from "./abdurrahman-palandoken-doku.js";
 import { cevreKur, CAMI, YOL } from "./abdurrahman-palandoken-cevre.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const HAM = [-4.6, 5.13], e0 = [-0.951, -0.31], n0 = [0.31, -0.951], AQ = 6.3, BD = 7.2, HD = 4.6, SC = 0.58, KEN = -9.2, D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
 
@@ -25,7 +26,7 @@ export function abdurrahmanPalandoken(S) {
     C, g, P, W, T: P, merkez: P(0, BD / 2), yari: 16, on: [-n0[0], -n0[1]], tepe: 7, vakit: "ogle", hedefKay: [0, 0], engeller: [], insanOto: 0, icMerkez: P(0, BD / 2), icMalzeme: () => apMalzeme(S.cep), yama: { m: P(8, 2), y: 30 },
     yer: zemin, serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -9.2 && a < 9.4 && b > -0.5 && b < BD + 0.6) return false; if (camide(x, y, 0.5)) return false; const [, d] = yolu(x, y); if (d > 4.4 && d < 6.4) return false; if (b < KEN + 0.4 && b > KEN - 0.6 && a > -12 && a < 28) return false; return undefined; },
     dolu: [Dk(-8.6, 8.9, 0, BD), CAMI.map((p) => hm(...p))], sil: (b) => { const [a, q] = ab(...b.m); return a > -13 && a < 30 && q > -9 && q < 18; },
-    alan: [["toprak", Dk(-26, 46, -22, 9)], ["tasZ", Dk(-11.5, 27, KEN, 8.5)], ["tasZ", Dk(-6, 20, 8.4, 12)]],
+    alan: [["toprak", Dk(-26, 46, -22, 9)], ["andezitZ", Dk(-11.5, 27, KEN, 8.5)], ["andezitZ", Dk(-6, 20, 8.4, 12)]],
     agac: [["cam", ...P(-15, 3), 0.8], ["cam", ...P(-19, -5), 0.7], ["cam", ...P(33, -9), 0.7], ["cam", ...P(-9, -16), 0.65], ["cam", ...P(26, -15), 0.7], ["cam", ...P(-6, 32), 0.9], ["cam", ...P(8, 36), 1], ["cam", ...P(20, 34), 0.8], ["cam", ...P(-20, 27), 0.9], ["cam", ...P(33, 38), 1]],
     bakis: { u: [1, 0], e: 0.1, d: 20 }, yuru: [...P(8, -7), ...P(1.5, -2.6)]
   };
@@ -87,5 +88,7 @@ export function abdurrahmanPalandoken(S) {
     const el = (a, b) => (Math.abs(a) < AQ - 0.8 && b > 0.5 && b < BD - 0.5) || camide(...P(a, b), -0.7) || yolu(...P(a, b))[1] > -4.4; let j = 0; for (let b = KEN + 0.28; b < 11; b += 0.42, j++) { let a = -11.4 - (j % 3) * 0.3; while (a < 26.6) { const w = 0.7 + r() * 0.6; if (!el(a + w / 2, b + 0.21)) { const h = 0.004 + r() * 0.004, A = a + 0.005, E = a + w - 0.005, z0 = b + 0.005, z1 = b + 0.415, f = r(); Y("Duz").dort(W(A, z0, h), W(E, z0, h), W(E, z1, h), W(A, z1, h), [A / 4 + f, z0 / 4, E / 4 + f, z0 / 4, E / 4 + f, z1 / 4, A / 4 + f, z1 / 4], kar(sec(R.doseme), 0.9 + r() * 0.16)); } a += w; } }
   }
   o.yap = () => { govde(); cati(); bolme(1); bolme(-1); zeminDos(); cevreKur(S, o, { T, r, hm, P, W, KEN, Yh, yolu, yolK }); };
+  // Yamaçtaki tek tük ağaççık ve kuru otlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 704); const G = A2.goz(o); agacKoy(S, [["cinar", G(13, -22), 0.5, "gurgen"]]); }; }
   return o;
 }

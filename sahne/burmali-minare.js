@@ -12,6 +12,7 @@ import { arac, kar, PI2, kemerN, kemerF, ofs } from "./burmali-minare-ortak.js";
 import { bmMalzeme, GA, GB, HY, HC, KAT, KB, MN, Q, PA, PB, IA, IB, GOZ, R, LV, SR } from "./burmali-minare-doku.js";
 import { bmIc, bmCanli } from "./burmali-minare-ic.js";
 import { bmCevre, TR } from "./burmali-minare-cevre.js";
+import { sokakK, agacKoy, caliKoy } from "./cevre-k.js";
 
 const BR = [0.93, 0.87, 0.8]; // minare taşı: caminin taşından koyu ve esmer
 const PI = Math.PI, UX = 0.9145, UY = 0.4046, CX = -53.55, CY = -101.9, T8 = Math.tan(PI / 8), PO = 0.35; // PO: taç kapı bloğunun çıkıntısı
@@ -164,7 +165,10 @@ export function burmaliMinare(S, odak) {
       cerc(M, [[-0.8, 2.34], ...kemerN(0.8, 0.9, 4.2, 26), [0.8, 2.34]], [[0, 0, 0.65], [0.02, 0.035, 0.95], [0.07, 0.045, 1.05], [0.12, 0.03, 1], [0.14, 0, 0.7]], R.tas[2]); for (const [x, h, k] of [[0, 4.86, 1], [-0.42, 4.5, 0], [0.42, 4.5, 0], [-0.6, 4.14, 1], [0.6, 4.14, 1]]) rozet(M, x, h, k ? 0.075 : 0.105, k, 0.014);
       for (const s of [-1, 1]) { S.torna("bmSilme", M.at(s * 0.55, 0.02), [[0.06, y(2.34)], [0.06, y(2.44)], [0.045, y(2.48)], [0.045, y(3.6)], [0.065, y(3.64)]], 12, R.yeni[1]); kut("bmLevha", M, s * 0.55, 3.64, 0.13, 0.16, -0.05, 0.08, R.tas[2]); } }
   }
-  if (odak) Object.assign(o, odak(o, S)); return o;
+  if (odak) Object.assign(o, odak(o, S)); 
+  // Cami duvarının dibindeki koyu ağaççıklar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 602); caliKoy(S, [[K(-12.6, 12.4), 1.5], [K(-14.8, 11.6), 1.9], [K(-16.8, 10.4), 1.6]]); }; }
+  return o;
 }
 // Kümbetin kendi kaydı: aynı yapıya kümbetten başlayan ziyaret
 export const BM_ODAK = {

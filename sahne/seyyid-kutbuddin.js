@@ -11,6 +11,7 @@ import { canliYap } from "./barok-ortak.js";
 import { egik, kiremit, mahya } from "./ahmed-gazi-becin-ortak.js";
 import { dikTas, lahit, otlar, ayikla } from "./fatma-hanim-ortak.js";
 import { skMalzeme, R } from "./seyyid-kutbuddin-doku.js";
+import { sokakK, caliKoy } from "./cevre-k.js";
 
 const KAPG = 0.57; // açık türbe kapısının camlı göze oranı (yaklaşık 1 m)
 const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), TH = (22 * PI) / 180, O0 = 4.6; // O0: ön duvarın merkeze uzaklığı
@@ -31,7 +32,7 @@ export function seyyidKutbuddin(S) {
     dolu: [[V.A, V.Bc, V.C1, V.D].map((p) => P(...p))], sil: (b) => Math.hypot(b.m[0] - C[0], b.m[1] - C[1]) < 8, icMalzeme: () => skMalzeme(S.cep),
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -7 - a, a - 9), Math.max(0, -7 - b, b - 13)); return g + zem(a, b) + (h - g - zem(a, b)) * yum(0, 13, d); },
     alan: [["mezarlik", Q(-26, 26, -26, 30)], ["cim", Q(-15, 15, -15, 17)], ["tasDoseme", Q(6.3, 8.6, -14, 12)]],
-    agac: [["cinar", ...P(-9.5, 9), 0.95], ["cinar", ...P(-3, 15.5), 1.05], ["cinar", ...P(5, 16.5), 0.9], ["cinar", ...P(12.8, 8), 1], ["cinar", ...P(13.5, -1), 0.85], ["servi", ...P(-12, 2.5), 0.8], ["cinar", ...P(-13, -6), 0.8]],
+    agac: [["servi", ...P(-12, 2.5), 0.8], ["cinar", ...P(-13, -6), 0.8]],
     bakis: { u: [e0[0] * 0.5 - n0[0], e0[1] * 0.5 - n0[1]], e: 0.13, d: 19 }, yuru: [...P(7.4, -9), ...P(4, 0)]
   };
   o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 30 : 19; }; // dar telefon ekranında yapının tamamı sığsın
@@ -157,5 +158,7 @@ export function seyyidKutbuddin(S) {
   };
   o.yap = () => { for (const ad of ["turbe", "minare", "cami", "cati", "cevre", "ic"]) fn[ad](); };
   o.icCanli = (K, sahne) => { const at = (a, b, h) => { const q = W(a, b, h); return [q[0], q[2], -q[1]]; }; return canliYap(S, K, sahne, skMalzeme(S.cep), { at, spot: [-2.6, 0.7, 2.9], hedef: [-3.2, 2.8, 0.9], guc: 9, isik: [["#fff3e2", [-3, 2.2, 2.7], 6, 7], ["#f3f7ff", [2.2, 2, 3.4], 9, 8]], gun: ["icSkGun"], bas: [["icSkLamba", 1.5]], kam: [-2.2, 1, 2.0], icerde(x, y, h) { const [a, b] = ab(x, y); return h > g && h < g + 4.35 && ((a > -4.95 && a < -0.9 && b > 0.3 && b < 4.3) || (a >= -0.9 && a < 4.4 && b > (a > 2.3 ? 0.2 - (a - 2.3) * 0.48 : 0.2) && b < 4.3)); } }); };
+  // Caminin ardındaki yapraksız büyük ağaçlar, dibinde koyu çalılık, yerde kuru yaprak
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 610); for (const [a, b, h] of [[-9.5, 9, 12], [-3, 15.5, 13], [5, 16.5, 12], [12.8, 8, 12], [13.5, -1, 10]]) A2.kuruAgac(P(a, b), h, { c: "#5b534c", dal: 6 }); caliKoy(S, [[P(-10.5, 6), 1.8], [P(-6, 13), 2.0], [P(1, 15), 1.9], [P(-12, 9), 1.8]]); A2.yaprak(P, 300, (q) => [-11 + q() * 22, -13 + q() * 10], ["#8a6a48", "#a08452", "#6f5a3c"], { boy: 0.07 }); }; }
   return o;
 }

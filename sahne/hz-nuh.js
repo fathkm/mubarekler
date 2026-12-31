@@ -8,6 +8,7 @@ import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { yuz, sekilN, dortN, cokTorna, yum } from "./bursa-ortak.js";
 import { nhMalzeme } from "./hz-nuh-doku.js";
+import { cevre30 } from "./cevre30.js";
 
 const PI = Math.PI, HW = 4, HI = 3.65, FL = -0.85, GO = 0.12, SIL = 4.45, UST = 6.84, HC = 7.26, HS = 7.5; // dış ve iç yarı en, iç zemin, pano girintisi, pencere altı ve üstü, saçak
 const KA = [1.45, 2.95], KM_ = 2.2, KW = 0.55, KH = 1.28; // merdiven çukuru, kapı ekseni, yarı eni, üstü
@@ -215,7 +216,11 @@ export function hzNuh(S) {
       for (let i = 0; i < n; i++) { const t = (i / n) * 2 * PI + k * 0.2, d = [Math.cos(t), Math.sin(t)], q = (s) => [c[0] + d[0] * R * s, c[1] + d[1] * R * s, y + h - 0.17 * Math.sin(s * PI) + (s > 0.8 ? (s - 0.8) * 0.4 : 0)]; for (let j = 0; j < 6; j++) cubuk(S, "icNhPirinc", q(0.05 + (j / 6) * 0.95), q(0.05 + ((j + 1) / 6) * 0.95), 0.011, B, 5); const e = q(1); S.torna("icNhPirinc", e, [[0.01, e[2]], [0.06, e[2] + 0.02], [0.065, e[2] + 0.035], [0.02, e[2] + 0.04]], 10); S.torna("icKureNh", e, [[0.018, e[2] + 0.04], [0.022, e[2] + 0.1], [0.004, e[2] + 0.17]], 8); if (i % 3 === 0) S.torna("icNhDuz", e, [[0.02, e[2] + 0.18], [0.035, e[2] + 0.21], [0.01, e[2] + 0.25]], 8, renk("#1f8a5c")); }
       const m = cep ? 26 : 56; for (const [s, L] of [[0.86, 0.16], [0.6, 0.24], [1, 0.1]]) for (let i = 0; i < m * (0.4 + R * 0.6); i++) { const t = (i / (m * (0.4 + R * 0.6))) * 2 * PI, x = c[0] + R * s * Math.cos(t), z = c[1] + R * s * Math.sin(t), t0 = y + h - 0.07 - (s < 0.7 ? 0.1 : 0); for (let j = 0; j < 3; j++) S.torna("icKristalNh", [x, z], [[0.002, t0 - j * L * 0.34], [0.013, t0 - (j + 0.5) * L * 0.34], [0.002, t0 - (j + 1) * L * 0.34]], 4); } });
   }
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Avludaki saksılı küçük palmiyeler ve yapraklı saksılar
+    for (const [x, y] of [[-12.6, 8.6], [-13.4, -2.6]]) { const z = A.saksi([x, y], { R: 0.42, H: 0.5, c: "#a4583a" }); A.palmiye([x, y], 1.1, z); } for (const [x, y] of [[-11.4, 9.9], [-14.2, -4.6]]) { const z = A.saksi([x, y], { R: 0.3, H: 0.36, c: "#a4583a" }); A.cali([x, y], { R: 0.36, H: 0.55, n: 280, b: 0.06, z }); }
+  });
 }
 
 export function nhCanli(o, S, K, sahne) {

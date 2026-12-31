@@ -9,6 +9,7 @@ import { tasDuvar, profil, ag, ot } from "./uc-kumbetler-orgu.js";
 import { takim } from "./tahir-zuhre-orgu.js";
 import { kavak } from "./halime-hatun-doga.js";
 import { ghMalzeme, DA, BS, BC, BN, KA, PB, PE, PC, FL, IA, IS, JW, ZS, HV, HA, HF, HT, HG, HM, HK, HC, SR } from "./gomec-hatun-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), T_ = (L) => L.map((c) => renk(c));
 const TUG = T_(["#c5a888", "#bea080", "#cbb090", "#b79878", "#c1a382", "#c8ab8b", "#b99778", "#b08a6c"]), ICT = T_(["#e4cdb3", "#ddc2a9", "#e9d4ba", "#dfc7ae", "#d8baa3", "#e2cab1", "#d7b4a1"]).map((c) => c.map((v, i) => v * [2.45, 2.2, 2.05][i])), DZ = renk("#ab9178"), IDZ = renk("#e4bda6").map((v) => v * 1.45), TAS = T_(["#b8a48e", "#c4a688", "#ae9f8d", "#be9f80", "#b9a791", "#c6ab8c", "#b3987c"]), MOL = T_(["#ccbab0", "#bdada6", "#d4c4b9", "#c3b2a9", "#d0bfb4", "#b4a7a2"]).map((c) => c.map((v, i) => v * [2.75, 2.5, 2.3][i])), SIVA = renk("#dbc9ab"), HAR = renk("#766250"), SPM = T_(["#b98668", "#a87258", "#c49578"]);
@@ -181,5 +182,9 @@ export function gomecHatun(S) {
       const c = eski ? E2[(r() * 4) | 0] : MR; if (!eski) { S.kutu("ghMermer", m, e, h - 0.1, 0.92, 1.95, 0.38 + r() * 0.12, kar(MR, 0.95)); S.kutu("ghParca", m, e, h + 0.2, 0.7, 1.7, 0.2, renk("#6d5d45")); } tas(b - 0.92, (eski ? 0.7 : 1.15) + r() * 0.45, q, eski ? 0.16 : 0.09, c); if (r() < 0.7) tas(b + 0.92, 0.6 + r() * 0.35, q * 0.85, eski ? 0.15 : 0.08, c); }
   }
   function bank(m, u) { const v = [u[1], -u[0]], h = S.h(...m), K = renk("#5b3a2a"); for (const s of [-0.62, 0.62]) { const q = (a, z) => [m[0] + u[0] * s + v[0] * a, m[1] + u[1] * s + v[1] * a, h + z]; for (const [a, b] of [[q(0.22, 0), q(0.2, 0.42)], [q(-0.2, 0), q(-0.2, 0.42)], [q(-0.2, 0.42), q(-0.3, 0.86)], [q(0.22, 0.42), q(-0.22, 0.4)]]) cubuk(S, "ghDemir", a, b, 0.025, B, 6); } for (let i = 0; i < 4; i++) S.kutu("ghAhsap", [m[0] + v[0] * (0.18 - i * 0.12), m[1] + v[1] * (0.18 - i * 0.12)], u, h + 0.43, 1.5, 0.1, 0.035, K); for (let i = 0; i < 3; i++) S.kutu("ghAhsap", [m[0] - v[0] * (0.215 + i * 0.03), m[1] - v[1] * (0.215 + i * 0.03)], u, h + 0.54 + i * 0.125, 1.5, 0.03, 0.1, K); }
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Mezarlığın yapraklarını dökmekte olan kahverengi ağaçları, taşların arasındaki çalı ve kuru ot
+    for (const [x, y, H, R] of [[-2.6, -15.4, 6.2, 2.0], [-6.8, -17.6, 6.6, 2.1], [2.6, -13.8, 5.6, 1.8]]) A.fidan([x, y], { H, R, n: 2800, b: 0.105, K: ["#8a7650", "#77643f", "#9b875c", "#6a5a3b"].map(A.renk) }); for (const [x, y, R] of [[-9.8, -6.6, 0.6], [-13.2, -9.2, 0.5], [-6.4, -11.4, 0.7], [-15.6, -5.0, 0.5], [-3.4, -9.6, 0.7]]) A.cali([x, y], { R, H: R * 1.6, n: 460, b: 0.07 }); A.dokuk([-12, -4], 4, 260);
+  });
 }

@@ -22,7 +22,7 @@ export function terzizadeAhmet(S) {
   { const B = (S.binalar || []).find((b) => b.ek && b.p.length > 14 && b.p.some((q) => Math.hypot(q[0] - 18.5, q[1] + 18.6) < 1.5)); if (B) S.binalar = [...S.binalar.filter((b) => b !== B), binaP(B, [[18.5, -18.6], [17.2, 20.2], [1.5, 19.7], [1.9, 5], [5.8, 5.2], [6.2, -8.3], [-0.1, -8.5], [-0.2, -5.2], [-6.6, -5.4], [-6.6, -19.4]], { h: 12.8, kat: 4 }), binaP(B, [[-10.2, -5.2], [-17.1, -5.4], [-17.6, 10.4], [-13.1, 10.6], [-13.3, 18.7], [-15.2, 18.7], [-15.9, 39.8], [-36.6, 39.1], [-36.1, 23.8], [-34.9, 23.8], [-33.6, -12.6], [-36.1, -12.7], [-35.7, -23.4], [-10.2, -22.5]], { h: 12.8, kat: 4 })]; }
   const ic = (a, b) => a > 0 && a < L && b < 0 && b > -L;
   const o = sahneO(S, X, {
-    yari: 9, tepe: 4.9, vakit: "ogle", icMalzeme: () => tzdMalzeme(S.cep), icKat: g, merkez: PP(...C), hedefKay: [0, 0], bakisAyar: { u: -0.02, e: 0.03, d: 11.6, dik: { s: -0.02, e: 0.04, d: 14.5 } }, alttan: 1, yayDar: [-2, 2], yama: { m: PP(2.5, 2), y: 26 },
+    yari: 9, tepe: 4.9, vakit: "ogle", icMalzeme: () => tzdMalzeme(S.cep), icKat: g, merkez: PP(...C), hedefKay: [0, 0], bakisAyar: { u: -0.02, e: 0, d: 10.2, dik: { s: -0.02, e: 0.04, d: 14.5 } }, alttan: 1, yayDar: [-2, 2], yama: { m: PP(2.5, 2), y: 26 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a - 2.5) - 6), Math.max(0, Math.abs(b) - 8)), z = g - 0.05; return z + (h - z) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if ((a > -1.2 && a < 5.6 && b < 0.5 && b > -L) || (a > -1.2 && a < 0 && b < 0.9 && b > -0.3)) return false; return a > -2 && a < 8 && b < 14 && b > -7 ? true : undefined; }, dolu: [X.Q(0, L, -L, 0)], sil: () => false, alan: [], agac: [], yuru: [...PP(1, 6), ...PP(4, 5)]
   });

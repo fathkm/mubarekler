@@ -10,6 +10,7 @@ import { yuz, yum, sekilN, dortN, kemerN, cokTorna } from "./bursa-ortak.js";
 import { ahiIc, ahiCanli } from "./ahi-serafeddin-ic.js";
 import { ahiMalzeme } from "./ahi-serafeddin-doku.js";
 import { ahiCami } from "./ahi-serafeddin-cami.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const KS = 1 / Math.cos(Math.PI / 8), HY = 3.85, DH = 4.9, OA = 3.5, OH = 6.8; // köşe katsayısı, kare yarısı, kare gövde üstü, sekizgen apotemi ve üstü
 export const DEM = renk("#1f2021"), AH = renk("#6b3a22"), MER = renk("#f1efe8"), KC = renk("#e2b49c");
@@ -130,5 +131,10 @@ export function ahiSerafeddin(S) {
     { const c = K(-4.6, -4.2), y = S.h(...c); S.torna("ahMermer", c, [[0.2, y - 0.1], [0.2, y + 0.12], [0.16, y + 0.16], [0.15, y + 0.95], [0.17, y + 1]], 18, TB[0]); }
     for (const p of [[-6.2, -9.6], [6, 5]]) sokakFeneri(S, p, S.h(...p));
   }
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Çimdeki, beyaz taşla çevrili yuvarlak çiçek tarhları; güz yapraklı ağaçlar ve dökük yaprak
+    const W = A.renk("#e9e6de"); for (const [x, y, R] of [[-6.6, 9.4, 1.3], [-8.6, 7.6, 0.95]]) { const n = Math.round(R * 11); A.yama("Toprak", Array.from({ length: 14 }, (_, i) => [x + R * Math.cos(i * 0.4488), y + R * Math.sin(i * 0.4488)]), { ust: 0.05, c: A.renk("#5d4a3a") }); for (let i = 0; i < n; i++) { const a = i * 6.283 / n, p = [x + R * Math.cos(a), y + R * Math.sin(a)]; S.kutu("cvoTas", p, [Math.cos(a), Math.sin(a)], S.h(...p) - 0.05, 0.22, 0.34, 0.17, W, 0.95); } }
+    A.fidan([10.6, 1.4], { H: 5.6, R: 2.0, n: 3400, b: 0.11, K: ["#c99a1f", "#b57a22", "#a88f35", "#7f8a36"].map(A.renk) }); A.dokuk([-4, 11], 5, 420);
+  });
 }

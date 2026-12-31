@@ -19,6 +19,7 @@ import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN, sivri } from "./bulut-k-almasik.js";
 import { molozTakim, kemerP } from "./bulut-k-moloz.js";
 import { canliK, icTakim } from "./bulut-k-ic.js";
+import { sokakK, agacKoy, caliKoy } from "./cevre-k.js";
 
 const AZ = 344.6, O = [-1.05, 3.8], L = 6.5, D = 8.1, US = -1.85, HM = 6.1, HA = 5.0, FI = 0.885; // yön, orta nokta, yarı boy, derinlik, ek yapının sınırı, duvar üstleri, iç döşeme
 const XW = -2.78, XE = -5.75, KD = -3.3, KG = -3.88, GI = -7.7, NI = -0.85; // iç duvar yüzleri: batı, doğu, kemer duvarı (kuzey, güney yüzü), güney, kuzey
@@ -116,5 +117,7 @@ export function aksebeSultan(S) {
       ag(F, (i, j) => { const u = 4.19 + (1.12 * i) / 12, t = j / 8, e = Math.sin(t * PI), hh = 0.075 + 0.09 * Math.min(1, i / 6) - 0.05 * Math.max(0, i - 9) / 3; return M(-u, z + 0.145 + hh * e ** 0.7 + 0.008 * Math.sin(i * 1.7 + j), -3.8 + 0.88 * t); }, 12, 8, () => R.taban[0], (i, j) => [i / 10, j / 10]); E.torna("Tas", -3.35, -3.55, [[0.085, z + 0.1], [0.08, z + 0.16], [0.055, z + 0.36], [0.05, z + 0.37], [0.004, z + 0.375]], R.taban[1], 10); kt(3.29, 4.75, -6.0, -5.5, z, z + 0.15, kar(R.taban[1], 0.82)); }
   }
   o.yap = () => { if (S.v?.minare) S.v = { ...S.v, minare: S.v.minare.filter((q) => { const p = q.p || q.m || q, [u, d] = ters(p[0], p[1]); return !(Math.hypot(u, d + 4) < 16); }) }; const bos = (x, y) => { const [u, d] = ters(x, y); return u > -11.5 && u < 15 && d > -10.8 && d < 3.2; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); dis(); catilar(); minare(); cevre(); ic(); };
+  // İstinat duvarının ötesindeki sık koyu ağaçlar ve çalılık
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 712); const G = A2.goz(o); agacKoy(S, [["servi", Q(17.4, 2.6), 1.05, "servi"], ["servi", Q(19, 4.6), 1.0, "servi"], ["cam", Q(-6.5, -13), 0.9, "karacam"], ["cam", Q(-10, -12), 0.95, "karacam"]]); void G; caliKoy(S, [[Q(12, 5.4), 1.3], [Q(14.2, 6.2), 1.5], [Q(9.6, 6.4), 1.3]]); }; }
   return o;
 }

@@ -16,6 +16,7 @@ import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN, sivri } from "./bulut-k-almasik.js";
 import { molozTakim } from "./bulut-k-moloz.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 350.75, O = [-5.23, 6.19], B = 5.08, L = 6 * B, HP = 0.4, HS = 3.66, HT = 6.25, DW = -3.79, KQ = 2.32, AW = 2.24, TW = 1.755, TC = -2.035, YK = 0.44; // göz, boy, seki, üzengi, duvar üstü, duvar yüzü, kemer yüksekliği, yarı açıklıklar
 const SEKI = [[-0.42, 5.9], [9.7, 21.8], [24.6, L + 0.42]], KUZ = [[-8.43, 0.0], [-10.2, -3.8], 4.7]; // sekiler; türbe binası
@@ -125,5 +126,7 @@ export function mehmetPasa(S) {
     { const N = yuzN(M, [-10.4, -3.8], [-10.4, 6.6]), l = N.l, del = [dg(5.0, 5.75, -0.05, 1.7), ...[0.9, 2.3, 3.7, 7.2, 8.6].map((s) => dg(s, s + 0.16, 0.85, 1.5))]; for (const [N2, w] of [[N, (D) => D], [yuzN(M, [-10.75, 6.6], [-10.75, -3.8]), (D) => D.map((P) => P.map(([s, h]) => [l - s, h]).reverse())]]) X.duvar(N2, { P: dg(0, l, -0.3, 1.8), delik: w(del), tas: R.tas, tugla: R.tas, harc: R.harc, boy: [0.18, 0.32] }); for (const V of del) yanlar("mphTas", N, [...V, V[0]], 0, -0.35, R.tas[2]); bx("Tas", N, -0.05, l + 0.05, 1.8, 1.95, -0.42, 0.07, R.kem[2]); }
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return u > -11.5 && u < L + 5 && d > -17 && d < 9.2; }; aralikAc(S, o, bos); if (S.serpistir) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b); if (d.ot) d.ot = d.ot.filter(([x, y]) => !bos(x, y)); return d; }; } ayikla(S, o, (x, y) => !bos(x, y)); revak(); duvar(); seki2(); kutleler(); };
+  // Avlunun solundaki koyu çamlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 715); const G = A2.goz(o); agacKoy(S, [["cam", G(-15, -8), 1.0, "karacam"], ["cam", G(-18, -4), 1.05, "karacam"], ["cam", G(-12.6, -13), 1.0, "karacam"]]); }; }
   return o;
 }

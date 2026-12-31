@@ -8,6 +8,7 @@ import { moloz } from "./evhaduddin-orgu.js";
 import { araclar, sivri, yolN, kar, agacAc, eskit, oynak, PI } from "./ulas-baba-orgu.js";
 import { syMalzeme, A, R, SU, SV, SW } from "./seyyid-taceddin-doku.js";
 import { syIc, syCanli } from "./seyyid-taceddin-ic.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const PASLI = [0.33, -0.35, 0.38, 0.84]; // batı penceresini üstten örten paslı sac: y0, y1, alt, üst
 const BD = 0.2; // yapı, dışındaki döşemeye göre bu kadar daha alçakta (fotoğraftan)
@@ -115,5 +116,9 @@ export function seyyidTaceddin(S) {
     const L = [renk("#748f3a"), renk("#8aa446"), renk("#5f7c30"), renk("#a3a45a")]; for (let i = 0; i < (cep ? 50 : 270); i++) { const t = r(), k = r(); let x, y; if (k < 0.6) { x = -PX - 0.5 - r() ** 2 * 0.8; y = -3.4 + t * 7.6; } else if (k < 0.8) { x = -4.4 - r() * 3.6; y = -5.5 + r() * 9; } else { x = -3 + t * 7; y = -PY - 0.5 - r() ** 2 * 0.5; } if (Math.hypot(x + 5.2, y + 3.6) < 0.9) continue; ot(Y("syOt"), W(x, y, 0), 0.1 + r() ** 2 * 0.3, r, L, 7); } for (let i = 0; i < (cep ? 5 : 16); i++) { const s = r() < 0.5, x = s ? A.X - r() * 3.6 : A.X + 0.05, y = s ? -A.Y - 0.06 : -A.Y + r() * 4; if (Math.abs(y) < 0.8 && !s) continue; ot(Y("syOt"), W(x, y, AZ), 0.07 + r() * 0.12, r, L, 5); }
   }
   void profil;
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Türbenin ardını kapatan gür ağaçlar, önde duvar üstünden taşan otlar
+    for (const [x, y, H, R] of [[7.2, 8.4, 5.2, 2.0], [10.2, 5.4, 5.0, 1.9], [4.0, 10.4, 5.4, 2.1], [12.4, 1.8, 4.6, 1.7]]) A.fidan([x, y], { H, R, n: 3200, b: 0.12, K: YES.simsir }); for (const [x, y, R] of [[-1.6, -4.6, 0.45], [0.6, -5.4, 0.4], [-3.4, -4.0, 0.35], [2.6, -6.4, 0.5]]) A.cali([x, y], { R, H: R * 1.3, n: 320, b: 0.055, K: YES.acik });
+  });
 }

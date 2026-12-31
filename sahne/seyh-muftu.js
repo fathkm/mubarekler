@@ -14,6 +14,7 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM, kiremitYuz } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 224.4, K = 1.12, O = [3.9, -1.8]; // yön, ölçek, köşenin yeri
 const D0 = [-4.19, -2.75], D = [-4.59, -1.51], A = [-3.07, 0], P = [0, 0], B = [1.82, -2.8], E = [3.55, -5.05], H = 3.0, HD = -5.05, NU = -7.5, HU = -0.2, HR = 13.2, HB = -19.6; // köşeler; duvar boyu; cami duvarı, giriş bölümü
@@ -84,5 +85,7 @@ export function seyhMuftu(S) {
     Z.hat("Ot", [M(u, 0, d), M(u - 0.05, 2, d), M(u - 0.18, 4.5, d - 0.05), M(u - 0.1, 9, d)], 0.17, T_(["#5d5550"])[0], 12); for (let j = 0; j < 9; j++) { const a = j * 2.4, h = 4.2 + j * 0.5; Z.hat("Ot", [M(u - 0.15, h, d), M(u + Math.cos(a) * 0.9, h + 0.7, d + Math.sin(a) * 0.9)], 0.045, R.govde, 6); } const n = cep ? 2600 : 9000; for (let i = 0; i < n; i++) { const t = r() ** 0.85, h = 4.5 + t * 7.5, rr = (1.75 * Math.sin(Math.min(1, t * 3.2 + 0.35) * PI * 0.5) * (1 - t) ** 0.55 + 0.1) * (0.55 + 0.45 * Math.sqrt(r())) * (1 + 0.16 * Math.sin(h * 3.1 + i % 5)), a = r() * 6.3, x = u - 0.12 + Math.cos(a) * rr, y = d + Math.sin(a) * rr, l = 0.1 + r() * 0.09, c = Math.cos(a) * l, s = Math.sin(a) * l; F.dort(M(x, h, y), M(x + c * 0.4 - s * 0.55, h + l * 0.7, y + s * 0.4 + c * 0.55), M(x + c * 0.7, h + l * 1.9, y + s * 0.7), M(x + c * 0.4 + s * 0.55, h + l * 0.7, y + s * 0.4 - c * 0.55), uv1, kar(R.ser[(r() * 3) | 0], 0.7 + r() * 0.8)); }
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return u > -15 && u < 15 && d > HB - 1 && d < 13; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); turbe(); minare(); cami(); avlu(); };
+  // Caminin tuğla duvarının önündeki yaşlı çam ve dibindeki toprak
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 707); agacKoy(S, [["cam", Q(5.1, 0.9), 0.95, "karacam"]]); A2.yaprak(Q, 120, (q) => [3.9 + q() * 2.4, 0.3 + q() * 2.4], ["#7a5a3a", "#8a6a48"], { boy: 0.04 }); }; }
   return o;
 }

@@ -2,6 +2,7 @@
 // Dayanak: OpenStreetMap sınırları, KÜRE Ansiklopedi'deki külliye tarifi, Commons'taki kırk sekiz fotoğraf (Dosseman CC BY-SA 4.0, Karakalem CC BY 4.0 ve başkaları). Yükseklikler fotoğraf oranından.
 // Türbe haritada ayrı çizilmemiştir: yeri, arkasındaki cami cephesinin iki fotoğraftaki ölçeğinden bulundu (caminin 9 m güneyi, eksenin 3 m doğusu).
 // Yerel eksen P(a, b): cami ortası (0, 0), a doğuya, b kuzeye (kıble duvarı b = -16.7); h avludan metre.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { ccw } from "./yapi.js";
 import { zgMalzeme } from "./zaganos-doku.js";
 import { zgCami } from "./zaganos-cami.js";
@@ -42,7 +43,7 @@ export function zaganosPasa(S) {
     { yol: [Q(-3.6, -8.4, 2.05), Q(-4.2, -7.0 + 2.6, 2.05), Q(-3.4, 1.8, 1.95)], bak: Q(0.4, -0.6, 17), ad: "Kubbe", yazi: "Ortadaki büyük kubbe sekizgen bir kasnağa oturur. Kasnağın pencereleri göbekteki kalemişlerini aydınlatır; dört köşede ve mihrap önünde daha küçük kubbeler vardır." }
   ];
   o.insan = () => [[...P(T0[0] + 1.35, T0[1] - 1.86), Z + FT, P(T0[0], T0[1] + 0.6), "dua", "ceketli"], [...P(5.6, -34.4), Z, P(3.3, -26), "bagli", "amca", 1], [...P(-23.5, -7.2), Z, P(-17, 0), "bagli", "genc", 1], [...P(8.4, -4.5), Z + FM, P(8.4, -16), "dua", "amca"], [...P(-27.6, 5), Z, P(-18, 9), "bagli", "hanim", 1]];
-  o.yap = () => { turbe(); zgCami(S, o); zgCevre(S, o); if (o.oda !== "yok") zgIc(S, o); }; return o;
+  o.yap = () => { turbe(); zgCami(S, o); zgCevre(S, o); if (o.oda !== "yok") zgIc(S, o); }; return cevre30(S, o, "zaganos-pasa");
 
   /* ================= Türbe ================= */
   function turbe() {

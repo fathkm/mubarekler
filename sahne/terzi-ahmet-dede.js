@@ -20,11 +20,11 @@ export function terziAhmetDede(S) {
   const a0 = (AZ * PI) / 180, t = [-Math.cos(a0), Math.sin(a0)], n0 = [Math.sin(a0), Math.cos(a0)], X = eksen(S, [KAY[0] - (C[0] * t[0] + C[1] * n0[0]), KAY[1] - (C[0] * t[1] + C[1] * n0[1])], AZ, [8, 8], 0.2), { P: PP, ab, W: I, g, hat } = X;
   const ek = (s, d) => [E0[0] - s * Math.cos(EA) + d * Math.sin(EA) * 1, E0[1] - s * Math.sin(EA) - d * Math.cos(EA)], EK = [ek(EL, 0), ek(0, 0), ek(-0.1, ED), ek(EL, ED)], icB = (a, b) => (((a - C[0]) / 2.5) ** 2 + ((b - C[1]) / 2.15) ** 2 < 1) || (a > -3.2 && a < -1.6 && b < -0.8 && b > -2.2);
   const o = sahneO(S, X, {
-    yari: 9, tepe: 4.7, vakit: "ogle", icMalzeme: () => tadMalzeme(S.cep), icKat: g, merkez: PP(-0.2, C[1]), hedefKay: [0, 0], bakisAyar: { u: 0.12, e: 0.03, d: 9.2, dik: { s: 0.1, e: 0.05, d: 12.5 } }, alttan: 1, yayDar: [-3, 3], yama: { m: PP(0, 2), y: 24 },
+    yari: 9, tepe: 4.7, vakit: "ogle", icMalzeme: () => tadMalzeme(S.cep), icKat: g, merkez: PP(-0.2, C[1]), hedefKay: [0, 0], bakisAyar: { u: 0.12, e: 0.0, d: 9.2, dik: { s: 0.1, e: 0.05, d: 12.5 } }, alttan: 1, yayDar: [-3, 3], yama: { m: PP(0, 2), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 5), Math.max(0, Math.abs(b) - 6)), z = g + YER - 0.05; return z + (h - z) * yum(0, 9, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (icB(a, b)) return false; return Math.hypot(a, b - 1) < 9 ? true : undefined; }, dolu: [W.map((p) => PP(...p)), EK.map((p) => PP(...p))], sil: () => false, alan: [], agac: [], yuru: [...PP(-1, 5), ...PP(1.5, 4)]
   });
-  agacEkle(S, [["cam", ...PP(5.2, -9.5), 0.8], ["ihlamur", ...PP(7.6, -4.4), 0.62]]);
+  agacEkle(S, [["cam", ...PP(4.6, -8.5), 1.3], ["ihlamur", ...PP(7.2, -3.6), 1.1], ["ihlamur", ...PP(-7.5, -4.5), 1.1], ["ihlamur", ...PP(-1, -11), 1.2]]);
   o.ziyaret = () => [
     { yol: [I(1.2, 6.6, 1.65), I(0.6, 5.2, 1.6)], bak: I(0.1, -1.6, 1.7), ad: "Terzi Ahmet Dede Türbesi", yazi: "Manisa Şehzadeler’deki bu küçük türbenin kapısının üstündeki levhada “Şeyh Ahmet Dede Türbesi” yazar. Duvarları sarı badanalı, tuğla saçağı ve kiremit örtüsü kırmızıdır. Ahmet Dede’nin hayatı hakkında güvenilir bilgi bulunamadı. Arka yüzler fotoğrafta görünmediği için sade çizildi; yeri ve yönü yaklaşıktır." },
     { yol: [I(0.3, 3.4, 1.6), I(0.45, 2.3, 1.55)], bak: I(0.55, -0.4, 1.1), ad: "Kapı", yazi: "Koyu yeşil demir kapı açıktır; içerisi fotoğrafta karanlık olduğu için gösterilmedi. Duvardaki bilgi levhasının yazısı okunmadığından boş bırakıldı. Fâtiha burada okunur." }

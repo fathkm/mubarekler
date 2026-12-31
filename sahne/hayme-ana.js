@@ -14,6 +14,7 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN } from "./bulut-k-almasik.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 79.6, AP = 3.5, S0 = 1.72, KD = -3.5, YH = -0.72, PW = 1.33, PD = 2.06, CU = 1.17, CD = 2.0, PB = 3.0, PT = 4.78, HM = 4.46; // yön, yüz uzaklığı, ön yüzün yarısı, merkez, yer; revak eni, boyu, sütunlar, kiriş altı, üstü; saçak silmesi
 const nA = yonV(AZ), O = [nA[0] * AP, nA[1] * AP], K8 = [[-S0, 0], [S0, 0], [AP, S0 - AP], [AP, -S0 - AP], [S0, -2 * AP], [-S0, -2 * AP], [-AP, -S0 - AP], [-AP, S0 - AP]];
@@ -92,5 +93,7 @@ export function haymeAna(S) {
     const u = 4.07, d = 2.3, hT = 5.6; Z.sil("Demir", u, d, [[0.055, YH], [0.05, 2], [0.036, hT], [0.05, hT + 0.02], [0.05, hT + 0.1], [0.002, hT + 0.13]], R.celik, 14); { const F = Y("Bayrak"), n = 14, m = 10, L = 1.35, P = (i, j) => { const s = i / n, t = j / m, w = 0.5 * s * (1 - 0.25 * t), z = 0.1 * Math.sin(s * 11 + t * 1.2) * (0.35 + s); return M(u + 0.05 + w, hT - 0.12 - t * 0.9 - s * L * 0.62 * (1 - 0.3 * t), d + z); }; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) F.dort(P(i, j + 1), P(i + 1, j + 1), P(i + 1, j), P(i, j), [i / n, 1 - (j + 1) / m, (i + 1) / n, 1 - (j + 1) / m, (i + 1) / n, 1 - j / m, i / n, 1 - j / m], [1, 1, 1]); }
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return Math.abs(u) < 6.9 && d > KD - 6 && d < 14; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); govde(); kapi(); revak(); cevre(); };
+  // Soldaki koyu ladinler
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 711); agacKoy(S, [["cam", Q(-6.8, 2.6), 0.9, "ladin"], ["cam", Q(-8.6, -0.6), 1.0, "ladin"], ["cam", Q(-7.6, -4.4), 0.95, "ladin"]]); }; }
   return o;
 }

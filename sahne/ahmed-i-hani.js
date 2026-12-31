@@ -12,6 +12,7 @@ import { dikTas, OT } from "./fatma-hanim-ortak.js";
 import { ahMalzeme, R, Z, D4, B } from "./ahmed-i-hani-doku.js";
 import { ahIc, ahCanli } from "./ahmed-i-hani-ic.js";
 import { ishakPasa } from "./ahmed-i-hani-saray.js";
+import { cevre30, YES } from "./cevre30.js";
 
 export const E1 = [0.917, -0.399], E2 = [0.399, 0.917], HAM = [-12.7, -6.1];
 export function ahmedIHani(S) {
@@ -112,5 +113,9 @@ export function ahmedIHani(S) {
     if (S.serpistir) { const eski = S.serpistir; S.serpistir = function (b) { const d = eski.call(this, b), z = rasgele(77), K = []; for (let i = 0; i < 17; i++) K.push([...P(3 - i * 1.3 + z(), 31 + z() * 9), 0.75 + z() * 0.35, "kavak"]); d.agac.uzak = [...(d.agac.uzak || []), ...K]; for (const k in d.agac) if (Array.isArray(d.agac[k])) d.agac[k] = d.agac[k].filter((a) => !yolda(a)); if (d.tas) d.tas = d.tas.filter((t) => { const [p, q] = ab(t[0], t[1]); return !(p > -3 && p < 36 && q > -3 && q < 38); }); return d; }; }
     govde(); orten(); avlu(); ahIc(S, o); ishakPasa(S, kay, r);
   };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Mezarın yanındaki gül çalıları; yolun kıyısında güz yapraklı ince ağaçlar
+    for (const [x, y] of [[9.0, 3.0], [9.6, 4.3], [10.8, 9.2]]) A.cali([x, y], { R: 0.5, H: 0.95, n: 480, b: 0.055, K: YES.simsir, cicek: ["#c43a50", "#e08a9a"].map(A.renk), co: 0.1 }); for (const [x, y, H] of [[20.6, -2.4, 4.6], [22.4, 2.6, 5.0], [14.6, 19.6, 4.8]]) A.fidan([x, y], { H, R: 1.6, n: 2400, b: 0.095, K: ["#c99a1f", "#b57a22", "#a88f35", "#7f8a36"].map(A.renk) }); A.dokuk([18, 8], 5, 320);
+  });
 }

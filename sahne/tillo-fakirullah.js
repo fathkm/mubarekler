@@ -2,6 +2,7 @@
 // Dayanak: Dosseman'ın Commons'taki fotoğrafları (2010, CC BY-SA 4.0), 2003 tarihli kamu malı güney görünüşü, OpenStreetMap sınırı. Ölçüler fotoğrafların konum ve mercek bilgisinden ortak çözümle çıkarıldı; kule boyunda pay ±0,5 m'dir.
 // Kulenin sekiz köşeli ve yaklaşık 10 m oluşu: Çırak ve Yörük, Siirt Üniversitesi 2015 (DergiPark 160434).
 // Yerel eksen (a, b): başlangıç sekizgenin ortası, a koridor boyunca doğuya, b kuzeye, metre. h: koridorun güneyindeki yerden.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import * as THREE from "three";
 import { renk, B, uz, ccw, ofset, icinde, bahce } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -134,5 +135,5 @@ export function tilloFakirullah(S) {
     for (let i = 0; i < NO; i++) { const t = r() * 6.283, q = 3 + Math.sqrt(r()) * 27, c = K(5, -4), x = c[0] + Math.cos(t) * q, y = c[1] + Math.sin(t) * q; if (!bos(x, y)) continue; const z = S.h(x, y), yes = Math.sin(x * 0.7) + Math.cos(y * 0.55 + x * 0.2) > 1.45, H = (yes ? 0.32 : 0.22) + r() * 0.36, e = r() * 3.14, f = [Math.cos(e), Math.sin(e)], c2 = (yes ? YS : KO)[(r() * (yes ? 3 : 5)) | 0]; for (let k = 0; k < 3; k++) { const o2 = [x + (r() - 0.5) * 0.3, y + (r() - 0.5) * 0.3], W = yes ? 0.024 : 0.015, eg = [(r() - 0.5) * 0.3, (r() - 0.5) * 0.3]; Yp.dort([o2[0] - f[0] * W, o2[1] - f[1] * W, z - 0.03], [o2[0] + f[0] * W, o2[1] + f[1] * W, z - 0.03], [o2[0] + eg[0], o2[1] + eg[1], z + H], [o2[0] + eg[0], o2[1] + eg[1], z + H], [0, 0, 1, 0, 1, 1, 0, 1], c2); } }
     const SA = T_(["#4f6a35", "#62803f", "#40582b", "#77924c"]); for (const [a, b, R, H] of [[-5.9, -2.6, 0.5, 2.1], [-6.4, 0.9, 0.42, 1.8], [-8.2, 2.4, 0.6, 2.4], [-4.2, -7.3, 0.55, 2.2], [15.4, -12.6, 0.5, 1.5], [-13.2, -1.9, 0.75, 3], [-10.4, -7.4, 0.6, 2.3]]) { const c = K(a, b), y = S.h(...c); cubuk(S, "tlAhsap", [...c, y - 0.1], [c[0] + 0.06, c[1], y + H * 0.7], 0.028, renk("#6f5a45"), 5); yaprakYig(S, c, y + H * 0.36, R, H * 0.66, cep ? 170 : 420, SA, r, 0.13); }
   }
-  return o;
+  return cevre30(S, o, "ismail-fakirullah");
 }

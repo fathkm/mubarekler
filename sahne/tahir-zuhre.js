@@ -10,6 +10,7 @@ import { takim, dikis, kf, kemerYol, sirala, kar, PI2 } from "./tahir-zuhre-orgu
 import { tzMalzeme, O, R } from "./tahir-zuhre-doku.js";
 import { tzIc, tzCanli } from "./tahir-zuhre-ic.js";
 import { tzCevre } from "./tahir-zuhre-cevre.js";
+import { cevre30, YES } from "./cevre30.js";
 
 export function tahirZuhre(S) {
   const kay = S.t?.kay || [0, 0], C0 = [3.1 - kay[0], -0.5 - kay[1]], e = [0.972, 0.236], n = [-0.236, 0.972], r = rasgele(1270), cep = !!S.cep;
@@ -27,7 +28,7 @@ export function tahirZuhre(S) {
     P, ab, G, W, WI, dk, AV, r, serbest, yer, get icKat() { return kat; }, T: P, merkez: P(-4.2, 3.6), yari: 8, on: e, C: P(-4.2, 3.6), tepe: 9.2, yama: { m: P(-2.4, 5.6), y: 17 }, vakit: "sabah", icMerkez: P(-5, 4.2), duz: [16, 30],
     dolu: [dk(-O.L, 0, 0, O.MB), dk(O.KS, 0, O.MB, O.B)], engeller: [], sil: (b) => /tahir/i.test(b.ad || "") || Math.hypot(b.m[0], b.m[1]) < 6,
     alan: [["mermerZ", dk(0, AV.a1, 0, AV.b1 + 3)], ["kaldirimZ", dk(-O.L, 0, O.MB, 11.2)], ["cim", dk(AV.a0, -0.6, 11.2, AV.b1)], ["kaldirimZ", dk(-O.L - 1.7, AV.a1, -1.7, 0)], ["kaldirimZ", dk(-O.L - 1.7, -O.L, -1.7, AV.b1)]],
-    agac: [["cam", ...P(4.9, 12.6), 0.78], ["cam", ...P(-7.6, 13.2), 0.92], ["cam", ...P(-3.2, 13.6), 0.7], ["cinar", ...P(4.7, 3.1), 0.3], ["cinar", ...P(4.8, 8.8), 0.28]],
+    agac: [["cam", ...P(4.9, 12.6), 0.78], ["cam", ...P(-7.6, 13.2), 0.92], ["cam", ...P(-3.2, 13.6), 0.7], ["cinar", ...P(4.8, 8.8), 0.28]],
     bakis: { u: [P(0.6, -0.8)[0] - C0[0], P(0.6, -0.8)[1] - C0[1]], e: 0.3, d: 15.5 }, yuru: [...P(3.4, 6.2), ...P(0, 6.2)], icMalzeme: () => tzMalzeme(S.cep), icCanli: (Q, sahne) => tzCanli(o, S, Q, sahne)
   };
   o.ziyaret = () => [
@@ -137,5 +138,9 @@ export function tahirZuhre(S) {
     const m = P(-10.35, 7.1), t0 = G + O.H + 0.1; cubuk(S, "tzDemir", [...m, t0], [...m, t0 + 2.3], 0.025, renk("#8c8f90"), 6); for (const s of [0, 2.1, 4.2]) { const d = [Math.cos(s), Math.sin(s)]; for (const [k, q, k2, q2] of [[0.08, 0.05, 0.3, 0.09], [0.3, 0.09, 0.46, 0.2]]) { const N2 = 10, h = t0 + 2.2; for (let i = 0; i < N2; i++) { const f = (a, kk, qq) => [m[0] + d[0] * kk - d[1] * Math.cos(a) * qq, m[1] + d[1] * kk + d[0] * Math.cos(a) * qq, h + Math.sin(a) * qq], a = (i / N2) * PI2, b = ((i + 1) / N2) * PI2; Y("Boya").dort(f(a, k, q), f(b, k, q), f(b, k2, q2), f(a, k2, q2), [0, 0, 1, 0, 1, 1, 0, 1], renk("#b9bcbb")); } } }
 
   }
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Parmaklığı saran kızıl yapraklı sarmaşık
+    for (const [x, y, H] of [[9.1, 2.5, 1.9], [9.8, 3.2, 2.1], [10.5, 3.9, 2.0], [11.2, 4.6, 1.8]]) A.cali([x, y], { R: 0.62, H, n: 1250, b: 0.07, K: ["#a81f38", "#8a1a2e", "#c23348", "#74202c"].map(A.renk) });
+  });
 }

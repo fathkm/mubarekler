@@ -1,6 +1,7 @@
 // ALİ CAFER KÜMBETİ, Kayseri, 14. yüzyıl ortası: park içinde, profilli kare kaide üstünde sekizgen gövde, taş külah; kuzeyde iki yanı pencereli, üstü açık giriş eyvanı ve dokuz sıra mukarnaslı taçkapı.
 // Dayanak: Dosseman'ın Commons'taki yirmi fotoğrafı (CC BY-SA 4.0). Kaidenin 10 m'lik kenarı belediye envanterinden; öteki ölçüler üç fotoğrafın kamerası bu kenara göre çözülerek bulundu. Yeri haritadan, yönü yakındaki kümbetlerin kıblesinden alındı.
 // Saçaktaki yazı kuşağı baştan sona okunamadığı için yerine kıvrık dal kondu. Duvardaki sprey boya yazılar yapılmadı. İç fotoğraf bulunamadı; ziyaret kapıda biter.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { mukarnas, mukCizgi } from "./bulut-d-mukarnas.js";
 import { acMalzeme } from "./kayseri-kumbet-ali-cafer-doku.js";
 import { kur, beyazLevha, seyrelt, sivriF, sivriN, kemerYolu, cerceveYolu, lekeTon, T_, kar, sirala, yum, renk, B, YESIL, profil, cubuk, ofset, DR } from "./kayseri-kumbet-ortak.js";
@@ -107,5 +108,5 @@ export function aliCafer(S) {
     // Kırmızı ayaklı yeşil çöp kovası
     { const q = P(4.8, 11.2), y = S.h(...q), k = renk("#b03a35"); for (const e of [-1, 1]) { const at = (t) => [q[0] + K.t0[0] * e * 0.17 * Math.cos(t), q[1] + K.t0[1] * e * 0.17 * Math.cos(t), y + 0.78 + 0.2 * Math.sin(t)]; cubuk(S, "kyDemir", [q[0] + K.t0[0] * e * 0.17, q[1] + K.t0[1] * e * 0.17, y], at(0), 0.022, k, 6); for (let i = 0; i < 5; i++) cubuk(S, "kyDemir", at((i * Math.PI) / 10), at(((i + 1) * Math.PI) / 10), 0.022, k, 6); } S.torna("kyDemir", q, [[0.02, y + 0.26], [0.12, y + 0.27], [0.145, y + 0.7], [0.15, y + 0.7], [0.13, y + 0.69], [0.11, y + 0.3]], 14, renk("#2e8a4c")); }
   }
-  return o;
+  return cevre30(S, o, "ali-cafer");
 }

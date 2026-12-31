@@ -3,6 +3,7 @@
 // Yer ve yön haritadaki izden: fotoğraftaki köşe batıdaki sokak ağzına bakıyor (tek pencereli yüz güneybatı, iki pencereli yüz kuzeybatı). İz kareye yakın, fotoğraf ise kaynaktaki gibi uzun bir yan gösteriyor; boylar fotoğraftan alındı.
 // Tahminler: arkadaki iki yüz (kaynağa göre bitişik eve dayanıyor), örtünün arkası. İçi görülmediği için çizilmedi. Duvar karalaması ve kablolar çizilmedi.
 // Yerel eksen: sokak köşesi; u sağdaki tek pencereli yüz boyunca, d bu yüzden dışarı; soldaki iki pencereli yüz u=0 düzlemindedir.
+import { renk } from "./yapi.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla } from "./sahabe-ortak.js";
@@ -12,15 +13,16 @@ import { lokmaB, cub } from "./bulut-b9-ortak.js";
 import { cift } from "./bulut-b11-ortak.js";
 import { levhaKoy, yerAg } from "./bulut-b12-ortak.js";
 import { skmMalzeme, R, MO } from "./sekmeti-mehmet-efendi-doku.js";
+import { komsuYapi } from "./bulut-a-cevre.js";
 
 const AZ = 236, L = 2.78, M_ = 3.9, H = 2.88;
 export function sekmetiMehmet(S) {
   const a0 = (AZ * PI) / 180, t = [-Math.cos(a0), Math.sin(a0)], n0 = [Math.sin(a0), Math.cos(a0)], m = [L / 2, -M_ / 2], X = eksen(S, [-(m[0] * t[0] + m[1] * n0[0]), -(m[0] * t[1] + m[1] * n0[1])], AZ, [6, 6], 0.1), { P: PP, ab, W: I, g, hat } = X;
   const yk = (a, b) => 0.2 * Math.max(0, Math.min(3.2, a)) + 0.09 * Math.max(0, Math.min(4.4, -b)), ic = (a, b) => a > 0 && a < L && b < 0 && b > -M_;
   const o = sahneO(S, X, {
-    yari: 7, tepe: 4.2, vakit: "ogle", icMalzeme: () => skmMalzeme(S.cep), icKat: g, merkez: PP(...m), hedefKay: [0, 0], bakisAyar: { u: -0.62, e: 0.03, d: 8.6, dik: { s: -0.62, e: 0.05, d: 11 } }, alttan: 1, yayDar: [-2, 3], yama: { m: PP(0, 1), y: 20 },
+    yari: 7, tepe: 4.2, vakit: "ogle", icMalzeme: () => skmMalzeme(S.cep), icKat: g, merkez: PP(...m), hedefKay: [0, 0], bakisAyar: { u: -0.7, e: 0.03, d: 8, dik: { s: -0.62, e: 0.05, d: 11 } }, alttan: 1, yayDar: [-2, 3], yama: { m: PP(0, 1), y: 20 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a) - 3.4), Math.max(0, Math.abs(b + 0.8) - 4.4)), z = g - 0.05 + yk(a, b); return z + (h - z) * yum(0, 6, d); },
-    serbest: (x, y) => { const [a, b] = ab(x, y); if (ic(a, b)) return false; return Math.hypot(a + 1, b - 1.5) < 6 && (b > 0.2 || a < -0.2) ? true : undefined; }, dolu: [X.Q(0, L, -M_, 0)], sil: (q) => { const [a, b] = ab(...q.m); return a > -0.5 && a < L + 0.5 && b > -M_ - 0.5 && b < 0.5; }, alan: [], agac: [], yuru: [...PP(-2, 3), ...PP(1, 3.4)]
+    serbest: (x, y) => { const [a, b] = ab(x, y); if (ic(a, b)) return false; return Math.hypot(a + 1, b - 1.5) < 6 && (b > 0.2 || a < -0.2) ? true : undefined; }, dolu: [X.Q(0, L, -M_, 0), X.Q(-0.2, 6, -11, -4), X.Q(3, 9, -3.9, -0.7)], sil: (q) => { const [a, b] = ab(...q.m); return a > -0.5 && a < L + 0.5 && b > -M_ - 0.5 && b < 0.5; }, alan: [], agac: [], yuru: [...PP(-2, 3), ...PP(1, 3.4)]
   });
   o.ziyaret = () => [
     { yol: [I(-3.4, 5.2, 1.65), I(-2.6, 4.0, 1.6)], bak: I(1.0, -1.0, 1.9), ad: "Şekmeti Mehmet Efendi Türbesi", yazi: "Kaynağa göre Mehmet Efendi 1767-68’de vefat etmiştir; halk türbesine “Kız Türbe” de der. Küçük yapı iki sokağın köşesindedir ve bitişiğindeki eve dayanır. Arkadaki iki yüz fotoğrafta görünmediği için sade çizildi; boyları fotoğraftan alındı, yaklaşıktır." },
@@ -46,6 +48,6 @@ export function sekmetiMehmet(S) {
     const n = 14, m = 16, V = (i, k) => { const d = -0.17 - (i / n) * 2.8, f = (k / m) * 2 * PI, u = i === 0 || i === n ? 0.12 : 0.15 + 0.012 * Math.sin(i * 1.7 + k) + 0.008 * Math.sin(k * 2.3 + i); return I(-0.17 + u * Math.cos(f), d, yk(0, d) + 0.05 + u * Math.sin(f)); }; for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) iki(Bt, [V(i, k), V(i, k + 1), V(i + 1, k + 1), V(i + 1, k)], [i * 0.2, k * 0.06, i * 0.2, k * 0.06 + 0.06, i * 0.2 + 0.2, k * 0.06 + 0.06, i * 0.2 + 0.2, k * 0.06], kar(R.kutuk, 0.9 + 0.1 * Math.sin(i * 2.9 + k))); for (const i of [0, n]) for (let k = 0; k < m; k++) { const c = I(-0.17, -0.17 - (i / n) * 2.8, yk(0, -(i / n) * 2.8) + 0.05); iki(Bt, [c, V(i, k), V(i, k + 1), c], [0, 0, 0.1, 0, 0.1, 0.1, 0, 0], kar(R.kutuk, 0.8)); }
     // Dipte birikmiş taş kırığı ve toprak: düzensiz etek
     const e = (u, k) => 0.12 + 0.05 * Math.sin(u * 7 + 1) + 0.03 * Math.sin(u * 17); for (let i = 0; i < 26; i++) { const a = -0.05 + i * 0.06, b = a + 0.06, y = (u, q) => I(u, 0.002 + e(u) * 1.5 * q, yk(Math.max(0, u), 0) - 0.02 + (e(u) * (1 - i / 34)) * (1 - q) ** 1.4), Q = [1, 0.66, 0.33, 0]; for (let k = 0; k < 3; k++) iki(Bt, [y(a, Q[k]), y(b, Q[k]), y(b, Q[k + 1]), y(a, Q[k + 1])], [a, k * 0.06, b, k * 0.06, b, k * 0.06 + 0.06, a, k * 0.06 + 0.06], kar(R.duvar, 0.62 + 0.1 * Math.sin(i * 1.3 + k * 2))); } }
-  o.yap = () => { govde(); ortu(); cevre(); };
+  o.yap = () => { govde(); ortu(); cevre(); komsuYapi(S, hat, [[-0.2, -4.0], [6, -4.0], [6, -11], [-0.2, -11]], 8.5, { c: renk("#bfa096"), kat: [3.6, 6.2], cer: renk("#d8cfc4") }); komsuYapi(S, hat, [[3.0, -0.7], [9, -0.7], [9, -3.9], [3.0, -3.9]], 7.5, { c: renk("#a3a09b"), kat: [3.4], cer: renk("#8f9499") }); };
   return o;
 }

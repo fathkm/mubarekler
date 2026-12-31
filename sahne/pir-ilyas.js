@@ -1,5 +1,6 @@
 // YUKARI PÎRLER TÜRBESİ (Pîr İlyas), Amasya: çamlıktaki setin üstünde üç gözlü, sıvalı, kiremit çatılı türbe; kapı önünde ahşap sundurma.
 // Dayanak: OpenStreetMap sınırı ile Commons'taki altı fotoğraf (Dosseman, CC BY-SA 4.0). Güney, doğu ve batı cephelerinin fotoğrafı yoktur; içerideki pencerelere göre tamamlandı.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import * as THREE from "three";
 import { renk, B } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -73,5 +74,5 @@ export function pirIlyas(S) {
     kutK("piSilme", 0, HB + 0.95, -0.06, 2.9, 1.9, 0.082, renk("#c9c5bd")); kutK("piAhsap", 0, HB + 0.42, 0.02, 1.3, 0.7, 0.16, renk("#6d4a33")); { const h = 0.185, q = [w(-0.68, HB + 0.8, h), w(0.68, HB + 0.8, h), w(0.68, HB + 0.05, h), w(-0.68, HB + 0.05, h)]; Y("piKilim").dort(...q, [0, 0, 1, 0, 1, 1, 0, 1]); Y("piKilim").dort(w(-0.68, HB + 0.8, 0.06), w(0.68, HB + 0.8, 0.06), q[1], q[0], [0, 0, 1, 0, 1, 0.14, 0, 0.14], kar(B, 0.85)); }
     for (const [a, b] of [[0.75, 5.7], [0.88, 5.78], [-0.32, 6.2], [-0.2, 6.1]]) { kutK("piBoya", a, b, 0.02, 0.09, 0.24, 0.03, renk("#6b4630")); kutK("piBoya", a, b - 0.05, 0.05, 0.09, 0.1, 0.035, renk("#5a3826")); }
   }
-  return o;
+  return cevre30(S, o, "pir-ilyas");
 }

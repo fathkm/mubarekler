@@ -11,6 +11,7 @@ import { ayikla } from "./fatma-hanim-ortak.js";
 import { hsMalzeme, R, LV } from "./hasan-sezai-doku.js";
 import { cevre } from "./hasan-sezai-cevre.js";
 import { hsIc, hsCanli } from "./hasan-sezai-ic.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const PI = Math.PI;
 export const W = 3.63, D = 5.65, H = 5.33, F0 = 0.4, OD = { a: 2.9, b0: 0.7, b1: 4.95 };
@@ -92,5 +93,7 @@ for (const K2 of [[[x + 0.06, 5.22], [x - 0.02, 5.02], [x - 0.12, 4.5], [x - 0.1
     const DL = 24, m = cep ? 7 : 12, HK = 1.72, f = (t, v) => { const e = v * PI / 2; return V(RK * Math.cos(e) ** 0.94 * Math.cos(t), RK * Math.cos(e) ** 0.94 * Math.sin(t), h1 - 0.05 + HK * Math.sin(e)); };
     for (let i = 0; i < DL; i++) { const a = (i / DL) * 2 * PI, b = ((i + 1) / DL) * 2 * PI, c = i % 2 ? R.kursunA : R.kursunK, t = r(); ag(Y("hsKursun"), (x, j) => f(a + ((b - a) * x) / 3, (j / m) * 0.995), 3, m, (x, j) => kar(c, (0.93 + 0.08 * t) * (1 - 0.1 * Math.max(0, Math.sin(j * 1.3 + i * 2 + x))))); for (let j = 0; j < m; j++) cubuk(S, "hsKursun", f(a, j / m), f(a, Math.min(0.97, (j + 1) / m)), 0.013, kar(R.kursunK, 0.86), 4); } S.torna("hsKursun", K(0, Z), [[RK + 0.03, g + h1 - 0.06], [RK + 0.05, g + h1 - 0.02], [RK + 0.01, g + h1 + 0.03]], 60, kar(R.kursunK, 0.8)); S.torna("hsKursun", K(0, Z), [[0.2, g + h1 + HK - 0.07], [0.12, g + h1 + HK + 0.0], [0.03, g + h1 + HK + 0.08]], 14, R.kursunK); S.alem(K(0, Z), g + h1 + HK, 0.2);
   }
+  // Sağ arkadaki beyaz sıvalı, kemerli pencereli yapı ve önündeki büyük ağaç
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 608); { const p = K(10.4, 12.5), z = g; A2.blok("duz", p, U, z - 0.5, 6.4, 5.4, 6.2, "#e9e6df"); for (const [dz, l, w] of [[5.7, 7.2, 6.2], [5.95, 5.6, 4.6], [6.2, 3.8, 2.9]]) A2.blok("duz", p, U, z + dz, l, w, 0.26, "#a5583c"); for (const a of [8.8, 11.6]) { const q = K(a, 9.76); A2.blok("duz", q, U, z + 3.1, 0.95, 0.1, 1.5, "#2c3034"); for (const [k, h] of [[0.42, 4.6], [0.3, 4.75], [0.16, 4.86]]) A2.blok("duz", q, U, z + h, 2 * k, 0.1, 0.16, "#2c3034"); } agacKoy(S, [["cinar", K(14.6, 4.6), 0.85, "ihlamur"]]); } }; }
   return o;
 }

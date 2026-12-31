@@ -8,6 +8,7 @@ import { cubuk } from "./hudayi.js";
 import { duzM, tasDuvar, profil, ot } from "./uc-kumbetler-orgu.js";
 import { ikMalzeme, A, R, DP } from "./ic-karaaslan-doku.js";
 import { ikIc, ikCanli } from "./ic-karaaslan-ic.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), AZ = (270 * PI) / 180, DR = PI / 4;
 export const KP = { w: 0.45, y0: 0.0, y1: 1.77, z: -0.4 }, PN = { w: 0.245, y0: 3.98, y1: 4.81, s: 0.09, a0: 4.12, a1: 4.6 };
@@ -33,7 +34,11 @@ export function icKaraaslan(S) {
     { yol: [W(1.75, 1.0, 1.6), W(0.6, 2.1, 1.62)], bak: W(-0.1, -2.5, 0.9), ad: "Kapıya doğru", yazi: "İçeride taş duvarların arasına tuğla parçalar örülmüştür. Kapının iki yanında devşirme mermer söveler durur. Üstte, on altı kenarlı kasnağa oturan kubbe vardır." }
   ];
   o.insan = () => [[...P(-2.1, -5.4), g, P(0, -3.5), "dua", "amca", 1], [...P(4.4, -5.6), g, P(1, -2), "bagli", "ceketli", 1]];
-  o.yap = () => { for (let k = 0; k < 8; k++) yuz(k); kapi(); kulah(); cevre(); ikIc(S, o); }; return o;
+  o.yap = () => { for (let k = 0; k < 8; k++) yuz(k); kapi(); kulah(); cevre(); ikIc(S, o); }; // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Kümbetin iki yanındaki genç ağaçlar, toprak alanda dökük moloz rengi yaprak ve ot
+    for (const [x, y, H, R] of [[1.0, 8.6, 4.6, 1.5], [2.6, -8.4, 5.0, 1.6], [5.4, -7.4, 4.4, 1.4]]) A.fidan([x, y], { H, R, n: 2400, b: 0.105, K: YES.simsir }); A.dokuk([-9, -1], 4, 260); for (const [x, y] of [[-3.8, 3.8], [-3.6, -5.6], [-7, 6.2], [-9.8, -7.4]]) A.kilic([x, y], { H: 0.2, n: 18 });
+  });
 
   // Dikdörtgen boşluklu düz yüzey: ızgaraya bölünür, boşluktaki gözler atlanır
   function delikli(ad, M, u0, u1, h0, h1, bos, d, c, k = 4, ku = 0) { const U = [u0, u1], H = [h0, h1]; for (const [a, b, e, f] of bos) { U.push(a, b); H.push(e, f); } const ay = (L, p, q) => [...new Set(L)].filter((x) => x >= p && x <= q).sort((a, b) => a - b), X = ay(U, u0, u1), Z = ay(H, h0, h1); for (let i = 1; i < X.length; i++) for (let j = 1; j < Z.length; j++) { const a = X[i - 1], b = X[i], e = Z[j - 1], f = Z[j], mu = (a + b) / 2, mh = (e + f) / 2; if (b - a < 1e-4 || f - e < 1e-4 || bos.some((q) => mu > q[0] && mu < q[1] && mh > q[2] && mh < q[3])) continue; Y(ad).dort(M(a, e, d), M(b, e, d), M(b, f, d), M(a, f, d), [(a + ku) / k, e / k, (b + ku) / k, e / k, (b + ku) / k, f / k, (a + ku) / k, f / k], typeof c === "function" ? c(mu, mh) : c); } }

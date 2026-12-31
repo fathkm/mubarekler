@@ -11,6 +11,7 @@ import { egik, kiremit, mahya } from "./ahmed-gazi-becin-ortak.js";
 import { PI, kar, yayN, yayF, profil, aralikAc } from "./cimcime-ortak.js";
 import { zkMalzeme, R } from "./zincirkiran-doku.js";
 import { icKur, zkCanli } from "./zincirkiran-ic.js";
+import { sokakK } from "./cevre-k.js";
 
 const AZ = (172.6 * PI) / 180, A = 4.75, T8 = Math.tan(PI / 8), E = A * T8, HS = 6.05, HT = 6.55, KA = A + 0.3, HP = 14.1, CD = 0.85, AS = -1.75; // HS saçak, HT külahın başı, CD caddenin, AS alt bahçenin kotu
 const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], MEV = [[2.4, 9.2], [0.8, 26.7], [-25.1, 24.5], [-23.6, 7]], BURC = [[17.9, 36.5], [18, 27], [27.4, 27.1], [27.3, 36.6]], MED = [[18.1, -16.3], [28.6, -20.8], [39.8, 4.9], [29.3, 9.5]], NIG = [[7.1, -5.9], [19, -11.1], [21.9, -4.4], [10, 0.8]];
@@ -114,5 +115,7 @@ export function zincirkiran(S) {
     kutle(burc, 12.2, cep ? 0.75 : 0.5, R.sur, 1); kutle(med, 2.6, cep ? 0.8 : 0.45, R.sur); kutle(nig, 2.4, cep ? 0.8 : 0.45, R.sur);
   }
   o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return (a > -8 && a < 9.5 && b > -9 && b < 26) || Math.hypot(a, b) < 10; }); govde(); cevre(); komsu(); icKur(S, o, T, r); };
+  // Türbenin iki yanındaki yapraksız ağaçlar, kapı önündeki kurumuş fidanlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 705); const G = A2.goz(o, C); A2.kuruAgac(G(-6.4, 7), 9, { c: "#4c443e", dal: 6 }); A2.kuruAgac(G(8.4, 0.5), 8, { c: "#4c443e" }); for (const [a, h] of [[-2.6, 1.1], [-3.1, 0.9], [2.5, 1.2], [3.0, 1.0]]) A2.kuruAgac(P(a, B0 - 0.55), h, { c: "#6b5a3c", dal: 4, sap: 2, z: g }); }; }
   return o;
 }

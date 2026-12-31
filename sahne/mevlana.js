@@ -1,6 +1,7 @@
 // MEVLÂNÂ KÜLLİYESİ (Konya)
 // Dayanak: yayımlanmış zemin planı ve Wikimedia Commons fotoğrafları (serbest lisanslı), OpenStreetMap bina sınırları.
 // Yerel eksen: a doğu, b kuzey (yapı ekseni 1,5 derece dönük), metre. Yükseklikler fotoğraftan oranlanmıştır.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import * as THREE from "three";
 import { renk, B, uz, ccw, orta, dizi, kutuP, temel, feneri, cepheYap, sekil, ofset, cokgenP } from "./yapi.js";
 import { cubuk } from "./hudayi.js";
@@ -203,7 +204,7 @@ export function mevlana(S, odak) {
     { const p = [Q(54.8, -7.5), Q(51.5, 48), Q(4.3, 51.8), Q(-0.4, 51.7), Q(-0.4, 42.1)]; (S.duvarHat ||= []).push(p); for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i], l = uz(a, b), d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], m = orta([a, b]); S.kutu("moloz", m, d, g - 0.8, l, 0.5, 1.95, renk("#c8ad94")); S.kutu("mvMermer", m, d, g + 1.15, l, 0.62, 0.12, renk("#cfc9bd")); S.korkuluk([a, b], g + 1.27, 0.8, 0.2, renk("#23292a")); } }
     for (const q of [[-17.6, 14], [-10, -1.6], [1.6, 32]]) feneri(S, Q(...q)); feneri(S, P(54, 10)); feneri(S, P(54, 26)); S.lambaNok.push([...P(6.6, 9.75), g + 5]);
   }
-  return o;
+  return odak ? cevre30(S, o, S.t?.id) : o;
 }
 
 // Külliyenin yanı başındaki, kendi yapısı ayrı türbeler: kendi modeli korunur, Mevlânâ külliyesi arkada aslıyla durur

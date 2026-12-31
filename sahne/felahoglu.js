@@ -9,6 +9,7 @@ import { tasDuvar, profil, duzM, ag, ot } from "./uc-kumbetler-orgu.js";
 import { takim, sirala } from "./tahir-zuhre-orgu.js";
 import { feMalzeme, A, R } from "./felahoglu-doku.js";
 import { feIc, feCanli } from "./felahoglu-ic.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), TH = (-10 * PI) / 180;
 export const yarim = (w, h, y, x = 0, n = 28) => Array.from({ length: n + 1 }, (_, i) => { const t = PI * (1 - i / n); return [x + w * Math.cos(t), y + h * Math.sin(t)]; });
@@ -176,5 +177,7 @@ export function felahoglu(S) {
     for (const u of [-0.12, 0, 0.12]) yp(x + u, h, 0.055, b * 0.42, 0.095); for (const u of [-0.065, 0.065]) yp(x + u, h + b * 0.2, 0.055, b * 0.48, 0.085);
     for (const s of [-1, 1]) for (const [x0, y0, R0, ks] of [[0.135, 0.8, 0.052, 1], [0.052, 0.79, 0.036, -1]]) { let on = null; for (let i = 0; i <= 14; i++) { const t = i * 0.55 + (ks > 0 ? 0 : PI), q = R0 * (1 - i / 17), p = [x + s * (x0 + q * Math.cos(t)), h + b * y0 + q * Math.sin(t)], z = 0.15 + 0.03 * (i / 14); if (on) cubuk(S, "feGolge", M(on[0], on[1], on[2]), M(...p, z), 0.015 * (1 - i / 34), R.boya[2], 5); on = [...p, z]; } const a = [[0.02, 0.5], [0.05, 0.64], [x0, y0 + R0 / b]]; for (let i = 1; i < 3; i++) cubuk(S, "feGolge", M(x + s * a[i - 1][0], h + b * a[i - 1][1], 0.13), M(x + s * a[i][0], h + b * a[i][1], 0.155), 0.015, R.boya[1], 5); }
     kutu("feGolge", M, x, h + b * 0.93, 0.42, 0.03, 0, 0.15, R.boya[1]); kutu("feGolge", M, x, h + b * 0.93 + 0.03, 0.46, 0.035, 0, 0.18, R.boya[2]); }
+  // Yan bahçedeki sararmaya yüz tutmuş ağaç ve yere düşen yapraklar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 609); agacKoy(S, [["cinar", P(-7.4, 3.4), 0.42, "badem"]]); A2.yaprak(P, 150, (q) => [-4.6 + q() * 9.4, 7.4 + q() * 6], ["#b08a34", "#a08452"], { boy: 0.05 }); }; }
   return o;
 }

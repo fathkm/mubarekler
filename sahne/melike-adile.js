@@ -1,6 +1,7 @@
 // MELİKE ADİLE HATUN, ÇİFTE KÜMBET (Kayseri, 645/1247): kare kaide üstünde sekizgen kesme taş gövde, köşelerde oymalı sütunceler, güneybatıda taçkapı, basık piramit çatı.
 // Dayanak: Ozlmktv'nin Commons'taki beş fotoğrafı (Nisan 2026, CC BY-SA 4.0); ölçüler iki fotoğrafın kamerası geri çözülerek bulundu (yüz eni 4 m). Yön ve plan KÜRE Ansiklopedi ile yayımlanmış plandan.
 // Yüzler k: 0 kapı (güneybatı), sonra saat yönünde batı, kuzeybatı, kuzey, kuzeydoğu, doğu, güneydoğu (mihrap), güney.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import * as THREE from "three";
 import { renk, B } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -137,5 +138,5 @@ export function melikeAdile(S) {
     for (const [k, u, b] of [[3, 0.6, 0.1], [3, 1.1, 0.08], [3, 1.75, 0.3], [2, -1.2, 0.12], [7, 1.0, 0.22], [1, -0.8, 0.2], [1, 1.4, 0.16]]) { const M = YZ(k), p = M(u, 0, 0.12); for (let i = 0; i < 3; i++) ot(Y("Ot"), [p[0] + (r() - 0.5) * 0.2, p[1] + (r() - 0.5) * 0.2, g], b, r, K, 5); }
     for (const [k, u, d, q] of [[2, 3.2, 1.0, 0.2], [2, 0.9, 0.62, 0.13], [2, 0.55, 0.75, 0.1], [2, -4.6, 0.7, 0.2], [2, -4.2, 0.2, 0.11]]) { const p = KZ(k)(u, 0, d), G = new THREE.IcosahedronGeometry(1, 1), V = G.attributes.position; for (let i = 0; i < V.count; i++) { const z = 0.86 + 0.2 * Math.sin(V.getX(i) * 3.1 + V.getY(i) * 4.3 + V.getZ(i) * 2.7 + u); V.setXYZ(i, V.getX(i) * z, V.getY(i) * z, V.getZ(i) * z); } G.computeVertexNormals(); Y("Kaide").geo(G, new THREE.Matrix4().compose(new THREE.Vector3(p[0], S.h(p[0], p[1]) + q * 0.5, -p[1]), new THREE.Quaternion().setFromEuler(new THREE.Euler(r(), r() * 6, r() * 0.5)), new THREE.Vector3(q, q * 1.1, q * 0.8)), renk("#aaa39a"), 0.3); }
   }
-  return o;
+  return cevre30(S, o, "melike-adile-hatun");
 }

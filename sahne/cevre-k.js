@@ -14,6 +14,8 @@ export function sokakK(S, tohum = 5) {
   const cep = !!S.cep, r = rasgele(tohum), yer = (p, z) => z ?? S.h(p[0], p[1]), blok = (ad, p, u, y, L, W, H, c) => S.kutu(ad, p, u, y, L, W, H, K(c), 0.85);
   const A = {
     r, yer, blok, git,
+    // Açılış bakışına göre nokta: s sağa, t bakana doğru (metre)
+    goz: (o, m = o.merkez) => { const [a, b] = o.bakis.u, l = Math.hypot(a, b); return (s, t) => [m[0] + (-b * s + a * t) / l, m[1] + (a * s + b * t) / l]; },
     // Dökme demir ya da beton baba; "serit": siyah sarı bantlı, "top": yere oturan yarım küre
     baba(p, { H = 0.8, R = 0.06, c = "#22272a", tip = "duz", c2 = "#e0b21c", z } = {}) {
       const y = yer(p, z), n = cep ? 7 : 12, q = K(c); if (tip === "top") { S.torna("duz", p, [[R, y - 0.05], [R * 1.02, y + R * 0.35], [R * 0.86, y + R * 0.75], [R * 0.5, y + R * 1.02], [0.004, y + R * 1.12]], n, q); return; }

@@ -3,6 +3,7 @@
 // Yön bilinmiyor: fotoğraftaki eğim haritadaki yamaca uydurularak seçildi. Haritadaki nokta yaklaşıktır.
 // Tahminler: arkadaki iki duvar. İçeride kar altında yığın görünüyor, kabir ayırt edilmiyor; bu yüzden kabir çizilmedi, yalnız dağınık taşlar kondu. Kar çizilmedi.
 // Yerel eksen: ön duvarın sol dış köşesi; u bakanın sağı, d bakana doğru.
+import { ayikla } from "./fatma-hanim-ortak.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { bosalt, eksen, sahneO, takimla, cimen } from "./sahabe-ortak.js";
@@ -16,7 +17,7 @@ const AZ = 110, L = 5.0, K = 0.42, GA = 3.53, GB = 4.57, EG = 0.06;
 export function hardalTulce(S) {
   const a0 = (AZ * PI) / 180, t = [-Math.cos(a0), Math.sin(a0)], n = [Math.sin(a0), Math.cos(a0)], X = eksen(S, [(-t[0] + n[0]) * (L / 2), (-t[1] + n[1]) * (L / 2)], AZ, [7, 7], 0.1), { P: PP, ab, W: I, g, hat } = X, cep = !!S.cep, yk = (a) => EG * Math.max(-3, Math.min(9, a)) - 0.1;
   const o = sahneO(S, X, {
-    yari: 17, tepe: 2.0, vakit: "ogle", icMalzeme: () => htbMalzeme(S.cep), icKat: g, merkez: PP(L / 2, -L / 2), hedefKay: [0, 0], bakisAyar: { u: 0.42, e: 0.12, d: 9.2, dik: { s: 0.4, e: 0.15, d: 12 } }, alttan: 1, yayDar: [-4, 3], yama: { m: PP(2.5, 0), y: 24 },
+    yari: 17, tepe: 2.0, vakit: "ogle", icMalzeme: () => htbMalzeme(S.cep), icKat: g, merkez: PP(L / 2, -L / 2), hedefKay: [0, 0], bakisAyar: { u: 0.42, e: 0.09, d: 11, dik: { s: 0.4, e: 0.15, d: 12 } }, alttan: 1, yayDar: [-4, 3], yama: { m: PP(2.5, 0), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -3 - a, a - 13), Math.max(0, -7 - b, b - 16)), z = g + yk(a) - 0.05; return z + (h - z) * yum(0, 14, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.1 && a < L + 0.1 && b > -L - 0.1 && b < 0.1) return false; return Math.hypot(a - 2.5, b + 2) < 12 ? true : undefined; }, dolu: [X.Q(0, L, -K, 0), X.Q(0, K, -L, 0), X.Q(L - K, L, -L, 0), X.Q(0, L, -L, K - L)], sil: (q) => { const [a, b] = ab(...q.m); return a > -4 && a < 9 && b > -8 && b < 7; }, alan: [], agac: [], yuru: [...PP(1, 4), ...PP(5, 4)]
   });
@@ -39,6 +40,6 @@ export function hardalTulce(S) {
     // Sağ arkada yapraksız çalı
     for (const [u, d, m, H] of [[8.6, -4.6, 26, 1.5], [10.2, -6.2, 20, 1.1]]) for (let i = 0; i < m; i++) { const f = r() * 6.283, e = 0.3 + r() * 1.3, z = kot(u), q = [u + Math.cos(f) * e * 0.4, d + Math.sin(f) * e * 0.4, z + H * (0.3 + r() * 0.3)], p = [u + Math.cos(f) * e, d + Math.sin(f) * e, z + H * (0.5 + r() * 0.5)]; cub(S, "htbYaprak", I, [u, d, z - 0.1], q, 0.018, R.dal, 5); cub(S, "htbYaprak", I, q, p, 0.01, R.dal, 4); for (let j = 0; j < 4; j++) cub(S, "htbYaprak", I, q.map((v, k) => v + (p[k] - v) * (j / 4)), [p[0] + (r() - 0.5) * 0.6, p[1] + (r() - 0.5) * 0.6, p[2] + (r() - 0.3) * 0.4], 0.005, R.dal, 3); } }
   // Fotoğrafta çevre çıplak: yakındaki ağaçlar kaldırılır
-  bosalt(S, o, [[-60, 60, -75, 40]]); o.yap = () => { yapi(); cevre(); };
+  bosalt(S, o, [[-60, 60, -75, 40]]); ayikla(S, o, (x, y) => Math.hypot(x, y) > 400); o.yap = () => { yapi(); cevre(); };
   return o;
 }

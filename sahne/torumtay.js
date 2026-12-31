@@ -1,6 +1,7 @@
 // TORUMTAY TÜRBESİ (Amasya, 1278): Gök Medrese Camii'nin karşısında, iki köşesi kule gibi yuvarlanan yüksek güney duvarlı kesme taş türbe.
 // Dayanak: OpenStreetMap yapı sınırı (13,4 x 16,1 m), Dosseman'ın Commons fotoğrafları (CC BY-SA 4.0), Amasya İl Kültür Müdürlüğü'nün tanıtımı. Yükseklikler fotoğraf oranından çözüldü.
 // Yerel eksen haritadakiyle aynıdır: x doğu, y kuzey. s = +1 doğu, -1 batı.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { renk, uz } from "./yapi.js";
 import { rasgele } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
@@ -186,5 +187,5 @@ export function torumtay(S) {
     const kork = [[y0 - 0.1, 0.62], [3.15, FL + 0.82], [6.45, FL + 0.82]], Xk = X1 + 0.13; for (let i = 0; i < 2; i++) { const [a, ha] = kork[i], [b, hb] = kork[i + 1], L = b - a, m = Math.max(1, Math.round(L / 1.1)); for (let k = 0; k < m; k++) { const p = a + (L * k) / m, q = a + (L * (k + 1)) / m - 0.006, f = (y) => ha + ((hb - ha) * (y - a)) / L, c = ts(), alt = () => (i ? FL - 0.26 : -0.4); for (const e of [-0.13, 0.13]) Yb("toTas").dort(w(Xk + e, p, alt(p)), w(Xk + e, q, alt(q)), w(Xk + e, q, f(q)), w(Xk + e, p, f(p)), [0, 0, 0.27, 0, 0.27, 0.3, 0, 0.3], c); const T = (y, x, h) => w(Xk + x, y, f(y) + h), c2 = TAS[(k + i) % 7]; for (const [x0, h0, x1, h1] of [[-0.2, 0, -0.2, 0.12], [-0.2, 0.12, -0.08, 0.2], [-0.08, 0.2, 0.08, 0.2], [0.08, 0.2, 0.2, 0.12], [0.2, 0.12, 0.2, 0], [0.2, 0, -0.2, 0]]) Yb("toTas").dort(T(p, x0, h0), T(q, x0, h0), T(q, x1, h1), T(p, x1, h1), [0, 0, 0.27, 0, 0.27, 0.05, 0, 0.05], c2); } }
     for (const [y, h] of [[y0 - 0.1, 0.62], [6.45, FL + 0.82]]) S.kutu("toTas", [Xk, y], u, G - 0.4, 0.36, 0.26, h + 0.6, TAS[0]); S.kutu("toTas", [(X0 + X1) / 2 + 0.05, 6.4], u, G - 0.4, 1.5, 0.26, FL + 1.2, TAS[4]);
   }
-  return o;
+  return cevre30(S, o, "seyfeddin-torumtay");
 }

@@ -4,6 +4,7 @@
 import { ccw } from "./yapi.js";
 import { akMalzeme } from "./akcakoca-doku.js";
 import { P2, UV, kar, kasa, cubuk, ag, cokgen, renk, B } from "./barok-ortak.js";
+import { sokakK, agacKoy, caliKoy } from "./cevre-k.js";
 
 const C = [-9.5, -2], t0 = (14 * Math.PI) / 180, e = [Math.cos(t0), Math.sin(t0)], f = [-e[1], e[0]], YUM = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 const BYZ = renk("#f0f0ec"), GRI = renk("#c9cac6"), RP = 7.7, ACI = Array.from({ length: 6 }, (_, k) => 0.27 + ((k + 0.5) * (Math.PI - 0.54)) / 6), DIK = [7.6, -0.7], BYR = [1.9, -10], CES = [-9.5, 10.6], YOL = { a0: -21.7, a1: -5.5, b0: -2, b1: 4.3 }, MERD = 1.75;
@@ -16,7 +17,7 @@ export function akcakoca(S) {
   const o = {
     P, ab, Q, Z, T: P, merkez: P(-5.5, 0), yari: 9, on: [-e[0], -e[1]], tepe: 11, vakit: "ogle", insanOto: 0, get icKat() { return kat; }, set icKat(k) { kat = k; },
     bakis: { u: [-0.42 * e[0] - 0.91 * f[0], -0.42 * e[1] - 0.91 * f[1]], e: 0.23, d: 40 }, yuru: [...P(-29, 0.8), ...P(-19, 0.8)],
-    dolu: [ccw(cokgen(4, 0.8).map(([x, y]) => P(DIK[0] + x, DIK[1] + y)))], engeller: [], icMalzeme: () => akMalzeme(S.cep), alan: [["cim", daire(-5, 0, 19)]],
+    dolu: [ccw(cokgen(4, 0.8).map(([x, y]) => P(DIK[0] + x, DIK[1] + y)))], engeller: [], icMalzeme: () => akMalzeme(S.cep), alan: [["cim", daire(-5, 0, 19)], ["kaldirimZ", daire(0, 0, 8.4)]],
     agac: [["cinar", -6.2, 9.4, 0.62], ["cinar", -14.6, 13.6, 0.72], ["cinar", 3.4, 12.6, 0.55], ["cam", -23, 16.5, 1.0], ["cinar", -28.5, 15, 0.95], ["cinar", -35, 9.5, 0.9], ["cinar", -19.5, 20.5, 0.9], ["servi", 9.5, 23, 1.35], ["cam", 26, -13, 0.85], ["cinar", 20.5, 14.5, 0.62], ["cinar", 25, 5, 0.6], ["cinar", 13, 21, 0.7], ["cinar", -2.5, 23, 0.85]].map(([t, a, b, k]) => [t, ...P(a, b), k]),
     sil: (b) => { const [a, y] = ab(...b.m); return Math.hypot(a + 4, y) < 24; },
     yer(x, y, h) { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a + 7) - 15), b), k = YUM((d - 12) / 16), H = Z + zem(a, b); if (Math.hypot(a, b) < RP - 0.25 || (a > YOL.a0 + 0.2 && a < 0 && b > YOL.b0 + 0.15 && b < YOL.b1 - 0.15)) return Math.min(H, Z) - 0.25; return H + (h - H) * k; },
@@ -39,7 +40,10 @@ export function akcakoca(S) {
     { yol: [Q(12, -12, 0), Q(12, 3, 0), Q(6, 14, 0)].map((p) => [p[0], p[1], S.h(p[0], p[1]) + 1.7]), bak: Q(-60, 260, 2), ad: "Karadeniz yönü", yazi: "Baba Tepesi yaklaşık 217 metre yüksekliktedir. Kuzeydeki bu ağaçların ardında ormanlık tepeler ve Karadeniz uzanır. Deniz yerden seçilmez, tepenin havadan çekilen fotoğrafında görünür." }
   ];
   o.insan = () => [[...P(-2.05, -2.0), Z, P(0, 0), "dua", "amca"], [...P(-2.05, 2.0), Z, P(0, 0), "dua", "genc"], [...P(-13, 2.8), Z, P(0, 0), "bagli", "hanim", 1], [...P(-16.5, -0.6), Z, P(0, 0), "bagli", "ceketli", 1]];
-  o.yap = () => { suz(); otag(); kabir(); doseme(); yol(); dikilitas(); direkler(); cesme(); cevre(); deniz(); }; return o;
+  o.yap = () => { suz(); otag(); kabir(); doseme(); yol(); dikilitas(); direkler(); cesme(); cevre(); deniz(); }; 
+  // Otağın çevresindeki koyu çalılar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 701); const G = A2.goz(o, P(0, 0)); caliKoy(S, [[G(11, -3), 1.8], [G(13.5, -4), 1.9], [G(-12, -5), 1.6], [G(9.8, -6), 1.5]]); for (const [s, t] of [[-10.5, 5], [-8.6, 6.5], [10.4, 5.5], [13.6, 4]]) { const p = G(s, t), z = S.h(...p); A2.kiris([...p, z - 0.1], [...p, z + 5.4], 0.07, "#eef0ef"); } agacKoy(S, [["cinar", G(-14, -7), 0.6, "gurgen"]]); }; }
+  return o;
 
   function suz() {
     const yakin = (x, y, d) => { const [a, b] = ab(x, y); return Math.hypot(a + 5, b) < d; }; if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => !yakin(x, y, 32));

@@ -9,6 +9,7 @@ import { yuz, yum, sekilN, dortN } from "./bursa-ortak.js";
 import { tasDuvar, ag, ot } from "./uc-kumbetler-orgu.js";
 import { cali } from "./bursevi-hayrani-doku.js";
 import { gkMalzeme, R, kar, PI2, T_ } from "./gelibolu-kardesler-doku.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const PI = Math.PI;
 export const AV = { a: 2.3, b0: -2.46, b1: 1.9, k: 0.42, H: 0.86 }, KP = { a: -0.36, w: 1.05 }, KB = { L: 3.16, W: 1.38, b: 0.28 }, LV = [-1.72, 2.62]; // Ahmed Bîcan: çevre duvarı, demir kapı, kabir kaidesi
@@ -155,7 +156,10 @@ export function geliboluKardesler(S, odak) {
     const c = PM(...MNR), y = (h) => gM + h, u4 = uM; S.kutu("gkTas", c, u4, y(-0.4), 2.4, 2.4, 4.6, R.tas[0]); S.kademe("gkSilme", c, [[1.5, y(4.2)], [1.02, y(5.2)]], 16, R.tas[2]); const TD = (q, h0, h1) => { const P = Math.max(1, Math.round((h1 - h0) / (cep ? 0.6 : 0.36))); for (let j = 0; j < P; j++) { const a = h0 + ((h1 - h0) * j) / P, b = h0 + ((h1 - h0) * (j + 1)) / P; S.torna("gkTas", c, [[q - 0.012, y(a)], [q, y(a + 0.015)], [q, y(b)]], 24, kar(sec(R.tas), 0.85 + r() * 0.2), 2); } }; TD(0.98, 5.2, 11.4); S.kademe("gkSilme", c, [[1.0, y(11.4)], [1.12, y(11.6)], [1.16, y(11.85)], [1.32, y(12.0)], [1.36, y(12.25)], [1.52, y(12.4)], [1.52, y(12.55)], [1.46, y(12.6)], [1.46, y(13.45)], [1.52, y(13.5)], [1.52, y(13.6)], [1.36, y(13.6)], [1.36, y(12.6)]], 24, R.tas[2]); TD(0.8, 12.6, 15.5); S.kademe("gkSilme", c, [[0.84, y(15.5)], [0.96, y(15.62)], [0.96, y(15.8)]], 24, R.tas[2]); S.torna("gkMermer", c, [[1.0, y(15.8)], [0.04, y(19.2)]], 24, renk("#87898b")); S.torna("gkBoya", c, [[0.06, y(19.1)], [0.11, y(19.35)], [0.03, y(19.55)], [0.07, y(19.7)], [0.01, y(20.2)]], 10, renk("#b8974e"));
     for (const f of [0.7, 2.3, 3.9, 5.4]) { const d = [Math.cos(f), Math.sin(f)]; for (let k = 0; k < 4; k++) cubuk(S, "gkBoya", [c[0] + d[0] * (1.46 + k * 0.08), c[1] + d[1] * (1.46 + k * 0.08), y(13.9)], [c[0] + d[0] * (1.54 + k * 0.08), c[1] + d[1] * (1.54 + k * 0.08), y(13.9)], 0.05 + k * 0.04, renk("#bdbdb6"), 10); }
   }
-  if (odak) Object.assign(o, odak(o)); return o;
+  if (odak) Object.assign(o, odak(o)); 
+  // Kabrin arkasındaki sık koyu ağaçlar; sarmaşık altındaki döşemeye düşen yapraklar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 603); agacKoy(S, [["cinar", PA(0.5, -9), 1.05, "ihlamur"], ["cinar", PA(-5.5, -7.5), 0.95, "ihlamur"]]); A2.yaprak(PM, 220, (q) => [3 + q() * 12, 6.6 + q() * 5], ["#7d7a3c", "#a08a48", "#6a6a34"], { boy: 0.06 }); }; }
+  return o;
 }
 
 /* Aynı sahne, iki odak */

@@ -18,6 +18,7 @@ import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN, sivri } from "./bulut-k-almasik.js";
 import { molozTakim, kemerP } from "./bulut-k-moloz.js";
 import { canliK, icTakim, seccadeT } from "./bulut-k-ic.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 92, O = [0, 0], A = 2.8, B = 2.5, HC = 4.24, HU = 5.12, FI = 0.18, IY = 1.94, DW = A - IY; // yön, yarı kenar, üst kademe, saçak altları, iç döşeme, iç yarı kenar, duvar kalınlığı
 const KU = [[0.23, 0.77, 0], [0.77, 0.96, 1], [0.96, 1.21, 0], [1.21, 1.43, 1], [1.43, 1.76, 0], [1.76, 1.93, 1], [1.93, 2.29, 0], [2.29, 2.49, 1], [2.49, 2.8, 0], [2.8, 2.99, 1], [2.99, 3.31, 0], [3.31, 3.51, 1], [3.51, 3.78, 0], [3.78, 3.98, 1], [3.98, 4.24, 0]]; // fotoğraftan ölçülen taş (0) ve tuğla (1) kuşakları
@@ -95,5 +96,7 @@ export function sehzadeOsmanCelebi(S) {
       const bx0 = x1 - 0.06; ag(F, (i, j) => { const f = -(i / 14) * 2 * PI, t = j / 8, q = [0.05, 0.052, 0.05, 0.062, 0.085, 0.092, 0.08, 0.05, 0.002][j], h = 0.5 + [0, 0.06, 0.12, 0.15, 0.2, 0.27, 0.33, 0.37, 0.385][j]; void t; return I2(bx0 + Math.cos(f) * q * 0.55, h, d0 + Math.sin(f) * q); }, 14, 8, () => kar(R.yesil, 0.85), (i, j) => [i / 14, j / 8]); }
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return u > -5 && u < 9 && Math.abs(d) < 6.2; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); kabuk(); kosk(); zemin(); ic(); };
+  // Avludaki koyu çamlar ve yere düşen iğne yapraklar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 714); const G = A2.goz(o); agacKoy(S, [["cam", G(9.5, -5), 1.0, "karacam"], ["cam", G(12, 1), 1.05, "karacam"]]); A2.yaprak((a, b) => G(a, b), 200, (q) => [3.8 + q() * 8, -5 + q() * 9], ["#7a6040", "#8a7048"], { boy: 0.045 }); }; }
   return o;
 }

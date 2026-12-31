@@ -1,5 +1,6 @@
 // Türbe çevreleri: fotoğraflarda görülen ağaç, zemin, bank, tel, dökülmüş yaprak ve komşu yapı renkleri. Her kayıt bir türbedir.
 // Yerler açılış kamerasına göredir: l ekranın sağına, d kameraya doğru (metre, bakılan noktadan). Yazı, marka ve insan çizilmez.
+import { cubuk } from "./hudayi.js";
 import { agacEkle } from "./bulut-a-ortak.js";
 import { cevreEkle, kadraj, komsuRenk, yama, yesillik, dokuntu, ciplakAgac, kablo, lambaDirek } from "./bulut-d-cevre.js";
 
@@ -15,6 +16,11 @@ const dag = (k, l, d, R) => (r) => { const f = r() * PI2, q = Math.sqrt(r()) * R
 
 // Devâtî hazîresinin sınırı
 const HZ = [[-4.4, -9.4], [-2.6, -15.4], [11, -28], [23.4, -15.6], [31, -21], [34, -33], [22, -37], [4, -38], [-12, -27.5]], hazire = ([x, y]) => { let c = false; for (let i = 0, j = HZ.length - 1; i < HZ.length; j = i++) if (HZ[i][1] > y !== HZ[j][1] > y && x < ((HZ[j][0] - HZ[i][0]) * (y - HZ[i][1])) / (HZ[j][1] - HZ[i][1]) + HZ[i][0]) c = !c; return c; };
+
+// Kamera önündeki açıklığın kaplaması
+const zem = (S, k, a, b, c, d, ad, renk) => yama(S, ad, [k.V(a, c), k.V(b, c), k.V(b, d), k.V(a, d)], (x, y) => S.h(x, y) + 0.03, renk);
+// Kafes direğin bir köşesi ve o yüzün çaprazları
+const kafes = (S, c, z, H, a, b, K) => { const at = (u, v, h) => { const w = 0.42 - 0.26 * (h / H); return [c[0] + u * w, c[1] + v * w, z + h]; }, q = 0.022; cubuk(S, "duz", at(a, b, 0), at(a, b, H), 0.035, K, 5); const [u, v] = [-b, a], N = S.cep ? 7 : 13; for (let i = 0; i < N; i++) { const h0 = (i * H) / N, h1 = ((i + 1) * H) / N; cubuk(S, "duz", i & 1 ? at(a, b, h0) : at(u, v, h0), i & 1 ? at(u, v, h1) : at(a, b, h1), q, K, 4); } };
 
 /* kayıt: { ton: {malzeme: [r,g,b]}, renk(l, d, b) -> renk, agac: [[tür, l, d, boy]], ciz(S, k, r, o) } */
 const T = {
@@ -45,6 +51,25 @@ const T = {
   "mustafa-halveti": { ton: { hvParke: [0.74, 0.75, 0.78] }, ciz(S, k, r) { dokuntu(S, 260, dag(k, 0, 3, 5), (x, y) => S.h(x, y) + 0.03, KURU, r, 0.04); for (const [l, h] of [[-3.8, 1.2], [-1.2, 1.2], [1.6, 1.2]]) yesillik(S, k.V(l, -1.0), k.h(l, -1) + 0.5, { R: 0.55, H: h, n: 420, K: KOYU, boy: 0.055 }, r); } },
   "devati-mustafa-efendi": { ton: { dvYer: [0.25, 0.33, 0.25], dvDuz: [0.5, 0.5, 0.5], dvOy: [0.5, 0.5, 0.49] }, ciz(S, k, r) { const N = S.cep ? 60 : 150; for (let i = 0; i < N; i++) { const p = [-7 + r() * 36, -35 + r() * 14]; if (hazire(p)) yesillik(S, p, S.h(...p) + 0.02, { R: 0.25 + r() * 0.4, H: 0.05 + r() * 0.05, n: 46, K: YES, boy: 0.03 }, r); } for (let i = 0; i < 16; i++) { const p = [-7 + r() * 36, -34 + r() * 12]; if (hazire(p)) yesillik(S, p, S.h(...p), { R: 0.35, H: 0.5, n: 130, K: YES }, r); } } },
   "neccar-mehmed-efendi": { ton: { neKabuk: [0.62, 0.6, 0.6] }, ciz() {} },
+  // ---- Öteki iller ----
+  "sinan-pasa": { ciz(S, k) { zem(S, k, -9.5, 13, 4.1, 13, "dcPlak", "#8f8e90"); for (const l of [2.3, 4.2]) bankK(S, k.V(l, 4.7), k.h(l, 4.7) + 0.04, k.n, 1.75); } },
+  "hasan-pasa": { ciz(S, k, r) { zem(S, k, -10, 10, 4.9, 12.5, "dcPlak", "#9d9292"); for (const l of [-3.4, -1.75, -0.1]) bankK(S, k.V(l, 4.5), k.h(l, 4.5) + 0.04, k.n, 1.5); for (const [l, d] of [[-4.6, 6.6], [-5.4, 6.2], [-5.0, 7.2]]) yesillik(S, k.V(l, d), k.h(l, d), { R: 0.5, H: 0.9, n: 360, K: KOYU }, r); } },
+  "hurrem-pasa": { ciz(S, k) { zem(S, k, -10, 1.5, 5.6, 12.5, "dcPlak", "#8d9298"); bankK(S, k.V(3.3, 6.2), k.h(3.3, 6.2), k.n, 1.5); } },
+  "halifet-gazi": { ton: { auParke: [0.66, 0.67, 0.7] }, agac: [["cinar", -6.6, -4.5, 0.7], ["cinar", 7.0, -7, 0.75], ["servi", 9.5, -9, 0.7]], ciz(S, k, r) { for (const [l, d, R, H] of [[-5.2, -1.8, 1.0, 1.9], [5.6, -4.2, 1.1, 2.1], [-6.6, -2.6, 1.0, 1.7]]) yesillik(S, k.V(l, d), k.h(l, d), { R, H, n: 700, K: YES }, r); } },
+  "sadgeldi-pasa": { agac: [["cinar", -7.0, 3.2, 0.62]], ciz(S, k, r) { for (const [l, d, R, H] of [[2.6, 5.0, 0.7, 0.7], [3.6, 5.6, 0.8, 0.8], [4.6, 5.0, 0.7, 0.9]]) yesillik(S, k.V(l, d), k.h(l, d), { R, H, n: 420, K: YES, boy: 0.05 }, r); } },
+  "kadilar": { renk: (l, d) => d < 0 && l < 4 && "#b08a78", agac: [["karacam", 5.6, -7.5, 1.35]], ciz(S, k) { yolKap(S, k.m, 45, "#a09d98"); } },
+  "melike-adile-hatun": { ciz(S, k, r) { zem(S, k, 3.4, 11.5, 6.4, 11.4, "dcParke", "#7f776f"); for (const [l, d] of [[-4.4, 6.6], [3.2, 5.6], [6.4, 5.2]]) yesillik(S, k.V(l, d), k.h(l, d), { R: 0.4, H: 0.22, n: 150, K: YES }, r); } },
+  "zaganos-pasa": { agac: [["servi", 9.8, -1.5, 1.7]], ciz(S, k, r) { for (const [l, d] of [[-1.25, 3.7], [1.25, 3.7]]) { const q = k.V(l, d), z = k.h(l, d); S.torna("duz", q, [[0.17, z], [0.17, z + 0.06], [0.07, z + 0.14], [0.08, z + 0.24], [0.2, z + 0.36], [0.27, z + 0.56], [0.3, z + 0.6], [0.24, z + 0.6], [0.02, z + 0.55]], S.cep ? 10 : 18, [0.62, 0.6, 0.56]); yesillik(S, q, z + 0.56, { R: 0.24, H: 0.24, n: 110, K: YES, boy: 0.035 }, r); } yesillik(S, k.V(-1.9, 3.9), k.h(-1.9, 3.9), { R: 0.42, H: 1.5, n: 330, K: ["#5b7a3c", "#7a4a3a", "#8a3b45", "#4c6a2e"], boy: 0.04 }, r); } },
+  "pir-ilyas": { ton: { piKaro: [0.6, 0.61, 0.64], piParke: [0.6, 0.61, 0.64] }, agac: [["zeytin", 9.6, 0.6, 1.1]], ciz() {} },
+  "seyfeddin-torumtay": { ton: { toDoseme: [0.72, 0.73, 0.76] }, sabitAgac: [["karacam", -4.4, -12.2, 0.42], ["ladin", 4.6, -12.0, 0.6]], ciz() {} },
+  "doner-kumbet": { ton: { dkYol: [0.72, 0.72, 0.74] }, agac: [["cinar", 9.6, -6.5, 1.25], ["cinar", -9.5, -8, 1.2], ["cinar", 12.5, -9, 1.1]], ciz() {} },
+  "ali-cafer": { agac: [["cinar", -10.8, 5.2, 1.9], ["cinar", 10.5, 4.0, 2.0]], ciz(S, k, r) { dokuntu(S, 120, dag(k, 4, 9, 6), (x, y) => S.h(x, y) + 0.04, YES, r, 0.045); } },
+  "sah-kutlug-hatun-kumbeti": { agac: [["cinar", -8.8, 3.2, 1.35], ["cinar", 9.6, -1.5, 1.2]], ciz(S, k, r) { zem(S, k, -13, 13, 8.6, 15, "dcParke", "#8c8b8a"); dokuntu(S, 260, dag(k, -8, 5, 4), (x, y) => S.h(x, y) + 0.05, ["#7a3b2a", "#94502f", "#6a3a28"], r, 0.05); } },
+  "hamza-bey": { renk: (l) => l > 8 && "#e4e6ea", agac: [["karacam", 4.6, 7.4, 1.75], ["cinar", -10.8, 3.5, 1.5]], ciz(S, k, r) { ciplakAgac(S, k.V(-7.4, 6.2), k.h(-7.4, 6.2), 8.5, r, { c: "#3a322b", q: 0.17 }); dokuntu(S, 1500, dag(k, -1, 9, 8), (x, y) => S.h(x, y) + 0.13, [...SARI, ...KURU], r, 0.06); } },
+  "ismail-fakirullah": { ciz(S, k, r) { const N = S.cep ? 70 : 190; for (let i = 0; i < N; i++) { const l = -13 + r() * 26, d = 6.5 + r() * 12; yesillik(S, k.V(l, d), k.h(l, d), { R: 0.35 + r() * 0.5, H: 0.14 + r() * 0.16, n: 60, K: YES }, r); } for (const [l, d, H] of [[-10.6, 4.6, 6.5], [7.8, 6.4, 6], [-8.2, 5.2, 5]]) ciplakAgac(S, k.V(l, d), k.h(l, d), H, r, { c: "#40352e", q: 0.13 }); { const c = k.V(-9.0, 2.6), z = k.h(-9, 2.6), H = 15, K = [0.62, 0.64, 0.66]; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) kafes(S, c, z, H, a, b, K); } lambaDirek(S, k.V(-13.4, 3), k.h(-13.4, 3), 9, k.sag, { kol: 1.6, q: 0.07 }); lambaDirek(S, k.V(12.6, 4), k.h(12.6, 4), 9, k.sag.map((v) => -v), { kol: 1.6, q: 0.07 }); } },
+  "sultan-memduh": { ton: { tlParke: [0.78, 0.76, 0.76] }, agac: [["cinar", 7.6, -3.5, 1.0], ["cinar", -11.5, -8, 1.3], ["cinar", -8.6, 1.4, 1.1]], ciz() {} },
+  "molla-fenari": { ton: { mfYer: [0.62, 0.62, 0.6] }, agac: [["cinar", -5.2, -1.6, 0.7]], ciz(S, k, r) { for (const [l, d, R, H] of [[-2.4, 1.6, 0.6, 1.0], [-3.2, 0.6, 0.6, 1.2]]) yesillik(S, k.V(l, d), k.h(l, d), { R, H, n: 420, K: KOYU }, r); } },
+  "molla-arab": { ton: { maParke: [0.66, 0.66, 0.68] }, agac: [["servi", -5.4, -1.6, 0.35]], ciz(S, k, r) { dokuntu(S, 220, dag(k, 0, 2.4, 2.6), (x, y) => S.h(x, y) + 0.03, KURU, r, 0.03); } },
 };
 /** Modelin sonunda çağrılır: return cevre30(S, o, "kimlik") */
 export function cevre30(S, o, id) {
@@ -52,5 +77,5 @@ export function cevre30(S, o, id) {
   let k; const K = () => (k ||= kadraj(S, o));
   if (t.renk) komsuRenk(S, (b) => { const [l, d] = K().ld(...b.m); return Math.hypot(l, d) < 90 && t.renk(l, d, b); });
   if (t.ton) { const im = o.icMalzeme; o.icMalzeme = () => { const m = im?.() || {}; for (const ad in t.ton) if (m[ad] && !m[ad].userData.cevre30) { const c = t.ton[ad]; m[ad].userData.cevre30 = 1; m[ad].color.r *= c[0]; m[ad].color.g *= c[1]; m[ad].color.b *= c[2]; } else if (!m[ad]) console.warn("cevre30: malzeme yok " + ad); return m; }; }
-  return cevreEkle(S, o, (r) => { if (t.agac) agacEkle(S, t.agac.map(([tur, l, d, s]) => [/servi/.test(tur) ? "servi" : /cam|ladin/.test(tur) ? "cam" : "cinar", ...K().V(l, d), s, tur])); t.ciz(S, K(), r, o); });
+  return cevreEkle(S, o, (r) => { if (t.agac) agacEkle(S, t.agac.map(([tur, l, d, s]) => [/servi|mazi/.test(tur) ? "servi" : /cam|ladin/.test(tur) ? "cam" : "cinar", ...K().V(l, d), s, tur])); if (t.sabitAgac) agacEkle(S, t.sabitAgac.map(([tur, x, y, s]) => [/cam|ladin/.test(tur) ? "cam" : "cinar", x, y, s, tur])); t.ciz(S, K(), r, o); });
 }

@@ -6,7 +6,7 @@
 import { yum } from "./bursa-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla } from "./sahabe-ortak.js";
-import { arac } from "./bulut-b-ortak.js";
+import { arac, agacEkle } from "./bulut-b-ortak.js";
 import { D4 } from "./vezir-ortak.js";
 import { kutuK } from "./bulut-b9-ortak.js";
 import { yatay } from "./bulut-b10-ortak.js";
@@ -16,7 +16,7 @@ const AZ = 260, k = 1.12, W = 7.18, L = 8.02, H = 2.09, M0 = [-W / 2, -L / 2], R
 export function germiyanogluKula(S) {
   const X = eksen(S, [-3.73, -4.74], AZ, [10, 10], 0.08), g = X.g, cep = !!S.cep, I = (u, d, h) => X.W(u * k, d * k, h * k), PP = (u, d) => X.P(u * k, d * k), ab = (x, y) => X.ab(x, y).map((v) => v / k), q4 = (a, b, c, d) => [PP(a, d), PP(b, d), PP(b, c), PP(a, c)];
   const o = sahneO(S, X, {
-    yari: 5.4, tepe: 5.6, vakit: "ogle", icMalzeme: () => gskMalzeme(S.cep), icKat: g, merkez: PP(...M0), hedefKay: [0, 0], bakisAyar: { u: 0.3, e: 0.2, d: 12.6, dik: { s: 0.2, e: 0.24, d: 18 } }, alttan: 1, yayDar: [-2, 3], yama: { m: PP(-2, 0), y: 26 },
+    yari: 5.4, tepe: 5.6, vakit: "ogle", icMalzeme: () => gskMalzeme(S.cep), icKat: g, merkez: PP(...M0), hedefKay: [0, 0], bakisAyar: { u: 0.3, e: 0.14, d: 12.6, dik: { s: 0.2, e: 0.24, d: 18 } }, alttan: 1, yayDar: [-2, 3], yama: { m: PP(-2, 0), y: 26 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -7.6 - a, a - 1.6), Math.max(0, -L - 0.4 - b, b - 4.4)); if (a > -6.8 && a < 0.9 && b > -L + 0.6 && b < 3.4) return g - 0.62 * k; return g + (ZM - 0.1) * k + (h - g - (ZM - 0.1) * k) * yum(0.2, 5, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -8 && a < 1.9 && b > -L - 0.6 && b < 5.2) return false; return undefined; }, dolu: [q4(-W, 0, -L, 0)], sil: (q) => { const [a, b] = ab(...q.m); return a > -W - 0.6 && a < 0.6 && b < 1 && b > -L - 0.6; }, alan: [], agac: [], yuru: [...PP(-1, 6), ...PP(1.4, 5)]
   });
@@ -59,6 +59,6 @@ export function germiyanogluKula(S) {
     for (const [u, d] of [[-1.98, 0.8], [0.27, 0.86]]) { const p = PP(u, d), y = (h) => g + (UD + h) * k, c = R.siyah; S.torna(d2, p, [[0.07, y(0)], [0.06, y(0.03)], [0.025, y(0.09)], [0.022, y(0.4)], [0.045, y(0.42)]], 10, c); S.torna(d2, p, [[0.04, y(0.42)], [0.085, y(0.57)]], 6, R.cam); S.torna(d2, p, [[0.1, y(0.57)], [0.075, y(0.62)], [0.02, y(0.67)], [0.001, y(0.71)]], 6, c); for (let i = 0; i < 6; i++) { const f = (i / 6) * PI * 2, v = (q, h) => I(u + (Math.cos(f) * q) / k, d + (Math.sin(f) * q) / k, UD + h); S.b(d2).dort(v(0.042, 0.42), I(u + (Math.cos(f + 0.16) * 0.042) / k, d + (Math.sin(f + 0.16) * 0.042) / k, UD + 0.42), I(u + (Math.cos(f + 0.1) * 0.09) / k, d + (Math.sin(f + 0.1) * 0.09) / k, UD + 0.57), v(0.09, 0.57), [0, 0, 0.1, 0, 0.1, 0.1, 0, 0.1], c); } }
     // Ayaklı iki küçük levha
     for (const [u, d] of [[-1.03, 1.98], [-5.05, 2.2]]) { const M = (x, h, z = 0) => I(u + x, d + z - h * 0.06, Z + h), B = (x, h, z = 0) => I(u - x, d - 0.004 - z - h * 0.06, Z + h); pano("gskTabela", M, D4(-0.165, 0.165, 0.4, 0.92), 0.008, b1, (x, h) => [(x + 0.165) / 0.33, (h - 0.4) / 0.52]); pano(d2, B, D4(-0.165, 0.165, 0.4, 0.92), 0, R.beyaz); for (const x of [-0.15, 0.15]) tel(d2, M, [[x, 0], [x, 0.42]], 0.009, -0.006, R.siyah, 5); tel(d2, (x, h, z = 0) => I(u + x, d - 0.32 + h * 0.36 + z, Z + h), [[0, 0], [0, 0.72]], 0.009, 0, R.siyah, 5); } }
-  o.yap = () => { govde(); kubbe(); cevre(); };
+  o.yap = () => { govde(); kubbe(); cevre(); agacEkle(S, [["ihlamur", ...PP(3.8, -9.5), 1.2], ["ihlamur", ...PP(-9.5, -9.5), 1.1]]); };
   return o;
 }

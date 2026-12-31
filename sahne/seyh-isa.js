@@ -6,7 +6,8 @@ import { ccw } from "./yapi.js";
 import { siMalzeme } from "./seyh-isa-doku.js";
 import { siIc, siCanli } from "./seyh-isa-ic.js";
 import { cevre, duz, oval } from "./mihrisah-ortak.js";
-import { P2, UV, kar, kasa, cubuk, ag, kursunKubbe, renk, B } from "./barok-ortak.js";
+import { P2, UV, kar, kasa, cubuk, ag, kursunKubbe, renk, B } from "./barok-ortak.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 export const EN = 12.9, SG = 7.7, SB = -1.65, DB = 8.4, OD = { a0: 4.98, a1: 7.55, b0: 0.28, b1: 5.98, h: 2.55 }, IKP = { a0: 6.07, a1: 6.97, h: 2.28 }, F0 = 0.1;
 const TUM = [0, 0, 1, 1];
@@ -32,7 +33,10 @@ export function seyhIsa(S, odak) {
   const mes = { yol: [Q(6.6, -5.4, 1.72), Q(9.2, -7.2, 1.75)], bak: Q(10.2, SB, 2.3), ad: "Eski mescit", yazi: "Kapının sağındaki küçük levhada “Eski Mescid” ve 1432 tarihi yazılıdır. Yapı bugün Şeyh Îsâ Camii Kur’an kursu olarak kullanılır." };
   o.ziyaret = () => [bas, ...isa, mes, ...son]; o.ziyaretler = { bas, isa, son, mes };
   o.insan = () => [[...P(0.5, -1.0), Z + F0, P(1.27, 0.4), "dua", "amca"], [...P(13.7, -3.4), Z, P(6.5, 0), "bagli", "ceketli", 1], [...P(13.2, -5.6), Z, P(8, 0), "bagli", "hanim", 1]];
-  o.yap = () => { duvarlar(); cephe(); sundurma(); catilar(); kubbe(); avlu(); if (o.oda !== "yok") siIc(S, o); }; if (odak) Object.assign(o, odak(o)); return o;
+  o.yap = () => { duvarlar(); cephe(); sundurma(); catilar(); kubbe(); avlu(); if (o.oda !== "yok") siIc(S, o); }; if (odak) Object.assign(o, odak(o)); 
+  // Avlunun soluna sarkan koyu yapraklı ağaç ve gölgesi
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 601); agacKoy(S, [["cinar", P(-3.4, -4.2), 0.95, "ihlamur"]]); A2.yaprak(P, 200, (q) => [-1 + q() * 14, -11 + q() * 9], ["#8a8a58", "#a59a6c"], { boy: 0.05 }); }; }
+  return o;
 
   /* ================= Duvarlar ================= */
   function duvarlar() {

@@ -9,6 +9,7 @@ import { cubuk } from "./hudayi.js";
 import { ciz, lekele } from "./fatih.js";
 import { yuz, yum, blok, sekilN, dortN, sarma, gul, yaz } from "./bursa-ortak.js";
 import { zbIc, zbIcMalzeme, zbCanli } from "./zeynel-bey-ic.js";
+import { sokakK, caliKoy } from "./cevre-k.js";
 
 export const R0 = 4.4, HUC = (2 * Math.PI * R0) / 388, KAP = 51, YAN = 143, ST = 68; // gövde yarıçapı, tuğla gözü (7,1 cm), kapı çerçevesi ve yan yüzlerin göz sayısı
 export const ZEM = 0.95, AC = 0.9, ALT = 1.6, DY = ALT + 9 * HUC, UST = DY + ST * HUC, KY = 4.62, KH = 0.8, ARK = 3.72; // zemin, açıklık yarısı, çerçeve altı, yazı altı/üstü, kemer
@@ -96,7 +97,7 @@ export function zeynelBey(S) {
   const plat = ccw([P(-1.95, 4), P(1.95, 4), P(1.95, 6.35), P(-1.95, 6.35)]);
   const o = {
     merkez: C, yari: 6.4, on: [0, 1], serbest, icKat: G + ZEM, tepe: 15.6, icMerkez: C, G, P, dolu: [cokgenP(C, 4.6, 32), plat], yer: (x, y, h) => G - 0.12 + (h - G + 0.12) * ust(x, y), T: P,
-    sil: (b) => /Zeynel Bey/.test(b.ad || "") || Math.hypot(...b.m) < 100, alan: [["toprak", cokgenP(C, 13, 40)], ["tasZ", ccw([P(-1.6, 6.3), P(1.6, 6.3), P(1.6, 14), P(-1.6, 14)])]], agac: [],
+    sil: (b) => /Zeynel Bey/.test(b.ad || "") || Math.hypot(...b.m) < 100, alan: [["#b7a184", cokgenP(C, 21, 48)], ["tasZ", ccw([P(-1.6, 6.3), P(1.6, 6.3), P(1.6, 14), P(-1.6, 14)])]], agac: [],
     vakit: "sabah", bakis: { u: [0.3, 0.95], e: 0.1, d: 25 }, yuru: [...P(1.6, 15), ...P(0, 0)], engeller: [], icMalzeme: zbMalzeme, icCanli: (K, sahne) => zbCanli(o, S, K, sahne)
   };
   const W = (x, y, h) => [...P(x, y), G + h];
@@ -170,5 +171,7 @@ export function zeynelBey(S) {
     for (const b of S.v.bina) { const p = cift(b.p), m = p.reduce((s, q) => [s[0] + q[0] / p.length, s[1] + q[1] / p.length], [0, 0]); if (b.ek && Math.hypot(...m) < 100) hat([...p, p[0]], 1.25, 0.7); }
     for (const [a, b] of [[[-36, 15.2], [-36, 45]], [[-53, 30], [-20, 32]], [[-10, 32.6], [-9, 54]], [[8, 34], [8.5, 53]], [[8, 34], [33, 35]], [[33, 35], [33, 53]]]) hat([a, b], 0.7, 0.75);
   }
+  // Tozlu düzlükteki seyrek çalılar ve kuru otlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 702); const G = A2.goz(o, C); caliKoy(S, [[G(-12, -3), 1.7], [G(-14.5, -6), 1.9], [G(13, -8), 1.3]]); A2.otK((a, b) => G(a, b), 260, (q) => [-17 + q() * 34, -10 + q() * 26], ["#a3945a", "#b8a86a", "#8a8048"], { boy: [0.12, 0.35], tel: 2, disi: (a, b) => Math.hypot(a, b) < 7.5 }); }; }
   return o;
 }

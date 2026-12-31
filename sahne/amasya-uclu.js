@@ -2,6 +2,7 @@
 // Dayanak: Dosseman'ın Commons fotoğrafları (CC BY-SA 4.0), OpenStreetMap bina sınırları. Eyvanların yeri ve ölçüsü OSM'den; kümbetin yeri kuşbakışı iki kareden eyvanlara göre çözüldü
 // (OSM'deki sekizgen, fotoğraflardakinden yaklaşık 7 m doğudadır). Yükseklikler fotoğraf oranından kestirildi.
 // Yerel eksen: sahne dosyasının ekseni (x doğu, y kuzey, metre); kaydın kendi noktasına göre S.t.kay kadar kaydırılır. h: sokak düzeyinden yükseklik.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import * as THREE from "three";
 import { renk } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -210,7 +211,7 @@ export function amasyaUclu(S, odak) {
     for (let k = 0; k < 8; k++) { const a = AH + (k * PI) / 4 - PI / 2, n = [Math.cos(a), Math.sin(a)], t = [-n[1], n[0]], e = R * Math.sin(PI / 8), M = (u, s, d = 0) => { const z = q * (1 - s / L), D = z + d * nh; return w(CH[0] + n[0] * D + t[0] * u, CH[1] + n[1] * D + t[1] * u, HZ + H0 + (s / L) * HK + d * nd); }; tasDuvar(Yb("auTas"), M, Array.from({ length: 14 }, (_, i) => (i * L) / 13), (s) => [-e * (1 - s / L), e * (1 - s / L)], { r, en: [0.5, 0.95], g: 0.003, dd: 0.012, renk: (j, z) => kar(z() < 0.12 ? YENI[(z() * 4) | 0] : [KOYU[2], TAS[3], KOYU[1], TAS[6]][(z() * 4) | 0], 0.88 + z() * 0.2) }); }
     S.torna("auSilme", P(...CH), [[0.16, Z + HZ + H0 + HK - 0.2], [0.02, Z + HZ + H0 + HK + 0.02]], 8, TAS[1]);
   }
-  if (odak) Object.assign(o, odak(o, S)); return o;
+  if (odak) Object.assign(o, odak(o, S)); return cevre30(S, o, S.t?.id);
 }
 // Aynı sahnenin öteki iki türbesi: model aynı, bakış noktası ve tur kendi türbesinindir.
 const SANDUKA = [[0.6, -2.25, 1.02], [0.22, -2.95, 1.45], [-1.04, -3.95, 0.95], [0.63, -4.15, 1.02], [0.74, -5.1, 1.05], [-0.65, -6.75, 0.75]];

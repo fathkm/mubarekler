@@ -15,6 +15,7 @@ import { Mt } from "./bursevi-hayrani-doku.js";
 import { cepheM } from "./bulut-k-ortak.js";
 import { mezarTakim } from "./bulut-k-mezar.js";
 import { almasik, yuzN, kemBos, dikBos, sivri } from "./bulut-k-almasik.js";
+import { sokakK, agacKoy } from "./cevre-k.js";
 
 const AZ = 238, O = [2.45, 2.29], UL = -6.5, UR = 7.72, DB = -11.3, HS = 6.72, HM = 6.12, MC = [-2.68, 0.3], KC = [2.3, -5.65]; // yön, yer; yapının sol, sağ ve arka sınırı; saçak altı (yan, orta); minare ve kubbe merkezi
 const isit = (Q, k) => Q.map((c) => [c[0] * k, c[1] * k, c[2] * k]);
@@ -74,5 +75,7 @@ export function altiparmakYeri(S) {
     for (const h of [10.1, 12.6, 15.0]) { const P = (t, hh) => M(u + Math.cos(t) * 1.125, hh, d - Math.sin(t) * 1.125), t = -PI / 2 + 0.35; dort("Kara", [P(t - 0.03, h), P(t + 0.03, h), P(t + 0.03, h + 0.45), P(t - 0.03, h + 0.45)], [1, 1, 1]); }
   }
   o.yap = () => { const bos = (x, y) => { const [u, d] = ters(x, y); return u > -9.5 && u < 12 && d > -13 && d < 16; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); onYuz(); oteki(); kasnak(); minare(); };
+  // Camiyi çevreleyen, sararmaya başlamış büyük ağaçlar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 710); agacKoy(S, [["cinar", Q(-8.4, -4.5), 1.15, "gurgen"], ["cinar", Q(9.6, -6), 1.2, "gurgen"], ["cinar", Q(2.6, -17), 1.35, "ihlamur"]]); A2.yaprak(Q, 200, (q) => [-10 + q() * 20, 0.6 + q() * 8], ["#a5803f", "#b59a50", "#8a6a3c"], { boy: 0.08 }); }; }
   return o;
 }

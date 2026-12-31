@@ -10,6 +10,7 @@ import { ot, tasDuvar } from "./uc-kumbetler-orgu.js";
 import { kiremit, egik } from "./ahmed-gazi-becin-ortak.js";
 import { eksen, kar, gur, kirOrt, PI } from "./akdede-orgu.js";
 import { mhMalzeme, R } from "./melike-hatun-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const A0 = -3.5, A1 = 2.85, B0 = -0.92, B1 = 4.75, MA = 0.6, MB = 1.5, HM = 4.3, HN = 4.05, KP = [-3.12, -2.12]; // avlu, moloz yapının köşesi, yükseklikler, kapı
 // Izgaradan kaydırılmış noktaların Voronoi hücreleri: düzensiz çokgen taş kaplama
@@ -39,7 +40,11 @@ export function melikeHatun(S) {
     { yol: [w(-1.9, 1.2, 1.75), w(-2.7, 2.9, 1.8)], bak: w(0.8, 2.0, 1.9), ad: "Harap yapı", yazi: "Kabrin yaslandığı moloz taş duvar, çatısı çökmüş eski bir yapınındır. Köşesi iri kesme taşlarla sağlamlaştırılmıştır." }
   ];
   o.insan = () => [[...K(-1.9, 3.65), g, K(1, 0.9), "dua", "hanim", 1], [...K(5.6, -4.4), S.h(...K(5.6, -4.4)), K(-3, -3), "bagli", "amca"]];
-  o.yap = () => { cep = !!S.cep; ML = moloz(S, r, "mhTas"); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => Math.hypot(x, y) > 14); doseme(); harap(); avluDuvari(); kapi(); sanduka(); evler(); }; return o;
+  o.yap = () => { cep = !!S.cep; ML = moloz(S, r, "mhTas"); if (S.ekAgac) S.ekAgac = S.ekAgac.filter(([, x, y]) => Math.hypot(x, y) > 14); doseme(); harap(); avluDuvari(); kapi(); sanduka(); evler(); }; // Çevre (30. tur)
+  return cevre30(S, o, (A) => {
+    // Avlu duvarının ardındaki koyu ağaç, döşeme kıyılarında ot
+    A.fidan([7.4, 9.4], { H: 5.0, R: 1.7, n: 3000, b: 0.105, K: YES.koyu }); for (const [x, y] of [[-1.0, 6.6], [1.0, 4.4], [-3.8, 4.2]]) A.kilic([x, y], { H: 0.16, n: 14 });
+  });
 
   function doseme() {
     const sr = 0.335; for (let j = 0; j * sr < B1 - B0; j++) { const b = B0 + (j + 0.5) * sr; let a = A0 - r() * 0.6; while (a < A1) { const e = 0.62 + r() * 0.36, x0 = Math.max(A0, a), x1 = Math.min(b > MB ? MA + 0.05 : A1, a + e); a += e; if (x1 - x0 < 0.05) continue; const gec = Math.max(0, 1 - Math.abs(b - 0.1) / 1.2) * Math.min(1, Math.max(0, (x0 + 1.4) / 1.6)); kutK("mhZemin", (x0 + x1) / 2, b, -0.08, x1 - x0 - 0.007, sr - 0.007, 0.08 + r() * 0.003, kar(sec(R.zemin), (0.92 + r() * 0.12) * (1 - 0.34 * gec))); } }

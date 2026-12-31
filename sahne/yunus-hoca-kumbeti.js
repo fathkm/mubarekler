@@ -7,7 +7,7 @@
 import { yum } from "./bursa-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla } from "./sahabe-ortak.js";
-import { arac } from "./bulut-b-ortak.js";
+import { arac, agacEkle } from "./bulut-b-ortak.js";
 import { D4 } from "./vezir-ortak.js";
 import { yatay } from "./bulut-b10-ortak.js";
 import { cift } from "./bulut-b11-ortak.js";
@@ -18,7 +18,7 @@ export function yunusHoca(S) {
   const a0 = (AZ * PI) / 180, t = [-Math.cos(a0), Math.sin(a0)], n0 = [Math.sin(a0), Math.cos(a0)], X = eksen(S, [-(C[0] * t[0] + C[1] * n0[0]), -(C[0] * t[1] + C[1] * n0[1])], AZ, [9, 9], 0.2), { P: PP, ab, W: I, g, hat } = X, cep = !!S.cep;
   const ic = (a, b) => (a > 0 && a < L && b < 0 && b > -M_) || (a > U0 && a < U1 && b >= 0 && b < BD) || Math.hypot(a - MI[0], b - MI[1]) < 0.85;
   const o = sahneO(S, X, {
-    yari: 11, tepe: 11.7, vakit: "ogle", icMalzeme: () => yhkMalzeme(S.cep), icKat: g, merkez: PP(...C), hedefKay: [0, 0], bakisAyar: { u: -0.5, e: 0.02, d: 17, dik: { s: -0.6, e: 0.03, d: 21 } }, alttan: 1, yayDar: [-2, 4], yama: { m: PP(2, 1), y: 30 },
+    yari: 11, tepe: 11.7, vakit: "ogle", icMalzeme: () => yhkMalzeme(S.cep), icKat: g, merkez: PP(...C), hedefKay: [0, 0], bakisAyar: { u: -0.75, e: 0.0, d: 18.5, dik: { s: -0.6, e: 0.03, d: 21 } }, alttan: 1, yayDar: [-2, 4], yama: { m: PP(2, 1), y: 30 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, Math.abs(a - 2.5) - 6.5), Math.max(0, Math.abs(b + 1.5) - 7)), z = g + YER - 0.05; return z + (h - z) * yum(0.5, 10, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (ic(a, b)) return false; return Math.hypot(a - 1.5, b + 1) < 12 ? true : undefined; }, dolu: [X.Q(0, L, -M_, 0), X.Q(U0, U1, 0, BD), X.Q(MI[0] - 0.8, MI[0] + 0.8, MI[1] - 0.8, MI[1] + 0.8)], sil: (q) => { const [a, b] = ab(...q.m); return a > -2 && a < 10 && b > -9 && b < 2; }, alan: [], agac: [], yuru: [...PP(-4, 4), ...PP(3, 4)]
   });
@@ -62,6 +62,6 @@ export function yunusHoca(S) {
     const K = 10, A = s8(0.62, MI, K), B = s8(1.05, MI, K); A.forEach((p, i) => { const j = (i + 1) % K; iki(Dz, [I(...p, 7.8), I(...A[j], 7.8), I(...B[j], 7.93), I(...B[i], 7.93)], null, kar(R.yesil, i % 2 ? 1 : 1.25)); const M = hat(B[i], B[j]), l = M.l; kutu(Dz, M, l / 2, 7.92, l, 0.05, -0.02, 0.02, R.yesil); kutu(Dz, M, l / 2, 8.48, l, 0.035, -0.02, 0.02, R.yesil); iki("yhkSac", [M(0, 7.97), M(l, 7.97), M(l, 8.48), M(0, 8.48)], [0, 0, 0.4, 0, 0.4, 0.4, 0, 0.4], R.ak); for (const x of [0.012, l / 2, l - 0.012]) kutu(Dz, M, x, 7.95, 0.024, 0.55, -0.005, 0.014, R.yesil); });
     ust(Dz, B, 7.96, kar(R.yesil, 2)); const W = s8(0.48, MI), Z = s8(0.55, MI); W.forEach((p, i) => { const j = (i + 1) % 8, M = hat(p, W[j]); pano("yhkSac", M, D4(0, M.l, 7.95, 9.85), 0, R.ak, (x, h) => [x, h / 2]); const G = hat(Z[i], Z[j]); kutu("yhkSac", G, G.l / 2, 9.82, G.l, 0.07, -0.08, 0, R.sac); Yc.dort(I(...Z[i], 9.89), I(...Z[j], 9.89), I(...MI, 11.6), I(...MI, 11.6), [0, 0, 0.4, 0, 0.2, 1, 0.2, 1], kar(R.sac, 0.85)); }); }
   function zemin() { const n = 12, a0_ = -9, a1 = 11, b0 = -10, b1 = 9; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const u = a0_ + ((a1 - a0_) * i) / n, v = b0 + ((b1 - b0) * j) / n, e = (a1 - a0_) / n, f = (b1 - b0) / n; ust("yhkYer", [[u, v + f], [u + e, v + f], [u + e, v], [u, v]], YER, R.zemin, 4); } }
-  o.yap = () => { govde(); kasnakKubbe(); giris(); minare(); zemin(); };
+  o.yap = () => { govde(); kasnakKubbe(); giris(); minare(); zemin(); agacEkle(S, [["karacam", ...PP(9.5, -6), 1.3], ["cam", ...PP(-6.5, -9), 1.3], ["ihlamur", ...PP(3, -13), 1.2], ["ihlamur", ...PP(-9.5, -3), 1.0]]); };
   return o;
 }

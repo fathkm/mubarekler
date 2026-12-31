@@ -11,6 +11,7 @@ import { PI, kar, yayF, yayN, nisF, kavsara, halka, kaval, kulahTas, aralikAc, p
 import { ckMalzeme } from "./cifte-minareli-doku.js";
 import { medrese } from "./cifte-minareli-medrese.js";
 import { ckIc, ckCanli } from "./cifte-minareli-ic.js";
+import { sokakK, agacKoy, caliKoy } from "./cevre-k.js";
 
 export const AZN = -0.1047, F0 = 0.45, MK = [[3.0, 0.6], [3.42, 0.5], [3.84, 0.36], [4.22, 0.2], [4.78, 0]];
 const RG = 6.9, SAC = 13.92, TEP = 24.05;
@@ -33,11 +34,11 @@ export function cifteKumbet(S) {
   };
   o.bakisSec = () => { if (globalThis.innerWidth < globalThis.innerHeight * 0.8) { Object.assign(o.bakis, { u: [-0.55, -0.84], e: 0.3, d: 50 }); o.hedefKay = [1, 2]; } }; o.bakisSec();
   o.ziyaret = () => [
-    { yol: [W(-17, -19, 7), W(-11, -14, 2.4)], bak: W(0, 0, 9.5), ad: "Hüdâvend Hatun Kümbeti", yazi: "Erzurum kümbetlerinin en büyüğü, Çifte Minareli Medrese'nin güney ucuna bitişiktir. Medreseyi yaptıran hanımın Hüdâvend Hatun olduğu kabul edilir. Yapıda kitabe bulunmadığından bu bilgi kesin değildir." },
-    { yol: [W(-10.5, -9, 2), W(-9.6, -6.6, 2)], bak: W(-4.4, -3.6, 5), ad: "Burma silmeli kemerler", yazi: "Gövdeyi on iki yüksek kemer dolanır. Her kemerin çevresindeki kalın silme, bükülmüş halat gibi oyulmuştur. Pencere açılan kemerlerin altında, mukarnas denen taş yuvalarla taçlanan birer niş vardır." },
+    { yol: [W(-17, -19, 1.8), W(-11, -14, 1.75)], bak: W(0, 0, 9.5), ad: "Hüdâvend Hatun Kümbeti", yazi: "Erzurum kümbetlerinin en büyüğü, Çifte Minareli Medrese'nin güney ucuna bitişiktir. Medreseyi yaptıran hanımın Hüdâvend Hatun olduğu kabul edilir. Yapıda kitabe bulunmadığından bu bilgi kesin değildir." },
+    { yol: [W(-10.5, -9, 1.75), W(-9.6, -6.6, 1.75)], bak: W(-4.4, -3.6, 5), ad: "Burma silmeli kemerler", yazi: "Gövdeyi on iki yüksek kemer dolanır. Her kemerin çevresindeki kalın silme, bükülmüş halat gibi oyulmuştur. Pencere açılan kemerlerin altında, mukarnas denen taş yuvalarla taçlanan birer niş vardır." },
     { yol: [W(-11, -11, 1.9), W(-13.6, -13.2, 1.8)], bak: W(-3, -3, 12.4), ad: "Oyma kuşak", yazi: "Külahın altında birbirine geçen geometrik çizgilerden oluşan bir kuşak bütün gövdeyi çevreler. Üstündeki sırada küçük yapraklar dizilidir. Külah kızıl taştandır; dilimlerin arasını ince silmeler ayırır." },
-    { yol: [W(-24, -4, 14), W(-25, 45, 20), W(-17, 92, 9), W(-5, 100, 3)], bak: W(0, 66, 12.8), ad: "Çifte minareler", yazi: "Medreseye adını veren iki minare tuğladan, on altı dilimlidir. Tuğlaların arasına firuze çiniler yerleştirilmiştir. Taçkapının yüzünü oyma kuşaklar ve büyük bir mukarnas kaplar." },
-    { yol: [W(0, 76, 2.4), W(0, 60, 2.2), W(0.6, 40, 1.65), W(1.2, 28.9, 1.65)], bak: W(-0.6, 54, 5), ad: "Medresenin avlusu", yazi: "Açık avluyu iki katlı kemerler ve dört eyvan çevreler. Arkanızda kalan güney eyvanı kümbete açılır. Medrese ile kümbet böylece tek bir yapı gibi birleşir." },
+    { yol: [W(0, 40, 1.65), W(0.4, 27.2, 1.65)], bak: W(0, 66, 17), ad: "Çifte minareler", yazi: "Medreseye adını veren iki minare tuğladan, on altı dilimlidir. Tuğlaların arasına firuze çiniler yerleştirilmiştir. Dış yüzdeki taçkapıyı oyma kuşaklar ve büyük bir mukarnas kaplar." },
+    { yol: [W(0.6, 32, 1.65), W(4.5, 28, 1.65)], bak: W(-7, 46, 4.4), ad: "Medresenin avlusu", yazi: "Açık avluyu iki katlı kemerler ve dört eyvan çevreler. Arkanızda kalan güney eyvanı kümbete açılır. Medrese ile kümbet böylece tek bir yapı gibi birleşir." },
     { yol: [W(0, 30, 2.2), W(0, 13, 2.2), W(0, 7, 2.2), W(0, 3.6, 2.2)], bak: W(0, -5, 4.4), ad: "Üst kat", yazi: "Kümbetin üst katı içeriden de on iki kenarlıdır. Açık renkli duvarlarda mukarnaslı nişler sıralanır, köşelerde ince sütunçeler yükselir. Bu katta sanduka yoktur; mekân bir dönem mescit olarak kullanılmıştır." },
     { yol: [W(1.2, 1.4, 2.1), W(2, 2.2, 2)], bak: W(-2.2, -3, 8.2), ad: "Taş kubbe", yazi: "Kubbe, halka halka dizilmiş koyu renkli kesme taşlardandır. On iki kenarlı duvardan yuvarlak kubbeye ince bir silme sırasıyla geçilir." },
     { yol: [W(0, 1.4, 1), W(0, 1.6, -1.2)], bak: W(0, -3.3, -2.35), ad: "Mezar odası", yazi: "Alt katta dört kollu, taş tonozlu mezar odası vardır. Kollardan birinde yeşil örtülü bir sanduka durur. Burada kimin yattığı kesin olarak bilinmez. Sessizce Fâtiha okunur." }
@@ -90,5 +91,8 @@ export function cifteKumbet(S) {
     if (!cep) { const K = T_(["#6d7a42", "#7f8a4e", "#5d6b38"]); for (let i = 0; i < 70; i++) { const t = r() * 2 * PI, q = 7.5 + r() * 2.5, [a, b] = [q * Math.cos(t), q * Math.sin(t)]; if (b > 2) continue; ot(Y("Ot"), W(a, b, -0.02), 0.1 + r() * 0.14, r, K, 7); } }
   }
   o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return (Math.abs(a) < 20 && b > -12 && b < 90) || (a < 8 && b < 14 && Math.hypot(a, b) < 52) || (b < 0 && b > -85 && a > b * 1.05 - 12 && a < b * 0.3 + 12); }); kaide(); for (let k = 0; k < 12; k++) yuz(k); sacak(); kulah(); cevre(); medrese(S, o); ckIc(S, o); };
+  // Kümbetin sağ yanındaki sık çalılık ve ağaççıklar
+  { const once = o.yap; o.yap = () => { once(); const A2 = sokakK(S, 606), YN = (s, u) => [C[0] + 0.84 * s - 0.55 * u, C[1] - 0.55 * s - 0.84 * u]; // s: fotoğrafa bakanın sağı, u: bakana doğru
+    agacKoy(S, [["cinar", YN(10.6, 1.5), 0.55, "gurgen"], ["cinar", YN(13.4, 0.5), 0.5, "badem"]]); caliKoy(S, [[YN(9.4, 3.2), 1.6], [YN(12.2, 3), 1.4], [YN(15, 2), 1.5]]); }; }
   return o;
 }

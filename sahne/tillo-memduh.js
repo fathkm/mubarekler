@@ -2,6 +2,7 @@
 // Dayanak: Dosseman'ın Commons'taki fotoğrafları (21 Haziran 2010, CC BY-SA 4.0) ile OpenStreetMap sınırı. Kayıttaki nokta yapının kuzeydoğusuna düşer; model haritadaki sınıra oturur.
 // Yeşil duvarlı türbe bölümünün güney kanadında oluşu, mezarların yönü ve fotoğraf saatindeki güneşten çıkarıldı. Damdaki küçük kubbenin yeri tahmindir.
 // Yerel eksen (a, b): başlangıç yapının ortası, a doğuya, b kuzeye, metre. h: revak döşemesinden.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import * as THREE from "three";
 import { renk, B, uz, ccw, ofset, icinde, bahce } from "./yapi.js";
 import { rasgele } from "./dokular.js";
@@ -118,7 +119,7 @@ export function tilloMemduh(S) {
     { const p = K(-4.2, -11.4), q = K(-4.2, -15.6), n = 26; for (const h of [0.15, 1.0, 1.9]) cubuk(S, "tlDemir", [...p, g + h], [...q, g + h], 0.018, renk("#3f8f78"), 5); for (let i = 0; i <= n; i++) { const m = [p[0] + ((q[0] - p[0]) * i) / n, p[1] + ((q[1] - p[1]) * i) / n]; cubuk(S, "tlDemir", [...m, g - 0.2], [...m, g + 1.9], 0.011, renk("#3f8f78"), 5); } }
     const KO = T_(["#b8975f", "#a5854f", "#8f8a52", "#6f8042"]), Yp = S.b("tlYap"); for (let i = 0; i < (cep ? 1200 : 3400); i++) { const a = -24 + r() * 43, b = -22 + r() * 34; if (a > -11.6 && b > -7.4) continue; if (a > -4.4 && b > -13.6) continue; const [x, y] = K(a, b), z = S.h(x, y), H = 0.14 + r() * 0.28, e = r() * 3.14, f = [Math.cos(e), Math.sin(e)], c2 = KO[(r() * 4) | 0]; for (let k = 0; k < 3; k++) { const p = [x + (r() - 0.5) * 0.3, y + (r() - 0.5) * 0.3], q = [p[0] + (r() - 0.5) * 0.25, p[1] + (r() - 0.5) * 0.25, z + H]; Yp.dort([p[0] - f[0] * 0.012, p[1] - f[1] * 0.012, z - 0.03], [p[0] + f[0] * 0.012, p[1] + f[1] * 0.012, z - 0.03], q, q, [0, 0, 1, 0, 1, 1, 0, 1], c2); } }
   }
-  void uz; return o;
+  void uz; return cevre30(S, o, "sultan-memduh");
 }
 /* Dışarıdaki beyaz oymalı kapı: yüzü fotoğraftan izlenen tek resimle kaplanır. x yönü kapı ortasından, h eşikten metre */
 function beyazKapi(S, F, x) {
