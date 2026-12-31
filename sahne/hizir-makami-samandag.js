@@ -3,6 +3,7 @@
 // Var olan: camlı yuvarlak gövde, saçak, kubbe, iki taş baca, mozaik saçaklı giriş bölümü, sundurma, kapı, levhalar, palmiye. Eski fotoğraf arka yüzdeki on iki pencere düzenini verir.
 // Tahmin: girişin yönü (arkadaki evlerden, ufuktan ve ışıktan), giriş bölümünün yan yüzleri, sağdaki palmiyenin yeri. İçerinin fotoğrafı olmadığı için içi çizilmedi.
 // Yerel eksen: (0, 0) kubbe merkezi, b girişe doğru, a sağa.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -75,5 +76,5 @@ export function hizirMakamiSamandag(S) {
     palmiye(-6.8, 10.8, 5.9, 0, 1.0); palmiye(9.6, 8.4, 5.2, 0, 0.95);
   }
   o.yap = () => { govde(); giris(); cevre(); bosalt(S, o, [[-31, 31, -31, 31]]); };
-  return o;
+  return cevre30(S, o, "hizir-makami-samandag");
 }

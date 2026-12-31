@@ -18,7 +18,7 @@ const BOR = [[-9, 1.3], [-4, 1.34], [0, 1.42], [2.3, 1.56], [4.1, 1.78], [5.3, 1
 export function orucBey(S) {
   const X = eksen(S, [-1.67, 5.34], 288, [11, 11], 0.05), { W, P, ab, g } = X, cep = !!S.cep, ham = X.yer; X.yer = (x, y, h) => ham(x, y, h) - 0.22;
   const o = sahneO(S, X, {
-    merkez: P(2.75, -2.5), yari: 6.2, tepe: 4.4, vakit: "ogle", icKat: g, icMalzeme: () => obMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: 0.56, e: 0.06, d: 10.8, dik: { s: 0.56, e: 0.05, d: 12.2 } }, yayDar: [-9, 1], kamBos: (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 8.8 && b > 0.6 && b < 14 ? g + 1.2 : undefined; },
+    merkez: P(2.75, -2.5), yari: 6.2, tepe: 4.4, vakit: "ogle", icKat: g, icMalzeme: () => obMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: 0.66, e: 0.03, d: 11.4, dik: { s: 0.56, e: 0.05, d: 12.2 } }, yayDar: [-9, 1], kamBos: (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 8.8 && b > 0.6 && b < 14 ? g + 1.2 : undefined; },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.1 && a < A + 0.1 && b < 0.1 && b > -D - 0.1) return a > T && a < A - T && b < -T && b > -D + T ? undefined : false; return a > -7 && a < 8.6 && b > 0.1 && b < 12 ? true : undefined; },
     dolu: [X.pol([[-9, 12.5], [8.8, 12.5], [8.8, -5.4], [6, -6.4], [-9, -6.6]].reverse())], sil: (k) => { const [a, b] = ab(...k.m); return a > -4 && a < 9 && b < 1 && b > -14; }, alan: [], agac: [], yuru: [...P(4, 7), ...P(7.4, 3)]
   });

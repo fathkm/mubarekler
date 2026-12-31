@@ -3,6 +3,7 @@
 // Var olan: batı yüzünün taşları, kesik köşeler, külah ve başlığı, çukur avlunun alçak duvarları, moloz bahçe duvarı, tabela, minare, caminin batı duvarı.
 // Tahmin: boyu (tabela ve taş sırasına göre 7 m kare; haritadaki 9,5 m avluyu da kapsıyor sayıldı), öteki üç yüz (sade taş), caminin öteki yüzleri.
 // Ölçü birimi: fotoğraf çözümünün birimi; k ile metreye çevrilir. b öne (batı), a sağa (güney); h = 0 türbenin dibi.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -74,5 +75,5 @@ export function mirzaMuhammetKumbeti(Sh) {
     obek(Sh, W, "zmOt", KU.map(([a, b, h]) => [a, b, Zd(a, b) + 0.22 * h, 0.42 * h, 0.26 * h]), cep ? 300 : 1300, r, R.ot, 0.05, true, 12);
   }
   o.yap = () => { turbe(); minare(); cami(); cevre(); bosalt(Sh, o, [[-13 * k, 27 * k, -27 * k, 24 * k]]); };
-  return o;
+  return cevre30(Sh, o, "mirza-muhammet-kumbeti");
 }

@@ -3,6 +3,7 @@
 // Var olan: eyvan kemeri, tuğla alınlık, ahşap saçak, küçük ahşap pencere, yan duvar, sekizgen kasnak ve kiremit külah, ön yapının taşı, camları, çatısı, içindeki iki taş kabir, mermer parçalar.
 // Tahmin: arka ve sol yüzler (sade), ön yapının sağ ve arka duvarı, eyvan içinin görünmeyen köşeleri. Kümbetin içi görülmediği için çizilmedi.
 // Yerel eksen: b eyvanın baktığı yön, a sağa; birim 1,2 m; h = 0 ön yapının saçağı. (0,0) ön yapının bakana yakın köşesi.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -92,5 +93,5 @@ export function seyyidMahmudSuzani(Sh) {
     const Mo = cep ? 0.2 : 1, bos = (a, b) => ick(a, b, 0.05) || ica(a, b, 0.05) || Math.abs(a + 0.15) < 0.1; otlar(K, W, Zd, r, 30000 * Mo, (q) => { const a = -14 + 24 * q(), b = -20 + 34 * q(); return bos(a, b) || (a < -0.15 && b > -4.8) ? null : [a, b, 0.03 + 0.11 * q() * q()]; }, [...R.ot, ...R.ot, ...R.cim]); otlar(K, W, Zd, r, 30000 * Mo, (q) => { const a = -16 + 15.9 * q(), b = -4.8 + 16 * q(); return bos(a, b) || (a > -6.8 && b > 0 && b < 2.7) || (a < -7.3 && a > -9.3 && b < -1.6) || (a < -5.5 && Math.abs(b - 2.1 - 0.523 * (a + 5.6)) < 0.55) ? null : [a, b, 0.05 + 0.13 * q() * q()]; }, R.cim);
   }
   o.yap = () => { kumbet(); onYapi(); cevre(); bosalt(Sh, o, [[-24, 15, -26, 19]]); };
-  return o;
+  return cevre30(Sh, o, "seyyid-mahmud-suzani");
 }

@@ -15,7 +15,7 @@ const AZ = 270, s = 4.6, B = s / 2, HE = 2.12, FF = 0.15, OV = 0.17, RK = 1.49, 
 export function seyhEyup(S) {
   const X = eksen(S, [-0.3, -2], AZ, [10, 10], 0), { P: PP, ab, W: W0, g } = X, W = (u, d, h) => W0(u, d, h + KH), cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 5, tepe: KH + HA, vakit: "ogle", icMalzeme: () => seMalzeme(S.cep), icKat: g, merkez: PP(0, -B), hedefKay: [0, 0], bakisAyar: { u: 0.97, e: 0.07, d: 10.2, dik: { s: 1.0, e: 0.07, d: 10.4 } }, alttan: 1, yayDar: [-1, 1], yama: { m: PP(1, -1.5), y: 16 },
+    yari: 5, tepe: KH + HA, vakit: "ogle", icMalzeme: () => seMalzeme(S.cep), icKat: g, merkez: PP(0, -B), hedefKay: [0, 0], bakisAyar: { u: 0.97, e: 0.03, d: 10.8, dik: { s: 1.0, e: 0.07, d: 10.4 } }, alttan: 1, yayDar: [-1, 1], yama: { m: PP(1, -1.5), y: 16 },
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > -B - 0.35 && a < B + 0.35 && b > -s - 0.35 && b < 0.35 ? false : undefined; },
     dolu: [], sil: () => false, alan: [], agac: [], yuru: [...PP(-3.8, 1.9), ...PP(3.2, 2.1)]
   });
@@ -59,6 +59,6 @@ export function seyhEyup(S) {
       if (i === 3) { for (const u of [2.95, 4.4]) kutu("seBeton", M, u, -0.2, 0.3, 1.75, -0.3, 0.02, R.briket); kutu(by, M, 3.68, 0, 1.1, 0.85, -0.16, -0.13, R.demir); for (let k = 0; k <= 9; k++) tel(by, M, [[3.13 + k * 0.122, 0.85], [3.13 + k * 0.122, 1.3 + 0.2 * Math.sin((PI * k) / 9)]], 0.009, -0.145, R.demir, 5); tel(by, M, Array.from({ length: 11 }, (_, k) => [3.13 + k * 0.11, 1.3 + 0.2 * Math.sin((PI * k) / 10)]), 0.014, -0.145, R.demir, 5); duzey("seBeton", G[3][0] - 0.4, G[3][0] + 0.4, -3.3, -2.0, BAH + 0.01, R.beton, 1.6); } }
     // Hazire taşları: yazıları okunmadığı için yüzleri boş
     const y = g + KH + BAH, z = R.tasY; HT.sutun(PP(4.55, 1.57), y, PI * 1.3, { R: 0.1, H: 0.95, bas: "duz", c: z, inc: 0.05 }); { const M = (a, h, d = 0) => [PP(4.55, 1.57)[0] + a, PP(4.55, 1.57)[1] + d, y + h]; HT.sarik(M, 0.95, 0.145, 0.25, z); S.torna(dz, PP(4.55, 1.57), [[0.1, 1.16], [0.06, 1.21], [0.02, 1.26], [0.001, 1.27]].map(([a, h]) => [a, y + h]), 14, z); } for (const [u, d, w, H, uc] of [[4.26, -0.41, 0.3, 0.86, "omuz"], [4.62, -2.7, 0.44, 1.05, "omuz"], [4.95, -3.35, 0.4, 1.08, "omuz"], [6.4, -4.4, 0.36, 0.8, "omuz"]]) HT.levha(PP(u, d), y - 0.05, PI * 1.5, { w, H, e: 0.09, uc, cell: 0, c: z }); }
-  o.yap = () => { const icte = (x, y) => { const [a, b] = ab(x, y); return a > -7 && a < 9 && b > -8.6 && b < 6.8; }; aralikAc(S, o, icte); bosalt(S, o, [[-6.9, 8.7, -8.4, 6.6]]); agacEkle(S, [["karacam", ...PP(0.25, 2.5), 1.5], ["karacam", ...PP(4.7, -0.95), 1.5], ["karacam", ...PP(5.6, -3.0), 1.45], ["karacam", ...PP(6.6, -5.6), 1.35], ["ihlamur", ...PP(-5.4, -5.4), 0.7]]); govde(); kulah(); cevre(); }; void kutuW; void cep;
+  o.yap = () => { const icte = (x, y) => { const [a, b] = ab(x, y); return a > -7 && a < 9 && b > -8.6 && b < 6.8; }; aralikAc(S, o, icte); bosalt(S, o, [[-6.9, 8.7, -8.4, 6.6]]); agacEkle(S, [["karacam", ...PP(0.25, 2.5), 1.5], ["karacam", ...PP(4.7, -0.95), 1.5], ["karacam", ...PP(5.6, -3.0), 1.45], ["karacam", ...PP(6.6, -5.6), 1.35], ["ihlamur", ...PP(-5.6, -5.6), 1.1], ["karacam", ...PP(-1.5, -9.5), 1.4]]); govde(); kulah(); cevre(); }; void kutuW; void cep;
   return o;
 }

@@ -19,7 +19,7 @@ export function ahiYusufMuratpasa(S) {
   // Aşağıdaki sokak: kuzeybatı köşede avludan 2,4 m alçak, kapıya doğru yükselir
   const sokak = (b) => Math.max(-2.4, Math.min(-0.6, -0.6 - 0.16 * (b + 4)));
   const o = sahneO(S, X, {
-    yari: 9, tepe: 9.2, vakit: "ogle", icMalzeme: () => ymMalzeme(S.cep), icKat: g, merkez: PP(L / 2, -A / 2), hedefKay: [0, 0], bakisAyar: { u: -0.66, e: 0.0, d: 19.5, dik: { s: -0.6, e: 0.02, d: 25 } }, alttan: 1, kamBos: (x, y) => { const [a, b] = ab(x, y); return a < UN - 0.4 && b > -4 ? g + sokak(b) + 1.5 : undefined; }, yayDar: [-2, 2], yama: { m: PP(3, 2), y: 46 },
+    yari: 9, tepe: 9.2, vakit: "ogle", icMalzeme: () => ymMalzeme(S.cep), icKat: g, merkez: PP(L / 2, -A / 2), hedefKay: [0, 0], bakisAyar: { u: -0.66, e: 0.0, d: 20.5, dik: { s: -0.6, e: 0.02, d: 25 } }, alttan: 1, kamBos: (x, y) => { const [a, b] = ab(x, y); return a < UN - 0.4 && b > -4 ? g + sokak(b) + 1.5 : undefined; }, yayDar: [-2, 2], yama: { m: PP(3, 2), y: 46 },
     yer: (x, y, h) => { const [a, b] = ab(x, y); let z = g - 0.03, d = 0; if (a < UN + 1.6 && b > -A || (b > DP - 1.6 && a < 9)) { z = g + sokak(b) - 0.02; d = Math.max(0, UN - 5 - a, b - DP - 6); } else d = Math.hypot(Math.max(0, a - 16), Math.max(0, -b - A - 4), Math.max(0, b - 18)); return z + (h - z) * yum(0, 10, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > UN - 5.5 && a < U1 && b > 0 && b < DP + 3) return true; if (a > UN - 5 && a < 0 && b > -A - 1 && b < DP) return true; return a > -1 && a < 19 && b > -A - 1 && b < 18 ? false : undefined; },
     dolu: [X.Q(-0.15, L + 0.15, -A - 0.15, 0.15), X.Q(U1, 18, -4, 7.7), X.Q(6.3, 17.6, 9, 17)], sil: (q) => { const [a, b] = ab(...q.m); return (a > -1 && a < 11 && b > -12 && b < 1) || (a > 2 && a < 19 && b > 4 && b < 18); }, alan: [], agac: [], yuru: [...PP(3, 4), ...PP(-2.2, -2)]
@@ -83,6 +83,6 @@ export function ahiYusufMuratpasa(S) {
     // Banklar: sırtı çıtalı ahşap
     const bank = (c, y) => { const K = Math.cos(y), Z = Math.sin(y), P = (a, b, h) => W(c[0] + a * K - b * Z, c[1] + a * Z + b * K, h), q = (a0, a1, b0, b1, h0, h1, k = 1) => kutuK(S, P)(ds, a0, a1, b0, b1, h0, h1, kar(R.ahsapB, k), 1.6, true); for (const a of [-0.78, 0.7]) { q(a, a + 0.08, 0, 0.08, 0, 0.95); q(a, a + 0.08, 0.5, 0.58, 0, 0.62); q(a - 0.01, a + 0.09, 0, 0.62, 0.6, 0.65); } for (let i = 0; i < 4; i++) q(-0.72, 0.72, 0.08 + i * 0.12, 0.18 + i * 0.12, 0.4, 0.43, 0.9 + 0.2 * r()); q(-0.72, 0.72, 0.01, 0.06, 0.82, 0.96); q(-0.72, 0.72, 0.01, 0.06, 0.5, 0.56); for (let i = 0; i < 11; i++) q(-0.66 + i * 0.12, -0.6 + i * 0.12, 0.02, 0.05, 0.55, 0.83); };
     bank([2.0, 0.15], 0); bank([5.4, 0.15], 0); bank([-0.15, -1.05], PI / 2); bank([U1 - 0.15, 5.7], PI / 2); }
-  o.yap = () => { agacEkle(S, [["cinar", ...PP(16.6, 0.4), 1.25], ["servi", ...PP(20.2, 4.4), 1.0], ["servi", ...PP(21.2, 5.9), 0.9]]); cami(); guney(); ev(); avlu(); };
+  o.yap = () => { agacEkle(S, [["cinar", ...PP(16.6, 0.4), 1.6], ["servi", ...PP(20.2, 4.4), 1.0], ["servi", ...PP(21.2, 5.9), 0.9]]); cami(); guney(); ev(); avlu(); };
   return o;
 }

@@ -3,6 +3,7 @@
 // Var olan: ön cephe, iki küçük pencere, demirli büyük pencere, soldaki sac külah, direkli saçaklar, teras, banklar, merdiven ve korkulukları; içeride toprak zemin, taşlar, yeşil sarık, açık demir kapı.
 // Tahmin: cephenin yönü (arazinin eğiminden ve arkadaki tepelerden), arka ve sol cephe, sağ yandaki teras, ara odanın dış kapısı, külahın içi.
 // Yerel eksen: b = 0 ön cephe, b dışa (yamaç aşağı), a sağa; a = 0 türbe odası ile sağdaki bölümün birleştiği yer. h = 0 teras.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -112,5 +113,5 @@ export function muhammedTeyyar(S) {
     for (const [a, b, h, n] of [[-9.5, -7, 1.3, 26], [-11, -8.5, 1.5, 26], [-8.4, -9, 1.7, 30], [2.6, 3.4, 0.7, 40], [7.3, 5.2, 0.9, 22], [7.9, 6.4, 0.8, 18], [-10.4, -6, 0.9, 20]]) { const z = Zd(a, b); for (let i = 0; i < (cep ? n / 3 : n); i++) { const f = r() * 6.28, e = 0.15 + r() * 0.45, k = R.cali[(r() * 3) | 0], p = W(a + (r() - 0.5) * 0.2, b + (r() - 0.5) * 0.2, z - 0.05), m = [a + Math.cos(f) * e * h * 0.5, b + Math.sin(f) * e * h * 0.5, z + h * (0.4 + 0.2 * r())], q = W(...m); cub(p, q, 0.007 + r() * 0.006, k, 4); for (let j = 0; j < 2; j++) cub(q, W(m[0] + Math.cos(f + j - 0.5) * e * h * 0.6, m[1] + Math.sin(f + j - 0.5) * e * h * 0.6, m[2] + h * (0.25 + 0.3 * r())), 0.004, k, 4); } }
   }
   o.yap = () => { yapi(); sacak(); ici(); cevre(); bosalt(S, o, [[-14.6, 14.6, -14.6, 14.6]]); };
-  return o;
+  return cevre30(S, o, "muhammed-teyyar");
 }

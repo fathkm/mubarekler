@@ -18,7 +18,7 @@ export function esrefogluSuleyman(S) {
   // İç eksen: v girene göre sağa, q merkezden kapıya
   const icN = (v, q, h) => W((q + v) * r2, -A + (q - v) * r2, h), icAb = (x, y) => { const [u, d] = ab(x, y), e = d + A; return [(u - e) * r2, (u + e) * r2]; };
   const o = sahneO(S, X, {
-    yari: 9, tepe: KH + 15.9, vakit: "sabah", icMalzeme: () => esMalzeme(S.cep), icKat: g + KH, icMerkez: PP(0, -A), icCanli: (K, sahne) => canli(K, sahne), merkez: PP(0, -A), hedefKay: [0, 0], bakisAyar: { u: 0.1, e: 0.02, d: 24, dik: { s: 0.1, e: 0.02, d: 30 } }, alttan: 1, yayDar: [-5, 5], yama: { m: PP(0, 4), y: 40 },
+    yari: 9, tepe: KH + 15.9, vakit: "sabah", icMalzeme: () => esMalzeme(S.cep), icKat: g + KH, icMerkez: PP(0, -A), icCanli: (K, sahne) => canli(K, sahne), merkez: PP(0, -A), hedefKay: [0, 0], bakisAyar: { u: 0.1, e: 0.0, d: 22.5, dik: { s: 0.1, e: 0.02, d: 30 } }, alttan: 1, yayDar: [-5, 5], yama: { m: PP(0, 4), y: 40 },
     serbest: (x, y) => { const [v, q] = icAb(x, y), [a, b] = ab(x, y); if (Math.abs(v) < 0.5 && q > 1.9 && q < 4.6) return true; if (Math.hypot(v, q) < RI - 0.3 && q > 1.62) return true; const e = b + A; if (Math.max(Math.abs(a), Math.abs(e), Math.abs(a - e) * r2, Math.abs(a + e) * r2) < A + 0.4) return false; if (caK((a + e) * r2) && (e - a) * r2 < 0) return undefined; return undefined; },
     dolu: [], sil: (q) => { const [a, b] = ab(...q.m); return Math.hypot(a, b + A) < 5.5 || (a > -44 && a < 6 && b > -48 && b < 12 && a < 3 + (b + 15) * -0.75); }, alan: [], agac: [], yuru: [...PP(2, 12), ...PP(-4, 7)]
   });
@@ -29,7 +29,7 @@ export function esrefogluSuleyman(S) {
     { yol: [icN(0.05, 3.2, 1.65), icN(0.02, 2.75, 1.68)], bak: icN(-0.05, 0.9, 0.62), ad: "Sandukalar", yazi: "Üç sanduka tek bir yeşil örtünün altındadır. Önlerindeki levhalara göre burada Süleyman Bey, eşi ve oğlu Mübârizüddin Bey yatar. Fâtiha burada okunur." },
     { yol: [icN(0.55, 1.95, 1.6), icN(0.7, 1.75, 1.6)], bak: icN(-1.0, -1.9, 4.9), ad: "İç duvarlar ve çinili kubbe eteği", yazi: "İçi yuvarlaktır; duvarda uzun, kemerli nişler vardır. Açık renkli taşlar onarımda yenilenen yerlerdir. Fotoğrafta kubbenin yalnız çinili eteği göründüğü için üst bölümü yaklaşık çizildi." }
   ];
-  o.insan = () => []; takimla(S, "es", o, R.tas, R.derz, 9703); const T = arac(S, o, "es"), { r, Y, pano, yanlar, kutu, tel } = T, HT = hazireTas(S, "es", T, r), K = kabirB(S, "es", W, T, HT), { duzey } = K, dz = "esDuz", dm = "esDuzM", wh = [1.13, 1.02, 0.88], ks = [1.24, 1.13, 0.98], ds = [1.55, 1.4, 1.2];
+  o.insan = () => []; takimla(S, "es", o, R.tas, R.derz, 9703); const T = arac(S, o, "es"), { r, Y, pano, yanlar, kutu, tel } = T, HT = hazireTas(S, "es", T, r), K = kabirB(S, "es", W, T, HT), { duzey } = K, dz = "esDuz", dm = "esDuzM", wh = [1.13, 1.02, 0.88], ks = [1.24, 1.13, 0.98], ds = [1.62, 1.56, 1.46];
   const yuzM = (i) => { const f = (i * PI) / 4, nx = Math.sin(f), ny = Math.cos(f); return (u, h, z = 0) => W(ny * (u - s / 2) + nx * (A + z), -A + ny * (A + z) - nx * (u - s / 2), h); };
   const kemer = (c, w, h, k, n = cep ? 8 : 16) => Array.from({ length: n + 1 }, (_, i) => { const f = PI - (i / n) * PI; return [c + Math.cos(f) * w, h + Math.sin(f) * k]; });
   const sivri = (c, w, h, k, n = 8) => { const L = []; for (let i = 0; i <= n; i++) { const t = i / n; L.push([c - w * Math.cos((t * PI) / 2) ** 0.9, h + k * (0.8 * Math.sin((t * PI) / 2) + 0.2 * t)]); } return [...L, ...L.slice(0, -1).reverse().map(([a, b]) => [2 * c - a, b])]; };

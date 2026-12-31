@@ -12,6 +12,7 @@ import { kar, T_ } from "./bursevi-hayrani-doku.js";
 import { takim } from "./tahir-zuhre-orgu.js";
 import { hyMalzeme } from "./hayrani-doku.js";
 import { hyIc, hyCanli } from "./hayrani-ic.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const PI = Math.PI, U = [0.899, 0.438], V = [-0.438, 0.899];
 export const HX = 4.15, HY = 4.3, HD = 5.33, KAT = 0.5; // yarı en, yarı boy, kare gövdenin boyu, iç zemin
@@ -146,5 +147,9 @@ export function hayrani(S) {
     const CIT = renk("#6b5a48"), cit = (p, q) => { const a = K(...p), b = K(...q), L = uz(a, b), n = Math.max(1, Math.round(L / 2.2)), d = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; for (let i = 0; i <= n; i++) { const m = [a[0] + d[0] * L * (i / n), a[1] + d[1] * L * (i / n)], z = S.h(...m); S.kutu("hyAhsap", m, d, z - 0.3, 0.12, 0.12, 1.35, CIT); if (i < n) { const e = [a[0] + d[0] * L * ((i + 1) / n), a[1] + d[1] * L * ((i + 1) / n)], z2 = S.h(...e); for (const h of [0.3, 0.6, 0.9]) cubuk(S, "hyAhsap", [...m, z + h], [...e, z2 + h], 0.055, CIT, 5); } } }; cit([-13, -13], [-13, 12]); cit([-13, 12], [-4, 16]);
     S.kutu("hyMermer", K(-3, -8.6), U, S.h(...K(-3, -8.6)) - 0.1, 1.5, 0.7, 0.42, renk("#d9d4c8"));
   }
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  o.agac = [...(o.agac || []), ["cam", -9.6, -9.4, 0.85], ["cam", -10.4, 8.8, 0.9], ["cam", -13.6, 1.6, 0.95]]; return cevre30(S, o, (A) => {
+    // Yamacın ve bahçenin koyu ibreli ağaçları, alçak duvar dibinde çalı
+    for (const [x, y] of [[6.4, -8.8], [8.0, -7.8], [4.8, -9.4]]) A.cali([x, y], { R: 0.7, H: 0.9, n: 560, b: 0.07, K: YES.simsir });
+  });
 }

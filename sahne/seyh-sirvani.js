@@ -2,6 +2,7 @@
 // Dayanak: Biologg'un Commons'taki dört fotoğrafı (CC BY-SA 4.0): üçü içeriden, biri dış köşeden. İç kameralar birlikte çözüldü. Kitâbe, levhalar ve örtünün bütün işlemesi fotoğraftan çizgiye çevrildi.
 // Tahminler: yapının dışı (yalnız tabelalı köşe görünüyor), derinliği, kapının ayrıntısı, çatının üstü, yönü ve mezarlığın düzeni. Örtünün işlemesi siyah örtüden alındı; yeşil örtü aynı desendedir. Fotoğrafta gümüşî bezin ve kâğıdın kapattığı köşeler boş bırakıldı.
 // Yerel eksen: a sandukalar boyunca (0 = baş duvarı), b odanın içine doğru (0 = uzun arka duvar), h yukarı (0 = döşeme).
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, aralikAc } from "./cimcime-ortak.js";
 import { eksen, sahneO, bosalt, takimla, kirmaCati } from "./sahabe-ortak.js";
@@ -143,5 +144,5 @@ export function seyhSirvaniTurbesi(S) {
     { const a = 5.35, b = 6.5, n = 13; for (let i = 0; i < n; i++) { const t = -1.15 + (i / (n - 1)) * 2.3 + (r() - 0.5) * 0.2, L = (0.85 + r() * 0.55) * (t > -0.35 ? 0.66 : 1), u = [a + Math.sin(t) * L * 0.75, b + (r() - 0.5) * 0.3, 0.55 + Math.cos(t) * L * 0.95], o1 = [a + 0.02 * i, b, 0.35 + r() * 0.35]; govde(S, "shAhsap", V, [[a, b, -0.18], o1, [(o1[0] + u[0]) / 2, b + (r() - 0.5) * 0.1, (o1[2] + u[2]) / 2 + 0.04], u], 0.013, 0.004, R.dal, r, { n: 5 }); for (let k = 0; k < 6; k++) { const w = 0.35 + k * 0.13, p = [o1[0] + (u[0] - o1[0]) * w, o1[1] + (u[1] - o1[1]) * w, o1[2] + (u[2] - o1[2]) * w]; if (k % 2) { const y = r() < 0.5 ? -1 : 1, e = [p[0] + y * (0.1 + r() * 0.18), p[1] + (r() - 0.5) * 0.2, p[2] + 0.08 + r() * 0.16]; govde(S, "shAhsap", V, [p, [(p[0] + e[0]) / 2, (p[1] + e[1]) / 2, (p[2] + e[2]) / 2 + 0.02], e], 0.005, 0.002, R.dal, r, { n: 4 }); yaprakKume(S, "shOt", V, e, 0.05, 0.05, 11, R.gul, 0.034, r, { sark: 0.3, en: 0.6 }); } yaprakKume(S, "shOt", V, p, 0.05, 0.05, 6, R.gul, 0.032, r, { sark: 0.3, en: 0.45 }); } } } for (const [a, b] of [[10.6, 4.6], [12.2, 2.6], [11.9, 7.2]]) for (let i = 0; i < 5; i++) { const t = r() * 6.28, u = [a + Math.cos(t) * 0.4, b + Math.sin(t) * 0.4, 0.8 + r() * 0.3]; govde(S, "shAhsap", V, [[a, b, -0.15], [a + Math.cos(t) * 0.12, b + Math.sin(t) * 0.12, 0.4], u], 0.012, 0.004, R.dal, r, { n: 5 }); yaprakKume(S, "shOt", V, u, 0.18, 0.2, 26, [...R.gul, R.ot[0]], 0.045, r); }
   }
   o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [[-5, 14, -3.2, 13]]); yolBosalt(S, bos); kabuk(); sanduka(SA, 1); sanduka(SB, 0); esya(); cevre(); };
-  return o;
+  return cevre30(S, o, "seyh-sirvani");
 }

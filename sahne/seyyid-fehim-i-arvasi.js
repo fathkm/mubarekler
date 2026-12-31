@@ -3,6 +3,7 @@
 // Var olan: baş taşı, kavuğu ve sekiz satır cetveli, ayak taşının dış yüzü ve damarları, beton kenar, arkada yükselen kenar, soldaki alçak beton, kuru otlar, sarmaşık ile kırmızı gül, arkadaki ağaçlar.
 // Tahmin: kabrin yönü (başı batıda), ölçek, sağdaki kenar, taşların görünmeyen yüzleri. Satırlardaki yazı okunamadığı için kabartma dalla dolduruldu.
 // Yerel eksen: b ayak ucundan dışarı, a ayak ucundan bakanın sağı; h = 0 beton kenarın üstü.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -73,5 +74,5 @@ export function seyyidFehimIArvasi(S) {
     asma(S, "fyDuzB", (r) => W(0.1 + r() * 0.9, BA + 0.1 + r() * 0.4, 0.02 + r() * 0.12), cep ? 14 : 34, r, R.dal, { boy: 0.1, k: 5, q: 0.003 });
   }
   o.yap = () => { taslar(); kenar(); bitki(); };
-  return o;
+  return cevre30(S, o, "seyyid-fehim-i-arvasi");
 }

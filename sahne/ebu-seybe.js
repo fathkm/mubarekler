@@ -81,7 +81,7 @@ export function ebuSeybe(S) {
   // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
   return cevre30(S, o, (A) => {
     // Türbelere inen yolun kıyısındaki sokak feneri, genç serviler ve çiçekli yeşillik
-    A.fener(P(-7.3, -11.4), { H: 3.4 }); for (const [a, b, H] of [[-7.8, -14, 4.2], [-8.0, -9.4, 3.6]]) A.ladin(P(a, b), { R: 0.5, H, n: 1300, b: 0.07, govde: 0.2, K: YES.koyu });
+    A.fener(P(-7.3, -11.4), { H: 3.4 });
     for (const [a, b] of [[-8.6, -5.4], [-8.8, -2.6], [-8.5, 0.4], [-8.9, 2.6]]) A.cali(P(a, b), { R: 0.55, H: 0.75, n: 480, b: 0.06, cicek: ["#c8325a", "#e07a94"].map(A.renk), co: 0.12 });
   });
 }

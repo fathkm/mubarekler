@@ -7,6 +7,7 @@ import { cubuk } from "./hudayi.js";
 import { kar } from "./cimcime-ortak.js";
 import { R } from "./ebu-seybe-doku.js";
 import { D4 } from "./sahabe-ortak.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const KB = HB + 1.15; // kapının yeri
 export function hamdullah(S) {
@@ -38,5 +39,9 @@ export function hamdullah(S) {
     { const U = HF + 3.75, K = [[HA, HB], [HA, HB - 1.7], [-1.9, HB - 0.1], [-1.9, HB + 0.4]]; for (let i = 0; i < 2; i++) { const [p, q] = [K[i], K[i + 1]], l = Math.hypot(q[0] - p[0], q[1] - p[1]); pano("ebSiva", (u, h, z = 0) => W(q[0] + ((p[0] - q[0]) * u) / l, q[1] + ((p[1] - q[1]) * u) / l, h), D4(0, l, -0.3, U), 0, kar(R.siva, 0.96)); } S.b("ebSiva").duz(K.map((p) => P(...p)).reverse(), null, o.g + U, R.siva, 4); }
     hmIc(S, o);
   };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  o.agac = [...(o.agac || []), ["servi", -13.6, 10.6, 0.6], ["servi", -11.8, 13.6, 0.65]]; return cevre30(S, o, (A) => {
+    // Hazirede çiçekli kabir toprakları ve ince uzun serviler
+    for (const [x, y] of [[-9.8, 8.0], [-7.6, 9.8], [-9.0, 5.4], [-11.4, 7.0]]) A.cali([x, y], { R: 0.45, H: 0.55, n: 420, b: 0.05, cicek: ["#c8325a", "#e07a94", "#efe7da"].map(A.renk), co: 0.18 });
+  });
 }

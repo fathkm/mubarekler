@@ -3,6 +3,7 @@
 // Var olan: galerinin kemerleri, ayakları, parmaklığı, mermer duvar ve pencereler, bordür, çakıllı karo zemin, yandaki beyaz duvar, bilgi levhasının yazısı.
 // Tahmin: görünmeyen kenarlar (görünenlerin eşi sayıldı), yön, çatının üstü, levhanın avludaki yeri. İçin fotoğrafı yok; pencerelerin arkası gösterilmedi.
 // Yerel eksen: (0, 0) yapının ortası, b bakana doğru, a sağa; h = 0 galeri zemini.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -76,5 +77,5 @@ export function mikdadDede(S) {
     const D = D4(0.52, 1.6, 0.86, 1.985); kutu("mdDuz", G, 1.06, 0.86, 1.08, 1.125, 0.022, 0.03, R.direk); pano("mdYazi", G, D, 0.033, R.levha, (u, h) => [(u - 0.52) / 1.08, (h - 0.86) / 1.125]);
   }
   o.yap = () => { galeri(); orta(); bahce(); levha(); bosalt(S, o, [[-14, 11, -12, 13]]); };
-  return o;
+  return cevre30(S, o, "mikdad-dede");
 }

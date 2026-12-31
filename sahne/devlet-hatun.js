@@ -20,7 +20,7 @@ const MR = { tane: 0.28, liken: 0.2, iz: 0.36, ton: [0.96, 0.97, 0.98], lk: [0.3
 export function devletHatun(S) {
   const X = eksen(S, [0.05, -0.05], AZ, [8, 8], 0), { P: PP, ab, W, g, Q } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 9, tepe: 8.4, vakit: "ogle", icMalzeme: () => yasli(dhcMalzeme(S.cep), YAS), icKat: g + HP, merkez: PP(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.62, e: -0.14, d: 13.5, dik: { s: 0.62, e: 0.02, d: 15 } }, yayDar: [-1, 3], yama: { m: PP(1, 0), y: 24 },
+    yari: 9, tepe: 8.4, vakit: "ogle", icMalzeme: () => yasli(dhcMalzeme(S.cep), YAS), icKat: g + HP, merkez: PP(0, 0), hedefKay: [0, 0], bakisAyar: { u: 0.62, e: 0.02, d: 13.5, dik: { s: 0.62, e: 0.02, d: 15 } }, yayDar: [-1, 3], yama: { m: PP(1, 0), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -4.5 - a, a - 9), Math.max(0, Math.abs(b) - 7.5)); return g - 0.03 + (h - g + 0.03) * yum(0, 4, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (Math.abs(a) < A - PY - 0.3 && Math.abs(b) < B - PY - 0.3 && !(a > -1.2 && a < 0.8 && Math.abs(b + 0.2) < 1.5)) return true; if (Math.abs(a) < A + 0.4 && Math.abs(b) < B + 0.4) return false; return a > -3.4 && a < 9.5 && b > -6.6 && b < 9 ? true : undefined; },
     dolu: [Q(-A, A, -B, B)], sil: (q) => { const [a, b] = ab(...q.m); return Math.abs(a) < 3 && Math.abs(b) < 3; }, alan: [], agac: [["cinar", ...PP(-2.6, 7.6), 0.8], ["cinar", ...PP(-6.6, -5.4), 0.9, "ihlamur"], ["cam", ...PP(10.6, -8.6), 0.8, "karacam"]], yuru: [...PP(4.5, 5), ...PP(5.5, 3)]

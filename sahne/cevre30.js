@@ -32,10 +32,17 @@ function araclar(S) {
   const yap = (q, b, c) => { const t = r() * 6.283, e = (r() - 0.35) * 1.7, u = [Math.cos(t) * Math.cos(e), Math.sin(t) * Math.cos(e), Math.sin(e)], w = [-Math.sin(t), Math.cos(t), (r() - 0.5) * 0.9], P = (k, m) => [0, 1, 2].map((j) => q[j] + u[j] * k * b + w[j] * m * b * 0.5); Y("Yaprak").dort(P(-1, 0), P(0, -1), P(1, 0), P(0, 1), UV, c); };
   const say = (n) => Math.round(cep ? n * 0.3 : n), boyu = (b) => (cep ? b * 1.7 : b);
   // Zemin yaması: çokgen, zeminin biraz üstünde; ad Parke | Plaka | Arnavut | Tas | Toprak
-  A.yama = (ad, L, { c = [1, 1, 1], ust = 0.02, z, m = 4 } = {}) => { const H = L.map((p) => S.h(p[0], p[1])), h = z ?? Math.max(...H) + ust; if (z != null || Math.max(...H) - Math.min(...H) < 0.08) { Y(ad).duz(L, null, h, c, m); return h; }
-    // Eğimli yerde havada kalmasın: çokgen küçük üçgenlere bölünür, her köşe zemine oturur
-    const X = Y(ad), V = (p) => [p[0], p[1], S.h(p[0], p[1]) + ust + 0.02], bol = (a, b, d) => { const l = [uz(a, b), uz(b, d), uz(d, a)], k = l.indexOf(Math.max(...l)); if (l[k] < (cep ? 1.4 : 0.9)) { const t = [a, b, d, d]; X.dort(...t.map(V), t.flatMap((p) => [p[0] / m, p[1] / m]), c); return; } const [p, q, w] = [[a, b, d], [b, d, a], [d, a, b]][k], o = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; bol(p, o, w); bol(o, q, w); };
-    const v = L.map((p) => new THREE.Vector2(p[0], p[1])); for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(v, [])) { const a = L[i], b = L[j], d = L[k]; (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]) > 0 ? bol(a, b, d) : bol(a, d, b); } return h; };
+  A.yama = (ad, L, { c = [1, 1, 1], ust = 0.02, z, m = 4 } = {}) => {
+    const H = L.map((p) => S.h(p[0], p[1])), h = z ?? Math.max(...H) + ust; if (z != null || Math.max(...H) - Math.min(...H) <= 0.08) { Y(ad).duz(L, null, h, c, m); return h; }
+    // Eğimde düz levha havada kalır: üçgenler küçülene dek en uzun kenardan bölünür, her köşe zemine oturur
+    const EN = cep ? 1.4 : 0.9, G = Y(ad), koy = (p) => [p[0], p[1], S.h(p[0], p[1]) + ust + 0.02], is = THREE.ShapeUtils.triangulateShape(L.map(([x, y]) => new THREE.Vector2(x, y)), []).map((t) => t.map((k) => L[k]));
+    while (is.length) {
+      const t = is.pop(), K = [0, 1, 2].map((k) => uz(t[k], t[(k + 1) % 3])), e = K.indexOf(Math.max(...K)); if (K[e] > EN) { const a = t[e], b = t[(e + 1) % 3], d = t[(e + 2) % 3], o = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; is.push([a, o, d], [o, b, d]); continue; }
+      let [a, b, d] = t.map(koy); if ((b[0] - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (b[1] - a[1]) < 0) [b, d] = [d, b];
+      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n) || 1, N = [n[0] / l, n[2] / l, -n[1] / l]; G.i.push(...[a, b, d].map((q) => G.v(q[0], q[1], q[2], N, q[0] / m, q[1] / m, c)));
+    }
+    return h;
+  };
   // Eğimli yolda da tutan yama: a–b ekseni boyunca, en w; her adımda zeminden okur
   A.serit = (ad, a, b, w, { c = [1, 1, 1], ust = 0.03, adim = 1.2, m = 4 } = {}) => { const L = uz(a, b), t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n = [-t[1], t[0]], N = Math.max(1, Math.round(L / adim)), K = Math.max(1, Math.round(w / adim)), P = (i, j) => { const x = a[0] + t[0] * L * (i / N) + n[0] * w * (j / K - 0.5), y = a[1] + t[1] * L * (i / N) + n[1] * w * (j / K - 0.5); return [x, y, S.h(x, y) + ust]; }; for (let i = 0; i < N; i++) for (let j = 0; j < K; j++) { const e = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]]; Y(ad).dort(...e.map((q) => P(...q)), e.flatMap(([p, q]) => [(p / N) * L / m, (q / K) * w / m]), c); } };
   // Bordür taşı: çizgi boyunca, taş taş

@@ -8,14 +8,14 @@ import { kar, aralikAc, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, bosalt, takimla, cimen } from "./sahabe-ortak.js";
 import { kirpiSacak, kursunKubbe } from "./hamza-bey-orgu.js";
 import { hazireTas } from "./hazire-tas-ortak.js";
-import { arac, kabirB } from "./bulut-b-ortak.js";
+import { arac, kabirB, agacEkle } from "./bulut-b-ortak.js";
 import { azMalzeme, R, KEM, sivri, GEN, YUK, YL } from "./azeb-bey-doku.js";
 
 const AZ = 343, A = GEN / 2, DS = 0.5;
 export function azebBey(S) {
   const X = eksen(S, [4.02, 5.75], AZ, [9, 9], 0), { P: PP, ab, W, g, Q } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 11, tepe: 9.8, vakit: "sabah", icMalzeme: () => azMalzeme(S.cep), icKat: g + 0.3, merkez: PP(0, -YL / 2), hedefKay: [0, 0], bakisAyar: { u: -0.3, e: -0.17, d: 15, dik: { s: -0.2, e: -0.04, d: 17 } }, yayDar: [-2, 3], yama: { m: PP(3, -2), y: 28 },
+    yari: 11, tepe: 9.8, vakit: "sabah", icMalzeme: () => azMalzeme(S.cep), icKat: g + 0.3, merkez: PP(0, -YL / 2), hedefKay: [0, 0], bakisAyar: { u: -0.3, e: 0.02, d: 15, dik: { s: -0.2, e: -0.04, d: 17 } }, yayDar: [-2, 3], yama: { m: PP(3, -2), y: 28 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, -7.5 - a, a - 14.5), Math.max(0, b - 11, -12 - b)); return g - 0.03 + (h - g + 0.03) * yum(0, 4, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (b < 0.15 && b > -11.5 && a > -A - 0.1 && a < 13.6) return false; return a > -7 && a < 12 && b > 0 && b < 10 ? true : undefined; },
     dolu: [Q(-A, A, -YL, 0), Q(A, 13.5, -11, 0.4)], sil: (q) => { const [a, b] = ab(...q.m); return a > -4 && a < 13 && b > -10.5 && b < 1; }, alan: [], agac: [], yuru: [...PP(-3, 7), ...PP(-0.3, 2.5)]
@@ -60,6 +60,6 @@ export function azebBey(S) {
     // Öndeki çınar: gövdesi kadrajın dışında, dalları sağ üstte
     boru([[7.6, 7.4, -0.05, 0.32], [7.55, 7.4, 2.4, 0.25], [7.3, 7.3, 5.2, 0.17], [7.1, 7.2, 8, 0.07]], 12, R.kabuk); for (const L of [[[7.35, 7.3, 4.6, 0.12], [6.0, 6.6, 6.2, 0.07], [4.6, 5.8, 6.9, 0.02]], [[7.3, 7.3, 5.4, 0.1], [8.4, 6.6, 6.8, 0.06], [9.6, 6, 7.6, 0.02]], [[7.2, 7.25, 6.2, 0.09], [6.6, 8.2, 7.6, 0.05], [5.8, 9, 8.6, 0.015]]]) boru(L, 7, R.kabuk); bulut([7.0, 7.2, 8.4], [2.4, 2.1, 1.3], 5200, R.yaprak, 0.1, 0.3); bulut([4.9, 6.0, 7.0], [0.9, 0.8, 0.5], 600, R.yaprak, 0.1, 0.25); bulut([9.2, 6.2, 7.6], [1.1, 1, 0.6], 800, R.yaprak, 0.1, 0.25);
     const k = S.b("azYaprak"); for (let i = 0; i < (cep ? 60 : 160); i++) { const a = -6 + r() * 18, b = 0.2 + r() * 10, f = r() * 6.28, s = 0.04 + r() * 0.03, u = [Math.cos(f) * s, Math.sin(f) * s], v = [-u[1] * 0.8, u[0] * 0.8]; k.dort(W(a - u[0], b - u[1], 0.02), W(a - v[0], b - v[1], 0.03), W(a + u[0], b + u[1], 0.025), W(a + v[0], b + v[1], 0.03), [0, 0, 1, 0, 1, 1, 0, 1], R.yaprak[(r() * 3) | 0]); } cimen(S, "azYaprak", W, cep ? 60 : 200, (z) => { const a = 0.5 + z() * 3.4; return [a, 0.03 + z() * 0.12, 0]; }, r, R.ot, [0.04, 0.12]); }
-  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -7.4 && a < 14 && b > -11 && b < 10.8; }; aralikAc(S, o, bos); bosalt(S, o, [[-7.4, 14, -11, 10.8]]); on(); yanlarY(); ust(); komsu(); meydan(); };
+  o.yap = () => { const bos = (x, y) => { const [a, b] = ab(x, y); return a > -7.4 && a < 14 && b > -11 && b < 10.8; }; aralikAc(S, o, bos); bosalt(S, o, [[-7.4, 14, -11, 10.8]]); on(); yanlarY(); ust(); komsu(); meydan(); agacEkle(S, [["ihlamur", ...PP(12.4, 1.5), 1.3], ["ihlamur", ...PP(-9.5, -6), 1.3]]); };
   return o;
 }

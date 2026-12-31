@@ -3,6 +3,7 @@
 // Var olan: mermer direkli kabir, alınlıklı levha, siyah beyaz baklavalı ön taş, yeşil örtülü şâhide, arkadaki iki renkli taş ve demirli pencere, soldaki boş şâhide, yüksek duvarlar, mazgal ve alt pencereler, saksılar, çiçekler, sıralar, demir korkuluk, taş hazne, bantlı döşeme.
 // Tahmin: duvarların üst bitişi, arkası ve haritadaki yeri; kabrin arka yarısı. Çizilmeyen: levhanın sekiz satırlık yazısı (bütünü güvenle okunmuyor), sıralardaki yazı, duvardaki küçük kabartmanın ayrıntısı.
 // Yerel eksen: b duvardan bahçeye, a bakanın sağı; h = 0 döşeme; (0,0) kabrin ön taşının dibi.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -96,5 +97,5 @@ export function seyhFethullahEfendi(Sh) {
     const c = [3.35, 7.3], Q = (d, h) => { const L = []; for (let i = 0; i < 8; i++) { const f = -(i / 8) * 2 * PI + PI / 8; L.push(W(c[0] + Math.cos(f) * d, c[1] + Math.sin(f) * d, h)); } return L; }, y = Y("Tas"), hl = (A, B, k) => { for (let i = 0; i < 8; i++) y.dort(A[i], A[(i + 1) % 8], B[(i + 1) % 8], B[i], uv, k); }; hl(Q(0.75, 0), Q(0.75, 0.3), kar(R.bazalt, 1)); hl(Q(0.75, 0.3), Q(0.52, 0.3), kar(R.bazalt, 0.85)); hl(Q(0.52, 0.3), Q(0.5, 0.1), kar(R.bazalt, 0.8)); hl(Q(0.5, 0.1), Q(0.01, 0.1), kar(R.tas, 0.8)); hl(Q(0.95, 0), Q(0.95, 0.14), kar(R.gri, 1.2)); hl(Q(0.95, 0.14), Q(0.7, 0.14), kar(R.gri, 1.35)); Sh.torna("fzTas", P(...c), [[0.2, g + 0.1], [0.2, g + 0.2], [0.13, g + 0.26], [0.19, g + 0.42], [0.21, g + 0.56], [0.15, g + 0.7], [0.1, g + 0.76], [0.16, g + 0.84], [0.17, g + 0.88], [0.04, g + 0.88]], 18, R.bazalt, 1, 1);
   }
   o.yap = () => { zemin(); duvar(); kabir(); sahide(); bitki(); sira(4.62, 5.5); sira(3.55, 4.4); korkuluk(); bosalt(Sh, o, [[-7, 9, -9, 12]]); };
-  return o;
+  return cevre30(Sh, o, "seyh-fethullah-efendi");
 }

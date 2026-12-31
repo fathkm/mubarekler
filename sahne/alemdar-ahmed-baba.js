@@ -16,7 +16,7 @@ const AZ = 250.9, C0 = [-8.16, -11.38], E0 = 0.98, B = 0.8, TU = 0.725, TD = -0.
 export function alemdarAhmedBaba(S) {
   const X = eksen(S, C0, AZ, [7, 7], 0), { P: PP, ab, W, g, Q, hat } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 6, tepe: 3.3, vakit: "ogle", icMalzeme: () => alMalzeme(S.cep), icKat: g, merkez: PP(TU, -0.3), hedefKay: [0, 0], bakisAyar: { u: 0.02, e: 0.03, d: 4.0, dik: { s: 0.02, e: 0.04, d: 4.4 } }, yayDar: [-3, 3], yama: { m: PP(0, 1), y: 18 },
+    yari: 6, tepe: 3.3, vakit: "ogle", icMalzeme: () => alMalzeme(S.cep), icKat: g, merkez: PP(TU, -0.3), hedefKay: [0, 0], bakisAyar: { u: 0.02, e: 0.03, d: 3.5, dik: { s: 0.02, e: 0.04, d: 4.4 } }, yayDar: [-3, 3], yama: { m: PP(0, 1), y: 18 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, a - 6, -9 - a), Math.max(0, b - 7, -4 - b)); return g - 0.1 + (h - g + 0.1) * yum(0, 5, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -6.6 && a < 4.2 && b > DC - 0.3 && b < 0.45) return false; if (a > -9 && a < 7 && b > 0 && b < 8) return true; return undefined; },
     dolu: [Q(TU - 0.2, TU + 0.2, TD - 0.15, TD + 0.15)], sil: () => false, alan: [], agac: [], yuru: [...PP(0.7, 3.5), ...PP(-2.5, 4)]

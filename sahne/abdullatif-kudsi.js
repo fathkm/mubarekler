@@ -11,8 +11,9 @@ import { orgu, kubbe, eskime } from "./surici-orgu.js";
 import { Mt, T_ } from "./bursevi-hayrani-doku.js";
 import { tuval, doku, rasgele } from "./dokular.js";
 import { renk } from "./yapi.js";
-import { aMalzeme, tasTugla } from "./bulut-a-ortak.js";
+import { aMalzeme, tasTugla, agacEkle } from "./bulut-a-ortak.js";
 import { cimen, mizrakli, govdeCiz } from "./bulut-a-hazire.js";
+import { direk } from "./bulut-a-cevre.js";
 
 const R = {
   tas: T_(["#736d65", "#7c7467", "#857d6f", "#686560", "#857969", "#60605f", "#756d61", "#686866", "#7c7870"]), tugla: T_(["#885d4a", "#7e5242", "#906653", "#724839", "#86604d"]), harc: renk("#8a7e71"), yTas: T_(["#99907c", "#8b8371", "#a59a82", "#827b6d"]), kirmizi: renk("#8e6857"),
@@ -33,7 +34,7 @@ export function abdullatifKudsi(S) {
   const X = eksen(S, C0, 93, [9, 9], 2.7), { P, ab, W: V, g, hat, pol } = X, cep = !!S.cep;
   const icB = (a, b, p = 0) => a > -17 - p && a < 10 + p && b > -15 - p && b < 3 + p;
   const o = sahneO(S, X, {
-    yari: 6, tepe: 20.5, vakit: "sabah", icKat: g, hedefKay: P(1.2, -2.5).map((v, i) => v - C0[i]), bakisAyar: { u: 0.42, e: 0.03, d: 17.5, dik: { s: 0.42, e: 0.03, d: 23 } }, yayDar: [-4, 4], yama: { m: P(-1, -4), y: 24 },
+    yari: 6, tepe: 20.5, vakit: "sabah", icKat: g, hedefKay: P(1.2, -2.5).map((v, i) => v - C0[i]), bakisAyar: { u: 0.42, e: 0.03, d: 19.5, dik: { s: 0.42, e: 0.03, d: 23 } }, yayDar: [-4, 4], yama: { m: P(-1, -4), y: 24 },
     icMalzeme: () => aMalzeme("kd", S.cep, 1452, () => ({ kdYap: Mt({ roughness: 0.85, side: 2 }), kdKabuk: Mt({ map: doku(sedirT(), { tam: true }), roughness: 1 }), kdDal: Mt({ map: doku(ladinT(), { tekrar: false }), alphaTest: 0.42, side: 2, roughness: 1 }) })),
     yer: (x, y, h) => { const [a, b] = ab(x, y); if (icB(a, b, 0.2)) return g - 5; const d = Math.hypot(Math.max(0, -19 - a, a - 15), Math.max(0, -17 - b, b - 15)); const k = b > 2 || a > 9 ? yolK(a, b) : a < -16 ? (b < -5 ? 2.5 : 0) : 2.4; return g + k - 0.04 + (h - g - k + 0.04) * yum(0, 22, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); return icB(a, b, 0.5) ? a < -W - 0.4 && b > -4.3 && b < -0.8 : undefined; },
@@ -173,6 +174,6 @@ export function abdullatifKudsi(S) {
     D1(-5.75, -3.95, 0, 0.33, 14, -1); D1(-8.85, -3.2, 0, 0.32, 15, 1); D1(-12.6, -8.9, 2.4, 0.42, 14, 1); D1(-7.0, -9.2, 2.4, 0.2, 12, 1); ladin(-5.6, -3.95, 0, 14.4, 4.0, 0.46, 0.5); ladin(-8.7, -3.2, 0, 15.4, 4.0, 0.44, 0.5); ladin(-12.5, -8.9, 2.4, 14.4, 4.2, 0.3, 0.55); ladin(-6.9, -9.2, 2.4, 12.2, 3.0, 0.2, 0.6);
     for (const [a, b, z, H, R1] of [[6.4, -8.9, -0.8, 14, 3.1], [11.0, -9.4, -1.2, 14, 3.1], [-10.6, -13.4, 2.4, 13, 3.4]]) { D1(a, b, z, 0.2, H * 0.97, 0.4); ladin(a, b, z, H, R1, 0.12); }
   }
-  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > -19 && a < 13 && b > -17 && b < 14; }; aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[-18, 11, -16, 3], [-6, 19, 3, 20], [9, 19, -6, 20]]); govde(); ortu(); oda(); cevre(); bitki(); };
+  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return a > -19 && a < 13 && b > -17 && b < 14; }; aralikAc(S, o, ic); duvarSil(S, ic); bosalt(S, o, [[-18, 11, -16, 3], [-6, 19, 3, 20], [9, 19, -6, 20]]); govde(); ortu(); oda(); cevre(); bitki(); agacEkle(S, [["ladin", ...P(-9.5, -9), 1.5], ["ladin", ...P(9.5, -13.5), 1.6]]); direk(S, (x, y, h) => [...P(x, y), h], 8.6, 5.4, { H: 9.5, q: 0.06, L: 0.9, kol: [[-1, 0]], h0: S.h(...P(8.6, 5.4)), c: renk("#7f8486") }); };
   return o;
 }

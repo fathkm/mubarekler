@@ -10,6 +10,7 @@ import { yuz, sekilN, dortN } from "./bursa-ortak.js";
 import { skMalzeme } from "./sadreddin-konevi-doku.js";
 import { kavak, dogaMalzeme } from "./halime-hatun-doga.js";
 import { skCami } from "./sadreddin-konevi-cami.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const DR = Math.PI / 180, PI2 = Math.PI * 2, U = [0.928, 0.3726], V_ = [-0.3726, 0.928], C = [-0.97, -0.63], P = 1.6, R = 2.4, IC = 0.14; // P göz aralığı, R direk ekseni, IC iç döşeme
 export const KUTU = { b0: -20.4, b1: -2.62, k0: -11.1, k1: 10.2 }; // cami: a ve b sınırları
@@ -123,5 +124,9 @@ export function sadreddinKonevi(S) {
     // Yol kıyısındaki alçak taş duvar ve üstündeki demir
     const hat = [[-2.4, -11.6], [1.4, -11.6]], ek = [[3.0, -11.6], [17, -11.6], [17, 13]]; const dv = (L) => { for (let i = 1; i < L.length; i++) { const p = L[i - 1], q = L[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.max(1, Math.round(l / 2.4)), d = i === 1 ? U : V_; for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, m = T(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t), y = Math.min(S.h(...m), g + 0.2); S.kutu("skTas", m, d, y - 0.6, l / n + 0.01, 0.34, 1.35, renk("#e5c9b4")); S.kutu("skTas", m, d, y + 0.75, l / n + 0.01, 0.44, 0.09, renk("#f3e6d8")); const F2 = (x, h) => [m[0] + d[0] * x, m[1] + d[1] * x, y + 0.84 + h]; for (let z = 0; z < 16; z++) { const x = (-0.5 + (z + 0.5) / 16) * (l / n); cubuk(S, "skDemir", F2(x, 0), F2(x, 0.62), 0.009, B, 4); } for (const h of [0.08, 0.54]) cubuk(S, "skDemir", F2(-l / n / 2, h), F2(l / n / 2, h), 0.013, B, 4); } } }; dv(hat); dv(ek); for (const a of [1.4, 3.0]) { const m = T(a, -11.6), y = S.h(...m); S.kutu("skTas", m, U, y - 0.4, 0.45, 0.45, 2.1, renk("#e5c9b4")); S.kutu("skTas", m, U, y + 1.7, 0.56, 0.56, 0.1, renk("#f3e6d8")); }
   }
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  o.agac = [...(o.agac || []), ["cam", 7.2, 6.0, 0.8]]; return cevre30(S, o, (A) => {
+    // Açık türbenin çevresindeki gür çalılar ve sağdaki koyu ibreli ağaç
+    for (const [x, y, R, H] of [[3.9, 2.2, 0.7, 1.0], [3.3, 4.6, 0.75, 1.1], [4.6, 0.4, 0.6, 0.8]]) A.cali([x, y], { R, H, n: 620, b: 0.07, K: YES.simsir });
+  });
 }

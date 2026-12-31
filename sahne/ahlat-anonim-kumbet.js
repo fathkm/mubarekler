@@ -3,6 +3,7 @@
 // Var olan: iki demirli pencereli yüz, kemer aynaları, sarı levha, kesik köşeler, kuşak, külah, tahta peyke ve iki sandalye, ağaçlar.
 // Tahmin: yönü (güney sayıldı), öteki üç yüz (sade taş), külahın dalların arkasında kalan ucu.
 // Çizilmeyen: kemer aynalarındaki dönen dilimli kabartma (düz yuvarlak bırakıldı) ve levhanın okunmayan yazısı.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -53,5 +54,5 @@ export function ahlatAnonimKumbet(Sh) {
     const M = cep ? 0.2 : 1; otlar(K, W, Zd, r, 42000 * M, (q) => { const f = q() * 6.28, l = 16.5 * Math.sqrt(q()), a = Math.cos(f) * l, b = Math.sin(f) * l; if ((Math.abs(a) < S + 0.05 && Math.abs(b) < S + 0.05) || Math.abs(b - yb(a)) < 1.15) return null; const dip = Math.max(Math.abs(a), Math.abs(b)) < S + 0.8; return [a, b, (dip ? 0.12 : 0.05) + (dip ? 0.35 : 0.13) * q()]; }, [...R.ot, ...R.kuru]);
   }
   o.yap = () => { turbe(); esya(); cevre(); bosalt(Sh, o, [[-16.5, 16.5, -16.5, 16.5]]); };
-  return o;
+  return cevre30(Sh, o, "ahlat-anonim-kumbet");
 }

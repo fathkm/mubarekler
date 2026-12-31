@@ -7,6 +7,7 @@ import { rasgele } from "./dokular.js";
 import { duzM, profil, ot, yayN } from "./uc-kumbetler-orgu.js";
 import { eksen, sekizde, araclar, sivri, yolN, kotlar, kar, agacAc, duvarAc, eskit, oynak, PI, DR, T8 } from "./ulas-baba-orgu.js";
 import { ubMalzeme, A, R, PU, PV } from "./ulas-baba-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = PI / 2, T = A.AP * T8, YK = [0.55, 1.0, 1.5, 1.785, 2.2, 2.62, 3.04, 3.47, 3.89, 4.31, 4.71, 5.17, A.TAS], TR = [0.06, 0.1, 0.22, 0.86, 0.14, 0.3, 0.22, 0.34, 0.26, 0.36, 0.24, 0.8]; // sıra kotları ve sıradaki traverten payı
 // Fotoğrafta görünen yüzlerin taşları tek tek: üstten alta sıralar, her taşın sağ ucu (yüz eni 630) ve cinsi (T traverten, S Sille, D koyu Sille). 5 kuzeybatı, 4 batı, 0 doğu
@@ -95,5 +96,12 @@ export function ulasBaba(S) {
       for (let k = 0; k <= n; k++) { const p = at((l * k) / n), y = zem(p); if (k === n && i < DU.length - 1) continue; const c = sec(R.beton); S.kutu("ubBeton", p, u, y - 0.4, 0.36, 0.36, 1.62, kar(c, 0.96)); S.kutu("ubBeton", p, u, y + 1.22, 0.44, 0.44, 0.07, kar(c, 1.05)); if (k < n) { const e = l / n - 0.36, m = at((l * (k + 0.5)) / n), z = zem(m), w = [at((l * k) / n + 0.18), at((l * (k + 1)) / n - 0.18)]; S.kutu("ubBeton", m, u, z - 0.4, e, 0.2, 0.86, sec(R.beton)); S.kutu("ubBeton", m, u, z + 0.46, e, 0.28, 0.06, kar(sec(R.beton), 1.04)); I.cit("ubDemir", w[0], w[1], 0.52, 0.68, R.demir, { yer: (x, y) => S.h(x, y), ara: 0.125, uc: 0.09 }); } } }
     const L = [renk("#7d8a4a"), renk("#8f9656"), renk("#6b7a3f")]; for (let i = 0; i < (cep ? 10 : 34); i++) { const a = r() * 6.28, s = kare + 0.12 + r() * 0.3, q = [Math.sin(a), Math.cos(a)], m = Math.max(Math.abs(q[0]), Math.abs(q[1])), p = [(q[0] / m) * s, (q[1] / m) * s]; if (p[0] > 3.5 && Math.abs(p[1]) < 1.6) continue; ot(Y("ubOt"), [...p, S.h(...p)], 0.08 + r() * 0.14, r, L, 5); }
   }
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Solda yatay bantlı, koyu camlı yüksek iş binası; önde demir parmaklıklı alçak duvarın dibinde ot
+    { const m = [-14, -7.5], u = [0.94, -0.34], z = S.h(...m) - 0.3, B = A.renk("#b9b6a6"), C = A.renk("#1b333b"), n = A.cep ? 5 : 7; S.kutu("cvoTas", m, u, z, 9, 8, n * 3.3, C, 0.9); for (let i = 0; i <= n; i++) S.kutu("cvoTas", m, u, z + i * 3.3 - 0.45, 9.3, 8.3, 0.95, B, 0.9);
+      for (let i = 0; i < 8; i++) S.kutu("cvoDemir", [m[0] + u[0] * (i * 1.12 - 3.92), m[1] + u[1] * (i * 1.12 - 3.92)], u, z, 0.09, 8.1, n * 3.3, A.renk("#8f988f"), 0.9);
+      for (let i = 0; i < 7; i++) S.kutu("cvoDemir", [m[0] - u[1] * (i * 1.14 - 3.42), m[1] + u[0] * (i * 1.14 - 3.42)], u, z, 9.1, 0.09, n * 3.3, A.renk("#8f988f"), 0.9); }
+    for (const [x, y] of [[4.4, -5.0], [2.0, -6.2], [7.2, -2.6]]) A.kilic([x, y], { H: 0.18, n: 14 });
+  });
 }

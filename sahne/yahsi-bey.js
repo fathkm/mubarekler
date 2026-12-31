@@ -15,7 +15,7 @@ const dw = (u) => -3.31 - 0.105 * u; // evin duvar çizgisi
 export function yahsiBey(S) {
   const X = eksen(S, [-2.0, -0.35], AZ, [9, 9], 0), { P: PP, ab, W, g, Q } = X, cep = !!S.cep, U0 = -4.3, U1 = 3.6, D1 = 3.9;
   const o = sahneO(S, X, {
-    yari: 5, tepe: 3, vakit: "ogle", icMalzeme: () => yhMalzeme(S.cep), icKat: g, merkez: PP(UM, DM), hedefKay: [PP(UM, DM)[0] - PP(0, 0)[0], PP(UM, DM)[1] - PP(0, 0)[1]], bakisAyar: { u: 0.62, e: 0.2, d: 5.6, dik: { s: 0.6, e: 0.26, d: 6.6 } }, yayDar: [-3, 2], yama: { m: PP(-1, -1), y: 24 },
+    yari: 5, tepe: 3, vakit: "ogle", icMalzeme: () => yhMalzeme(S.cep), icKat: g, merkez: PP(UM, DM), hedefKay: [PP(UM, DM)[0] - PP(0, 0)[0], PP(UM, DM)[1] - PP(0, 0)[1]], bakisAyar: { u: 0.62, e: 0.12, d: 5.7, dik: { s: 0.6, e: 0.26, d: 6.6 } }, yayDar: [-3, 2], yama: { m: PP(-1, -1), y: 24 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, U0 - a, a - 6), Math.max(0, b - D1, -10 - b)); return g - 0.03 + (h - g + 0.03) * yum(0, 3, d); },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -L - 0.2 && a < 0.2 && b > -B - 0.2 && b < 0.2) return false; if (b < -3.0 && b > -12 && a > -4.6 && a < 14) return false; return a > -3.4 && a < U1 && b < D1 ? true : undefined; },
     dolu: [Q(-L - k, k, -B - k, k)], sil: (q) => { const [a, b] = ab(...q.m); return a > -9 && a < 14 && b > -13 && b < 3; }, alan: [], agac: [], yuru: [...PP(2.4, 2.8), ...PP(1.2, 1.2)]

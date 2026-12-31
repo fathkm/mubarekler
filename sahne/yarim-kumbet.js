@@ -3,6 +3,7 @@
 // Var olan: ön yüz, oymalı küçük pencere, yuvarlak kabartma, geçmeli bordür, burma silme, üstteki düz taş sırası ve içindeki çukur, taş yığını, kuru otlar.
 // Tahmin: yönü (arazinin eğiminden), boyu (kaide 9,8 m sayıldı; komşu Hasan Padişah Kümbeti'nin kaidesine göre), öteki üç yüz (sade taş).
 // Yerel eksen: (0,0) kaidenin ortası, b öne, a sağa; h = 0 ön yüzün dibi.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -82,5 +83,5 @@ export function yarimKumbet(S) {
     for (const [p, q, h] of [[[-13.5, -6.5], [-6.6, -9.5], 1.0], [[6.0, -3.2], [13.5, -2.6], 1.55]]) { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.round(l / 0.55); for (let i = 0; i < n; i++) { const s = (i + 0.5) / n, a = p[0] + (q[0] - p[0]) * s, b = p[1] + (q[1] - p[1]) * s, t = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], z = Zd(a, b), N = (u, e, d = 0) => W(a + t[0] * u - t[1] * d, b + t[1] * u + t[0] * d, z + e), sn = Math.round(h / 0.3); for (let j = 0; j < sn; j++) kutu("yqTas", N, (j % 2) * 0.12 - 0.06, j * 0.3 - 0.05, l / n - 0.012, 0.29, -0.18, 0.18, kar(R.tas, 0.62 + 0.3 * r())); } }
   }
   o.yap = () => { kaide(); pencere(); cevre(); bosalt(S, o, [[-16.5, 16.5, -16.5, 16.5]]); };
-  return o;
+  return cevre30(S, o, "yarim-kumbet");
 }

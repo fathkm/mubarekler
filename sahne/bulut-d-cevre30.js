@@ -61,7 +61,7 @@ const T = {
   "melike-adile-hatun": { ciz(S, k, r) { zem(S, k, 3.4, 11.5, 6.4, 11.4, "dcParke", "#7f776f"); for (const [l, d] of [[-4.4, 6.6], [3.2, 5.6], [6.4, 5.2]]) yesillik(S, k.V(l, d), k.h(l, d), { R: 0.4, H: 0.22, n: 150, K: YES }, r); } },
   "zaganos-pasa": { agac: [["servi", 9.8, -1.5, 1.7]], ciz(S, k, r) { for (const [l, d] of [[-1.25, 3.7], [1.25, 3.7]]) { const q = k.V(l, d), z = k.h(l, d); S.torna("duz", q, [[0.17, z], [0.17, z + 0.06], [0.07, z + 0.14], [0.08, z + 0.24], [0.2, z + 0.36], [0.27, z + 0.56], [0.3, z + 0.6], [0.24, z + 0.6], [0.02, z + 0.55]], S.cep ? 10 : 18, [0.62, 0.6, 0.56]); yesillik(S, q, z + 0.56, { R: 0.24, H: 0.24, n: 110, K: YES, boy: 0.035 }, r); } yesillik(S, k.V(-1.9, 3.9), k.h(-1.9, 3.9), { R: 0.42, H: 1.5, n: 330, K: ["#5b7a3c", "#7a4a3a", "#8a3b45", "#4c6a2e"], boy: 0.04 }, r); } },
   "pir-ilyas": { ton: { piKaro: [0.6, 0.61, 0.64], piParke: [0.6, 0.61, 0.64] }, agac: [["zeytin", 9.6, 0.6, 1.1]], ciz() {} },
-  "seyfeddin-torumtay": { ton: { toDoseme: [0.72, 0.73, 0.76] }, sabitAgac: [["karacam", -4.4, -12.2, 0.42], ["ladin", 4.6, -12.0, 0.6]], ciz() {} },
+  "seyfeddin-torumtay": { ton: { toDoseme: [0.72, 0.73, 0.76] }, sabitAgac: [["karacam", -4.4, -10.3, 0.4], ["ladin", 5.0, -10.2, 0.55]], ciz() {} },
   "doner-kumbet": { ton: { dkYol: [0.72, 0.72, 0.74] }, agac: [["cinar", 9.6, -6.5, 1.25], ["cinar", -9.5, -8, 1.2], ["cinar", 12.5, -9, 1.1]], ciz() {} },
   "ali-cafer": { agac: [["cinar", -10.8, 5.2, 1.9], ["cinar", 10.5, 4.0, 2.0]], ciz(S, k, r) { dokuntu(S, 120, dag(k, 4, 9, 6), (x, y) => S.h(x, y) + 0.04, YES, r, 0.045); } },
   "sah-kutlug-hatun-kumbeti": { agac: [["cinar", -8.8, 3.2, 1.35], ["cinar", 9.6, -1.5, 1.2]], ciz(S, k, r) { zem(S, k, -13, 13, 8.6, 15, "dcParke", "#8c8b8a"); dokuntu(S, 260, dag(k, -8, 5, 4), (x, y) => S.h(x, y) + 0.05, ["#7a3b2a", "#94502f", "#6a3a28"], r, 0.05); } },
@@ -70,6 +70,20 @@ const T = {
   "sultan-memduh": { ton: { tlParke: [0.78, 0.76, 0.76] }, agac: [["cinar", 7.6, -3.5, 1.0], ["cinar", -11.5, -8, 1.3], ["cinar", -8.6, 1.4, 1.1]], ciz() {} },
   "molla-fenari": { ton: { mfYer: [0.62, 0.62, 0.6] }, agac: [["cinar", -5.2, -1.6, 0.7]], ciz(S, k, r) { for (const [l, d, R, H] of [[-2.4, 1.6, 0.6, 1.0], [-3.2, 0.6, 0.6, 1.2]]) yesillik(S, k.V(l, d), k.h(l, d), { R, H, n: 420, K: KOYU }, r); } },
   "molla-arab": { ton: { maParke: [0.66, 0.66, 0.68] }, agac: [["servi", -5.4, -1.6, 0.35]], ciz(S, k, r) { dokuntu(S, 220, dag(k, 0, 2.4, 2.6), (x, y) => S.h(x, y) + 0.03, KURU, r, 0.03); } },
+  "mikdad-dede": { ton: { mdKaro: [0.74, 0.76, 0.8] }, agac: [["cinar", -9.4, -1.5, 1.3], ["cinar", 7.6, -5.5, 1.1]], ciz() {} },
+  "seyh-sirvani": { ciz(S, k, r) { ciplakAgac(S, k.V(7.4, -4.5), k.h(7.4, -4.5), 9, r, { c: "#6b6058", q: 0.2 }); ciplakAgac(S, k.V(11.5, -8), k.h(11.5, -8), 8, r, { c: "#5f554d", q: 0.17 }); } },
+  "sih-muhammed-abbari": { renk: () => "#a98b62", agac: [["cinar", -7.6, -2.5, 1.0]], ciz(S, k, r) { dokuntu(S, 160, dag(k, 1, 4, 4), (x, y) => S.h(x, y) + 0.03, KURU, r, 0.035); } },
+  "hizir-makami-samandag": { ton: { zyParke: [0.72, 0.73, 0.76] }, ciz(S, k, r) { palmiye(S, k.V(-5.7, -0.4), k.h(-5.7, -0.4), 6.0, r); } },
+  "seyh-hasan": { agac: [["cinar", -4.9, 2.4, 1.25], ["ladin", 8.4, -12, 0.55], ["ladin", -10.5, -13, 0.6]], ciz() {} },
+  "muhammed-teyyar": { ton: { vtCim: [0.74, 0.62, 0.46] }, bosAlan: 90, ciz() {} },
+  "yarim-kumbet": { agac: [["cinar", 9.0, -6, 0.95], ["cinar", -8.5, -14, 0.8]], ciz(S, k, r) { for (const [l, d, R, H] of [[5.6, -2.6, 0.9, 1.5], [6.6, -1.8, 0.8, 1.2], [-6.2, -2.2, 0.8, 0.9]]) yesillik(S, k.V(l, d), k.h(l, d), { R, H, n: 480, K: ["#7d8a45", "#90924f", "#66763a"] }, r); } },
+  "mirza-muhammet-kumbeti": { agac: [["cinar", -7.6, -6, 1.45], ["cinar", 11, -8, 1.3], ["kavak", 5.6, -17, 1.0]], ciz(S, k, r) { for (const [l, d] of [[-1.5, 5.4], [0.6, 5.9], [2.6, 5.6], [4.6, 5.2], [3.4, 7.4]]) yesillik(S, k.V(l, d), k.h(l, d), { R: 0.55, H: 0.28, n: 200, K: YES }, r); } },
+  "ahlat-anonim-kumbet": { agac: [["cinar", -7.4, 1.6, 1.65], ["cinar", 7.8, 0.2, 1.6], ["kavak", -10.5, 4.5, 1.4], ["cinar", 10.5, -4, 1.5]], ciz(S, k, r) { dokuntu(S, 260, dag(k, 0, 6, 7), (x, y) => S.h(x, y) + 0.04, KURU, r, 0.045); } },
+  "haci-yusuf-i-saruhani-bitlisi": { agac: [["cinar", -6.2, -5.5, 1.3]], ciz(S, k, r) { for (const [l, d, R, H] of [[-2.6, 2.4, 0.9, 1.9], [2.6, 0.6, 0.6, 2.2], [1.6, 2.2, 0.5, 0.7], [-4.0, 1.6, 0.8, 1.5]]) yesillik(S, k.V(l, d), k.h(l, d), { R, H, n: 620, K: YES }, r); } },
+  "bilal-i-habesi-makami-tarsus": { ton: { bqParke: [0.7, 0.71, 0.74] }, ciz(S, k) { const z = k.h(0, 0); kablo(S, [...k.V(-9, -3), z + 5.6], [...k.V(9, -3), z + 5.1], 0.3, 0.014); kablo(S, [...k.V(-9, -3.3), z + 5.9], [...k.V(9, -3.3), z + 5.3], 0.35, 0.014); } },
+  "seyyid-mahmud-suzani": { renk: (l) => l > 3 && "#d8cda4", agac: [["ladin", -7.8, 1.2, 1.35], ["ladin", -10.6, -2.4, 1.2]], ciz() {} },
+  "seyyid-fehim-i-arvasi": { ton: { fyCim: [0.62, 0.62, 0.58], fyOt: [0.8, 0.8, 0.74] }, ciz() {} },
+  "seyh-fethullah-efendi": { ton: { fzDos: [0.62, 0.63, 0.66] }, ciz(S, k, r) { dokuntu(S, 60, dag(k, -1, 3, 3), (x, y) => S.h(x, y) + 0.03, SARI, r, 0.03); } },
 };
 /** Modelin sonunda çağrılır: return cevre30(S, o, "kimlik") */
 export function cevre30(S, o, id) {
@@ -77,5 +91,7 @@ export function cevre30(S, o, id) {
   let k; const K = () => (k ||= kadraj(S, o));
   if (t.renk) komsuRenk(S, (b) => { const [l, d] = K().ld(...b.m); return Math.hypot(l, d) < 90 && t.renk(l, d, b); });
   if (t.ton) { const im = o.icMalzeme; o.icMalzeme = () => { const m = im?.() || {}; for (const ad in t.ton) if (m[ad] && !m[ad].userData.cevre30) { const c = t.ton[ad]; m[ad].userData.cevre30 = 1; m[ad].color.r *= c[0]; m[ad].color.g *= c[1]; m[ad].color.b *= c[2]; } else if (!m[ad]) console.warn("cevre30: malzeme yok " + ad); return m; }; }
+  // Fotoğrafta ağaçsız görünen yamaç: haritadan serpilen ağaçlar yakına konmaz
+  if (t.bosAlan) { const e = S.serpistir; S.serpistir = function (b) { const d = e.call(this, b), m = K().m; for (const a in d.agac) d.agac[a] = d.agac[a].filter(([x, y]) => Math.hypot(x - m[0], y - m[1]) > t.bosAlan); return d; }; }
   return cevreEkle(S, o, (r) => { if (t.agac) agacEkle(S, t.agac.map(([tur, l, d, s]) => [/servi|mazi/.test(tur) ? "servi" : /cam|ladin/.test(tur) ? "cam" : "cinar", ...K().V(l, d), s, tur])); if (t.sabitAgac) agacEkle(S, t.sabitAgac.map(([tur, x, y, s]) => [/cam|ladin/.test(tur) ? "cam" : "cinar", x, y, s, tur])); t.ciz(S, K(), r, o); });
 }

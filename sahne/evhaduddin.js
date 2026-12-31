@@ -8,6 +8,7 @@ import { cubuk } from "./hudayi.js";
 import { duzM, donelM, profil, ag, ot } from "./uc-kumbetler-orgu.js";
 import { moloz } from "./evhaduddin-orgu.js";
 import { evMalzeme, A, R } from "./evhaduddin-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const PI = Math.PI, kar = (c, k) => c.map((v) => v * k), AZ = (250 * PI) / 180, UV = [0, 0, 1, 0, 1, 1, 0, 1];
 const KP = { w: 0.95, h: 1.56, y: 0.1 };
@@ -35,7 +36,11 @@ export function evhaduddin(S) {
   o.bakisSec = () => { o.bakis.d = globalThis.innerWidth < globalThis.innerHeight * 0.8 ? 17.5 : 13.5; }; // dar telefon ekranında yapının tamamı sığsın
   o.insan = () => { const a = P(2.3, -6.2), b = P(5.2, -5.6); return [[...a, g, P(0.4, -3), "dua", "amca", 1], [...b, g, P(-1, 0), "bagli", "ceketli", 1]]; };
   const YZ = [[AZ, A.AD, A.AX], [AZ + PI / 2, A.AX, A.AD], [AZ + PI, A.AD, A.AX], [AZ - PI / 2, A.AX, A.AD]].map(([a, d, l]) => [duzM(C, a, d, g), l]);
-  o.yap = () => { duvarlar(); kapi(); sacak(); kubbe(); cevreDuvar(); hazire(); }; return o;
+  o.yap = () => { duvarlar(); kapi(); sacak(); kubbe(); cevreDuvar(); hazire(); }; // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  o.agac = [...(o.agac || []), ["cam", 8.6, 6.8, 0.8], ["cam", 9.8, -6.0, 0.85], ["cam", 6.0, 10.8, 0.75], ["cam", 11.4, 0.8, 0.8]]; return cevre30(S, o, (A) => {
+    // Kümbetin ardındaki sık, koyu çamlar; kuru ot ve dökük yaprak
+    A.dokuk([-7.6, 0.4], 3.4, 420); for (const [x, y] of [[-6.2, 3.0], [-7.6, -2.6], [-5.4, -4.4], [-8.6, 1.8]]) A.kilic([x, y], { H: 0.16, n: 18, K: ["#8a7650", "#77643f", "#9b875c", "#6a5a3b"].map(A.renk) });
+  });
 
   /* ================= Moloz duvarlar ================= */
   function harcYuz(M, L, h0, h1, bos) { const m = 8; for (let j = 0; j < m; j++) { const a = h0 + ((h1 - h0) * j) / m, b = h0 + ((h1 - h0) * (j + 1)) / m; Y("evHarc").dort(M(-L, a), M(L, a), M(L, b), M(-L, b), [-L / 4, a / 4, L / 4, a / 4, L / 4, b / 4, -L / 4, b / 4], kar(R.harc, 0.8 + 0.2 * (j / m))); void bos; } }

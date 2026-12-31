@@ -21,7 +21,7 @@ export function sagriciSungur(S) {
   const X = eksen(S, [-2.6, 3.0], 349, [13, 12], 0.06), { ab, W, P, g } = X, cep = !!S.cep, ham = X.yer, AL = [-5.7, 16, -11.5, 8.2];
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), z = ham(x, y, h); return a > AL[0] && a < AL[1] && b > AL[2] && b < AL[3] ? Math.min(z, g) - 0.4 : z; };
   const o = sahneO(S, X, {
-    merkez: P(2.6, -0.8), yari: 6, tepe: 5.8, vakit: "ogle", icKat: g, icMalzeme: () => edMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -0.64, e: 0.02, d: 11, dik: { s: -0.62, e: 0.03, d: 11.5 } }, yayDar: [-2, 5], kamBos: (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 9 && b > 0.8 && b < 13 || a < -1 && a > -9 && b > -8 && b < 13 ? g + 1.2 : undefined; },
+    merkez: P(2.6, -0.8), yari: 6, tepe: 5.8, vakit: "ogle", icKat: g, icMalzeme: () => edMalzeme(S.cep), hedefKay: [0, 0], bakisAyar: { u: -1.0, e: 0.0, d: 11.6, dik: { s: -0.62, e: 0.03, d: 11.5 } }, yayDar: [-2, 5], kamBos: (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 9 && b > 0.8 && b < 13 || a < -1 && a > -9 && b > -8 && b < 13 ? g + 1.2 : undefined; },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > -0.15 && a < A + 6.8 && b < 0.15 && b > -11) return false; if (a > 9.4 && b < 3) return false; return a > -5.2 && b < 9 && a < 9 && b > -10 ? true : undefined; },
     dolu: [X.pol([[AL[0], AL[3]], [AL[1], AL[3]], [AL[1], AL[2]], [AL[0], AL[2]]].reverse())], sil: (k) => { const [a, b] = ab(...k.m); return a > -0.5 && a < 15.5 && b < 3 && b > -11; }, alan: [], agac: [], yuru: [...P(2, 4), ...P(-2.5, 1.5)]
   });

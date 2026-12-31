@@ -3,6 +3,7 @@
 // Ön, sağ ve sol yüzdeki taşların hepsi fotoğraftan tek tek ölçüldü (hamza-bey-taslar.js). Arkadaki binanın iki fotoğraftan bulunan çizgisi haritadaki izle 10 cm'ye kadar tuttu.
 // Tahminler: arka yüz (benzer örgüyle dolduruldu), bahçenin görünmeyen yerleri, ağaçların boyu. İç mekân fotoğrafı yok, çizilmedi. Kapıdaki kâğıdın yazısı okunamadı, boş.
 // Yerel eksen: ön yüzün orta altı (0, 0); a sağa, b bakana (kuzeybatı), h zeminden yukarı.
+import { agacEkle } from "./bulut-a-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI, aralikAc } from "./cimcime-ortak.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
@@ -39,7 +40,7 @@ export function hamzaBeyMkp(S) {
   const A0 = [1.86, -11.83], eu = [-0.892, 0.452], en = [0.452, 0.892], EB = (u, d) => [A0[0] + eu[0] * (u - 0.6) + en[0] * d, A0[1] + eu[1] * (u - 0.6) + en[1] * d], UZ = 15.5;
   const kb = [[-H, -D], [H, -D], [H, 0], [-H, 0]];
   const o = sahneO(S, X, {
-    yari: 6.5, tepe: 3.25, vakit: "ogle", icMalzeme: () => hbMalzeme(cep), icKat: g, merkez: P(0, -D / 2), hedefKay: [0, 0], bakisAyar: { u: 1.28, e: 0.03, d: 9, dik: { s: 1.28, e: 0.05, d: 10.5 } }, yayDar: [-1, 5], yama: { m: P(0, -4), y: 40 },
+    yari: 6.5, tepe: 3.25, vakit: "ogle", icMalzeme: () => hbMalzeme(cep), icKat: g, merkez: P(0, -D / 2), hedefKay: [0, 0], bakisAyar: { u: 1.28, e: 0.03, d: 10.4, dik: { s: 1.28, e: 0.05, d: 10.5 } }, yayDar: [-1, 5], yama: { m: P(0, -4), y: 40 },
     yer: (x, y, h) => { const [a, b] = ab(x, y), d = Math.hypot(Math.max(0, ALAN[0] - a, a - ALAN[1]), Math.max(0, ALAN[2] - b, b - ALAN[3])), t = Math.min(1, d / 12), k = -0.3; return g + k + (h - g - k) * t * t * (3 - 2 * t); },
     serbest: (x, y) => { const [a, b] = ab(x, y); return bol(a, b) ? !(Math.abs(a) < H + 0.4 && b > -D - 0.4 && b < 0.4) && (a + 13) * 0.45 + (b + 5) * 0.89 > 1.2 : undefined; }, dolu: [kb.map((q) => P(...q)), [EB(0.6, 0), EB(UZ, 0), EB(UZ, -10), EB(0.6, -10)].map((q) => P(...q))],
     sil: (q) => Math.hypot(q.m[0] + kay[0] - 9.5, q.m[1] + kay[1] + 11.5) < 5 || Math.hypot(q.m[0] + kay[0] + 2.2, q.m[1] + kay[1] + 1.1) < 3, alan: [], agac: [], yuru: [...P(5, 1), ...P(2.6, -2)]
@@ -122,6 +123,6 @@ export function hamzaBeyMkp(S) {
     // tahta oturak: dövme demir ayaklı
     { const M = (u, h, d) => V(-1.83 + u, 0.55 - d, h), t = T_(["#8d8270", "#7d7362", "#978b78"]), k = renk("#2c2a28"), tah = (h, d, w, e, u) => kutu("hbAhsap", hat([-2.4, 0.55 - d], [-1.28, 0.55 - d]), 0.56, h, 1.12, e, -w, 0, ton(t[u], 0.08)); for (const [i, d] of [-0.14, -0.02, 0.1, 0.22].entries()) tah(0.44, d - 0.03, 0.09, 0.028, i % 3); tah(0.62, 0.33, 0.028, 0.1, 0); tah(0.78, 0.385, 0.028, 0.12, 1); for (const u of [-0.45, 0.45]) { const L = [[[u, 0, -0.2], [u, 0.2, -0.06], [u, 0.43, 0.24]], [[u, 0, 0.36], [u, 0.2, 0.16], [u, 0.43, -0.14]], [[u, 0.43, -0.16], [u, 0.43, 0.27], [u, 0.6, 0.34], [u, 0.92, 0.42]]]; for (const q of L) for (let i = 1; i < q.length; i++) cubuk(S, "hbDem2", M(...q[i - 1]), M(...q[i]), 0.0105, k, 6); } cubuk(S, "hbDem2", M(-0.45, 0.2, 0.05), M(0.45, 0.2, 0.05), 0.008, k, 5); }
   }
-  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [ALAN]); yolBosalt(S, bos); yerler(); onYuz(); yanYuz(Msg, SAG, 2.34); yanYuz(Msl, SOL, 2.24, 1); arkaYuz(); ortu(); bina(); };
+  o.yap = () => { const bos = (x, y) => bol(...ab(x, y)); aralikAc(S, o, bos); bosalt(S, o, [ALAN]); yolBosalt(S, bos); yerler(); onYuz(); yanYuz(Msg, SAG, 2.34); yanYuz(Msl, SOL, 2.24, 1); arkaYuz(); ortu(); bina(); agacEkle(S, [["servi", ...P(-6.5, -9.5), 1.5], ["servi", ...P(7.5, -12), 1.4]]); };
   return o;
 }

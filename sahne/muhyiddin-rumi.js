@@ -10,6 +10,7 @@ import { takim } from "./tahir-zuhre-orgu.js";
 import { PI, kar, aralikAc } from "./cimcime-ortak.js";
 import { icinde } from "./yapi.js";
 import { muMalzeme, R } from "./muhyiddin-rumi-doku.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const AZ = (142 * PI) / 180, K = 2.775, HD = 4.0, EK = { a0: K, a1: 5.83, b0: -K, b1: 1.43, h: 2.52 }, KM = [4.3, -0.67]; // K kare gövdenin yarı eni, HD duvar, EK giriş bölümü, KM küçük kubbenin ortası
 const D4 = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]], SOLB = [[-24.9, -8.6], [-7.5, 3.1], [-13.9, 12.4], [-31.2, 0.7]], ARKA = [[-11.5, 13.1], [-6, 6.1], [9.1, 18.5], [4.7, 26.2]], ARKA2 = [[1, 32.8], [4.7, 26.2], [9.1, 18.5], [13.4, 22.5], [8.7, 35.7]];
@@ -107,5 +108,9 @@ export function muhyiddinRumi(S) {
     yap1(solb, 8.7, [0, 1], -1, R.krem); cati(solb, 8.7, 0.34, [0.86, 0.8, 0.76]); yap1(arka, 4.5, [1], 1, R.krem); { const p = [arka[1], arka[2], arka[3], arka[0]]; cati(p, 4.5, 0.3, [0.86, 0.8, 0.76]); } yap1(arka2, 7.4, [1], -1, R.krem2); S.b("muDuz").duz(arka2.slice(), null, g + 7.4, kar(R.krem2, 0.8)); S.silme("muDuz", arka2, g + 7.2, 0.35, 0.12, kar(R.krem2, 0.95));
   }
   o.yap = () => { aralikAc(S, o, (x, y) => { const [a, b] = ab(x, y); return a > -9 && a < 14 && b > -7 && b < 17; }); govde(); giris(); cevre(); servi(); komsu(); };
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Avlunun gri, küçük taş döşemesi ve ağaçtan dökülen yapraklar
+    A.yama("Arnavut", [[-3.2, -7.6], [5, -13], [16, -8], [14, 3.6], [9.8, 4.6], [7.0, 1.8], [5.2, 2.8], [0.6, -1.4], [-2.4, -4.2]], { ust: 0.03, c: [2.4, 2.32, 2.2], m: 1.6 }); A.dokuk([5.4, -2.4], 3.4, 170); A.cali([-4.6, -2.0], { R: 0.7, H: 1.1, n: 560, b: 0.07, K: YES.simsir });
+  });
 }

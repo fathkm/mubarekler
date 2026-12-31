@@ -10,6 +10,7 @@ import { biMalzeme, R, B, kar } from "./bitlis-ihlasiye-doku.js";
 import { biMedrese } from "./bitlis-ihlasiye-medrese.js";
 import { biCevre } from "./bitlis-ihlasiye-cevre.js";
 import { biIc, biCanli } from "./bitlis-ihlasiye-ic.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const PI = Math.PI;
 export const sinir = (x, a, b) => Math.max(a, Math.min(b, x)), yum = (a, b, x) => { const t = sinir((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -167,7 +168,17 @@ export function bitlisIhlasiye(S, odak) {
     { yol: [s_(4.8, 0.15, 1.6), s_(3.4, 0.1, 1.55), s_(2.4, 0.1, 1.4), s_(1.68, 0.12, 1.2)], bak: s_(-1.1, 0.0, 0.35), ad: "Türbenin içi", yazi: "Dar kapıdan bir basamak aşağı inilir. Dört geniş sivri kemerin taşıdığı küçük, kubbeli bir odadır. Çakıl serili zeminde taş bir çerçevenin içinde alçak mezar taşları sıralanır." }
   ];
   if (odak) Object.assign(o, odak(o, S));
-  return o;
+  // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    if (S.t?.id === "ziyaettin-han") {
+    // Fotoğrafta bakımlı çim değil, kurumuş ot: taş eteğin dibinde yabani ot öbekleri
+    for (const [x, y, R] of [[-4.6, 4.2, 0.4], [-6.1, 1.6, 0.35], [-2.6, 5.4, 0.35], [-7.4, 0.4, 0.4]]) A.cali([x, y], { R, H: R * 1.5, n: 300, b: 0.055, K: YES.kuru }); A.tarh([-1.2, 5.9], [-5.9, 2.4], 0.5, { h: 0.26, sik: 120, by: 0.045, K: YES.kuru }); A.dokuk([-5.4, 6], 3.4, 420);
+    }
+    if (S.t?.id === "veli-semseddin-han") {
+    // Çimin kıyısındaki uzun saplı pembe çiçekler ve taş yol boyunca kırmızı çiçekli tarh
+    const PB = ["#d9428c", "#ec86b6", "#f3cfe0"].map(A.renk), KR = ["#c8412a", "#e07a2c"].map(A.renk); for (const [x, y, H] of [[10.4, -6.6, 0.95], [9.6, -7.4, 0.85], [11.2, -5.8, 0.9], [8.6, -8.0, 0.8]]) A.cali([x, y], { R: 0.42, H, n: 300, b: 0.045, K: YES.acik, cicek: PB, co: 0.3 }); A.tarh([6.8, -10.4], [-1.6, -11.8], 0.7, { h: 0.4, sik: 130, by: 0.055, cicek: KR, co: 0.22 });
+    }
+  });
 }
 
 export const BI_ODAK = {

@@ -3,6 +3,7 @@
 // Var olan: uzun yüz, kapılı yüz, saçak, dökülmüş badana, boş levha, basamaklar, taş istinat duvarı, arkadaki beşik çatılı taş yapı, fidanlar.
 // Tahmin: yönü (haritadaki 5,0 × 3,8 m'lik dikdörtgen ve yamacın eğimi), öteki iki yüz (sade taş), arkadaki yapının görünmeyen yanları.
 // Ölçü birimi: fotoğraf çözümünün birimi; k ile metreye çevrilir. (0,0) ön köşe, a sağa, b öne; h = 0 basamağın hizası.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -75,5 +76,5 @@ export function haciYusufSaruhani(Sh) {
     obek(Sh, W, "hjYap", [[-0.45, 0.6, -1.7, 0.45, 0.35], [0.7, 0.9, -0.9, 0.5, 0.4], [1.3, 0.6, 0.1, 0.5, 0.5], [1.5, -0.2, 0.3, 0.35, 0.3], [0.35, 0.35, -0.5, 0.35, 0.5], [0.55, -0.6, 0.15, 0.4, 0.35], [-3.2, 0.7, -1.8, 0.5, 0.3], [-6.4, 0.7, -1.7, 0.5, 0.4], [4.2, 1.8, -1.8, 0.5, 0.3]], cep ? 400 : 1900, r, R.yap, 0.05, true, 18); obek(Sh, W, "hjYap", [[-7.3, -0.2, 0.4, 0.5, 1.6], [-7.25, -0.6, 2.4, 0.45, 1.4], [-7.4, -1.3, 1.4, 0.4, 1.8], [-7.0, 0.05, 3.7, 0.4, 0.8]], cep ? 500 : 2100, r, R.yap, 0.06, true, 16);
   }
   o.yap = () => { yapi(); basamak(); arkaYapi(); cevre(); bosalt(Sh, o, [[-10 * k, 19 * k, -12 * k, 18 * k]]); };
-  return o;
+  return cevre30(Sh, o, "haci-yusuf-i-saruhani-bitlisi");
 }

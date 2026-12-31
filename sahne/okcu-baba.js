@@ -3,6 +3,7 @@
 // Var olan: duvar örgüsü ve sıraları, kapı eyvanı ve tuğla kemeri, kiremitli saçaklar, beyaz kapı kanatları, levhalar, merdiven korkuluğu; içeride kemerli duvarlar, sanduka, örtüsü, kavuk, bayrak, dolap, elif-vav levhası, halı.
 // Tahmin: kapının baktığı yön (sandukanın yönünden), kubbenin dışı, öteki üç cephe, çukurun sınırları, içeride kapı ve sol duvar. Çerçevelerin yazıları okunamadığı için boş; resimler çizilmedi.
 // Yerel eksen: (0, 0) kapı cephesinin sol köşesi; a cephe boyunca sağa, b dışarı; h = 0 çukurun tabanı.
+import { agacEkle } from "./bulut-a-ortak.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -21,7 +22,7 @@ export function okcuBaba(S) {
   const X = eksen(S, [1.34, 4.09], 333, [13, 12], -U + 0.04), { ab, W, P, g } = X, cep = !!S.cep, ham = X.yer;
   X.yer = (x, y, h) => { const [a, b] = ab(x, y), z = ham(x, y, h) + U - 0.08; return a > -3.2 && a < 10.4 && b > -L - 4.2 && b < 12.2 ? Math.min(z, g - 0.35) : z; };
   const o = sahneO(S, X, {
-    merkez: P(3.1, -0.9), yari: 6, tepe: 4.6, vakit: "ogle", icKat: g, icMalzeme: () => { const q = obaMalzeme(S.cep); q.oaOrguKapi ||= q.oaOrgu; return q; }, hedefKay: [0, 0], bakisAyar: { u: 0.2, e: 0.32, d: 9.5, dik: { s: 0.3, e: 0.1, d: 9.7 } }, yayDar: [-1, 1], kamBos: (x, y) => { const [a, b] = ab(x, y); return a > -1 && a < 9.5 && b > 0.5 && b < 13 ? g + 1.2 : undefined; },
+    merkez: P(3.1, -0.9), yari: 6, tepe: 4.6, vakit: "ogle", icKat: g, icMalzeme: () => { const q = obaMalzeme(S.cep); q.oaOrguKapi ||= q.oaOrgu; return q; }, hedefKay: [0, 0], bakisAyar: { u: 0.2, e: 0.25, d: 9.4, dik: { s: 0.3, e: 0.1, d: 9.7 } }, yayDar: [-1, 1], kamBos: (x, y) => { const [a, b] = ab(x, y); return a > -1 && a < 9.5 && b > 0.5 && b < 13 ? g + 1.2 : undefined; },
     serbest: (x, y) => { const [a, b] = ab(x, y); if (a > I0 + 0.2 && a < I1 - 0.2 && b < -T - 0.15 && b > -L + T + 0.2) return true; if (a > KM - KW + 0.15 && a < KM + KW - 0.15 && b > -T - 0.2 && b < PB + 0.5) return true; if (a > -0.1 && a < L + 0.1 && b < 0.1 && b > -L - 0.1) return false; if (a > P0 - 0.1 && a < P1 + 0.1 && b > 0 && b < PB + 0.1) return false; return a > CU[0] + 0.2 && a < CU[1] - 0.2 && b > 0 && (b < 2 || (a > 4 && b < 8.6)) ? true : undefined; },
     dolu: [X.pol([[-4.4, 14.4], [13, 14.4], [13, -L - 6.8], [-4.4, -L - 6.8]].reverse())], sil: (k) => { const [a, b] = ab(...k.m); return a > -1 && a < L + 1 && b < 2 && b > -L - 2; }, alan: [], agac: [], yuru: [...P(5, 5.5), ...P(3, 1.5)]
   });
@@ -117,6 +118,6 @@ export function okcuBaba(S) {
     const G = 13.2, GB = 14.6, YB = 9.6, g0 = -4.6, ar = -L - 7, h = U + 0.03, ce = (x0, x1, y0, y1) => Y("Yer").dort(W(x0, y1, h), W(x1, y1, h), W(x1, y0, h), W(x0, y0, h), [x0, y1, x1, y1, x1, y0, x0, y0], R.cim); ce(g0, a0, ar, YB); ce(a1, G, ar, YB); ce(a0, a1, ar, b0); ce(a0, A0, b1, YB); ce(As + 0.12, a1, b2, YB); Y("Dos").dort(W(A0, YB, h + 0.01), W(As + 0.12, YB, h + 0.01), W(As + 0.12, bt + 0.5, h + 0.01), W(A0, bt + 0.5, h + 0.01), [0, 0, 1, 0, 1, 1.4, 0, 1.4], R.yer); Y("Dos").dort(W(g0, GB, h), W(G, GB, h), W(G, YB, h), W(g0, YB, h), [0, 0, 8, 0, 8, 2.2, 0, 2.2], R.yer); for (const [p, q] of [[[g0, GB], [G, GB]], [[G, GB], [G, ar]], [[G, ar], [g0, ar]], [[g0, ar], [g0, GB]]]) { const N = hat(p, q); pano("oaYer", N, D4(0, N.l, U - 0.5, h), 0, R.cim); }
     otlar(S, o, "oa", cep ? 260 : 900, (w) => { const t = w(); const q = t < 0.35 ? [g0 + w() * (a0 - g0 - 0.3), ar + w() * (YB - ar), h] : t < 0.7 ? [a1 + 0.3 + w() * (G - a1 - 0.3), ar + w() * (YB - ar), h] : t < 0.85 ? [a0 + w() * (a1 - a0), ar + w() * (b0 - ar - 0.3), h] : t < 0.92 ? [w() < 0.5 ? w() * P0 : P1 + 0.1 + w() * 1.5, 0.03 + w() * 0.06, 0.01] : [w() * L, 0.05 - w() * 0.2, HD + 0.32]; return q; }, R.ot, { boy: [0.04, 0.16] }); obek(S, W, "oaOt", [[1.45, 0.25, 4.02, 0.26, 0.18], [1.75, 0.3, 3.9, 0.18, 0.16], [1.2, 0.2, 4.12, 0.2, 0.12]], 700, r, R.sarma, 0.045, true, 12);
   }
-  o.yap = () => { cukur(); camlar(S, W, P, r, R, cep); dis(); eyvan(); ic(); bosalt(S, o, [[-4.6, 13.2, -L - 7, 14.6]]); };
+  o.yap = () => { cukur(); camlar(S, W, P, r, R, cep); dis(); eyvan(); ic(); bosalt(S, o, [[-4.6, 13.2, -L - 7, 14.6]]); agacEkle(S, [["cam", ...P(-2.6, -8.5), 1.5], ["ladin", ...P(7.6, -7.5), 1.3]]); };
   return o;
 }

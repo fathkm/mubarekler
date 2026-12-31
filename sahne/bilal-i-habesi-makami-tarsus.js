@@ -3,6 +3,7 @@
 // Var olan: kemerler, sütunlar, yapraklı başlıklar, koyu ahşap doğrama, sekiler, saçak ve silme, kapı üstü yazı (okunuyor), kilitli parke.
 // Tahmin: yönü (öğleden sonra gölgede: kuzey), yan ve arka yüzler (sade), içerinin camdan görünmeyen kısmı (döşenmedi).
 // Çizilmeyen: camdaki afişler, duyurular, ayakkabılar. Yerel eksen: b bakana doğru, a sağa; h = 0 eşik; b = 0 cephe.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -71,5 +72,5 @@ export function bilalHabesiTarsus(Sh) {
     const nn = 40, u0 = -10, u1 = 10.5, v0 = -13.5, v1 = 11.2, f = (i, j) => [u1 + ((u0 - u1) * i) / nn, v0 + ((v1 - v0) * j) / nn]; ag(Y("Parke"), (i, j) => { const [a, b] = f(i, j); return W(a, b, Zd(a, b)); }, nn, nn, (i, j) => { const q = 0.95 + 0.06 * Math.sin(i * 0.8 + j * 0.5); return [q * 1.06, q, q * 0.92]; }, (i, j) => f(i, j).map((v) => v / 1.6)); otlar(K, (a, b, h) => W(a, b, h), () => HC(2.6), r, cep ? 60 : 240, (q) => [2.55 + 0.3 * q(), -0.5 - 0.25 * q(), 0.1 + 0.28 * q()], R.ot, "Ot", 2.4);
   }
   o.yap = () => { duvarlar(); sutunlar(); dograma(); ic(); cevre(); bosalt(Sh, o, [[-10, 10.5, -13, 11]]); };
-  return o;
+  return cevre30(Sh, o, "bilal-i-habesi-makami-tarsus");
 }

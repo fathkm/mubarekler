@@ -11,6 +11,7 @@ import { tasDuvar, ag, ot, gozenekDoku } from "./uc-kumbetler-orgu.js";
 import { arac } from "./burmali-minare-ortak.js";
 import { Mt, T_, tek } from "./bursevi-hayrani-doku.js";
 import { eksen, kar, kari, gur, kirMalzeme, kirOrt, otluk, PI } from "./akdede-orgu.js";
+import { cevre30, YES } from "./cevre30.js";
 
 const L2 = 2.4, W2 = 1.12, SK = 0.98, HP = 1.04, FH = 1.5; // yarı boy, yarı en, set, harpuşta üstü, parmaklık
 const R = { bej: T_(["#ead4a8", "#e4cda0", "#f0dcb2", "#e8d2a8"]), beyaz: T_(["#dcd8ce", "#d3cdc1", "#e2ddd2"]), tug: T_(["#96473a", "#8c3f33", "#a05142", "#904338"]), harp: T_(["#d2bd98", "#c8b28c", "#dac7a4"]), derz: renk("#6f685c"), yesil: renk("#4a7560"), ot: T_(["#b89f72", "#a68e62", "#c9b185", "#8f7b50", "#b39a6c"]), otY: T_(["#5d6b34", "#6e7a3f", "#4c5a2b"]) };
@@ -42,7 +43,11 @@ export function akdede(S) {
     { yol: [w(1.4, -4, 1.7), w(3.9, -1.3, 1.6)], bak: w(1.75, -0.3, 1.38), ad: "Ayak ucundaki kaya", yazi: "Ayak ucunda işlenmemiş, yekpare bir kaya dikilidir. Yüzünü turuncu likenler kaplamıştır. Burada sessizce Fâtiha okunur." }
   ];
   o.insan = () => [[...K(-3.3, -2.9), S.h(...K(-3.3, -2.9)), K(-0.5, 0), "dua", "amca"]];
-  o.yap = () => { cep = !!S.cep; bozkir(); set(); parmaklik(); taslar(); otlar(); }; return o;
+  o.yap = () => { cep = !!S.cep; bozkir(); set(); parmaklik(); taslar(); otlar(); }; // Çevre (30. tur): yalnız fotoğraflarda görülen parçalar
+  return cevre30(S, o, (A) => {
+    // Yamacın uzun, kuru otları ve köşedeki koyu ibreli çalı
+    for (const [x, y, R] of [[0.8, -4.2, 0.5], [3.2, 1.8, 0.42], [-3.2, -4.0, 0.55], [4.6, -1.2, 0.36]]) A.cali([x, y], { R, H: R * 1.1, n: 420, b: 0.045, K: YES.kuru }); A.cali([-5.6, 4.4], { R: 1.1, H: 2.6, n: 1500, b: 0.075, K: YES.koyu });
+  });
 
   // Kuru otlu bozkır: arazinin biçimini izleyen, kenarı dişli örtü
   function bozkir() { const n = 96, m = 34, q = (i, j) => { const f = (i / n) * 2 * PI, R0 = 25 + 3.5 * Math.sin(f * 3 + 1) + 2 * Math.sin(f * 8) + 1.6 * Math.sin(f * 21), e = 0.6 + (R0 - 0.6) * (j / m) ** 1.35, p = K(e * Math.cos(f), e * Math.sin(f)); return [...p, S.h(...p) + 0.035 - 0.2 * Math.max(0, j / m - 0.94) / 0.06]; }; ag(Y("akToprak"), (i, j) => q(i % n, j), n, m, (i, j) => { const [x, y] = q(i % n, j), [a, b] = ab(x, y), yol = Math.max(0, 1 - Math.abs(b + 3.7) / 1.6) * Math.max(0, 1 - Math.abs(a) / 7), k = kar(kari(renk("#a3895d"), renk("#7f6a45"), gur(x * 0.9, y * 0.9)), 0.95 + 0.25 * gur(x * 3, y * 3, 1)); return kari(k, gur(a * 0.9, b, 1) < 0.5 ? renk("#5f6b38") : renk("#8a7357"), Math.min(0.8, yol * 1.2)); }, (i, j) => { const [x, y] = q(i % n, j); return [x / 4, y / 4]; }); }

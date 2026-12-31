@@ -3,6 +3,7 @@
 // Var olan: giriş cephesi (turkuaz sac kapı, demirli pencere, iki tabela), sağ yan cephe, çatı ve kubbe, çatıdaki havalandırma kutusu, içeride baş taşı ve yeşil örtü, önündeki taş yol, komşu mermer kabir, ağaç ve leylaklar.
 // Tahmin: cephenin yönü (arka plandaki minareden), boyu (kapı yüksekliğinden), arka ve sol cephe, kabrin uzanışı.
 // Yerel eksen: b = 0 giriş cephesi, b dışa, a sağa.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -81,5 +82,5 @@ export function seyhHasanTillo(S) {
     for (const [a, b, w, h, c, d] of [[-3.6, -3.9, 0.55, 0.95, 0.9, 0.1], [-4.6, -6.4, 0.5, 1.1, 0.95, -0.1], [-6.2, -8, 0.45, 0.8, 0.9, 0.15], [7.6, -7.5, 0.55, 0.9, 0.92, 0.2], [9.0, -4.6, 0.5, 0.8, 0.95, -0.2], [6.4, -12, 0.5, 0.9, 0.95, 0.1], [-7.4, -4.4, 0.5, 0.75, 0.9, 0], [0.8, -11.5, 0.5, 0.85, 0.95, 0.2], [11, -9.5, 0.5, 0.9, 0.9, 0.1]]) tas(a, b, w, h, c, d);
   }
   o.yap = () => { yapi(); ici(); cevre(); bosalt(S, o, [[-10.8, 13.8, -15.8, 10.8]]); };
-  return o;
+  return cevre30(S, o, "seyh-hasan");
 }

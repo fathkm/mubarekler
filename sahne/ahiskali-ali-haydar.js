@@ -3,6 +3,7 @@
 // Yazılar: siyah levha ile tavan kuşağındaki Fâtiha sûresi fotoğrafta okunuyor. Baş taşının satırları tam okunamadığı için çerçeveler boş bırakıldı, yalnız ince satır çizgisi çekildi; komşu mezarların adları yazılmadı.
 // Tahminler: kabrin yönü, sayebanın dış çatısı ile fotoğrafta görünmeyen üç köşesi, ön yüzün kirişsiz oluşu, kubbe göbeği, sağdaki kabrin taşları, çevredeki mezarların ve ağaçların yerleri.
 // Yerel eksen (M): orta kabrin ön yüzünün sol köşesi (0, 0); u sağa, d ayak ucundan dışarı.
+import { agacEkle } from "./bulut-a-ortak.js";
 import { rasgele, tuval, doku } from "./dokular.js";
 import { cubuk } from "./hudayi.js";
 import { takim } from "./tahir-zuhre-orgu.js";
@@ -115,6 +116,6 @@ export function ahiskaliAliHaydar(S) {
     for (let i = 0; i < 13; i++) for (let j = 0; j < 9; j++) { const u = -17 + i * 2.7 + (j % 2) * 1.1 + (r() - 0.5) * 0.7, d = -9.6 - j * 2.9 - r() * 0.7, c = Z.sec(R.beyaz), h = TB + 0.3 + r() * 0.25, w = 0.45, z0 = S.ham(...Q(u, d)) - g, b = z0 + 0.2 + r() * 0.15; void h; if (r() < 0.12) continue; Z.blok("Mermer", u - w, u + w, d - 1.0, d + 1.0, z0 - 0.4, b, c); Z.blok("Ot", u - w + 0.12, u + w - 0.12, d - 0.6, d + 0.85, b, b + 0.05, Z.sec(R.cim)); Z.blok("Mermer", u - w * 0.8, u + w * 0.8, d - 0.95, d - 0.84, b, b + 0.55 + r() * 0.4, kar(c, 1.05)); }
     Z.ust("Toprak", -7, 8, -9, 4.5, TB + 0.004, [1.05, 1.05, 1], 2.4); Z.ust("Mermer", KU - 1.0, KU + 1.0, 1.4, 4.5, TB + 0.02, kar(R.merK, 0.55), 1.8); for (let i = 0; i < (cep ? 300 : 1700); i++) { const u = -6.5 + r() * 14, d = -8.6 + r() * 12.8; if (u > KU - PU - 0.2 && u < KU + PU + 0.2 && d > KD - PD - 0.2 && d < 4.5 && (d < 1.5 || Math.abs(u - KU) < 1.05)) continue; ot(Y("Ot"), M(u, TB, d), 0.05 + r() * 0.13, r, R.cim, 6); }
   }
-  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -8 && u < 9 && d > -10 && d < 10; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); { const es = S.serpistir; if (es) S.serpistir = function (b) { const D = es.call(this, b); if (D.tas) D.tas = D.tas.filter((q) => { const [u, d] = M.ters(q[0], q[1]); return Math.hypot(u, d) > 38; }); return D; }; } kabirler(); sayeban(); cevre(); };
+  o.yap = () => { const bos = (x, y) => { const [u, d] = M.ters(x, y); return u > -8 && u < 9 && d > -10 && d < 10; }; aralikAc(S, o, bos); ayikla(S, o, (x, y) => !bos(x, y)); { const es = S.serpistir; if (es) S.serpistir = function (b) { const D = es.call(this, b); if (D.tas) D.tas = D.tas.filter((q) => { const [u, d] = M.ters(q[0], q[1]); return Math.hypot(u, d) > 38; }); return D; }; } kabirler(); sayeban(); cevre(); agacEkle(S, [["cam", ...Q(-5.6, -6.5), 1.2], ["cam", ...Q(5.8, -7), 1.25], ["cam", ...Q(1.2, -9.5), 1.2]]); };
   return o;
 }

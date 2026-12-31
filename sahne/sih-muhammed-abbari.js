@@ -3,6 +3,7 @@
 // Var olan: ön duvar, kemerli pencere, duvar lambaları, sac kubbe ve ekleri, iki sıra kıvrımlı parmaklık, köşedeki sıvalı duvar ucu, avlu karosu, sağdaki büyük ağaç; içeride sanduka ve örtüleri, kapı, mermer duvarlar, kitaplık, masalar, halılar, kirişler.
 // Tahmin: arka ve sağ yüz, caddeye bakan yüzün ayrıntısı, yapının köşedeki tam yeri ve yönü, odanın solundaki kapalı bölüm (yalnız dıştan görünüyor).
 // Yerel eksen: b = 0 ön duvar, b bakana doğru, a sağa; oda içi (x, y): x sol duvardan, y kapı duvarından.
+import { cevre30 } from "./bulut-d-cevre30.js";
 import { cubuk } from "./hudayi.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { ag } from "./uc-kumbetler-orgu.js";
@@ -112,5 +113,5 @@ export function sihMuhammedAbbari(S) {
     const hali = (ad, x0, x1, y0, y1, c, sac) => { I(ad).dort(O(x0, y1, 0.014), O(x1, y1, 0.014), O(x1, y0, 0.014), O(x0, y0, 0.014), uv, sic(c)); if (sac) for (let i = 0; i < 50; i++) icub(O(x0 + ((x1 - x0) * i) / 50, y1, 0.012), O(x0 + ((x1 - x0) * i) / 50 + (r() - 0.5) * 0.015, y1 + 0.09, 0.01), 0.003, kar(R.kitap[4], 0.6), 3); }; hali("Hali", 0.32, 1.27, 1.95, 3.78, [0.6, 0.56, 0.5], true); hali("Hali2", 2.36, 3.4, 2.2, 3.95, [0.42, 0.42, 0.4], false);
   }
   o.yap = () => { duvarlar(); kubbe(); parmaklik(); bahce(); oda(); sanduka(); esya(); bosalt(S, o, [[-2.6, 14.2, -10.4, 6]]); };
-  return o;
+  return cevre30(S, o, "sih-muhammed-abbari");
 }

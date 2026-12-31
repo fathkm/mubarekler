@@ -4,6 +4,7 @@
 // Yer: haritadaki nokta sokağın karşısındadır, fotoğrafta kabir cami duvarının önündedir; bu yüzden cami izine göre kondu. Haritadaki sokak ekseni ve karşı yapının köşesi buna göre geri alındı.
 // Tahminler: caminin öteki üç yüzü, minarenin üstü, avlunun sağ ucu. Yeşil uyarı levhasının yazısı okunamadığı için boş bırakıldı.
 // Yerel eksen: uzun duvarda ilk pencerenin sol kenarı; u bakanın sağına, d sokağa, h pencere hizası (sokak −2,2 dolayında).
+import { renk } from "./yapi.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, takimla, kirmaCati, yaprakla } from "./sahabe-ortak.js";
@@ -11,6 +12,7 @@ import { agacEkle, arac } from "./bulut-b-ortak.js";
 import { D4 } from "./vezir-ortak.js";
 import { kutuK } from "./bulut-b9-ortak.js";
 import { hmbMalzeme, R } from "./hamza-baba-kirklareli-doku.js";
+import { budanmis } from "./bulut-a-cevre.js";
 
 const AZ = 248.8, UA = -6.88, UB = 6.0, UK = -4.32, DK = 0.9, DP = -14.6, HE = 4.95, HA = -3.4, YB = -1.62, YM = -2.25, KU = -0.62, KD = 6.0, FI = 0.02, KL = 3.8, KW = 1.24, KH = 0.52, PH = -1.03;
 export function hamzaBabaKirklareli(S) {
@@ -19,7 +21,7 @@ export function hamzaBabaKirklareli(S) {
   const X = eksen(S, O, AZ, [9, 9], 1.72), { P: PP, ab, W: I, g, hat } = X, cep = !!S.cep, SD = (u) => 8.15 - 0.175 * (u + 4.1), avlu = (a, b) => a > -4.2 && a < 5.6 && b > -0.3 && b < SD(a) - 0.1, kapiY = (a, b) => a <= -4.2 && a > -6.6 && b > 0.5 && b < SD(a) + 0.2, bina = (a, b) => a > UA - 0.1 && a < UB + 0.1 && b < (a < UK ? DK : 0) + 0.1 && b > DP - 0.1;
   const nk = [Math.sin(FI), Math.cos(FI)], tk = [nk[1], -nk[0]], KP = (a, b) => [KU + tk[0] * a + nk[0] * b, KD + tk[1] * a + nk[1] * b], KI = (a, b, h) => I(...KP(a, b), h);
   const o = sahneO(S, X, {
-    yari: 3.2, tepe: 0.9, vakit: "ogle", icMalzeme: () => hmbMalzeme(S.cep), icKat: g, merkez: PP(-0.5, 4.4), hedefKay: [0, 0], bakisAyar: { u: 0.2, e: 0.29, d: 5.9, dik: { s: 0.15, e: 0.28, d: 7 } }, alttan: 1, yayDar: [-3, 4], yama: { m: PP(0, 4), y: 30 },
+    yari: 3.2, tepe: 0.9, vakit: "ogle", icMalzeme: () => hmbMalzeme(S.cep), icKat: g, merkez: PP(-0.5, 4.4), hedefKay: [0, 0], bakisAyar: { u: 0.2, e: 0.2, d: 8.2, dik: { s: 0.15, e: 0.28, d: 7 } }, alttan: 1, yayDar: [-3, 4], yama: { m: PP(0, 4), y: 30 },
     yer: (x, y, h) => { const [a, b] = ab(x, y); if (bina(a, b)) return Math.min(h, g + YB - 0.3); if (avlu(a, b) || (a > 3 && a < 6.6 && b > -0.5 && b < SD(a) + 0.5)) return Math.min(h, g + YB - 0.06); if (kapiY(a, b)) return g + YM - 0.03; return h; },
     serbest: (x, y) => { const [a, b] = ab(x, y); return bina(a, b) ? false : a > -9 && a < 7 && b > -1 && b < 13 ? true : undefined; }, dolu: [X.Q(UA, UB, DP, 0), X.Q(UA, UK, 0, DK)], sil: (q) => { const [a, b] = ab(...q.m); return a > UA && a < UB && b < 1 && b > DP; }, alan: [], agac: [], yuru: [...PP(-3, 11), ...PP(2, 9.6)]
   });
@@ -89,6 +91,6 @@ export function hamzaBabaKirklareli(S) {
       yaprakla(S, "hmbYaprak", (z) => { const t = z() * 6.283, v = z() ** 1.15, e = yar(v) * (0.62 + 0.5 * z()) * (0.82 + 0.24 * Math.sin(t * 3 + v * 14) * Math.sin(t * 2 - v * 23)); return [I(u + Math.cos(t) * e + egim * v, d + Math.sin(t) * e, ht + (h1 - ht) * v), [Math.cos(t), Math.sin(t)]]; }, Math.round(8200 * q * (h1 - ht) * 0.42), r, [[0.035, 0.055, 0.022], [0.05, 0.066, 0.026], [0.028, 0.042, 0.02], [0.062, 0.07, 0.034]], 0.085, true); };
     servi(-5.78, 7.7, -1.7, 1.75, 9.6, 1.05, 0.17, 0); servi(-3.65, 6.2, YB, 1.3, 5.7, 0.6, 0.09, -0.1);
     agacEkle(S, [["ihlamur", ...PP(4.6, 4.6), 0.6]]); }
-  o.yap = () => { cami(); minare(); merdiven(); kabir(); avluC(); };
+  o.yap = () => { cami(); minare(); merdiven(); kabir(); avluC(); agacEkle(S, [["servi", ...PP(-3.6, 1.1), 1.25], ["servi", ...PP(-2.5, 0.95), 1.35]]); for (const [a, b, H] of [[8.4, -3.5, 8.5], [9.6, 1.5, 7.5]]) { const p = PP(a, b); budanmis(S, (x, y, h) => [x, y, h], [...p, S.h(...p)], { H, q: 0.03 * H, k: 4, ince: 0.58, r: S.r.bind(S), c: renk("#6a5e55") }); } };
   return o;
 }

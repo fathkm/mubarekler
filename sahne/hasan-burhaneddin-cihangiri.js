@@ -3,18 +3,20 @@
 // Kamera cephenin köşeleri, ağırlık kuleleri, kubbe ve minare uçlarıyla çözüldü (sapma 7 piksel; uzaktan çekim). Ölçek haritadaki 19,4 m'lik güneydoğu cephesinden.
 // Tahminler: kuzeydoğu yüzü güneybatının eşi sayıldı; kuzeybatıdaki giriş bölümü, minarelerin ağaç ve kubbe arkasında kalan bölümleri sade. Kemer içindeki kabartmanın motifi seçilmiyor, kıvrım dalla dolduruldu.
 // Yerel eksen: güneydoğu (kıble) cephesinin ortası; u bakanın sağına (kuzeydoğu), d bakana doğru (güneydoğu, deniz), h alt kat zemininden.
+import { renk } from "./yapi.js";
 import { yum } from "./bursa-ortak.js";
 import { kar, aralikAc, PI } from "./cimcime-ortak.js";
 import { eksen, sahneO, bosalt, takimla } from "./sahabe-ortak.js";
 import { hazireTas } from "./hazire-tas-ortak.js";
-import { arac, kabirB } from "./bulut-b-ortak.js";
+import { arac, kabirB, agacEkle } from "./bulut-b-ortak.js";
 import { hbMalzeme, R } from "./hasan-burhaneddin-cihangiri-doku.js";
+import { budanmis } from "./bulut-a-cevre.js";
 
 const AZ = 138, G = 9.7, C = -G, HK = 11.1, RK = 7.2, PI2 = PI * 2, ALT = -5;
 export function hasanBurhaneddin(S) {
   const X = eksen(S, [4.0, -17.9], AZ, [9, 9], 0), { P: PP, ab, W, g, Q } = X, cep = !!S.cep;
   const o = sahneO(S, X, {
-    yari: 24, tepe: 38, vakit: "ogle", icMalzeme: () => hbMalzeme(S.cep), icKat: g, merkez: PP(0, C), hedefKay: [PP(0, C)[0] - PP(0, 0)[0], PP(0, C)[1] - PP(0, 0)[1]], bakisAyar: { u: -0.46, e: 0.4, d: 52, dik: { s: -0.46, e: 0.4, d: 60 } }, yayDar: [-3, 3], yama: { m: PP(0, -6), y: 60 },
+    yari: 24, tepe: 38, vakit: "ogle", icMalzeme: () => hbMalzeme(S.cep), icKat: g, merkez: PP(0, C), hedefKay: [PP(0, C)[0] - PP(0, 0)[0], PP(0, C)[1] - PP(0, 0)[1]], bakisAyar: { u: -0.46, e: 0.33, d: 54, dik: { s: -0.46, e: 0.4, d: 60 } }, yayDar: [-3, 3], yama: { m: PP(0, -6), y: 60 },
     serbest: (x, y) => { const [a, b] = ab(x, y); return a > -G - 0.4 && a < G + 0.4 && b > -31 && b < 0.4 ? false : undefined; },
     dolu: [Q(-G, G, -31, 0)], sil: (q) => { const [a, b] = ab(...q.m); return Math.abs(a) < 6 && b > -24 && b < -6; }, alan: [], agac: [], yuru: [...PP(-3, 6), ...PP(-13, 5)]
   });
@@ -69,6 +71,6 @@ export function hasanBurhaneddin(S) {
     torna("hbTas", u, d, [[1.05, 27.4], [1.02, 32.9], [1.1, 33.0], [1.12, 33.25], [1.18, 33.35], [1.18, 33.5], [1.02, 33.56]], n, wh); { const M = (a, h, z = 0) => W(u + a, d + 1.04 + z, h); pano("hbZifir", M, [[-0.3, 27.45], [0.3, 27.45], [0.3, 28.85], [0.2, 29.1], [0, 29.25], [-0.2, 29.1], [-0.3, 28.85]], 0.01, wh); }
     torna("hbTas2", u, d, [[1.0, 33.5], [1.0, 33.75], [0.93, 34.1], [0.78, 34.45], [0.55, 34.75], [0.34, 34.95], [0.24, 35.15], [0.2, 35.45], [0.34, 35.7], [0.38, 35.95], [0.27, 36.25], [0.14, 36.45], [0.24, 36.65], [0.27, 36.85], [0.17, 37.1], [0.09, 37.3], [0.13, 37.45], [0.06, 37.65], [0, 38.45]], n, kar(wh, 0.95)); }
   function giris() { const u0 = -G + 0.1, u1 = G - 0.1, d1 = -2 * G + 0.1, d0 = -29.5, h = 9.7; kutuW("hbTas", u0, u1, d0, d1, ALT, h, wh, { uv: [6, 4.05], ust: "hbKur", cu: R.kursunK }); kusak(u0, u1, d0, d1, [[0, h - 0.4], [0.12, h - 0.3], [0.25, h - 0.1], [0.25, h + 0.05], [0, h + 0.1]], R.acik); }
-  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < G + 1.2 && b > -30.5 && b < 1.2; }; aralikAc(S, o, ic); bosalt(S, o, [[-G - 0.1, G + 0.1, -29.6, 0.3]]); govde(); minare(-8.2, -23.4); minare(7.9, -23.4); giris(); };
+  o.yap = () => { const ic = (x, y) => { const [a, b] = ab(x, y); return Math.abs(a) < G + 1.2 && b > -30.5 && b < 1.2; }; aralikAc(S, o, ic); bosalt(S, o, [[-G - 0.1, G + 0.1, -29.6, 0.3]]); govde(); minare(-8.2, -23.4); minare(7.9, -23.4); giris(); agacEkle(S, [["mese", ...PP(-15, 8), 1.4], ["mese", ...PP(-7, 14), 1.3], ["mese", ...PP(3, 15), 1.3], ["mese", ...PP(13, 11), 1.4], ["servi", ...PP(-17, -2), 1.5], ["mese", ...PP(-21, 3), 1.5], ["mese", ...PP(20, 5), 1.4]]); for (const [a, b, H] of [[-11, 11, 8], [-2, 12, 7.5], [8, 13, 8]]) { const p = PP(a, b); budanmis(S, (x, y, h) => [x, y, h], [...p, S.h(...p)], { H, q: 0.03 * H, k: 4, ince: 0.58, r: S.r.bind(S), c: renk("#6b4a3a") }); } };
   void yum; void duzey; return o;
 }
